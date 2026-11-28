@@ -4,7 +4,6 @@
 import React, { useRef } from "react"
 import { AutoSizer, Grid } from "react-virtualized"
 import compose from "utils/compose"
-import { mapProps } from "recompose"
 import trimTextWithEllipsis from "utils/trim-text-with-ellipsis"
 import cx from "classnames"
 
@@ -206,4 +205,8 @@ const SqlEditorDataTable = ({
   )
 }
 
-export default compose(mapProps(dataToArray))(SqlEditorDataTable)
+const withDataToArray = (Component) => (props) => (
+  <Component {...dataToArray(props)} />
+)
+
+export default compose(withDataToArray)(SqlEditorDataTable)

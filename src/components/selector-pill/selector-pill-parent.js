@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
+import React from "react"
 import * as SelectorActions from "actions/selector-action-creators"
 
 import { getIsNonGeoJoinedChoroplethColorMeasure } from "components/measure-selectors-popover/measure-selectors-popover-parent"
@@ -21,7 +22,6 @@ import compose from "utils/compose"
 import { connect } from "react-redux"
 import enhanceComponentIf from "utils/enhance-component-if"
 import makeDropAndDraggable from "./make-drop-and-draggable"
-import mapProps from "recompose/mapProps"
 import PropTypes from "prop-types"
 import SelectorPill from "./selector-pill"
 import { selectorShape } from "constants/prop-types"
@@ -171,9 +171,13 @@ export function mergeProps(props) {
   }
 }
 
+const withMergeProps = (Component) => (props) => (
+  <Component {...mergeProps(props)} />
+)
+
 export default compose(
   setPropTypes(propTypes),
   connect(mapStateToProps, mapDispatchToProps),
   makeDropAndDraggable,
-  mapProps(mergeProps)
+  withMergeProps
 )(SelectorPill)
