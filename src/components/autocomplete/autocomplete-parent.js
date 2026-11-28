@@ -1,13 +1,9 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
+import React, { useState } from "react"
 import Autocomplete from "components/autocomplete/autocomplete"
-import compose from "utils/compose"
 import { KEYCODE } from "constants/keycode"
-import mapProps from "recompose/mapProps"
-import withHandlers from "recompose/withHandlers"
-import withState from "recompose/withState"
-import lifecycle from "recompose/lifecycle"
 import { process } from "utils/ImmerseSQLPlusPlus/parser"
 
 const searchFilter = (value = "", alias, options = []) => {
@@ -256,57 +252,80 @@ function getInitialOptions(props) {
   return props.options || []
 }
 
-export default compose(
-  withState("didMouseMove", "setDidMouseMove", false),
-  withState("forceIntoViewIndex", "setForceIntoViewIndex", null),
-  withState("highlightIndex", "setHighlightIndex", null),
-  withState("inputValue", "setInputValue", (props) =>
+const withAutocompleteState = (Component) => (props) => {
+  const [didMouseMove, setDidMouseMove] = useState(false)
+  const [forceIntoViewIndex, setForceIntoViewIndex] = useState(null)
+  const [highlightIndex, setHighlightIndex] = useState(null)
+  const [inputValue, setInputValue] = useState(() =>
     getProcessedOptionValue(props.selectedOption, props)
-  ),
-  withState("inputState", "setInputState", (props) =>
+  )
+  const [inputState, setInputState] = useState(() =>
     props.openByDefault || props.selectInputwithoutDropdown ? "select" : null
-  ),
-  withState("matchingOptions", "setMatchingOptions", getInitialOptions),
-  withState(
-    "selectedOption",
-    "setSelectedOption",
-    (props) => props.selectedOption || { value: "" }
-  ),
-  withState("isFocus", "setFocus", null),
-  withState("isOpen", "setOpenState", (props) => props.openByDefault || false),
-  withState(
-    "forceComplete",
-    "setForceComplete",
-    (props) => props.forceComplete || false
-  ),
-  withState(
-    "valueAlias",
-    "setValueAlias",
-    (props) => props.valueAlias || "value"
-  ),
-  mapProps(autocompleteMethods),
-  withHandlers(autocompleteEventHandlers),
-  lifecycle({
-    componentWillReceiveProps(nextProps) {
-      /**
-       * If updateInputValue is async, updateOptionsOnPropsChange must be true.
-       * If it's synchronous with a pre-populated value, skip it to avoid filtering
-       * by the existing value. But this is a last-minute band-aid, please ditch
-       * autocomplete and just use getDistinctColumnValues instead if you need
-       * to re-query on input value change.
-       */
-      if (
-        this.props.updateOptionsOnPropsChange &&
-        this.props.options !== nextProps.options
-      ) {
-        this.props.setMatchingOptions(() =>
-          searchFilter(
-            this.props.inputValue,
-            this.props.valueAlias,
-            getInitialOptions(this.props)
-          )
-        )
-      }
+  )
+  const [matchingOptions, setMatchingOptions] = useState(() =>
+    getInitialOptions(props)
+  )
+  const [selectedOption, setSelectedOption] = useState(
+    () => props.selectedOption || { value: "" }
+  )
+  const [isFocus, setFocus] = useState(null)
+  const [isOpen, setOpenState] = useState(() => props.openByDefault || false)
+  const [forceComplete, setForceComplete] = useState(
+    () => props.forceComplete || false
+  )
+  const [valueAlias, setValueAlias] = useState(
+    () => props.valueAlias || "value"
+  )
+
+  // lifecycle(componentWillReceiveProps): re-filter when the options prop
+  // changes and updateOptionsOnPropsChange is set — see the original
+  // band-aid comment. Uses React's render-phase adjustment pattern, which
+  // skips the initial mount like cWRP did.
+  const [prevOptions, setPrevOptions] = useState(props.options)
+  if (props.options !== prevOptions) {
+    setPrevOptions(props.options)
+    if (props.updateOptionsOnPropsChange) {
+      setMatchingOptions(
+        searchFilter(inputValue, valueAlias, getInitialOptions(props))
+      )
     }
-  })
-)(Autocomplete)
+  }
+
+  const stateProps = {
+    didMouseMove,
+    setDidMouseMove,
+    forceIntoViewIndex,
+    setForceIntoViewIndex,
+    highlightIndex,
+    setHighlightIndex,
+    inputValue,
+    setInputValue,
+    inputState,
+    setInputState,
+    matchingOptions,
+    setMatchingOptions,
+    selectedOption,
+    setSelectedOption,
+    isFocus,
+    setFocus,
+    isOpen,
+    setOpenState,
+    forceComplete,
+    setForceComplete,
+    valueAlias,
+    setValueAlias
+  }
+
+  const base = { ...props, ...stateProps }
+  // mapProps(autocompleteMethods): returns Object.assign({}, methods, base)
+  const merged = autocompleteMethods(base)
+  // withHandlers(autocompleteEventHandlers): instantiate each curried handler
+  const handlers = Object.keys(autocompleteEventHandlers).reduce(
+    (acc, key) => ({ ...acc, [key]: autocompleteEventHandlers[key](merged) }),
+    {}
+  )
+
+  return <Component {...merged} {...handlers} />
+}
+
+export default withAutocompleteState(Autocomplete)
