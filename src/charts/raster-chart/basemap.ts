@@ -301,7 +301,31 @@ export function getDefaultBasemap(): Basemap {
   return defaultBasemapOverride || defaultBasemap
 }
 
+// Raster imagery usually IS the map content, so the useful underneath
+// basemaps are the semantically distinct ones: none (minimalist),
+// satellite context, street context, and the plain light/dark/current
+// themes. The full list's styled variants (Odyssey, Bright, ...) exist
+// to harmonize with vector layer colors — under imagery they only
+// duplicate choices. They also collapse onto the same few local styles
+// in deployments that rewrite mapbox:// URIs onto self-hosted MapLibre
+// styles, so this curated list stays honest there instead of offering
+// five labels for the same map.
+const RASTERMAP_BASEMAP_VALUES = [
+  MINIMALIST_BASEMAP_VALUE,
+  "mapbox://styles/mapbox/satellite-v9",
+  "mapbox://styles/mapbox/streets-v10",
+  "mapbox://styles/mapbox/light-v9",
+  "mapbox://styles/mapbox/dark-v9",
+  "current"
+]
+
 export function getAvailableBasemapsForChart(chart?: ChartState): Basemap[] {
+  if (chart?.type === "rastermap") {
+    const curated = RASTERMAP_BASEMAP_VALUES.map((value) =>
+      availableBasemaps.find((opt) => opt.value === value)
+    ).filter((opt): opt is Basemap => Boolean(opt))
+    return curated.length > 0 ? curated : availableBasemaps
+  }
   if (chart?.type === "deckgl") {
     return availableBasemaps.concat(available3DBasemaps)
   }
