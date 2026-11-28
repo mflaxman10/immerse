@@ -1,15 +1,21 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import compose from "utils/compose"
-import getContext from "recompose/getContext"
-import getDisplayName from "recompose/getDisplayName"
+import React from "react"
 import PropTypes from "prop-types"
-import setDisplayName from "recompose/setDisplayName"
 
+// NOTE: this consumes the LEGACY context API because HeavyServicesProvider
+// provides MapD via childContextTypes. Legacy context still works through
+// React 18; modernizing provider+consumers to createContext/useContext is a
+// separate step. This replaces recompose getContext/setDisplayName with the
+// equivalent direct implementation.
 export default function connectToMapDServices(BaseComponent) {
-  return compose(
-    setDisplayName(`MapD(${getDisplayName(BaseComponent)})`),
-    getContext({ MapD: PropTypes.object })
-  )(BaseComponent)
+  function MapDContextInjector(props, legacyContext) {
+    return <BaseComponent {...props} MapD={legacyContext.MapD} />
+  }
+  MapDContextInjector.contextTypes = { MapD: PropTypes.object }
+  MapDContextInjector.displayName = `MapD(${
+    BaseComponent.displayName || BaseComponent.name || "Component"
+  })`
+  return MapDContextInjector
 }
