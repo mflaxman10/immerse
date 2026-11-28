@@ -4,7 +4,7 @@
 import PropTypes from "prop-types"
 import { connect } from "react-redux"
 import compose from "utils/compose"
-import setPropTypes from "recompose/setPropTypes"
+import setPropTypes from "utils/set-prop-types"
 import DashboardLoading from "./dashboard-loading"
 
 const propTypes = {

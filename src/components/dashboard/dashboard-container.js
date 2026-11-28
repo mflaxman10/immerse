@@ -5,7 +5,7 @@ import compose from "utils/compose"
 import { connect } from "react-redux"
 import Dashboard from "./dashboard"
 import PropTypes from "prop-types"
-import setPropTypes from "recompose/setPropTypes"
+import setPropTypes from "utils/set-prop-types"
 import { withRouter } from "react-router-dom"
 import { getUserConfigurableUISettings } from "reducers/user-configurable-ui-reducer"
 

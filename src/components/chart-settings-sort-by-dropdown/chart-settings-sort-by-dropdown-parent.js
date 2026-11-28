@@ -10,7 +10,7 @@ import ChartSettingsSortByDropdown from "./chart-settings-sort-by-dropdown"
 import compose from "utils/compose"
 import { connect } from "react-redux"
 import PropTypes from "prop-types"
-import setPropTypes from "recompose/setPropTypes"
+import setPropTypes from "utils/set-prop-types"
 import { updateChart } from "actions/update-chart-action-creator"
 
 const propTypes = {

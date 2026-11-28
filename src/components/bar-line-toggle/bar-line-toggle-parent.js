@@ -6,7 +6,7 @@ import compose from "utils/compose"
 import { connect } from "react-redux"
 import PropTypes from "prop-types"
 import { setMarkType } from "charts/combo/line-chart2/line2-action-creators"
-import setPropTypes from "recompose/setPropTypes"
+import setPropTypes from "utils/set-prop-types"
 
 const propTypes = {
   chartId: PropTypes.string,

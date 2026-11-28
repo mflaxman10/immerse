@@ -5,7 +5,7 @@ import compose from "utils/compose"
 import DimensionsSelectorsContainer from "./dimension-selectors-container"
 import PropTypes from "prop-types"
 import SelectorsContainer from "components/selectors-container/selectors-container"
-import setPropTypes from "recompose/setPropTypes"
+import setPropTypes from "utils/set-prop-types"
 
 export default compose(
   setPropTypes({

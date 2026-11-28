@@ -15,7 +15,7 @@ import MeasureAggTypeSelector from "./measure-aggtype-selector"
 import { measureShape } from "constants/prop-types"
 import PropTypes from "prop-types"
 import { setAggType } from "reducers/charts/helpers/measure-object-helpers"
-import setPropTypes from "recompose/setPropTypes"
+import setPropTypes from "utils/set-prop-types"
 import { updateLineMeasureAggType } from "charts/line/line-chart-action-creators"
 import { updateSelector } from "actions/charts-action-creators"
 import {

@@ -5,7 +5,7 @@ import compose from "utils/compose"
 import { connect } from "react-redux"
 import MeasureYAxisToggle from "./measure-yaxis-toggle"
 import PropTypes from "prop-types"
-import setPropTypes from "recompose/setPropTypes"
+import setPropTypes from "utils/set-prop-types"
 import { Y_AXIS_ORIENTATIONS } from "constants/charts"
 
 const propTypes = {

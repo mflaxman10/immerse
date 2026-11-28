@@ -11,7 +11,7 @@ import ColorPicker from "./color-picker"
 import compose from "utils/compose"
 import { connect } from "react-redux"
 import PropTypes from "prop-types"
-import setPropTypes from "recompose/setPropTypes"
+import setPropTypes from "utils/set-prop-types"
 import {
   updateChartColors,
   updateD3ChartColorPalette,

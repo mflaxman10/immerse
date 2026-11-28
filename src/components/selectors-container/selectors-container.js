@@ -10,7 +10,7 @@ import {
 import compose from "utils/compose"
 import { connect } from "react-redux"
 import PropTypes from "prop-types"
-import setPropTypes from "recompose/setPropTypes"
+import setPropTypes from "utils/set-prop-types"
 import {
   editParameterizedCustomSQLSelector,
   OLD_SELECTORS_TO_MODAL_TYPE,
