@@ -119,19 +119,27 @@ export function* createRastermapLayer(layerSpec) {
 
   const RastermapLayer = yield call(dc.rasterLayer, "mesh2d")
 
-  // The mesh2d mixin only uses xDim/yDim for its (unused here) filter machinery
-  // and _destroyLayer cleanup. raster-chart.js's checkMultiYScaleLayers calls
-  // yDim().getFilter() when a crossSectionTerrain layer is present, so hand the
-  // layer plain [min, max] ranges; the mixin wraps them into
-  // crossfilter_dimension_proxy objects that don't touch the real crossfilter.
-  const xRange = layerSpec.measures[0]?.minMax
-  if (xRange) {
-    yield call(RastermapLayer.xDim, [...xRange])
-  }
-  const yRange = layerSpec.measures[1]?.minMax
-  if (yRange) {
-    yield call(RastermapLayer.yDim, [...yRange])
-  }
+  // Real crossfilter dimensions on the lon/lat columns: the draw machinery
+  // uses them as the column references in generated shape-filter SQL (e.g.
+  // ST_DWithin for circle selections), so selections drawn on this chart
+  // propagate to the shared crossfilter like any other raster chart — and
+  // flow back into this layer through the fillOpacity mask. Unlike pointmap
+  // no viewport range is seeded: row reduction is meaningless for a dense
+  // grid that must always return W x H rows.
+  const xDim = rasterUtils.getLayerCrossfilterDimension(
+    layerSpec.chartId,
+    layerSpec.dataSource,
+    rasterUtils.pointValue(layerSpec.measures, 0),
+    cf
+  )
+  const yDim = rasterUtils.getLayerCrossfilterDimension(
+    layerSpec.chartId,
+    layerSpec.dataSource,
+    rasterUtils.pointValue(layerSpec.measures, 1),
+    cf
+  )
+  yield call(RastermapLayer.xDim, xDim)
+  yield call(RastermapLayer.yDim, yDim)
 
   // The real crossfilter is handed through so the layer sees filters from
   // other charts. The mesh2d mixin translates them into the fillOpacity mask

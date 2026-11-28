@@ -212,9 +212,7 @@ function shouldShowDrawTools(chartSpec) {
     !isCrossSectionType(chartSpec.type) &&
     // Contour only shows line tool if cross section is enabled, nothing if not.
     (chartSpec.type !== CHART_TYPES.CONTOUR ||
-      getFeatureFlag(available_feature_flags.ENABLE_CROSS_SECTION_CHART)) &&
-    // Rastermap does not participate in crossfiltering, so no draw tools
-    chartSpec.type !== CHART_TYPES.RASTERMAP
+      getFeatureFlag(available_feature_flags.ENABLE_CROSS_SECTION_CHART))
   )
 }
 
@@ -222,8 +220,13 @@ function* addDrawTools(chart, chartSpec) {
   if (shouldShowDrawTools(chartSpec)) {
     yield call(
       chart.addDrawControl,
-      getFeatureFlag(available_feature_flags.ENABLE_CROSS_SECTION_CHART) &&
-        isGeoChart(chartSpec.type)
+      chartSpec.type === CHART_TYPES.RASTERMAP
+        ? // Selection tools only: the polyline tool exists for cross-section
+          // extraction, which is meaningless on a raster grid
+          // eslint-disable-next-line no-bitwise -- the charting toolset API is bitwise by design
+          lassoToolSetTypes.kCircle | lassoToolSetTypes.kLasso
+        : getFeatureFlag(available_feature_flags.ENABLE_CROSS_SECTION_CHART) &&
+          isGeoChart(chartSpec.type)
         ? chartSpec.type === CHART_TYPES.CONTOUR
           ? lassoToolSetTypes.kCrossSection
           : lassoToolSetTypes.kAll
