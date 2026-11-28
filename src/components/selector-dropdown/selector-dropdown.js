@@ -19,7 +19,6 @@ import PropTypes from "prop-types"
 import AutocompleteParent from "components/autocomplete/autocomplete-parent"
 import compose from "utils/compose"
 import cx from "classnames"
-import mapProps from "recompose/mapProps"
 import GeoPinIcon from "components/svg-icons/icon-geo-pin"
 import CustomSelectorIcon from "components/svg-icons/icon-custom-selector"
 import { CustomSQLTypes } from "components/custom-sql-manager/custom-sql-manager-actions"
@@ -51,13 +50,16 @@ export function shouldDropDown(props) {
   }
 }
 
-const mapDefaultProps = mapProps((props) => ({
-  placeholder: `Select a ${props.dimension ? "dimension" : "measure"}`,
-  defaultValue:
-    props.selector.value || props.selector.custom ? props.selector : false,
-  shouldDropDown: shouldDropDown(props),
-  ...props
-}))
+const withDefaultProps = (Component) => (props) => (
+  <Component
+    placeholder={`Select a ${props.dimension ? "dimension" : "measure"}`}
+    defaultValue={
+      props.selector.value || props.selector.custom ? props.selector : false
+    }
+    shouldDropDown={shouldDropDown(props)}
+    {...props}
+  />
+)
 
 const mapStateToProps = (state) => ({
   isSuperuser: state.connection.isSuperuser
@@ -199,5 +201,5 @@ function SelectorDropdown(props) {
 
 export default compose(
   connect(mapStateToProps),
-  mapDefaultProps
+  withDefaultProps
 )(SelectorDropdown)

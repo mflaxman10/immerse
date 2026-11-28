@@ -2,26 +2,15 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import ChartSettingsBasemapDropdown from "./chart-settings-basemap-dropdown"
-import compose from "utils/compose"
+import React, { useState } from "react"
 import { connect } from "react-redux"
 import { updateRasterChart } from "charts/raster-chart/raster-chart-actions"
 import { updateChart } from "actions/update-chart-action-creator"
-import withHandlers from "recompose/withHandlers"
-import withState from "recompose/withState"
 import {
   getAvailableBasemapsForChart,
   getDefaultBasemap,
   validBasemap
 } from "charts/raster-chart/basemap"
-
-const eventHandlers = {
-  onOptionHover: (props) => (_index, item) => {
-    props.setPreview(() => item)
-  },
-  onOptionOut: (props) => () => {
-    props.setPreview(() => props.basemap)
-  }
-}
 
 export function mapStateToProps({ charts }, { chartId }) {
   const chart = charts[chartId]
@@ -58,12 +47,25 @@ export function mergeProps(
   }
 }
 
-export default compose(
-  connect(mapStateToProps, mapDispatchToProps, mergeProps),
-  withState(
-    "preview",
-    "setPreview",
-    (props) => props.basemap || getDefaultBasemap()
-  ),
-  withHandlers(eventHandlers)
-)(ChartSettingsBasemapDropdown)
+function BasemapDropdownWithPreview(props) {
+  const [preview, setPreview] = useState(
+    () => props.basemap || getDefaultBasemap()
+  )
+  const onOptionHover = (_index, item) => setPreview(item)
+  const onOptionOut = () => setPreview(props.basemap)
+  return (
+    <ChartSettingsBasemapDropdown
+      {...props}
+      preview={preview}
+      setPreview={setPreview}
+      onOptionHover={onOptionHover}
+      onOptionOut={onOptionOut}
+    />
+  )
+}
+
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps,
+  mergeProps
+)(BasemapDropdownWithPreview)
