@@ -10,7 +10,7 @@ import {
   CUSTOM_DIMENSION_VALUE,
   CUSTOM_MEASURE_VALUE
 } from "constants/magic-variables"
-import React from "react"
+import React, { useState } from "react"
 import PropTypes from "prop-types"
 import compose from "utils/compose"
 import cx from "classnames"
@@ -19,8 +19,6 @@ import { CHART_TYPES } from "constants/charts"
 import SelectorPillParent from "components/selector-pill/selector-pill-parent"
 import SelectorPillWrapper from "components/selector-pill/selector-pill-wrapper"
 import { selectorShape } from "constants/prop-types"
-import withHandlers from "recompose/withHandlers"
-import withState from "recompose/withState"
 import { getFullColumnName } from "components/join-manager/utils"
 
 function shouldStopAddingDimension({ option, chartType }) {
@@ -59,71 +57,92 @@ function shouldStopEditingSelector({ option, ...props }) {
   return false
 }
 
-export const withStateContainer = compose(
-  withState("editMode", "setEditMode", false),
-  withState("isDropdownOpen", "setIsDropdownOpen", false),
-  withState("showCustom", "setShowCustom", false),
-  withState("showCustomBinSettings", "setShowCustomBinSettings", false),
-  withState("isPropagate", "setPropagation", true),
-  withState("isStopPropagate", "setStopPropagation", false),
-  withHandlers({
-    onOpenChange: (props) => (open) => {
-      props.setIsDropdownOpen(() => open)
-    },
-    startEditingSelector: (props) => () => {
-      if (props.dataSource) {
-        props.setEditMode(() => true)
-      }
-    },
-    stopEditingSelector: (props) => () => {
-      props.setEditMode(() => false)
-      props.setIsDropdownOpen(() => false)
-      props.setShowCustom(() => false)
-    },
-    onKeyDown: (props) => (e) => {
-      if (props.isStopPropagate) {
-        props.setStopPropagation(() => false)
-      } else if (props.isPropagate) {
-        switch (e.keyCode) {
-          case KEYCODE.Enter:
-            if (!props.isDropdownOpen) {
-              e.preventDefault()
-              props.setEditMode(() => false)
-              props.setIsDropdownOpen(() => false)
-              props.setShowCustom(() => false)
-            }
-            break
-          case KEYCODE.Esc:
-            e.preventDefault()
-            props.setEditMode(() => false)
-            props.setIsDropdownOpen(() => false)
-            props.setShowCustom(() => false)
-            break
-          default:
-            return
-        }
-      }
-    },
-    showCustomSQLSelector: (props) => (index) => {
-      props.setIsDropdownOpen(() => false)
-      props.setShowCustomBinSettings(() => false)
-      props.setShowCustom(() => true)
-      props.createNewCustomSQL(index)
-    },
-    closeCustomSelector: (props) => () => {
-      props.setIsDropdownOpen(() => true)
-      props.setShowCustom(() => false)
-    },
-    submitCustomDimension: (props) => () => {
-      props.setEditMode(() => false)
-      props.setIsDropdownOpen(() => false)
-      props.setShowCustom(() => false)
-    },
-    stopPropagation: (props) => () => {
-      props.setStopPropagation(() => true)
+export const withStateContainer = (Component) => (props) => {
+  const [editMode, setEditMode] = useState(false)
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+  const [showCustom, setShowCustom] = useState(false)
+  const [showCustomBinSettings, setShowCustomBinSettings] = useState(false)
+  const [isPropagate, setPropagation] = useState(true)
+  const [isStopPropagate, setStopPropagation] = useState(false)
+
+  const onOpenChange = (open) => setIsDropdownOpen(open)
+  const startEditingSelector = () => {
+    if (props.dataSource) {
+      setEditMode(true)
     }
-  })
-)
+  }
+  const stopEditingSelector = () => {
+    setEditMode(false)
+    setIsDropdownOpen(false)
+    setShowCustom(false)
+  }
+  const onKeyDown = (e) => {
+    if (isStopPropagate) {
+      setStopPropagation(false)
+    } else if (isPropagate) {
+      switch (e.keyCode) {
+        case KEYCODE.Enter:
+          if (!isDropdownOpen) {
+            e.preventDefault()
+            setEditMode(false)
+            setIsDropdownOpen(false)
+            setShowCustom(false)
+          }
+          break
+        case KEYCODE.Esc:
+          e.preventDefault()
+          setEditMode(false)
+          setIsDropdownOpen(false)
+          setShowCustom(false)
+          break
+        default:
+          return
+      }
+    }
+  }
+  const showCustomSQLSelector = (index) => {
+    setIsDropdownOpen(false)
+    setShowCustomBinSettings(false)
+    setShowCustom(true)
+    props.createNewCustomSQL(index)
+  }
+  const closeCustomSelector = () => {
+    setIsDropdownOpen(true)
+    setShowCustom(false)
+  }
+  const submitCustomDimension = () => {
+    setEditMode(false)
+    setIsDropdownOpen(false)
+    setShowCustom(false)
+  }
+  const stopPropagation = () => setStopPropagation(true)
+
+  return (
+    <Component
+      {...props}
+      editMode={editMode}
+      setEditMode={setEditMode}
+      isDropdownOpen={isDropdownOpen}
+      setIsDropdownOpen={setIsDropdownOpen}
+      showCustom={showCustom}
+      setShowCustom={setShowCustom}
+      showCustomBinSettings={showCustomBinSettings}
+      setShowCustomBinSettings={setShowCustomBinSettings}
+      isPropagate={isPropagate}
+      setPropagation={setPropagation}
+      isStopPropagate={isStopPropagate}
+      setStopPropagation={setStopPropagation}
+      onOpenChange={onOpenChange}
+      startEditingSelector={startEditingSelector}
+      stopEditingSelector={stopEditingSelector}
+      onKeyDown={onKeyDown}
+      showCustomSQLSelector={showCustomSQLSelector}
+      closeCustomSelector={closeCustomSelector}
+      submitCustomDimension={submitCustomDimension}
+      stopPropagation={stopPropagation}
+    />
+  )
+}
 
 export const onValueChange = ({ index, selector = {}, ...props }) => (
   option
@@ -284,7 +303,8 @@ export function SelectorPillContent({ Popover, ...props }) {
   }
 }
 
-export default compose(
-  withStateContainer,
-  withHandlers({ onValueChange })
-)(SelectorContainer)
+const withOnValueChange = (Component) => (props) => (
+  <Component {...props} onValueChange={onValueChange(props)} />
+)
+
+export default compose(withStateContainer, withOnValueChange)(SelectorContainer)
