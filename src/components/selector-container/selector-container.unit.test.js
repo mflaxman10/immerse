@@ -9,8 +9,7 @@ import {
   onValueChange,
   SelectorPillContent
 } from "./selector-container"
-import { compose, setDisplayName, toClass } from "recompose"
-import withHandlers from "recompose/withHandlers"
+import compose from "utils/compose"
 import {
   CUSTOM_DIMENSION_VALUE,
   CUSTOM_MEASURE_VALUE
@@ -38,13 +37,13 @@ jest.mock("components/selector-pill/make-drop-and-draggable", () => {
 describe("Selector Container Component", () => {
   let latestChildProps = null
 
+  const withCreateNewCustomSQL = (Component) => (props) => (
+    <Component {...props} createNewCustomSQL={() => {}} />
+  )
+
   const StatefulElement = compose(
-    withHandlers({
-      createNewCustomSQL: () => () => {}
-    }),
-    withStateContainer,
-    setDisplayName("Child"),
-    toClass
+    withCreateNewCustomSQL,
+    withStateContainer
   )((props) => {
     latestChildProps = props
     return <div className="root" />
