@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import { connect } from "react-redux"
 import mapProps from "recompose/mapProps"
 import SqlEditorDataViewer from "components/sql-editor/sql-editor-data-viewer"

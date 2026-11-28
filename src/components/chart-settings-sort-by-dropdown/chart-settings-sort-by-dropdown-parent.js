@@ -7,7 +7,7 @@ import {
 } from "./chart-settings-sort-by-helpers"
 import { lensPath, lensProp, set } from "ramda"
 import ChartSettingsSortByDropdown from "./chart-settings-sort-by-dropdown"
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import { connect } from "react-redux"
 import PropTypes from "prop-types"
 import setPropTypes from "recompose/setPropTypes"

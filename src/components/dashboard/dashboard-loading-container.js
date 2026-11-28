@@ -3,7 +3,7 @@
 
 import PropTypes from "prop-types"
 import { connect } from "react-redux"
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import setPropTypes from "recompose/setPropTypes"
 import DashboardLoading from "./dashboard-loading"
 

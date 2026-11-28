@@ -4,7 +4,7 @@
 import React, { Component } from "react"
 import PropTypes from "prop-types"
 import AutocompleteParent from "components/autocomplete/autocomplete-parent"
-import { compose } from "recompose"
+import compose from "utils/compose"
 import CustomColorsPopup from "./custom-colors-popup"
 import CustomColorsSwatch from "./custom-colors-swatch"
 import cx from "classnames"

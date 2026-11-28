@@ -17,7 +17,7 @@ import {
 import React from "react"
 import PropTypes from "prop-types"
 import AutocompleteParent from "components/autocomplete/autocomplete-parent"
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import cx from "classnames"
 import mapProps from "recompose/mapProps"
 import GeoPinIcon from "components/svg-icons/icon-geo-pin"

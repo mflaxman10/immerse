@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { connect } from "react-redux"
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import setPropTypes from "recompose/setPropTypes"
 import PropTypes from "prop-types"
 

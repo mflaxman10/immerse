@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import getContext from "recompose/getContext"
 import getDisplayName from "recompose/getDisplayName"
 import PropTypes from "prop-types"

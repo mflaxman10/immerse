@@ -3,30 +3,21 @@
 
 import React from "react"
 import PropTypes from "prop-types"
-import compose from "recompose/compose"
 import Icon from "components/icon/icon"
-import mapProps from "recompose/mapProps"
-
-export const withSearchInputEvents = compose(
-  mapProps(({ updateSearchVal, ...rest }) => ({
-    onSearch: (e) => {
-      updateSearchVal(e.target.value)
-    },
-    clearSearch: () => {
-      updateSearchVal("")
-    },
-    ...rest
-  }))
-)
 
 SearchInput.propTypes = {
-  clearSearch: PropTypes.func.isRequired,
-  onSearch: PropTypes.func.isRequired,
+  updateSearchVal: PropTypes.func.isRequired,
   placeholder: PropTypes.string.isRequired,
   searchVal: PropTypes.string.isRequired
 }
 
-export function SearchInput({ onSearch, searchVal, clearSearch, placeholder }) {
+export function SearchInput({ updateSearchVal, searchVal, placeholder }) {
+  const onSearch = (e) => {
+    updateSearchVal(e.target.value)
+  }
+  const clearSearch = () => {
+    updateSearchVal("")
+  }
   return (
     <div className="search-input-comp">
       <Icon name="search" />
@@ -49,4 +40,4 @@ export function SearchInput({ onSearch, searchVal, clearSearch, placeholder }) {
   )
 }
 
-export default withSearchInputEvents(SearchInput)
+export default SearchInput

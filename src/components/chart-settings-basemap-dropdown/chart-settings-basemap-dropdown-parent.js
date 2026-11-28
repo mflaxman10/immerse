@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import ChartSettingsBasemapDropdown from "./chart-settings-basemap-dropdown"
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import { connect } from "react-redux"
 import { updateRasterChart } from "charts/raster-chart/raster-chart-actions"
 import { updateChart } from "actions/update-chart-action-creator"

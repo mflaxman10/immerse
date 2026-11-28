@@ -9,7 +9,7 @@ import {
 } from "constants/agg-types"
 import { CHART_TYPES } from "constants/charts"
 import { ALL_TYPES, isNonDictString } from "constants/data-types"
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import { connect } from "react-redux"
 import MeasureAggTypeSelector from "./measure-aggtype-selector"
 import { measureShape } from "constants/prop-types"

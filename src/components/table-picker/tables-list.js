@@ -4,7 +4,6 @@
 import React from "react"
 import PropTypes from "prop-types"
 import cx from "classnames"
-import pure from "recompose/pure"
 import SearchTermHighlight from "components/search-term-highlight/search-term-highlight"
 import { tableShape } from "constants/prop-types"
 import { ParameterTypes } from "components/parameters/parameters-types"
@@ -86,4 +85,4 @@ export function TablesList({
   }
 }
 
-export default pure(TablesList)
+export default React.memo(TablesList)

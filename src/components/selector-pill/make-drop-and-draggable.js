@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { DragSource, DropTarget } from "react-dnd"
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import {
   isD3ChartWithCategoricalColoring,
   resetD3ChartDomainRange

@@ -7,7 +7,7 @@ import {
   customMeasure,
   customPostFilter
 } from "actions/custom-selector-thunks"
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import { connect } from "react-redux"
 import PropTypes from "prop-types"
 import setPropTypes from "recompose/setPropTypes"

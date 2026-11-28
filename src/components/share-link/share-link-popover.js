@@ -3,7 +3,7 @@
 
 import React, { Component } from "react"
 import PropTypes from "prop-types"
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import CopyToClipboard from "react-copy-to-clipboard"
 import Icon from "components/icon/icon"
 import { MS_IN_SECONDS } from "constants/magic-variables"

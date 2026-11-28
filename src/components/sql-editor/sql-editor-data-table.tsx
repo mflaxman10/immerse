@@ -3,7 +3,8 @@
 
 import React, { useRef } from "react"
 import { AutoSizer, Grid } from "react-virtualized"
-import { compose, mapProps } from "recompose"
+import compose from "utils/compose"
+import { mapProps } from "recompose"
 import trimTextWithEllipsis from "utils/trim-text-with-ellipsis"
 import cx from "classnames"
 

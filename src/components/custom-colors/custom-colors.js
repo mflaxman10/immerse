@@ -17,7 +17,7 @@ import { toggleYAxisOrientation } from "charts/combo/line-chart2/line2-action-cr
 import { colorShape, measureShape } from "constants/prop-types"
 import React from "react"
 import PropTypes from "prop-types"
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import { connect } from "react-redux"
 import CustomColorsList from "components/custom-colors/custom-colors-list"
 import CustomSelector from "components/custom-selector/custom-selector"

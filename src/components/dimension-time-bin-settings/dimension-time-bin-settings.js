@@ -3,7 +3,7 @@
 
 import React from "react"
 import PropTypes from "prop-types"
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import CustomSelector from "components/custom-selector/custom-selector"
 import cx from "classnames"
 import mapProps from "recompose/mapProps"

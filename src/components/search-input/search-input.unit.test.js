@@ -8,8 +8,7 @@ import SearchInput from "./search-input"
 const props = {
   placeholder: "SEARCH",
   searchVal: "test",
-  clearSearch: jest.fn(),
-  onSearch: jest.fn()
+  updateSearchVal: jest.fn()
 }
 
 test("SearchInput onSearch should update parent with input event", () => {
@@ -19,11 +18,11 @@ test("SearchInput onSearch should update parent with input event", () => {
   fireEvent.change(input, {
     target: { value: "My new value" }
   })
-  expect(props.onSearch).toHaveBeenCalled()
+  expect(props.updateSearchVal).toHaveBeenCalledWith("My new value")
 })
 
 test("SearchInput onClear should just return the name wrapped in a span", () => {
   render(<SearchInput {...props} />)
   fireEvent.click(screen.getByRole("button"))
-  expect(props.clearSearch).toHaveBeenCalled()
+  expect(props.updateSearchVal).toHaveBeenCalledWith("")
 })

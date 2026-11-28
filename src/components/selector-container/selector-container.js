@@ -12,7 +12,7 @@ import {
 } from "constants/magic-variables"
 import React from "react"
 import PropTypes from "prop-types"
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import cx from "classnames"
 import { KEYCODE } from "constants/keycode"
 import { CHART_TYPES } from "constants/charts"

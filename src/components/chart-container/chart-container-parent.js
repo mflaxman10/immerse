@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import ChartContainer from "./chart-container"
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import { connect } from "react-redux"
 import connectToMapDServices from "utils/connect-to-mapd-services"
 import { dissoc } from "ramda"

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import Autocomplete from "components/autocomplete/autocomplete"
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import { KEYCODE } from "constants/keycode"
 import mapProps from "recompose/mapProps"
 import withHandlers from "recompose/withHandlers"

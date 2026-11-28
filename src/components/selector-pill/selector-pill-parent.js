@@ -17,7 +17,7 @@ import {
 } from "./selector-pill-parent-helpers"
 import { shouldShowAggType } from "utils/selector-helpers"
 
-import compose from "recompose/compose"
+import compose from "utils/compose"
 import { connect } from "react-redux"
 import enhanceComponentIf from "utils/enhance-component-if"
 import makeDropAndDraggable from "./make-drop-and-draggable"
