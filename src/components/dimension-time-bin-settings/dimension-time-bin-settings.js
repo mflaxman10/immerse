@@ -1,15 +1,12 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react"
+import React, { useState } from "react"
 import PropTypes from "prop-types"
 import compose from "utils/compose"
 import CustomSelector from "components/custom-selector/custom-selector"
 import cx from "classnames"
-import mapProps from "recompose/mapProps"
 import { NUM_BINS_FOR_TIME } from "constants/data-types"
-import withHandlers from "recompose/withHandlers"
-import withState from "recompose/withState"
 import { TIME_SPANS } from "utils/time-helpers"
 
 const isLineOrHistogram = (chartType) =>
@@ -73,31 +70,38 @@ export function createOptions({ binning, binBounds, chartType }) {
   }
 }
 
-const withToggleState = compose(
-  withState("binning", "toggle", ({ dimension: { extract } }) => !extract),
-  withHandlers({
-    onBinningClick: (props) => () => {
-      const options = createOptions({ ...props, binning: true })
-      const interval = options
-        .map((d) => d.value)
-        .reduce((p, c) => (p === "day" ? p : c))
-      props.updateBinInterval(interval)
-      props.toggle(() => true)
-    },
-    onExtractClick: (props) => () => {
-      const selectedTimeBin = props.dimension && props.dimension.timeBin
-      const timeBinIsValidExtract =
-        selectedTimeBin &&
-        EXTRACT_INTERVAL_OPTIONS.some(
-          (extractOption) => extractOption.value === props.dimension.timeBin
-        )
-      const timeBin =
-        selectedTimeBin && timeBinIsValidExtract ? selectedTimeBin : "isodow"
-      props.updateExtractInterval(timeBin)
-      props.toggle(() => false)
-    }
-  })
-)
+const withToggleState = (Component) => (props) => {
+  const [binning, toggle] = useState(() => !props.dimension.extract)
+  const onBinningClick = () => {
+    const options = createOptions({ ...props, binning: true })
+    const interval = options
+      .map((d) => d.value)
+      .reduce((p, c) => (p === "day" ? p : c))
+    props.updateBinInterval(interval)
+    toggle(true)
+  }
+  const onExtractClick = () => {
+    const selectedTimeBin = props.dimension && props.dimension.timeBin
+    const timeBinIsValidExtract =
+      selectedTimeBin &&
+      EXTRACT_INTERVAL_OPTIONS.some(
+        (extractOption) => extractOption.value === props.dimension.timeBin
+      )
+    const timeBin =
+      selectedTimeBin && timeBinIsValidExtract ? selectedTimeBin : "isodow"
+    props.updateExtractInterval(timeBin)
+    toggle(false)
+  }
+  return (
+    <Component
+      {...props}
+      binning={binning}
+      toggle={toggle}
+      onBinningClick={onBinningClick}
+      onExtractClick={onExtractClick}
+    />
+  )
+}
 
 const propsMapper = (props) => ({
   allowsExtract: !isLineOrHistogram(props.chartType),
@@ -158,7 +162,11 @@ export function DimensionTimeBinSettings(props) {
   )
 }
 
+const withPropsMapper = (Component) => (props) => (
+  <Component {...propsMapper(props)} />
+)
+
 export default compose(
   withToggleState,
-  mapProps(propsMapper)
+  withPropsMapper
 )(DimensionTimeBinSettings)
