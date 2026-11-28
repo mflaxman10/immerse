@@ -1,11 +1,10 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
+import React, { useState } from "react"
 import compose from "utils/compose"
 import { connect } from "react-redux"
-import mapProps from "recompose/mapProps"
 import SqlEditorDataViewer from "components/sql-editor/sql-editor-data-viewer"
-import withState from "recompose/withState"
 
 const DEFAULT_HEIGHT = 320
 
@@ -29,8 +28,23 @@ const eventHandlers = ({ query, queryId, sessionId, url, ...rest }) => ({
   ...rest
 })
 
+const withViewerHeightState = (Component) => (props) => {
+  const [viewerHeight, setViewerHeight] = useState(DEFAULT_HEIGHT)
+  return (
+    <Component
+      {...props}
+      viewerHeight={viewerHeight}
+      setViewerHeight={setViewerHeight}
+    />
+  )
+}
+
+const withEventHandlerProps = (Component) => (props) => (
+  <Component {...eventHandlers(props)} />
+)
+
 export default compose(
-  withState("viewerHeight", "setViewerHeight", DEFAULT_HEIGHT),
+  withViewerHeightState,
   connect(mapStateToProps),
-  mapProps(eventHandlers)
+  withEventHandlerProps
 )(SqlEditorDataViewer)
