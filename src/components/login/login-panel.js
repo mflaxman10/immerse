@@ -90,11 +90,50 @@ export default class LoginPanel extends Component {
 
   updateStateValue = (inputType, value) => {
     this.setState({
+      submitted: false,
       userInputs: {
         ...this.state.userInputs,
         [inputType]: value
       }
     })
+  }
+
+  // Map raw connector/thrift errors onto messages that say what actually
+  // happened; fall through to the raw text when nothing matches so detail
+  // is never hidden.
+  friendlyError = (error) => {
+    if (typeof error !== "string") {
+      return error
+    }
+    const lower = error.toLowerCase()
+    if (
+      lower.includes("invalid") &&
+      (lower.includes("password") ||
+        lower.includes("credential") ||
+        lower.includes("user"))
+    ) {
+      return "Invalid username or password."
+    }
+    if (
+      lower.includes("econnrefused") ||
+      lower.includes("connection refused") ||
+      lower.includes("unreachable") ||
+      lower.includes("network")
+    ) {
+      return "Cannot reach the database server. It may be down or the host/port is wrong."
+    }
+    if (
+      lower.includes("database") &&
+      (lower.includes("not exist") ||
+        lower.includes("unknown") ||
+        lower.includes("does not exist"))
+    ) {
+      return "That database does not exist on the server."
+    }
+    if (lower.includes("timeout") || lower.includes("timed out")) {
+      return "The server did not respond in time. It may be overloaded or down."
+    }
+    return error
   }
 
   handleInputChange = (inputType) => (event) => {
@@ -106,19 +145,19 @@ export default class LoginPanel extends Component {
   }
 
   shouldShowError = (error) =>
-    (error && this.state.submitted) || error !== "Please enter a username."
+    Boolean(error) &&
+    (this.state.submitted || error !== "Please enter a username.")
 
   render() {
     const renderAdvancedSettings = false
     return (
       <div className="login-form" data-testid="login-form">
         <div className="login-form-toggle">
-          <span
-            className="login-error-msg"
-            title={this.shouldShowError(this.props.error) && this.props.error}
-          >
-            {this.shouldShowError(this.props.error) && this.props.error}
-          </span>
+          {this.shouldShowError(this.props.error) && (
+            <div className="login-error-msg" role="alert">
+              {this.friendlyError(this.props.error)}
+            </div>
+          )}
           <h2>{this.props.titleName}</h2>
           <form onSubmit={this.handleConnect}>
             <label htmlFor="username-field">{this.props.usernameLabel}</label>
@@ -129,6 +168,9 @@ export default class LoginPanel extends Component {
               onChange={this.handleInputChange("username")}
               data-testid="username-field"
               id="username-field"
+              name="username"
+              autoComplete="username"
+              spellCheck={false}
               placeholder={this.props.usernamePlaceholder}
             />
             <label htmlFor="password-field">Password</label>
@@ -136,9 +178,12 @@ export default class LoginPanel extends Component {
               className="login-field"
               value={this.state.userInputs.password}
               onChange={this.handleInputChange("password")}
-              data-testid="username-field"
+              data-testid="password-field"
               id="password-field"
+              name="password"
               type="password"
+              autoComplete="current-password"
+              required
             />
             <>
               <label htmlFor="database-field">Database</label>

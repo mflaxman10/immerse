@@ -43,10 +43,12 @@
       .login-error-msg {
         color: $error;
         font-size: $fontSizeSmall;
-        position: absolute;
-        top: 12px;
         line-height: 1.3em;
         white-space: normal;
+        border: 1px solid $error;
+        border-radius: 4px;
+        padding: 8px 10px;
+        margin-bottom: 10px;
         overflow: hidden;
         text-overflow: ellipsis;
         max-width: 300px;
