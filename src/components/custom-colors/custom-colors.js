@@ -15,7 +15,7 @@ import {
 import { updateHideOther } from "actions/charts-color-action-creators"
 import { toggleYAxisOrientation } from "charts/combo/line-chart2/line2-action-creators"
 import { colorShape, measureShape } from "constants/prop-types"
-import React from "react"
+import React, { useState } from "react"
 import PropTypes from "prop-types"
 import compose from "utils/compose"
 import { connect } from "react-redux"
@@ -25,8 +25,6 @@ import Icon from "components/icon/icon"
 import { LINE_STYLES } from "constants/charts"
 import { MS_IN_HALF_SECONDS } from "constants/magic-variables"
 import { noop } from "utils/helpers"
-import withHandlers from "recompose/withHandlers"
-import withState from "recompose/withState"
 import { isEmpty, path } from "ramda"
 import {
   getDataSource,
@@ -56,18 +54,24 @@ const CHARTS_WITH_ALL_OTHERS = [
   "backendChoropleth"
 ]
 
-const withAddedState = compose(
-  withState("addedColor", "setAddedColor", false),
-  withHandlers({
-    addedColorAnimation: (props) => (callback = noop) => {
-      props.setAddedColor(() => true)
-      setTimeout(() => {
-        props.setAddedColor(() => false)
-        callback()
-      }, MS_IN_HALF_SECONDS)
-    }
-  })
-)
+const withAddedState = (Component) => (props) => {
+  const [addedColor, setAddedColor] = useState(false)
+  const addedColorAnimation = (callback = noop) => {
+    setAddedColor(true)
+    setTimeout(() => {
+      setAddedColor(false)
+      callback()
+    }, MS_IN_HALF_SECONDS)
+  }
+  return (
+    <Component
+      {...props}
+      addedColor={addedColor}
+      setAddedColor={setAddedColor}
+      addedColorAnimation={addedColorAnimation}
+    />
+  )
+}
 
 function mapDispatchToProps(dispatch, props) {
   return {
