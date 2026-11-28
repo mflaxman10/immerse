@@ -1,25 +1,24 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import compose from "utils/compose"
-import { withHandlers } from "recompose"
 import React from "react"
 import PropTypes from "prop-types"
 import cx from "classnames"
 import { Y_AXIS_ORIENTATIONS } from "constants/charts"
 
 MeasureYAxisToggle.propTypes = {
-  handleLeftAxisClick: PropTypes.func.isRequired,
-  handleRightAxisClick: PropTypes.func.isRequired,
   toggleYAxisOrientation: PropTypes.func.isRequired,
   yAxisOrientation: PropTypes.string
 }
 
 export function MeasureYAxisToggle({
-  handleLeftAxisClick,
-  handleRightAxisClick,
+  toggleYAxisOrientation,
   yAxisOrientation
 }) {
+  const handleLeftAxisClick = () =>
+    toggleYAxisOrientation(Y_AXIS_ORIENTATIONS.LEFT)
+  const handleRightAxisClick = () =>
+    toggleYAxisOrientation(Y_AXIS_ORIENTATIONS.RIGHT)
   return (
     <div className="measure-yaxis-toggle">
       <span
@@ -51,13 +50,4 @@ export function MeasureYAxisToggle({
   )
 }
 
-export default compose(
-  withHandlers({
-    handleLeftAxisClick: (props) => () => {
-      props.toggleYAxisOrientation(Y_AXIS_ORIENTATIONS.LEFT)
-    },
-    handleRightAxisClick: (props) => () => {
-      props.toggleYAxisOrientation(Y_AXIS_ORIENTATIONS.RIGHT)
-    }
-  })
-)(MeasureYAxisToggle)
+export default MeasureYAxisToggle

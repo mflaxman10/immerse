@@ -4,7 +4,6 @@
 import React, { Component } from "react"
 import PropTypes from "prop-types"
 import cx from "classnames"
-import mapProps from "recompose/mapProps"
 
 export default class Popover extends Component {
   static propTypes = {
@@ -97,4 +96,6 @@ function mapTargetToPosition({ target, overflowWidth, ...props }) {
   }
 }
 
-export const TargetedPopover = mapProps(mapTargetToPosition)(Popover)
+export const TargetedPopover = (props) => (
+  <Popover {...mapTargetToPosition(props)} />
+)
