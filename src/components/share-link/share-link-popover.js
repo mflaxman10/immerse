@@ -1,24 +1,11 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import React, { Component } from "react"
+import React, { Component, useState } from "react"
 import PropTypes from "prop-types"
-import compose from "utils/compose"
 import CopyToClipboard from "react-copy-to-clipboard"
 import Icon from "components/icon/icon"
 import { MS_IN_SECONDS } from "constants/magic-variables"
-import withHandlers from "recompose/withHandlers"
-import withState from "recompose/withState"
-
-const withShowSuccessMsgState = compose(
-  withState("shouldShowSuccessMsg", "toggle", false),
-  withHandlers({
-    showSuccessMsg: ({ toggle }) => () => toggle(() => true),
-    hideSuccessMsg: ({ toggle }) => () => {
-      setTimeout(() => toggle(() => false), MS_IN_SECONDS)
-    }
-  })
-)
 
 export class ShareLinkPopover extends Component {
   static propTypes = {
@@ -78,4 +65,20 @@ export class ShareLinkPopover extends Component {
   }
 }
 
-export default withShowSuccessMsgState(ShareLinkPopover)
+function ShareLinkPopoverWithState(props) {
+  const [shouldShowSuccessMsg, toggle] = useState(false)
+  const showSuccessMsg = () => toggle(true)
+  const hideSuccessMsg = () => {
+    setTimeout(() => toggle(false), MS_IN_SECONDS)
+  }
+  return (
+    <ShareLinkPopover
+      {...props}
+      shouldShowSuccessMsg={shouldShowSuccessMsg}
+      showSuccessMsg={showSuccessMsg}
+      hideSuccessMsg={hideSuccessMsg}
+    />
+  )
+}
+
+export default ShareLinkPopoverWithState
