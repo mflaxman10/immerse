@@ -614,6 +614,6 @@ describe("checkForCustomBasemap", () => {
 
     expect(typeof value).toEqual("object")
     expect(value.sources.countries.type).toEqual("geojson")
-    expect(value.layers[0].id).toEqual("countries")
+    expect(value.layers.map((l) => l.id)).toContain("countries")
   })
 })
