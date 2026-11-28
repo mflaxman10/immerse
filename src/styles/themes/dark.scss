@@ -773,6 +773,16 @@ body:not(.light2-mode):not(.light-mode) {
     }
   }
 
+  // Frame beneath the map canvases: when no basemap paints a region (or a
+  // rastermap crossfilter selection fades the imagery), whatever is behind
+  // the GL canvas shows through — it must be black in dark mode, not the
+  // default page white. Basemaps paint opaque canvases over this, so the
+  // rule only affects the no-basemap case.
+  .mapboxgl-map,
+  .maplibregl-map {
+    background-color: #000000;
+  }
+
   .legend-group,
   .dc-legend,
   .tooltip-group,

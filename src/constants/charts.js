@@ -62,6 +62,43 @@ export const MINIMALIST_BASEMAP_STYLE = {
   ]
 }
 
+// Dark-mode counterpart of MINIMALIST_BASEMAP_STYLE: a black background
+// layer fills the frame wherever no other imagery is drawn (oceans, and —
+// critically for rastermap crossfilter dimming — everything beneath a
+// selection-faded raster), with the country outlines in dark-theme grays.
+export const MINIMALIST_BASEMAP_STYLE_DARK = {
+  version: 8,
+  sources: {
+    countries: {
+      type: "geojson",
+      data: countries
+    }
+  },
+  layers: [
+    {
+      id: "background",
+      type: "background",
+      paint: {
+        "background-color": "#000000"
+      },
+      minzoom: 0,
+      maxzoom: 22
+    },
+    {
+      id: "countries",
+      type: "fill",
+      source: "countries",
+      paint: {
+        "fill-color": "#242424",
+        "fill-outline-color": "#444444",
+        "fill-opacity": 1
+      },
+      minzoom: 0,
+      maxzoom: 22
+    }
+  ]
+}
+
 export const OFFLINE_BASEMAP = [
   {
     label: MINIMALIST_THEME_LABEL,

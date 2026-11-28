@@ -10,6 +10,7 @@ import {
   BASEMAP_OPTIONS_3D,
   DEFAULT_BASEMAP,
   MINIMALIST_BASEMAP_STYLE,
+  MINIMALIST_BASEMAP_STYLE_DARK,
   MINIMALIST_BASEMAP_VALUE,
   MINIMALIST_THEME_LABEL
 } from "constants/charts"
@@ -77,9 +78,16 @@ export function normalizeBasemap(basemap?: Basemap): Basemap | undefined {
 export function resolveBasemapValue(
   basemapValue: Basemap["value"]
 ): Basemap["value"] {
-  return basemapValue === MINIMALIST_BASEMAP_VALUE
-    ? ((MINIMALIST_BASEMAP_STYLE as unknown) as Basemap["value"])
-    : basemapValue
+  if (basemapValue === MINIMALIST_BASEMAP_VALUE) {
+    // The minimalist style is the effective "no basemap" fallback, so it
+    // must follow the theme: in dark mode the frame underneath the data
+    // layers is black instead of white — most visible when a rastermap
+    // crossfilter selection fades the imagery.
+    return ((currentTheme() === DARK_THEME
+      ? MINIMALIST_BASEMAP_STYLE_DARK
+      : MINIMALIST_BASEMAP_STYLE) as unknown) as Basemap["value"]
+  }
+  return basemapValue
 }
 
 /**
