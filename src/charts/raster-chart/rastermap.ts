@@ -23,28 +23,20 @@ export const RASTERMAP_LAYER_NAME = "rastermap"
  * rows, desynchronize the grid and corrupt the rendered image, so the mesh
  * query must never receive filter SQL.
  *
- * Immerse's FakeCrossFilter injects a bounding-box filter into
- * getFilterString() for all backend-rendered charts
- * (see services/ImmerseCrossFilter/index.js), and the charting mesh2d layer
- * mixin unconditionally appends both getFilterString() and
- * getGlobalFilterString() to the SQL it generates. To guarantee that no WHERE
- * clause reaches the mesh query, the layer is handed a minimal
- * crossfilter-shaped stub instead of the real crossfilter.
- *
- * TODO(rastermap): To let this chart consume filters applied by other charts,
- * keep the dense-grid query unfiltered but translate the filter predicate into
- * the mark's fillOpacity channel (e.g. an alpha scale that is 0 for filtered-out
- * cells) rather than a WHERE clause.
+ * Instead, the layer consumes crossfilters through the fillOpacity channel:
+ * the encoding below references the reserved `immerse_cf_mask` field, which
+ * the charting mesh2d mixin rewrites at render time into a per-row
+ * `CASE WHEN (<current filter predicate>) THEN 1 ELSE 0 END` projection.
+ * The query stays dense while cells outside the active filter fade to the
+ * bottom of the opacity scale. When no filters are active the mask is a
+ * constant 1, so the raster renders at full layer opacity.
  */
-function createUnfilteredCrossfilterStub(cf) {
-  return {
-    getDataSource: () => cf.getDataSource(),
-    getId: () => cf.getId(),
-    getFilterString: () => "",
-    getGlobalFilterString: () => "",
-    groupAll: () => cf.groupAll()
-  }
-}
+export const CROSSFILTER_MASK_FIELD = "immerse_cf_mask"
+
+// Opacity of filtered-out cells, as a fraction of the layer opacity. Kept
+// small-but-nonzero so the full-coverage imagery stays faintly visible as
+// spatial context rather than clipping holes into the raster.
+const CROSSFILTER_DIM_FRACTION = 0.15
 
 const getRastermapLayerState = (layerSpec) => {
   const colorScale =
@@ -65,6 +57,19 @@ const getRastermapLayerState = (layerSpec) => {
     transform: [{ rasterMesh2d: {} }],
     mark: { type: "mesh2d", fillOpacity },
     encoding: {
+      // Crossfilter-as-opacity mask: the field is a reserved placeholder that
+      // the charting mesh2d mixin rewrites per render into the current filter
+      // predicate (see the comment above CROSSFILTER_MASK_FIELD). mask=1 rows
+      // (inside the filter) render at full layer opacity; mask=0 rows fade.
+      fillOpacity: {
+        field: CROSSFILTER_MASK_FIELD,
+        type: "quantitative",
+        scale: {
+          domain: [0, 1],
+          range: [fillOpacity * CROSSFILTER_DIM_FRACTION, fillOpacity],
+          clamp: true
+        }
+      },
       longitude: {
         field: rasterUtils.pointValue(layerSpec.measures, 0),
         label: xMeasure?.label || "longitude"
@@ -128,7 +133,12 @@ export function* createRastermapLayer(layerSpec) {
     yield call(RastermapLayer.yDim, [...yRange])
   }
 
-  yield call(RastermapLayer.crossfilter, createUnfilteredCrossfilterStub(cf))
+  // The real crossfilter is handed through so the layer sees filters from
+  // other charts. The mesh2d mixin translates them into the fillOpacity mask
+  // projection rather than a WHERE clause — see the comment above
+  // CROSSFILTER_MASK_FIELD. (The bounding-box viewport filter ends up in the
+  // mask too, which is harmless: off-viewport cells are invisible either way.)
+  yield call(RastermapLayer.crossfilter, cf)
   yield call(RastermapLayer.setState, getRastermapLayerState(layerSpec))
 
   return RastermapLayer
