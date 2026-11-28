@@ -73,22 +73,31 @@ const getRastermapLayerState = (layerSpec) => {
         field: rasterUtils.pointValue(layerSpec.measures, 1),
         label: yMeasure?.label || "latitude"
       },
-      color: {
-        field: colorMeasure?.value,
-        type: "quantitative",
-        scale: {
-          domain: layerSpec.colorDomain || "auto",
-          range: colorScale || ["#CCCCCC", "#999999"],
-          clamp: true
-        },
-        legend: {
-          title: `${colorMeasure?.label} [${getDisplayOrParameterName(
-            layerSpec.dataSource
-          )}]`,
-          open: layerSpec.legendOpen,
-          locked: layerSpec.legendLocked
-        }
-      }
+      // The color slot is optional: when unbound, omit the encoding
+      // entirely so the backend renders the raster's native encoding
+      // (packed RGBA bands or the default fill) — a color encoding
+      // with `field: undefined` produces an invalid spec and the layer
+      // silently fails to render.
+      ...(colorMeasure?.value
+        ? {
+            color: {
+              field: colorMeasure.value,
+              type: "quantitative",
+              scale: {
+                domain: layerSpec.colorDomain || "auto",
+                range: colorScale || ["#CCCCCC", "#999999"],
+                clamp: true
+              },
+              legend: {
+                title: `${colorMeasure.label} [${getDisplayOrParameterName(
+                  layerSpec.dataSource
+                )}]`,
+                open: layerSpec.legendOpen,
+                locked: layerSpec.legendLocked
+              }
+            }
+          }
+        : {})
     },
     enableHitTesting: false
   }

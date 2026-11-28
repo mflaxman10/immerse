@@ -9,12 +9,20 @@ const rastermapDimensionSettings = {
   maxDimensions: 0,
   dimensionTypes: {},
   dimensions: [],
-  minMeasures: 3,
+  // Two required measures: the color slot is OPTIONAL — an unbound color
+  // measure renders the raster's native encoding (packed RGBA bands or
+  // the backend's default fill). Same shape as pointmap (minMeasures: 2
+  // + an optional color slot). With minMeasures: 3 the
+  // check-for-missing-measures reducer re-marks the slot isRequired
+  // on every action, so an empty color slot is flagged "missing" by
+  // update-has-error, hasError unmounts the chart card mid-mount, and
+  // the card dies permanently.
+  minMeasures: 2,
   maxMeasures: 3,
   measures: [
     { name: "x", required: true, type: GEO_POINT_TYPES },
     { name: "y", required: true, type: GEO_POINT_TYPES },
-    { name: "color", required: true, type: ALL_NUMERICAL_TYPES }
+    { name: "color", required: false, type: ALL_NUMERICAL_TYPES }
   ],
   aliases: {
     measures: {

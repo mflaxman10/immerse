@@ -19,10 +19,11 @@ describe("Rastermap chart type", () => {
     expect(backendCharts).toContain("rastermap")
   })
 
-  it("requires x, y and color measures", () => {
+  it("requires x and y measures; the color slot is optional", () => {
     const measures = CHARTS.rastermap.measures
     expect(measures.map((m) => m.name)).toEqual(["x", "y", "color"])
-    expect(measures.every((m) => m.required)).toBe(true)
+    expect(measures.map((m) => m.required)).toEqual([true, true, false])
+    expect(CHARTS.rastermap.minMeasures).toBe(2)
     expect(CHARTS.rastermap.minDimensions).toBe(0)
     expect(CHARTS.rastermap.maxDimensions).toBe(0)
   })
@@ -35,11 +36,11 @@ describe("Rastermap chart type", () => {
     expect(isBERendered("rastermap")).toBe(true)
   })
 
-  it("is only valid when all three measures have values", () => {
+  it("is valid when x and y are bound; the color slot may be empty", () => {
     const makeMeasures = (x, y, color) => [
-      { name: "x", value: x },
-      { name: "y", value: y },
-      { name: "color", value: color }
+      { name: "x", value: x, isRequired: true },
+      { name: "y", value: y, isRequired: true },
+      { name: "color", value: color, isRequired: false }
     ]
     expect(
       isLayerValid({
@@ -47,16 +48,35 @@ describe("Rastermap chart type", () => {
         measures: makeMeasures("raster_lon", "raster_lat", "value")
       })
     ).toBe(true)
+    // unbound OPTIONAL color slot — native raster encoding
     expect(
       isLayerValid({
         type: "rastermap",
         measures: makeMeasures("raster_lon", "raster_lat", null)
       })
-    ).toBe(false)
+    ).toBe(true)
+    // empty optional slot stripped entirely — 2-entry measures array
+    expect(
+      isLayerValid({
+        type: "rastermap",
+        measures: makeMeasures("raster_lon", "raster_lat", null).slice(0, 2)
+      })
+    ).toBe(true)
+    // unbound required x — invalid
     expect(
       isLayerValid({
         type: "rastermap",
         measures: makeMeasures("raster_lon", null, "value")
+      })
+    ).toBe(false)
+    // isError on any slot — invalid
+    expect(
+      isLayerValid({
+        type: "rastermap",
+        measures: [
+          ...makeMeasures("raster_lon", "raster_lat", "value").slice(0, 2),
+          { name: "color", value: null, isError: true }
+        ]
       })
     ).toBe(false)
     expect(isLayerValid({ type: "rastermap", measures: [] })).toBe(false)

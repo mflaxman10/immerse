@@ -117,11 +117,13 @@ export function isLayerValid({ type, ...layer }) {
           layer.measures?.every((m) => m.value && !m.isError)
       )
     case CHART_TYPES.RASTERMAP:
-      // x, y and color measures are all required for the mesh2d layer
+      // x/y are required; the color slot is optional — an unbound slot
+      // renders the raster's native encoding. Same optional-measure
+      // shape as windbarb/cross-section.
       return Boolean(
         layer.measures &&
-          layer.measures.length === 3 &&
-          layer.measures.every((m) => m.value && !m.isError)
+          layer.measures.length >= 2 &&
+          layer.measures.every((m) => (m.value || !m.isRequired) && !m.isError)
       )
     case CHART_TYPE_WINDBARB:
       return Boolean(
