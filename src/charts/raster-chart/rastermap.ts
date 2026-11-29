@@ -38,13 +38,28 @@ export const CROSSFILTER_MASK_FIELD = "immerse_cf_mask"
 // spatial context rather than clipping holes into the raster.
 const CROSSFILTER_DIM_FRACTION = 0.15
 
-const getRastermapLayerState = (layerSpec) => {
+// Reserved column name carrying the per-pixel packed RGBA value
+// (r<<24|g<<16|b<<8|a) on raster sources built for truecolor rendering.
+// Materialized at table-build time so the render query stays a bare column
+// projection and padding bins can carry alpha=0 (fully transparent).
+export const PACKED_RGBA_FIELD = "packed_rgba"
+
+export const getRastermapLayerState = (layerSpec) => {
   const colorScale =
     layerSpec.color?.val && layerSpec.color?.reverse
       ? [...layerSpec.color.val].reverse()
       : layerSpec.color?.val
 
   const [xMeasure, yMeasure, colorMeasure] = layerSpec.measures
+
+  // Truecolor opt-in: the color spec type "rgb"/"rgba" with a bands mapping
+  // is written when a raster source carries color band columns (see the
+  // load-side spec normalization). It takes priority over any scalar color
+  // measure binding — the binding exists only because chart validation
+  // requires the slot to be populated.
+  const isRgbSpec =
+    (layerSpec.color?.type === "rgb" || layerSpec.color?.type === "rgba") &&
+    layerSpec.color?.bands?.r
 
   const fillOpacity =
     typeof layerSpec.opacity === "undefined"
@@ -83,7 +98,25 @@ const getRastermapLayerState = (layerSpec) => {
       // (packed RGBA bands or the default fill) — a color encoding
       // with `field: undefined` produces an invalid spec and the layer
       // silently fails to render.
-      ...(colorMeasure?.value
+      //
+      // Truecolor path: a color spec of type "rgb"/"rgba" (carrying a bands
+      // mapping) renders the source's packed RGBA column directly. heavydb's
+      // render engine interprets an integer fillColor column as packed
+      // (r<<24|g<<16|b<<8|a) per-pixel color ONLY when the encoding carries
+      // no scale — the moment a scale is present the value goes through the
+      // colormap instead. See ColorRenderProperty::isColorPacked in heavydb.
+      ...(isRgbSpec
+        ? {
+            color: {
+              field: PACKED_RGBA_FIELD,
+              type: "quantitative",
+              // Explicit null — NOT omission: charting force-materializes a
+              // default scale when the key is absent, and a scaled color
+              // renders through the colormap instead of the packed passthrough
+              scale: null
+            }
+          }
+        : colorMeasure?.value
         ? {
             color: {
               field: colorMeasure.value,

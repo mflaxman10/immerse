@@ -90,4 +90,57 @@ describe("Rastermap chart type", () => {
     expect(pointValue(measures, 0)).toEqual("ST_X(geom)")
     expect(pointValue(measures, 1)).toEqual("ST_Y(geom)")
   })
+
+  describe("truecolor packed-rgb emission", () => {
+    const baseSpec = {
+      measures: [
+        { name: "x", value: "raster_lon" },
+        { name: "y", value: "raster_lat" },
+        { name: "color", value: "r" }
+      ],
+      color: {
+        type: "rgb",
+        bands: { r: "r", g: "g", b: "b" },
+        val: ["#115f9a"]
+      }
+    }
+
+    it("emits the packed column with explicit null scale when the spec is rgb+bands", async () => {
+      const { getRastermapLayerState, PACKED_RGBA_FIELD } = await import(
+        "charts/raster-chart/rastermap"
+      )
+      const state = getRastermapLayerState(baseSpec)
+      expect(state.encoding.color).toEqual({
+        field: PACKED_RGBA_FIELD,
+        type: "quantitative",
+        // heavydb only takes the packed-RGBA passthrough when NO scale is
+        // present — null suppresses charting's default scale materialization
+        scale: null
+      })
+    })
+
+    it("falls back to the scalar colormap encoding without a bands mapping", async () => {
+      const { getRastermapLayerState } = await import(
+        "charts/raster-chart/rastermap"
+      )
+      const state = getRastermapLayerState({
+        ...baseSpec,
+        color: { type: "rgb", val: ["#115f9a"] }
+      })
+      expect(state.encoding.color.field).toEqual("r")
+      expect(state.encoding.color.scale).toBeDefined()
+    })
+
+    it("keeps the scalar colormap encoding for quantitative color specs", async () => {
+      const { getRastermapLayerState } = await import(
+        "charts/raster-chart/rastermap"
+      )
+      const state = getRastermapLayerState({
+        ...baseSpec,
+        color: { type: "quantitative", val: ["#115f9a"] }
+      })
+      expect(state.encoding.color.field).toEqual("r")
+      expect(state.encoding.color.scale.range).toEqual(["#115f9a"])
+    })
+  })
 })
