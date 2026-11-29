@@ -987,9 +987,12 @@ export const buildFilterSql = (
       case FILTER_TYPE_BOUNDING_BOX: {
         if (isBoundingBoxGeoFilter(filter)) {
           // dynamic DGGS views expose computed geometry — bbox bounds
-          // functions cannot bind it; skip the spatial filter entirely
+          // functions cannot bind it; skip the spatial filter entirely.
+          // Must return a no-op predicate, not "": filter fragments are
+          // positionally joined with AND/OR by the compound cases above,
+          // and an empty string leaves a dangling boolean operator.
           if (/_dyn$/.test(filter.dataSource || "")) {
-            return ""
+            return "77=77"
           }
           const dataExpression = buildDataExpression(
             filter.dataSource,

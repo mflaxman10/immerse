@@ -71,3 +71,62 @@ describe("dynamic DGGS bbox-filter emission", () => {
     expect(sql).toMatch(/ST_YMin/)
   })
 })
+
+describe("dynamic DGGS bbox crossfilter emission", () => {
+  // eslint-disable-next-line global-require
+  const { buildFilterSql } = require("vega/constants/filter-types")
+  // eslint-disable-next-line global-require
+  const {
+    FILTER_TYPE_AND,
+    FILTER_TYPE_BOUNDING_BOX,
+    FILTER_TYPE_SIMPLE
+  } = require("vega/constants/filter-type-constants")
+
+  function bboxGeoFilter(dataSource) {
+    return {
+      filterType: FILTER_TYPE_BOUNDING_BOX,
+      dataSource,
+      geoExpression: "geom",
+      lonMin: -119,
+      lonMax: -117,
+      latMin: 33.5,
+      latMax: 34.5
+    }
+  }
+
+  function resFilter(dataSource) {
+    return {
+      filterType: FILTER_TYPE_SIMPLE,
+      dataSource,
+      dataExpression: "res",
+      dataType: "INTEGER",
+      operator: "=",
+      value: 9
+    }
+  }
+
+  test("_dyn bbox inside AND compound produces no dangling AND", () => {
+    const filter = {
+      filterType: FILTER_TYPE_AND,
+      filters: [bboxGeoFilter("glendale_bld_h3_dyn"), resFilter("glendale_bld_h3_dyn")]
+    }
+    const built = buildFilterSql([filter], "glendale_bld_h3_dyn")
+    built.forEach(sql => {
+      expect(sql).not.toMatch(/\(\s*AND/i)
+      expect(sql).not.toMatch(/AND\s*\)/i)
+      expect(sql).not.toMatch(/AND\s+AND/i)
+      expect(sql).not.toMatch(/ST_XMax/)
+    })
+    // the resolution predicate must survive
+    expect(built.join(" ")).toMatch(/res\s*=/)
+  })
+
+  test("physical-table bbox inside AND compound keeps bounds", () => {
+    const filter = {
+      filterType: FILTER_TYPE_AND,
+      filters: [bboxGeoFilter("glendale_bld_h3_geo"), resFilter("glendale_bld_h3_geo")]
+    }
+    const built = buildFilterSql([filter], "glendale_bld_h3_geo")
+    expect(built.join(" ")).toMatch(/ST_XMax/)
+  })
+})
