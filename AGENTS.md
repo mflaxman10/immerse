@@ -240,15 +240,22 @@ Root cause chain established empirically:
    SQL (geom + color) — the physical-table rowid fallback that normally
    fetches popup columns can't fire because `_dyn` is a VIEW, not a
    physical table (hit-testing requires physical tables).
-3. THE FIX (not yet implemented): `_dyn` layers must project the popup
-   columns in the render SQL itself (`SELECT geom, mean_flame_ft AS color,
-   res, n_bld, max_flame_ft, n_extreme FROM ...`) so they land in the
-   hit-test cache. Implement in charting raster-layer-poly-mixin vega
-   generation (encoding projections) for `_dyn` geoTables, drawing the
-   column list from the layer's hover config. Groupby-rowid path already
-   exists for hit-testing. Rowid-repeat-across-resolutions is a non-issue
-   at hit-test time (render is res-filtered) but the row FETCH by rowid
-   may need res-awareness — validate empirically after projecting.
+3. RULE (implemented in the charting patch and validated live in fs26):
+   non-join `_dyn` poly layers must project every simple physical popup
+   column in the render SQL itself (`SELECT geom, mean_flame_ft AS color,
+   res, n_bld, max_flame_ft, n_extreme FROM ...`) so those values land in
+   the hit-test cache. `raster-layer-poly-mixin` draws the list from
+   `layer.popupColumns()`, qualifies it with the `_dyn` geoTable, dedupes
+   it, and skips semantic render aliases (`geom`, `color`, `color_attr`,
+   `rowid`, x/y/size encodings) plus non-column expressions/labels. Physical
+   tables deliberately do NOT gain these extra projections. Regression
+   coverage: `src/charts/raster-chart/dggs-bbox-emission.unit.test.js`
+   (production-shaped raw color field, popup projection, dedupe/skip rules,
+   physical-table opt-out). Groupby-rowid path already exists for
+   hit-testing. Rowid-repeat-across-resolutions is a non-issue at hit-test
+   time (render is res-filtered). fs26 live validation confirmed correct
+   current-resolution values at H3 res 5 and res 11, plus post-switch S2
+   res 15 and A5 res 14, with zero Column Not Found popups/errors.
 4. heavydb ST_XMin_Bounds errors on computed geo are a SEPARATE issue:
    geo scalar functions only operate on physical column arrays, never
    expressions. Correctness fix committed on smoke host tree (5cb5b843cc,
@@ -260,7 +267,10 @@ Root cause chain established empirically:
    Build: ~/build-dggs-runtime-fix.sh pattern (docker deps image,
    incremental ~4min for single-file changes). DGGS commits live ONLY in
    that host tree — push them somewhere durable.
-5. apply_dggs_slider.sh `_LYR` payload still has STRING hoverSelectedColumns
-   — same bug as (1), hits on system switch. Must be updated to measure
-   objects with the per-system table name when implementing the render-
-   projection fix.
+5. RULE: `apply_dggs_slider.sh` must emit measure-shaped hover objects for
+   the TARGET system table on every system switch. Build `_HSC` from the
+   hover column list with `table:_TBL` and use it both in
+   `_LYR.hoverSelectedColumns` and the top-level `UPDATE_CHART` payload;
+   bare strings are the silent hit-test killer in (1). Remote script fixed
+   for the fs26 chain (backup `apply_dggs_slider.sh.bak-fs26-pre`) and
+   synced back to Utilities.Geospatial.App; post-switch hover validated live.

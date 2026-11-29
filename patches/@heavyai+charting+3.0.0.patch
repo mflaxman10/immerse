@@ -223,7 +223,7 @@ index 0c8c4aa..f28e623 100644
    }
  
 diff --git a/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js b/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
-index 350d4df..0378d08 100644
+index 350d4df..0e1e2a6 100644
 --- a/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
 +++ b/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
 @@ -168,6 +168,14 @@ export default function rasterLayerPolyMixin(_layer) {
@@ -241,7 +241,55 @@ index 350d4df..0378d08 100644
      const transforms = []
  
      if (isJoin) {
-@@ -407,10 +415,21 @@ export default function rasterLayerPolyMixin(_layer) {
+@@ -372,6 +380,47 @@ export default function rasterLayerPolyMixin(_layer) {
+         })
+       }
+ 
++      if (/_dyn$/.test(geoTable || "")) {
++        const semanticAliases = new Set([
++          geocol,
++          "color",
++          "color_attr",
++          "key0",
++          "rowid",
++          "x",
++          "y",
++          "size",
++          "strokeColor",
++          "strokeWidth",
++          "orientation"
++        ])
++        const projectedPopupColumns = new Set()
++        ;(_layer.popupColumns() || []).forEach(popupColumn => {
++          if (typeof popupColumn !== "string") {
++            return
++          }
++          const match = popupColumn
++            .trim()
++            .match(/^(?:([A-Za-z_][\w$]*)\.)?([A-Za-z_][\w$]*)$/)
++          if (!match || (match[1] && match[1] !== geoTable)) {
++            return
++          }
++          const column = match[2]
++          if (
++            semanticAliases.has(column) ||
++            projectedPopupColumns.has(column)
++          ) {
++            return
++          }
++          projectedPopupColumns.add(column)
++          transforms.push({
++            type: "project",
++            expr: `${geoTable}.${column}`,
++            as: column
++          })
++        })
++      }
++
+       if (layerFilter.length && !isDataExport) {
+         transforms.push({
+           type: "project",
+@@ -407,10 +456,21 @@ export default function rasterLayerPolyMixin(_layer) {
          })
        }
        if (typeof filter === "string") {
@@ -267,7 +315,7 @@ index 350d4df..0378d08 100644
        }
  
        if (typeof globalFilter === "string" && globalFilter.length) {
-@@ -815,6 +834,16 @@ export default function rasterLayerPolyMixin(_layer) {
+@@ -815,6 +875,16 @@ export default function rasterLayerPolyMixin(_layer) {
      if (isContourType(state)) {
        validateContourState(state)
        bboxFilter = getContourBoundingBox(data, mapBounds)

@@ -3,9 +3,32 @@
 Read AGENTS.md first — it has the full architecture, deploy pipeline, and
 the rollover root-cause analysis. This file is the ordered work list.
 
+## Completion status — fs26 validated (2026-11-29)
+
+All primary rollover items are complete:
+
+- `_dyn` popup columns are projected into render SQL; regression suite is
+  12/12 in `dggs-bbox-emission.unit.test.js`.
+- maraathi is serving bundle
+  `8d974e878ae0f82718e040ec37605c4ae44221e7` with cache token `?v=fs26`.
+- Live Playwright validation on dashboard 675/chart 1 produced real popup
+  values with zero `Column Not Found` results: H3 res 5 (`n_bld` thousands),
+  H3 res 11 (`n_bld` single digits), post-switch S2 res 15, and post-switch
+  A5 res 14. No relevant console/page errors (only expected pre-auth 401).
+- The H3→S2→A5 slider patch now emits per-system measure-shaped
+  hoverSelectedColumns; the fixed script was synced back to
+  `Utilities.Geospatial.App/scripts/ops/firescore_api/apply_dggs_slider.sh`.
+- heavydb prod survived validation. `ST_XMin_Bounds` errors still appear in
+  the prod log in small bursts; they are the previously documented separate
+  computed-geometry bounds issue (prod is c7f32820e5 and does not include
+  neutral follow-up 5cb5b843cc). They did not break rendering or hit-testing
+  in the validated path.
+- DGGS source lineage is now durable: fork branch
+  `mflaxman10/mapd-core:feat/rf-knife-edge-diffraction` is at `5cb5b843cc`.
+
 ## Live state right now
 
-- **maraathi prod frontend: `?v=fs25`, healthy.** Slider wiring fixed and
+- **maraathi prod frontend: `?v=fs26`, healthy and rollover-validated.** Slider wiring fixed and
   wire-proven (render SQL tracks res 5→11; post-switch s2 state correct).
   System switching H3↔S2↔A5 works; Apply flow works; dropdown correctly
   hides Square/Hexagon.

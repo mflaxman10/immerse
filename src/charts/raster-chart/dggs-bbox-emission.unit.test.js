@@ -39,7 +39,7 @@ function polyLayerState(geoTable) {
     encoding: {
       color: {
         type: "quantitative",
-        aggregate: "AVG(mean_flame_ft)",
+        field: "mean_flame_ft",
         domain: [0, 100],
         range: ["black", "blue"]
       },
@@ -242,5 +242,79 @@ describe("dynamic DGGS choropleth render SQL composition", () => {
     const vega = layer._genVega(mockChart(), "polys")
     const sql = vega && vega.data && vega.data[0] ? vega.data[0].sql || "" : ""
     expect(sql).toMatch(/rowid/i)
+  })
+
+  test("_dyn layer projects popup columns into render SQL for hit-test cache", () => {
+    const layer = rasterLayer("polys")
+    layer.setState(polyLayerState("glendale_bld_h3_dyn"))
+    layer.crossfilter({
+      getId: () => 1,
+      getFilter: () => [],
+      getGlobalFilterString: () => ""
+    })
+    layer.popupColumns([
+      "res",
+      "n_bld",
+      "mean_flame_ft",
+      "max_flame_ft",
+      "n_extreme"
+    ])
+    const vega = layer._genVega(mockChart(), "polys")
+    const sql = vega && vega.data && vega.data[0] ? vega.data[0].sql || "" : ""
+    ;[
+      "res",
+      "n_bld",
+      "mean_flame_ft",
+      "max_flame_ft",
+      "n_extreme"
+    ].forEach(col => {
+      expect(sql).toContain(`glendale_bld_h3_dyn.${col} AS ${col}`)
+    })
+    expect(sql).toContain("mean_flame_ft AS color")
+  })
+
+  test("_dyn popup projections dedupe and skip non-column or semantic entries", () => {
+    const layer = rasterLayer("polys")
+    layer.setState(polyLayerState("glendale_bld_h3_dyn"))
+    layer.crossfilter({
+      getId: () => 1,
+      getFilter: () => [],
+      getGlobalFilterString: () => ""
+    })
+    layer.popupColumns([
+      "res",
+      "res",
+      "glendale_bld_h3_dyn.n_bld",
+      "other_table.max_flame_ft",
+      "color",
+      "color_attr",
+      "geom",
+      "rowid",
+      "friendly label",
+      "AVG(mean_flame_ft)"
+    ])
+    const vega = layer._genVega(mockChart(), "polys")
+    const sql = vega && vega.data && vega.data[0] ? vega.data[0].sql || "" : ""
+    expect((sql.match(/glendale_bld_h3_dyn\.res AS res/g) || []).length).toBe(1)
+    expect((sql.match(/glendale_bld_h3_dyn\.n_bld AS n_bld/g) || []).length).toBe(1)
+    expect((sql.match(/glendale_bld_h3_dyn\.geom AS geom/g) || []).length).toBe(1)
+    expect(sql).not.toContain("other_table.max_flame_ft")
+    expect(sql).not.toContain("friendly label")
+    expect(sql).not.toContain("AVG(mean_flame_ft) AS AVG")
+  })
+
+  test("physical layer does not gain extra popup projections", () => {
+    const layer = rasterLayer("polys")
+    layer.setState(polyLayerState("glendale_bld_h3_geo"))
+    layer.crossfilter({
+      getId: () => 1,
+      getFilter: () => [],
+      getGlobalFilterString: () => ""
+    })
+    layer.popupColumns(["res", "n_bld"])
+    const vega = layer._genVega(mockChart(), "polys")
+    const sql = vega && vega.data && vega.data[0] ? vega.data[0].sql || "" : ""
+    expect(sql).not.toContain("glendale_bld_h3_geo.res AS res")
+    expect(sql).not.toContain("glendale_bld_h3_geo.n_bld AS n_bld")
   })
 })
