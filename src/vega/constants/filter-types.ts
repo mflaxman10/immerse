@@ -986,6 +986,11 @@ export const buildFilterSql = (
 
       case FILTER_TYPE_BOUNDING_BOX: {
         if (isBoundingBoxGeoFilter(filter)) {
+          // dynamic DGGS views expose computed geometry — bbox bounds
+          // functions cannot bind it; skip the spatial filter entirely
+          if (/_dyn$/.test(filter.dataSource || "")) {
+            return ""
+          }
           const dataExpression = buildDataExpression(
             filter.dataSource,
             filter.geoExpression

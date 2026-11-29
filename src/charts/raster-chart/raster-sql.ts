@@ -143,7 +143,14 @@ export function getTransforms(
     // the same way we include bbox for BE Choropleth in heavyai-charting.
     // Choropleth has poly selection filter, so if we have both the selection filter and bbox in omnifilters,
     // we will get the two filters connected with AND in WHERE clause which we should avoid in order to receive grayed out polygon
-    const bboxFilter = `ST_XMax(${encoding.geocol}) >= ${mapZoomCenter.bounds.lonMin} AND ST_XMin(${encoding.geocol}) <= ${mapZoomCenter.bounds.lonMax} AND ST_YMax(${encoding.geocol}) >= ${mapZoomCenter.bounds.latMin} AND ST_YMin(${encoding.geocol}) <= ${mapZoomCenter.bounds.latMax}`
+    // Dynamic DGGS union views (dataSource ending `_dyn`) expose geom as a
+    // post-aggregation computed expression — bbox bounds functions cannot
+    // bind it after view expansion, so omit the viewport clip (harmless at
+    // aggregate cardinalities).
+    const isDynamicDggs = /_dyn$/.test(dataSource || "")
+    const bboxFilter = isDynamicDggs
+      ? ""
+      : `ST_XMax(${encoding.geocol}) >= ${mapZoomCenter.bounds.lonMin} AND ST_XMin(${encoding.geocol}) <= ${mapZoomCenter.bounds.lonMax} AND ST_YMax(${encoding.geocol}) >= ${mapZoomCenter.bounds.latMin} AND ST_YMin(${encoding.geocol}) <= ${mapZoomCenter.bounds.latMax}`
 
     return currentLayer(dcFlag, layerId).getTransforms({
       bboxFilter,
