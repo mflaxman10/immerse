@@ -33,6 +33,14 @@ const webpackResolve: ResolveOptions = {
   // modules: [resolve(__dirname, 'src'), '..', 'node_modules'],
   modules: [resolve(__dirname, "src"), "node_modules"],
   alias: {
+    // react-transition-group v1 API shim for dead deps (react-selectize)
+    "react-transition-group/CSSTransitionGroup": resolve(
+      __dirname,
+      "src",
+      "utils",
+      "react18-compat",
+      "css-transition-group-shim.js"
+    ),
     base: resolve(__dirname, "src", "styles", "base"),
     themes: resolve(__dirname, "src", "styles", "themes"),
     vendor: resolve(__dirname, "src", "styles", "vendor"),

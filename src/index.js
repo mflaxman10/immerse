@@ -3,18 +3,17 @@
 
 import "styles"
 import React from "react"
-import ReactDOM from "react-dom"
+import { createRoot } from "react-dom/client"
 import AppRoot from "./containers/application-root"
 import "./startup"
 
 const target = document.getElementById("root")
 
-ReactDOM.render(
+createRoot(target).render(
   <AppRoot
     {...{
       debug: true,
       debugExternal: false
     }}
-  />,
-  target
+  />
 )

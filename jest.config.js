@@ -8,6 +8,8 @@ const baseConfig = {
     "\\.css$": "identity-obj-proxy",
     "\\.sass$": "identity-obj-proxy",
     "\\.scss$": "identity-obj-proxy",
+    "^react-transition-group/CSSTransitionGroup$":
+      "<rootDir>/src/utils/react18-compat/css-transition-group-shim.js",
     "^actions/(.*)$": "<rootDir>/src/actions/$1",
     "^constants/(.*)$": "<rootDir>/src/constants/$1",
     "^services/(.*)$": "<rootDir>/src/services/$1",
