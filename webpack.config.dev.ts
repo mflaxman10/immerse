@@ -141,6 +141,19 @@ export const devConfig = merge<Configuration>(
 
     devtool,
 
+    resolve: {
+      alias: {
+        // Dev-server parity with the maraathi deployment, where
+        // apply_maplibre.sh rewrites the bundle onto maplibre at deploy time.
+        // Stock mapbox-gl demands an access token even for custom styles and
+        // the map then half-initializes, cascading into null-map render
+        // crashes — aliasing to the API-compatible OSS fork reproduces the
+        // production behavior in dev. Prod builds stay on mapbox-gl because
+        // the deploy-time patch owns that rewrite.
+        "mapbox-gl$": require.resolve("maplibre-gl")
+      }
+    },
+
     // Webpack 5 only invalidates module cache if package version changes; we
     // need to exclude heavyai path to pick up symlinked module changes
     snapshot: {
