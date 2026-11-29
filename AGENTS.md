@@ -29,6 +29,14 @@
   packed RGBA `(r<<24)|(g<<16)|(b<<8)|a` (`unpackRGBAColor` in
   colorConvertSubroutines.glsl; `ColorRenderProperty::isColorPacked` in
   heavydb QueryRenderer/Marks/RenderProperty.cpp).
+- Auto-synthesis (fsRgbFallback port): `synthesizeRgbColorSpec` in
+  rastermap.ts — when the color measure is UNBOUND and the datasource
+  metadata carries `packed_rgba`, the sagas (createRastermapLayer +
+  handleUpdateRastermapSettings) synthesize a color:{type:rgb/rgba,bands}
+  spec, so unbound-color charts render truecolor with zero spec editing.
+  Column names come from state.dashboard.dataSources[table].columnMetadata
+  (array of {column,label,table,...}). Dashboard 1336 chart 2 lives in this
+  state deliberately — it is the regression canary for the fallback.
 - Emit side: `src/charts/raster-chart/rastermap.ts` — a chart color spec of
   type `"rgb"`/`"rgba"` with a `bands` mapping emits
   `{field: "packed_rgba", scale: null}`. The explicit `scale: null` is load-
