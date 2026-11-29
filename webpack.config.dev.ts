@@ -117,6 +117,14 @@ const devServerOptions: DevConfig = {
         path.join(__dirname, `/src/charts/geojson/${req.params.json}`)
       )
     )
+    // Dev-server parity with maraathi's apply_maplibre.sh: the production
+    // patch serves self-hosted token-free basemap styles at /styles/*.json
+    // and rewrites mapbox:// style URIs onto them (the matching rewrite on
+    // our side is in src/constants/charts.js). The JSONs are copied verbatim
+    // from the server's maplibre_assets into dev-assets/styles/.
+    app.get("/styles/:json", (req, res) =>
+      res.sendFile(path.join(__dirname, `/dev-assets/styles/${req.params.json}`))
+    )
     app.get("/app-config.js", (_, res) =>
       res.sendFile(path.join(__dirname, "/src/app-config.js"))
     )

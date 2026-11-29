@@ -6,6 +6,7 @@ import { bindActionCreators } from "redux"
 import { isEqual as deepEqual } from "lodash"
 
 import { fetchRasterData } from "vega/actions/raster-action-creators"
+import { devRewriteBasemapUri } from "constants/charts"
 import { updateChart } from "actions/update-chart-action-creator"
 import RasterChartComponent from "./raster-chart-component"
 import {
@@ -56,7 +57,7 @@ export function mapStateToProps({ charts, omnifilters }, { id }) {
     querySpec,
     dataBounds,
     layerBBOXfilters,
-    basemap: "mapbox://styles/mapbox/dark-v9"
+    basemap: devRewriteBasemapUri("mapbox://styles/mapbox/dark-v9")
   }
 }
 

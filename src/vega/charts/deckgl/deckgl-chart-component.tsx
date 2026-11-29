@@ -14,7 +14,7 @@ import DataEventTarget, {
   LayerEvent
 } from "./data-event-target"
 import { PopupInfo, PopupSetter, buildLayer, updateLayerData } from "./layers"
-import { OFFLINE_BASEMAP } from "constants/charts"
+import { OFFLINE_BASEMAP, devRewriteBasemapUri } from "constants/charts"
 import { DeckGLLayerVisualSpec } from "./visual-spec"
 import { autoFormat } from "services/vega"
 import { resolveBasemapValue } from "charts/raster-chart/basemap"
@@ -228,7 +228,7 @@ const DeckGLChartComponent: FC<Props> = ({
     terrainDisplayMode === TerrainDisplayMode.NONE
       ? basemap
       : terrainDisplayMode === TerrainDisplayMode.SATELLITE
-      ? "mapbox://styles/mapbox/satellite-v9"
+      ? devRewriteBasemapUri("mapbox://styles/mapbox/satellite-v9")
       : resolveBasemapValue(OFFLINE_BASEMAP[0].value)
   return (
     <div>

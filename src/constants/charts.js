@@ -106,6 +106,38 @@ export const OFFLINE_BASEMAP = [
   }
 ]
 
+// Dev-server parity with maraathi's apply_maplibre.sh step 3: the deploy-time
+// patch rewrites mapbox://styles/mapbox/* URIs in the production bundle onto
+// self-hosted token-free styles served at /styles/*.json. Reproduce that
+// rewrite in development so dev exercises the same basemap resolution
+// production does — stock mapbox:// URIs demand an access token neither
+// environment provides. The mapping must stay in sync with style_target()
+// in apply_maplibre.sh; the JSONs live in dev-assets/styles/ and are served
+// by the dev-server middleware. Production and test builds keep the pristine
+// literals (the server patch needs them, tests assert on them).
+export const devRewriteBasemapUri = (value) => {
+  if (process.env.NODE_ENV !== "development" || typeof value !== "string") {
+    return value
+  }
+  const m = /^mapbox:\/\/styles\/mapbox\/([A-Za-z0-9_-]+)$/.exec(value)
+  if (!m) {
+    return value
+  }
+  const n = m[1].toLowerCase()
+  if (n.includes("satellite")) {
+    return "/styles/satellite.json"
+  }
+  if (n.includes("dark") || n.startsWith("cj")) {
+    return "/styles/dark.json"
+  }
+  if (n.includes("light") || n.includes("basic") || n.includes("bright")) {
+    return "/styles/light.json"
+  }
+  return "/styles/streets.json"
+}
+
+const rewriteDevBasemap = (opt) => ({ ...opt, value: devRewriteBasemapUri(opt.value) })
+
 // default basemap options from mapbox
 // custom basemap styles may be added via servers.json
 export const BASEMAP_OPTIONS = [
@@ -134,7 +166,7 @@ export const BASEMAP_OPTIONS = [
   },
   OFFLINE_BASEMAP[0],
   { label: CURRENT_IMMERSE_THEME_STRING, value: "current" }
-]
+].map(rewriteDevBasemap)
 
 export const BASEMAP_OPTIONS_3D = [
   { label: "Satellite 3D", value: "3d_satellite" },

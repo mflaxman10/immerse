@@ -12,7 +12,8 @@ import {
   MINIMALIST_BASEMAP_STYLE,
   MINIMALIST_BASEMAP_STYLE_DARK,
   MINIMALIST_BASEMAP_VALUE,
-  MINIMALIST_THEME_LABEL
+  MINIMALIST_THEME_LABEL,
+  devRewriteBasemapUri
 } from "constants/charts"
 import { currentTheme } from "utils/dark-mode-switcher"
 import { Basemap, ChartState } from "reducers/charts/charts-reducer-types"
@@ -310,6 +311,9 @@ export function getDefaultBasemap(): Basemap {
 // in deployments that rewrite mapbox:// URIs onto self-hosted MapLibre
 // styles, so this curated list stays honest there instead of offering
 // five labels for the same map.
+// The literals go through devRewriteBasemapUri for the same reason
+// BASEMAP_OPTIONS does: curation matching must compare consistently with
+// whatever the options carry in each environment.
 const RASTERMAP_BASEMAP_VALUES = [
   MINIMALIST_BASEMAP_VALUE,
   "mapbox://styles/mapbox/satellite-v9",
@@ -317,7 +321,7 @@ const RASTERMAP_BASEMAP_VALUES = [
   "mapbox://styles/mapbox/light-v9",
   "mapbox://styles/mapbox/dark-v9",
   "current"
-]
+].map((value) => devRewriteBasemapUri(value))
 
 export function getAvailableBasemapsForChart(chart?: ChartState): Basemap[] {
   if (chart?.type === "rastermap") {
