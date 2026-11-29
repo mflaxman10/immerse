@@ -129,4 +129,41 @@ describe("dynamic DGGS bbox crossfilter emission", () => {
     const built = buildFilterSql([filter], "glendale_bld_h3_geo")
     expect(built.join(" ")).toMatch(/ST_XMax/)
   })
+
+  test("production shape: AND[empty-multisource, dyn-bbox, res] has no dangling AND", () => {
+    // captured from dashboard 675 render SQL 2026-11-29:
+    // WHERE ( AND 77=77 AND "res" = 9) — the leading empty fragment is a
+    // multisource clause whose children all drop out for the _dyn datasource
+    const {
+      FILTER_TYPE_MULTISOURCE
+    } = require("vega/constants/filter-type-constants")
+    const multisourceEmpty = {
+      filterType: FILTER_TYPE_MULTISOURCE,
+      filtersByDataSource: {
+        some_other_table: {
+          filterType: FILTER_TYPE_SIMPLE,
+          dataSource: "some_other_table",
+          dataExpression: "foo",
+          dataType: "FLOAT",
+          operator: "=",
+          value: 1
+        }
+      }
+    }
+    const filter = {
+      filterType: FILTER_TYPE_AND,
+      filters: [
+        multisourceEmpty,
+        bboxGeoFilter("glendale_bld_h3_dyn"),
+        resFilter("glendale_bld_h3_dyn")
+      ]
+    }
+    const built = buildFilterSql([filter], "glendale_bld_h3_dyn")
+    built.forEach(sql => {
+      expect(sql).not.toMatch(/\(\s*AND/i)
+      expect(sql).not.toMatch(/AND\s*\)/i)
+      expect(sql).not.toMatch(/AND\s+AND/i)
+    })
+    expect(built.join(" ")).toMatch(/res\s*=/)
+  })
 })

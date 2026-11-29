@@ -844,7 +844,9 @@ export const buildFilterSql = (
 
       case FILTER_TYPE_MULTISOURCE: {
         const dataSourceTables = getTablesForDataSource(dataSource)
-        const filterSql = buildFilterSql(
+        // drop empty fragments before joining — child filters that collapse
+        // to nothing (e.g. skipped bbox clauses) must not leave dangling ANDs
+        const fragments = buildFilterSql(
           Object.values(filter.filtersByDataSource).filter((f) => {
             const filterDataSources = getDataSourcesForFilter(f)
             const filterTables = getTablesForFilter(f)
@@ -860,21 +862,30 @@ export const buildFilterSql = (
           }),
           dataSource,
           layerId
-        ).join(" AND ")
+        ).filter((s) => s !== "")
+        const filterSql = fragments.join(" AND ")
         // If we ended up with a filter wrap it in parens, otherwise no filter
         return filterSql.length ? `(${filterSql})` : ""
       }
 
       case FILTER_TYPE_AND:
-      case FILTER_TYPE_OR:
+      case FILTER_TYPE_OR: {
         // there's a race condition - if you pop open a chart with a big or filter and open the panel
         // before the charts are loaded, it'll crash because the subfilters of the OR won't be loaded
         // yet. I don't know why. But for now, just ignore them.
-        return `(${buildFilterSql(
+        // Empty child fragments (filters that collapse to nothing, e.g. a
+        // multisource clause with no matching datasource) are dropped before
+        // joining — joining them positionally leaves dangling AND/OR tokens
+        // the backend rejects as syntax errors.
+        const fragments = buildFilterSql(
           filter.filters.filter((f) => f.filterType !== undefined),
           dataSource,
           layerId
-        ).join(` ${filter.filterType} `)})`
+        ).filter((s) => s !== "")
+        return fragments.length
+          ? `(${fragments.join(` ${filter.filterType} `)})`
+          : ""
+      }
 
       case FILTER_TYPE_NOT:
       case FILTER_TYPE_UNLIKELY:
