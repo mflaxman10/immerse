@@ -46,7 +46,7 @@ module.exports = {
       ].filter(Boolean)
     },
     development: {
-      plugins: ["react-hot-loader/babel"]
+      plugins: [require.resolve("react-refresh/babel")]
     }
   },
   plugins: [

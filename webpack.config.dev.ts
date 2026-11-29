@@ -10,6 +10,7 @@ import MiniCssExtractPlugin from "mini-css-extract-plugin"
 import CircularDependencyPlugin from "circular-dependency-plugin"
 import { Configuration as DevConfig } from "webpack-dev-server"
 import Dotenv from "dotenv-webpack"
+import ReactRefreshWebpackPlugin from "@pmmmwh/react-refresh-webpack-plugin"
 
 import { commonConfig } from "./webpack.config.common"
 
@@ -68,7 +69,7 @@ const devtool = isDevEnv && !verboseMode ? "eval" : "source-map"
 
 const bundle = [
   ...(IS_DEV_SERVER ? ["./src/devserver-app-config-init.js"] : []),
-  ...["react-hot-loader/patch", "./src/index.js"]
+  ...["./src/index.js"]
 ]
 
 const devServerOptions: DevConfig = {
@@ -128,7 +129,6 @@ export const devConfig = merge<Configuration>(
   commonConfig,
   {
     // specify the root module for our application aka entry point
-    // the react-hot-loader/patch preceeds this bc react-hot-loader@beta.7
     entry: {
       polyfills: "./src/polyfills.js",
       bundle
@@ -264,13 +264,11 @@ export const devConfig = merge<Configuration>(
         filename: "[name].css",
         chunkFilename: "[id].css"
       }),
-      new Dotenv({ expand: true })
-    ],
-    resolve: {
-      alias: {
-        "react-dom": "@hot-loader/react-dom"
-      }
-    }
+      new Dotenv({ expand: true }),
+      // react-refresh HMR — replaces react-hot-loader (dead, blocks React 18).
+      // Requires the react-refresh/babel babel plugin in development.
+      ...(IS_DEV_SERVER ? [new ReactRefreshWebpackPlugin()] : [])
+    ]
   },
   custom
 ) // note that custom will override other settings
