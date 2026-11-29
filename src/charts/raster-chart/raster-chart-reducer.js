@@ -31,6 +31,72 @@ import { MEASURE_DEFAULT_COLORS, getColors } from "services/colors"
 import { getDefaultFormat } from "../../utils/formatter-helper"
 import { isEqual } from "lodash"
 import { CHART_TYPES } from "constants/chart-types"
+import { clampDggsResolution, getLayerDggs, normalizeLegacyDggs } from "./dggs"
+
+/**
+ * Apply a dggs-config updater to either the targeted layer (multilayer
+ * charts) or the chart itself (single-layer charts). Never touches
+ * dataSource, dimensions or omnifilters — dggs is pure layer settings state.
+ */
+const updateChartDggs = (chart, layerIndex, updater) => {
+  const layers = chart.layers
+  const isMultilayer = Array.isArray(layers) && layers.length > 1
+
+  if (isMultilayer) {
+    const targetIndex =
+      typeof layerIndex === "number"
+        ? layerIndex
+        : typeof chart.currentLayer === "number"
+        ? chart.currentLayer
+        : 0
+    if (!layers[targetIndex]) {
+      return chart
+    }
+    const current = getLayerDggs(chart, targetIndex)
+    const next = updater(current)
+    // When the targeted layer is the one currently being edited, its props
+    // are mirrored at chart top level (see setRasterLayerReducer) — mirror
+    // dggs as well so editing UI reflects the change immediately.
+    const mirrorToChart = chart.currentLayer === targetIndex
+    const chartUpdate = {}
+    if (mirrorToChart) {
+      if (next) {
+        chartUpdate.dggs = next
+      }
+    }
+    const updatedChart = {
+      ...chart,
+      ...chartUpdate,
+      layers: adjust(
+        (layer) => {
+          const updated = { ...layer }
+          if (next) {
+            updated.dggs = next
+          } else {
+            delete updated.dggs
+          }
+          return updated
+        },
+        targetIndex,
+        layers
+      )
+    }
+    if (mirrorToChart && !next) {
+      delete updatedChart.dggs
+    }
+    return updatedChart
+  }
+
+  const current = getLayerDggs(chart, null)
+  const next = updater(current)
+  const updated = { ...chart }
+  if (next) {
+    updated.dggs = next
+  } else {
+    delete updated.dggs
+  }
+  return updated
+}
 
 const mergeAtIndex = (index, updates, collection) =>
   over(lensIndex(index), mergeR(updates), collection)
@@ -863,6 +929,51 @@ export default {
           [field]: value
         }
       }
+    }
+  },
+  [ActionTypes.SET_DGGS_CONFIG](state, { chartId, config, layerIndex }) {
+    const chart = state[chartId]
+    if (!chart) {
+      return state
+    }
+    if (
+      config !== null &&
+      config !== undefined &&
+      !normalizeLegacyDggs(config)
+    ) {
+      // carries no usable dggs information at all — ignore rather than
+      // persisting a malformed config
+      return state
+    }
+    return {
+      ...state,
+      [chartId]: updateChartDggs(chart, layerIndex, () =>
+        config === null || config === undefined
+          ? null
+          : normalizeLegacyDggs(config)
+      )
+    }
+  },
+  [ActionTypes.SET_DGGS_RESOLUTION](
+    state,
+    { chartId, resolution, layerIndex }
+  ) {
+    const chart = state[chartId]
+    if (!chart) {
+      return state
+    }
+    return {
+      ...state,
+      [chartId]: updateChartDggs(chart, layerIndex, (current) => {
+        if (!current) {
+          // resolution only has meaning on top of an existing config
+          return current
+        }
+        return {
+          ...current,
+          resolution: clampDggsResolution(current.system, resolution)
+        }
+      })
     }
   },
   [ActionTypes.ADD_CROSS_SECTION_LINE_SELECTION]: produce(

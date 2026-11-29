@@ -24,6 +24,12 @@ import { validateSixDigitHex } from "vega/components/SingleColorPicker/utils"
 import { PaletteMappingSelector } from "components/shared-settings/palette-mapping/palette-mapping-selector"
 import { useSharedSettingsEnabled } from "hooks/useSharedSettingsEnabled"
 import { updateHideOther } from "actions/charts-color-action-creators"
+import CustomSelector from "components/custom-selector/custom-selector"
+import {
+  DGGS_SYSTEMS,
+  getDggsResolutionRange,
+  getLayerDggs
+} from "charts/raster-chart/dggs"
 
 ChoroplethDisplaySettings.propTypes = {
   chart: chartShape.isRequired,
@@ -90,6 +96,37 @@ export function ChoroplethDisplaySettings(props) {
           step={1}
         />
       </div>
+      <div className="chart-editor-section dggs-system">
+        <div className="chart-editor-label">{"DGGS System"}</div>
+        <div className="chart-settings-row">
+          <CustomSelector
+            className="dggs-system-dropdown"
+            currentValue={props.dggsConfig ? props.dggsConfig.system : "off"}
+            onChange={props.onValueChangeWithDggsSystem}
+            options={[
+              { label: "Off", value: "off" },
+              ...DGGS_SYSTEMS.map((system) => ({
+                label: system.toUpperCase(),
+                value: system
+              }))
+            ]}
+          />
+        </div>
+      </div>
+      {props.dggsConfig && (
+        <div className="chart-editor-section dggs-resolution">
+          <div className="chart-editor-label">{"DGGS Resolution"}</div>
+          <CustomSlider
+            key={`dggs-resolution-${props.dggsConfig.system}`}
+            defaultValue={props.dggsConfig.resolution}
+            testid={"dggs-resolution"}
+            max={getDggsResolutionRange(props.dggsConfig.system).max}
+            min={getDggsResolutionRange(props.dggsConfig.system).min}
+            onValueChange={props.onValueChangeWithDggsResolution}
+            step={1}
+          />
+        </div>
+      )}
       <div className="chart-editor-section">
         <div className="chart-editor-label">{"Geo Join"}</div>
         <ChartSettingsGeoJsonDropdown chartId={props.id} />
@@ -191,7 +228,8 @@ function mapStateToProps(state, props) {
     borderColorPalette,
     mappings,
     colorMeasure,
-    fullColorHashing
+    fullColorHashing,
+    dggsConfig: getLayerDggs(chart, null)
   }
 }
 
@@ -230,6 +268,23 @@ function mapDispatchToProps(dispatch, props) {
           popupEnabled
         })
       )
+    },
+    onValueChangeWithDggsSystem(system) {
+      if (system === "off") {
+        dispatch(RasterChartActions.setDggsConfig(props.chartId, null))
+      } else {
+        const { min } = getDggsResolutionRange(system)
+        dispatch(
+          RasterChartActions.setDggsConfig(props.chartId, {
+            system,
+            mode: "dynamic",
+            resolution: min
+          })
+        )
+      }
+    },
+    onValueChangeWithDggsResolution(resolution) {
+      dispatch(RasterChartActions.setDggsResolution(props.chartId, resolution))
     },
     onValueChangeWithFullColorHashing(event) {
       const fullColorHashing = event.target.checked

@@ -463,4 +463,56 @@ describe("Geoheat Reducers", () => {
       })
     })
   })
+
+  describe("saveCurrentLayerReducer dggs persistence", () => {
+    const reducer = reducers.SAVE_CURRENT_RASTER_LAYER
+    it("should copy chart-level dggs config onto the saved layer", () => {
+      const dggs = {
+        version: 1,
+        system: "h3",
+        mode: "dynamic",
+        resolution: 8
+      }
+      const result = reducer(
+        {
+          1: {
+            dataSource: "flights",
+            type: "backendChoropleth",
+            hoverSelectedColumns: [],
+            dimensions: [],
+            measures: [],
+            currentLayer: 0,
+            color: { val: [] },
+            geoJoin: {},
+            dggs,
+            layers: []
+          }
+        },
+        RasterActions.saveCurrentRasterLayer("1", 0)
+      )
+      expect(result["1"].layers[0].dggs).toStrictEqual(dggs)
+      // deep copy, not a shared reference
+      expect(result["1"].layers[0].dggs).not.toBe(dggs)
+    })
+
+    it("should not add a dggs key when the chart has none", () => {
+      const result = reducer(
+        {
+          1: {
+            dataSource: "flights",
+            type: "pointmap",
+            hoverSelectedColumns: [],
+            dimensions: [],
+            measures: [],
+            currentLayer: 0,
+            color: { val: [] },
+            geoJoin: {},
+            layers: []
+          }
+        },
+        RasterActions.saveCurrentRasterLayer("1", 0)
+      )
+      expect("dggs" in result["1"].layers[0]).toBe(false)
+    })
+  })
 })

@@ -173,6 +173,9 @@ function saveCurrentRasterLayerReducer(state, { chartId, layerId }) {
     rasterShowOther: chart.rasterShowOther,
     active: chart.active,
     fullColorHashing: chart?.fullColorHashing,
+    // DGGS config travels with the layer like the other layer settings so
+    // per-layer persistence survives save/set layer round-trips
+    ...(chart.dggs ? { dggs: cloneDeep(chart.dggs) } : {}),
     ...opacity
   }
   const currentLayer = copyChartSettings(baseLayer, chart)

@@ -113,4 +113,5 @@ export interface LayerState {
   borderColor?: string
   hasBorderColorFromFill?: boolean
   labelText?: string
+  dggs?: import("./dggs").DggsConfig
 }

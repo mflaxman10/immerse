@@ -518,4 +518,157 @@ describe("RasterChart Reducer", () => {
       expect(column).toEqual("dest")
     })
   })
+
+  describe("SET_DGGS_CONFIG", () => {
+    const reducer = reducers[actions.SET_DGGS_CONFIG]
+
+    it("should set a normalized dggs config on a single-layer chart", () => {
+      const state = reducer(
+        { 1: { type: "backendChoropleth", dataSource: "tweets" } },
+        actions.setDggsConfig("1", { system: "h3", resolution: 8 })
+      )
+      expect(state["1"].dggs).toStrictEqual({
+        version: 1,
+        system: "h3",
+        mode: "dynamic",
+        resolution: 8
+      })
+    })
+
+    it("should not rewrite dataSource or touch filters", () => {
+      const before = {
+        type: "backendChoropleth",
+        dataSource: "tweets",
+        dimensions: [{ value: "geom" }]
+      }
+      const state = reducer(
+        { 1: before },
+        actions.setDggsConfig("1", { system: "s2", resolution: 10 })
+      )
+      expect(state["1"].dataSource).toBe("tweets")
+      expect(state["1"].dimensions).toBe(before.dimensions)
+    })
+
+    it("should clear dggs config when passed null", () => {
+      const state = reducer(
+        {
+          1: {
+            type: "backendChoropleth",
+            dggs: { version: 1, system: "h3", mode: "dynamic", resolution: 5 }
+          }
+        },
+        actions.setDggsConfig("1", null)
+      )
+      expect(state["1"].dggs).toBeUndefined()
+      expect("dggs" in state["1"]).toBe(false)
+    })
+
+    it("should ignore configs with no usable system", () => {
+      const chart = { type: "backendChoropleth" }
+      const state = reducer(
+        { 1: chart },
+        actions.setDggsConfig("1", { resolution: 5 })
+      )
+      expect(state["1"]).toBe(chart)
+    })
+
+    it("should write to the targeted layer on multilayer charts", () => {
+      const state = reducer(
+        {
+          1: {
+            currentLayer: "master",
+            layers: [
+              { type: "backendChoropleth" },
+              { type: "pointmap" }
+            ]
+          }
+        },
+        actions.setDggsConfig("1", { system: "a5", resolution: 3 }, 1)
+      )
+      expect(state["1"].layers[1].dggs).toStrictEqual({
+        version: 1,
+        system: "a5",
+        mode: "dynamic",
+        resolution: 3
+      })
+      expect(state["1"].layers[0].dggs).toBeUndefined()
+      expect(state["1"].dggs).toBeUndefined()
+    })
+
+    it("should target the current editing layer by default on multilayer charts", () => {
+      const state = reducer(
+        {
+          1: {
+            currentLayer: 0,
+            layers: [
+              { type: "backendChoropleth" },
+              { type: "pointmap" }
+            ]
+          }
+        },
+        actions.setDggsConfig("1", { system: "h3", resolution: 2 })
+      )
+      expect(state["1"].layers[0].dggs).toMatchObject({ system: "h3" })
+      expect(state["1"].layers[1].dggs).toBeUndefined()
+    })
+  })
+
+  describe("SET_DGGS_RESOLUTION", () => {
+    const reducer = reducers[actions.SET_DGGS_RESOLUTION]
+
+    it("should update resolution of an existing chart-level config", () => {
+      const state = reducer(
+        {
+          1: {
+            dggs: { version: 1, system: "h3", mode: "dynamic", resolution: 5 }
+          }
+        },
+        actions.setDggsResolution("1", 9)
+      )
+      expect(state["1"].dggs.resolution).toBe(9)
+      expect(state["1"].dggs.system).toBe("h3")
+    })
+
+    it("should clamp resolution to the system range", () => {
+      const state = reducer(
+        {
+          1: {
+            dggs: { version: 1, system: "h3", mode: "dynamic", resolution: 5 }
+          }
+        },
+        actions.setDggsResolution("1", 99)
+      )
+      expect(state["1"].dggs.resolution).toBe(15)
+    })
+
+    it("should update the targeted layer on multilayer charts", () => {
+      const state = reducer(
+        {
+          1: {
+            currentLayer: "master",
+            layers: [
+              {
+                type: "backendChoropleth",
+                dggs: {
+                  version: 1,
+                  system: "s2",
+                  mode: "dynamic",
+                  resolution: 4
+                }
+              },
+              { type: "pointmap" }
+            ]
+          }
+        },
+        actions.setDggsResolution("1", 20, 0)
+      )
+      expect(state["1"].layers[0].dggs.resolution).toBe(20)
+    })
+
+    it("should be a no-op when no dggs config exists", () => {
+      const chart = { type: "backendChoropleth" }
+      const state = reducer({ 1: chart }, actions.setDggsResolution("1", 7))
+      expect(state["1"].dggs).toBeUndefined()
+    })
+  })
 })

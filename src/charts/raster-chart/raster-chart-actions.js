@@ -107,6 +107,38 @@ export const CONTOUR_INTERVALS_CHANGED = "CONTOUR_INTERVALS_CHANGED"
 export const ADD_CROSS_SECTION_LINE_SELECTION =
   "ADD_CROSS_SECTION_LINE_SELECTION"
 
+export const SET_DGGS_CONFIG = "SET_DGGS_CONFIG"
+export const SET_DGGS_RESOLUTION = "SET_DGGS_RESOLUTION"
+
+/**
+ * Set (or clear, with `config: null`) the DGGS config for a chart or one of
+ * its layers. Multilayer charts write `layers[layerIndex].dggs` (defaulting
+ * to the current editing layer); single-layer charts write `chart.dggs`.
+ * The config is normalized/validated in the reducer — callers may pass
+ * legacy shapes.
+ */
+export function setDggsConfig(chartId, config, layerIndex = null) {
+  return {
+    type: SET_DGGS_CONFIG,
+    chartId,
+    config,
+    layerIndex
+  }
+}
+
+/**
+ * Update just the resolution of an existing DGGS config. The resolution is
+ * clamped to the full range of the configured system in the reducer.
+ */
+export function setDggsResolution(chartId, resolution, layerIndex = null) {
+  return {
+    type: SET_DGGS_RESOLUTION,
+    chartId,
+    resolution,
+    layerIndex
+  }
+}
+
 export const setLayerLabel = (chartId, currentLayerIndex, labelText) => ({
   type: SET_LAYER_LABEL,
   chartId,

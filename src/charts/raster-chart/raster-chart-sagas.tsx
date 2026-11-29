@@ -1849,10 +1849,55 @@ function* handlePaletteMappingUpdated({ id }) {
   }
 }
 
+/**
+ * DGGS config/resolution changes are structural: they alter the binning
+ * the vega spec is generated from, so the chart cannot be updated in place
+ * with a setState-style redraw. Follow the RESET_RASTER_CHART single-chart
+ * pattern — destroy the dc chart and recreate it from current redux state
+ * (handleCreateRasterChart re-reads state and itself calls
+ * handleDestroyRasterChart first). Conservative on purpose: no dataSource
+ * rewriting, no omnifilter creation, no partial layer patching.
+ */
+export function* handleDggsStructuralReset({ chartId }) {
+  try {
+    const chartSpec = yield select(selectChart(chartId))
+    if (!chartSpec || !isRasterChart(chartSpec.type)) {
+      return
+    }
+    // Only rebuild charts that were valid/rendered — invalid charts have no
+    // RasterChartComponent in the DOM and will pick up the dggs state when
+    // they are created normally.
+    const wasValid =
+      isLayerValid(chartSpec) ||
+      (chartSpec.layers || []).some((layer) => isLayerValid(layer))
+    if (!wasValid) {
+      return
+    }
+    const { id: dashboardId, selectedTabId: tabId } = yield select(
+      ({ dashboard }) => dashboard
+    )
+    yield* handleCreateRasterChart({
+      chartId,
+      chartSpec,
+      dashboardId,
+      tabId
+    })
+    const dc = Services.get("dc")
+    const chartGroup = yield call(chartTables, chartSpec)
+    yield call(dc.redrawAllAsync, chartGroup)
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.error(e)
+    yield put(AppActions.setAppError("CHART_RENDER_ERROR", e))
+  }
+}
+
 export default function* root(): Generator {
   yield all([
     takeEvery(ActionTypes.DESTROY_GEOHEAT, handleDestroyRasterChart),
     takeEvery(ActionTypes.CREATE_GEOHEAT_CHART, handleCreateRasterChart),
+    takeEvery(RasterActions.SET_DGGS_CONFIG, handleDggsStructuralReset),
+    takeEvery(RasterActions.SET_DGGS_RESOLUTION, handleDggsStructuralReset),
     takeEvery(ActionTypes.UPDATE_GEOHEAT_CHART, handleUpdateRasterChartSize),
     takeEvery(
       ActionTypes.SET_GEOHEAT_MARK_TYPE,
