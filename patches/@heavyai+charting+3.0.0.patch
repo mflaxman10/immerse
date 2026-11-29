@@ -223,10 +223,36 @@ index 0c8c4aa..f28e623 100644
    }
  
 diff --git a/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js b/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
-index 350d4df..f2ba041 100644
+index 350d4df..e0c7774 100644
 --- a/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
 +++ b/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
-@@ -815,6 +815,16 @@ export default function rasterLayerPolyMixin(_layer) {
+@@ -407,10 +407,21 @@ export default function rasterLayerPolyMixin(_layer) {
+         })
+       }
+       if (typeof filter === "string") {
+-        transforms.push({
+-          type: "filter",
+-          expr: filter !== "" ? `${bboxFilter} AND ${filter}` : bboxFilter
+-        })
++        // bboxFilter may be empty (e.g. dynamic DGGS `_dyn` geoTables skip
++        // viewport clipping) — prepending it unconditionally leaves a
++        // dangling `AND` the backend rejects as a syntax error.
++        const bboxAndFilter =
++          filter !== ""
++            ? bboxFilter
++              ? `${bboxFilter} AND ${filter}`
++              : filter
++            : bboxFilter
++        if (bboxAndFilter) {
++          transforms.push({
++            type: "filter",
++            expr: bboxAndFilter
++          })
++        }
+       }
+ 
+       if (typeof globalFilter === "string" && globalFilter.length) {
+@@ -815,6 +826,16 @@ export default function rasterLayerPolyMixin(_layer) {
      if (isContourType(state)) {
        validateContourState(state)
        bboxFilter = getContourBoundingBox(data, mapBounds)

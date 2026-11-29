@@ -167,3 +167,46 @@ describe("dynamic DGGS bbox crossfilter emission", () => {
     expect(built.join(" ")).toMatch(/res\s*=/)
   })
 })
+
+
+describe("dynamic DGGS choropleth render SQL composition", () => {
+  function genVegaWithFilters(geoTable, filterStrings, globalFilter) {
+    const layer = rasterLayer("polys")
+    layer.setState(polyLayerState(geoTable))
+    layer.crossfilter({
+      getId: () => 1,
+      getFilter: () => filterStrings,
+      getGlobalFilterString: () => globalFilter
+    })
+    const vega = layer._genVega(mockChart(), "polys")
+    return vega && vega.data && vega.data[0] ? vega.data[0].sql || "" : ""
+  }
+
+  test("_dyn empty bbox never leaves dangling AND before crossfilter fragments", () => {
+    // production failure captured 2026-11-29 in render_vega payload:
+    // WHERE ( AND 77=77 AND "res" = 9) AND ("res" = 9)
+    // charting's non-join path prepends `${bboxFilter} AND ${filter}`
+    // unconditionally — with the _dyn bbox skip, bboxFilter is "" and the
+    // leading empty operand is a syntax error
+    const sql = genVegaWithFilters(
+      "glendale_bld_h3_dyn",
+      ['77=77 AND "glendale_bld_h3_dyn"."res" = 9'],
+      '"glendale_bld_h3_dyn"."res" = 9'
+    )
+    expect(sql).not.toMatch(/\(\s*AND/i)
+    expect(sql).not.toMatch(/AND\s*\)/i)
+    expect(sql).not.toMatch(/AND\s+AND/i)
+    expect(sql).not.toMatch(/ST_XMax/)
+    expect(sql).toMatch(/77=77/)
+  })
+
+  test("physical table keeps bbox prefix in composed filter", () => {
+    const sql = genVegaWithFilters(
+      "glendale_bld_h3_geo",
+      ['"glendale_bld_h3_geo"."res" = 9'],
+      ""
+    )
+    expect(sql).toMatch(/ST_XMax/)
+    expect(sql).not.toMatch(/\(\s*AND/i)
+  })
+})
