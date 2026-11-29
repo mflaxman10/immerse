@@ -44,6 +44,76 @@ const CROSSFILTER_DIM_FRACTION = 0.15
 // projection and padding bins can carry alpha=0 (fully transparent).
 export const PACKED_RGBA_FIELD = "packed_rgba"
 
+// Band-column families recognized when synthesizing the bands mapping.
+// The fourth entry, when present, is treated as alpha.
+const BAND_FAMILIES = [
+  ["r", "g", "b", "a"],
+  ["band1", "band2", "band3", "band4"],
+  ["band_1_1", "band_1_2", "band_1_3", "band_1_4"]
+]
+
+/**
+ * Truecolor auto-synthesis: a rastermap whose color measure is unbound on a
+ * datasource carrying the packed_rgba column gets a color spec of
+ * type "rgb"/"rgba" with a best-effort bands mapping synthesized, so the
+ * layer takes the packed-RGBA render path with no manual spec editing.
+ *
+ * packed_rgba presence is the capability marker — it is the actual render
+ * payload, and tables lacking it cannot take the packed path regardless of
+ * what band columns they carry (they would render the default fill). Specs
+ * that already bind a color measure or already carry an rgb/rgba type pass
+ * through untouched. Pure function; the saga supplies column names from
+ * the datasource metadata.
+ */
+export const synthesizeRgbColorSpec = (spec, columnNames) => {
+  if (!spec || !Array.isArray(columnNames)) {
+    return spec
+  }
+  const colorMeasure = spec.measures?.[2]
+  if (colorMeasure?.value || colorMeasure?.column) {
+    return spec
+  }
+  if (spec.color?.type === "rgb" || spec.color?.type === "rgba") {
+    return spec
+  }
+  // table-qualified metadata keys ("tbl.col") — strip to bare column names
+  const bare = {}
+  columnNames.forEach((name) => {
+    const cn = String(name).split(".").pop()
+    if (cn) {
+      bare[cn.toLowerCase()] = cn
+    }
+  })
+  if (!bare[PACKED_RGBA_FIELD]) {
+    return spec
+  }
+  let bands = null
+  let hasAlpha = false
+  for (const family of BAND_FAMILIES) {
+    if (bare[family[0]] && bare[family[1]] && bare[family[2]]) {
+      bands = { r: bare[family[0]], g: bare[family[1]], b: bare[family[2]] }
+      if (bare[family[3]]) {
+        bands.a = bare[family[3]]
+        hasAlpha = true
+      }
+      break
+    }
+  }
+  // the bands mapping is documentary — the emission reads only the packed
+  // column — so a packed-only table still synthesizes with nominal names
+  if (!bands) {
+    bands = { r: "r", g: "g", b: "b" }
+  }
+  return {
+    ...spec,
+    color: {
+      ...(spec.color || {}),
+      type: hasAlpha ? "rgba" : "rgb",
+      bands
+    }
+  }
+}
+
 export const getRastermapLayerState = (layerSpec) => {
   const colorScale =
     layerSpec.color?.val && layerSpec.color?.reverse
@@ -141,6 +211,22 @@ export const getRastermapLayerState = (layerSpec) => {
   }
 }
 
+// Reads the bare column names of a datasource from redux metadata — the
+// synthesis input. Handles both array-shaped ({column|value|label}) and
+// object-keyed columnMetadata, stripping table qualification.
+export const selectDataSourceColumnNames = (state, table) => {
+  const meta = state?.dashboard?.dataSources?.[table]?.columnMetadata
+  if (!meta) {
+    return []
+  }
+  if (Array.isArray(meta)) {
+    return meta
+      .map((c) => c && (c.column || c.value || c.label))
+      .filter(Boolean)
+  }
+  return Object.keys(meta)
+}
+
 export function* createRastermapLayer(layerSpec) {
   const dc = Services.get("dc")
   const cfManager = Services.get("crossfilter")
@@ -149,6 +235,10 @@ export function* createRastermapLayer(layerSpec) {
     layerSpec.dataSource,
     layerSpec.chartId
   )
+  const columnNames = yield select((state) =>
+    selectDataSourceColumnNames(state, layerSpec.dataSource)
+  )
+  layerSpec = synthesizeRgbColorSpec(layerSpec, columnNames)
 
   const RastermapLayer = yield call(dc.rasterLayer, "mesh2d")
 
@@ -193,7 +283,12 @@ export function* handleUpdateRastermapSettings({
   const { dcFlag, ...chartStateSpec } = yield select(
     rasterUtils.selectChart(chartId)
   )
-  const chartSpec = layerSpec ? layerSpec : chartStateSpec
+  let chartSpec = layerSpec ? layerSpec : chartStateSpec
+
+  const synthColumnNames = yield select((state) =>
+    selectDataSourceColumnNames(state, chartSpec.dataSource)
+  )
+  chartSpec = synthesizeRgbColorSpec(chartSpec, synthColumnNames)
 
   // Rebuilding the layer state reads raw field values, so bail out while the
   // spec is incomplete (e.g. a measure was just removed)

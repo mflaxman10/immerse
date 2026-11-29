@@ -143,4 +143,85 @@ describe("Rastermap chart type", () => {
       expect(state.encoding.color.scale.range).toEqual(["#115f9a"])
     })
   })
+
+  describe("truecolor auto-synthesis (fsRgbFallback port)", () => {
+    let synthesizeRgbColorSpec
+    beforeAll(async () => {
+      ;({ synthesizeRgbColorSpec } = await import(
+        "charts/raster-chart/rastermap"
+      ))
+    })
+
+    const unbound = {
+      dataSource: "tbl",
+      measures: [
+        { name: "x", value: "raster_lon" },
+        { name: "y", value: "raster_lat" },
+        { name: "color", value: null }
+      ],
+      color: { type: "quantitative", val: ["#115f9a"] }
+    }
+
+    it("synthesizes rgb spec when color unbound and packed column present", () => {
+      const out = synthesizeRgbColorSpec(unbound, [
+        "raster_lon",
+        "raster_lat",
+        "r",
+        "g",
+        "b",
+        "packed_rgba"
+      ])
+      expect(out.color.type).toBe("rgb")
+      expect(out.color.bands).toEqual({ r: "r", g: "g", b: "b" })
+    })
+
+    it("detects band_1_N families and alpha", () => {
+      const out = synthesizeRgbColorSpec(unbound, [
+        "raster_lon",
+        "raster_lat",
+        "band_1_1",
+        "band_1_2",
+        "band_1_3",
+        "band_1_4",
+        "packed_rgba"
+      ])
+      expect(out.color.type).toBe("rgba")
+      expect(out.color.bands).toEqual({
+        r: "band_1_1",
+        g: "band_1_2",
+        b: "band_1_3",
+        a: "band_1_4"
+      })
+    })
+
+    it("strips table-qualified metadata keys", () => {
+      const out = synthesizeRgbColorSpec(unbound, [
+        "tbl.raster_lon",
+        "tbl.packed_rgba"
+      ])
+      expect(out.color.type).toBe("rgb")
+    })
+
+    it("does not fire without the packed column", () => {
+      expect(synthesizeRgbColorSpec(unbound, ["r", "g", "b"])).toBe(unbound)
+    })
+
+    it("does not fire when the color measure is bound", () => {
+      const bound = {
+        ...unbound,
+        measures: [...unbound.measures.slice(0, 2), { name: "color", value: "r" }]
+      }
+      expect(synthesizeRgbColorSpec(bound, ["packed_rgba"])).toBe(bound)
+    })
+
+    it("does not override an existing rgb/rgba spec", () => {
+      const rgb = { ...unbound, color: { type: "rgb", bands: { r: "r" } } }
+      expect(synthesizeRgbColorSpec(rgb, ["packed_rgba"])).toBe(rgb)
+    })
+
+    it("passes through degenerate inputs unchanged", () => {
+      expect(synthesizeRgbColorSpec(null, [])).toBe(null)
+      expect(synthesizeRgbColorSpec(unbound, null)).toBe(unbound)
+    })
+  })
 })
