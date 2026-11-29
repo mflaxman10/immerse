@@ -94,3 +94,61 @@
   patched in). heavysql at `/data/heavyai/install-render-20261128-geocat/bin/`.
 - heavydb source: `~/heavydb-internal` locally (mesh render internals in
   QueryRenderer/Marks/).
+
+## Dynamic DGGS architecture (validated end-to-end 2026-11-29)
+
+- heavydb executes `S2/H3/A5_LonLatToCell(lon,lat,res)` inside GPU kernels
+  (bit-exact vs references); dynamic index+groupby on 10M rows ~18-37ms warm.
+  Polygon constructors (`*_CellToBoundary_POLYGON`) run post-aggregation on
+  CPU — never inside the groupby (planner merges them in and crashes/perf
+  collapses; always double-nest: inner groupby subquery, ctor one level up).
+- UNION ALL forbids geo columns, but the ctor sits OUTSIDE the union: the
+  multi-resolution dynamic view exactly mimics the materialized schema —
+  `glendale_bld_<sys>_dyn(res, cell_id, n_bld, mean/max, n_extreme, geom)`.
+  Calcite does NOT push res=N filters into union branches (all resolutions
+  compute) — fine at city scale, wrong architecture for 10M+-row tables.
+- Frontend points at dyn views with ZERO SQL-emission changes except bbox:
+  `ST_XMax(geom)` can't bind post-expansion ("Could not bind
+  ST_XMax_Bounds(GEOMETRY(POLYGON...))" — bounds funcs need physical geo
+  columns). Convention: geoTable ending `_dyn` skips bbox emission in
+  charting raster-layer-poly-mixin + raster-chart preflight. Harmless at
+  aggregate cardinalities. Regression tests: dggs-bbox-emission.unit.test.js.
+- View DDL generators + deploy scripts live in `/data/heavyai/dggs-test/`
+  (create_views_prod.sql, deploy_prod.sh, redeploy_frontend.sh).
+
+## DGGS slider/bin-shape mechanics (bundle patch)
+
+- `apply_dggs_slider.sh` `_SYS` maps system→{table,levels,stats,default res}.
+  Slider is INDEX-based over levels (contiguous-from-0 arrays make index==res).
+- Slider mounts per-chart ONLY when the chart carries a `dggs` flag in SAVED
+  dashboard state — chart-editor Apply is not enough, must Save dashboard.
+  It mounts inside the tile's `.drawer.layer-drawer` (collapsed by default —
+  `vis:false` headless is expected), refreshed by a 1200ms interval `_tick`.
+- Bin Shape dropdown is a `.custom-selector` (NOT mdc) — click
+  `.custom-selector-display` in the Bin Shape `.chart-editor-section`; options
+  are bare text divs (Square/Hexagon/H3/S2/A5) dispatched as FS_DGGS_BIND.
+- System switching MUST rebuild the slider (rng.max fixed at mount) — fixed
+  via fingerprint rebuild in `_tick`; if editing the patch keep that logic.
+- window.__FS={d,g} is stashed by the error-overlay middleware — no overlay,
+  no slider. Validate `window.__FS` exists before debugging anything else.
+
+## Patch-chain hazards (learned the hard way 2026-11-29)
+
+- Re-running `apply_dggs_slider.sh` RESTORES orig-dggs/bundle.js.orig first —
+  if that backup is stale (pre-dates a redeploy), the restore WIPES later
+  patches (error overlay, maplibre) → black-screen app. Before any re-apply,
+  quarantine ALL orig-*/ backups so they re-save from correct chain states.
+  `redeploy_frontend.sh` in /data/heavyai/dggs-test/ automates the sequence.
+- heavy_web_server caches index.html in memory — sed-ing index.html is not
+  enough, restart the webserver and verify `curl -H "Accept: text/html"`
+  shows the new `?v=fsN` token.
+- Production heavydb must be a vulkan-linked render build — verify with
+  `ldd bin/heavydb | grep vulkan`. A cpu-only build (even named *render*)*
+  starts fine but every map chart fails with "Backend rendering is disabled".
+
+## Build-host hazard
+
+- The smoke build host (3.93.54.114) thrashes to ssh-unresponsive when clang
+  compiles huge constexpr-heavy headers (A5BoundaryDevice.hpp, 94KB tables)
+  in parallel with a full build. Serialize such builds or watch memory; if
+  the host wedges, it needs an EC2 reboot — no ssh recovery.

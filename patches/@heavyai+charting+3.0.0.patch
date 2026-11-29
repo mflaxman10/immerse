@@ -1,0 +1,562 @@
+diff --git a/node_modules/@heavyai/charting/src/charts/raster-chart.js b/node_modules/@heavyai/charting/src/charts/raster-chart.js
+index 3ccacff..ba6a9ce 100644
+--- a/node_modules/@heavyai/charting/src/charts/raster-chart.js
++++ b/node_modules/@heavyai/charting/src/charts/raster-chart.js
+@@ -427,7 +427,11 @@ export default function rasterChart(parent, useMap, chartGroup, _mapboxgl) {
+     const data = _layer.getState().data
+ 
+     let preflightQuery
+-    if (geoTable && geoCol) {
++    if (geoTable && geoCol && /_dyn$/.test(geoTable)) {
++      // dynamic DGGS views: computed geometry cannot bind bbox bounds
++      // functions; plain count is cheap at aggregate cardinality
++      preflightQuery = `SELECT COUNT(*) AS n FROM ${geoTable}`
++    } else if (geoTable && geoCol) {
+       preflightQuery = `SELECT COUNT(*) AS n FROM ${geoTable} WHERE ST_XMax(${geoTable}.${geoCol}) >= ${mapBounds._sw.lng} AND ST_XMin(${geoTable}.${geoCol}) <= ${mapBounds._ne.lng} AND ST_YMax(${geoTable}.${geoCol}) >= ${mapBounds._sw.lat} AND ST_YMin(${geoTable}.${geoCol}) <= ${mapBounds._ne.lat}`
+     } else if (data && data[0] && data[0].table) {
+       preflightQuery = `SELECT COUNT(*) AS n FROM ${data[0].table}`
+diff --git a/node_modules/@heavyai/charting/src/mixins/map-mixin.js b/node_modules/@heavyai/charting/src/mixins/map-mixin.js
+index e09b2bc..ceedd45 100644
+--- a/node_modules/@heavyai/charting/src/mixins/map-mixin.js
++++ b/node_modules/@heavyai/charting/src/mixins/map-mixin.js
+@@ -202,7 +202,11 @@ export default function mapMixin(
+           } else {
+             _map[prop].disable()
+ 
+-            if (prop === "dragPan") {
++            // maplibre's DragPanHandler has no _onMouseUp (mapbox-gl did);
++            // calling it unconditionally throws on any interaction toggle
++            // and kills crossfilter gestures. Guarded no-op is safe: the
++            // handler is being disabled anyway.
++            if (prop === "dragPan" && typeof _map[prop]._onMouseUp === "function") {
+               // force a clear of the current event state on the map
+               // to fully disable pans
+               _map[prop]._onMouseUp({
+diff --git a/node_modules/@heavyai/charting/src/mixins/raster-draw-mixin.js b/node_modules/@heavyai/charting/src/mixins/raster-draw-mixin.js
+index 7d5e94f..aef21d9 100644
+--- a/node_modules/@heavyai/charting/src/mixins/raster-draw-mixin.js
++++ b/node_modules/@heavyai/charting/src/mixins/raster-draw-mixin.js
+@@ -145,7 +145,12 @@ export function rasterDrawMixin(chart) {
+       !layer.layerType ||
+       typeof layer.layerType !== "function" ||
+       layer.layerType() === "points" ||
+-      layer.layerType() === "heat"
++      layer.layerType() === "heat" ||
++      // mesh2d (rastermap) consumes crossfilters through its fillOpacity
++      // mask rather than a WHERE clause, but the emission direction is
++      // identical to points: shape selections become SQL predicates on the
++      // layer's x/y dimension columns in the shared crossfilter.
++      layer.layerType() === "mesh2d"
+     )
+   }
+ 
+@@ -195,12 +200,7 @@ export function rasterDrawMixin(chart) {
+         ? chart.getLayers()
+         : [chart]
+     layers.forEach(layer => {
+-      if (
+-        !layer.layerType ||
+-        typeof layer.layerType !== "function" ||
+-        layer.layerType() === "points" ||
+-        layer.layerType() === "heat"
+-      ) {
++      if (isLayerTypePointsOrHeatOrUndefined(layer)) {
+         let crossFilter = null
+         let filterObj = null
+         const group = layer.group()
+@@ -289,6 +289,16 @@ export function rasterDrawMixin(chart) {
+                     )} AND (${contains_str})`
+                   )
+                 }
++              } else if (shape instanceof Draw.Rect) {
++                // North-aligned box selection. The rect is axis-aligned in
++                // mercator space, which is exactly lon/lat-aligned
++                // geographically — so unlike circles and polygons, the
++                // bounding-box predicate IS the exact filter, no refined
++                // containment test needed. The aabox already accounts for
++                // post-draw moves and resizes through the shape xform.
++                filterObj.shapeFilters.push(
++                  createUnlikelyStmtFromShape(shape, px, py, useLonLat)
++                )
+               }
+             })
+           }
+diff --git a/node_modules/@heavyai/charting/src/mixins/raster-layer-cross-section-terrain-mixin.js b/node_modules/@heavyai/charting/src/mixins/raster-layer-cross-section-terrain-mixin.js
+index 724cd09..d8b4c98 100644
+--- a/node_modules/@heavyai/charting/src/mixins/raster-layer-cross-section-terrain-mixin.js
++++ b/node_modules/@heavyai/charting/src/mixins/raster-layer-cross-section-terrain-mixin.js
+@@ -212,16 +212,20 @@ export default function rasterLayerCrossSectionTerrainMixin(_layer) {
+   }
+ 
+   function isCrossFilterObject(obj) {
+-    if (
+-      Object.hasOwn(obj, "type") &&
+-      Object.hasOwn(obj, "getCrossfilter") &&
+-      Object.hasOwn(obj, "filter")
+-    ) {
+-      // is this safe to assume that if these properties exist, then the object
+-      // is a crossfilter-related object?
+-      return true
++    if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
++      return false
+     }
+-    return false
++    // Dimension-like objects pass through untouched; array ranges get wrapped
++    // in the proxy below. Both dimension shapes are accepted: the
++    // heavyai-crossfilter object (getCrossfilter method) and the immerse
++    // facade dimension (crossfilter property, no getCrossfilter) — the facade
++    // otherwise failed this test and a plain object hit [...range] in the
++    // proxy ctor, throwing "Invalid attempt to spread non-iterable instance".
++    return (
++      Object.hasOwn(obj, "type") &&
++      typeof obj.filter === "function" &&
++      (Object.hasOwn(obj, "getCrossfilter") || Object.hasOwn(obj, "crossfilter"))
++    )
+   }
+ 
+   function createCrossfilterDimensionProxy(range) {
+diff --git a/node_modules/@heavyai/charting/src/mixins/raster-layer-mesh2d-mixin.js b/node_modules/@heavyai/charting/src/mixins/raster-layer-mesh2d-mixin.js
+index 0c8c4aa..f28e623 100644
+--- a/node_modules/@heavyai/charting/src/mixins/raster-layer-mesh2d-mixin.js
++++ b/node_modules/@heavyai/charting/src/mixins/raster-layer-mesh2d-mixin.js
+@@ -42,6 +42,8 @@ function create_post_filter_transform(post_filters) {
+   return null
+ }
+ 
++const CROSSFILTER_MASK_FIELD = "immerse_cf_mask"
++
+ export default function rasterLayerMesh2dMixin(_layer) {
+   let state = null
+ 
+@@ -129,7 +131,23 @@ export default function rasterLayerMesh2dMixin(_layer) {
+ 
+     assert(vega_data_formats.length <= 1)
+ 
+-    if (typeof filter === "string" && filter.length) {
++    // mesh2d dense-grid crossfilter semantics: a WHERE clause would drop rows
++    // and desynchronize the dense W x H grid, corrupting the raster. When the
++    // layer declares a fillOpacity encoding on the reserved mask field, the
++    // crossfilter predicate is instead rewritten into that projection as a
++    // per-row CASE mask and the filter transforms are suppressed, so filtered-
++    // out cells fade rather than desynchronize the grid.
++    const mask_project = sql_parser_transforms.find(
++      t => t.type === "project" && t.expr === CROSSFILTER_MASK_FIELD
++    )
++    if (mask_project) {
++      const predicates = [filter, globalFilter].filter(
++        f => typeof f === "string" && f.length
++      )
++      mask_project.expr = predicates.length
++        ? `CASE WHEN (${predicates.join(") AND (")}) THEN 1 ELSE 0 END`
++        : "1"
++    } else if (typeof filter === "string" && filter.length) {
+       sql_parser_transforms.push({
+         type: "filter",
+         expr: filter
+@@ -144,7 +162,11 @@ export default function rasterLayerMesh2dMixin(_layer) {
+       sql_parser_transforms.push(post_filter_transform)
+     }
+ 
+-    if (typeof globalFilter === "string" && globalFilter.length) {
++    if (
++      !mask_project &&
++      typeof globalFilter === "string" &&
++      globalFilter.length
++    ) {
+       sql_parser_transforms.push({
+         type: "filter",
+         expr: globalFilter
+@@ -179,16 +201,20 @@ export default function rasterLayerMesh2dMixin(_layer) {
+   }
+ 
+   function isCrossFilterObject(obj) {
+-    if (
+-      Object.hasOwn(obj, "type") &&
+-      Object.hasOwn(obj, "getCrossfilter") &&
+-      Object.hasOwn(obj, "filter")
+-    ) {
+-      // is this safe to assume that if these properties exist, then the object
+-      // is a crossfilter-related object?
+-      return true
++    if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
++      return false
+     }
+-    return false
++    // Dimension-like objects pass through untouched; array ranges get wrapped
++    // in the proxy below. Both dimension shapes are accepted: the
++    // heavyai-crossfilter object (getCrossfilter method) and the immerse
++    // facade dimension (crossfilter property, no getCrossfilter) — the facade
++    // otherwise failed this test and a plain object hit [...range] in the
++    // proxy ctor, throwing "Invalid attempt to spread non-iterable instance".
++    return (
++      Object.hasOwn(obj, "type") &&
++      typeof obj.filter === "function" &&
++      (Object.hasOwn(obj, "getCrossfilter") || Object.hasOwn(obj, "crossfilter"))
++    )
+   }
+ 
+   function createCrossfilterDimensionProxy(range) {
+@@ -236,13 +262,19 @@ export default function rasterLayerMesh2dMixin(_layer) {
+   }
+ 
+   _layer.getPrimaryColorScaleAndLegend = function() {
++    // _vega_property_output_state materializes inside __genVega, but the
++    // legend builder (stacked-legend.js) can call this before the first
++    // vega generation completes — the null return is a designed-for state
++    // there (color_scale === null -> no legend yet). Guard rather than
++    // throw; the legend fills in on the next render pass. Note the caller
++    // checks strictly for null, so normalize undefined away.
+     const prop_descriptor = prop_descriptors.get("fill")
+-    const scale_obj = _vega_property_output_state.getScaleForProp(
+-      prop_descriptor
+-    )
+-    const legend_obj = prop_descriptor
+-      ? _vega_property_output_state.getLegendForProperty(prop_descriptor)
+-      : null
++    const scale_obj =
++      _vega_property_output_state?.getScaleForProp(prop_descriptor) ?? null
++    const legend_obj =
++      prop_descriptor && _vega_property_output_state
++        ? _vega_property_output_state.getLegendForProperty(prop_descriptor)
++        : null
+     return [scale_obj, legend_obj, LEGEND_POSITIONS.BOTTOM_LEFT]
+   }
+ 
+diff --git a/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js b/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
+index 350d4df..f2ba041 100644
+--- a/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
++++ b/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
+@@ -815,6 +815,16 @@ export default function rasterLayerPolyMixin(_layer) {
+     if (isContourType(state)) {
+       validateContourState(state)
+       bboxFilter = getContourBoundingBox(data, mapBounds)
++    } else if (
++      state.encoding.geoTable &&
++      /_dyn$/.test(state.encoding.geoTable)
++    ) {
++      // Dynamic DGGS union views expose geom as a post-aggregation computed
++      // expression; view expansion means bbox bounds functions cannot bind
++      // (they require physical geo columns). Viewport clipping is harmless
++      // to skip at aggregate cardinalities — cells outside the viewport
++      // simply rasterize nothing.
++      bboxFilter = ""
+     } else {
+       const columnExpr = `${state.encoding.geoTable}.${state.encoding.geocol}`
+       bboxFilter = `ST_XMax(${columnExpr}) >= ${mapBounds._sw.lng} AND ST_XMin(${columnExpr}) <= ${mapBounds._ne.lng} AND ST_YMax(${columnExpr}) >= ${mapBounds._sw.lat} AND ST_YMin(${columnExpr}) <= ${mapBounds._ne.lat}`
+diff --git a/node_modules/@heavyai/charting/src/mixins/raster-layer-windbarb-mixin.js b/node_modules/@heavyai/charting/src/mixins/raster-layer-windbarb-mixin.js
+index 3422b4c..62c9f4a 100644
+--- a/node_modules/@heavyai/charting/src/mixins/raster-layer-windbarb-mixin.js
++++ b/node_modules/@heavyai/charting/src/mixins/raster-layer-windbarb-mixin.js
+@@ -362,18 +362,23 @@ export default function rasterLayerWindBarbMixin(_layer) {
+ 
+   _layer.getPrimaryColorScaleAndLegend = function() {
+     let prop_descriptor = prop_descriptors.get("stroke")
+-    let scale_obj = _vega_property_output_state?.getScaleForProp(
+-      prop_descriptor
+-    )
++    let scale_obj =
++      _vega_property_output_state?.getScaleForProp(prop_descriptor) ?? null
+     if (!scale_obj) {
+       prop_descriptor = prop_descriptors.get("fill")
+-      scale_obj = _vega_property_output_state?.getScaleForProp(prop_descriptor)
++      scale_obj =
++        _vega_property_output_state?.getScaleForProp(prop_descriptor) ?? null
+       if (!scale_obj) {
+         prop_descriptor = null
+       }
+     }
++    // the caller (stacked-legend.js) treats null as the designed-for
++    // "no legend yet" state but checks for it strictly — normalize the
++    // undefined optional chaining produces when the output state hasn't
++    // materialized yet.
+     const legend_obj = prop_descriptor
+-      ? _vega_property_output_state?.getLegendForProperty(prop_descriptor)
++      ? _vega_property_output_state?.getLegendForProperty(prop_descriptor) ??
++        null
+       : null
+     return [scale_obj, legend_obj]
+   }
+diff --git a/node_modules/@heavyai/charting/src/mixins/ui/lasso-tool-button-svg.js b/node_modules/@heavyai/charting/src/mixins/ui/lasso-tool-button-svg.js
+index d3b4085..f9f875e 100644
+--- a/node_modules/@heavyai/charting/src/mixins/ui/lasso-tool-button-svg.js
++++ b/node_modules/@heavyai/charting/src/mixins/ui/lasso-tool-button-svg.js
+@@ -8,6 +8,9 @@ export const buttonSvg = buttonType => {
+     case "circle":
+       svgContent = `<?xml version="1.0" encoding="utf-8"?><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 48 48" style="enable-background:new 0 0 48 48;" xml:space="preserve"><style type="text/css">.st0{fill:none;stroke-width:4;stroke-miterlimit:10;stroke-dasharray:8,3;}</style><circle class="st0" cx="24" cy="24" r="16"/></svg>`
+       break
++    case "rect":
++      svgContent = `<?xml version="1.0" encoding="utf-8"?><svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 48 48" xml:space="preserve"><style type="text/css">.st0{fill:none;stroke-width:4;stroke-miterlimit:10;stroke-dasharray:8,3;}</style><rect class="st0" x="8" y="12" width="32" height="24"/></svg>`
++      break
+     case "polyline":
+       svgContent = `
+         <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+diff --git a/node_modules/@heavyai/charting/src/mixins/ui/lasso-tool-set-types.js b/node_modules/@heavyai/charting/src/mixins/ui/lasso-tool-set-types.js
+index c940dce..2022ade 100644
+--- a/node_modules/@heavyai/charting/src/mixins/ui/lasso-tool-set-types.js
++++ b/node_modules/@heavyai/charting/src/mixins/ui/lasso-tool-set-types.js
+@@ -50,12 +50,20 @@ export default class LassoToolSetTypes {
+   // eslint-disable-next-line no-undef
+   static kCrossSection = new LassoToolSetTypes(1 << 3, "cross section")
+ 
++  /**
++   * Bitflag identifier for the north-aligned rectangle (box) draw tool
++   * @type {Number}
++   */
++  // eslint-disable-next-line no-undef
++  static kRect = new LassoToolSetTypes(1 << 4, "rect")
++
+   // eslint-disable-next-line no-undef
+   static kAll = new LassoToolSetTypes(
+     LassoToolSetTypes.kCircle |
+       LassoToolSetTypes.kPolyLine |
+       LassoToolSetTypes.kLasso |
+-      LassoToolSetTypes.kCrossSection,
++      LassoToolSetTypes.kCrossSection |
++      LassoToolSetTypes.kRect,
+     "all"
+   )
+ 
+@@ -63,7 +71,8 @@ export default class LassoToolSetTypes {
+   static kStandard = new LassoToolSetTypes(
+     LassoToolSetTypes.kCircle |
+       LassoToolSetTypes.kPolyLine |
+-      LassoToolSetTypes.kLasso,
++      LassoToolSetTypes.kLasso |
++      LassoToolSetTypes.kRect,
+     "standard"
+   )
+ 
+diff --git a/node_modules/@heavyai/charting/src/mixins/ui/lasso-tool-ui.js b/node_modules/@heavyai/charting/src/mixins/ui/lasso-tool-ui.js
+index aacccd5..8a9fe23 100644
+--- a/node_modules/@heavyai/charting/src/mixins/ui/lasso-tool-ui.js
++++ b/node_modules/@heavyai/charting/src/mixins/ui/lasso-tool-ui.js
+@@ -333,6 +333,26 @@ class ShapeHandler {
+ }
+ 
+ /* istanbul ignore next */
++/**
++ * Formats a radius in meters with units and precision adapted to its
++ * magnitude: meters below 1km, one-decimal km below 100km, integer km
++ * above — so the readout stays in rounded units appropriate to the
++ * current map extent as the user drags.
++ * @param {number} meters
++ * @returns {string}
++ */
++function formatRadiusMeasurement(meters) {
++  if (meters < 1000) {
++    const magnitude = Math.pow(10, Math.floor(Math.log10(meters || 1)) - 1)
++    const rounded = Math.round(meters / magnitude) * magnitude
++    return `${rounded} m`
++  }
++  if (meters < 100000) {
++    return `${(meters / 1000).toFixed(1)} km`
++  }
++  return `${Math.round(meters / 1000)} km`
++}
++
+ class CircleShapeHandler extends ShapeHandler {
+   // eslint-disable-next-line no-undef
+   static lasso_tool_type = LassoToolSetTypes.kCircle
+@@ -368,7 +388,30 @@ class CircleShapeHandler extends ShapeHandler {
+     return CircleShapeHandler.lasso_tool_type
+   }
+ 
++  updateMeasurementOverlay(event, meters) {
++    if (!this.measureDiv) {
++      this.measureDiv = document.createElement("div")
++      this.measureDiv.style.cssText =
++        "position:fixed;pointer-events:none;z-index:10000;" +
++        "background:rgba(0,0,0,0.75);color:#fff;padding:2px 8px;" +
++        "border-radius:3px;font-size:12px;white-space:nowrap;"
++      document.body.appendChild(this.measureDiv)
++    }
++    this.measureDiv.textContent = formatRadiusMeasurement(meters)
++    this.measureDiv.style.left = `${event.clientX + 14}px`
++    this.measureDiv.style.top = `${event.clientY + 14}px`
++    this.measureDiv.style.display = "block"
++  }
++
++  removeMeasurementOverlay() {
++    if (this.measureDiv) {
++      this.measureDiv.remove()
++      this.measureDiv = null
++    }
++  }
++
+   deactivateShape() {
++    this.removeMeasurementOverlay()
+     if (this.activeShape) {
+       const shape = this.activeShape
+       if (performance.now() - this.timer < 500) {
+@@ -418,6 +461,7 @@ class CircleShapeHandler extends ShapeHandler {
+    * @returns {Boolean} returrns true if one or more shapes were deleted as part of the destroy
+    */
+   destroy(destroy_type) {
++    this.removeMeasurementOverlay()
+     let is_shape_deleted = false
+     if (DestroyType.isCancellableDestroyType(destroy_type)) {
+       if (this.activeShape) {
+@@ -502,6 +546,7 @@ class CircleShapeHandler extends ShapeHandler {
+           mousescreenpos[1]
+         )
+         this.activeShape.initialRadius = radius / 1000
++        this.updateMeasurementOverlay(event, radius)
+       } else {
+         const radius = Point2d.distance(this.startmouseworldpos, mousescreenpos)
+         this.activeShape.radius = radius
+@@ -529,6 +574,147 @@ class CircleShapeHandler extends ShapeHandler {
+   }
+ }
+ 
++/**
++ * ShapeHandler for the north-aligned rectangle (box) selection tool.
++ * Drag from one corner to the opposite corner; the box stays axis-aligned
++ * in mercator space, which is exactly a lon/lat-aligned box geographically.
++ */
++class RectShapeHandler extends ShapeHandler {
++  // eslint-disable-next-line no-undef
++  static lasso_tool_type = LassoToolSetTypes.kRect
++
++  constructor(
++    parent,
++    drawEngine,
++    chart,
++    buttonGroup,
++    buttonId,
++    defaultStyle,
++    defaultSelectStyle
++  ) {
++    super(
++      parent,
++      drawEngine,
++      chart,
++      buttonGroup,
++      buttonId,
++      defaultStyle,
++      defaultSelectStyle
++    )
++    this.startmousepos = Point2d.create(0, 0)
++    this.startmouseworldpos = Point2d.create(0, 0)
++    this.activeshape = null
++    this.timer = null
++  }
++
++  getLassoToolType() {
++    return RectShapeHandler.lasso_tool_type
++  }
++
++  deactivateShape() {
++    if (this.activeShape) {
++      const shape = this.activeShape
++      if (performance.now() - this.timer < 500) {
++        // this is a click, so give the box a default extent centered on the
++        // click point: 10% of the current data render bounds per axis
++        const bounds = this.chart.getDataRenderBounds()
++        const w = 0.1 * Math.abs(bounds[1][0] - bounds[0][0])
++        const h = 0.1 * Math.abs(bounds[2][1] - bounds[0][1])
++        shape.width = w
++        shape.height = h
++      }
++      shape.setStyle(this.defaultStyle)
++      this.setupFinalShape(shape)
++    }
++  }
++
++  destroy(destroy_type) {
++    let is_shape_deleted = false
++    if (DestroyType.isCancellableDestroyType(destroy_type)) {
++      if (this.activeShape) {
++        this.drawEngine.deleteShape(this.activeShape)
++        this.fireEvent(LassoGlobalEventConstants.LASSO_SHAPE_DESTROY, {
++          shape: this.activeShape
++        })
++        this.activeShape = null
++        is_shape_deleted = true
++      }
++    }
++    return is_shape_deleted
++  }
++
++  mousedownCB(event) {
++    if (!this.isMouseEventInCanvas(event)) {
++      return
++    }
++
++    this.disableBasemapEvents()
++    Point2d.copy(this.startmousepos, this.getRelativeMousePosFromEvent(event))
++    this.drawEngine.project(this.startmouseworldpos, this.startmousepos)
++    this.timer = performance.now()
++
++    this.activeShape = new Draw.Rect(
++      Object.assign(
++        {
++          position: [...this.startmouseworldpos],
++          width: 0,
++          height: 0
++        },
++        this.defaultSelectStyle
++      )
++    )
++
++    const selectOpts = { rotatable: false }
++    this.canvas.focus()
++    this.addShape(this.activeShape, selectOpts)
++    this.fireEvent(LassoGlobalEventConstants.LASSO_TOOL_DRAW_STARTED)
++    event.stopImmediatePropagation()
++    event.preventDefault()
++  }
++
++  mouseupCB() {
++    this.deactivateShape()
++  }
++
++  mousemoveCB(event) {
++    if (this.activeShape) {
++      const mousepos = this.getRelativeMousePosFromEvent(event)
++      const mouseworldpos = Point2d.create(0, 0)
++      this.drawEngine.project(mouseworldpos, mousepos)
++
++      const cx = (this.startmouseworldpos[0] + mouseworldpos[0]) / 2
++      const cy = (this.startmouseworldpos[1] + mouseworldpos[1]) / 2
++      this.activeShape.setPosition([cx, cy])
++      this.activeShape.width = Math.abs(
++        mouseworldpos[0] - this.startmouseworldpos[0]
++      )
++      this.activeShape.height = Math.abs(
++        mouseworldpos[1] - this.startmouseworldpos[1]
++      )
++
++      // stopping all mousemove events, namely to stop hover callbacks
++      event.stopImmediatePropagation()
++      event.preventDefault()
++    }
++  }
++
++  clickCB() {
++    this.deactivateShape()
++  }
++
++  keydownCB(event) {
++    if (
++      event.key === "Escape" ||
++      event.code === "Escape" ||
++      event.keyCode === 27
++    ) {
++      this.removeMeasurementOverlay()
++      this.cancelDraw()
++      this.enableBasemapEvents()
++    }
++  }
++}
++
+ /* istanbul ignore next */
+ class PolylineShapeHandler extends ShapeHandler {
+   // eslint-disable-next-line no-undef
+@@ -1612,6 +1798,7 @@ export default class LassoButtonGroupController {
+ 
+     const available_lasso_tools = {
+       circle: CircleShapeHandler,
++      rect: RectShapeHandler,
+       polyline: PolylineShapeHandler,
+       lasso: LassoShapeHandler,
+       CrossSection: CrossSectionLineShapeHandler
