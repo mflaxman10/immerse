@@ -8,18 +8,48 @@
   `PATH="$HOME/.nvm/versions/node/v24.11.0/bin:$PATH" npm run build:prod`
 - `npm run build:prod` (NOT `build`). Dev server: `npm start` on :8002,
   proxies to maraathi through the ssh tunnel.
-- Deploy pipeline: rsync `dist/*<hash>*` → maraathi `frontend/`, rewrite
-  index.html hashes + bump `?v=fsN`, **quarantine prior bundle files into
-  stale-bundles/ BEFORE patching** (patch scripts pick `ls bundle.*.js |
+- Deploy pipeline — the LIVE frontend dir is
+  `/data/heavyai/heavyai-install-latest/frontend` (verify with the webserver
+  process cwd: `ls -la /proc/$(pgrep -f bin/heavy_web_server | head -1)/cwd`).
+  `/data/heavyai/frontend/` is a STAGING ARTIFACT that traps the unwary —
+  deploying there changes nothing. rsync `dist/*<hash>*` → the live dir,
+  rewrite index.html hashes + bump `?v=fsN`, **quarantine prior bundle files
+  into stale-bundles/ BEFORE patching** (patch scripts pick `ls bundle.*.js |
   head -1` alphabetically — stale files sorting earlier get patched instead
-  of the live one), then patch chain: `apply_maplibre.sh`,
-  `apply_s3_browser.sh`, `apply_error_overlay.sh`, `apply_dggs_slider.sh`
-  (dggs requires error_overlay applied first), `firescore_rebrand.sh` LAST
-  (then fix its hardcoded `?v=fs8` back up). `apply_raster_defaults.sh` is
-  SUPERSEDED — truecolor is source-native now; do not run it.
+  of the live one), then patch chain IN THIS ORDER: `apply_maplibre.sh`,
+  `apply_error_overlay.sh` (warns/exits if mapbox URIs still live — must
+  follow maplibre), `apply_dggs_slider.sh` (requires error_overlay first),
+  `apply_ortho_basemap.sh`, `apply_s3_browser.sh`, `firescore_rebrand.sh`
+  LAST (then fix its hardcoded `?v=fs8` back up with sed). Patch scripts
+  take the frontend dir as argv: `bash apply_X.sh <dir>`.
+  `apply_raster_defaults.sh` is SUPERSEDED — truecolor is source-native
+  now; do not run it.
+- Restart the webserver with `/data/heavyai/run-webserver.sh` (shares the
+  heavydb `-d` data dir — wrong data dir silently breaks uploads). Kill
+  the old pid first; the script execs in foreground, so nohup it.
 - `node --check` on maraathi is node v12 — webpack output uses optional
   chaining and will always "fail" there. Useless as a syntax proxy for
   vendor; bundle.js is transpiled enough to pass.
+
+## Headless validation (playwright)
+
+- Scripts MUST live inside the repo dir when run (bare `playwright` imports
+  resolve from the script's path, not cwd) — copy in as `*.tmp.mjs`, delete
+  after. Pin the binary: `chromium.launch({ executablePath:
+  '~Library/Caches/ms-playwright/chromium_headless_shell-1208/.../chrome-headless-shell' })`
+  — the installed playwright npm package is newer than the cached browsers
+  and refuses to launch otherwise.
+- Login: `admin` / `HyperInteractive` (heavydb default, per firescore-api's
+  own config) into `#username-field` / `#password-field`, click
+  `button[type="submit"]` (CONNECT), then re-goto the dashboard URL. Wait
+  for the selector with `waitForSelector` — the form is a late RMWC render.
+  Pre-auth 401 console noise is normal.
+- curl probes need `-H "Accept: text/html"` — heavy_web_server answers SPA
+  fallback ONLY for html accepts; anything else gets a JSON
+  `{"message":"Not Found"}` 404 even when healthy. Do not mistake this for
+  a dead server; check `pgrep -af bin/heavy_web_server` and the port
+  instead. Beware `pgrep -f heavy_web_server` matching your own ssh
+  wrapper — match `bin/heavy_web_server`.
 
 ## Rastermap truecolor architecture (the packed-rgb path)
 

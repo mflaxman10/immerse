@@ -224,4 +224,103 @@ describe("Rastermap chart type", () => {
       expect(synthesizeRgbColorSpec(unbound, null)).toBe(unbound)
     })
   })
+
+  describe("selectDataSourceColumnNames", () => {
+    let selectDataSourceColumnNames
+    beforeAll(async () => {
+      ;({ selectDataSourceColumnNames } = await import(
+        "charts/raster-chart/rastermap"
+      ))
+    })
+
+    const stateWith = (meta) => ({
+      dashboard: { dataSources: { tbl: { columnMetadata: meta } } }
+    })
+
+    it("extracts bare column names from array-shaped metadata", () => {
+      // the live redux shape: array of {column, label, table, ...}
+      const names = selectDataSourceColumnNames(
+        stateWith([
+          { column: "raster_lon", label: "raster_lon", table: "tbl" },
+          { column: "packed_rgba", label: "packed_rgba", table: "tbl" }
+        ]),
+        "tbl"
+      )
+      expect(names).toEqual(["raster_lon", "packed_rgba"])
+    })
+
+    it("extracts keys from object-keyed metadata", () => {
+      const names = selectDataSourceColumnNames(
+        stateWith({ raster_lon: {}, packed_rgba: {} }),
+        "tbl"
+      )
+      expect(names).toEqual(["raster_lon", "packed_rgba"])
+    })
+
+    it("returns empty for missing datasource or metadata", () => {
+      expect(selectDataSourceColumnNames(stateWith(null), "tbl")).toEqual([])
+      expect(selectDataSourceColumnNames(stateWith([]), "nope")).toEqual([])
+      expect(selectDataSourceColumnNames({}, "tbl")).toEqual([])
+      expect(selectDataSourceColumnNames(null, "tbl")).toEqual([])
+    })
+
+    it("filters degenerate array entries", () => {
+      const names = selectDataSourceColumnNames(
+        stateWith([null, { column: "a" }, {}]),
+        "tbl"
+      )
+      expect(names).toEqual(["a"])
+    })
+  })
+
+  describe("synthesis-to-emission chain", () => {
+    it("a synthesized spec produces the packed scale-less emission", async () => {
+      const { synthesizeRgbColorSpec, getRastermapLayerState, PACKED_RGBA_FIELD } =
+        await import("charts/raster-chart/rastermap")
+      const unbound = {
+        dataSource: "tbl",
+        measures: [
+          { name: "x", value: "raster_lon" },
+          { name: "y", value: "raster_lat" },
+          { name: "color", value: null }
+        ],
+        color: { type: "quantitative", val: ["#115f9a"] }
+      }
+      // the exact dashboard-1336-chart-2 regression canary: unbound color on
+      // a packed-capable source must end up on the packed-RGBA render path
+      const synthesized = synthesizeRgbColorSpec(unbound, [
+        "raster_lon",
+        "raster_lat",
+        "r",
+        "g",
+        "b",
+        "packed_rgba"
+      ])
+      const state = getRastermapLayerState(synthesized)
+      expect(state.encoding.color).toEqual({
+        field: PACKED_RGBA_FIELD,
+        type: "quantitative",
+        scale: null
+      })
+    })
+
+    it("a table without packed_rgba stays on the default-fill path", async () => {
+      const { synthesizeRgbColorSpec, getRastermapLayerState, PACKED_RGBA_FIELD } =
+        await import("charts/raster-chart/rastermap")
+      const unbound = {
+        dataSource: "tbl",
+        measures: [
+          { name: "x", value: "raster_lon" },
+          { name: "y", value: "raster_lat" },
+          { name: "color", value: null }
+        ],
+        color: { type: "quantitative", val: ["#115f9a"] }
+      }
+      const unsynthesized = synthesizeRgbColorSpec(unbound, ["r", "g", "b"])
+      const state = getRastermapLayerState(unsynthesized)
+      // unbound + unsynthesized emits NO color encoding at all — the layer
+      // renders the default fill (black), never the packed truecolor path
+      expect(state.encoding.color?.field ?? null).not.toBe(PACKED_RGBA_FIELD)
+    })
+  })
 })
