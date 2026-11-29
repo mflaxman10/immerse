@@ -213,3 +213,54 @@ then webserver restart — verify ?v= token).
   Extract full SQL instead of pattern-guessing.
 - Rescale validated all systems server-side: s2 res=20, a5 res=10, h3
   res=6/7 all render with correct qualified filters, zero page errors.
+
+## DGGS rollovers — root cause + exact fix (2026-11-29 late session)
+
+Hit-test architecture (fully mapped): entirely server-side thrift.
+`getResultRowForPixelAsync(chartId, pixel, popupColumns, radius)` — NO SQL
+crosses the wire client-side; server looks up rowid by pixel from the
+render-time hit-test cache, then resolves popup columns. Playwright SQL
+filters are blind to these calls (they carry only column names) — do not
+conclude "hit-testing not engaging" from empty SQL capture; capture
+responses containing `row_set` instead.
+
+Root cause chain established empirically:
+1. `hoverSelectedColumns` must be measure-shaped OBJECTS
+   `{value,table,type,is_array:false,is_dict:false,name_is_ambiguous:false,
+   label,name,inactive:false,isRequired:false,isError:false,precision:0,
+   is_join:false,custom:false,axisLabel:null,loading:false}` — bare strings
+   throw `Cannot read properties of undefined (reading 'replace')` and
+   hit-testing silently never engages. Reference shape: dashboard 882's
+   saved state. Fixed in 675's saved config via gitops (state._raw is
+   base64 under state, NOT top-level _raw).
+2. With correct objects, hit-test fires and popup DOM renders — but values
+   read `Column Not Found` because server returns
+   `HEAVYAI_ERROR_COLUMN_NOT_FOUND_IN_HIT_TEST_CACHE` for every popup
+   column. The hit-test cache only holds columns PROJECTED IN THE RENDER
+   SQL (geom + color) — the physical-table rowid fallback that normally
+   fetches popup columns can't fire because `_dyn` is a VIEW, not a
+   physical table (hit-testing requires physical tables).
+3. THE FIX (not yet implemented): `_dyn` layers must project the popup
+   columns in the render SQL itself (`SELECT geom, mean_flame_ft AS color,
+   res, n_bld, max_flame_ft, n_extreme FROM ...`) so they land in the
+   hit-test cache. Implement in charting raster-layer-poly-mixin vega
+   generation (encoding projections) for `_dyn` geoTables, drawing the
+   column list from the layer's hover config. Groupby-rowid path already
+   exists for hit-testing. Rowid-repeat-across-resolutions is a non-issue
+   at hit-test time (render is res-filtered) but the row FETCH by rowid
+   may need res-awareness — validate empirically after projecting.
+4. heavydb ST_XMin_Bounds errors on computed geo are a SEPARATE issue:
+   geo scalar functions only operate on physical column arrays, never
+   expressions. Correctness fix committed on smoke host tree (5cb5b843cc,
+   bounds specialisation only when expansion yields a physical DOUBLE[]
+   bounds array) — validated neutral, NOT in prod, not load-bearing for
+   rollovers since the hit-test path doesn't need spatial SQL at all.
+   Smoke host access: aws default profile us-east-1, instance heavydb-smoke
+   i-0e6b811f6dd4a5b0e (3.93.54.114), ssh ubuntu@ with firescore_keypair.pem.
+   Build: ~/build-dggs-runtime-fix.sh pattern (docker deps image,
+   incremental ~4min for single-file changes). DGGS commits live ONLY in
+   that host tree — push them somewhere durable.
+5. apply_dggs_slider.sh `_LYR` payload still has STRING hoverSelectedColumns
+   — same bug as (1), hits on system switch. Must be updated to measure
+   objects with the per-system table name when implementing the render-
+   projection fix.
