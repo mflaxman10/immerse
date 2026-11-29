@@ -161,3 +161,37 @@
   compiles huge constexpr-heavy headers (A5BoundaryDevice.hpp, 94KB tables)
   in parallel with a full build. Serialize such builds or watch memory; if
   the host wedges, it needs an EC2 reboot — no ssh recovery.
+
+## DGGS system switching — validated end-to-end 2026-11-29 (evening)
+
+Automated playwright validation (probe scripts below) proved slider + system
+switching after three patch fixes. The bundle patch is the live mechanism;
+all edits must go into /data/heavyai/firescore-api/apply_dggs_slider.sh and
+the chain re-applied (dggs_slider → ortho_basemap → s3_browser → rebrand,
+then webserver restart — verify ?v= token).
+
+- FS_DGGS_BIND must dispatch SET_DGGS_RESOLUTION after UPDATE_CHART: the
+  source-native takeEvery(SET_DGGS_RESOLUTION, handleDggsStructuralReset)
+  saga in raster-chart-sagas.tsx destroys + recreates the dc chart — a plain
+  doRedrawAll leaves the layer rendering the OLD table with NO res filter.
+- The recreation crashes "Cannot read properties of null (reading
+  'dimension')" unless the target table's crossfilter exists. Crossfilters
+  are per-table, created at dashboard init only for saved+active sources.
+  Fix inside the patch: dispatch a THUNK — thunk.withExtraArgument(services)
+  gives (d, g, svc) where svc.get("crossfilter"|"CrossFilter"|"DbCon"|"dc")
+  — create CF.crossfilter(con,[tbl],tbl) + cfM.setCrossfilter(tbl,cf) before
+  rebinding. window.__FS.d routes thunks correctly (verified live).
+- The SET_DGGS_RESOLUTION reducer reads dggs through getLayerDggs which
+  NORMALIZES to the v1 shape {version,system,mode,resolution} and strips
+  patch fields (table/levels/stats/cur) — breaking the slider post-switch.
+  Fix: immediately re-dispatch UPDATE_CHART with the full patch dggs shape;
+  the reset saga reads state async so it sees the restored shape.
+- Saved-dashboard dataSources keys do NOT hydrate into runtime state
+  (initialState is {}; entries appear only via setColumnMetadata at init) —
+  stub-key edits are harmless but don't create crossfilters by themselves.
+- Validated SQL shapes server-side: post-switch render
+  `FROM glendale_bld_s2_dyn WHERE (77=77 AND res = 15)…`, post-switch slider
+  drag `… res = 12 …`, round-trip h3↔s2↔a5 zero page errors.
+- Residual: rapid-fire binds (<~10s apart) can race the async structural
+  reset — user-paced switching is fine. Bin Shape dropdown clicks dispatch
+  the same FS_DGGS_BIND, so the validated path IS the UI path.
