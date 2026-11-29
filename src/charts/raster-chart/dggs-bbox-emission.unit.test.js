@@ -209,4 +209,38 @@ describe("dynamic DGGS choropleth render SQL composition", () => {
     expect(sql).toMatch(/ST_XMax/)
     expect(sql).not.toMatch(/\(\s*AND/i)
   })
+
+  test("_dyn layer ignores rowid selection filters in render SQL", () => {
+    // the dggs slider stores the active resolution in chart.filters, which
+    // choropleths otherwise interpret as rowid selections — producing
+    // CASE WHEN rowid IN ('9') ... ELSE NULL and rendering every cell NULL.
+    // dynamic views have no meaningful rowid selection semantics, so _dyn
+    // layers must not emit the selection CASE at all.
+    const layer = rasterLayer("polys")
+    layer.setState(polyLayerState("glendale_bld_h3_dyn"))
+    layer.crossfilter({
+      getId: () => 1,
+      getFilter: () => [],
+      getGlobalFilterString: () => ""
+    })
+    layer.filters = () => ["9"]
+    const vega = layer._genVega(mockChart(), "polys")
+    const sql = vega && vega.data && vega.data[0] ? vega.data[0].sql || "" : ""
+    expect(sql).not.toMatch(/rowid IN/i)
+    expect(sql).not.toMatch(/ELSE NULL/i)
+  })
+
+  test("physical layer keeps rowid selection CASE", () => {
+    const layer = rasterLayer("polys")
+    layer.setState(polyLayerState("glendale_bld_h3_geo"))
+    layer.crossfilter({
+      getId: () => 1,
+      getFilter: () => [],
+      getGlobalFilterString: () => ""
+    })
+    layer.filters = () => ["12345"]
+    const vega = layer._genVega(mockChart(), "polys")
+    const sql = vega && vega.data && vega.data[0] ? vega.data[0].sql || "" : ""
+    expect(sql).toMatch(/rowid/i)
+  })
 })

@@ -223,10 +223,25 @@ index 0c8c4aa..f28e623 100644
    }
  
 diff --git a/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js b/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
-index 350d4df..e0c7774 100644
+index 350d4df..0378d08 100644
 --- a/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
 +++ b/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
-@@ -407,10 +407,21 @@ export default function rasterLayerPolyMixin(_layer) {
+@@ -168,6 +168,14 @@ export default function rasterLayerPolyMixin(_layer) {
+       encoding: { color, geocol, geoTable }
+     } = state
+ 
++    // Dynamic DGGS union views expose a synthesized rowid (cell_id) with no
++    // crossfilter selection semantics — the dggs slider stashes the active
++    // resolution in chart.filters, which would otherwise be interpreted as a
++    // rowid selection set and render every cell NULL through the CASE clause.
++    if (/_dyn$/.test(geoTable || "")) {
++      layerFilter = []
++    }
++
+     const transforms = []
+ 
+     if (isJoin) {
+@@ -407,10 +415,21 @@ export default function rasterLayerPolyMixin(_layer) {
          })
        }
        if (typeof filter === "string") {
@@ -252,7 +267,7 @@ index 350d4df..e0c7774 100644
        }
  
        if (typeof globalFilter === "string" && globalFilter.length) {
-@@ -815,6 +826,16 @@ export default function rasterLayerPolyMixin(_layer) {
+@@ -815,6 +834,16 @@ export default function rasterLayerPolyMixin(_layer) {
      if (isContourType(state)) {
        validateContourState(state)
        bboxFilter = getContourBoundingBox(data, mapBounds)
