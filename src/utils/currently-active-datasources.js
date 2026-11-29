@@ -8,7 +8,8 @@ import { CHART_TYPES } from "constants/chart-types"
 // `store.omnifilters`
 const getFiltersByDataSource = (omnifilters) =>
   omnifilters.reduce((filtersBySource, filter) => {
-    filter.dataSources
+    const filterDataSources = filter?.dataSources || []
+    filterDataSources
       .filter((dataSource) => dataSource !== null)
       .forEach((dataSource) => {
         if (filtersBySource[dataSource] === undefined) {
@@ -38,14 +39,17 @@ const getFiltersInCurrentFilterSet = (state) => {
 export function getActiveChartDataSources(state, targetChartId) {
   const charts = state.charts || {}
   return Object.keys(charts)
-    .filter(
-      (chartId) =>
-        (state.charts[chartId].dataSource ||
-          state.charts[chartId].multiSources ||
-          state.charts[chartId].layers ||
-          state.charts[chartId].dataSelections) &&
+    .filter((chartId) => {
+      const chart = state.charts[chartId]
+      return (
+        chart &&
+        (chart.dataSource ||
+          chart.multiSources ||
+          chart.layers ||
+          chart.dataSelections) &&
         (targetChartId === undefined || targetChartId === chartId)
-    )
+      )
+    })
     .map((chartId) => {
       const chart = state.charts[chartId]
       const dataSources = []
@@ -109,3 +113,10 @@ export function getActiveDataSources(state, limitToCurrentFilterSet = false) {
 
 export const getFiltersInCurrentFilterSetByDataSource = (state) =>
   getFiltersByDataSource(getFiltersInCurrentFilterSet(state))
+
+export function getSavedAndActiveDataSources(state) {
+  const savedDataSources = Object.keys(state.dashboard?.dataSources || {})
+  return Array.from(
+    new Set([...savedDataSources, ...getActiveDataSources(state)])
+  )
+}

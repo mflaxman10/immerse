@@ -67,6 +67,7 @@ import { isMultiLayer } from "../charts/raster-chart/raster-utils"
 import { initRasterLayerIds } from "../utils/raster-layer-id-utils"
 import { hasParamSyntax } from "utils/parameters"
 import { getTablesForDataSource } from "components/join-manager/utils"
+import { getSavedAndActiveDataSources } from "utils/currently-active-datasources"
 import { buildDefaultCustomizableTopNOptions } from "vega/charts/top-n-utils"
 
 // This function automatically detects and fixes corrupted dashboards.
@@ -905,11 +906,11 @@ export function* initializeDashboard() {
     yield put(setStreamingInterval(interval))
   }
 
-  const { dataSources } = yield select((state) => state.dashboard)
-  const filters = yield select((state) => state.filters)
+  const currentState = yield select()
+  const { filters } = currentState
 
   yield all(
-    R.keys(dataSources).map((source) =>
+    getSavedAndActiveDataSources(currentState).map((source) =>
       call(
         getTableColumns,
         connector,
