@@ -210,3 +210,124 @@ body:not(.light2-mode):not(.light-mode) {
     }
   }
 }
+
+/* single-click action + metadata-icon redesign */
+.data-catalog-card-header {
+  position: relative;
+}
+
+.data-catalog-metadata-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: $charcoal;
+
+  &:hover {
+    background: #fff;
+  }
+}
+
+.data-catalog-metadata-popover {
+  position: absolute;
+  top: 40px;
+  right: 8px;
+  z-index: 5;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  padding: 8px;
+  width: 320px;
+  text-align: left;
+
+  .metadata-link-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 0;
+    font-size: 11px;
+  }
+
+  .metadata-link-label {
+    flex: 0 0 82px;
+    font-weight: 600;
+    color: $charcoal;
+  }
+
+  .metadata-link-href {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #555;
+    font-size: 10px;
+  }
+
+  .metadata-copy-btn {
+    flex: 0 0 auto;
+    border: 1px solid #ccc;
+    background: #f6f6f6;
+    border-radius: 3px;
+    font-size: 10px;
+    padding: 1px 6px;
+    cursor: pointer;
+
+    &:hover {
+      background: #eee;
+    }
+  }
+}
+
+.data-catalog-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+
+  .data-catalog-progress-bar {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #4a90d9 40%, #bcd7f5 60%, #4a90d9 100%);
+    background-size: 200% 100%;
+    animation: dcc-progress-slide 1.2s linear infinite;
+  }
+
+  .data-catalog-progress-label {
+    font-size: 11px;
+    color: $charcoal;
+    white-space: nowrap;
+  }
+}
+
+@keyframes dcc-progress-slide {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+.data-catalog-import-done {
+  color: #2e7d32;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.data-catalog-import-error {
+  color: #b71c1c;
+  font-size: 11px;
+  margin-top: 4px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

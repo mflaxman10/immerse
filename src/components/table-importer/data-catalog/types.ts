@@ -14,6 +14,11 @@ export type DataCatalogItem = {
   hasGeo: boolean
   accessKey?: string
   secretKey?: string
+  // portolan metadata links — shown in the per-tile metadata popover
+  manifestURL?: string
+  sha256URL?: string
+  filesURL?: string
+  thumbnailURL?: string
 }
 
 export type DataCatalog = {
