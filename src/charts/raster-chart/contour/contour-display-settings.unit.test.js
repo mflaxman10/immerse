@@ -9,6 +9,9 @@ import { contourChart } from "./fixtures"
 import Services from "services/immerse"
 
 describe("ContourDisplaySettings", () => {
+  // the initial render + mocked raster-stride query can exceed the default
+  // 5s timeout when the full suite runs in parallel
+  jest.setTimeout(20000)
   // Mock Redux useSelector hook
   const chartId = "1"
   let mockChart

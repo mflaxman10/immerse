@@ -149,14 +149,14 @@ const nullProps = {
 
 const enterValue = (container, field = "value", value = "1") => {
   const input = getByTestId(container, `filter-component-input-${field}`)
-  input.focus()
+  fireEvent.focus(input)
   fireEvent.change(input, { target: { value } })
-  input.blur()
+  fireEvent.blur(input)
 }
 
 const selectOptionByText = (container, text) => {
-  getByTestId(container, "filter-component-dropdown-menu").click()
-  getByText(container, text).click()
+  fireEvent.click(getByTestId(container, "filter-component-dropdown-menu"))
+  fireEvent.click(getByText(container, text))
 }
 
 describe("Filter component input fields", () => {
@@ -315,7 +315,7 @@ describe("Array filter component", () => {
     const { container } = render(
       <Filter {...defaultProps} filterMetaData={numericArrayContains} />
     )
-    getByTestId(container, "filter-component-dropdown-menu").click()
+    fireEvent.click(getByTestId(container, "filter-component-dropdown-menu"))
     expect(getByText(container, "Does not contain")).toBeTruthy()
     expect(queryByText(container, "Greater than")).toBeFalsy()
   })
@@ -347,7 +347,7 @@ describe("Custom selection filter component", () => {
 describe("Filter component dropdown", () => {
   it("should allow opening dropdown menu for dashboard filters", () => {
     const { container } = render(<Filter {...defaultProps} />)
-    getByTestId(container, "filter-component-dropdown-menu").click()
+    fireEvent.click(getByTestId(container, "filter-component-dropdown-menu"))
     expect(
       queryByTestId(container, "filter-component-dropdown-menu-open")
     ).toBeTruthy()
@@ -360,7 +360,7 @@ describe("Filter component dropdown", () => {
         filterMetaData={{ ...stringEquals, appliesTo: "CROSSFILTER" }}
       />
     )
-    getByTestId(container, "filter-component-dropdown-menu").click()
+    fireEvent.click(getByTestId(container, "filter-component-dropdown-menu"))
     expect(
       queryByTestId(container, "filter-component-dropdown-menu-open")
     ).toBeFalsy()
@@ -373,7 +373,7 @@ describe("Filter component dropdown", () => {
         filterMetaData={{ ...stringEquals, appliesTo: "CHART" }}
       />
     )
-    getByTestId(container, "filter-component-dropdown-menu").click()
+    fireEvent.click(getByTestId(container, "filter-component-dropdown-menu"))
     expect(
       queryByTestId(container, "filter-component-dropdown-menu-open")
     ).toBeTruthy()
@@ -403,7 +403,7 @@ describe("Filter component validation", () => {
         toggleFilter={toggleFilter}
       />
     )
-    getByTestId(container, "filter-component-toggle").click()
+    fireEvent.click(getByTestId(container, "filter-component-toggle"))
     enterValue(container, "value", "not a number")
     toggleFilter.mockClear()
     enterValue(container, "value", "7")

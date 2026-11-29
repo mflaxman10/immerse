@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react"
-import { render, waitFor } from "@testing-library/react"
+import { act, render, waitFor } from "@testing-library/react"
 import withStoreContext from "utils/test-helpers/with-store-context"
 import HeavyServicesProvider from "containers/heavy-services-provider"
 import mockAppState from "utils/test-helpers/mock-app-state"
@@ -240,10 +240,14 @@ describe("Dashboard Component", () => {
 
       const dashboardRoot = dashboardRef.current
 
-      dashboardRoot.setState({ rowHeight: 12, colWidth: 32 })
+      act(() => {
+        dashboardRoot.setState({ rowHeight: 12, colWidth: 32 })
+      })
       expect(dashboardRoot.state.rowHeight).toEqual(12)
 
-      dashboardRoot.recalculateGridLayout()
+      act(() => {
+        dashboardRoot.recalculateGridLayout()
+      })
 
       expect(dashboardRoot.state.rowHeight).toEqual(32)
     })

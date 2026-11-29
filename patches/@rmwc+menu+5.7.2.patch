@@ -1,0 +1,70 @@
+diff --git a/node_modules/@rmwc/menu/dist/menu-surface.js b/node_modules/@rmwc/menu/dist/menu-surface.js
+index d5e4388..a89f262 100644
+--- a/node_modules/@rmwc/menu/dist/menu-surface.js
++++ b/node_modules/@rmwc/menu/dist/menu-surface.js
+@@ -70,6 +70,21 @@ var MenuSurfaceRoot = base_1.componentFactory({
+     consumeProps: ['fixed']
+ });
+ /** A generic menu component for displaying any type of content. */
++
++// React 18 compat: hoisting to document.body moves the surface outside the
++// React root container, where React 18 delegated events can no longer reach
++// it. Hoist to the outermost ancestor below <body> (the React root
++// container) so synthetic events inside the menu keep working.
++var getRmwcHoistTarget = function (el) {
++    var node = el;
++    while (node && node.parentElement) {
++        if (node.parentElement === document.body) {
++            return node;
++        }
++        node = node.parentElement;
++    }
++    return document.body;
++};
+ var MenuSurface = /** @class */ (function (_super) {
+     __extends(MenuSurface, _super);
+     function MenuSurface(props) {
+@@ -252,7 +267,7 @@ var MenuSurface = /** @class */ (function (_super) {
+     MenuSurface.prototype.hoistMenuToBody = function () {
+         var _this = this;
+         if (this.root.ref && this.root.ref.parentElement) {
+-            document.body.appendChild(this.root.ref.parentElement.removeChild(this.root.ref));
++            getRmwcHoistTarget(this.root.ref).appendChild(this.root.ref.parentElement.removeChild(this.root.ref));
+             this.hoisted = true;
+             this.foundation.setIsHoisted(true);
+             // correct layout for open menu
+diff --git a/node_modules/@rmwc/menu/next/menu-surface.js b/node_modules/@rmwc/menu/next/menu-surface.js
+index 01cd82c..be4bb53 100644
+--- a/node_modules/@rmwc/menu/next/menu-surface.js
++++ b/node_modules/@rmwc/menu/next/menu-surface.js
+@@ -61,6 +61,21 @@ var MenuSurfaceRoot = componentFactory({
+     consumeProps: ['fixed']
+ });
+ /** A generic menu component for displaying any type of content. */
++
++// React 18 compat: hoisting to document.body moves the surface outside the
++// React root container, where React 18 delegated events can no longer reach
++// it. Hoist to the outermost ancestor below <body> (the React root
++// container) so synthetic events inside the menu keep working.
++var getRmwcHoistTarget = function (el) {
++    var node = el;
++    while (node && node.parentElement) {
++        if (node.parentElement === document.body) {
++            return node;
++        }
++        node = node.parentElement;
++    }
++    return document.body;
++};
+ var MenuSurface = /** @class */ (function (_super) {
+     __extends(MenuSurface, _super);
+     function MenuSurface(props) {
+@@ -243,7 +258,7 @@ var MenuSurface = /** @class */ (function (_super) {
+     MenuSurface.prototype.hoistMenuToBody = function () {
+         var _this = this;
+         if (this.root.ref && this.root.ref.parentElement) {
+-            document.body.appendChild(this.root.ref.parentElement.removeChild(this.root.ref));
++            getRmwcHoistTarget(this.root.ref).appendChild(this.root.ref.parentElement.removeChild(this.root.ref));
+             this.hoisted = true;
+             this.foundation.setIsHoisted(true);
+             // correct layout for open menu
