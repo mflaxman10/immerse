@@ -1,5 +1,59 @@
 # Dynamic DGGS Handoff — 2026-11-29 (post GPU-validation session)
 
+## UPDATE 2026-11-29 18:20 UTC — PRODUCTION DEPLOYED, DASHBOARD RENDERING END-TO-END
+Production heavydb now runs `install-render-c7f32820e5` (pid file:
+`/data/heavyai/prod-render-restore.log`, start with
+`HEAVYAI_INSTALL=/data/heavyai/install-render-c7f32820e5 /data/heavyai/run-heavydb.sh`).
+Rollback: same command with `install-render-20261129`.
+- All three `_dyn` views recreated WITH `cell_id AS rowid` — views do not expose a
+  rowid otherwise and choropleth render SQL (`rowid IN` selection path) fails with
+  "Column 'rowid' not found". View DDL: `/data/heavyai/dggs-test/view_{h3,s2,a5}_v2.sql`.
+- Server-side renders verified on prod for all three views (PNGs
+  `/data/heavyai/dggs-test/prod_render_glendale_bld_*_dyn.png`, 0.5-1.5s each —
+  remember Calcite computes ALL union branches, no bbox pushdown).
+- Dashboard 675 renders the dynamic choropleth end-to-end: hexagonal cells colored
+  by mean_flame_ft, zero console errors (headless playwright).
+
+### Frontend fixes required beyond commit 1766091 (all committed, bundle d7f648a):
+1. `fbe55a1` — bbox skip must emit no-op `77=77`, not "" (fragments join positionally).
+2. `b917b26` — compound AND/OR/multisource filters must DROP empty fragments before
+   joining; a multisource clause whose children all drop out left `( AND 77=77 ...)`.
+3. `e5daa80` — charting poly mixin `${bboxFilter} AND ${filter}` was unconditional;
+   empty bbox left a dangling AND. Fix lives in node_modules charting src AND
+   `patches/@heavyai+charting+3.0.0.patch` (regenerate with `npx patch-package`).
+4. `d7f648a` — dggs slider stashes res in chart.filters, which choropleths treat as
+   rowid selections → every cell rendered NULL/gray. `_dyn` geoTables now drop
+   layerFilter selection semantics in the poly mixin.
+Regression tests: `src/charts/raster-chart/dggs-bbox-emission.unit.test.js` (9 tests).
+
+### UNRESOLVED — production stability concern
+Both heavydb instances (prod pid 2159893 ~17:55, test pid 2098290) died SILENTLY
+within the same hour during repeated render validation — no FATAL log, no OOM in
+journal. Prod's last log lines were in the Vulkan renderer-restart path
+("Renderer restarted" then death). Watch for recurrence under render load; if
+renders against dyn views can kill the server, that is a blocking production issue.
+Check `journalctl -k` for segfaults next time.
+
+## UPDATE 2026-11-29 17:20 UTC — POLYGON CONSTRUCTORS VALIDATED, ALL THREE SYSTEMS GREEN
+Build `c7f32820e5` (commits: A5 boundary port + `80fcb4f09` DGGSRuntime.bc module load +
+`c7f32820e` route S2/A5 ctors through geo translation) is deployed on the maraathi TEST
+instance: `/data/heavyai/dggs-test/install-c7f32820e5`, started via `run-test-c7f32820e5.sh`,
+ports 6374/6376/6378/6379. Validated end-to-end:
+- Direct ctors: H3/S2/A5 `*_CellToBoundary_POLYGON(*_LonLatToCell(...))` all return POLYGON.
+- Bit-exactness vs reference oracles: H3 vertices exact match (h3 lib); S2 ring matches
+  s2sphere vertex-for-vertex IN ORDER; A5 ring matches python a5 exactly modulo ring-rotation
+  start vertex (valid WKT).
+- Dynamic grouped SQL shape renders for all three systems:
+  `/data/heavyai/dggs-test/dggs_ctor_validation_c7f32820e.json`, PNGs `dyn_{h3,s2,a5}_c7f32820e.png`
+  (visually verified: correct S2 quads, colored fills).
+- Two bugs fixed since `166d866ff3`: (1) DGGSRuntime.bc was never loaded as a runtime module;
+  (2) `RelAlgTranslator.cpp` only routed H3 ctor names into `translateGeoH3Function` — S2/A5
+  fell through to extension-function binding with "Function X not supported".
+- Production NOT yet deployed. Next: production deploy decision, then create S2/A5 `_dyn`
+  views via `/data/heavyai/dggs-test/create_views_prod.sql` + `deploy_prod.sh`, validate
+  dashboard 675 + slider/system switching.
+
+
 ## What is proven (with evidence)
 
 ### GPU-resident scalar indexing — ALL THREE systems validated on GPU

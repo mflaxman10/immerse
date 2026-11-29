@@ -113,6 +113,15 @@
   columns). Convention: geoTable ending `_dyn` skips bbox emission in
   charting raster-layer-poly-mixin + raster-chart preflight. Harmless at
   aggregate cardinalities. Regression tests: dggs-bbox-emission.unit.test.js.
+- Views MUST project `cell_id AS rowid` — views expose no rowid otherwise and
+  choropleth render SQL breaks ("Column 'rowid' not found"). DDL v2:
+  `/data/heavyai/dggs-test/view_{h3,s2,a5}_v2.sql` (deployed to prod 2026-11-29).
+- Charting `_dyn` patches (bbox skip, empty-bboxFilter AND guard, layerFilter
+  drop) live in node_modules/@heavyai/charting/src AND patches/@heavyai+charting+
+  3.0.0.patch — after editing charting src, regenerate with `npx patch-package
+  @heavyai/charting` or the patch is lost on reinstall. Empty filter fragments
+  are poison: fragments join positionally with AND in several places — skipped
+  filters must emit no-op `77=77`, compounds drop empty fragments before join.
 - View DDL generators + deploy scripts live in `/data/heavyai/dggs-test/`
   (create_views_prod.sql, deploy_prod.sh, redeploy_frontend.sh).
 
