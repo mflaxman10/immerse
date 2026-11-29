@@ -195,3 +195,21 @@ then webserver restart — verify ?v= token).
 - Residual: rapid-fire binds (<~10s apart) can race the async structural
   reset — user-paced switching is fine. Bin Shape dropdown clicks dispatch
   the same FS_DGGS_BIND, so the validated path IS the UI path.
+- Post-switch unfiltered-render race (fixed fs24): the recreated chart's
+  first render fires before the omnifilter syncs into the NEW crossfilter
+  dimension — no filter CHANGE occurs during recreation so the sync never
+  runs — and the heavy all-resolutions query can finish last, clobbering
+  the correct render. Fix in FS_DGGS_BIND: 2.5s post-bind, re-dispatch the
+  current res through window.__fsGridLevel (marked _refilter) — forces the
+  sync + a final filtered render. Verified: last render after switch is
+  `WHERE (77=77 AND res = 15) AND (res = 15)`.
+- Bin Shape dropdown options are conditional on r.dggs (fs23): DGGS charts
+  only see H3/S2/A5 — Square/Hexagon invoke the geoheat reconfiguration
+  path and break a DGGS choropleth. SPLICE ORDERING HAZARD: the options
+  splice rewrote the literal the trampoline splice anchored on — anchor
+  order/text must account for earlier splices in the same JSX props.
+- Validation grep hazard: res filters emit in QUALIFIED form
+  `"table"."res" = N` in log escapes — plain `res = N` grep misses them.
+  Extract full SQL instead of pattern-guessing.
+- Rescale validated all systems server-side: s2 res=20, a5 res=10, h3
+  res=6/7 all render with correct qualified filters, zero page errors.
