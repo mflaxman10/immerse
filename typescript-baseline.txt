@@ -579,30 +579,6 @@ src/components/navigation-bar/navigation-bar-container.tsx|TS2345|Argument of ty
 src/components/navigation-bar/navigation-bar-container.tsx|TS2554|Expected 1 arguments, but got 0.
 src/components/navigation-bar/navigation-bar-container.tsx|TS2741|Property 'isSideNavPinned' is missing in type '{ title: any; appVersion: any; connected: any; isTrial: false; isDemo: any; canCreateTable: any; user: any; username: any; database: any; hasCustomHomeRoute: boolean; isRenderingEnabled: any; isMSDEnabled: any; ... 10 more ...; showUnsavedChangesDialog: any; }' but required in type 'MappedProps'.
 src/components/navigation-bar/navigation-bar-container.unit.test.tsx|TS2554|Expected 1 arguments, but got 0.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2322|Type 'Function' is not assignable to type '(...args: any[]) => any'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2322|Type 'Function' is not assignable to type 'MouseEventHandler<HTMLDivElement>'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2322|Type 'boolean' is not assignable to type '(...args: any[]) => any'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2322|Type 'number' is not assignable to type 'NonNullable<string | object>'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2322|Type 'number' is not assignable to type 'NonNullable<string | object>'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2322|Type 'number' is not assignable to type 'string'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2322|Type '{ autosuggestResults: [object]; field: any; onMouseDown: (value: any) => void; }' is not assignable to type 'IntrinsicAttributes & Pick<{ onMouseDown: any; autosuggestResults: any; }, never> & Pick<InferProps<{ onMouseDown: Requireable<(...args: any[]) => any>; autosuggestResults: Requireable<...>; }>, "onMouseDown" | "autosuggestResults">'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'args' does not exist on type '{}'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'caseSensitive' does not exist on type 'Filter'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'caseSensitive' does not exist on type 'Filter'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'filterOperatorSelectorRef' does not exist on type 'FilterOperatorSelector'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'filterOperatorSelectorRef' does not exist on type 'FilterOperatorSelector'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'filterOperatorSelectorRef' does not exist on type 'FilterOperatorSelector'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'filterOperatorSelectorRef' does not exist on type 'FilterOperatorSelector'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'filterOperatorSelectorRef' does not exist on type 'FilterOperatorSelector'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'isRelative' does not exist on type '{}'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'textInput' does not exist on type 'FilterOperatorSelector'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'textInput' does not exist on type 'FilterOperatorSelector'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'textInput' does not exist on type 'FilterOperatorSelector'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'textInput' does not exist on type 'FilterOperatorSelector'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'textInput' does not exist on type 'FilterOperatorSelector'.
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2551|Property 'menuIsDisabled' does not exist on type 'Readonly<IOperatorSelectorProps>'. Did you mean 'isDisabled'?
-src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2551|Property 'menuIsDisabled' does not exist on type 'Readonly<IOperatorSelectorProps>'. Did you mean 'isDisabled'?
 src/components/new-filters/filter-component/filter-column-editor-actions.ts|TS2339|Property 'name' does not exist on type '{}'.
 src/components/new-filters/filter-sets/filter-sets-list.tsx|TS2322|Type 'Element' is not assignable to type 'undefined'.
 src/components/new-filters/filter-sets/filter-sets-list.tsx|TS2322|Type 'Element' is not assignable to type 'undefined'.
