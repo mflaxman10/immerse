@@ -33,7 +33,9 @@ const MeasuresLayerLegend: FC<OwnProps> = ({ measures, dataUi, chartId }) => {
       {measures.size.map((measure, index) => (
         <div
           className="measure-item-container"
-          key={`${measure.table}-${measure.type}-${index}`}
+          key={`${"table" in measure ? measure.table : "time-lag"}-${
+            measure.type
+          }-${index}`}
         >
           <div className="measure-item">
             <MarkStyleIcon

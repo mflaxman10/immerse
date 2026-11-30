@@ -748,10 +748,7 @@ src/components/shared-settings/palette-mapping/palette-mapping-delete-modal.tsx|
 src/components/shared-settings/palette-mapping/palette-mapping-delete-modal.tsx|TS2339|Property 'type' does not exist on type 'unknown'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2304|Cannot find name 'WarningAction'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2322|Type '{ paletteMapping: PaletteMapping; isDirty: boolean; onClear: () => void; onSave: () => void; onSaveAs: () => void; onDelete: () => void; onReset: () => void; }' is not assignable to type 'IntrinsicAttributes & { paletteMapping: PaletteMapping; onClear: () => void; onSave: () => void; onDelete: () => void; onReset: () => void; isDirty: boolean; }'.
-src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'column' does not exist on type 'MeasureExpression & { paletteMappingId?: string; lastPaletteMappingId?: string; }'.
-src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'column' does not exist on type 'MeasureExpression & { paletteMappingId?: string; lastPaletteMappingId?: string; }'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'table' does not exist on type 'MeasureExpression & { paletteMappingId?: string; lastPaletteMappingId?: string; }'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'table' does not exist on type '{} | Dimension'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'table' does not exist on type '{}'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'value' does not exist on type '{} | Dimension'.
@@ -1131,7 +1128,6 @@ src/reducers/charts/charts-reducer.ts|TS2769|No overload matches this call.
 src/reducers/charts/charts-reducer.ts|TS2769|No overload matches this call.
 src/reducers/charts/helpers/color-helpers.ts|TS2322|Type '{ key: any; type: "solid"; name: string; val: string[]; } | { key: any; type: "ordinal"; name: string; val: string[]; } | { key: any; type: "quantitative"; name: string; val: string[]; }' is not assignable to type '{ name: string; val: string[]; type: PaletteType; }'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'categories' does not exist on type 'Measure'.
-src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression & { paletteMappingId?: string; lastPaletteMappingId?: string; }'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'data' does not exist on type 'ChartState'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'defaultOtherRange' does not exist on type 'string[]'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'defaultOtherRange' does not exist on type 'string[]'.
@@ -1240,10 +1236,6 @@ src/vega/actions/custom-sql-data-selection-thunks.ts|TS2554|Expected 0 arguments
 src/vega/actions/data-selection-thunks.ts|TS2322|Type 'string' is not assignable to type 'number'.
 src/vega/actions/data-selection-thunks.ts|TS2322|Type '{ type: string; table: any; column: any; name: any; sql: any; sharedCustom: boolean; globalCustom: boolean; }' is not assignable to type 'CustomSqlExpression'.
 src/vega/actions/data-selection-thunks.ts|TS2322|Type '{ type: string; table: any; column: any; name: any; sql: any; sharedCustom: boolean; globalCustom: boolean; }' is not assignable to type 'CustomSqlExpression'.
-src/vega/actions/data-selection-thunks.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression'.
-src/vega/actions/data-selection-thunks.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression'.
-src/vega/actions/data-selection-thunks.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression'.
-src/vega/actions/data-selection-thunks.ts|TS2339|Property 'minMax' does not exist on type 'MeasureExpression'.
 src/vega/actions/data-selection-thunks.ts|TS2345|Argument of type '{ chartId: string; layerId: string; isMeasure: true; }' is not assignable to parameter of type '{ chartId: string; layerId: string; isMeasure: boolean; pmId: string; }'.
 src/vega/actions/data-selection-thunks.ts|TS2345|Argument of type '{ chartId: string; layerId: string; isMeasure: true; }' is not assignable to parameter of type '{ chartId: string; layerId: string; isMeasure: boolean; pmId: string; }'.
 src/vega/actions/data-selection-thunks.ts|TS2554|Expected 0 arguments, but got 1.
@@ -1267,7 +1259,6 @@ src/vega/actions/filter-action-creators.ts|TS2367|This comparison appears to be 
 src/vega/actions/raster-action-creators.ts|TS2304|Cannot find name 'getState'.
 src/vega/actions/raster-action-creators.ts|TS2353|Object literal may only specify known properties, and 'table' does not exist in type '{ connector: any; dashboardId: any; chartId: any; keyModifier?: string; tableName: any; }'.
 src/vega/actions/time-lag-settings-thunks.ts|TS2304|Cannot find name 'CHART_TYPES'.
-src/vega/actions/time-lag-settings-thunks.ts|TS2339|Property 'id' does not exist on type 'ComboSizeMeasureExpression'.
 src/vega/actions/time-lag-settings-thunks.ts|TS2345|Argument of type '"line"' is not assignable to parameter of type 'VegaMarkTypes'.
 src/vega/actions/vega-data-thunks.ts|TS2322|Type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec' is not assignable to type 'VegaComboChartQuerySpec'.
 src/vega/actions/vega-data-thunks.ts|TS2322|Type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec' is not assignable to type 'VegaComboChartQuerySpec'.
@@ -1314,9 +1305,6 @@ src/vega/charts/box-plot-chart/helpers/spec/marks.ts|TS2322|Type '{ type: string
 src/vega/charts/box-plot-chart/helpers/spec/scales.ts|TS2322|Type '"scrollingband"' is not assignable to type '"time" | "linear" | "log" | "ordinal" | "band" | "point" | "sequential" | "utc" | "identity" | "symlog" | "pow" | "sqrt" | "quantile" | "quantize" | "threshold" | "bin-ordinal"'.
 src/vega/charts/box-plot-chart/helpers/transformData.ts|TS2322|Type 'unknown' is not assignable to type 'object'.
 src/vega/charts/box-plot-chart/helpers/transformData.ts|TS2339|Property 'disabled' does not exist on type '{}'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'aggregate' does not exist on type 'MeasureExpression'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression'.
 src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaBoxPlotChartQuerySpec'.
 src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaBoxPlotChartQuerySpec'.
 src/vega/charts/box-plot-chart/query-building.ts|TS2345|Argument of type 'VegaBoxPlotChartQuerySpec' is not assignable to parameter of type 'VegaComboChartQuerySpec'.
@@ -1385,9 +1373,6 @@ src/vega/charts/combo-chart/combo-chart.unit.test.ts|TS2345|Argument of type '{ 
 src/vega/charts/combo-chart/combo-chart.unit.test.ts|TS2345|Argument of type '{ table: { name: string; }; dimensions: { xAxis: { type: string; column: { name: string; }; }[]; }; measures: { size: { type: string; }[]; }; }' is not assignable to parameter of type 'ComboDataSelection'.
 src/vega/charts/combo-chart/combo-chart.unit.test.ts|TS2345|Argument of type '{ table: { name: string; }; dimensions: { xAxis: { type: string; column: { name: string; }; }[]; }; measures: { size: { type: string; }[]; }; }' is not assignable to parameter of type 'ComboDataSelection'.
 src/vega/charts/combo-chart/combo-chart.unit.test.ts|TS2345|Argument of type '{ table: { name: string; }; dimensions: { xAxis: { type: string; column: { name: string; }; }[]; }; measures: { size: { type: string; }[]; }; }' is not assignable to parameter of type 'ComboDataSelection'.
-src/vega/charts/combo-chart/query-building.ts|TS2339|Property 'aggregate' does not exist on type 'MeasureExpression'.
-src/vega/charts/combo-chart/query-building.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression'.
-src/vega/charts/combo-chart/query-building.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression'.
 src/vega/charts/combo-chart/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
 src/vega/charts/combo-chart/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
 src/vega/charts/combo-chart/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
@@ -1500,7 +1485,6 @@ src/vega/components/ContourIntervalPanel/index.tsx|TS2339|Property 'children' do
 src/vega/components/ContourIntervalPanel/index.tsx|TS2345|Argument of type 'string' is not assignable to parameter of type 'number'.
 src/vega/components/ContourIntervalPanel/index.tsx|TS2741|Property 'onColorChange' is missing in type '{ selectedColor: string; onColorBlur: (c: string) => null; colorPalette: any; validateColor: (hex: string) => boolean; }' but required in type 'OwnProps'.
 src/vega/components/LayersLegend/MeasuresLayerLegend.tsx|TS2339|Property 'charts' does not exist on type 'DefaultRootState'.
-src/vega/components/LayersLegend/MeasuresLayerLegend.tsx|TS2339|Property 'table' does not exist on type 'ComboSizeMeasureExpression'.
 src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2339|Property 'color' does not exist on type 'any[]'.
 src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2339|Property 'disabled' does not exist on type 'any[]'.
 src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2339|Property 'isAllOther' does not exist on type 'any[]'.
@@ -1545,14 +1529,6 @@ src/vega/components/SourceSelector/ChartSourceSelector.tsx|TS2339|Property 'data
 src/vega/components/SourceSelector/ChartSourceSelector.tsx|TS2339|Property 'joinDataSources' does not exist on type '{ tables: Tables; tablesMeta: any; }'.
 src/vega/components/SourceSelector/ChartSourceSelector.tsx|TS2339|Property 'length' does not exist on type '{}'.
 src/vega/components/SourceSelector/ChartSourceSelector.tsx|TS2339|Property 'table_name' does not exist on type 'TableResult'.
-src/vega/components/TimeComparison/MeasuresToCompare.tsx|TS2339|Property 'globalCustom' does not exist on type 'ComboSizeMeasureExpression'.
-src/vega/components/TimeComparison/MeasuresToCompare.tsx|TS2339|Property 'globalCustom' does not exist on type 'ComboSizeMeasureExpression'.
-src/vega/components/TimeComparison/MeasuresToCompare.tsx|TS2339|Property 'id' does not exist on type 'ComboSizeMeasureExpression'.
-src/vega/components/TimeComparison/MeasuresToCompare.tsx|TS2339|Property 'mode' does not exist on type 'ComboSizeMeasureExpression'.
-src/vega/components/TimeComparison/MeasuresToCompare.tsx|TS2339|Property 'mode' does not exist on type 'ComboSizeMeasureExpression'.
-src/vega/components/TimeComparison/MeasuresToCompare.tsx|TS2339|Property 'sharedCustom' does not exist on type 'ComboSizeMeasureExpression'.
-src/vega/components/TimeComparison/MeasuresToCompare.tsx|TS2339|Property 'sharedCustom' does not exist on type 'ComboSizeMeasureExpression'.
-src/vega/components/TimeComparison/MeasuresToCompare.tsx|TS2339|Property 'sql' does not exist on type 'ComboSizeMeasureExpression'.
 src/vega/components/TimeComparison/TimeComparison.tsx|TS2339|Property 'actions' does not exist on type 'Props'.
 src/vega/components/TimeComparison/TimeComparison.tsx|TS2740|Type '{ millisecond: { label: string; value: string; }[]; second: { label: string; value: string; }[]; minute: { label: string; value: string; }[]; hour: { label: string; value: string; }[]; day: { label: string; value: string; }[]; ... 4 more ...; decade: { ...; }[]; }' is missing the following properties from type 'Record<BinnedTimeUnit, MultiSelectOption[]>': auto, nanosecond, microsecond, quarterday, and 2 more.
 src/vega/components/TimeDimBinning/TimeDimBinning.tsx|TS2745|This JSX tag's 'children' prop expects type '[ReactNode]' which requires multiple children, but only a single child was provided.
@@ -1652,13 +1628,10 @@ src/vega/utils/data-selection.ts|TS2339|Property 'dataSelections' does not exist
 src/vega/utils/data-selection.ts|TS2339|Property 'dataSelections' does not exist on type 'Chart'.
 src/vega/utils/data-selection.ts|TS2339|Property 'globalCustom' does not exist on type 'DimensionExpression'.
 src/vega/utils/data-selection.ts|TS2339|Property 'globalCustom' does not exist on type 'Expression'.
-src/vega/utils/data-selection.ts|TS2339|Property 'globalCustom' does not exist on type 'MeasureExpression'.
 src/vega/utils/data-selection.ts|TS2339|Property 'sharedCustom' does not exist on type 'DimensionExpression'.
 src/vega/utils/data-selection.ts|TS2339|Property 'sharedCustom' does not exist on type 'Expression'.
-src/vega/utils/data-selection.ts|TS2339|Property 'sharedCustom' does not exist on type 'MeasureExpression'.
 src/vega/utils/data-selection.ts|TS2339|Property 'sql' does not exist on type 'DimensionExpression'.
 src/vega/utils/data-selection.ts|TS2339|Property 'sql' does not exist on type 'Expression'.
-src/vega/utils/data-selection.ts|TS2339|Property 'sql' does not exist on type 'MeasureExpression'.
 src/vega/utils/data.ts|TS2339|Property 'filters' does not exist on type 'Filter'.
 src/vega/utils/data.ts|TS2339|Property 'filters' does not exist on type 'Filter'.
 src/vega/utils/data.ts|TS2339|Property 'filters' does not exist on type 'Filter'.

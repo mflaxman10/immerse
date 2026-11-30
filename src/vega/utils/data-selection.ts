@@ -177,8 +177,10 @@ export const getMeasureLabel = (
   measure: MeasureExpression | ColumnExpression,
   timeLagSettings: TimeLagSettings | null = null
 ): string => {
-  if (measure.sharedCustom || measure.globalCustom) {
-    return measure.sql
+  if (measure.type === CUSTOM_SQL_SELECTOR_TYPE) {
+    return measure.sharedCustom || measure.globalCustom
+      ? measure.sql
+      : measure.name
   }
 
   switch (measure.type) {
@@ -188,8 +190,6 @@ export const getMeasureLabel = (
       return measure.column.value
     case "column_aggregate":
       return `${measure.aggregate} ${measure.column.value}`
-    case CUSTOM_SQL_SELECTOR_TYPE:
-      return measure.name
     case TIME_LAG_EXPRESSION_TYPE:
       return `LAG(${timeLagSettings.label}): ${getMeasureLabel(
         measure.measure

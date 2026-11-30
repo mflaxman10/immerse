@@ -264,9 +264,14 @@ export const setMeasure = (
   }
 
   // store minMax value in measure data for log scale option display
-  if (cf && measure?.column?.value && isNumericType(measure?.column?.type)) {
+  if (
+    cf &&
+    "column" in measure &&
+    measure.column?.value &&
+    isNumericType(measure.column.type)
+  ) {
     const minMax = await cf.getMinMax(measure.column.value)
-    measure.minMax = minMax
+    ;(measure as MeasureExpression & { minMax?: number[] }).minMax = minMax
   }
 
   dispatch(clearPaletteMapping({ chartId, layerId, isMeasure: true }))

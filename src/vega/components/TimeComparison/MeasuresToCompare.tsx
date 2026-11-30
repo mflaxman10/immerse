@@ -6,6 +6,7 @@ import {
   ComboSizeMeasureExpression,
   CUSTOM_SQL_SELECTOR_TYPE,
   TIME_LAG_EXPRESSION_TYPE,
+  TimeLagExpression,
   TimeLagMode
 } from "vega/constants/data-selection-types"
 import { Switch } from "widgets/switch/Switch"
@@ -19,23 +20,24 @@ type OwnProps = {
 }
 
 const measureLabel = (measure: ComboSizeMeasureExpression): string => {
-  if (measure.sharedCustom || measure.globalCustom) {
-    return measure.sql
+  if (measure.type === CUSTOM_SQL_SELECTOR_TYPE) {
+    return measure.sharedCustom || measure.globalCustom
+      ? measure.sql
+      : measure.name
   }
+
   switch (measure.type) {
     case "count":
       return "# Records"
     case "column_aggregate":
       return measure.column.value
-    case CUSTOM_SQL_SELECTOR_TYPE:
-      return measure.name
     default:
       throw new Error("Unsupported measure expression type")
   }
 }
 
 const measureLabelSubtitle = (measure: ComboSizeMeasureExpression): string => {
-  if (measure.sharedCustom || measure.globalCustom) {
+  if (measure.type === CUSTOM_SQL_SELECTOR_TYPE) {
     return "Custom"
   }
 
@@ -44,12 +46,15 @@ const measureLabelSubtitle = (measure: ComboSizeMeasureExpression): string => {
       return "Count"
     case "column_aggregate":
       return measure.aggregate
-    case CUSTOM_SQL_SELECTOR_TYPE:
-      return "Custom"
     default:
       throw new Error("Unsupported measure expression type")
   }
 }
+
+const isTimeLagMeasure = (
+  measure: ComboSizeMeasureExpression
+): measure is ComboSizeMeasureExpression & TimeLagExpression =>
+  measure.type === TIME_LAG_EXPRESSION_TYPE
 
 const MeasuresToCompare: FC<OwnProps> = ({
   sizeMeasures,
@@ -67,7 +72,13 @@ const MeasuresToCompare: FC<OwnProps> = ({
           return null
         }
         const linkedTimeLagMeasure = sizeMeasure.linkedTimeLagId
-          ? sizeMeasures.find(({ id }) => sizeMeasure.linkedTimeLagId === id)
+          ? sizeMeasures.find(
+              (
+                measure
+              ): measure is ComboSizeMeasureExpression & TimeLagExpression =>
+                isTimeLagMeasure(measure) &&
+                measure.id === sizeMeasure.linkedTimeLagId
+            )
           : null
         return (
           <div className="measures-to-compare-item" key={index}>

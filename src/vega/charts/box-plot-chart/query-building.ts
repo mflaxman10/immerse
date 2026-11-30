@@ -149,6 +149,7 @@ export const buildBoxPlotQuery = ({
   const colorMeasure = querySpec.colorMeasure
   if (colorMeasure) {
     if (
+      colorMeasure.type === "column_aggregate" &&
       colorMeasure.aggregate === "Mode" &&
       dimensions.some(({ column }) => isEqual(colorMeasure.column, column))
     ) {

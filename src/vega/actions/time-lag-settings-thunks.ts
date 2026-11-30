@@ -90,7 +90,8 @@ export const toggleBaseMeasureTimeLag = (
     const timeLagId = baseMeasure.linkedTimeLagId
     dispatch(unlinkBaseMeasureToTimeLag(chartId, layerId, measureIndex))
     const timeLagExprIndex = sizeMeasures.findIndex(
-      ({ id }) => id === timeLagId
+      (measure) =>
+        measure.type === TIME_LAG_EXPRESSION_TYPE && measure.id === timeLagId
     )
     if (timeLagExprIndex > -1) {
       dispatch(clearMeasure(chartId, layerId, "size", timeLagExprIndex))

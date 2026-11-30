@@ -179,8 +179,11 @@ export const PaletteMappingSelector = ({
     if ([CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(chart.type)) {
       const layer = getLayerById(chart.dataSelections, layerId)
       dataSource = layer?.table?.name
+      const measureColor = layer?.measures?.color
       column =
-        layer?.measures?.color?.column?.value ??
+        (measureColor && "column" in measureColor
+          ? measureColor.column?.value
+          : undefined) ??
         layer?.dimensions?.color?.column?.value ??
         layer?.dimensions?.xAxis?.[0].column?.value
     }
@@ -232,7 +235,10 @@ export const PaletteMappingSelector = ({
     if (isComboOrBoxPlotChart) {
       const layer = getLayerById(chart.dataSelections, layerId)
       if (isMeasure) {
-        return layer?.measures?.color?.table
+        const measureColor = layer?.measures?.color
+        return measureColor && "table" in measureColor
+          ? measureColor.table
+          : undefined
       } else if (layer?.dimensions?.color) {
         return layer?.dimensions?.color?.table
       } else {
@@ -247,8 +253,10 @@ export const PaletteMappingSelector = ({
     if (isComboOrBoxPlotChart) {
       const layer = getLayerById(chart.dataSelections, layerId)
       if (isMeasure) {
-        const selector = layer?.measures?.color?.column
-        return [selector.table, selector.value]
+        const measureColor = layer?.measures?.color
+        const selector =
+          measureColor && "column" in measureColor ? measureColor.column : null
+        return [selector?.table, selector?.value]
       } else if (layer?.dimensions?.color) {
         if (layer?.dimensions?.color?.type === "custom_sql") {
           // May not have a displayable value for custom SQL columns, leaving this undefined.

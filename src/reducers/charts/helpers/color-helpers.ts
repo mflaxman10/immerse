@@ -496,7 +496,9 @@ const vegaComboCategoricalColor = (
       getColors(CHARTS_DEFAULT_COLORS).custom.defaultOtherRange,
     hideOther: false,
     column: isMeasure
-      ? layer?.measures?.color?.column?.column
+      ? layer?.measures?.color && "column" in layer.measures.color
+        ? layer.measures.color.column?.column
+        : undefined
       : layer?.dimensions?.color?.column?.column
   }
 }
