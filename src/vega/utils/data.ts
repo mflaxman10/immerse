@@ -5,6 +5,8 @@ import {
   ComputedMinMax,
   VegaComboLayerData,
   VegaComboLayerBeatData,
+  VegaBoxPlotLayerData,
+  VegaBoxPlotLayerBeatData,
   MinMaxData,
   BaseDimensionScaleSettings
 } from "vega/charts/types"
@@ -34,6 +36,22 @@ export const getLatestBeatData = (
 ): VegaComboLayerBeatData | undefined => {
   if (layerBeats) {
     // Sort in reverse, to get most recent populated beat data
+    for (const [, beatData] of Object.entries(layerBeats).sort(
+      ([keyA], [keyB]) => Number(keyB) - Number(keyA)
+    )) {
+      if (beatData && !beatData.incomplete) {
+        return beatData
+      }
+    }
+  }
+
+  return undefined
+}
+
+export const getLatestBoxPlotBeatData = (
+  layerBeats: VegaBoxPlotLayerData
+): VegaBoxPlotLayerBeatData | undefined => {
+  if (layerBeats) {
     for (const [, beatData] of Object.entries(layerBeats).sort(
       ([keyA], [keyB]) => Number(keyB) - Number(keyA)
     )) {

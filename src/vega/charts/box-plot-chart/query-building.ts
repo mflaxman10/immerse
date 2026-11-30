@@ -15,6 +15,7 @@ import {
 } from "vega/constants/filter-types"
 import { VegaBoxPlotChartQuerySpec } from "../types"
 import {
+  ComboSizeMeasureExpression,
   DimensionExpression,
   isGroupableTime,
   TIME_LAG_EXPRESSION_TYPE,
@@ -28,6 +29,18 @@ import {
   MinMax
 } from "vega/utils/query-building"
 import { DEFAULT_VIOLIN_PRECISION } from "components/chart-settings/box-plot/components/data-formatting-components/data-settings"
+
+const rawMeasureExprStr = (measure: ComboSizeMeasureExpression): string => {
+  if (measure.type === "custom_sql") {
+    return measure.sql
+  }
+  if (measure.type === "column" || measure.type === "column_aggregate") {
+    return measure.column.value
+  }
+  throw new Error(
+    `Unsupported box plot measure expression type: ${measure.type}`
+  )
+}
 
 export const buildBoxPlotQuery = ({
   querySpec,
@@ -51,11 +64,10 @@ export const buildBoxPlotQuery = ({
   let sortColumnName = querySpec.sortColumn.col.name
 
   const dimensions = querySpec.baseDimensions
-  const sizeMeasureExprs = querySpec.sizeMeasures.map(
-    (sizeMeasure) =>
-      sizeMeasure.type === TIME_LAG_EXPRESSION_TYPE
-        ? buildTimeLagExpr(sizeMeasure, minmax, numTopNGroups, querySpec)
-        : sizeMeasure.column.value // measureToExprStr(sizeMeasure)
+  const sizeMeasureExprs = querySpec.sizeMeasures.map((sizeMeasure) =>
+    sizeMeasure.type === TIME_LAG_EXPRESSION_TYPE
+      ? buildTimeLagExpr(sizeMeasure, minmax, numTopNGroups, querySpec)
+      : rawMeasureExprStr(sizeMeasure)
   )
 
   const withSubqueries: Record<string, string> = {}
@@ -450,8 +462,8 @@ export const buildOutliersQuery = ({
   querySpec: VegaBoxPlotChartQuerySpec
 }) => {
   const dimensions = querySpec.baseDimensions
-  const sizeMeasureExprs = querySpec.sizeMeasures.map(
-    (sizeMeasure) => sizeMeasure.column.value
+  const sizeMeasureExprs = querySpec.sizeMeasures.map((sizeMeasure) =>
+    rawMeasureExprStr(sizeMeasure)
   )
   const baseDimension = dimensions[0].column.value
   const dataSource = querySpec.table
@@ -556,6 +568,7 @@ export const buildViolinPlotQuery = ({
   domainValues
 }: {
   querySpec: VegaBoxPlotChartQuerySpec
+  layerIndex?: number
   minmax?: MinMax
   domainValues?: Set<string>
 }) => {
@@ -569,13 +582,15 @@ export const buildViolinPlotQuery = ({
 
   if (min === max) {
     throw new Error(
-      `Failed to generate box plot, min and max values of ${querySpec.sizeMeasures[0].column.value} are the same. `
+      `Failed to generate box plot, min and max values of ${rawMeasureExprStr(
+        querySpec.sizeMeasures[0]
+      )} are the same. `
     )
   }
 
   const dimensions = querySpec.baseDimensions
-  const sizeMeasureExprs = querySpec.sizeMeasures.map(
-    (sizeMeasure) => sizeMeasure.column.value
+  const sizeMeasureExprs = querySpec.sizeMeasures.map((sizeMeasure) =>
+    rawMeasureExprStr(sizeMeasure)
   )
 
   const withSubqueries: Record<string, string> = {}

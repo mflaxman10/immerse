@@ -14,7 +14,7 @@ import { buildCrossLinkFilters } from "utils/crosslink-utils"
 // utilities
 import { importableStore as store } from "store/importableStore"
 import { getColorsForScheme } from "vega/charts/color-utils"
-import { extentByAxis, getLatestBeatData } from "vega/utils/data"
+import { extentByAxis, getLatestBoxPlotBeatData } from "vega/utils/data"
 import { getUserConfigurableUISettings } from "reducers/user-configurable-ui-reducer"
 import ForwardSelect from "vega/utils/forward-select"
 import VegaChannel from "vega/components/Vega/VegaChannel"
@@ -467,7 +467,7 @@ export const mapStateToProps = () => {
       return (
         data?.focus?.map(
           (layerBeats) =>
-            getLatestBeatData(layerBeats) ||
+            getLatestBoxPlotBeatData(layerBeats) ||
             ({} as Partial<VegaBoxPlotLayerBeatData>)
         ) ?? []
       )
@@ -862,24 +862,16 @@ export const mapStateToProps = () => {
     dataSelectionsSelector,
     idSelector,
     (_, dataSelections, chartId) => {
-      return dataSelections.reduce(
-        (
-          acc: {
-            [key: string]: Array<object>
-          },
-          ds
-        ) => {
-          const dataSource = ds.table?.name
-          const layerId = ds.layerId
-          const tables = getTablesForDataSource(dataSource)
-          acc[layerId] = getJoinFilters({
-            tables,
-            chartId
-          })
-          return acc
-        },
-        {}
-      )
+      return dataSelections.reduce((acc: { [key: string]: string[] }, ds) => {
+        const dataSource = ds.table?.name
+        const layerId = ds.layerId
+        const tables = getTablesForDataSource(dataSource)
+        acc[layerId] = getJoinFilters({
+          tables,
+          chartId
+        })
+        return acc
+      }, {})
     }
   )
 

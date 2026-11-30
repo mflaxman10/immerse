@@ -1488,47 +1488,16 @@ src/vega/actions/vega-data-thunks.ts|TS2345|Argument of type 'unknown' is not as
 src/vega/actions/vega-data-thunks.ts|TS2741|Property 'allOthersSentinel' is missing in type '{ minmaxQuery: string; minmax: any; groupByDimensionQuery: any; groupByDimension: any; tableQuery: string; table: any; fullMinMax: any; }' but required in type 'VegaComboLayerBeatData'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2304|Cannot find name 'CrossLink'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2322|Type 'FilterMetadata' is not assignable to type 'ChartFilterMetadata'.
-src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2339|Property 'outliersData' does not exist on type 'VegaComboLayerBeatData | Partial<VegaBoxPlotLayerBeatData>'.
-src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2339|Property 'outliersData' does not exist on type 'VegaComboLayerBeatData | Partial<VegaBoxPlotLayerBeatData>'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2339|Property 'topNoptions' does not exist on type 'BoxPlotDataSelection'.
-src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2339|Property 'violinData' does not exist on type 'VegaComboLayerBeatData | Partial<VegaBoxPlotLayerBeatData>'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2339|Property 'zoomTo' does not exist on type 'Props'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2345|Argument of type 'Record<string, any>' is not assignable to parameter of type 'BoxPlotData'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2345|Argument of type 'Record<string, any>[]' is not assignable to parameter of type 'BoxPlotData[]'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2345|Argument of type 'VegaBoxPlotChart' is not assignable to parameter of type 'VegaComboChart'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2345|Argument of type '{ boxPlotTable: any[]; violinPlotTable: any[]; outliersTable: any[]; tooltipTable: TooltipTable[]; }' is not assignable to parameter of type 'TransformedDatum[]'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2559|Type '{ box: Record<string, any>[]; }' has no properties in common with type 'DataByVisualization'.
-src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2741|Property 'groupByDimension' is missing in type '{ type: "vega-box-plot"; dataKey: "range" | "focus"; table: number[]; }' but required in type 'VegaBoxPlotQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2769|No overload matches this call.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2322|Type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec' is not assignable to type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2322|Type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec' is not assignable to type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2322|Type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec' is not assignable to type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2322|Type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec' is not assignable to type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2322|Type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec' is not assignable to type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'baseDimensions' does not exist on type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec'.
 src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'color' does not exist on type '{ xAxis: DimensionExpression[]; }'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'manualDomainExtents' does not exist on type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'outliersEnabled' does not exist on type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'outliersEnabled' does not exist on type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'rangeFilter' does not exist on type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'reduce' does not exist on type 'string | VegaComboChartQuerySpec[] | VegaBoxPlotChartQuerySpec[]'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'sizeMeasures' does not exist on type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec'.
 src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'topNoptions' does not exist on type 'BoxPlotDataSelection'.
 src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2345|Argument of type 'VegaLayerBeatData' is not assignable to parameter of type 'VegaComboLayerBeatData'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2345|Argument of type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec' is not assignable to parameter of type 'VegaChartQuerySpec'.
 src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'Error'.
 src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2740|Type 'Record<string, any>' is missing the following properties from type 'any[]': length, pop, push, concat, and 35 more.
 src/vega/charts/box-plot-chart/helpers/spec/buildSpec.ts|TS2322|Type '{ name: string; type: string; encode: { update: { width: { signal: string; }; height: { signal: string; }; fill: { value: string; }; }; }; signals: ({ name: string; update: string; description?: undefined; on?: undefined; push?: undefined; } | { ...; } | { ...; })[]; marks: (ArcMark | ... 10 more ... | TrailMark)[];...' is not assignable to type 'Mark[]'.
@@ -1537,24 +1506,6 @@ src/vega/charts/box-plot-chart/helpers/spec/scales.ts|TS2322|Type '"scrollingban
 src/vega/charts/box-plot-chart/helpers/transformData.ts|TS2322|Type 'unknown' is not assignable to type 'object'.
 src/vega/charts/box-plot-chart/helpers/transformData.ts|TS2339|Property 'disabled' does not exist on type '{}'.
 src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'aggregate' does not exist on type 'MeasureExpression'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'binSettings' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'binSettings' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'binSettings' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'binSettings' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'binSettings' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'binSettings' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'binSettings' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'binSettings' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'binSettings' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'binSettings' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'binSettings' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'binSettings' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'binSettings' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'binSettings' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'column' does not exist on type 'CountExpression | ColumnExpression | ColumnAggregateExpression | CustomSqlExpression | ... 7 more ... | (CustomSqlExpression & { ...; })'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression'.
 src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression'.
 src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression'.
 src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaBoxPlotChartQuerySpec'.

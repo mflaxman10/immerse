@@ -9,6 +9,7 @@ import {
 import {
   DimensionExpression,
   MeasureExpression,
+  ComboSizeMeasureExpression,
   ComboDataSelection,
   BoxPlotDataSelection,
   SortColumn,
@@ -291,7 +292,7 @@ export type DataKey = "focus" | "range"
 
 // type LayerId = string
 export type VegaComboData = Record<DataKey, VegaComboLayerData[]>
-export type VegaBoxPlotData = Record<DataKey, VegaComboLayerData[]>
+export type VegaBoxPlotData = Record<DataKey, VegaBoxPlotLayerData[]>
 
 export type VegaLayerBeatData =
   | VegaBoxPlotLayerBeatData
@@ -593,7 +594,7 @@ export type VegaBoxPlotChartQuerySpec = {
   // Version 2 will have group by
   // groupByDimension: DimensionExpression | null
   // TODO: will we have size measures? seems to be just color
-  sizeMeasures: MeasureExpression[]
+  sizeMeasures: ComboSizeMeasureExpression[]
   colorMeasure: MeasureExpression | null
   // TODO: Check this? enabledgroups?
   groups?: string[]
@@ -602,6 +603,8 @@ export type VegaBoxPlotChartQuerySpec = {
   nullDimensionsEnabled: boolean
   appliedFilters: FilterAndCohort[]
   sortColumn: SortColumn
+  binSettings?: BaseDimensionScaleSettings | null
+  rangeFilter?: ChartFilterMetadata
   joinFilters: string[]
   centerLineType: BoxPlotCenterLineType
   outliersEnabled: boolean
@@ -622,7 +625,7 @@ export type VegaComboQuerySpec = {
 export type VegaBoxPlotQuerySpec = {
   type: "vega-box-plot"
   dataKey: DataKey
-  groupByDimension: (VegaBoxPlotTopNQuerySpec | undefined)[]
+  groupByDimension?: (VegaBoxPlotTopNQuerySpec | undefined)[]
   table: VegaBoxPlotChartQuerySpec[]
 }
 

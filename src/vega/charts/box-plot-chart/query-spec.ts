@@ -3,7 +3,7 @@
 
 import { VegaBoxPlotChartQuerySpec } from "../types"
 import {
-  ComboDataSelection,
+  BoxPlotDataSelection,
   SortColumn,
   BoxPlotCenterLineType
 } from "vega/constants/data-selection-types"
@@ -20,7 +20,7 @@ import {
 // the domain (min/max) if the dimension is continuous. Those properties
 // will come from the dynamic preflight queries.
 export const boxPlotChartToChartQuerySpec = (
-  dataSelections: ComboDataSelection[],
+  dataSelections: BoxPlotDataSelection[],
   // binSettings: BaseDimensionScaleSettings | null,
   sortColumn: SortColumn,
   appliedFilters: FilterAndCohort[],

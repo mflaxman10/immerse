@@ -14,7 +14,7 @@ import {
 
 import {
   ComputedMinMax,
-  VegaQuerySpec,
+  VegaBoxPlotQuerySpec,
   VegaComboLayerBeatData,
   VegaComboChart,
   DataKey,
@@ -23,7 +23,7 @@ import {
   VegaLayerBeatData
 } from "vega/charts/types"
 import {
-  getLatestBeatData,
+  getLatestBoxPlotBeatData,
   getComputedMinMax,
   ChartLayerId,
   BeatId
@@ -90,7 +90,7 @@ export const boxPlotQueryThunk = (
   dashboardId: string,
   tabId: string,
   chartId: string,
-  querySpec: VegaQuerySpec,
+  querySpec: VegaBoxPlotQuerySpec,
   force?: boolean
 ) => async (dispatch, getState, services) => {
   // Create a queued connector for each table
@@ -103,7 +103,7 @@ export const boxPlotQueryThunk = (
       [i]: createQueuedConnector({
         connector: services.get("DbCon"),
         chartId,
-        keyModifier: i,
+        keyModifier: `${i}`,
         dashboardId: getState().dashboard.id,
         tableName: current.table
       })
@@ -124,7 +124,7 @@ export const boxPlotQueryThunk = (
     throw new Error("Empty data selections")
   }
 
-  const currentDataByLayer = (currentData || []).map(getLatestBeatData)
+  const currentDataByLayer = (currentData || []).map(getLatestBoxPlotBeatData)
 
   // For each layer, check whether the filters have changed, or if any other
   // part of the query spec has changed

@@ -25,6 +25,7 @@ import {
   VegaChartQuerySpec,
   VegaComboChartQuerySpec,
   VegaComboTopNQuerySpec,
+  VegaBoxPlotTopNQuerySpec,
   VegaCustomizableTopNOptions
 } from "vega/charts/types"
 import {
@@ -318,7 +319,7 @@ export const buildFullMinMaxQuery = (querySpec: VegaComboChartQuerySpec) => {
 }
 
 export const buildTopNQuery = (
-  querySpec: VegaComboTopNQuerySpec,
+  querySpec: VegaComboTopNQuerySpec | VegaBoxPlotTopNQuerySpec,
   minmaxDimension: DimensionExpression,
   minmax: MinMax | null
 ) => {
