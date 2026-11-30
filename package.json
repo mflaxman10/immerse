@@ -244,7 +244,8 @@
     "@types/prop-types": "^15.7.5",
     "@types/pushid": "~1.0.0",
     "@types/ramda": "^0.25.32",
-    "@types/react": "^16.14.34",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
     "@types/react-redux": "^7.1.24",
     "@types/react-router": "^5.1.19",
     "@types/react-router-dom": "^5.3.3",
@@ -338,7 +339,7 @@
     "follow-redirects": "^1.16.2",
     "cheerio": "^1.0.0-rc.12",
     "@testing-library/react": {
-      "@types/react-dom": "^16.9.0"
+      "@types/react-dom": "^18.3.7"
     },
     "isomorphic-fetch": "3.0.0",
     "fast-xml-parser": "5.8.0",
