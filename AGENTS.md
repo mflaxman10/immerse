@@ -2,10 +2,13 @@
 
 ## Build & deploy
 
-- **Production build requires node v24.11.0** (`.nvmrc`) — the system/homebrew
-  node fails with `ERR_MODULE_NOT_FOUND: webpack.config.common` because
-  extensionless TS imports only resolve under the right runtime. Run:
-  `PATH="$HOME/.nvm/versions/node/v24.11.0/bin:$PATH" npm run build:prod`
+- **Production build declares node v24.11.0** (`.nvmrc`); use that runtime:
+  `PATH="$HOME/.nvm/versions/node/v24.11.0/bin:$PATH" npm run build:prod`.
+  The older `ERR_MODULE_NOT_FOUND: webpack.config.common` failure was not an
+  extensionless-import problem to fix by rewrites — webpack-cli/rechoir was
+  failing to load ts-node for multi-dot `webpack.config.*.ts` files on modern
+  Node. `npm run webpack` and `webpack:dev-server` now preload
+  `ts-node/register`; do not remove the preload.
 - `npm run build:prod` (NOT `build`). Dev server: `npm start` on :8002,
   proxies to maraathi through the ssh tunnel.
 - Deploy pipeline — the LIVE frontend dir is
@@ -31,6 +34,30 @@
   chaining and will always "fail" there. Useless as a syntax proxy for
   vendor; bundle.js is transpiled enough to pass.
 
+## TypeScript migration — phase 1 (2026-11-30)
+
+- TypeScript is 5.9.3. Babel still owns runtime transpilation; `tsc` is a
+  typecheck-only gate and webpack config transpilation uses ts-node.
+- `npm run ts` is a ratcheting baseline gate over `typescript-baseline.txt`:
+  pre-existing diagnostics may remain, but any new diagnostic fails. Use
+  `npm run ts:raw` for full compiler output and `npm run ts:update-baseline`
+  only after deliberately reviewing accepted diagnostics.
+- Phase-1 migration mode keeps `strict: true` but temporarily disables
+  `noImplicitAny` and `strictNullChecks`; `checkJs`, `noUnusedLocals`, and
+  `noUnusedParameters` are also off. These are explicit burn-down phases, not
+  the final desired state.
+- `tsconfig.json` is TS7-forward: wildcard `paths` replaces removed
+  `baseUrl`, and `moduleResolution: bundler` replaces removed node10
+  resolution. TS 7.0.2 parses the config but still reports substantially
+  more diagnostics than 5.9.3, and the stable typescript-eslint toolchain
+  does not support TS7 yet. Do not jump directly to TS7; finish the 5.x
+  lint/type dependency and strictness phases first.
+- Remaining phases in order: upgrade eslint/typescript-eslint to versions
+  supporting TS 5.9; align runtime typing packages (notably React 18, Jest,
+  Node, deck.gl); burn down the baseline by directory; then re-enable
+  `noImplicitAny`, `strictNullChecks`, unused checks, and eventually
+  `checkJs`. Only reconsider TS7 after those phases are green.
+
 ## Headless validation (playwright)
 
 - Scripts MUST live inside the repo dir when run (bare `playwright` imports
@@ -46,10 +73,10 @@
   auth wall). Do NOT wait for `#username-field` — it never renders and the
   wait will time out every time. Just goto the dashboard URL directly.
   Validation targets: dashboard 675 binds glendale_bld_h3_dyn directly — THE
-  DGGS dyn proof target; 545/639/883 are choro stacks on physical _geo
+  DGGS dyn proof target; 545/639/883 are choro stacks on physical `_geo`
   tables; 1336 is the truecolor raster dashboard (NOT DGGS). Server-side
   proof grep: `xmax >= .* xmin <=` in the WHERE clause of queries against
-  *_dyn tables in heavydb.INFO — qualified-filter hazard applies (grep the
+  `*_dyn` tables in heavydb.INFO — qualified-filter hazard applies (grep the
   unqualified column names).
 - curl probes need `-H "Accept: text/html"` — heavy_web_server answers SPA
   fallback ONLY for html accepts; anything else gets a JSON
@@ -133,8 +160,9 @@
   to prod 2026-11-30, supersedes v2): bounds columns appended AFTER geom in
   the outer projection so existing consumers are unaffected. Production
   heavydb must run the cc448b9a7-or-later binary or the UDFs don't exist.
-- Charting `_dyn` patches (bbox flip onto plain-DOUBLE bounds cols, empty-bboxFilter AND guard, layerFilter
-  drop) live in node_modules/@heavyai/charting/src AND patches/@heavyai+charting+
+- Charting `_dyn` patches (bbox flip onto plain-DOUBLE bounds cols,
+  empty-bboxFilter AND guard, layerFilter drop) live in
+  node_modules/@heavyai/charting/src AND patches/@heavyai+charting+
   3.0.0.patch — after editing charting src, regenerate with `npx patch-package
   @heavyai/charting` or the patch is lost on reinstall. Empty filter fragments
   are poison: fragments join positionally with AND in several places — skipped
@@ -247,14 +275,15 @@ conclude "hit-testing not engaging" from empty SQL capture; capture
 responses containing `row_set` instead.
 
 Root cause chain established empirically:
+
 1. `hoverSelectedColumns` must be measure-shaped OBJECTS
    `{value,table,type,is_array:false,is_dict:false,name_is_ambiguous:false,
    label,name,inactive:false,isRequired:false,isError:false,precision:0,
    is_join:false,custom:false,axisLabel:null,loading:false}` — bare strings
    throw `Cannot read properties of undefined (reading 'replace')` and
    hit-testing silently never engages. Reference shape: dashboard 882's
-   saved state. Fixed in 675's saved config via gitops (state._raw is
-   base64 under state, NOT top-level _raw).
+   saved state. Fixed in 675's saved config via gitops (`state._raw` is
+   base64 under state, NOT top-level `_raw`).
 2. With correct objects, hit-test fires and popup DOM renders — but values
    read `Column Not Found` because server returns
    `HEAVYAI_ERROR_COLUMN_NOT_FOUND_IN_HIT_TEST_CACHE` for every popup

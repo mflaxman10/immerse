@@ -2,24 +2,35 @@
   "compilerOptions": {
     "allowJs": true,
     "allowSyntheticDefaultImports": true,
-    "baseUrl": "src",
     "declaration": false,
+    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "jsx": "react",
     "resolveJsonModule": true,
-    "module": "commonjs",
-    "moduleResolution": "node",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "paths": {
+      "*": [
+        "./src/*"
+      ]
+    },
     "noEmit": true,
     "noImplicitReturns": true,
     "noLib": false,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "rootDir": "src",
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "skipLibCheck": true,
     "sourceMap": true,
     "strict": true,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
     "target": "es2019",
-    "lib": ["ES2021", "ES2020", "DOM"],
-    "checkJs": true
+    "lib": [
+      "ES2021",
+      "ES2020",
+      "DOM"
+    ],
+    "checkJs": false
   },
   "include": [
     "./package.json",
@@ -35,10 +46,16 @@
     "./webpack.module.ts",
     "./webpack.resolve.ts"
   ],
-  "exclude": ["node_modules", "src/ui-tests", "test-config/puppeteer"],
+  "exclude": [
+    "node_modules",
+    "src/ui-tests",
+    "test-config/puppeteer"
+  ],
   "ts-node": {
+    "transpileOnly": true,
     "compilerOptions": {
-      "module": "CommonJS"
+      "module": "CommonJS",
+      "moduleResolution": "node10"
     }
   }
 }
