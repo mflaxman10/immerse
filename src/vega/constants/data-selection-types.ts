@@ -58,6 +58,7 @@ export type Aggregate =
 
 export type TableProperties = {
   name: string
+  columns?: Column[]
 }
 
 export type CountExpression = {

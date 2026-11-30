@@ -1766,16 +1766,6 @@ src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2322|Type '"bottom" | AxisOr
 src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2339|Property 'layout' does not exist on type 'Props'.
 src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2339|Property 'markDashboardUnsaved' does not exist on type 'Props'.
 src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2741|Property 'getPopoverPosition' is missing in type '{ layout: any; popoverOrientation: PopoverOrientation.LEFT | PopoverOrientation.RIGHT; scrollingElements: HTMLElement[]; }' but required in type 'PortalProps'.
-src/vega/components/TopN/BaseDimOrMeasureTopN.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/vega/components/TopN/BaseDimOrMeasureTopN.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/vega/components/TopN/BaseDimOrMeasureTopN.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/vega/components/TopN/BaseDimOrMeasureTopN.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/vega/components/TopN/BaseDimOrMeasureTopN.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/vega/components/TopN/BaseDimOrMeasureTopN.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/vega/components/TopN/BaseDimOrMeasureTopN.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/vega/components/TopN/BaseDimOrMeasureTopN.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/vega/components/TopN/BaseDimOrMeasureTopN.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/vega/components/TopN/BaseDimOrMeasureTopN.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
 src/vega/components/TopN/BaseDimOrMeasureTopN.tsx|TS2339|Property 'paletteMappingId' does not exist on type 'MeasureExpression'.
 src/vega/components/TopN/BaseDimOrMeasureTopN.tsx|TS2345|Argument of type 'FC<Props>' is not assignable to parameter of type 'JSXElementConstructor<Matching<{ data: TransformedTopNData[]; options: any; selector: CountExpression | ColumnExpression | ColumnAggregateExpression | CustomSqlExpression | TimeLagExpression; ... 5 more ...; customRange: any; } & { ...; }, StateProps & OwnProps>>'.
 src/vega/components/TopN/TopN.tsx|TS2322|Type 'VegaCustomizableTopNOptions | { allOthers: { disabled: false; }; }' is not assignable to type 'VegaCustomizableTopNOptions'.
@@ -1784,9 +1774,6 @@ src/vega/components/TopN/TopN.tsx|TS2339|Property 'customRange' does not exist o
 src/vega/components/TopN/TopN.tsx|TS2339|Property 'table' does not exist on type 'Expression'.
 src/vega/components/TopN/TopN.tsx|TS2345|Argument of type '(a: { order: number; }, b: { order: number; }) => number' is not assignable to parameter of type '(a: Record<string, any>, b: Record<string, any>) => number'.
 src/vega/components/TopN/TopNItem.tsx|TS2739|Type '{ children: Element[]; }' is missing the following properties from type 'Pick<ComponentProps, "type" | "color" | "size" | "label" | "value" | "defaultValue" | "name" | "start" | "key" | "min" | "max" | "width" | "height" | "step" | "shape" | ... 346 more ... | "onTransitionEndCapture">': onPointerEnterCapture, onPointerLeaveCapture
-src/vega/components/TopN/index.ts|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/vega/components/TopN/index.ts|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/vega/components/TopN/index.ts|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
 src/vega/components/TopN/index.ts|TS2339|Property 'paletteMappingId' does not exist on type 'DimensionExpression'.
 src/vega/components/VegaSelector/VegaSelector.tsx|TS2339|Property 'globalCustom' does not exist on type 'Option'.
 src/vega/components/VegaSelector/VegaSelector.tsx|TS2339|Property 'isCustom' does not exist on type 'Option'.

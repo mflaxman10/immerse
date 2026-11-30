@@ -31,14 +31,14 @@ const dataSelector = ({ charts }, { chartId, layerId }) => {
 }
 
 const dimensionSelector = ({ charts }, { chartId, layerId }) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
   const dataSelection = getLayerById(chart.dataSelections, layerId)
 
   return dataSelection?.dimensions.color
 }
 
 const optionsSelector = ({ charts }, { chartId, layerId, propertyName }) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
   const dataSelectionIndex = getLayerIndex(chart.dataSelections, layerId)
 
   return chart.dataSelections[dataSelectionIndex][propertyName]
@@ -46,7 +46,7 @@ const optionsSelector = ({ charts }, { chartId, layerId, propertyName }) => {
 
 // pass the available columns for topN measure dropdown
 const columnsSelector = ({ charts }, { chartId, layerId }) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
   const dataSelectionIndex = getLayerIndex(chart.dataSelections, layerId)
 
   return chart.dataSelections[dataSelectionIndex].table.columns || []
@@ -56,7 +56,7 @@ const selectedPaletteMappingSelector = (
   { charts, sharedSettings }: AppState,
   { chartId, layerId }
 ) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
   const dataSelection = getLayerById(chart.dataSelections, layerId)
   return sharedSettings.mappings.find(
     (m) => m.id === dataSelection?.dimensions?.color?.paletteMappingId
@@ -64,7 +64,7 @@ const selectedPaletteMappingSelector = (
 }
 // color measure selection hides topN item colors
 const colorMeasureChecker = ({ charts }, { chartId, layerId }) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
   const dataSelectionIndex = getLayerIndex(chart.dataSelections, layerId)
 
   return Boolean(chart.dataSelections[dataSelectionIndex].measures.color)
@@ -85,7 +85,7 @@ const customRangeSelector = (
   { charts }: AppState,
   { chartId, layerId, propertyName }: TopNProps
 ) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
   const dataSelectionIndex = getLayerIndex(chart.dataSelections, layerId)
   const topNOptions =
     chart?.dataSelections?.[dataSelectionIndex]?.[propertyName]

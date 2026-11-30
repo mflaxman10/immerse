@@ -24,7 +24,7 @@ const selectedPaletteMappingSelector = (
   { charts, sharedSettings }: AppState,
   { chartId, layerId }: TopNProps
 ) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
   const dataSelection = getLayerById(chart.dataSelections, layerId)
   return sharedSettings.mappings.find(
     (m) =>
@@ -51,7 +51,7 @@ const selectorSelector = (
   { charts }: AppState,
   { chartId, layerId }: TopNProps
 ) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
   const dataSelection = getLayerById(chart.dataSelections, layerId)
 
   return dataSelection?.measures.color ?? dataSelection?.dimensions?.xAxis[0]
@@ -61,14 +61,14 @@ const optionsSelector = (
   { charts }: AppState,
   { chartId, layerId, propertyName }: TopNProps
 ) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
   const layerIndex = getLayerIndex(chart.dataSelections, layerId)
   const dataSelection = chart.dataSelections[layerIndex]
 
   return (
     dataSelection?.measureTopNOptions ||
     dataSelection?.[propertyName] ||
-    buildDefaultCustomizableTopNOptions(dataSelection?.table, layerIndex)
+    buildDefaultCustomizableTopNOptions(dataSelection?.table?.name, layerIndex)
   )
 }
 
@@ -77,7 +77,7 @@ const columnsSelector = (
   { charts }: AppState,
   { chartId, layerId }: TopNProps
 ) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
   const dataSelectionIndex = getLayerIndex(chart.dataSelections, layerId)
   return chart?.dataSelections?.[dataSelectionIndex]?.table?.columns || []
 }
@@ -86,7 +86,7 @@ const customRangeSelector = (
   { charts }: AppState,
   { chartId, layerId, propertyName }: TopNProps
 ) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
   const dataSelectionIndex = getLayerIndex(chart.dataSelections, layerId)
   const dataSelection = chart?.dataSelections?.[dataSelectionIndex]
 
@@ -101,7 +101,7 @@ const isBaseDimensionSelector = (
   { charts }: AppState,
   { chartId, layerId }: TopNProps
 ) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
   const dataSelectionIndex = getLayerIndex(chart.dataSelections, layerId)
   const dataSelection = chart?.dataSelections?.[dataSelectionIndex]
 
