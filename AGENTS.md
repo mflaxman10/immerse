@@ -260,8 +260,13 @@ Root cause chain established empirically:
    geo scalar functions only operate on physical column arrays, never
    expressions. Correctness fix committed on smoke host tree (5cb5b843cc,
    bounds specialisation only when expansion yields a physical DOUBLE[]
-   bounds array) — validated neutral, NOT in prod, not load-bearing for
-   rollovers since the hit-test path doesn't need spatial SQL at all.
+   bounds array) — UPDATE 2026-11-30: extensive red/green testing against
+   a patched binary proved the fix NEUTRAL but INEFFECTIVE. The coords
+   fallback path cannot bind computed expressions either (geo scalar
+   funcs need physical column encoding parts, never bare GEOMETRY
+   values) — error family changes, capability does not. The `_dyn`
+   bbox-skip convention remains the load-bearing mechanism. Harness:
+   heavydb-internal Tests/geo/dggs_bounds_matrix.py.
    Smoke host access: aws default profile us-east-1, instance heavydb-smoke
    i-0e6b811f6dd4a5b0e (3.93.54.114), ssh ubuntu@ with firescore_keypair.pem.
    Build: ~/build-dggs-runtime-fix.sh pattern (docker deps image,
