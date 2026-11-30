@@ -7,8 +7,13 @@
  * post-aggregation computed expression. After view expansion the bbox bounds
  * functions (ST_XMax etc.) cannot bind — they require physical geo columns —
  * so the backend throws "Could not bind ST_XMax_Bounds(GEOMETRY(POLYGON...))".
- * The emission path must skip bbox filters for `_dyn` geoTables and keep them
- * for ordinary physical tables.
+ *
+ * Layer-1 contract (commit 7173f6d, validated end-to-end in production
+ * 2026-11-30 on dashboard 675): v3 `_dyn` views carry xmin/xmax/ymin/ymax as
+ * plain DOUBLE columns computed by constructor-fused backend UDFs, and `_dyn`
+ * geoTables emit viewport clipping as plain-column comparisons
+ * (xmax >= sw.lng AND xmin <= ne.lng AND ...) with zero geo scalar functions.
+ * Physical tables keep the ST_XMax(geom) path unchanged.
  */
 
 import rasterLayer from "@heavyai/charting/src/mixins/raster-layer"
@@ -307,6 +312,31 @@ describe("dynamic DGGS choropleth render SQL composition", () => {
     expect(sql).not.toContain("other_table.max_flame_ft")
     expect(sql).not.toContain("friendly label")
     expect(sql).not.toContain("AVG(mean_flame_ft) AS AVG")
+  })
+
+
+  test("production shape validated 2026-11-30: bbox precedes 77=77 + res in the compound", () => {
+    // captured server-side from dashboard 675 render SQL:
+    // WHERE (glendale_bld_h3_dyn.xmax >= N AND glendale_bld_h3_dyn.xmin <= N
+    //   AND glendale_bld_h3_dyn.ymax >= N AND glendale_bld_h3_dyn.ymin <= N
+    //   AND 77=77 AND "res" = 9) AND ("res" = 9)
+    // the bbox predicate must come before the crossfilter fragments inside
+    // the same parenthesized compound — the render is viewport-clipped and
+    // the UI counter reads viewport-rows-of-total ("310 of 69,987")
+    const sql = genVegaWithFilters(
+      "glendale_bld_h3_dyn",
+      ['77=77 AND "glendale_bld_h3_dyn"."res" = 9'],
+      '"glendale_bld_h3_dyn"."res" = 9'
+    )
+    const bboxPos = sql.search(/xmax >=/)
+    const fragPos = sql.search(/77=77/)
+    expect(bboxPos).toBeGreaterThanOrEqual(0)
+    expect(fragPos).toBeGreaterThan(bboxPos)
+    // all four bounds predicates present with correct comparison directions
+    expect(sql).toMatch(/xmax >= -?[0-9.]/)
+    expect(sql).toMatch(/xmin <= -?[0-9.]/)
+    expect(sql).toMatch(/ymax >= -?[0-9.]/)
+    expect(sql).toMatch(/ymin <= -?[0-9.]/)
   })
 
   test("physical layer does not gain extra popup projections", () => {

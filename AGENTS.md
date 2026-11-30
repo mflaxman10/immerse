@@ -36,14 +36,21 @@
 - Scripts MUST live inside the repo dir when run (bare `playwright` imports
   resolve from the script's path, not cwd) — copy in as `*.tmp.mjs`, delete
   after. Pin the binary: `chromium.launch({ executablePath:
-  '~Library/Caches/ms-playwright/chromium_headless_shell-1208/.../chrome-headless-shell' })`
-  — the installed playwright npm package is newer than the cached browsers
-  and refuses to launch otherwise.
-- Login: `admin` / `HyperInteractive` (heavydb default, per firescore-api's
-  own config) into `#username-field` / `#password-field`, click
-  `button[type="submit"]` (CONNECT), then re-goto the dashboard URL. Wait
-  for the selector with `waitForSelector` — the form is a late RMWC render.
-  Pre-auth 401 console noise is normal.
+  '~/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome
+  for Testing.app/Contents/MacOS/Google Chrome for Testing' })` — the
+  chromium_headless_shell-1208 dir is marker-files-only (no real binary) and
+  the installed playwright npm package is newer than the cached browsers and
+  refuses to launch otherwise.
+- NO LOGIN FORM exists in the current build — the app navigates straight to
+  /heavyai/dashboards (a 401 on /session/validate is normal noise, not an
+  auth wall). Do NOT wait for `#username-field` — it never renders and the
+  wait will time out every time. Just goto the dashboard URL directly.
+  Validation targets: dashboard 675 binds glendale_bld_h3_dyn directly — THE
+  DGGS dyn proof target; 545/639/883 are choro stacks on physical _geo
+  tables; 1336 is the truecolor raster dashboard (NOT DGGS). Server-side
+  proof grep: `xmax >= .* xmin <=` in the WHERE clause of queries against
+  *_dyn tables in heavydb.INFO — qualified-filter hazard applies (grep the
+  unqualified column names).
 - curl probes need `-H "Accept: text/html"` — heavy_web_server answers SPA
   fallback ONLY for html accepts; anything else gets a JSON
   `{"message":"Not Found"}` 404 even when healthy. Do not mistake this for
@@ -107,16 +114,26 @@
   `glendale_bld_<sys>_dyn(res, cell_id, n_bld, mean/max, n_extreme, geom)`.
   Calcite does NOT push res=N filters into union branches (all resolutions
   compute) — fine at city scale, wrong architecture for 10M+-row tables.
-- Frontend points at dyn views with ZERO SQL-emission changes except bbox:
-  `ST_XMax(geom)` can't bind post-expansion ("Could not bind
+- Frontend bbox for dyn views — SUPERSEDED 2026-11-30 by the Layer-1 flip
+  (commit 7173f6d): `ST_XMax(geom)` can't bind post-expansion ("Could not bind
   ST_XMax_Bounds(GEOMETRY(POLYGON...))" — bounds funcs need physical geo
-  columns). Convention: geoTable ending `_dyn` skips bbox emission in
-  charting raster-layer-poly-mixin + raster-chart preflight. Harmless at
-  aggregate cardinalities. Regression tests: dggs-bbox-emission.unit.test.js.
+  columns), so v3 `_dyn` views carry xmin/xmax/ymin/ymax as plain DOUBLE
+  columns computed by constructor-fused backend UDFs
+  (H3/S2/A5_CellX{Min,Max}, CellY{Min,Max} — heavydb-internal branch
+  dggs-bounds-layer0, validated 12/12). geoTable ending `_dyn` now emits
+  `xmax >= sw.lng AND xmin <= ne.lng AND ymax >= sw.lat AND ymin <= ne.lat`
+  in all three emission sites (poly-mixin render path, raster-chart preflight
+  count, raster-sql.ts data export) instead of skipping bbox. Validated
+  end-to-end in production: dashboard 675 renders glendale_bld_h3_dyn with
+  the viewport filter server-side — "310 of 69,987" rows. Physical tables
+  unchanged (still ST_XMax(geom)). Regression tests:
+  dggs-bbox-emission.unit.test.js.
 - Views MUST project `cell_id AS rowid` — views expose no rowid otherwise and
-  choropleth render SQL breaks ("Column 'rowid' not found"). DDL v2:
-  `/data/heavyai/dggs-test/view_{h3,s2,a5}_v2.sql` (deployed to prod 2026-11-29).
-- Charting `_dyn` patches (bbox skip, empty-bboxFilter AND guard, layerFilter
+  choropleth render SQL breaks ("Column 'rowid' not found"). DDL v3 (deployed
+  to prod 2026-11-30, supersedes v2): bounds columns appended AFTER geom in
+  the outer projection so existing consumers are unaffected. Production
+  heavydb must run the cc448b9a7-or-later binary or the UDFs don't exist.
+- Charting `_dyn` patches (bbox flip onto plain-DOUBLE bounds cols, empty-bboxFilter AND guard, layerFilter
   drop) live in node_modules/@heavyai/charting/src AND patches/@heavyai+charting+
   3.0.0.patch — after editing charting src, regenerate with `npx patch-package
   @heavyai/charting` or the patch is lost on reinstall. Empty filter fragments
@@ -150,7 +167,12 @@
   `redeploy_frontend.sh` in /data/heavyai/dggs-test/ automates the sequence.
 - heavy_web_server caches index.html in memory — sed-ing index.html is not
   enough, restart the webserver and verify `curl -H "Accept: text/html"`
-  shows the new `?v=fsN` token.
+  shows the new `?v=fsN` token. Diagnostic: if the browser 404s bundle files
+  whose hash differs from what ls shows on disk (e.g. browser requests
+  8d974e878... but disk has 08d72265...), the served index is the stale
+  in-memory copy even when disk is correct — restart is the only fix.
+  Compare the curl-fetched bundle hash against disk before suspecting
+  anything else.
 - Production heavydb must be a vulkan-linked render build — verify with
   `ldd bin/heavydb | grep vulkan`. A cpu-only build (even named *render*)*
   starts fine but every map chart fails with "Backend rendering is disabled".
