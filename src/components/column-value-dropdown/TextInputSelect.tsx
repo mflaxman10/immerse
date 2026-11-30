@@ -62,10 +62,10 @@ const TextInputSelect = ({
   dropdownWidth?: number
   disabled?: boolean
   renderPopoversToPortal?: boolean
-  showErrors: boolean
-  getOptionTooltip: (option: ListOption) => any
-  getOptionLabel: (option: ListOption) => any
-  getOptionValue: (option: ListOption) => any
+  showErrors?: boolean
+  getOptionTooltip?: (option: ListOption) => any
+  getOptionLabel?: (option: ListOption) => any
+  getOptionValue?: (option: ListOption) => any
 }) => {
   const textInput = useRef(null)
   const [selectedOptionIndex, setSelectedOptionIndex] = useState(-1)

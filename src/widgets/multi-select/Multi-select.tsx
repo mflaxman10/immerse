@@ -21,6 +21,8 @@ export interface IMultiSelectProps {
   components?: any
   placeholder?: string
   isDisabled?: boolean
+  blurInputOnSelect?: boolean
+  formatOptionLabel?: (option: any) => React.ReactNode
 }
 
 export class MultiSelect extends React.PureComponent<IMultiSelectProps, {}> {

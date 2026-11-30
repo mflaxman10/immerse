@@ -22,7 +22,7 @@ export type CommonInputProps = {
   value: string
   setValue: (value: string) => void
   showReset: boolean
-  resetToDefaultValue: () => void
+  resetToDefaultValue?: () => void
   disabled: boolean
 }
 

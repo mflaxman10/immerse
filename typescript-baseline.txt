@@ -297,13 +297,8 @@ src/components/column-browser/column-browser.tsx|TS2741|Property 'multi' is miss
 src/components/column-browser/column-table.tsx|TS2322|Type 'IItemAction<ColumnMetadata>[]' is not assignable to type 'IItemAction<ColumnBrowserRow>[]'.
 src/components/column-browser/column-table.tsx|TS2322|Type 'string' is not assignable to type 'Element'.
 src/components/column-browser/column-table.tsx|TS2322|Type 'string' is not assignable to type 'TypeCategory'.
-src/components/column-value-dropdown/index.tsx|TS2739|Type '{ showReset: boolean; resetToDefaultValue: () => void; disabled: boolean; value: string; setValue: (value: string) => void; options: ColumnValueOption[]; isOptionsListOpen: boolean; ... 4 more ...; dropdownWidth: number; }' is missing the following properties from type '{ options: ListOption[]; label: string; isOptionsListOpen: boolean; setIsOptionsListOpen: (openState: boolean) => void; inputValue: string; setInputValue: (value: string) => void; ... 6 more ...; getOptionValue: (option: ListOption) => any; }': showErrors, getOptionTooltip, getOptionLabel, getOptionValue
 src/components/crosslink-panel/EditCrossLink.tsx|TS2339|Property 'joinDataSources' does not exist on type 'DefaultRootState'.
 src/components/crosslink-panel/EditCrossLink.tsx|TS2345|Argument of type 'string[]' is not assignable to parameter of type 'DataSourceGroup[]'.
-src/components/crosslink-panel/EditCrossLink.tsx|TS2769|No overload matches this call.
-src/components/crosslink-panel/EditCrossLink.tsx|TS2769|No overload matches this call.
-src/components/crosslink-panel/EditCrossLink.tsx|TS2769|No overload matches this call.
-src/components/crosslink-panel/EditCrossLink.tsx|TS2769|No overload matches this call.
 src/components/crosslink-panel/index.tsx|TS2322|Type 'string' is not assignable to type 'boolean'.
 src/components/crosslink-panel/index.tsx|TS2345|Argument of type 'FC<Props>' is not assignable to parameter of type 'JSXElementConstructor<Matching<{ dataSources: any[][]; isLoadingDataSources: any; crossLinks: any; } & DispatchProp<AnyAction>, Props>>'.
 src/components/custom-source-manager/custom-source-manager-actions.ts|TS2345|Argument of type '{ connector: any; dashboardId: any; chartId: any; }' is not assignable to parameter of type '{ connector: any; dashboardId: any; chartId: any; keyModifier?: string; tableName: any; }'.
@@ -316,15 +311,11 @@ src/components/custom-sql-manager/custom-sql-manager-actions.ts|TS2554|Expected 
 src/components/custom-sql-manager/custom-sql-manager.tsx|TS18048|'refTextArea.current' is possibly 'undefined'.
 src/components/custom-sql-manager/custom-sql-manager.tsx|TS2339|Property 'message' does not exist on type 'unknown'.
 src/components/custom-sql-manager/custom-sql-manager.tsx|TS2339|Property 'message' does not exist on type 'unknown'.
-src/components/custom-sql-manager/custom-sql-manager.tsx|TS2769|No overload matches this call.
 src/components/custom-sql-side-browser/custom-sql-side-browser.tsx|TS2322|Type 'any[]' is not assignable to type '[{ options: [{ label: string; value: string; }]; }]'.
 src/components/custom-sql-side-browser/custom-sql-side-browser.tsx|TS2339|Property 'joinDataSources' does not exist on type 'DefaultRootState'.
 src/components/custom-sql-side-browser/custom-sql-side-browser.tsx|TS2741|Property 'loading' is missing in type '{ data: any[]; searchFieldLabel: string; onSelectRow: (column: any) => void; rowIconOptions: { icon: string; style: { transform: string; }; title: string; }; }' but required in type '{ [x: string]: any; onSelectRow: any; activeRow?: {}; searchFieldLabel: any; rowIconOptions: any; data: any; dataHeaders?: { columnHeader: string; columnKey: string; }[]; loading: any; }'.
-src/components/custom-sql-side-browser/custom-sql-side-browser.tsx|TS2769|No overload matches this call.
 src/components/custom-sql-side-browser/table-function-argument-field-cursor.tsx|TS2339|Property 'parameters' does not exist on type 'DefaultRootState'.
 src/components/custom-sql-side-browser/table-function-argument-field-cursor.tsx|TS2345|Argument of type '({ displayName, name: n }: { displayName: any; name: any; }) => { label: any; value: string; }' is not assignable to parameter of type '(value: unknown, index: number, array: unknown[]) => { label: any; value: string; }'.
-src/components/custom-sql-side-browser/table-function-argument-field-cursor.tsx|TS2769|No overload matches this call.
-src/components/custom-sql-side-browser/table-function-argument-field-cursor.tsx|TS2769|No overload matches this call.
 src/components/custom-sql-side-browser/table-function-argument-field-cursor.tsx|TS2769|No overload matches this call.
 src/components/custom-sql-side-browser/table-function-argument-field-cursor.tsx|TS2769|No overload matches this call.
 src/components/custom-sql-side-browser/table-function-browser.tsx|TS2339|Property 'backendFunctions' does not exist on type 'DefaultRootState'.
@@ -577,23 +568,6 @@ src/components/navigation-bar/navigation-bar-container.tsx|TS2554|Expected 1 arg
 src/components/navigation-bar/navigation-bar-container.tsx|TS2741|Property 'isSideNavPinned' is missing in type '{ title: any; appVersion: any; connected: any; isTrial: false; isDemo: any; canCreateTable: any; user: any; username: any; database: any; hasCustomHomeRoute: boolean; isRenderingEnabled: any; isMSDEnabled: any; ... 10 more ...; showUnsavedChangesDialog: any; }' but required in type 'MappedProps'.
 src/components/navigation-bar/navigation-bar-container.unit.test.tsx|TS2554|Expected 1 arguments, but got 0.
 src/components/new-filters/filter-component/filter-column-editor-actions.ts|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/parameter-type-fields.tsx|TS2304|Cannot find name 'DataSourceGroup'.
-src/components/parameter-manager/parameter-type-fields.tsx|TS2304|Cannot find name 'DataSourceGroup'.
-src/components/parameter-manager/parameter-type-fields.tsx|TS2322|Type '{ value: any; setValue: (value: string) => any; showReset: false; showErrors: any; options: any; label: string; queryForOptions: never; source: any; column: any; disabled: boolean; dropdownWidth: number; }' is not assignable to type 'IntrinsicAttributes & CommonInputProps & { queryForOptions: (source: string, column: string, searchTerm: string) => void; options: ColumnValueOption[]; ... 4 more ...; disabled?: boolean; }'.
-src/components/parameter-manager/parameter-type-fields.tsx|TS2322|Type '{}' is not assignable to type 'never'.
-src/components/parameter-manager/parameter-type-fields.tsx|TS2339|Property 'columnsForSelectedSource' does not exist on type '{ allDataSources: DataSourceGroup[]; }'.
-src/components/parameter-manager/parameter-type-fields.tsx|TS2339|Property 'dashboard' does not exist on type 'DefaultRootState'.
-src/components/parameter-manager/parameter-type-fields.tsx|TS2339|Property 'joinDataSources' does not exist on type 'DefaultRootState'.
-src/components/parameter-manager/parameter-type-fields.tsx|TS2339|Property 'map' does not exist on type 'never'.
-src/components/parameter-manager/parameter-type-fields.tsx|TS2339|Property 'parameter' does not exist on type '{}'.
-src/components/parameter-manager/parameter-type-fields.tsx|TS2339|Property 'parameter' does not exist on type '{}'.
-src/components/parameter-manager/parameter-type-fields.tsx|TS2339|Property 'setParameterProperties' does not exist on type '{}'.
-src/components/parameter-manager/parameter-type-fields.tsx|TS2700|Rest types may only be created from object types.
-src/components/parameter-manager/parameter-type-fields.tsx|TS2739|Type '{ getOptionTooltip: (column: Column, columnKey?: string) => any; getOptionValue: (column: Column, columnKey?: string) => any; options: any; property: string; label: string; disabled: boolean; tooltip: string; }' is missing the following properties from type '{ [x: string]: any; options: any; property: any; label: any; tooltip: any; disabled: any; parameter: any; setParameterProperties: any; showErrors: any; getOptionTooltip?: (option: any) => any; getOptionLabel?: (option: any) => any; getOptionValue?: (option: any) => any; }': parameter, setParameterProperties, showErrors
-src/components/parameter-manager/parameter-type-fields.tsx|TS2739|Type '{ onChange: (option: any) => any; disabled: boolean; options: { options: { label: string; value: string; }[]; }[]; property: string; label: string; tooltip: string; }' is missing the following properties from type '{ [x: string]: any; options: any; property: any; label: any; tooltip: any; disabled: any; parameter: any; setParameterProperties: any; showErrors: any; getOptionTooltip?: (option: any) => any; getOptionLabel?: (option: any) => any; getOptionValue?: (option: any) => any; }': parameter, setParameterProperties, showErrors
-src/components/parameter-manager/parameter-type-fields.tsx|TS2739|Type '{ onChange: (option: any) => any; options: any[]; property: string; label: string; disabled: boolean; tooltip: string; getOptionTooltip: (column: Column, columnKey?: string) => any; getOptionValue: (column: Column, columnKey?: string) => any; }' is missing the following properties from type '{ [x: string]: any; options: any; property: any; label: any; tooltip: any; disabled: any; parameter: any; setParameterProperties: any; showErrors: any; getOptionTooltip?: (option: any) => any; getOptionLabel?: (option: any) => any; getOptionValue?: (option: any) => any; }': parameter, setParameterProperties, showErrors
-src/components/parameter-manager/parameter-type-fields.tsx|TS2769|No overload matches this call.
-src/components/parameter-manager/parameter-type-fields.tsx|TS2786|'ColumnValuesAutocomplete' cannot be used as a JSX component.
 src/components/parameter-panel/index.tsx|TS2339|Property 'actions' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
 src/components/parameter-panel/index.tsx|TS2339|Property 'getParameterHide' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
 src/components/parameter-panel/index.tsx|TS2339|Property 'hideHiddenParameters' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.

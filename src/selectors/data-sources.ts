@@ -4,7 +4,7 @@
 import { findJoinDataSourceForParameter } from "components/join-manager/use-join-from-parameter"
 import { defaultMemoize } from "reselect"
 
-type DataSourceGroup = string[]
+export type DataSourceGroup = string[]
 
 export const makeSelectGroupedOptions = (
   options: DataSourceGroup[],

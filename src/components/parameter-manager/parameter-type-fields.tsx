@@ -11,7 +11,10 @@ import { MultiSelect } from "widgets/multi-select/Multi-select"
 
 import { isArrayColumn, isBoolType, isDictString } from "constants/data-types"
 import { getParameterPropertyError } from "components/parameters/validation"
-import { makeSelectGroupedOptions } from "selectors/data-sources"
+import {
+  DataSourceGroup,
+  makeSelectGroupedOptions
+} from "selectors/data-sources"
 import {
   getDistinctColumnValues,
   clearDistinctColumnValues
@@ -23,6 +26,14 @@ import { tabDisplayName } from "components/tabs/tabs-utils"
 import { useColumnOptions } from "../../hooks/use-column-options"
 import { useJoinFromParameter } from "components/join-manager/use-join-from-parameter"
 import { getFullColumnName } from "components/join-manager/utils"
+
+type ParameterFieldProps = {
+  parameter: any
+  setParameterProperties: (properties: Record<string, any>) => void
+  showErrors: boolean
+  readOnly?: boolean
+  [key: string]: any
+}
 
 const ValidationTooltip = ({
   parameter,
@@ -138,6 +149,15 @@ const ValidatedSelect = ({
   getOptionLabel = (option) => option.label,
   getOptionValue = (option) => option.value,
   ...selectFieldProps
+}: ParameterFieldProps & {
+  options: any[]
+  property: string
+  label: string
+  tooltip: string
+  disabled?: boolean
+  getOptionTooltip?: (option: any) => any
+  getOptionLabel?: (option: any) => any
+  getOptionValue?: (option: any) => any
 }) => {
   const propertyError = getParameterPropertyError(parameter, property)
 
@@ -254,8 +274,8 @@ const SourceSelect = ({
   ...parameterProps
 }: {
   allDataSources: DataSourceGroup[]
-}) => {
-  const joinDataSources = useSelector((state) => state.joinDataSources)
+} & ParameterFieldProps) => {
+  const joinDataSources = useSelector((state: any) => state.joinDataSources)
   return (
     <ValidatedSelect
       {...parameterProps}
@@ -285,7 +305,8 @@ const ColumnParameterFields = ({
   ...parameterProps
 }: {
   allDataSources: DataSourceGroup[]
-}) => {
+  columnsForSelectedSource?: any[]
+} & ParameterFieldProps) => {
   const {
     parameter: { source, pending, defaultValue }
   } = parameterProps
@@ -315,7 +336,7 @@ const ColumnParameterFields = ({
 }
 
 const CoordinateParameterFields = (parameterProps) => {
-  const tabs = useSelector((state) => state.dashboard.tabs)
+  const tabs = useSelector((state: any) => state.dashboard.tabs)
 
   return (
     <>
@@ -385,7 +406,7 @@ const mapStateToProps = (
 }
 
 const mapDispatchToProps = (dispatch) => ({
-  getAutosuggestResults: debounce((dataSource, column, searchTerm, limit) => {
+  getAutosuggestResults: debounce((dataSource, column, searchTerm, limit?) => {
     dispatch(
       getDistinctColumnValues({
         dataSource,
@@ -405,63 +426,65 @@ const mapDispatchToProps = (dispatch) => ({
 const ColumnValuesAutocomplete = connect(
   mapStateToProps,
   mapDispatchToProps
-)(
-  ({
-    autosuggestResults,
+)((props: any) => {
+  const {
+    autosuggestResults = [],
     getAutosuggestResults,
-    clearAutosuggestResults,
+    clearAutosuggestResults: _clearAutosuggestResults,
     ...parameterProps
-  }) => {
-    const {
-      parameter: { source, column, defaultValue },
-      setParameterProperties
-    } = parameterProps
+  } = props
+  const {
+    parameter: { source, column, defaultValue },
+    setParameterProperties
+  } = parameterProps
 
-    const sortedResults = autosuggestResults.map((result) => ({
-      label: `${result.col}`,
-      value: result.col
-    }))
+  const sortedResults = autosuggestResults.map((result) => ({
+    label: `${result.col}`,
+    value: result.col
+  }))
 
-    const propertyError = getParameterPropertyError(
-      parameterProps.parameter,
-      "defaultValue"
-    )
+  const propertyError = getParameterPropertyError(
+    parameterProps.parameter,
+    "defaultValue"
+  )
 
-    return (
-      <div className="column-values-autosuggest">
-        <ValidationTooltip
-          {...{
-            ...parameterProps,
-            propertyError,
-            property: "defaultValue"
-          }}
-        >
-          <ColumnValueDropdown
-            value={defaultValue}
-            setValue={(value) =>
-              setParameterProperties({ defaultValue: `${value}` })
-            }
-            showReset={false}
-            showErrors={parameterProps.showErrors && propertyError}
-            options={sortedResults}
-            label={"Default value"}
-            queryForOptions={getAutosuggestResults}
-            source={source}
-            column={column}
-            disabled={!source || !column}
-            dropdownWidth={178}
-          />
-        </ValidationTooltip>
-      </div>
-    )
-  }
-)
+  return (
+    <div className="column-values-autosuggest">
+      <ValidationTooltip
+        {...{
+          ...parameterProps,
+          propertyError,
+          property: "defaultValue"
+        }}
+      >
+        <ColumnValueDropdown
+          value={defaultValue}
+          setValue={(value) =>
+            setParameterProperties({ defaultValue: `${value}` })
+          }
+          showReset={false}
+          showErrors={parameterProps.showErrors && propertyError}
+          options={sortedResults}
+          label={"Default value"}
+          queryForOptions={getAutosuggestResults}
+          source={source}
+          column={column}
+          disabled={!source || !column}
+          dropdownWidth={178}
+        />
+      </ValidationTooltip>
+    </div>
+  )
+})
 
 const ColumnValueParameterFields = ({
   allDataSources,
   columnsForSelectedSource = [],
   ...parameterProps
-}) => {
+}: {
+  allDataSources: DataSourceGroup[]
+  columnsForSelectedSource?: any[]
+} & ParameterFieldProps) => {
   const {
     setParameterProperties,
     parameter: { source, defaultValue, pending }
@@ -522,7 +545,11 @@ export const getParameterTypeFields = ({
   savedColumnMetadata,
   tablePreviewMetadata,
   ...parameterProps
-}) => {
+}: {
+  allDataSources: DataSourceGroup[]
+  savedColumnMetadata: Record<string, any>
+  tablePreviewMetadata: Record<string, any>
+} & ParameterFieldProps) => {
   const columnsForSelectedSource = getColumnDropdownOptions(
     savedColumnMetadata,
     tablePreviewMetadata,

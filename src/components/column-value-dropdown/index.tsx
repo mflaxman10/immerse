@@ -41,6 +41,7 @@ const ColumnValueDropdown = ({
   dropdownWidth?: number
   label?: string
   disabled?: boolean
+  showErrors?: boolean
 }) => {
   const [inputValue, setInputValue] = useState(value)
   const [isOptionsListOpen, setIsOptionsListOpen] = useState(false)
