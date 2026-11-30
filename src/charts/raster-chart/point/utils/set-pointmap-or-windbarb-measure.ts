@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { put, select } from "redux-saga/effects"
+import type { AnyAction } from "redux"
 import * as ActionTypes from "../../raster-chart-actions"
 import { selectChart, isWindbarbChartType } from "../../raster-utils"
 import Services from "../../../../services/immerse"
@@ -110,6 +111,8 @@ export function* setPointmapOrWindbarbMeasure(action) {
         mergeR({ loading: false, isError: true })
       )
     )
-    yield put(updateChart(action.chartId, { loading: false }))
+    yield put(
+      (updateChart(action.chartId, { loading: false }) as unknown) as AnyAction
+    )
   }
 }

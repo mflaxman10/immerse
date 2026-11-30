@@ -9,6 +9,7 @@ import * as rasterUtils from "./raster-utils"
 import * as rasterPopupUtils from "./raster-popup-utils"
 import { updateChart } from "actions/update-chart-action-creator"
 import { call, put, select } from "redux-saga/effects"
+import type { AnyAction } from "redux"
 import {
   layerDefaultOpacity,
   SIZE_DOMAIN_DEFAULTS,
@@ -635,7 +636,9 @@ export function* setLinemapMeasure(action) {
         mergeR({ loading: false, isError: true })
       )
     )
-    yield put(updateChart(action.chartId, { loading: false }))
+    yield put(
+      (updateChart(action.chartId, { loading: false }) as unknown) as AnyAction
+    )
   }
 }
 

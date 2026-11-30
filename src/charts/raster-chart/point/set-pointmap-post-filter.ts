@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { put, select } from "redux-saga/effects"
+import type { AnyAction } from "redux"
 import * as AppActions from "actions/app-action-creators"
 import Services from "services/immerse"
 import { handleUpdatePointmapSettings } from "charts/raster-chart/point/point"
@@ -46,6 +47,8 @@ export function* setPointmapPostFilter(action) {
         mergeR({ loading: false, isError: true })
       )
     )
-    yield put(updateChart(action.chartId, { loading: false }))
+    yield put(
+      (updateChart(action.chartId, { loading: false }) as unknown) as AnyAction
+    )
   }
 }

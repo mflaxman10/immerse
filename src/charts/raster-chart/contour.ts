@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { call, put, select } from "redux-saga/effects"
+import type { AnyAction } from "redux"
 import { CHART_RENDER_ERROR } from "constants/action-types"
 import * as ActionTypes from "charts/raster-chart/raster-chart-actions"
 import * as AppActions from "actions/app-action-creators"
@@ -385,7 +386,9 @@ export function* setContourDimension(action) {
         mergeR({ loading: false, isError: true })
       )
     )
-    yield put(updateChart(action.chartId, { loading: false }))
+    yield put(
+      (updateChart(action.chartId, { loading: false }) as unknown) as AnyAction
+    )
   }
 }
 
@@ -430,7 +433,9 @@ export function* setContourMeasure(action) {
         mergeR({ loading: false, isError: true })
       )
     )
-    yield put(updateChart(action.chartId, { loading: false }))
+    yield put(
+      (updateChart(action.chartId, { loading: false }) as unknown) as AnyAction
+    )
   }
 }
 

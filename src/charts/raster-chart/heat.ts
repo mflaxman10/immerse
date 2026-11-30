@@ -7,6 +7,7 @@ import * as ChartActions from "actions/charts-action-creators"
 import * as rasterUtils from "./raster-utils"
 import { process } from "utils/ImmerseSQLPlusPlus/parser"
 import { call, put, select } from "redux-saga/effects"
+import type { AnyAction } from "redux"
 import { mergeR } from "utils/ramda-helpers"
 import {
   DEFAULT_GEOHEAT_MARK,
@@ -211,6 +212,8 @@ export function* setGeoHeatDimension(action) {
         mergeR({ loading: false, isError: true })
       )
     )
-    yield put(updateChart(action.chartId, { loading: false }))
+    yield put(
+      (updateChart(action.chartId, { loading: false }) as unknown) as AnyAction
+    )
   }
 }

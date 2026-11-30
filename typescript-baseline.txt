@@ -125,8 +125,6 @@ src/charts/raster-chart/basemap.ts|TS2339|Property 'url' does not exist on type 
 src/charts/raster-chart/basemap.ts|TS2339|Property 'url' does not exist on type 'AnySourceData'.
 src/charts/raster-chart/basemap.ts|TS2339|Property 'urls' does not exist on type 'AnySourceData'.
 src/charts/raster-chart/basemap.ts|TS2339|Property 'urls' does not exist on type 'AnySourceData'.
-src/charts/raster-chart/contour.ts|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'Action<any>'.
-src/charts/raster-chart/contour.ts|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/contour.ts|TS2345|Argument of type '(dispatch: any, getState: any) => void' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/contour.ts|TS2345|Argument of type '(dispatch: any, getState: any) => void' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/contour.ts|TS2345|Argument of type '{ chartId: any; }' is not assignable to parameter of type '{ chartId: string; layerId: number; }'.
@@ -140,16 +138,13 @@ src/charts/raster-chart/geoheat-reducer.ts|TS2554|Expected 0 arguments, but got 
 src/charts/raster-chart/geoheat-reducer.ts|TS2698|Spread types may only be created from object types.
 src/charts/raster-chart/geoheat-reducer.ts|TS2769|No overload matches this call.
 src/charts/raster-chart/geoheat-reducer.ts|TS2769|No overload matches this call.
-src/charts/raster-chart/heat.ts|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/heat.ts|TS2345|Argument of type '(dispatch: any, getState: any) => void' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/heat.ts|TS2345|Argument of type '{ chartId: any; }' is not assignable to parameter of type '{ chartId: any; layerName: any; type: any; layerSpec: any; }'.
 src/charts/raster-chart/line.ts|TS2339|Property 'defaultOtherRange' does not exist on type 'string[]'.
-src/charts/raster-chart/line.ts|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/line.ts|TS2345|Argument of type '(dispatch: any, getState: any) => void' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/line.ts|TS2345|Argument of type 'Function' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/line.ts|TS2345|Argument of type '{ chartId: any; }' is not assignable to parameter of type '{ chartId: any; layerName?: any; layerSpec: any; }'.
 src/charts/raster-chart/point/point.ts|TS2339|Property 'dashboard' does not exist on type 'unknown'.
-src/charts/raster-chart/point/set-pointmap-post-filter.ts|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/point/set-pointmap-post-filter.ts|TS2345|Argument of type '(dispatch: any, getState: any) => void' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/point/utils/get-pointmap-color.ts|TS2339|Property 'defaultOtherRange' does not exist on type 'string[]'.
 src/charts/raster-chart/point/utils/get-pointmap-color.ts|TS2873|This kind of expression is always falsy.
@@ -158,7 +153,6 @@ src/charts/raster-chart/point/utils/get-selector-meta-data.ts|TS2339|Property 'd
 src/charts/raster-chart/point/utils/get-selector-meta-data.ts|TS2339|Property 'dashboard' does not exist on type 'unknown'.
 src/charts/raster-chart/point/utils/set-pointmap-or-windbarb-measure.ts|TS2339|Property 'name' does not exist on type 'unknown'.
 src/charts/raster-chart/point/utils/set-pointmap-or-windbarb-measure.ts|TS2339|Property 'name' does not exist on type 'unknown'.
-src/charts/raster-chart/point/utils/set-pointmap-or-windbarb-measure.ts|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/point/utils/set-pointmap-or-windbarb-measure.ts|TS2345|Argument of type '(dispatch: any, getState: any) => void' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/point/utils/set-pointmap-or-windbarb-measure.ts|TS2345|Argument of type 'Function' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/point/utils/set-pointmap-or-windbarb-measure.ts|TS2345|Argument of type 'Function' is not assignable to parameter of type 'Action<any>'.
@@ -170,7 +164,6 @@ src/charts/raster-chart/point/utils/update-pointmap-or-windbarb-measure.ts|TS234
 src/charts/raster-chart/point/utils/update-pointmap-or-windbarb-measure.ts|TS2345|Argument of type '{ chartId: any; }' is not assignable to parameter of type '{ chartId: any; layerName?: any; layerSpec: any; }'.
 src/charts/raster-chart/poly.ts|TS2339|Property 'color' does not exist on type '{ key0: any; }'.
 src/charts/raster-chart/poly.ts|TS2339|Property 'defaultOtherRange' does not exist on type 'string[]'.
-src/charts/raster-chart/poly.ts|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/poly.ts|TS2345|Argument of type '(dispatch: any, getState: any) => void' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/poly.ts|TS2345|Argument of type 'Function' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/poly.ts|TS2345|Argument of type '{ chartId: any; }' is not assignable to parameter of type '{ layerName: string; chartId: string; layerSpec: any; }'.
@@ -186,7 +179,6 @@ src/charts/raster-chart/raster-utils.ts|TS2339|Property 'sharedSettings' does no
 src/charts/raster-chart/raster-utils.ts|TS2554|Expected 0 arguments, but got 2.
 src/charts/raster-chart/rastermap.ts|TS2339|Property 'name' does not exist on type 'unknown'.
 src/charts/raster-chart/rastermap.ts|TS2339|Property 'name' does not exist on type 'unknown'.
-src/charts/raster-chart/rastermap.ts|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/rastermap.ts|TS2345|Argument of type '(dispatch: any, getState: any) => void' is not assignable to parameter of type 'Action<any>'.
 src/charts/raster-chart/rastermap.ts|TS2345|Argument of type '{ chartId: any; }' is not assignable to parameter of type '{ chartId: any; layerName: any; layerSpec: any; }'.
 src/charts/raster-chart/rastermap.ts|TS2345|Argument of type '{ chartId: any; }' is not assignable to parameter of type '{ chartId: any; layerName: any; layerSpec: any; }'.
