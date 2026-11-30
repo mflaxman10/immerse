@@ -345,7 +345,6 @@ src/components/dashboards/dashboard-bulk-actions/BulkActions.tsx|TS2353|Object l
 src/components/dashboards/dashboard-bulk-actions/BulkActions.tsx|TS2353|Object literal may only specify known properties, and 'hideCloseIcon' does not exist in type '{ type?: string; className?: string; heading: string; content: string; closeOnAction?: boolean; primaryAction?: ModalAction; secondaryAction?: ModalAction; }'.
 src/components/dashboards/dashboard-manager-filters/DashboardManagerFilterView.tsx|TS2345|Argument of type '{ oldFilterView: { filterViewName: string; filterTags: FilterTag[]; }; newFilterViewName: string; filterTags: FilterTag[]; }' is not assignable to parameter of type 'UpdateFilterView'.
 src/components/dashboards/dashboard-manager-filters/DashboardManagerFilterView.tsx|TS2345|Argument of type '{ oldFilterView: { filterViewName: string; filterTags: FilterTag[]; }; newFilterViewName: string; filterTags: FilterTag[]; }' is not assignable to parameter of type 'UpdateFilterView'.
-src/components/dashboards/dashboard-manager-filters/DashboardManagerFiltersSimpleSelect.tsx|TS2745|This JSX tag's 'children' prop expects type '[ReactNode]' which requires multiple children, but only a single child was provided.
 src/components/dashboards/dashboard-manager-filters/FilterTypePickerComponent.tsx|TS2307|Cannot find module 'dashboard-manager-filter-types' or its corresponding type declarations.
 src/components/dashboards/dashboard-manager-filters/FilterValueDatePicker.tsx|TS2322|Type 'Dispatch<SetStateAction<string>>' is not assignable to type '(filterValue: Date) => void'.
 src/components/dashboards/dashboard-manager-filters/FilterValueDatePicker.tsx|TS2322|Type 'Dispatch<SetStateAction<string>>' is not assignable to type '(filterValue: Date) => void'.
@@ -353,7 +352,6 @@ src/components/dashboards/dashboard-manager-filters/FilterValueDatePicker.tsx|TS
 src/components/dashboards/dashboard-manager-filters/FilterValueMultiSelect.tsx|TS2322|Type '{ children: Element; key: any; style: any; index: number; }' is not assignable to type 'DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>'.
 src/components/dashboards/dashboard-manager-filters/FilterValueMultiSelect.tsx|TS2345|Argument of type '{ key: number; index: number; }' is not assignable to parameter of type 'RowRendererProps'.
 src/components/dashboards/dashboard-manager-filters/FilterValueMultiSelect.tsx|TS2554|Expected 2 arguments, but got 1.
-src/components/dashboards/dashboard-manager-filters/FilterValueMultiSelect.tsx|TS2745|This JSX tag's 'children' prop expects type '[ReactNode]' which requires multiple children, but only a single child was provided.
 src/components/dashboards/dashboard-manager-filters/FilterValuePickerComponent.tsx|TS2322|Type '(option: SelectOption, keepFilterOpen?: boolean) => void' is not assignable to type '(filterValue: { value: DateValue; }) => void'.
 src/components/dashboards/dashboard-manager-filters/FilterValuePickerComponent.tsx|TS2322|Type '{ setFilterValue: (option: SelectOption, keepFilterOpen?: boolean) => void; label: string; initialValue: any; removeFilter: () => void; }' is not assignable to type 'IntrinsicAttributes & Props'.
 src/components/dashboards/dashboard-manager-filters/FilterValuePickerComponent.tsx|TS2740|Type 'SelectOption' is missing the following properties from type 'SelectOption[]': length, pop, push, concat, and 35 more.
@@ -580,10 +578,6 @@ src/components/navigation-bar/navigation-bar-container.tsx|TS2554|Expected 1 arg
 src/components/navigation-bar/navigation-bar-container.tsx|TS2741|Property 'isSideNavPinned' is missing in type '{ title: any; appVersion: any; connected: any; isTrial: false; isDemo: any; canCreateTable: any; user: any; username: any; database: any; hasCustomHomeRoute: boolean; isRenderingEnabled: any; isMSDEnabled: any; ... 10 more ...; showUnsavedChangesDialog: any; }' but required in type 'MappedProps'.
 src/components/navigation-bar/navigation-bar-container.unit.test.tsx|TS2554|Expected 1 arguments, but got 0.
 src/components/new-filters/filter-component/filter-column-editor-actions.ts|TS2339|Property 'name' does not exist on type '{}'.
-src/components/new-filters/filter-sets/filter-sets-list.tsx|TS2322|Type 'Element' is not assignable to type 'undefined'.
-src/components/new-filters/filter-sets/filter-sets-list.tsx|TS2322|Type 'Element' is not assignable to type 'undefined'.
-src/components/new-filters/filter-sets/filter-sets-list.tsx|TS2322|Type 'Element' is not assignable to type 'undefined'.
-src/components/new-filters/filter-sets/filter-sets-list.tsx|TS2339|Property 'name' does not exist on type 'object'.
 src/components/parameter-manager/index.tsx|TS2322|Type '{ className: string; open: any; hideCloseIcon: true; title: any; message: any; primaryAction: any; primaryLabel: any; secondaryAction: () => void; }' is not assignable to type 'IntrinsicAttributes & IDialogProps'.
 src/components/parameter-manager/index.tsx|TS2339|Property 'desc' does not exist on type '{}'.
 src/components/parameter-manager/index.tsx|TS2339|Property 'desc' does not exist on type '{}'.
@@ -1436,12 +1430,10 @@ src/vega/charts/top-n-utils.ts|TS2345|Argument of type 'string' is not assignabl
 src/vega/charts/top-n-utils.ts|TS2353|Object literal may only specify known properties, and 'key' does not exist in type 'OrdinalColorPalette'.
 src/vega/charts/vega-chart-component.tsx|TS2322|Type 'object[]' is not assignable to type '({ type: "MEASURE" | "TOPN"; legendCollapsed: boolean; name: string; layerId: string; propertyName: string; isColorMeasureSelected: boolean; topNoptions: any[]; allOthers: any[]; measures: { size: ComboSizeMeasureExpression[]; color: MeasureExpression; }; } & object)[]'.
 src/vega/charts/vega-chart-component.tsx|TS2339|Property 'scaleType' does not exist on type 'Props'.
-src/vega/components/AggregateComponent/AggregateComponent.tsx|TS2745|This JSX tag's 'children' prop expects type '[ReactNode]' which requires multiple children, but only a single child was provided.
 src/vega/components/BaselineMenu/BaselineToggle.tsx|TS2786|'Switch' cannot be used as a JSX component.
 src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2322|Type '{ onClick: (e: any) => void; }' is not assignable to type 'IntrinsicAttributes'.
 src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2322|Type '{ onMouseDown: (e: any) => void; }' is not assignable to type 'IntrinsicAttributes'.
 src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2345|Argument of type 'any[]' is not assignable to parameter of type 'SetStateAction<[FormatOption]>'.
-src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2745|This JSX tag's 'children' prop expects type '[ReactNode]' which requires multiple children, but only a single child was provided.
 src/vega/components/ChartFormatting/VegaChartFormatting.tsx|TS2322|Type 'DateOption[]' is not assignable to type '[FormatOption]'.
 src/vega/components/ChartFormatting/VegaChartFormatting.tsx|TS2322|Type '{ label: string; example: string; hint: string; value: string; }[]' is not assignable to type '[FormatOption]'.
 src/vega/components/ChartFormatting/VegaChartFormatting.tsx|TS2322|Type '{ label: string; example: string; hint: string; value: string; }[]' is not assignable to type '[FormatOption]'.
@@ -1498,9 +1490,6 @@ src/vega/components/SourceSelector/ChartSourceSelector.tsx|TS2339|Property 'leng
 src/vega/components/SourceSelector/ChartSourceSelector.tsx|TS2339|Property 'table_name' does not exist on type 'TableResult'.
 src/vega/components/TimeComparison/TimeComparison.tsx|TS2339|Property 'actions' does not exist on type 'Props'.
 src/vega/components/TimeComparison/TimeComparison.tsx|TS2740|Type '{ millisecond: { label: string; value: string; }[]; second: { label: string; value: string; }[]; minute: { label: string; value: string; }[]; hour: { label: string; value: string; }[]; day: { label: string; value: string; }[]; ... 4 more ...; decade: { ...; }[]; }' is missing the following properties from type 'Record<BinnedTimeUnit, MultiSelectOption[]>': auto, nanosecond, microsecond, quarterday, and 2 more.
-src/vega/components/TimeDimBinning/TimeDimBinning.tsx|TS2745|This JSX tag's 'children' prop expects type '[ReactNode]' which requires multiple children, but only a single child was provided.
-src/vega/components/TimeDimBinning/TimeDimBinning.tsx|TS2745|This JSX tag's 'children' prop expects type '[ReactNode]' which requires multiple children, but only a single child was provided.
-src/vega/components/TimeDimBinning/TimeExtract.tsx|TS2745|This JSX tag's 'children' prop expects type '[ReactNode]' which requires multiple children, but only a single child was provided.
 src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2322|Type '"bottom" | AxisOrientation' is not assignable to type 'AxisOrientation'.
 src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2339|Property 'layout' does not exist on type 'Props'.
 src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2339|Property 'markDashboardUnsaved' does not exist on type 'Props'.

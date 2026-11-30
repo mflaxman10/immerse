@@ -25,9 +25,18 @@ import { getFilterSets, getSelectedFilterSet } from "../filter-sets-selectors"
 const LABEL_ADD = "+ Add filter set"
 const LABEL_FILTER_SET = "Filter set"
 
+type FilterSet = {
+  id: string
+  name: string
+  filters: string[]
+  cohortAggregateFilters: Record<string, any>
+  selected: boolean
+  dimensions: Record<string, any>
+}
+
 type Props = {
-  filterSets: object
-  selectedFilterSet: object
+  filterSets: Record<string, FilterSet>
+  selectedFilterSet?: FilterSet
   addFilterSet: () => void
   selectFilterSet: (filterSetId: string) => void
   deleteFilterSet: (filterSetId: string) => void

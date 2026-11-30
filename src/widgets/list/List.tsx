@@ -12,11 +12,13 @@ import "./list.scss"
  */
 export interface IListProps {
   /** Content specified as children. */
-  children?: [React.ReactNode]
+  children?: React.ReactNode
   className?: string
   /** Reduce list item padding */
   compact?: boolean
   extraCompact?: boolean
+  dense?: boolean
+  "data-testid"?: string
 }
 
 /**
