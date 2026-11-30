@@ -49,6 +49,7 @@ export type PopupColumnMetadataType = {
   name_is_ambiguous: boolean
   table: string
   type: DataTypes
+  label: string
   value: string
   format?: string
 }

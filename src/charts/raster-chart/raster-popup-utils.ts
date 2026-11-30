@@ -42,8 +42,9 @@ export function reduceAggAndAliasMapPopupColumns(
           )
         }
       })
+    const hscName = "name" in hsc ? hsc.name : undefined
     const dimIdx = dimensions.findIndex(
-      (dim) => dim.value === hsc.value && dim.name === hsc.name
+      (dim) => dim.value === hsc.value && dim.name === hscName
     )
     if (dimIdx > -1) {
       // dimensions are in hoverSelectedColumns
@@ -54,18 +55,25 @@ export function reduceAggAndAliasMapPopupColumns(
         columns[i] = label
       }
     } else if (
-      measures.find((m) => m.value === hsc.value && m.name === hsc.name)
+      measures.find((m) => m.value === hsc.value && m.name === hscName)
     ) {
+      const hscMeasure = hsc as Measure
       // measures are in hoverSelected columns
-      columns[i] = type === "linemap" ? getLinemapMeasure(hsc) : hsc.name
-      if (hsc.type === "STR" && hsc.name === SELECTOR_ASSIGNMENTS.COLOR) {
+      columns[i] =
+        type === "linemap" ? getLinemapMeasure(hscMeasure) : hscMeasure.name
+      if (
+        hsc.type === "STR" &&
+        hscMeasure.name === SELECTOR_ASSIGNMENTS.COLOR
+      ) {
         columns[i] = "color_attr"
       }
       if (grouped) {
         aliases[columns[i]] =
-          hsc.label === "# Records" || hsc.aggType === "Custom" || hsc.custom
+          hsc.label === "# Records" ||
+          hscMeasure.aggType === "Custom" ||
+          hscMeasure.custom
             ? label
-            : `${hsc.aggType.toUpperCase()}(${label})`
+            : `${hscMeasure.aggType.toUpperCase()}(${label})`
       } else {
         aliases[columns[i]] = label
       }

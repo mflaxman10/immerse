@@ -178,17 +178,6 @@ src/charts/raster-chart/poly.ts|TS2345|Argument of type '{ chartId: any; }' is n
 src/charts/raster-chart/raster-chart-listeners.ts|TS2353|Object literal may only specify known properties, and 'chartId' does not exist in type '{ id: any; }'.
 src/charts/raster-chart/raster-chart-listeners.ts|TS2353|Object literal may only specify known properties, and 'chartId' does not exist in type '{ id: any; }'.
 src/charts/raster-chart/raster-chart-listeners.ts|TS2554|Expected 1 arguments, but got 2.
-src/charts/raster-chart/raster-popup-utils.ts|TS2339|Property 'aggType' does not exist on type 'PopupColumnType'.
-src/charts/raster-chart/raster-popup-utils.ts|TS2339|Property 'aggType' does not exist on type 'PopupColumnType'.
-src/charts/raster-chart/raster-popup-utils.ts|TS2339|Property 'custom' does not exist on type 'PopupColumnType'.
-src/charts/raster-chart/raster-popup-utils.ts|TS2339|Property 'label' does not exist on type 'PopupColumnType'.
-src/charts/raster-chart/raster-popup-utils.ts|TS2339|Property 'label' does not exist on type 'PopupColumnType'.
-src/charts/raster-chart/raster-popup-utils.ts|TS2339|Property 'label' does not exist on type 'PopupColumnType'.
-src/charts/raster-chart/raster-popup-utils.ts|TS2339|Property 'name' does not exist on type 'PopupColumnType'.
-src/charts/raster-chart/raster-popup-utils.ts|TS2339|Property 'name' does not exist on type 'PopupColumnType'.
-src/charts/raster-chart/raster-popup-utils.ts|TS2339|Property 'name' does not exist on type 'PopupColumnType'.
-src/charts/raster-chart/raster-popup-utils.ts|TS2339|Property 'name' does not exist on type 'PopupColumnType'.
-src/charts/raster-chart/raster-popup-utils.ts|TS2345|Argument of type 'PopupColumnType' is not assignable to parameter of type 'Dimension | Measure'.
 src/charts/raster-chart/raster-sql.ts|TS2307|Cannot find module '@heavyai/data-layer' or its corresponding type declarations.
 src/charts/raster-chart/raster-sql.ts|TS2345|Argument of type '{ newFilterString: string; chartId: any; newCrossFilter: any; layerId: any; }' is not assignable to parameter of type '{ newFilterString: any; chartId: any; newCrossFilter: any; layerName: any; layerId: any; }'.
 src/charts/raster-chart/raster-sql.ts|TS2561|Object literal may only specify known properties, but 'LayerId' does not exist in type '{ includeGlobal?: Boolean; includeCharts?: Boolean; tables?: string[]; dataSource?: string; layerId?: string; layerName?: string; useFakeChart?: boolean; excludeFilters?: string[]; excludeChartFilters?: string[]; }'. Did you mean to write 'layerId'?
@@ -517,7 +506,6 @@ src/components/drawer/drawer.tsx|TS2322|Type 'Element | FC<any>' is not assignab
 src/components/global-side-nav/GlobalSideNav.tsx|TS2322|Type 'boolean | match<Params>' is not assignable to type 'boolean'.
 src/components/global-side-nav/GlobalSideNav.tsx|TS2739|Type '{ isOpen: any; onToggleOpen: any; username: any; wrapDatabaseChange: (next: any) => any; themeTint: any; onThemeSelection: (themeName: any) => void; onTintSelection: (color: any) => void; onCancelClick: any; onLogoutClick: () => void; helpLinks: any; disableHelpMenu: any; showUsage: boolean; }' is missing the following properties from type '{ isOpen: any; onToggleOpen?: () => void; username: any; wrapDatabaseChange: any; onThemeSelection?: () => void; onCancelClick?: () => void; onLogoutClick?: () => void; helpLinks?: any[]; disableHelpMenu?: boolean; database: any; isSuperuser: any; }': database, isSuperuser
 src/components/hover-selector/hover-selector-row.tsx|TS2322|Type 'string | DataTypes' is not assignable to type 'DataTypes'.
-src/components/hover-selector/hover-selector-row.tsx|TS2339|Property 'label' does not exist on type 'PopupColumnType'.
 src/components/hover-selector/hover-selector.tsx|TS2339|Property 'format' does not exist on type 'PopupColumnType'.
 src/components/hover-selector/hover-selector.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => void' is not assignable to parameter of type 'AnyAction'.
 src/components/hover-selector/hover-selector.tsx|TS2345|Argument of type 'Function' is not assignable to parameter of type 'AnyAction'.
