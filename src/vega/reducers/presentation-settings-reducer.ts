@@ -3,24 +3,29 @@
 
 import { produce } from "immer"
 import * as presentationConstants from "vega/constants/presentation-settings-action-types"
-import { ChartsState } from "vega/charts/types"
+import { VegaBoxPlotChart, VegaComboChart } from "vega/charts/types"
+
+type PresentationChartsState = Record<
+  string,
+  VegaComboChart | VegaBoxPlotChart
+>
 import { SCALE_TYPES } from "constants/scale-types"
 
 export default {
   [presentationConstants.SET_ORIENTATION]: produce(
-    (state: ChartsState, { chartId, orientation }) => {
+    (state: PresentationChartsState, { chartId, orientation }) => {
       state[chartId].presentation.orientation = orientation
     }
   ),
 
   [presentationConstants.SET_GROUPING_MODE]: produce(
-    (state: ChartsState, { chartId, groupingMode }) => {
+    (state: PresentationChartsState, { chartId, groupingMode }) => {
       state[chartId].presentation.baseDimensionAxis.groupingMode = groupingMode
     }
   ),
 
   [presentationConstants.TOGGLE_LINE_AREA_ENABLED]: produce(
-    (state: ChartsState, { chartId, lineAreaEnabled }) => {
+    (state: PresentationChartsState, { chartId, lineAreaEnabled }) => {
       const current =
         state[chartId].presentation.baseDimensionAxis.lineAreaEnabled
       state[chartId].presentation.baseDimensionAxis.lineAreaEnabled =
@@ -29,25 +34,25 @@ export default {
   ),
 
   [presentationConstants.SET_BASE_DIMENSION_TITLE]: produce(
-    (state: ChartsState, { chartId, title }) => {
+    (state: PresentationChartsState, { chartId, title }) => {
       state[chartId].presentation.baseDimensionAxis.title = title
     }
   ),
 
   [presentationConstants.SET_PRIMARY_MEASURE_TITLE]: produce(
-    (state: ChartsState, { chartId, title }) => {
+    (state: PresentationChartsState, { chartId, title }) => {
       state[chartId].presentation.sizeMeasurePrimaryAxis.title = title
     }
   ),
 
   [presentationConstants.SET_SECONDARY_MEASURE_TITLE]: produce(
-    (state: ChartsState, { chartId, title }) => {
+    (state: PresentationChartsState, { chartId, title }) => {
       state[chartId].presentation.sizeMeasureSecondaryAxis.title = title
     }
   ),
 
   [presentationConstants.SET_PRIMARY_CUMULATIVE_DISTRIBUTION_ENABLED]: produce(
-    (state: ChartsState, { chartId, cumulativeDistributionEnabled }) => {
+    (state: PresentationChartsState, { chartId, cumulativeDistributionEnabled }) => {
       state[
         chartId
       ].presentation.sizeMeasurePrimaryAxis.cumulativeDistributionEnabled = cumulativeDistributionEnabled
@@ -55,7 +60,7 @@ export default {
   ),
 
   [presentationConstants.SET_PRIMARY_PERCENTAGE_DISTRIBUTION_ENABLED]: produce(
-    (state: ChartsState, { chartId, percentageDistributionEnabled }) => {
+    (state: PresentationChartsState, { chartId, percentageDistributionEnabled }) => {
       state[
         chartId
       ].presentation.sizeMeasurePrimaryAxis.percentageDistributionEnabled = percentageDistributionEnabled
@@ -63,7 +68,7 @@ export default {
   ),
 
   [presentationConstants.SET_SECONDARY_CUMULATIVE_DISTRIBUTION_ENABLED]: produce(
-    (state: ChartsState, { chartId, cumulativeDistributionEnabled }) => {
+    (state: PresentationChartsState, { chartId, cumulativeDistributionEnabled }) => {
       state[
         chartId
       ].presentation.sizeMeasureSecondaryAxis.cumulativeDistributionEnabled = cumulativeDistributionEnabled
@@ -71,7 +76,7 @@ export default {
   ),
 
   [presentationConstants.SET_SECONDARY_PERCENTAGE_DISTRIBUTION_ENABLED]: produce(
-    (state: ChartsState, { chartId, percentageDistributionEnabled }) => {
+    (state: PresentationChartsState, { chartId, percentageDistributionEnabled }) => {
       state[
         chartId
       ].presentation.sizeMeasureSecondaryAxis.percentageDistributionEnabled = percentageDistributionEnabled
@@ -79,7 +84,7 @@ export default {
   ),
 
   [presentationConstants.SET_PRIMARY_MEASURE_FORMAT]: produce(
-    (state: ChartsState, { chartId, primaryMeasureFormat }) => {
+    (state: PresentationChartsState, { chartId, primaryMeasureFormat }) => {
       state[
         chartId
       ].presentation.sizeMeasurePrimaryAxis.format = primaryMeasureFormat
@@ -87,13 +92,13 @@ export default {
   ),
 
   [presentationConstants.CLEAR_PRIMARY_MEASURE_FORMAT]: produce(
-    (state: ChartsState, { chartId }) => {
+    (state: PresentationChartsState, { chartId }) => {
       state[chartId].presentation.sizeMeasurePrimaryAxis.format = null
     }
   ),
 
   [presentationConstants.SET_SECONDARY_MEASURE_FORMAT]: produce(
-    (state: ChartsState, { chartId, secondaryMeasureFormat }) => {
+    (state: PresentationChartsState, { chartId, secondaryMeasureFormat }) => {
       state[
         chartId
       ].presentation.sizeMeasureSecondaryAxis.format = secondaryMeasureFormat
@@ -101,43 +106,43 @@ export default {
   ),
 
   [presentationConstants.CLEAR_SECONDARY_MEASURE_FORMAT]: produce(
-    (state: ChartsState, { chartId }) => {
+    (state: PresentationChartsState, { chartId }) => {
       state[chartId].presentation.sizeMeasureSecondaryAxis.format = null
     }
   ),
 
   [presentationConstants.SET_MANUAL_PRIMARY_MEASURE_DOMAIN_MIN]: produce(
-    (state: ChartsState, { chartId, min }) => {
+    (state: PresentationChartsState, { chartId, min }) => {
       state[chartId].presentation.sizeMeasurePrimaryAxis.manualDomainMin = min
     }
   ),
 
   [presentationConstants.CLEAR_MANUAL_PRIMARY_MEASURE_DOMAIN_MIN]: produce(
-    (state: ChartsState, { chartId }) => {
+    (state: PresentationChartsState, { chartId }) => {
       state[chartId].presentation.sizeMeasurePrimaryAxis.manualDomainMin = null
     }
   ),
 
   [presentationConstants.SET_MANUAL_PRIMARY_MEASURE_DOMAIN_MAX]: produce(
-    (state: ChartsState, { chartId, max }) => {
+    (state: PresentationChartsState, { chartId, max }) => {
       state[chartId].presentation.sizeMeasurePrimaryAxis.manualDomainMax = max
     }
   ),
 
   [presentationConstants.CLEAR_MANUAL_PRIMARY_MEASURE_DOMAIN_MAX]: produce(
-    (state: ChartsState, { chartId }) => {
+    (state: PresentationChartsState, { chartId }) => {
       state[chartId].presentation.sizeMeasurePrimaryAxis.manualDomainMax = null
     }
   ),
 
   [presentationConstants.SET_MANUAL_SECONDARY_MEASURE_DOMAIN_MIN]: produce(
-    (state: ChartsState, { chartId, min }) => {
+    (state: PresentationChartsState, { chartId, min }) => {
       state[chartId].presentation.sizeMeasureSecondaryAxis.manualDomainMin = min
     }
   ),
 
   [presentationConstants.CLEAR_MANUAL_SECONDARY_MEASURE_DOMAIN_MIN]: produce(
-    (state: ChartsState, { chartId }) => {
+    (state: PresentationChartsState, { chartId }) => {
       state[
         chartId
       ].presentation.sizeMeasureSecondaryAxis.manualDomainMin = null
@@ -145,13 +150,13 @@ export default {
   ),
 
   [presentationConstants.SET_MANUAL_SECONDARY_MEASURE_DOMAIN_MAX]: produce(
-    (state: ChartsState, { chartId, max }) => {
+    (state: PresentationChartsState, { chartId, max }) => {
       state[chartId].presentation.sizeMeasureSecondaryAxis.manualDomainMax = max
     }
   ),
 
   [presentationConstants.CLEAR_MANUAL_SECONDARY_MEASURE_DOMAIN_MAX]: produce(
-    (state: ChartsState, { chartId }) => {
+    (state: PresentationChartsState, { chartId }) => {
       state[
         chartId
       ].presentation.sizeMeasureSecondaryAxis.manualDomainMax = null
@@ -159,13 +164,13 @@ export default {
   ),
 
   [presentationConstants.SET_SCALE_TYPE]: produce(
-    (state: ChartsState, { chartId, scaleType }) => {
+    (state: PresentationChartsState, { chartId, scaleType }) => {
       state[chartId].presentation.sizeMeasurePrimaryAxis.scaleType = scaleType
     }
   ),
 
   [presentationConstants.CLEAR_SCALE_TYPE]: produce(
-    (state: ChartsState, { chartId }) => {
+    (state: PresentationChartsState, { chartId }) => {
       state[chartId].presentation.sizeMeasurePrimaryAxis.scaleType =
         SCALE_TYPES.LINEAR
     }

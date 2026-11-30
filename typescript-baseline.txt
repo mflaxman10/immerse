@@ -2050,31 +2050,6 @@ src/vega/reducers/mark-settings-reducer.ts|TS2345|Argument of type 'unknown[]' i
 src/vega/reducers/mark-settings-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
 src/vega/reducers/mark-settings-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
 src/vega/reducers/mark-settings-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/vega/reducers/presentation-settings-reducer.ts|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
 src/vega/reducers/scales-settings-reducer.ts|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
 src/vega/reducers/scales-settings-reducer.ts|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
 src/vega/reducers/scales-settings-reducer.ts|TS2339|Property 'scales' does not exist on type 'VegaChart'.
