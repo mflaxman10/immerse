@@ -354,7 +354,6 @@ src/components/dashboards/dashboard-manager-filters/FilterValueMultiSelect.tsx|T
 src/components/dashboards/dashboard-manager-filters/FilterValueMultiSelect.tsx|TS2345|Argument of type '{ key: number; index: number; }' is not assignable to parameter of type 'RowRendererProps'.
 src/components/dashboards/dashboard-manager-filters/FilterValueMultiSelect.tsx|TS2554|Expected 2 arguments, but got 1.
 src/components/dashboards/dashboard-manager-filters/FilterValueMultiSelect.tsx|TS2745|This JSX tag's 'children' prop expects type '[ReactNode]' which requires multiple children, but only a single child was provided.
-src/components/dashboards/dashboard-manager-filters/FilterValueMultiSelect.tsx|TS2786|'Checkbox' cannot be used as a JSX component.
 src/components/dashboards/dashboard-manager-filters/FilterValuePickerComponent.tsx|TS2322|Type '(option: SelectOption, keepFilterOpen?: boolean) => void' is not assignable to type '(filterValue: { value: DateValue; }) => void'.
 src/components/dashboards/dashboard-manager-filters/FilterValuePickerComponent.tsx|TS2322|Type '{ setFilterValue: (option: SelectOption, keepFilterOpen?: boolean) => void; label: string; initialValue: any; removeFilter: () => void; }' is not assignable to type 'IntrinsicAttributes & Props'.
 src/components/dashboards/dashboard-manager-filters/FilterValuePickerComponent.tsx|TS2740|Type 'SelectOption' is missing the following properties from type 'SelectOption[]': length, pop, push, concat, and 35 more.
@@ -383,7 +382,6 @@ src/components/data-manager/import-s3.tsx|TS2345|Argument of type 'FC<ImportS3Pr
 src/components/data-manager/import-s3.tsx|TS2353|Object literal may only specify known properties, and 'bucket' does not exist in type '{ filenames: string[]; region: string; requiresCredentials: boolean; accessKey: string; secretKey: string; }'.
 src/components/data-manager/import-s3.tsx|TS2769|No overload matches this call.
 src/components/data-manager/import-s3.tsx|TS2769|No overload matches this call.
-src/components/data-manager/import-s3.tsx|TS2786|'Checkbox' cannot be used as a JSX component.
 src/components/data-manager/import-server-file.tsx|TS2307|Cannot find module '../../../vega/charts/types' or its corresponding type declarations.
 src/components/data-manager/import-snowflake.tsx|TS2322|Type '({ key: SnowflakeFieldKey; label: string; getError: (fieldKey: FieldKey, values: any, fieldLabel: string) => string; } | { key: SnowflakeFieldKey; label: string; getError?: undefined; })[]' is not assignable to type 'Field[]'.
 src/components/data-manager/import-table-preview-header/import-table-preview-header.tsx|TS2345|Argument of type '{ connect: string; connectorType: ConnectorType; dbName: string; }' is not assignable to parameter of type '{ dbName: string | number | boolean; } & { tableName?: string | number | boolean; } & { importAction: string | number | boolean; }'.
@@ -562,12 +560,10 @@ src/components/modals/chart-export-modal.tsx|TS2339|Property 'type' does not exi
 src/components/modals/chart-export-modal.tsx|TS2339|Property 'type' does not exist on type 'object'.
 src/components/modals/chart-export-modal.tsx|TS2339|Property 'type' does not exist on type 'object'.
 src/components/modals/chart-export-modal.tsx|TS2339|Property 'type' does not exist on type 'object'.
-src/components/modals/chart-export-modal.tsx|TS2786|'Checkbox' cannot be used as a JSX component.
 src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2322|Type '{ children: Element[]; open: true; onClose: () => void; className: string; }' is not assignable to type 'IntrinsicAttributes & IDialogProps'.
 src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2322|Type '{ icon: string; onClick: () => void; ripple: boolean; }' is not assignable to type 'IntrinsicAttributes & IIconButtonProps'.
 src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2604|JSX element type 'Dropzone' does not have any construct or call signatures.
 src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2786|'Dropzone' cannot be used as a JSX component.
-src/components/modals/dashboard-migration-modal/index.tsx|TS2786|'Checkbox' cannot be used as a JSX component.
 src/components/navigation-bar/navigation-bar-container.tsx|TS2322|Type '(e: MouseEvent) => void' is not assignable to type '(event: MouseEvent<Element, MouseEvent>) => void'.
 src/components/navigation-bar/navigation-bar-container.tsx|TS2322|Type '(specs: MouseEvent) => void' is not assignable to type '(event: MouseEvent<Element, MouseEvent>) => void'.
 src/components/navigation-bar/navigation-bar-container.tsx|TS2322|Type 'Function' is not assignable to type 'MouseEventHandler<HTMLButtonElement>'.
@@ -607,7 +603,6 @@ src/components/new-filters/filter-component/components/filter-operator-selector.
 src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2339|Property 'textInput' does not exist on type 'FilterOperatorSelector'.
 src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2551|Property 'menuIsDisabled' does not exist on type 'Readonly<IOperatorSelectorProps>'. Did you mean 'isDisabled'?
 src/components/new-filters/filter-component/components/filter-operator-selector.tsx|TS2551|Property 'menuIsDisabled' does not exist on type 'Readonly<IOperatorSelectorProps>'. Did you mean 'isDisabled'?
-src/components/new-filters/filter-component/components/simple-categorical-multiselect-filter.tsx|TS2786|'Checkbox' cannot be used as a JSX component.
 src/components/new-filters/filter-component/filter-column-editor-actions.ts|TS2339|Property 'name' does not exist on type '{}'.
 src/components/new-filters/filter-component/filter-column-editor-actions.ts|TS2554|Expected 4 arguments, but got 3.
 src/components/new-filters/filter-component/filter-column-editor-actions.ts|TS2554|Expected 4 arguments, but got 3.
@@ -641,7 +636,6 @@ src/components/new-filters/filter-component/filter-component-options.ts|TS2554|E
 src/components/new-filters/filter-component/filter-component-options.ts|TS2554|Expected 2 arguments, but got 1.
 src/components/new-filters/filter-component/filter-component-options.ts|TS2554|Expected 2 arguments, but got 1.
 src/components/new-filters/filter-component/filter-component-options.ts|TS2554|Expected 4 arguments, but got 3.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2786|'Checkbox' cannot be used as a JSX component.
 src/components/new-filters/filter-sets/filter-sets-list.tsx|TS2322|Type 'Element' is not assignable to type 'undefined'.
 src/components/new-filters/filter-sets/filter-sets-list.tsx|TS2322|Type 'Element' is not assignable to type 'undefined'.
 src/components/new-filters/filter-sets/filter-sets-list.tsx|TS2322|Type 'Element' is not assignable to type 'undefined'.
@@ -690,7 +684,6 @@ src/components/parameter-manager/index.tsx|TS2339|Property 'type' does not exist
 src/components/parameter-manager/index.tsx|TS2339|Property 'type' does not exist on type '{}'.
 src/components/parameter-manager/index.tsx|TS2345|Argument of type '{ name: any; }' is not assignable to parameter of type '{ parameterSetId: any; name: any; value: any; defaultValue: any; }'.
 src/components/parameter-manager/index.tsx|TS2353|Object literal may only specify known properties, and 'disabledIconTooltip' does not exist in type 'InferProps<{ icon: Requireable<string>; title: Requireable<string>; style: Requireable<object>; action: Requireable<(...args: any[]) => any>; alignRight: Requireable<...>; isVisible: Requireable<...>; isDisabled: Requireable<...>; }>'.
-src/components/parameter-manager/index.tsx|TS2786|'Checkbox' cannot be used as a JSX component.
 src/components/parameter-manager/parameter-type-fields.tsx|TS2304|Cannot find name 'DataSourceGroup'.
 src/components/parameter-manager/parameter-type-fields.tsx|TS2304|Cannot find name 'DataSourceGroup'.
 src/components/parameter-manager/parameter-type-fields.tsx|TS2322|Type '{ value: any; setValue: (value: string) => any; showReset: false; showErrors: any; options: any; label: string; queryForOptions: never; source: any; column: any; disabled: boolean; dropdownWidth: number; }' is not assignable to type 'IntrinsicAttributes & CommonInputProps & { queryForOptions: (source: string, column: string, searchTerm: string) => void; options: ColumnValueOption[]; ... 4 more ...; disabled?: boolean; }'.
@@ -811,7 +804,6 @@ src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2551|P
 src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2741|Property 'setIsFocused' is missing in type '{ setActiveEditor: (editor: Editor) => void; inputValue: string; storeInputValue: (val: string) => void; onEscape: () => void; onEnter: () => void; onSelection: (editor: Editor) => void; onFocus: (editor: Editor) => void; lineWrapping: boolean; autofocus: false; }' but required in type 'SqlNotebookEditorProps'.
 src/components/sql-notebook/cells/sql-notebook-editor.tsx|TS2769|No overload matches this call.
 src/components/sql-notebook/cells/sql-notebook-sql-runner.tsx|TS2786|'Switch' cannot be used as a JSX component.
-src/components/sql-notebook/components/checkbox.tsx|TS2786|'RMWCCheckbox' cannot be used as a JSX component.
 src/components/sql-notebook/components/snackbar.tsx|TS2322|Type '{ messages: ArrayEmitter<SnackbarQueueMessage>; open?: boolean; onOpen?: (evt: SnackbarOnOpenEventT) => void; onClose?: (evt: SnackbarOnCloseEventT) => void; ... 8 more ...; className: string; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<SnackbarQueue> & Readonly<SnackbarQueueProps>'.
 src/components/sql-notebook/data-panel/list-item-with-actions.tsx|TS2322|Type 'I[D]' is not assignable to type 'ReactNode'.
 src/components/sql-notebook/data-panel/list-item-with-actions.tsx|TS2322|Type 'I[D]' is not assignable to type 'ReactNode'.

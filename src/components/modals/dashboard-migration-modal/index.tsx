@@ -7,7 +7,7 @@ import { ThunkDispatch } from "redux-thunk"
 import { connect, ConnectedProps } from "react-redux"
 import { SimpleDialog } from "widgets/dialog/Dialog"
 import { PrimaryButton, SecondaryButton } from "widgets/button/Button"
-import { Checkbox } from "@rmwc/checkbox"
+import { Checkbox } from "widgets/checkbox/Checkbox"
 
 import { AppState } from "vega/charts/types"
 
