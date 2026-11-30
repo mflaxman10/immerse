@@ -103,6 +103,11 @@ export type CustomSqlExpression = {
 
 export type DimensionExpression = ColumnExpression | CustomSqlExpression
 
+export type ColorDimensionExpression = DimensionExpression & {
+  paletteMappingId?: string
+  lastPaletteMappingId?: string
+}
+
 type BaseMeasureExpression =
   | CountExpression
   | ColumnExpression
@@ -151,7 +156,7 @@ export type ComboDataSelection = {
   table: TableProperties | null
   dimensions: {
     xAxis: DimensionExpression[]
-    color: DimensionExpression | null
+    color: ColorDimensionExpression | null
   }
   measures: {
     size: ComboSizeMeasureExpression[]
@@ -166,26 +171,7 @@ export type ComboDataSelection = {
   lastPaletteMappingId?: string
 }
 
-export type BoxPlotDataSelection = {
-  layerId: string
-  table: TableProperties | null
-  dimensions: {
-    xAxis: DimensionExpression[]
-    // TODO: This is group by dim, add for v2
-    // color: DimensionExpression | null
-  }
-  measures: {
-    size: ComboSizeMeasureExpression[]
-    color: MeasureExpression | null
-  }
-  paletteMappingId?: string
-  // TODO: Will need to add this back for customizing colors/legend
-  // measureTopNOptions?: VegaCustomizableTopNOptions
-  // topNoptions?: VegaCustomizableTopNOptions
-  // topNgroups?: string[]
-  // allOthersGroup?: boolean
-  // legendCollapsed?: boolean
-}
+export type BoxPlotDataSelection = ComboDataSelection
 
 export type BarDimensionName = "xAxis" | "color"
 export type BarMeasureName = "size" | "color"

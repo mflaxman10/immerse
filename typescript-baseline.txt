@@ -841,7 +841,6 @@ src/components/settings/settings-sections/theming/index.tsx|TS2339|Property 'use
 src/components/settings/settings-sections/theming/index.tsx|TS2339|Property 'userConfigurableUI' does not exist on type 'DefaultRootState'.
 src/components/settings/settings-sections/theming/index.tsx|TS2345|Argument of type 'DefaultRootState' is not assignable to parameter of type '{ connection: any; }'.
 src/components/settings/settings-sections/users/index.tsx|TS2345|Argument of type '(user: UserMetadata) => React.JSX.Element' is not assignable to parameter of type '(value: ListItem, index: number, array: ListItem[]) => Element'.
-src/components/shared-settings/hooks/use-last-palette-mapping-id.ts|TS2339|Property 'lastPaletteMappingId' does not exist on type 'DimensionExpression'.
 src/components/shared-settings/hooks/use-last-palette-mapping-id.ts|TS2339|Property 'lastPaletteMappingId' does not exist on type 'MeasureExpression'.
 src/components/shared-settings/import/palette-mapping-import.tsx|TS2739|Type '{ children: Element[]; style: any; onClick: (e: MouseEvent<any, MouseEvent>) => void; }' is missing the following properties from type 'Pick<ComponentProps, "type" | "color" | "size" | "label" | "value" | "defaultValue" | "name" | "start" | "key" | "min" | "max" | "width" | "height" | "step" | "shape" | ... 344 more ... | "onTransitionEndCapture">': onPointerEnterCapture, onPointerLeaveCapture
 src/components/shared-settings/import/use-import-palette-mapping.tsx|TS2739|Type 'ColorDefinition' is missing the following properties from type 'PaletteMapping': id, name, mapping
@@ -851,8 +850,6 @@ src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'curre
 src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'layers' does not exist on type 'ChartState'.
 src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'layers' does not exist on type 'ChartState'.
 src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'name' does not exist on type '{}'.
-src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'paletteMappingId' does not exist on type 'DimensionExpression'.
-src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'paletteMappingId' does not exist on type 'DimensionExpression'.
 src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'paletteMappingId' does not exist on type 'MeasureExpression'.
 src/components/shared-settings/palette-mapping-helpers.ts|TS2345|Argument of type '{}' is not assignable to parameter of type 'Measure'.
 src/components/shared-settings/palette-mapping-thunks.ts|TS2314|Generic type 'ThunkDispatch<S, E, A>' requires 3 type argument(s).
@@ -883,8 +880,6 @@ src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS23
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'column' does not exist on type 'MeasureExpression'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'column' does not exist on type 'MeasureExpression'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'paletteMappingId' does not exist on type 'DimensionExpression'.
-src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'paletteMappingId' does not exist on type 'DimensionExpression'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'paletteMappingId' does not exist on type 'MeasureExpression'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'table' does not exist on type 'MeasureExpression'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'table' does not exist on type '{} | Dimension'.
@@ -1266,8 +1261,6 @@ src/reducers/charts/charts-reducer.ts|TS2339|Property 'defaultOtherRange' does n
 src/reducers/charts/charts-reducer.ts|TS2339|Property 'defaultOtherRange' does not exist on type 'string[]'.
 src/reducers/charts/charts-reducer.ts|TS2339|Property 'defaultOtherRange' does not exist on type 'string[]'.
 src/reducers/charts/charts-reducer.ts|TS2339|Property 'defaultOtherRange' does not exist on type 'string[]'.
-src/reducers/charts/charts-reducer.ts|TS2339|Property 'lastPaletteMappingId' does not exist on type 'DimensionExpression'.
-src/reducers/charts/charts-reducer.ts|TS2339|Property 'lastPaletteMappingId' does not exist on type 'DimensionExpression'.
 src/reducers/charts/charts-reducer.ts|TS2339|Property 'lastPaletteMappingId' does not exist on type 'MeasureExpression'.
 src/reducers/charts/charts-reducer.ts|TS2339|Property 'lastPaletteMappingId' does not exist on type 'MeasureExpression'.
 src/reducers/charts/charts-reducer.ts|TS2345|Argument of type '(l: any) => any' is not assignable to parameter of type 'number'.
@@ -1442,7 +1435,6 @@ src/vega/actions/vega-data-thunks.ts|TS2339|Property 'groupByDimension' does not
 src/vega/actions/vega-data-thunks.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaQuerySpec'.
 src/vega/actions/vega-data-thunks.ts|TS2339|Property 'manualMax' does not exist on type 'BaseDimensionScaleSettings'.
 src/vega/actions/vega-data-thunks.ts|TS2339|Property 'manualMin' does not exist on type 'BaseDimensionScaleSettings'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'paletteMappingId' does not exist on type 'DimensionExpression'.
 src/vega/actions/vega-data-thunks.ts|TS2339|Property 'rangeFilter' does not exist on type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec'.
 src/vega/actions/vega-data-thunks.ts|TS2339|Property 'reduce' does not exist on type 'string | VegaComboChartQuerySpec[] | VegaBoxPlotChartQuerySpec[]'.
 src/vega/actions/vega-data-thunks.ts|TS2339|Property 'some' does not exist on type 'string | VegaComboChartQuerySpec[] | VegaBoxPlotChartQuerySpec[]'.
@@ -1453,15 +1445,12 @@ src/vega/actions/vega-data-thunks.ts|TS2345|Argument of type 'unknown' is not as
 src/vega/actions/vega-data-thunks.ts|TS2741|Property 'allOthersSentinel' is missing in type '{ minmaxQuery: string; minmax: any; groupByDimensionQuery: any; groupByDimension: any; tableQuery: string; table: any; fullMinMax: any; }' but required in type 'VegaComboLayerBeatData'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2304|Cannot find name 'CrossLink'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2322|Type 'FilterMetadata' is not assignable to type 'ChartFilterMetadata'.
-src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2339|Property 'topNoptions' does not exist on type 'BoxPlotDataSelection'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2339|Property 'zoomTo' does not exist on type 'Props'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2345|Argument of type 'Record<string, any>' is not assignable to parameter of type 'BoxPlotData'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2345|Argument of type 'Record<string, any>[]' is not assignable to parameter of type 'BoxPlotData[]'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2345|Argument of type 'VegaBoxPlotChart' is not assignable to parameter of type 'VegaComboChart'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2345|Argument of type '{ boxPlotTable: any[]; violinPlotTable: any[]; outliersTable: any[]; tooltipTable: TooltipTable[]; }' is not assignable to parameter of type 'TransformedDatum[]'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2559|Type '{ box: Record<string, any>[]; }' has no properties in common with type 'DataByVisualization'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'color' does not exist on type '{ xAxis: DimensionExpression[]; }'.
-src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2339|Property 'topNoptions' does not exist on type 'BoxPlotDataSelection'.
 src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2345|Argument of type 'VegaLayerBeatData' is not assignable to parameter of type 'VegaComboLayerBeatData'.
 src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'Error'.
 src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2740|Type 'Record<string, any>' is missing the following properties from type 'any[]': length, pop, push, concat, and 35 more.
@@ -1512,7 +1501,6 @@ src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'manualMax' does not 
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'manualMin' does not exist on type 'BaseDimensionScaleSettings'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'markType' does not exist on type 'MarkSettings | {}'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'measures' does not exist on type 'TooltipData'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'paletteMappingId' does not exist on type 'DimensionExpression'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'paletteMappingId' does not exist on type 'MeasureExpression'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'paletteMappingId' does not exist on type 'MeasureExpression'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'paletteMappingId' does not exist on type 'MeasureExpression'.
@@ -1666,7 +1654,6 @@ src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2339|Property 'disabled' 
 src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2339|Property 'isAllOther' does not exist on type 'any[]'.
 src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2339|Property 'isAllOther' does not exist on type 'any[]'.
 src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2339|Property 'key' does not exist on type 'ColorPalette'.
-src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2339|Property 'paletteMappingId' does not exist on type 'DimensionExpression'.
 src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2339|Property 'paletteMappingId' does not exist on type 'MeasureExpression'.
 src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2551|Property 'key' does not exist on type 'any[]'. Did you mean 'keys'?
 src/vega/components/LayersLegend/index.tsx|TS2322|Type 'string' is not assignable to type '"measureTopNOptions" | "topNoptions"'.
@@ -1733,7 +1720,6 @@ src/vega/components/TopN/TopN.tsx|TS2339|Property 'customRange' does not exist o
 src/vega/components/TopN/TopN.tsx|TS2339|Property 'table' does not exist on type 'Expression'.
 src/vega/components/TopN/TopN.tsx|TS2345|Argument of type '(a: { order: number; }, b: { order: number; }) => number' is not assignable to parameter of type '(a: Record<string, any>, b: Record<string, any>) => number'.
 src/vega/components/TopN/TopNItem.tsx|TS2739|Type '{ children: Element[]; }' is missing the following properties from type 'Pick<ComponentProps, "type" | "color" | "size" | "label" | "value" | "defaultValue" | "name" | "start" | "key" | "min" | "max" | "width" | "height" | "step" | "shape" | ... 346 more ... | "onTransitionEndCapture">': onPointerEnterCapture, onPointerLeaveCapture
-src/vega/components/TopN/index.ts|TS2339|Property 'paletteMappingId' does not exist on type 'DimensionExpression'.
 src/vega/components/VegaSelector/VegaSelector.tsx|TS2339|Property 'globalCustom' does not exist on type 'Option'.
 src/vega/components/VegaSelector/VegaSelector.tsx|TS2339|Property 'isCustom' does not exist on type 'Option'.
 src/vega/components/VegaSelector/VegaSelector.tsx|TS2339|Property 'sharedCustom' does not exist on type 'Option'.
