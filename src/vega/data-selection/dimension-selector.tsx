@@ -21,7 +21,7 @@ import {
 import VegaSelector from "vega/components/VegaSelector/VegaSelector"
 import NumericalBinningSubComponent from "vega/components/SelectorSubComponent/NumericalBinningSubComponent"
 import TimeBinningSubComponent from "vega/components/SelectorSubComponent/TimeBinningSubComponent"
-import { AppState } from "vega/charts/types"
+import { AppState, VegaComboChart, VegaLayeredChart } from "vega/charts/types"
 import {
   isGroupable,
   isGroupableCategorical,
@@ -59,8 +59,8 @@ const mapStateToProps = (
   state: AppState,
   { chartId, layerId, dimensionName, dimensionIndex, disabled }: OwnProps
 ) => {
-  const chart = state.charts[chartId]
-  const { binSettings, data, dataSelections } = chart
+  const chart = state.charts[chartId] as VegaLayeredChart
+  const { binSettings, dataSelections } = chart
   const chartDimensionSettings = CHART_DEFS[chart.type].dimensionSettings
   const dimensionSettings = chartDimensionSettings?.dimensions?.[dimensionIndex]
 
@@ -157,7 +157,8 @@ const mapStateToProps = (
     isGroupableNumeric(dimension.column)
 
   const minmaxPending =
-    data &&
+    chart.type === "vega-combo" &&
+    chart.data &&
     dimensionName === "xAxis" &&
     (isBaseTimeDimension || isBaseNumericDimension) &&
     binSettings &&
@@ -165,7 +166,7 @@ const mapStateToProps = (
       binSettings.dimensionType === "binned_time") &&
     (binSettings.manualMin === null || binSettings.manualMax === null)
       ? // Take minmax results from focus chart as source of truth
-        !data.focus
+        !(chart.data as VegaComboChart["data"]).focus
           .map(getLatestBeatData)
           .every((beatData) => Boolean(beatData?.minmax))
       : false

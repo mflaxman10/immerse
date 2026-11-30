@@ -160,7 +160,12 @@ export type ComboDataSelection = {
   }
   measures: {
     size: ComboSizeMeasureExpression[]
-    color: MeasureExpression | null
+    color:
+      | (MeasureExpression & {
+          paletteMappingId?: string
+          lastPaletteMappingId?: string
+        })
+      | null
   }
   measureTopNOptions?: VegaCustomizableTopNOptions
   topNoptions?: VegaCustomizableTopNOptions

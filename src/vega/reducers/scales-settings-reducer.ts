@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import * as scalesConstants from "../constants/scales-settings-action-types"
-import { ChartsState } from "../charts/types"
+import { ChartsState, VegaLayeredChart } from "../charts/types"
 import produce from "immer"
 import { getLayerIndex } from "vega/utils/data-selection"
 import { HEAVYAI_TOPN_COLORS } from "services/colors"
@@ -19,9 +19,9 @@ export default {
       [chartId]: {
         ...state[chartId],
         scales: {
-          ...state[chartId].scales,
+          ...(state[chartId] as VegaLayeredChart).scales,
           colorMeasure: {
-            ...state[chartId].scales.colorMeasure,
+            ...(state[chartId] as VegaLayeredChart).scales.colorMeasure,
             domain: colorDomain
           }
         }
@@ -35,9 +35,9 @@ export default {
       [chartId]: {
         ...state[chartId],
         scales: {
-          ...state[chartId].scales,
+          ...(state[chartId] as VegaLayeredChart).scales,
           colorMeasure: {
-            ...state[chartId].scales.colorMeasure,
+            ...(state[chartId] as VegaLayeredChart).scales.colorMeasure,
             domain: null
           }
         }
@@ -54,9 +54,9 @@ export default {
       [chartId]: {
         ...state[chartId],
         scales: {
-          ...state[chartId].scales,
+          ...(state[chartId] as VegaLayeredChart).scales,
           colorMeasure: {
-            ...state[chartId].scales.colorMeasure,
+            ...(state[chartId] as VegaLayeredChart).scales.colorMeasure,
             palette: colorScheme
           }
         }
@@ -73,9 +73,9 @@ export default {
       [chartId]: {
         ...state[chartId],
         scales: {
-          ...state[chartId].scales,
+          ...(state[chartId] as VegaLayeredChart).scales,
           colorMeasure: {
-            ...state[chartId].scales.colorMeasure,
+            ...(state[chartId] as VegaLayeredChart).scales.colorMeasure,
             paletteReversed
           }
         }
@@ -85,12 +85,12 @@ export default {
 
   [scalesConstants.SET_COLOR_MEASURE_CATEGORICAL_PALETTE]: produce(
     (state: ChartsState, { chartId, layerId, palette }) => {
-      const dataSelections = state[chartId].dataSelections
+      const dataSelections = (state[chartId] as VegaLayeredChart).dataSelections
       const layerIndex = getLayerIndex(dataSelections, layerId)
       const dataSelection = dataSelections[layerIndex]
       if (!dataSelection.measureTopNOptions) {
         dataSelection.measureTopNOptions = buildDefaultCustomizableTopNOptions(
-          dataSelection.table,
+          dataSelection.table.name,
           layerIndex
         )
       }
@@ -106,7 +106,7 @@ export default {
 
   [scalesConstants.SET_COLOR_DIMENSION_CATEGORICAL_PALETTE]: produce(
     (state: ChartsState, { chartId, layerId, palette }) => {
-      const chart = state[chartId]
+      const chart = state[chartId] as VegaLayeredChart
       const dataSelections = chart.dataSelections
       const layerIndex = getLayerIndex(dataSelections, layerId)
       const dataSelection = dataSelections[layerIndex]

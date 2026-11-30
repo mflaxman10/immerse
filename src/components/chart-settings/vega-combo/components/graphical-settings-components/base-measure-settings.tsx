@@ -18,7 +18,8 @@ import {
   setMeasureMarkColor,
   setMeasureMarkType
 } from "vega/actions/mark-settings-action-creators"
-import { AppState } from "vega/charts/types"
+import { AppState, VegaLayeredChart } from "vega/charts/types"
+import { ChartState } from "reducers/charts/charts-reducer-types"
 import {
   MarkSettings,
   VegaMarkTypes
@@ -35,10 +36,7 @@ import { PaletteMappingSelector } from "components/shared-settings/palette-mappi
 import { useSharedSettingsEnabled } from "hooks/useSharedSettingsEnabled"
 import { BaseDimOrMeasureTopN } from "vega/components/TopN/BaseDimOrMeasureTopN"
 import { CategoricalColorPicker } from "vega/components/CategoricalColorPicker/CategoricalColorPicker"
-import {
-  COLOR_PALETTE_TYPES,
-  DEFAULT_CATEGORICAL_PALETTE
-} from "constants/colors"
+import { DEFAULT_CATEGORICAL_PALETTE } from "constants/colors"
 import { CHART_TYPES } from "constants/chart-types"
 import { noop } from "lodash"
 import {
@@ -69,7 +67,7 @@ const mapStateToProps = (
   { charts }: AppState,
   { chartId, layerId, measureIndex }: OwnProps
 ) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaLayeredChart
   const dataSelection = getLayerById(chart.dataSelections, layerId)
 
   const tableName = dataSelection?.table?.name
@@ -133,7 +131,9 @@ const BaseMeasureSettings: FC<Props> = ({
   const dispatch = useDispatch()
   const joinDataSource = useJoinFromParameter(tableName)
   const displayName = joinDataSource?.name ?? tableName
-  const chart = useSelector((state: AppState) => state.charts[chartId])
+  const chart = useSelector(
+    (state: AppState) => state.charts[chartId] as VegaLayeredChart
+  )
   const allMappings = useSelector(
     (state: AppState) => state.sharedSettings?.mappings
   )
@@ -158,7 +158,9 @@ const BaseMeasureSettings: FC<Props> = ({
       selectedPaletteMapping?.mapping.palette ?? topNOptions?.palette
     const colorKey = getColorKey(topNOptions, selectedPaletteMapping)
     const paletteColors =
-      selectedPalette?.val ??
+      (selectedPalette && "val" in selectedPalette
+        ? selectedPalette.val
+        : undefined) ??
       getOrdinalOrSolidPalette(colorKey, selectedPalette?.type)
     const customRange =
       selectedPaletteMapping?.mapping?.customRange ??
@@ -197,7 +199,9 @@ const BaseMeasureSettings: FC<Props> = ({
           ]
 
     const useCategoricalColoring =
-      colorMeasure?.column?.value && colorMeasure.aggregate === "Mode"
+      colorMeasure?.type === "column_aggregate" &&
+      colorMeasure.column.value &&
+      colorMeasure.aggregate === "Mode"
 
     // This is the icon that appears in the measure settings header to the left
     // of the column name. Typically, this icon will be whatever color the user
@@ -251,13 +255,13 @@ const BaseMeasureSettings: FC<Props> = ({
             <>
               <PaletteMappingSelector
                 chartId={chartId}
-                chart={chart}
+                chart={(chart as unknown) as ChartState}
                 layerId={layerId}
               />
               <CategoricalColorPicker
                 selectedColorScheme={
                   selectedPalette ?? {
-                    type: COLOR_PALETTE_TYPES.ORDINAL,
+                    type: "ordinal" as const,
                     name: DEFAULT_CATEGORICAL_PALETTE
                   }
                 }
@@ -298,14 +302,14 @@ const BaseMeasureSettings: FC<Props> = ({
               <>
                 <PaletteMappingSelector
                   chartId={chartId}
-                  chart={chart}
+                  chart={(chart as unknown) as ChartState}
                   layerId={layerId}
                   isMeasure={!colorByBaseDimension}
                 />
                 <CategoricalColorPicker
                   selectedColorScheme={
                     selectedPalette ?? {
-                      type: COLOR_PALETTE_TYPES.ORDINAL,
+                      type: "ordinal" as const,
                       name: DEFAULT_CATEGORICAL_PALETTE
                     }
                   }

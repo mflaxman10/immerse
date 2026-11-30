@@ -48,7 +48,7 @@ interface IPaletteMappingSelectorProps {
   chartId: string
   chart: ChartState
   layerId: string
-  isMeasure: boolean
+  isMeasure?: boolean
 }
 
 export const PaletteMappingSelector = ({

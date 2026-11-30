@@ -636,6 +636,8 @@ export type VegaPointmapMeasure = Measure & {
   minMax: [number, number]
 }
 
+export type VegaLayeredChart = VegaComboChart | VegaBoxPlotChart
+
 export type VegaPointmapChart = Chart & {
   type: "vega-pointmap"
   measures: VegaPointmapMeasure[]

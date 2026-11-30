@@ -22,7 +22,7 @@ import {
 } from "vega/constants/data-selection-types"
 import { getLayerById } from "vega/utils/data-selection"
 import AggregateSubComponent from "vega/components/SelectorSubComponent/AggregateSubComponent"
-import { AppState } from "vega/charts/types"
+import { AppState, VegaLayeredChart } from "vega/charts/types"
 import {
   setMeasureOption,
   clearMeasure,
@@ -65,7 +65,7 @@ const mapStateToProps = (
   state: AppState,
   { chartId, layerId, measureName, measureIndex, disabled }: OwnProps
 ) => {
-  const chart = state.charts[chartId]
+  const chart = state.charts[chartId] as VegaLayeredChart
   const dataSelection = getLayerById(chart.dataSelections, layerId)
   const displayName = getDisplayName(measureName)
   const table = dataSelection?.table
