@@ -149,7 +149,7 @@ export function getTransforms(
     // aggregate cardinalities).
     const isDynamicDggs = /_dyn$/.test(dataSource || "")
     const bboxFilter = isDynamicDggs
-      ? ""
+      ? `xmax >= ${mapZoomCenter.bounds.lonMin} AND xmin <= ${mapZoomCenter.bounds.lonMax} AND ymax >= ${mapZoomCenter.bounds.latMin} AND ymin <= ${mapZoomCenter.bounds.latMax}`
       : `ST_XMax(${encoding.geocol}) >= ${mapZoomCenter.bounds.lonMin} AND ST_XMin(${encoding.geocol}) <= ${mapZoomCenter.bounds.lonMax} AND ST_YMax(${encoding.geocol}) >= ${mapZoomCenter.bounds.latMin} AND ST_YMin(${encoding.geocol}) <= ${mapZoomCenter.bounds.latMax}`
 
     return currentLayer(dcFlag, layerId).getTransforms({

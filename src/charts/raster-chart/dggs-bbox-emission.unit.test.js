@@ -60,9 +60,15 @@ function genVegaFor(geoTable) {
 }
 
 describe("dynamic DGGS bbox-filter emission", () => {
-  test("_dyn geoTable emits no bbox bounds functions", () => {
+  test("_dyn geoTable emits plain-column bounds filter, no geo scalar functions", () => {
     const sql = genVegaFor("glendale_bld_h3_dyn")
+    // v3 views carry constructor-fused bounds as plain DOUBLE columns —
+    // the viewport clip filters those directly (Layer 1 of the bounds plan)
     expect(sql).not.toMatch(/ST_XMax|ST_XMin|ST_YMax|ST_YMin/)
+    expect(sql).toMatch(/xmax >=/)
+    expect(sql).toMatch(/xmin <=/)
+    expect(sql).toMatch(/ymax >=/)
+    expect(sql).toMatch(/ymin <=/)
   })
 
   test("physical geoTable keeps bbox bounds filter", () => {

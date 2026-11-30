@@ -1,16 +1,17 @@
 diff --git a/node_modules/@heavyai/charting/src/charts/raster-chart.js b/node_modules/@heavyai/charting/src/charts/raster-chart.js
-index 3ccacff..ba6a9ce 100644
+index 3ccacff..377cbbd 100644
 --- a/node_modules/@heavyai/charting/src/charts/raster-chart.js
 +++ b/node_modules/@heavyai/charting/src/charts/raster-chart.js
-@@ -427,7 +427,11 @@ export default function rasterChart(parent, useMap, chartGroup, _mapboxgl) {
+@@ -427,7 +427,12 @@ export default function rasterChart(parent, useMap, chartGroup, _mapboxgl) {
      const data = _layer.getState().data
  
      let preflightQuery
 -    if (geoTable && geoCol) {
 +    if (geoTable && geoCol && /_dyn$/.test(geoTable)) {
 +      // dynamic DGGS views: computed geometry cannot bind bbox bounds
-+      // functions; plain count is cheap at aggregate cardinality
-+      preflightQuery = `SELECT COUNT(*) AS n FROM ${geoTable}`
++      // functions; v3 views carry constructor-fused bounds as plain DOUBLE
++      // columns — preflight counts the viewport intersection directly
++      preflightQuery = `SELECT COUNT(*) AS n FROM ${geoTable} WHERE ${geoTable}.xmax >= ${mapBounds._sw.lng} AND ${geoTable}.xmin <= ${mapBounds._ne.lng} AND ${geoTable}.ymax >= ${mapBounds._sw.lat} AND ${geoTable}.ymin <= ${mapBounds._ne.lat}`
 +    } else if (geoTable && geoCol) {
        preflightQuery = `SELECT COUNT(*) AS n FROM ${geoTable} WHERE ST_XMax(${geoTable}.${geoCol}) >= ${mapBounds._sw.lng} AND ST_XMin(${geoTable}.${geoCol}) <= ${mapBounds._ne.lng} AND ST_YMax(${geoTable}.${geoCol}) >= ${mapBounds._sw.lat} AND ST_YMin(${geoTable}.${geoCol}) <= ${mapBounds._ne.lat}`
      } else if (data && data[0] && data[0].table) {
@@ -223,7 +224,7 @@ index 0c8c4aa..f28e623 100644
    }
  
 diff --git a/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js b/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
-index 350d4df..0e1e2a6 100644
+index 350d4df..fa0a3bf 100644
 --- a/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
 +++ b/node_modules/@heavyai/charting/src/mixins/raster-layer-poly-mixin.js
 @@ -168,6 +168,14 @@ export default function rasterLayerPolyMixin(_layer) {
@@ -315,7 +316,7 @@ index 350d4df..0e1e2a6 100644
        }
  
        if (typeof globalFilter === "string" && globalFilter.length) {
-@@ -815,6 +875,16 @@ export default function rasterLayerPolyMixin(_layer) {
+@@ -815,6 +875,17 @@ export default function rasterLayerPolyMixin(_layer) {
      if (isContourType(state)) {
        validateContourState(state)
        bboxFilter = getContourBoundingBox(data, mapBounds)
@@ -325,10 +326,11 @@ index 350d4df..0e1e2a6 100644
 +    ) {
 +      // Dynamic DGGS union views expose geom as a post-aggregation computed
 +      // expression; view expansion means bbox bounds functions cannot bind
-+      // (they require physical geo columns). Viewport clipping is harmless
-+      // to skip at aggregate cardinalities — cells outside the viewport
-+      // simply rasterize nothing.
-+      bboxFilter = ""
++      // (they require physical geo columns). v3 views carry constructor-fused
++      // bounds as plain DOUBLE columns (xmin/xmax/ymin/ymax, bit-identical to
++      // the constructor bounds) — viewport clipping filters those directly.
++      const tbl = state.encoding.geoTable
++      bboxFilter = `${tbl}.xmax >= ${mapBounds._sw.lng} AND ${tbl}.xmin <= ${mapBounds._ne.lng} AND ${tbl}.ymax >= ${mapBounds._sw.lat} AND ${tbl}.ymin <= ${mapBounds._ne.lat}`
      } else {
        const columnExpr = `${state.encoding.geoTable}.${state.encoding.geocol}`
        bboxFilter = `ST_XMax(${columnExpr}) >= ${mapBounds._sw.lng} AND ST_XMin(${columnExpr}) <= ${mapBounds._ne.lng} AND ST_YMax(${columnExpr}) >= ${mapBounds._sw.lat} AND ST_YMin(${columnExpr}) <= ${mapBounds._ne.lat}`
