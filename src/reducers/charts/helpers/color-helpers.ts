@@ -24,6 +24,7 @@ import {
 import { determineColorByValue } from "utils/deterministic-coloring"
 import { ChartState, ColorDefinition } from "../charts-reducer-types"
 import { getLayerById, getLayerIndex } from "vega/utils/data-selection"
+import { MeasureExpression } from "vega/constants/data-selection-types"
 import { getLatestBeatData } from "vega/utils/data"
 import {
   buildDefaultCustomizableTopNOptions,
@@ -353,11 +354,15 @@ export const chartHasCategoricalColoring = ({
 }: {
   chartType: string
   colorType: string
-  colorMeasure?: Measure | undefined
+  colorMeasure?: Measure | MeasureExpression | undefined
   chart?: ChartState | undefined
 }): boolean => {
   if (chartType === CHART_TYPES.VEGA_COMBO) {
-    return colorMeasure?.aggregate === "Mode"
+    return Boolean(
+      colorMeasure &&
+        "aggregate" in colorMeasure &&
+        colorMeasure.aggregate === "Mode"
+    )
   } else if ([CHART_TYPES.PIE, CHART_TYPES.SCATTER].includes(chart.type)) {
     // d3 charts only support custom cat. coloring if they have a single dimension
     // multi-dimension custom coloring not supported for 8.3 release

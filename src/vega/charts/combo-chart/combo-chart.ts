@@ -1186,7 +1186,8 @@ export function fillTooltipData(
       const dimData = tooltipData[datum.dimension]
       if (dimData) {
         const isCategoricalColorMeasure = Boolean(
-          colorMeasureData?.aggregate === "Mode"
+          colorMeasureData?.type === "column_aggregate" &&
+            colorMeasureData.aggregate === "Mode"
         )
         let color = "#27aeef"
         if (isCategoricalColorMeasure) {
@@ -1212,7 +1213,10 @@ export function fillTooltipData(
             getDisplayOrParameterName(
               dataSelections[group.dataSelectionIndex].table?.name
             ) || "",
-          colorMeasureAggregate: colorMeasureData?.aggregate || null,
+          colorMeasureAggregate:
+            colorMeasureData?.type === "column_aggregate"
+              ? colorMeasureData.aggregate
+              : null,
           colorMeasureValue: isCategoricalColorMeasure
             ? datum.categoricalMeasureValue
             : datum.measureColor
@@ -2971,9 +2975,11 @@ export const mapStateToProps = () => {
         const { table: layerData } = layer
         const dataSelection = dataSelections[index]
         const hasMeasureColor = Boolean(dataSelection.measures.color)
+        const colorMeasure = dataSelection.measures.color
         const isCategoricalMeasureColor =
           hasMeasureColor &&
-          Boolean(dataSelection.measures.color?.aggregate === "Mode")
+          colorMeasure?.type === "column_aggregate" &&
+          colorMeasure.aggregate === "Mode"
         const paletteMapping = paletteMappings.find(
           (pm) => pm.id === dataSelection.measures.color?.paletteMappingId
         )
@@ -3884,7 +3890,9 @@ export const mapStateToProps = () => {
     ) => {
       const topNLegendData = dataSelections.map((dataSelection, index) => {
         const colorMeasure = dataSelection.measures.color
-        const isCategoricalMeasureColor = colorMeasure?.aggregate === "Mode"
+        const isCategoricalMeasureColor =
+          colorMeasure?.type === "column_aggregate" &&
+          colorMeasure.aggregate === "Mode"
         const layerMeasureData = measureData[index]
         const layerMeasureOptions = measureTopNOptions[index]
         if (
@@ -3930,14 +3938,22 @@ export const mapStateToProps = () => {
           } else {
             const isColorMeasureSelected = Boolean(colorMeasure)
 
+            const colorMeasureTable =
+              colorMeasure && "table" in colorMeasure
+                ? colorMeasure.table
+                : undefined
+            const colorMeasureColumn =
+              colorMeasure && "column" in colorMeasure
+                ? colorMeasure.column
+                : undefined
+
             return {
               type: "TOPN",
               name: `Layer ${index + 1} - ${
-                colorMeasure ? colorMeasure.table : topnDimension.table
+                colorMeasureTable ?? topnDimension.table
               }`,
-              dimColName: colorMeasure
-                ? colorMeasure.column?.value
-                : topnDimension.column?.value,
+              dimColName:
+                colorMeasureColumn?.value ?? topnDimension.column?.value,
               layerId: dataSelections[index].layerId,
               topNoptions: layerData.filter(
                 (td) => `others${index}` !== td.key && !td.isAllOther

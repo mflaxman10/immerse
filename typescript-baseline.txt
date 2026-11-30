@@ -1324,15 +1324,8 @@ src/vega/charts/combo-chart/column-spec.ts|TS2339|Property 'forEach' does not ex
 src/vega/charts/combo-chart/column-spec.ts|TS2339|Property 'update' does not exist on type 'OnEvent'.
 src/vega/charts/combo-chart/combo-chart.ts|TS1016|A required parameter cannot follow an optional parameter.
 src/vega/charts/combo-chart/combo-chart.ts|TS2322|Type 'FilterMetadata' is not assignable to type 'ChartFilterMetadata'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2322|Type 'MeasureExpression & { paletteMappingId?: string; lastPaletteMappingId?: string; }' is not assignable to type 'Measure'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2322|Type '{ type: "vega-combo"; dataKey: "range" | "focus"; groupByDimension: any; table: { [key: string]: object[]; }; }' is not assignable to type 'VegaComboQuerySpec'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'aggregate' does not exist on type 'MeasureExpression & { paletteMappingId?: string; lastPaletteMappingId?: string; }'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'aggregate' does not exist on type 'MeasureExpression & { paletteMappingId?: string; lastPaletteMappingId?: string; }'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'aggregate' does not exist on type 'MeasureExpression & { paletteMappingId?: string; lastPaletteMappingId?: string; }'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'aggregate' does not exist on type 'MeasureExpression & { paletteMappingId?: string; lastPaletteMappingId?: string; }'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'axis' does not exist on type 'MarkSettings | {}'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression & { paletteMappingId?: string; lastPaletteMappingId?: string; }'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'column' does not exist on type 'MeasureExpression & { paletteMappingId?: string; lastPaletteMappingId?: string; }'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'disabled' does not exist on type '{}'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'format' does not exist on type 'BaseDimensionScaleSettings'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'hideLine' does not exist on type 'MarkSettings | {}'.
@@ -1344,8 +1337,6 @@ src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'manualMax' does not 
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'manualMin' does not exist on type 'BaseDimensionScaleSettings'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'markType' does not exist on type 'MarkSettings | {}'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'measures' does not exist on type 'TooltipData'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'table' does not exist on type 'MeasureExpression & { paletteMappingId?: string; lastPaletteMappingId?: string; }'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'table' does not exist on type 'MeasureExpression & { paletteMappingId?: string; lastPaletteMappingId?: string; }'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'utcFormat' does not exist on type 'void'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2345|Argument of type '(this: undefined, dataSelection: ComboDataSelection, layerIndex: number) => { dataSelectionIndex: number; measureIndex: number; label: string; applyColorMeasure: boolean; ... 11 more ...; disabled?: boolean; }[] | { ...; }[]' is not assignable to parameter of type '(this: undefined, value: ComboDataSelection, index: number, array: ComboDataSelection[]) => { dataSelectionIndex: number; measureIndex: number; ... 13 more ...; disabled?: boolean; } | readonly { ...; }[]'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2345|Argument of type 'NonNullable<ValueType>[]' is not assignable to parameter of type '[string | number | Date, string | number | Date]'.
