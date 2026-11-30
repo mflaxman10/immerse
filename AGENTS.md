@@ -52,11 +52,14 @@
   more diagnostics than 5.9.3, and the stable typescript-eslint toolchain
   does not support TS7 yet. Do not jump directly to TS7; finish the 5.x
   lint/type dependency and strictness phases first.
-- Remaining phases in order: upgrade eslint/typescript-eslint to versions
-  supporting TS 5.9; align runtime typing packages (notably React 18, Jest,
-  Node, deck.gl); burn down the baseline by directory; then re-enable
-  `noImplicitAny`, `strictNullChecks`, unused checks, and eventually
-  `checkJs`. Only reconsider TS7 after those phases are green.
+- eslint is 8.57.1 and typescript-eslint is 8.73.0, a TS 5.9-supported
+  combination. Newly enabled type-style rules that did not exist in the old
+  toolchain are deliberately off during migration; newly surfaced core lint
+  findings are lint debt, not evidence of a TypeScript regression.
+- Remaining phases in order: align runtime typing packages (notably React
+  18, Jest, Node, deck.gl); burn down the baseline by directory; then
+  re-enable `noImplicitAny`, `strictNullChecks`, unused checks, and
+  eventually `checkJs`. Only reconsider TS7 after those phases are green.
 
 ## Headless validation (playwright)
 

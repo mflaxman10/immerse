@@ -19,7 +19,7 @@ import KNOWN_CIRCLES from "./circles.json"
 let serversJSONPath = ""
 try {
   serversJSONPath = require.resolve("./src/servers.local")
-} catch (_e) {
+} catch {
   serversJSONPath = require.resolve("./src/servers")
 }
 
@@ -59,7 +59,7 @@ let custom = {}
 try {
   // eslint-disable-next-line global-require
   custom = require("./webpack.config.custom.js")
-} catch (error) {
+} catch {
   // swallow module not found error
   // if webpack.config.custom.js is not found
 }

@@ -66,7 +66,7 @@ module.exports = {
     "no-unmodified-loop-condition": "error", // possible infinite loop; probably a mistake.
     "no-unneeded-ternary": "error", // improves consistency and readability.
     "no-unused-expressions": ["error", { allowShortCircuit: true }], // usually a typo; has o effect.
-    "no-use-before-define": ["error", { functions: false }], // avoids temporal dead zone; functions below can improve readability.
+    "no-use-before-define": "off", // typescript-eslint replacement covers this parser setup
     "no-useless-call": "error", // slower than normal invocation.
     "no-useless-computed-key": "error", // unnecessary; can cause confusion.
     "no-useless-concat": "error", // slower than static combination.
@@ -113,11 +113,17 @@ module.exports = {
       {
         ignoreRestSiblings: true,
         argsIgnorePattern: "^_",
-        varsIgnorePattern: "^_"
+        varsIgnorePattern: "^_",
+        caughtErrors: "none"
       }
     ], // match existing eslint rule
+    "@typescript-eslint/no-unsafe-function-type": "off", // migration debt baseline
+    "@typescript-eslint/no-empty-object-type": "off", // migration debt baseline
+    "@typescript-eslint/no-wrapper-object-types": "off", // migration debt baseline
+    "@typescript-eslint/no-unused-expressions": "off", // core rule already enabled
     "@typescript-eslint/no-use-before-define": ["error", { functions: false }], // match existing eslint rule
     "@typescript-eslint/no-var-requires": "off", // used legitimately in various config/setup Node files
+    "@typescript-eslint/no-require-imports": "off", // modern replacement for no-var-requires
     "spaced-comment": "error", // improves consistency.
     "vars-on-top": "error", // best to have code agree with hoisting.
     yoda: "error" // improves readability and consistency.
@@ -126,7 +132,8 @@ module.exports = {
     {
       files: ["*.ts", "*.tsx"],
       rules: {
-        "react/prop-types": "off" // handled by typescript now
+        "react/prop-types": "off", // handled by typescript now
+        "no-shadow": "off" // not type-aware in TS files
       }
     },
     {
