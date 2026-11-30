@@ -7,10 +7,33 @@ import { TextField as RMWCTextField } from "@rmwc/textfield"
 
 import "./textField.scss"
 
+type TextFieldControl = HTMLInputElement | HTMLTextAreaElement
+
+type InheritedTextFieldProps = Omit<
+  React.ComponentProps<typeof RMWCTextField>,
+  | "value"
+  | "invalid"
+  | "disabled"
+  | "required"
+  | "outlined"
+  | "label"
+  | "textarea"
+  | "fullwidth"
+  | "icon"
+  | "trailingIcon"
+  | "type"
+  | "rows"
+  | "maxLength"
+  | "characterCount"
+  | "onChange"
+  | "onInput"
+  | "onBlur"
+>
+
 /**
  * TextField properties.
  */
-export interface ITextFieldProps {
+export type ITextFieldProps = InheritedTextFieldProps & {
   /** Sets the value for controlled TextFields. */
   value?: string | number
   /** Makes the TextField visually invalid. This is sometimes automatically applied in cases where required or pattern is used.  */
@@ -39,23 +62,11 @@ export interface ITextFieldProps {
   maxLength?: number
   /** Adds a character count to the input field. Works with the maxLength prop **/
   characterCount?: boolean
-  /** A callback that fires when the input blurs which takes an event with event.detail.value. */
-  onChange?: (
-    evt: RMWC.CustomEventT<{
-      value: number
-    }>
-  ) => void
-  /** A callback that fires continuously while the input is changed that takes an event with event.detail.value. */
-  onInput?: (
-    evt: RMWC.CustomEventT<{
-      value: number
-    }>
-  ) => void
-  onBlur?: (
-    evt: RMWC.CustomEventT<{
-      value: number
-    }>
-  ) => void
+  /** A callback that fires when the input value changes. */
+  onChange?: React.ChangeEventHandler<TextFieldControl>
+  /** A callback that fires continuously while the input is changed. */
+  onInput?: React.FormEventHandler<TextFieldControl>
+  onBlur?: React.FocusEventHandler<TextFieldControl>
 }
 
 /**

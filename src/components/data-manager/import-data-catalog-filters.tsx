@@ -20,7 +20,9 @@ const ImportDataCatalogFilters = ({
   onlyGeo: boolean
   setOnlyGeo: (onlyGeo: boolean) => void
 }) => {
-  const onSearchChange = (event: React.FormEvent<HTMLInputElement>) => {
+  const onSearchChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setSearch(event.currentTarget.value)
   }
 

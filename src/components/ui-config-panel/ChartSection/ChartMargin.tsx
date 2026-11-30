@@ -15,19 +15,19 @@ interface Props {
 
 const ChartMargin: FC<Props> = ({ chartSettings, setChartSettings }) => {
   const [dashboardGridMargin, setTemporaryDashboardGridMargin] = useState<
-    number | number[]
+    number | string
   >(chartSettings.dashboardGridMargin)
 
   useEffect(() => {
     setTemporaryDashboardGridMargin(chartSettings.dashboardGridMargin)
   }, [chartSettings])
 
-  const isValidDashboardGridMargin = (value: number | number[]): boolean =>
+  const isValidDashboardGridMargin = (value: number | string): boolean =>
     !Array.isArray(value) &&
     Number(value) >= 0 &&
     Number(value) <= MAX_DASHBOARD_GRID_MARGIN
 
-  const setDashboardGridMargin = (value: number | number[]) => {
+  const setDashboardGridMargin = (value: number | string) => {
     if (isValidDashboardGridMargin(value)) {
       setChartSettings({
         ...chartSettings,
@@ -46,13 +46,13 @@ const ChartMargin: FC<Props> = ({ chartSettings, setChartSettings }) => {
           min={0}
           max={MAX_DASHBOARD_GRID_MARGIN}
           aria-labelledby="continuous-slider"
-          value={dashboardGridMargin}
+          value={dashboardGridMargin as number}
           onChange={(_e, value: number | number[]) =>
-            setTemporaryDashboardGridMargin(value)
+            setTemporaryDashboardGridMargin(value as number)
           }
           onChangeCommitted={(_e, value) => {
             // This will rerender the chart, so only fire when user has released slider
-            setDashboardGridMargin(value)
+            setDashboardGridMargin(value as number)
           }}
           track="normal"
         />

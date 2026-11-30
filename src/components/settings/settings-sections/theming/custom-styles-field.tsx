@@ -50,7 +50,7 @@ export const CustomStylesField: FC<ICustomStylesField> = ({
           <TextField
             label={name}
             value={currentValue as string}
-            onChange={(e: FormEvent<HTMLInputElement>) => {
+            onChange={(e) => {
               setCurrentValue(e.target.value)
               onUpdate(prop, e.target.value)
             }}

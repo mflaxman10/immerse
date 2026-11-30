@@ -14,7 +14,7 @@ interface Props {
 }
 
 const MaxLegendWidth: FC<Props> = ({ chartSettings, setChartSettings }) => {
-  const [widthValue, setWidthValue] = useState<number | number[]>(
+  const [widthValue, setWidthValue] = useState<number | string>(
     chartSettings.maxLegendWidth
   )
 
@@ -22,13 +22,13 @@ const MaxLegendWidth: FC<Props> = ({ chartSettings, setChartSettings }) => {
     setWidthValue(chartSettings.maxLegendWidth)
   }, [chartSettings])
 
-  const isValidWidthValue = (value: number | number[]): boolean =>
+  const isValidWidthValue = (value: number | string): boolean =>
     !Array.isArray(value) &&
     Number(value) > 0 &&
     Number(value) >= MIN_LEGEND_WIDTH_VALUE &&
     Number(value) <= MAX_LEGEND_WIDTH_VALUE
 
-  const setLegendWidth = (value: number | number[]) => {
+  const setLegendWidth = (value: number | string) => {
     if (isValidWidthValue(value)) {
       setChartSettings({
         ...chartSettings,
@@ -47,13 +47,13 @@ const MaxLegendWidth: FC<Props> = ({ chartSettings, setChartSettings }) => {
           min={MIN_LEGEND_WIDTH_VALUE}
           max={MAX_LEGEND_WIDTH_VALUE}
           aria-labelledby="continuous-slider"
-          value={widthValue}
+          value={widthValue as number}
           onChange={(e: React.ChangeEvent<{}>, value: number | number[]) =>
-            setWidthValue(value)
+            setWidthValue(value as number)
           }
           onChangeCommitted={(e, value) => {
             // This will rerender the chart, so only fire when user has released slider
-            setLegendWidth(value)
+            setLegendWidth(value as number)
           }}
           track="normal"
         />

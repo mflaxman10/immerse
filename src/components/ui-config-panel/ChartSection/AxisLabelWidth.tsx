@@ -14,7 +14,7 @@ interface Props {
 }
 
 const AxisLabelWidth: FC<Props> = ({ labelSettings, setLabelSettings }) => {
-  const [truncationValue, setTruncationValue] = useState<number | number[]>(
+  const [truncationValue, setTruncationValue] = useState<number | string>(
     labelSettings.axisTruncationLength
   )
 
@@ -22,12 +22,12 @@ const AxisLabelWidth: FC<Props> = ({ labelSettings, setLabelSettings }) => {
     setTruncationValue(labelSettings.axisTruncationLength)
   }, [labelSettings])
 
-  const isValidTruncationValue = (value: number | number[]): boolean =>
+  const isValidTruncationValue = (value: number | string): boolean =>
     !Array.isArray(value) &&
     Number(value) > 0 &&
     Number(value) <= MAX_AXIS_TRUNCATION_VALUE
 
-  const setLabelTruncationSettings = (value: number | number[]) => {
+  const setLabelTruncationSettings = (value: number | string) => {
     if (isValidTruncationValue(value)) {
       setLabelSettings({
         ...labelSettings,
@@ -46,13 +46,13 @@ const AxisLabelWidth: FC<Props> = ({ labelSettings, setLabelSettings }) => {
           min={1}
           max={MAX_AXIS_TRUNCATION_VALUE}
           aria-labelledby="continuous-slider"
-          value={truncationValue}
+          value={truncationValue as number}
           onChange={(e: React.ChangeEvent<{}>, value: number | number[]) =>
-            setTruncationValue(value)
+            setTruncationValue(value as number)
           }
           onChangeCommitted={(e, value) => {
             // This will rerender the chart, so only fire when user has released slider
-            setLabelTruncationSettings(value)
+            setLabelTruncationSettings(value as number)
           }}
           track="normal"
         />

@@ -125,7 +125,8 @@ const TriggerAtField: FC<TriggerAtFieldProps> = ({ id, value, onChange }) => {
           }
           TextFieldComponent={(props) => (
             <TextField
-              {...props}
+              {...(props as React.ComponentProps<typeof TextField>)}
+              value={props.value as string}
               trailingIcon={
                 <span onClick={() => setIsDatepickerOpen(true)}>
                   <IconDateTime />
