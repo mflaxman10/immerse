@@ -27,7 +27,7 @@ export const buildScales = (_: SpecOptions): Spec["scales"] => {
     },
     {
       name: "dimension",
-      type: "scrollingband",
+      type: "scrollingband" as any,
       domain: {
         signal: "dimensionDomain"
       },
@@ -45,7 +45,7 @@ export const buildScales = (_: SpecOptions): Spec["scales"] => {
       },
       paddingInner: 0.2,
       paddingOuter: 0.1
-    }
+    } as any
   ]
 
   return scales

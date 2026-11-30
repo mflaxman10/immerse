@@ -3844,7 +3844,7 @@ export const mapStateToProps = () => {
         dataKey: isRangeChart ? ("range" as const) : ("focus" as const),
         groupByDimension: topNQuerySpecs,
         table: tableQuerySpecs
-      }
+      } as unknown as VegaComboQuerySpec
       debouncedFetchData(dashboardId, tabId, id, querySpec, isEditingChart)
       return querySpec
     }

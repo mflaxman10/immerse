@@ -208,7 +208,6 @@ src/components/annotations/index.ts|TS2345|Argument of type 'string | string[]' 
 src/components/annotations/index.ts|TS2345|Argument of type 'string | string[]' is not assignable to parameter of type 'string'.
 src/components/annotations/index.ts|TS2554|Expected 1 arguments, but got 2.
 src/components/annotations/index.ts|TS2554|Expected 1 arguments, but got 2.
-src/components/annotations/spec.ts|TS2322|Type '"intersectrectangle"' is not assignable to type '"filter" | "label" | "quantile" | "heatmap" | "cross" | "geojson" | "aggregate" | "density" | "crossfilter" | "contour" | "extent" | "project" | "bin" | "tree" | "pie" | "partition" | ... 34 more ... | "wordcloud"'.
 src/components/chart-axis-overlay/index.tsx|TS2339|Property 'hasContinuousLegend' does not exist on type 'Props'.
 src/components/chart-axis-overlay/index.tsx|TS2339|Property 'isEdit' does not exist on type 'Props'.
 src/components/chart-axis-overlay/index.tsx|TS2339|Property 'layout' does not exist on type 'Props'.
@@ -1070,54 +1069,6 @@ src/selectors/data-sources.ts|TS2339|Property 'dataSource' does not exist on typ
 src/services/ImmerseCrossFilter/build-filter-string.ts|TS2339|Property 'table' does not exist on type 'Filter'.
 src/services/colors.ts|TS2322|Type '{}' is not assignable to type '{ red: string[]; lime: string[]; purple: string[]; orange: string[]; green: string[]; pink: string[]; silver: string[]; yellow: string[]; purpleCool: string[]; greenPastel: string[]; blue: string[]; } & { red: string[]; pink: string[]; ... 7 more ...; brown: string[]; } & ... 5 more ... & { ...; }'.
 src/services/create-filter-service.ts|TS2307|Cannot find module '@heavyai/data-layer' or its corresponding type declarations.
-src/services/vega.ts|TS2305|Module '"import-shims/heavyai-d3-combo-chart"' has no exported member 'autoFormatter'.
-src/services/vega.ts|TS2322|Type 'Scale' is not assignable to type 'BandScale'.
-src/services/vega.ts|TS2322|Type 'Scale' is not assignable to type 'LinearScale'.
-src/services/vega.ts|TS2339|Property '_update' does not exist on type 'Renderer'.
-src/services/vega.ts|TS2339|Property 'copy' does not exist on type 'Scale'.
-src/services/vega.ts|TS2339|Property 'copy' does not exist on type 'Scale'.
-src/services/vega.ts|TS2339|Property 'defaultLocale' does not exist on type 'typeof import("vega")'.
-src/services/vega.ts|TS2339|Property 'invert' does not exist on type 'Scale'.
-src/services/vega.ts|TS2339|Property 'invert' does not exist on type 'Scale'.
-src/services/vega.ts|TS2339|Property 'range' does not exist on type 'Scale'.
-src/services/vega.ts|TS2339|Property 'range' does not exist on type 'Scale'.
-src/services/vega.ts|TS2339|Property 'tickFormat' does not exist on type 'Scale'.
-src/services/vega.ts|TS2339|Property 'tickFormat' does not exist on type 'Scale'.
-src/services/vega.ts|TS2345|Argument of type '{ (d: any): any; domain(_?: any[]): any[] | ...; range(_?: [number, number]): [number, number] | ...; bins(_?: number[]): number[] | ...; clamp(_?: boolean): boolean | ...; padding(_?: number): number | ...; ... 6 more ...; copy(): LinearScale; }' is not assignable to parameter of type 'Scale'.
-src/services/vega.ts|TS2345|Argument of type '{ (d: any): number; domain(_?: any[]): any[] | ...; range(_?: [number, number]): [number, number] | ...; padding(_?: number): number | ...; ... 25 more ...; copy(): vega.BandScale; }' is not assignable to parameter of type 'Scale'.
-src/services/vega.ts|TS2349|This expression is not callable.
-src/services/vega.ts|TS2349|This expression is not callable.
-src/services/vega.ts|TS2349|This expression is not callable.
-src/services/vega.ts|TS2349|This expression is not callable.
-src/services/vega.ts|TS2349|This expression is not callable.
-src/services/vega.ts|TS2349|This expression is not callable.
-src/services/vega.ts|TS2349|This expression is not callable.
-src/services/vega.ts|TS2349|This expression is not callable.
-src/services/vega.ts|TS2349|This expression is not callable.
-src/services/vega.ts|TS2349|This expression is not callable.
-src/services/vega.ts|TS2349|This expression is not callable.
-src/services/vega.ts|TS2363|The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-src/services/vega.ts|TS2363|The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-src/services/vega.ts|TS2554|Expected 1-2 arguments, but got 3.
-src/services/vega.ts|TS2554|Expected 1-2 arguments, but got 3.
-src/services/vega.ts|TS2554|Expected 1-2 arguments, but got 3.
-src/services/vega.ts|TS2554|Expected 1-2 arguments, but got 3.
-src/services/vega.ts|TS2554|Expected 2 arguments, but got 1.
-src/services/vega.ts|TS2683|'this' implicitly has type 'any' because it does not have a type annotation.
-src/services/vega.ts|TS2683|'this' implicitly has type 'any' because it does not have a type annotation.
-src/services/vega.ts|TS2683|'this' implicitly has type 'any' because it does not have a type annotation.
-src/services/vega.ts|TS2683|'this' implicitly has type 'any' because it does not have a type annotation.
-src/services/vega.ts|TS2683|'this' implicitly has type 'any' because it does not have a type annotation.
-src/services/vega.ts|TS2683|'this' implicitly has type 'any' because it does not have a type annotation.
-src/services/vega.ts|TS2683|'this' implicitly has type 'any' because it does not have a type annotation.
-src/services/vega.ts|TS2683|'this' implicitly has type 'any' because it does not have a type annotation.
-src/services/vega.ts|TS2683|'this' implicitly has type 'any' because it does not have a type annotation.
-src/services/vega.ts|TS2683|'this' implicitly has type 'any' because it does not have a type annotation.
-src/services/vega.ts|TS2683|'this' implicitly has type 'any' because it does not have a type annotation.
-src/services/vega.ts|TS2694|Namespace '"vega"' has no exported member 'ExprParse'.
-src/services/vega.ts|TS2694|Namespace '"vega"' has no exported member 'Pulse'.
-src/services/vega.ts|TS2694|Namespace '"vega"' has no exported member 'Pulse'.
-src/services/vega.ts|TS2740|Type 'typeof IntersectRectangle' is missing the following properties from type 'Transform': transform, targets, set, skip, and 5 more.
 src/utils/auto-formatter.ts|TS2305|Module '"import-shims/heavyai-d3-combo-chart"' has no exported member 'autoFormatter'.
 src/utils/formatter-helper.ts|TS2367|This comparison appears to be unintentional because the types 'DataTypes' and 'string' have no overlap.
 src/utils/formatter-helper.ts|TS2367|This comparison appears to be unintentional because the types 'DataTypes' and 'string' have no overlap.
@@ -1200,7 +1151,6 @@ src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2345|Argument of type '
 src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2740|Type 'Record<string, any>' is missing the following properties from type 'any[]': length, pop, push, concat, and 35 more.
 src/vega/charts/box-plot-chart/helpers/spec/buildSpec.ts|TS2322|Type '{ name: string; type: string; encode: { update: { width: { signal: string; }; height: { signal: string; }; fill: { value: string; }; }; }; signals: ({ name: string; update: string; description?: undefined; on?: undefined; push?: undefined; } | { ...; } | { ...; })[]; marks: (ArcMark | ... 10 more ... | TrailMark)[];...' is not assignable to type 'Mark[]'.
 src/vega/charts/box-plot-chart/helpers/spec/marks.ts|TS2322|Type '{ type: string; from: { data: string; }; encode: { enter: { shape: { value: string; }; fill: { test: string; field: string; }; fillOpacity: ({ test: string; value: number; } | { value: number; test?: undefined; })[]; size: { ...; }; }; update: { ...; }; }; }' is not assignable to type 'Mark'.
-src/vega/charts/box-plot-chart/helpers/spec/scales.ts|TS2322|Type '"scrollingband"' is not assignable to type '"time" | "linear" | "log" | "ordinal" | "band" | "point" | "sequential" | "utc" | "identity" | "symlog" | "pow" | "sqrt" | "quantile" | "quantize" | "threshold" | "bin-ordinal"'.
 src/vega/charts/box-plot-chart/helpers/transformData.ts|TS2322|Type 'unknown' is not assignable to type 'object'.
 src/vega/charts/box-plot-chart/helpers/transformData.ts|TS2339|Property 'disabled' does not exist on type '{}'.
 src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaBoxPlotChartQuerySpec'.
@@ -1222,7 +1172,6 @@ src/vega/charts/combo-chart/column-spec.ts|TS2339|Property 'forEach' does not ex
 src/vega/charts/combo-chart/column-spec.ts|TS2339|Property 'update' does not exist on type 'OnEvent'.
 src/vega/charts/combo-chart/combo-chart.ts|TS1016|A required parameter cannot follow an optional parameter.
 src/vega/charts/combo-chart/combo-chart.ts|TS2322|Type 'FilterMetadata' is not assignable to type 'ChartFilterMetadata'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2322|Type '{ type: "vega-combo"; dataKey: "range" | "focus"; groupByDimension: any; table: { [key: string]: object[]; }; }' is not assignable to type 'VegaComboQuerySpec'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'axis' does not exist on type 'MarkSettings | {}'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'disabled' does not exist on type '{}'.
 src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'format' does not exist on type 'BaseDimensionScaleSettings'.

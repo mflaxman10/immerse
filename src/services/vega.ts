@@ -4,7 +4,6 @@
 import * as vega from "vega"
 import { dataVisitor, scaleVisitor } from "vega-functions"
 import { ticks as arrayTicks } from "d3-array"
-import { autoFormatter } from "import-shims/heavyai-d3-combo-chart"
 import { isEqual } from "lodash"
 
 import { toEpochIfDate } from "vega/utils/data"
@@ -22,6 +21,7 @@ vega.expressionFunction("toEpochIfDate", toEpochIfDate)
  * @returns the first matching row from the data table, or null
  */
 export function findindata(
+  this: any,
   name: string,
   search: Record<string, any>
 ): any | null {
@@ -65,6 +65,7 @@ vega.expressionFunction("valuesFromExtents", valuesFromExtents)
  * @returns the value formatted
  */
 export function scaleFormat(
+  this: any,
   name: string,
   specifier: string | null,
   value: any
@@ -147,7 +148,9 @@ export function autoFormatSpan(
     // Use vega.format for locale-aware formatting, assuming defaultLocale().formatSpan exists or equivalent
     // In newer Vega versions, vega.format might be more directly used.
     // If vega.defaultLocale().formatSpan is not available, consider vega.format(specifier)(value)
-    return vega.defaultLocale().formatSpan(min, max, null, specifier)(value)
+    return (vega as any).defaultLocale().formatSpan(min, max, null, specifier)(
+      value
+    )
   }
 
   if (fallback) {
@@ -188,6 +191,7 @@ vega.expressionFunction("reverseIf", reverseIf)
  * @returns The value's position on the internal panel
  */
 export function scrollingScaleDomainToPanelPosition(
+  this: any,
   name: string,
   value: any
 ): number {
@@ -219,6 +223,7 @@ vega.expressionFunction(
  * @returns The value's position relative to the scale's range
  */
 export function scrollingScalePanelPositionToRange(
+  this: any,
   name: string,
   value: any
 ): number {
@@ -250,6 +255,7 @@ vega.expressionFunction(
  * @returns The value's position on the internal panel
  */
 export function scrollingScaleRangeToPanelPosition(
+  this: any,
   name: string,
   value: any
 ): number {
@@ -282,6 +288,7 @@ vega.expressionFunction(
  * internal panel.
  */
 export function scrollingScalePanelPositionToDomain(
+  this: any,
   name: string,
   value: any
 ): any {
@@ -314,6 +321,7 @@ vega.expressionFunction(
  * @returns the panel position of the given continuous value
  */
 export function scrollingBandContinuousToPanelPosition(
+  this: any,
   name: string,
   value: any
 ): number {
@@ -347,6 +355,7 @@ vega.expressionFunction(
  * @returns the panel position of the given continuous value
  */
 export function scrollingBandPanelPositionToContinuous(
+  this: any,
   name: string,
   value: any
 ): any {
@@ -379,6 +388,7 @@ vega.expressionFunction(
  * @returns a value in the scale's range from the given continuous input.
  */
 export function scrollingBandContinuousToRange(
+  this: any,
   name: string,
   value: any
 ): number {
@@ -411,7 +421,11 @@ vega.expressionFunction(
  * @param value The value to scale
  * @returns the continuous value for the given value on the range
  */
-export function scrollingBandRangeToContinuous(name: string, value: any): any {
+export function scrollingBandRangeToContinuous(
+  this: any,
+  name: string,
+  value: any
+): any {
   const scale = this.context.scales[name]
   return scale &&
     scale.value &&
@@ -433,6 +447,7 @@ vega.expressionFunction(
  * @returns the domain of the continuous scale, considering scrolled position.
  */
 export function scrollingBandBinnedDomain(
+  this: any,
   name: string
 ): [any, any] | undefined {
   const scale = this.context.scales[name]
@@ -452,24 +467,25 @@ vega.expressionFunction(
  * @param scale The scale to add autoFormatter to
  * @returns the scale with a new tickFormat
  */
-function addAutoFormatter<T extends vega.Scale>(scale: T): T {
-  const copy = scale.copy
-  const tickFormat = scale.tickFormat
+function addAutoFormatter<T>(scale: T): T {
+  const mutableScale = scale as any
+  const copy = mutableScale.copy
+  const tickFormat = mutableScale.tickFormat
 
-  scale.copy = function scaleCopy(): T {
+  mutableScale.copy = function scaleCopy(): T {
     return addAutoFormatter(copy())
   }
 
   // Override tickFormat for custom auto-formatting logic
-  scale.tickFormat = function scaleTickFormat(
+  mutableScale.tickFormat = function scaleTickFormat(
     count: number | null,
     specifier?: string | null
   ): (d: any) => string {
     if (specifier) {
-      return autoFormatter(specifier)
+      return immerseAutoFormatter(specifier)
     }
 
-    const domain = scale.domain && scale.domain()
+    const domain = mutableScale.domain && mutableScale.domain()
     const extent = Array.isArray(domain) &&
       domain.length > 0 && [domain[0], domain[domain.length - 1]]
 
@@ -503,7 +519,7 @@ function addAutoFormatter<T extends vega.Scale>(scale: T): T {
     return (v) => v
   }
 
-  return scale
+  return mutableScale
 }
 
 /** A band scale that allows scrolling */
@@ -519,7 +535,7 @@ export function scrollingBandScale(): vega.BandScale {
   let scrollPercent = 0
   let zoomTo: [any, any] | null = null
   let binnedScaleType = "linear"
-  let binnedScale: vega.Scale | null = null
+  let binnedScale: any = null
   let maxTicks: number | null = null
 
   // Type assertion to ensure the returned scale matches vega.BandScale interface
@@ -698,9 +714,11 @@ export function scrollingBandScale(): vega.BandScale {
 
   scale.minStep = function minStepAccessor(_?: number): number | typeof scale {
     if (arguments.length) {
-      return scale.minBandwidth((_ as number) * (1 - scale.paddingInner()))
+      return scale.minBandwidth(
+        (_ as number) * (1 - (scale.paddingInner() as number))
+      )
     } else {
-      return minBandwidth * (1 - scale.paddingInner())
+      return minBandwidth * (1 - (scale.paddingInner() as number))
     }
   }
 
@@ -825,7 +843,7 @@ export function scrollingBandScale(): vega.BandScale {
   }
 
   scale.copy = function scaleCopy(): vega.BandScale {
-    return scrollingBandScale()
+    return (scrollingBandScale() as any)
       .domain(scale.domain())
       .range(scale.range() as [number, number])
       .paddingInner(scale.paddingInner())
@@ -839,11 +857,11 @@ export function scrollingBandScale(): vega.BandScale {
       .binnedDomain(scale.binnedDomain())
   }
 
-  return addAutoFormatter(scale)
+  return (addAutoFormatter(scale) as unknown) as vega.BandScale
 }
 
 // scale names must be all lowercase
-vega.scale("scrollingband", scrollingBandScale, "discrete")
+;(vega.scale as any)("scrollingband", scrollingBandScale, "discrete")
 
 /** A linear scale that allows scrolling */
 export function scrollingLinearScale(): vega.LinearScale {
@@ -965,7 +983,7 @@ export function scrollingLinearScale(): vega.LinearScale {
   }
 
   scale.copy = function scaleCopy(): vega.LinearScale {
-    return scrollingLinearScale()
+    return (scrollingLinearScale() as any)
       .domain(scale.domain())
       .range(scale.range())
       .bins(scale.bins())
@@ -974,11 +992,11 @@ export function scrollingLinearScale(): vega.LinearScale {
       .nice(scale.nice())
   }
 
-  return addAutoFormatter(scale)
+  return (addAutoFormatter(scale) as unknown) as vega.LinearScale
 }
 
 // scale names must be all lowercase
-vega.scale("scrollinglinear", scrollingLinearScale, "continuous")
+;(vega.scale as any)("scrollinglinear", scrollingLinearScale, "continuous")
 
 /** A linear scale with autoFormatter */
 export function customLinear(): vega.LinearScale {
@@ -987,7 +1005,7 @@ export function customLinear(): vega.LinearScale {
 }
 
 // scale names must be all lowercase
-vega.scale("customlinear", customLinear, "continuous")
+;(vega.scale as any)("customlinear", customLinear, "continuous")
 
 export function customutc(): vega.TimeScale {
   const scale = vega.scale("utc")()
@@ -1014,7 +1032,7 @@ export function customutc(): vega.TimeScale {
   }
 
   scale.copy = function scaleCopy(): vega.TimeScale {
-    return customutc()
+    return (customutc() as any)
       .domain(scale.domain())
       .range(scale.range())
       .interpolate(scale.interpolate())
@@ -1025,9 +1043,11 @@ export function customutc(): vega.TimeScale {
   return scale
 }
 
-vega.scale("customutc", customutc, ["continuous", "temporal"])
+;(vega.scale as any)("customutc", customutc, ["continuous", "temporal"])
 
-const { renderer: BaseSVGRenderer, ...SVGModule } = vega.renderModule("svg")
+const { renderer: BaseSVGRenderer, ...SVGModule } = (vega.renderModule as any)(
+  "svg"
+)
 
 /**
  * Custom SVG renderer outputs data-* attributes.
@@ -1038,7 +1058,7 @@ class CustomSVGRenderer extends BaseSVGRenderer {
   // eslint-disable-next-line no-underscore-dangle
   _update(mdef: any, el: SVGElement, item: any) {
     // eslint-disable-next-line no-underscore-dangle
-    super._update(mdef, el, item) // Call the parent's _update method
+    ;(BaseSVGRenderer.prototype as any)._update.call(this, mdef, el, item) // Call the parent's _update method
 
     // set class(es) and data attributes for annotations
     if (item.omniAnnotationType) {
@@ -1067,9 +1087,9 @@ class CustomSVGRenderer extends BaseSVGRenderer {
 }
 
 // Register the custom SVG renderer with Vega
-vega.renderModule("svg", {
+;(vega.renderModule as any)("svg", {
   ...SVGModule,
-  renderer: CustomSVGRenderer
+  renderer: CustomSVGRenderer as any
 })
 
 /**
@@ -1093,7 +1113,7 @@ class IntersectRectangle extends vega.Transform {
   }
 
   // Constructor for the IntersectRectangle transform
-  constructor(params: vega.ExprParse) {
+  constructor(params: any) {
     super(null, params) // Call the parent Transform constructor
   }
 
@@ -1103,7 +1123,7 @@ class IntersectRectangle extends vega.Transform {
    * @param pulse The Vega dataflow pulse
    * @returns The modified pulse
    */
-  transform(_: any, pulse: vega.Pulse): vega.Pulse {
+  transform(_: any, pulse: any): any {
     const { x: fax, y: fay, bounds: fbounds, asX, asY } = _
 
     pulse.visit(pulse.SOURCE, (t: any) => {
@@ -1170,6 +1190,6 @@ class IntersectRectangle extends vega.Transform {
 
 // Add the custom transform to Vega's transforms registry
 // Name _must_ be lowercase for Vega's internal lookup
-vega.transforms.intersectrectangle = IntersectRectangle
+;(vega.transforms as any).intersectrectangle = IntersectRectangle
 
 export default vega

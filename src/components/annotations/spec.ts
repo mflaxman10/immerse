@@ -221,7 +221,7 @@ const SPEC: Spec = {
           bounds: "datum.bounds",
           asX: "x2",
           asY: "y2"
-        }
+        } as any
       ]
     }
   ]
