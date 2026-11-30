@@ -11,6 +11,7 @@ import {
 import ParameterSelector from "components/parameter-selector"
 import React, {
   CSSProperties,
+  ReactNode,
   MutableRefObject,
   useCallback,
   useEffect,
@@ -31,7 +32,7 @@ const orientationClassMap = {
 interface ParameterSelectorInputPopoverProps {
   style?: CSSProperties
   portalProps?: PortalProps
-  popupRef?: HTMLInputElement | null
+  popupRef?: React.RefObject<HTMLElement>
   inputRef: MutableRefObject<HTMLInputElement | null>
   setParameterSelectorOpen: (open: boolean) => void
   parameterSelectorOpen: boolean
@@ -41,6 +42,9 @@ interface ParameterSelectorInputPopoverProps {
     dataTableRef: MutableRefObject<HTMLInputElement | undefined>
     filterText: string
   }
+  filterParameters?: (parameter: ParameterDefinition) => boolean
+  showCreateNewParameter?: boolean
+  emptyState?: ReactNode
 }
 
 const ParameterSelectorInputPopover = ({

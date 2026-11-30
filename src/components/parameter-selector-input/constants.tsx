@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Layout } from "actions/dashboard-layout-action-creators"
-import { HTMLProps } from "react"
+import { HTMLProps, Ref } from "react"
 
 export const SELECTOR_HEIGHT = 310
 
@@ -31,7 +31,9 @@ export type PortalProps = {
   layout?: Layout
 }
 
-export type InputProps = HTMLProps<HTMLInputElement> & {
+export type InputProps = Omit<HTMLProps<HTMLInputElement>, "ref" | "value"> & {
+  ref?: Ref<HTMLInputElement>
+  value?: string
   "data-testid"?: string
   "data-ui-config-id"?: string
 }

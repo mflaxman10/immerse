@@ -11,7 +11,7 @@ const Portal = ({
 }: {
   children: ReactNode
   rootId: string
-  offsetTop: number
+  offsetTop?: number
 }) => {
   const mount = document.getElementById(rootId)
   const [container] = useState(document.createElement("div"))

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import React, { useState, useRef, CSSProperties } from "react"
+import React, { useState, useRef, CSSProperties, ReactNode } from "react"
 import ReactTestUtils from "react-dom/test-utils"
 
 import "./parameter-selector-input.scss"
@@ -16,8 +16,11 @@ export interface ParameterSelectorInputProps {
   style?: CSSProperties
   inputProps: InputProps
   portalProps?: PortalProps
-  popupRef?: HTMLInputElement | null
+  popupRef?: React.RefObject<HTMLElement>
   useRmwcInput?: boolean
+  filterParameters?: (parameter: ParameterDefinition) => boolean
+  showCreateNewParameter?: boolean
+  emptyState?: ReactNode
 }
 
 const ParameterSelectorInput = ({
