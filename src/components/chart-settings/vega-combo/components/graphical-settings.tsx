@@ -6,7 +6,7 @@ import { connect, ConnectedProps } from "react-redux"
 
 import BaseMeasureSettings from "components/chart-settings/vega-combo/components/graphical-settings-components/base-measure-settings"
 
-import { AppState } from "vega/charts/types"
+import { AppState, VegaComboChart } from "vega/charts/types"
 import ContinuousColorPicker from "vega/components/ContinuousColorPicker/ContinuousColorPicker"
 import { Dispatch } from "redux"
 import { QuantitativeColorPalette } from "vega/constants/presentation-settings-types"
@@ -24,7 +24,7 @@ const mapStateToProps = ({ charts }: AppState, { chartId }: OwnProps) => {
   const {
     dataSelections,
     scales: { colorMeasure: colorMeasureScale }
-  } = charts[chartId]
+  } = charts[chartId] as VegaComboChart
   const hasColorMeasure = dataSelections.some(({ measures: { color } }) =>
     Boolean(color)
   )

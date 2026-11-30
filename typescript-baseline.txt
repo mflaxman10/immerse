@@ -270,10 +270,6 @@ src/components/chart-settings/box-plot/components/data-formatting-settings.tsx|T
 src/components/chart-settings/box-plot/components/featured-settings.tsx|TS2339|Property 'outliersEnabled' does not exist on type 'VegaChart'.
 src/components/chart-settings/box-plot/components/featured-settings.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
 src/components/chart-settings/box-plot/components/featured-settings.tsx|TS2345|Argument of type 'VegaChart' is not assignable to parameter of type 'VegaComboChart'.
-src/components/chart-settings/box-plot/components/graphical-settings.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/components/chart-settings/box-plot/components/graphical-settings.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/components/chart-settings/box-plot/components/graphical-settings.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/components/chart-settings/box-plot/components/graphical-settings.tsx|TS2339|Property 'scales' does not exist on type 'VegaChart'.
 src/components/chart-settings/chart-settings.tsx|TS2322|Type '{ children: Element[]; panelTitle: string; key: any; }' is not assignable to type 'IntrinsicAttributes & Props'.
 src/components/chart-settings/date-formatting.tsx|TS2339|Property 'extract' does not exist on type 'unknown'.
 src/components/chart-settings/date-formatting.tsx|TS2339|Property 'label' does not exist on type 'unknown'.
@@ -292,39 +288,11 @@ src/components/chart-settings/number-formatting.tsx|TS2554|Expected 0 arguments,
 src/components/chart-settings/number-formatting.tsx|TS2740|Type 'Dictionary<Measure>' is missing the following properties from type 'any[]': length, pop, push, concat, and 35 more.
 src/components/chart-settings/number-formatting.tsx|TS2769|No overload matches this call.
 src/components/chart-settings/number-formatting.tsx|TS2769|No overload matches this call.
-src/components/chart-settings/vega-combo/components/data-formatting-components/data-settings.tsx|TS2339|Property 'connectNullsAcrossGaps' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/data-settings.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/data-settings.tsx|TS2339|Property 'numberOfGroups' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/data-settings.tsx|TS2339|Property 'showNullDimensions' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/data-settings.tsx|TS2345|Argument of type 'VegaChart' is not assignable to parameter of type 'VegaComboChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/data-settings.tsx|TS2345|Argument of type 'VegaChart' is not assignable to parameter of type 'VegaComboChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/formatting-settings.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/formatting-settings.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/formatting-settings.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/formatting-settings.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/formatting-settings.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
 src/components/chart-settings/vega-combo/components/data-formatting-components/formatting-settings.tsx|TS2339|Property 'format' does not exist on type 'BaseDimensionScaleSettings'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/formatting-settings.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/formatting-settings.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/formatting-settings.tsx|TS2345|Argument of type 'VegaChart' is not assignable to parameter of type 'VegaComboChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/formatting-settings.tsx|TS2345|Argument of type 'VegaChart' is not assignable to parameter of type 'VegaComboChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/formatting-settings.tsx|TS2741|Property 'onDimensionFormat' is missing in type '{ sizeMeasureFormat: any; onMeasureNumberFormat: (format: string) => void; axisLabel: string; lockToPercentage: any; }' but required in type 'Props'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/formatting-settings.tsx|TS2741|Property 'onDimensionFormat' is missing in type '{ sizeMeasureFormat: any; onMeasureNumberFormat: (format: string) => void; axisLabel: string; lockToPercentage: any; }' but required in type 'Props'.
-src/components/chart-settings/vega-combo/components/data-formatting-components/formatting-settings.tsx|TS2741|Property 'onMeasureNumberFormat' is missing in type '{ baseDimensionType: any; baseDimensionFormat: any; onDimensionFormat: (baseDimensionFormat: string) => void; axisLabel: string; disabled: boolean; tooltip: string; }' but required in type 'Props'.
 src/components/chart-settings/vega-combo/components/data-formatting-components/pdf-cdf.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
 src/components/chart-settings/vega-combo/components/data-formatting-components/pdf-cdf.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
 src/components/chart-settings/vega-combo/components/data-formatting-settings.tsx|TS2322|Type '{ children: Element; label: string; }' is not assignable to type 'IntrinsicAttributes & Props'.
 src/components/chart-settings/vega-combo/components/data-formatting-settings.tsx|TS2322|Type '{ children: Element; label: string; }' is not assignable to type 'IntrinsicAttributes & Props'.
-src/components/chart-settings/vega-combo/components/featured-settings.tsx|TS2322|Type '{ currentScale: any; onChange: (value: string) => void; disabled: boolean; }' is not assignable to type 'IntrinsicAttributes'.
-src/components/chart-settings/vega-combo/components/featured-settings.tsx|TS2339|Property 'barValuesEnabled' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/featured-settings.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/featured-settings.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/featured-settings.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/featured-settings.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/featured-settings.tsx|TS2339|Property 'rangeChartEnabled' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/featured-settings.tsx|TS2345|Argument of type 'VegaChart' is not assignable to parameter of type 'VegaComboChart'.
-src/components/chart-settings/vega-combo/components/featured-settings.tsx|TS2345|Argument of type 'VegaChart' is not assignable to parameter of type 'VegaComboChart'.
-src/components/chart-settings/vega-combo/components/featured-settings.tsx|TS2345|Argument of type 'string' is not assignable to parameter of type 'ScaleType'.
 src/components/chart-settings/vega-combo/components/graphical-settings-components/base-measure-settings.tsx|TS2322|Type 'VegaChart' is not assignable to type 'ChartState'.
 src/components/chart-settings/vega-combo/components/graphical-settings-components/base-measure-settings.tsx|TS2322|Type 'VegaChart' is not assignable to type 'ChartState'.
 src/components/chart-settings/vega-combo/components/graphical-settings-components/base-measure-settings.tsx|TS2322|Type 'unknown[]' is not assignable to type 'string[]'.
@@ -337,8 +305,6 @@ src/components/chart-settings/vega-combo/components/graphical-settings-component
 src/components/chart-settings/vega-combo/components/graphical-settings-components/base-measure-settings.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
 src/components/chart-settings/vega-combo/components/graphical-settings-components/base-measure-settings.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
 src/components/chart-settings/vega-combo/components/graphical-settings-components/base-measure-settings.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/graphical-settings.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/graphical-settings.tsx|TS2339|Property 'scales' does not exist on type 'VegaChart'.
 src/components/chart-settings/vega-combo/components/widgets/foldy-section.tsx|TS2339|Property 'children' does not exist on type 'Props'.
 src/components/column-browser/column-browser.tsx|TS2741|Property 'multi' is missing in type '{ options: { value: string; label: string; }[]; selectedOptions: string[]; onSelectOption: (val: string) => void; onClear: () => void; hasSelectedOptions: () => boolean; tooltip: string; }' but required in type '{ options: ToggleMenuOption[]; selectedOptions: string[]; onSelectOption: (optionValue: string) => void; hasSelectedOptions?: () => boolean; onClear?: () => void; header?: string; tooltip?: string; multi: boolean; }'.
 src/components/column-browser/column-table.tsx|TS2322|Type 'IItemAction<ColumnMetadata>[]' is not assignable to type 'IItemAction<ColumnBrowserRow>[]'.
@@ -861,7 +827,6 @@ src/components/post-filter/operator-selector.tsx|TS2339|Property 'containerRef' 
 src/components/post-filter/operator-selector.tsx|TS2339|Property 'label' does not exist on type '{}'.
 src/components/post-filter/operator-selector.tsx|TS2339|Property 'name' does not exist on type '{}'.
 src/components/responsive-virtualized-list/ResponsiveVirtualizedList.tsx|TS2322|Type '{ children: Element; key: any; onClick: () => void; style: any; index: any; selected: boolean; }' is not assignable to type 'IntrinsicAttributes & SimpleListItemProps & ComponentProps'.
-src/components/scale-type-selector/scale-type-selector.tsx|TS2322|Type '({ currentScale, disabled, onChange }: { currentScale: ScaleType; disabled: boolean; onChange: (s: ScaleType) => void; }) => React.JSX.Element' is not assignable to type 'FC<{}>'.
 src/components/settings-panel/index.tsx|TS2339|Property 'children' does not exist on type 'Props'.
 src/components/settings-panel/index.tsx|TS2339|Property 'toUpperCase' does not exist on type 'string | Node'.
 src/components/settings/release-card/index.tsx|TS2307|Cannot find module 'assets/imgs/release-card.png' or its corresponding type declarations.
@@ -1681,8 +1646,6 @@ src/vega/charts/vega-chart-component.tsx|TS2322|Type 'object[]' is not assignabl
 src/vega/charts/vega-chart-component.tsx|TS2339|Property 'scaleType' does not exist on type 'Props'.
 src/vega/components/AggregateComponent/AggregateComponent.tsx|TS2745|This JSX tag's 'children' prop expects type '[ReactNode]' which requires multiple children, but only a single child was provided.
 src/vega/components/BaselineMenu/BaselineToggle.tsx|TS2786|'Switch' cannot be used as a JSX component.
-src/vega/components/BinningHeaderComponent/BinningHeaderComponent.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/vega/components/BinningHeaderComponent/BinningHeaderComponent.tsx|TS2339|Property 'focus' does not exist on type 'object | (object & VegaComboData) | (object & VegaBoxPlotData)'.
 src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2322|Type '{ onClick: (e: any) => void; }' is not assignable to type 'IntrinsicAttributes'.
 src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2322|Type '{ onMouseDown: (e: any) => void; }' is not assignable to type 'IntrinsicAttributes'.
 src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2345|Argument of type 'any[]' is not assignable to parameter of type 'SetStateAction<[FormatOption]>'.
@@ -1693,7 +1656,6 @@ src/vega/components/ChartFormatting/VegaChartFormatting.tsx|TS2322|Type '{ label
 src/vega/components/ChartTooltip/ChartTooltip.tsx|TS2322|Type 'TooltipTable | { dimension: string; measures: TooltipMeasure[]; }' is not assignable to type '{ dimension: string; measures: TooltipMeasure[]; } & TooltipTable'.
 src/vega/components/ColorSelectors/ColorSchemePopupSwatchGroup.tsx|TS2339|Property 'key' does not exist on type 'ColorPalette | { type: undefined; name: undefined; }'.
 src/vega/components/ContinuousColorPicker/ContinuousColorPickerPopup.tsx|TS2322|Type '(schemeName: QuantitativeColorPalette) => void' is not assignable to type '(scheme: ColorPalette) => void'.
-src/vega/components/ContinuousColorPicker/index.ts|TS2345|Argument of type 'FC<Props>' is not assignable to parameter of type 'JSXElementConstructor<Matching<{ selectedColorScheme: ColorPalette; } & { handleSelectColorScheme: (scheme: ColorPalette) => void; }, Props>>'.
 src/vega/components/ContourIntervalPanel/index.tsx|TS2339|Property 'children' does not exist on type 'Props'.
 src/vega/components/ContourIntervalPanel/index.tsx|TS2345|Argument of type 'string' is not assignable to parameter of type 'number'.
 src/vega/components/ContourIntervalPanel/index.tsx|TS2741|Property 'onColorChange' is missing in type '{ selectedColor: string; onColorBlur: (c: string) => null; colorPalette: any; validateColor: (hex: string) => boolean; }' but required in type 'OwnProps'.
@@ -1727,11 +1689,8 @@ src/vega/components/SelectorSubComponent/AggregateSubComponent.tsx|TS2769|No ove
 src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2322|Type 'BaseDimensionScaleSettings' is not assignable to type 'BinnedNumericDimensionScaleSettings'.
 src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2339|Property 'numOfBins' does not exist on type 'BaseDimensionScaleSettings'.
 src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2339|Property 'numOfBins' does not exist on type 'BaseDimensionScaleSettings'.
-src/vega/components/SelectorSubComponent/TimeBinningSubComponent.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
-src/vega/components/SelectorSubComponent/TimeBinningSubComponent.tsx|TS2339|Property 'focus' does not exist on type 'object | (object & VegaComboData) | (object & VegaBoxPlotData)'.
 src/vega/components/SelectorSubComponent/TimeBinningSubComponent.tsx|TS2769|No overload matches this call.
 src/vega/components/SortTopN/SortMeasureSelector.tsx|TS2339|Property 'column' does not exist on type 'ColumnExpression | ColumnAggregateExpression | CustomSqlExpression | TimeLagExpression | ... 7 more ... | (TimeLagExpression & { ...; })'.
-src/vega/components/SortTopN/index.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
 src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS18033|Type 'string' is not assignable to type 'number' as required for computed enum member values.
 src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS18033|Type 'string' is not assignable to type 'number' as required for computed enum member values.
 src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS18033|Type 'string' is not assignable to type 'number' as required for computed enum member values.

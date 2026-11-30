@@ -21,7 +21,11 @@ import {
   ComboDataSelection,
   Aggregate
 } from "vega/constants/data-selection-types"
-import { VegaCustomizableTopNOptions, AppState } from "vega/charts/types"
+import {
+  VegaCustomizableTopNOptions,
+  AppState,
+  VegaComboChart
+} from "vega/charts/types"
 
 import SortOrderWidget from "vega/components/SortOrderWidget"
 import SortMeasureSelector from "vega/components/SortTopN/SortMeasureSelector"
@@ -37,7 +41,7 @@ type OwnProps = {
 }
 
 const mapStateToProps = (state: AppState, { chartId, layerId }: OwnProps) => {
-  const chart = state.charts[chartId]
+  const chart = state.charts[chartId] as VegaComboChart
   const dataSelection = getLayerById(
     chart.dataSelections,
     layerId

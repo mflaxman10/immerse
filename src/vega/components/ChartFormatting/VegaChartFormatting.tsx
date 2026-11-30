@@ -15,8 +15,8 @@ type Props = {
   baseDimensionType?: string | null
   baseDimensionFormat?: string
   sizeMeasureFormat?: string
-  onDimensionFormat: (value: string) => void
-  onMeasureNumberFormat: (value: string) => void
+  onDimensionFormat?: (value: string) => void
+  onMeasureNumberFormat?: (value: string) => void
   axisLabel?: string
   lockToPercentage?: boolean
   disabled?: boolean

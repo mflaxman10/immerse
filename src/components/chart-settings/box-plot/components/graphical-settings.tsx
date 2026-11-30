@@ -7,7 +7,7 @@ import { useSelector, useDispatch } from "react-redux"
 import BaseMeasureSettings from "components/chart-settings/vega-combo/components/graphical-settings-components/base-measure-settings"
 import ContinuousColorPicker from "vega/components/ContinuousColorPicker/ContinuousColorPicker"
 
-import { AppState } from "vega/charts/types"
+import { AppState, VegaBoxPlotChart } from "vega/charts/types"
 import { QuantitativeColorPalette } from "vega/constants/presentation-settings-types"
 import {
   setColorMeasureColorScheme,
@@ -23,7 +23,7 @@ export const GraphicalSettings = ({ chartId }: { chartId: string }) => {
     hasColorMeasure,
     isColorMeasureContinuous
   } = useSelector((state: AppState) => {
-    const chart = state.charts[chartId]
+    const chart = state.charts[chartId] as VegaBoxPlotChart
 
     return {
       colorMeasureScale: chart.scales.colorMeasure,

@@ -150,7 +150,7 @@ export type BaseDimensionScaleSettings =
   | UnbinnedDimensionScaleSettings
 
 type ColorMeasureScaleSettings = {
-  palette: ColorPalette
+  palette: QuantitativeColorPalette
   domain: [number, number] | null
   paletteReversed: boolean
 }

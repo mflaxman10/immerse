@@ -17,6 +17,7 @@ import {
 import TimeDimBinning from "vega/components/TimeDimBinning/TimeDimBinning"
 import {
   AppState,
+  VegaComboChart,
   ComputedMinMax,
   isBinnedTimeUnit,
   isExtractTimeUnit
@@ -42,7 +43,7 @@ type SelectOption = {
 }
 
 const mapStateToProps = ({ charts }: AppState, { chartId }: OwnProps) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
   const { binSettings, data, dataSelections } = chart
 
   const isMultilayer = dataSelections.length > 1

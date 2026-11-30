@@ -4,7 +4,7 @@
 import React, { FC } from "react"
 import { connect, ConnectedProps } from "react-redux"
 
-import { AppState } from "vega/charts/types"
+import { AppState, VegaComboChart } from "vega/charts/types"
 import { Dispatch } from "redux"
 import { sumOptionsEnabled } from "components/chart-settings/vega-combo/utils"
 import {
@@ -34,7 +34,7 @@ const shouldShowAxis = (
   )
 
 const mapStateToProps = (state: AppState, { chartId }: OwnProps) => {
-  const chart = state.charts[chartId]
+  const chart = state.charts[chartId] as VegaComboChart
   const { dataSelections } = chart
 
   const { sizeMeasurePrimaryAxis } = chart.presentation

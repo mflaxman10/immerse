@@ -20,6 +20,7 @@ import {
 } from "vega/actions/bin-settings-thunks"
 import {
   AppState,
+  VegaComboChart,
   ComputedMinMax,
   isBinnedTimeUnit,
   isExtractTimeUnit
@@ -46,7 +47,7 @@ type OwnProps = {
 }
 
 const mapStateToProps = ({ charts }: AppState, { chartId }: OwnProps) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
   const { binSettings, data, dataSelections } = chart
 
   // The computed min/max based on both the data and any manual overrides

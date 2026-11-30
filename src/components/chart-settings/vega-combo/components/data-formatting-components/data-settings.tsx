@@ -4,7 +4,7 @@
 import React, { FC, FormEvent } from "react"
 import { connect, ConnectedProps } from "react-redux"
 
-import { AppState } from "vega/charts/types"
+import { AppState, VegaComboChart } from "vega/charts/types"
 import { Dispatch } from "redux"
 import { sumOptionsEnabled } from "components/chart-settings/vega-combo/utils"
 
@@ -24,7 +24,7 @@ interface OwnProps {
 }
 
 const mapStateToProps = (state: AppState, { chartId }: OwnProps) => {
-  const chart = state.charts[chartId]
+  const chart = state.charts[chartId] as VegaComboChart
 
   const showNumberOfGroupsSlider = !chart.binSettings
   const numberOfGroups = chart.numberOfGroups

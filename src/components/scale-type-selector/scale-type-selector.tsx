@@ -6,15 +6,11 @@ import React from "react"
 import CustomSelector from "components/custom-selector/custom-selector"
 import { SCALE_TYPES, ScaleType } from "constants/scale-types"
 
-export const ScaleTypeSelector: React.FC = ({
-  currentScale = SCALE_TYPES.LINEAR,
-  disabled = false,
-  onChange
-}: {
+export const ScaleTypeSelector: React.FC<{
   currentScale: ScaleType
   disabled: boolean
   onChange: (s: ScaleType) => void
-}) => {
+}> = ({ currentScale = SCALE_TYPES.LINEAR, disabled = false, onChange }) => {
   const scaleTypeOptions = [
     {
       label: "Linear",

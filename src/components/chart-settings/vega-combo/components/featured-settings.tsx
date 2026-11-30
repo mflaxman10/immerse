@@ -17,7 +17,7 @@ import {
   setOrientation,
   setScaleType
 } from "vega/actions/presentation-settings-action-creators"
-import { AppState } from "vega/charts/types"
+import { AppState, VegaComboChart } from "vega/charts/types"
 
 import ChartOrientationInput from "components/chart-settings/vega-combo/components/inputs/chart-orientation-input"
 import BarStackingInput from "components/chart-settings/vega-combo/components/inputs/bar-stacking-input"
@@ -109,7 +109,7 @@ const StackingInput = ({
 }
 
 const mapStateToProps = ({ charts }: AppState, { chartId }: OwnProps) => {
-  const chart = charts[chartId]
+  const chart = charts[chartId] as VegaComboChart
 
   const dataSelections = chart.dataSelections
   const groupingMode = chart.presentation.baseDimensionAxis.groupingMode
@@ -233,7 +233,7 @@ const FeaturedSettings: FC<Props> = ({
               ? SCALE_TYPES.LINEAR
               : scaleType
           }
-          onChange={(value: string) => {
+          onChange={(value: ScaleType) => {
             actions.setScaleType(value)
           }}
           disabled={groupingMode === GROUPING_MODES.PERCENT}
