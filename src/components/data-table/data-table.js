@@ -486,6 +486,8 @@ DataTable.propTypes = {
   data: PropTypes.arrayOf(PropTypes.object),
   dataTableRef: PropTypes.object,
   dataHeaders: PropTypes.arrayOf(PropTypes.object),
+  callToAction: PropTypes.func,
+  callToActionText: PropTypes.node,
   activeRow: PropTypes.object,
   onSelectRow: PropTypes.func,
   onMouseDown: PropTypes.func,
@@ -496,16 +498,23 @@ DataTable.propTypes = {
     action: PropTypes.func,
     alignRight: PropTypes.bool,
     isVisible: PropTypes.func,
-    isDisabled: PropTypes.func
+    isDisabled: PropTypes.func,
+    disabledIconTooltip: PropTypes.func
   }),
   searchFieldLabel: PropTypes.string,
   searchFieldPlaceholder: PropTypes.string,
   filterText: PropTypes.string,
   filterTextColumnKey: PropTypes.string,
+  hideFilterCategoryOptions: PropTypes.bool,
   filterCategoryColumnKey: PropTypes.string,
   getFilterCategory: PropTypes.func,
   getFilterCategoryLabel: PropTypes.func,
   getFilterCategoryIcon: PropTypes.func,
+  filterCategoriesLabel: PropTypes.string,
+  useDefaultSort: PropTypes.bool,
+  isSortable: PropTypes.bool,
+  shouldDisableRowSelection: PropTypes.func,
+  layout: PropTypes.arrayOf(PropTypes.string),
   headerRenderer: PropTypes.func
 }
 

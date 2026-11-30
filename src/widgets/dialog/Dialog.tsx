@@ -213,19 +213,19 @@ export const SimpleDangerDialog = (props: IDialogProps) => (
   </SimpleDialog>
 )
 
-export const SimpleWarningDialog = (props: IDialogProps) => (
+export const SimpleWarningDialog = (props: ISimpleDialogProps) => (
   <SimpleDialog type={"warning"} {...props}>
     {props.children}
   </SimpleDialog>
 )
 
-export const SimpleSuccessDialog = (props: IDialogProps) => (
+export const SimpleSuccessDialog = (props: ISimpleDialogProps) => (
   <SimpleDialog type={"success"} {...props}>
     {props.children}
   </SimpleDialog>
 )
 
-export const SimpleInfoDialog = (props: IDialogProps) => (
+export const SimpleInfoDialog = (props: ISimpleDialogProps) => (
   <SimpleDialog type={"info"} {...props}>
     {props.children}
   </SimpleDialog>

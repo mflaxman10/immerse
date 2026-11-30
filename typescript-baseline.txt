@@ -321,7 +321,6 @@ src/components/custom-sql-side-browser/custom-sql-side-browser.tsx|TS2322|Type '
 src/components/custom-sql-side-browser/custom-sql-side-browser.tsx|TS2339|Property 'joinDataSources' does not exist on type 'DefaultRootState'.
 src/components/custom-sql-side-browser/custom-sql-side-browser.tsx|TS2741|Property 'loading' is missing in type '{ data: any[]; searchFieldLabel: string; onSelectRow: (column: any) => void; rowIconOptions: { icon: string; style: { transform: string; }; title: string; }; }' but required in type '{ [x: string]: any; onSelectRow: any; activeRow?: {}; searchFieldLabel: any; rowIconOptions: any; data: any; dataHeaders?: { columnHeader: string; columnKey: string; }[]; loading: any; }'.
 src/components/custom-sql-side-browser/custom-sql-side-browser.tsx|TS2769|No overload matches this call.
-src/components/custom-sql-side-browser/parameters-data-table.tsx|TS2739|Type '{ data: any[]; dataHeaders: { columnHeader: string; columnKey: string; }[]; searchFieldLabel: string; filterTextColumnKey: string; onSelectRow: (parameter: any) => any; rowIconOptions: { icon: string; style: { ...; }; title: string; }; }' is missing the following properties from type 'Pick<{ loading: any; data: any; dataTableRef: any; dataHeaders?: any[]; callToAction: any; callToActionText: any; onSelectRow: any; activeRow: any; onMouseDown: any; rowIconOptions: any; searchFieldLabel?: string; ... 12 more ...; layout?: string[]; }, "layout" | ... 6 more ... | "shouldDisableRowSelection">': callToAction, callToActionText, hideFilterCategoryOptions
 src/components/custom-sql-side-browser/table-function-argument-field-cursor.tsx|TS2339|Property 'parameters' does not exist on type 'DefaultRootState'.
 src/components/custom-sql-side-browser/table-function-argument-field-cursor.tsx|TS2345|Argument of type '({ displayName, name: n }: { displayName: any; name: any; }) => { label: any; value: string; }' is not assignable to parameter of type '(value: unknown, index: number, array: unknown[]) => { label: any; value: string; }'.
 src/components/custom-sql-side-browser/table-function-argument-field-cursor.tsx|TS2769|No overload matches this call.
@@ -578,50 +577,6 @@ src/components/navigation-bar/navigation-bar-container.tsx|TS2554|Expected 1 arg
 src/components/navigation-bar/navigation-bar-container.tsx|TS2741|Property 'isSideNavPinned' is missing in type '{ title: any; appVersion: any; connected: any; isTrial: false; isDemo: any; canCreateTable: any; user: any; username: any; database: any; hasCustomHomeRoute: boolean; isRenderingEnabled: any; isMSDEnabled: any; ... 10 more ...; showUnsavedChangesDialog: any; }' but required in type 'MappedProps'.
 src/components/navigation-bar/navigation-bar-container.unit.test.tsx|TS2554|Expected 1 arguments, but got 0.
 src/components/new-filters/filter-component/filter-column-editor-actions.ts|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2322|Type '{ className: string; open: any; hideCloseIcon: true; title: any; message: any; primaryAction: any; primaryLabel: any; secondaryAction: () => void; }' is not assignable to type 'IntrinsicAttributes & IDialogProps'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'desc' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'desc' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'pending' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'type' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'type' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'type' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2339|Property 'type' does not exist on type '{}'.
-src/components/parameter-manager/index.tsx|TS2345|Argument of type '{ name: any; }' is not assignable to parameter of type '{ parameterSetId: any; name: any; value: any; defaultValue: any; }'.
-src/components/parameter-manager/index.tsx|TS2353|Object literal may only specify known properties, and 'disabledIconTooltip' does not exist in type 'InferProps<{ icon: Requireable<string>; title: Requireable<string>; style: Requireable<object>; action: Requireable<(...args: any[]) => any>; alignRight: Requireable<...>; isVisible: Requireable<...>; isDisabled: Requireable<...>; }>'.
 src/components/parameter-manager/parameter-type-fields.tsx|TS2304|Cannot find name 'DataSourceGroup'.
 src/components/parameter-manager/parameter-type-fields.tsx|TS2304|Cannot find name 'DataSourceGroup'.
 src/components/parameter-manager/parameter-type-fields.tsx|TS2322|Type '{ value: any; setValue: (value: string) => any; showReset: false; showErrors: any; options: any; label: string; queryForOptions: never; source: any; column: any; disabled: boolean; dropdownWidth: number; }' is not assignable to type 'IntrinsicAttributes & CommonInputProps & { queryForOptions: (source: string, column: string, searchTerm: string) => void; options: ColumnValueOption[]; ... 4 more ...; disabled?: boolean; }'.
@@ -677,7 +632,6 @@ src/components/settings-panel/index.tsx|TS2339|Property 'children' does not exis
 src/components/settings-panel/index.tsx|TS2339|Property 'toUpperCase' does not exist on type 'string | Node'.
 src/components/settings/release-card/index.tsx|TS2307|Cannot find module 'assets/imgs/release-card.png' or its corresponding type declarations.
 src/components/settings/release-card/index.tsx|TS2353|Object literal may only specify known properties, and 'defaultValue' does not exist in type '{ asJSON?: boolean; }'.
-src/components/settings/settings-nav-item.tsx|TS2322|Type '{ open: true; hideCloseIcon: true; title: string; message: string; primaryAction: () => Promise<void>; primaryLabel: string; secondaryAction: () => void; secondaryLabel: string; className: string; }' is not assignable to type 'IntrinsicAttributes & IDialogProps'.
 src/components/settings/settings-sections/color-palettes/index.tsx|TS2345|Argument of type 'DefaultRootState' is not assignable to parameter of type 'AppState'.
 src/components/settings/settings-sections/features/features-list.tsx|TS2739|Type '{ key: string; definition: FlagDefinition; }' is missing the following properties from type '{ definition: FlagDefinition; flagValues: Record<string, any>; updateState: (val: any) => void; }': flagValues, updateState
 src/components/settings/settings-sections/features/index.tsx|TS2322|Type '({ key: string; constant: string; type: string; description: string; default: number; migrate: string; permission: string; console_function?: undefined; query_param?: undefined; options?: undefined; beta?: undefined; temp?: undefined; hidden?: undefined; transient?: undefined; } | ... 18 more ... | { ...; })[]' is not assignable to type 'FlagDefinition[]'.
@@ -1502,7 +1456,6 @@ src/vega/components/TopN/TopN.tsx|TS2345|Argument of type '(a: { order: number; 
 src/vega/components/VegaSelector/VegaSelector.tsx|TS2339|Property 'globalCustom' does not exist on type 'Option'.
 src/vega/components/VegaSelector/VegaSelector.tsx|TS2339|Property 'isCustom' does not exist on type 'Option'.
 src/vega/components/VegaSelector/VegaSelector.tsx|TS2339|Property 'sharedCustom' does not exist on type 'Option'.
-src/vega/components/VegaSelector/VegaSelector.tsx|TS2741|Property 'hideFilterCategoryOptions' is missing in type '{ loading: boolean; data: Option[]; dataTableRef: MutableRefObject<any>; dataHeaders: ({ columnHeader: string; columnKey: string; } | { columnHeader: string; columnKey: string; alignEnd: boolean; })[]; ... 12 more ...; useDefaultSort: false; }' but required in type 'Pick<{ loading: any; data: any; dataTableRef: any; dataHeaders?: any[]; callToAction: any; callToActionText: any; onSelectRow: any; activeRow: any; onMouseDown: any; rowIconOptions: any; searchFieldLabel?: string; ... 12 more ...; layout?: string[]; }, "layout" | ... 6 more ... | "shouldDisableRowSelection">'.
 src/vega/constants/data-selection-types.ts|TS2339|Property 'isBinned' does not exist on type 'DimensionExpression'.
 src/vega/constants/filter-metadata-types.ts|TS2322|Type 'string' is not assignable to type 'string[]'.
 src/vega/constants/filter-metadata-types.ts|TS2322|Type '{ appliesTo: "CHART"; chartId: string; layerId: string; name: string; enabled: boolean; dataSources: string[]; quickFilter: QuickFilter; filter: Filter; sharedCustom: boolean; globalCustom: boolean; }' is not assignable to type 'ChartFilterMetadata'.

@@ -48,6 +48,21 @@ import {
 import "./parameter-manager.scss"
 import { NUMBER_STEP_PRECISIONS } from "../parameters/constants"
 
+type EditableParameter = {
+  name: string
+  defaultValue?: string | null
+  desc?: string
+  type?: string
+  pending?: boolean
+  min?: string
+  max?: string
+  source?: string
+  column?: string
+  stepPrecision?: string | number
+  value?: string | null
+  displayName?: string
+}
+
 const mapStateToProps = (state) => ({
   allDataSources: sortedDataSourcesSelector(
     state.dashboard.dataSources,
@@ -67,7 +82,14 @@ const mapDispatchToProps = (dispatch) => ({
       dispatch(addParameterDefinition(definition))
     },
     addParameterToParameterSet: ({ name, defaultValue }) => {
-      dispatch(addParameterToParameterSet({ name }))
+      dispatch(
+        addParameterToParameterSet({
+          parameterSetId: undefined,
+          name,
+          value: undefined,
+          defaultValue
+        })
+      )
       dispatch(linkParameter(name, defaultValue))
     },
     updateParameterDefinition: (definition) => {
@@ -103,10 +125,16 @@ const ParameterManager = ({
   isParameterInUse,
   actions
 }) => {
-  const [parameters, setParameters] = useState(savedParameters)
-  const [parameterList, setParameterList] = useState([])
-  const [currentParameter, setCurrentParameter] = useState({})
-  const [pendingParameter, setPendingParameter] = useState({})
+  const [parameters, setParameters] = useState<
+    Record<string, EditableParameter>
+  >(savedParameters)
+  const [parameterList, setParameterList] = useState<EditableParameter[]>([])
+  const [currentParameter, setCurrentParameter] = useState<
+    Partial<EditableParameter>
+  >({})
+  const [pendingParameter, setPendingParameter] = useState<
+    Partial<EditableParameter>
+  >({})
   const [shouldAddParameterToTab, setShouldAddParameterToTab] = useState(false)
   const [warningContent, setWarningContent] = useState(null)
   const [showErrors, setShowErrors] = useState(false)
@@ -536,7 +564,7 @@ const ParameterManager = ({
       {warningContent && (
         <SimpleWarningDialog
           className="parameter-manager__unsaved-warning"
-          open={warningContent}
+          open
           hideCloseIcon
           title={warningContent.title}
           message={warningContent.message}
