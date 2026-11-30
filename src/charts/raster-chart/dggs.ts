@@ -93,7 +93,7 @@ export function getDggsResolutionRange(
 
 export function clampDggsResolution(
   system: DggsSystem,
-  resolution: number
+  resolution: unknown
 ): number {
   const { min, max } = getDggsResolutionRange(system)
   const asNumber = Number(resolution)

@@ -134,7 +134,6 @@ src/charts/raster-chart/contour.ts|TS2345|Argument of type '{ chartId: any; }' i
 src/charts/raster-chart/contour.ts|TS2345|Argument of type '{ chartId: any; }' is not assignable to parameter of type '{ chartId: string; layerId: number; }'.
 src/charts/raster-chart/contour.ts|TS2554|Expected 2 arguments, but got 1.
 src/charts/raster-chart/cross-section/utils/is-multi-layered-cross-section.ts|TS2307|Cannot find module './charts-reducer-types' or its corresponding type declarations.
-src/charts/raster-chart/dggs.unit.test.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'number'.
 src/charts/raster-chart/geoheat-reducer.ts|TS2339|Property 'type' does not exist on type 'string[]'.
 src/charts/raster-chart/geoheat-reducer.ts|TS2345|Argument of type '(l: any) => any' is not assignable to parameter of type 'number'.
 src/charts/raster-chart/geoheat-reducer.ts|TS2554|Expected 0 arguments, but got 1.

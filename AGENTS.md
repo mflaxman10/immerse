@@ -45,7 +45,10 @@
 - Phase-1 migration mode keeps `strict: true` but temporarily disables
   `noImplicitAny` and `strictNullChecks`; `checkJs`, `noUnusedLocals`, and
   `noUnusedParameters` are also off. These are explicit burn-down phases, not
-  the final desired state.
+  the final desired state. Independent cost probes at the ~2.1k-diagnostic
+  baseline measured: `noImplicitAny` ~6.0k total diagnostics,
+  `strictNullChecks` ~2.9k, and `checkJs` ~3.8k. These are separate
+  single-flag probes, not cumulative totals.
 - `tsconfig.json` is TS7-forward: wildcard `paths` replaces removed
   `baseUrl`, and `moduleResolution: bundler` replaces removed node10
   resolution. TS 7.0.2 parses the config but still reports substantially
