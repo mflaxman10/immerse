@@ -1278,7 +1278,7 @@ export function createUnlikelyStmtFromShape(aabox, xAttr, yAttr, useLonLat) {
   }
 }
 
-export function getDataExpressionsForFilter(filter, dataExpressions) {
+export function getDataExpressionsForFilter(filter, dataExpressions?) {
   if (!dataExpressions) {
     dataExpressions = new Set()
   }

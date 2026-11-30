@@ -17,6 +17,8 @@ import {
 } from "constants/data-types"
 
 import {
+  Filter,
+  SimpleFilter,
   simpleFilter,
   betweenFilter,
   nullFilter,
@@ -392,7 +394,8 @@ export const TYPE_CATEGORIES = {
   NUMERIC: "NUMERIC",
   TIME: "TIME",
   TEXT: "TEXT",
-  BOOL: "BOOL"
+  BOOL: "BOOL",
+  ARRAY: "ARRAY"
 }
 
 export const options = {
@@ -698,11 +701,18 @@ export const buildAggregateDataExpression = (aggregateName, dataExpression) => {
   }
 }
 
+type UpdatedFilterValues = {
+  value?: any
+  start?: any
+  end?: any
+  aggregate?: string
+}
+
 export const updatedFilterFromOption = (
   optionName,
   filter,
-  updatedValues = {},
-  columnMetaData
+  updatedValues: UpdatedFilterValues = {},
+  columnMetaData?: any[]
 ) => {
   const { value, start, end, aggregate } = updatedValues
 
@@ -723,7 +733,7 @@ export const updatedFilterFromOption = (
     const aggregateOption = aggregateOptions.find(
       (option) => option.name === aggregate
     )
-    if (aggregateOption.dataType) {
+    if ("dataType" in aggregateOption && aggregateOption.dataType) {
       dataType = aggregateOption.dataType
     } else {
       dataType = columnMetaData.find(
@@ -825,7 +835,7 @@ export const shouldShowAutosuggest = (filter, optionName, metadata) => {
  * only have one dataSource/dataExpression. Those properties only exist on childless filters,
  * so just unwrap nested filters until we get to that data.
  */
-export function getChildlessFilter(filter, dataSource) {
+export function getChildlessFilter(filter, dataSource?: string) {
   // Given our current options, we can assume that the first filter is representative of the entire array.
   const representativeFilter = Array.isArray(filter) ? filter[0] : filter
   if (filterHasChild(representativeFilter)) {
@@ -850,7 +860,7 @@ export function getChildlessFilter(filter, dataSource) {
 
 // Any nested filters that we expect to display in an editable way need to be
 // explicitly added here, otherwise we'll default to rendering it as plaintext
-function shouldRenderEditableInterface(filter) {
+function shouldRenderEditableInterface(filter: Filter) {
   const { filterType } = filter
 
   if (!filterHasChild(filter) && !filterHasChildren(filter)) {
@@ -880,9 +890,9 @@ function shouldRenderEditableInterface(filter) {
 
 // Again, we only have a filter component option for rendering one-level deep OR filters--anything
 // else should be displayed as SQL, so no need to worry about anything nested deeper than that right now.
-export function getOrFilterValues(filter) {
+export function getOrFilterValues(filter: Filter) {
   return filter.filterType === FILTER_TYPE_OR
-    ? filter.filters.map((f) => f.value)
+    ? filter.filters.map((f) => (f as SimpleFilter).value)
     : []
 }
 
