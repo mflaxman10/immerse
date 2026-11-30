@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react"
-import { Dispatch } from "redux"
+import type { AppThunkDispatch } from "store/types"
 import { connect } from "react-redux"
 import { debounce } from "lodash"
 import { Icon } from "@rmwc/icon"
@@ -60,7 +60,7 @@ const mapStateToProps = (state) => {
   }
 }
 
-const mapDispatchToProps = (dispatch: Dispatch) => ({
+const mapDispatchToProps = (dispatch: AppThunkDispatch) => ({
   actions: {
     getDistinctColumnValues: debounce((dataSource, column, searchTerm) => {
       dispatch(

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React, { FC, useState, useRef, useCallback } from "react"
-import { Dispatch } from "redux"
+import type { AppThunkDispatch } from "store/types"
 import { connect, ConnectedProps } from "react-redux"
 import { Link } from "react-router-dom"
 import { Tooltip } from "@rmwc/tooltip"
@@ -47,7 +47,7 @@ const mapStateToProps = (state: AppState) => {
   }
 }
 
-const mapDispatchToProps = (dispatch: Dispatch) => {
+const mapDispatchToProps = (dispatch: AppThunkDispatch) => {
   return {
     actions: {
       addTab() {

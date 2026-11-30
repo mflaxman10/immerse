@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React, { FC, useState } from "react"
-import { Dispatch } from "redux"
+import type { AppThunkDispatch } from "store/types"
 import { connect, ConnectedProps } from "react-redux"
 import NotchedOutline from "@material/react-notched-outline"
 import FloatingLabel from "@material/react-floating-label"
@@ -78,7 +78,10 @@ const mapStateToProps = ({ charts }: AppState, { chartId }: OwnProps) => {
   }
 }
 
-const mapDispatchToProps = (dispatch: Dispatch, { chartId }: OwnProps) => ({
+const mapDispatchToProps = (
+  dispatch: AppThunkDispatch,
+  { chartId }: OwnProps
+) => ({
   actions: {
     toggleBinning(isBinned: boolean) {
       if (isBinned) {

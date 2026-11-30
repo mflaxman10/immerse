@@ -819,7 +819,6 @@ src/components/parameter-panel/index.tsx|TS2339|Property 'getParameterHide' does
 src/components/parameter-panel/index.tsx|TS2339|Property 'hideHiddenParameters' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
 src/components/parameter-panel/index.tsx|TS2339|Property 'paramSetId' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
 src/components/parameter-panel/index.tsx|TS2339|Property 'toggleHideHiddenParameters' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
-src/components/parameter-panel/index.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
 src/components/parameter-panel/index.tsx|TS2739|Type '{ children: Element[]; }' is missing the following properties from type 'Pick<ComponentProps, "type" | "color" | "size" | "label" | "value" | "defaultValue" | "name" | "start" | "key" | "min" | "max" | "width" | "height" | "step" | "shape" | ... 346 more ... | "onTransitionEndCapture">': onPointerEnterCapture, onPointerLeaveCapture
 src/components/parameter-selector-input/index.tsx|TS2322|Type '{ setParameterSelectorOpen: Dispatch<SetStateAction<boolean>>; parameterSelectorOpen: boolean; portalProps: PortalProps; updateValueWithParameter: (parameter: ParameterDefinition) => void; ... 7 more ...; emptyState: any; }' is not assignable to type 'IntrinsicAttributes & ParameterSelectorInputPopoverProps'.
 src/components/parameter-selector-input/index.tsx|TS2339|Property 'emptyState' does not exist on type 'ParameterSelectorInputProps'.
@@ -859,14 +858,6 @@ src/components/parameter-widget/ParameterWidgetInputNumeric.tsx|TS2322|Type 'str
 src/components/parameter-widget/ParameterWidgetInputNumeric.tsx|TS2339|Property 'resetValue' does not exist on type 'Props'.
 src/components/parameter-widget/ParameterWidgetInputNumeric.tsx|TS2769|No overload matches this call.
 src/components/parameter-widget/ParameterWidgetMenu.tsx|TS2739|Type '{ children: Element[]; }' is missing the following properties from type 'Pick<ComponentProps, "type" | "color" | "size" | "label" | "value" | "defaultValue" | "name" | "start" | "key" | "min" | "max" | "width" | "height" | "step" | "shape" | ... 346 more ... | "onTransitionEndCapture">': onPointerEnterCapture, onPointerLeaveCapture
-src/components/parameter-widget/index.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
-src/components/parameter-widget/index.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
-src/components/parameter-widget/index.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
-src/components/parameter-widget/index.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
-src/components/parameter-widget/index.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => any' is not assignable to parameter of type 'AnyAction'.
-src/components/parameter-widget/index.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => void' is not assignable to parameter of type 'AnyAction'.
-src/components/parameter-widget/index.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => void' is not assignable to parameter of type 'AnyAction'.
-src/components/parameter-widget/index.tsx|TS2345|Argument of type '(dispatch: any, getState: any, services: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
 src/components/parameter-widget/index.tsx|TS2554|Expected 2 arguments, but got 1.
 src/components/parameters/parameters-types.ts|TS2345|Argument of type 'ParameterType' is not assignable to parameter of type 'GlobalCustomSqlParameterTypes'.
 src/components/parameters/parameters-types.ts|TS2345|Argument of type 'ParameterType' is not assignable to parameter of type 'SharedCustomSqlParameterTypes | GlobalCustomSqlParameterTypes'.
@@ -1265,9 +1256,6 @@ src/components/tabs/Tab.tsx|TS2339|Property 'index' does not exist on type 'Drag
 src/components/tabs/Tab.tsx|TS2339|Property 'onMoveTab' does not exist on type 'Props'.
 src/components/tabs/Tab.tsx|TS2339|Property 'tabs' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
 src/components/tabs/Tab.tsx|TS2339|Property 'tabs' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
-src/components/tabs/Tab.tsx|TS2345|Argument of type '(dispatch: any) => void' is not assignable to parameter of type 'AnyAction'.
-src/components/tabs/Tab.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
-src/components/tabs/Tab.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
 src/components/tabs/Tab.tsx|TS2739|Type '{ children: Element; style: { left: number; }; }' is missing the following properties from type 'Pick<ComponentProps, "type" | "color" | "size" | "label" | "value" | "defaultValue" | "name" | "start" | "key" | "min" | "max" | "width" | "height" | "step" | "shape" | ... 346 more ... | "onTransitionEndCapture">': onPointerEnterCapture, onPointerLeaveCapture
 src/components/tabs/Tab.tsx|TS2741|Property 'offsetTop' is missing in type '{ children: Element; rootId: string; }' but required in type '{ children: ReactNode; rootId: string; offsetTop: number; }'.
 src/components/tabs/Tabs.tsx|TS2322|Type '{ className: string; icon: string; onClick: () => void; }' is not assignable to type 'IntrinsicAttributes & IIconButtonProps'.
@@ -1275,8 +1263,6 @@ src/components/tabs/Tabs.tsx|TS2322|Type '{ className: string; icon: string; }' 
 src/components/tabs/Tabs.tsx|TS2339|Property 'restrictViewing' does not exist on type '{ dashboardId: string; database: any; nextTabId: string; selectedTabId: any; tabs: any; dashboardPrivileges: { editDashboard: boolean; }; } & { actions: { addTab(): void; setDashboardTabOrder(orderedTabs: any): void; }; }'.
 src/components/tabs/Tabs.tsx|TS2339|Property 'selectedTabId' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
 src/components/tabs/Tabs.tsx|TS2339|Property 'tabs' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
-src/components/tabs/Tabs.tsx|TS2345|Argument of type '(dispatch: any) => void' is not assignable to parameter of type 'AnyAction'.
-src/components/tabs/Tabs.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
 src/components/tabs/Tabs.tsx|TS2345|Argument of type 'string[]' is not assignable to parameter of type 'string'.
 src/components/ui-config-panel/ColorPaletteSection/ColorPicker.tsx|TS2551|Property 'deleteColor' does not exist on type 'IColorPickerProps'. Did you mean 'canDeleteColor'?
 src/components/ui-config-panel/TextSection/TextElementControls.tsx|TS2345|Argument of type 'number | FontWeight' is not assignable to parameter of type 'never'.
@@ -1754,9 +1740,6 @@ src/vega/components/AggregateComponent/AggregateComponent.tsx|TS2745|This JSX ta
 src/vega/components/BaselineMenu/BaselineToggle.tsx|TS2786|'Switch' cannot be used as a JSX component.
 src/vega/components/BinningHeaderComponent/BinningHeaderComponent.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
 src/vega/components/BinningHeaderComponent/BinningHeaderComponent.tsx|TS2339|Property 'focus' does not exist on type 'object | (object & VegaComboData) | (object & VegaBoxPlotData)'.
-src/vega/components/BinningHeaderComponent/BinningHeaderComponent.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
-src/vega/components/BinningHeaderComponent/BinningHeaderComponent.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
-src/vega/components/BinningHeaderComponent/BinningHeaderComponent.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
 src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2322|Type '{ onClick: (e: any) => void; }' is not assignable to type 'IntrinsicAttributes'.
 src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2322|Type '{ onMouseDown: (e: any) => void; }' is not assignable to type 'IntrinsicAttributes'.
 src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2345|Argument of type 'any[]' is not assignable to parameter of type 'SetStateAction<[FormatOption]>'.
@@ -1801,15 +1784,8 @@ src/vega/components/SelectorSubComponent/AggregateSubComponent.tsx|TS2769|No ove
 src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2322|Type 'BaseDimensionScaleSettings' is not assignable to type 'BinnedNumericDimensionScaleSettings'.
 src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2339|Property 'numOfBins' does not exist on type 'BaseDimensionScaleSettings'.
 src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2339|Property 'numOfBins' does not exist on type 'BaseDimensionScaleSettings'.
-src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
-src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
 src/vega/components/SelectorSubComponent/TimeBinningSubComponent.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.
 src/vega/components/SelectorSubComponent/TimeBinningSubComponent.tsx|TS2339|Property 'focus' does not exist on type 'object | (object & VegaComboData) | (object & VegaBoxPlotData)'.
-src/vega/components/SelectorSubComponent/TimeBinningSubComponent.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
-src/vega/components/SelectorSubComponent/TimeBinningSubComponent.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
-src/vega/components/SelectorSubComponent/TimeBinningSubComponent.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
-src/vega/components/SelectorSubComponent/TimeBinningSubComponent.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
-src/vega/components/SelectorSubComponent/TimeBinningSubComponent.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => Promise<void>' is not assignable to parameter of type 'AnyAction'.
 src/vega/components/SelectorSubComponent/TimeBinningSubComponent.tsx|TS2769|No overload matches this call.
 src/vega/components/SortTopN/SortMeasureSelector.tsx|TS2339|Property 'column' does not exist on type 'ColumnExpression | ColumnAggregateExpression | CustomSqlExpression | TimeLagExpression | ... 7 more ... | (TimeLagExpression & { ...; })'.
 src/vega/components/SortTopN/index.tsx|TS2339|Property 'dataSelections' does not exist on type 'VegaChart'.

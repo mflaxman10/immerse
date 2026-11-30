@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React, { FC, useState, useRef, useEffect } from "react"
-import { Dispatch } from "redux"
+import type { AppThunkDispatch } from "store/types"
 import { connect, ConnectedProps } from "react-redux"
 import cx from "classnames"
 import { useDrag, useDrop } from "react-dnd"
@@ -39,7 +39,7 @@ const mapStateToProps = (state: AppState, { tabId }: OwnProps) => ({
 })
 
 const mapDispatchToProps = (
-  dispatch: Dispatch,
+  dispatch: AppThunkDispatch,
   { tabId, dashboardId }: OwnProps
 ) => {
   return {

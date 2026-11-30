@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React, { useState } from "react"
-import { Dispatch } from "redux"
+import type { AppThunkDispatch } from "store/types"
 import { connect } from "react-redux"
 import { SecondaryButton } from "widgets/button/Button"
 import { Menu, MenuSurfaceAnchor } from "@rmwc/menu"
@@ -58,7 +58,7 @@ const mapStateToProps = (state) => {
   }
 }
 
-const mapDispatchToProps = (dispatch: Dispatch) => ({
+const mapDispatchToProps = (dispatch: AppThunkDispatch) => ({
   actions: {
     openParameterManager: (parameter: ParameterData) => {
       dispatch({

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React, { FC } from "react"
-import { Dispatch } from "redux"
+import type { AppThunkDispatch } from "store/types"
 import { connect, ConnectedProps } from "react-redux"
 import cx from "classnames"
 
@@ -80,7 +80,10 @@ const mapStateToProps = ({ charts }: AppState, { chartId }: OwnProps) => {
   }
 }
 
-const mapDispatchToProps = (dispatch: Dispatch, { chartId }: OwnProps) => ({
+const mapDispatchToProps = (
+  dispatch: AppThunkDispatch,
+  { chartId }: OwnProps
+) => ({
   actions: {
     updateNumberOfBins(numOfBins: number) {
       dispatch(setNumberOfBins(chartId, numOfBins))
