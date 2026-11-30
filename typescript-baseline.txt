@@ -215,9 +215,6 @@ src/components/chart-axis-overlay/index.tsx|TS2339|Property 'layout' does not ex
 src/components/chart-axis-overlay/index.tsx|TS2339|Property 'markDashboardUnsaved' does not exist on type 'Props'.
 src/components/chart-axis-overlay/index.tsx|TS2339|Property 'updateY2AxisLabel' does not exist on type 'Props'.
 src/components/chart-axis-overlay/index.tsx|TS2339|Property 'y2AxisLabel' does not exist on type 'Props'.
-src/components/chart-axis-overlay/index.tsx|TS2741|Property 'getPopoverPosition' is missing in type '{ layout: any; popoverOrientation: PopoverOrientation.RIGHT; scrollingElements: HTMLElement[]; }' but required in type 'PortalProps'.
-src/components/chart-axis-overlay/index.tsx|TS2741|Property 'getPopoverPosition' is missing in type '{ layout: any; popoverOrientation: PopoverOrientation.RIGHT; scrollingElements: HTMLElement[]; }' but required in type 'PortalProps'.
-src/components/chart-axis-overlay/index.tsx|TS2741|Property 'getPopoverPosition' is missing in type '{ layout: any; scrollingElements: HTMLElement[]; }' but required in type 'PortalProps'.
 src/components/chart-legend/floating-chart-legend.tsx|TS2322|Type '{ dataSources: any; palette: any; chartType: any; dataSourcesValues: {}; }' is not assignable to type 'SourceListProps'.
 src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'binningResolution' does not exist on type 'Readonly<{}>'.
 src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'chartType' does not exist on type 'Readonly<{}>'.
@@ -650,51 +647,6 @@ src/components/new-filters/filter-component/filter-component-options.ts|TS2554|E
 src/components/new-filters/filter-component/filter-component-options.ts|TS2554|Expected 2 arguments, but got 1.
 src/components/new-filters/filter-component/filter-component-options.ts|TS2554|Expected 2 arguments, but got 1.
 src/components/new-filters/filter-component/filter-component-options.ts|TS2554|Expected 4 arguments, but got 3.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2322|Type 'Function' is not assignable to type 'MouseEventHandler<HTMLSpanElement>'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2322|Type 'Function' is not assignable to type 'MouseEventHandler<HTMLSpanElement>'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2322|Type 'Function' is not assignable to type 'MouseEventHandler<HTMLSpanElement>'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2322|Type 'boolean' is not assignable to type 'string'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'cohortDimension' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'cohortDimension' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'enabled' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'filter' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'filter' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'filter' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'filter' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'filter' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'filter' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'filter' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'filter' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'filter' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'filter' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'focus' does not exist on type 'never'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'isRelative' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'label' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2554|Expected 0 arguments, but got 1.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2554|Expected 0 arguments, but got 2.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2554|Expected 1 arguments, but got 0.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2554|Expected 1 arguments, but got 0.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2554|Expected 2-3 arguments, but got 1.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2741|Property 'getPopoverPosition' is missing in type '{ scrollingElements: HTMLElement[]; }' but required in type 'PortalProps'.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2769|No overload matches this call.
-src/components/new-filters/filter-component/simple-filter.tsx|TS2769|No overload matches this call.
 src/components/new-filters/filter-component/simple-filter.tsx|TS2786|'Checkbox' cannot be used as a JSX component.
 src/components/new-filters/filter-sets/filter-sets-list.tsx|TS2322|Type 'Element' is not assignable to type 'undefined'.
 src/components/new-filters/filter-sets/filter-sets-list.tsx|TS2322|Type 'Element' is not assignable to type 'undefined'.
@@ -779,14 +731,7 @@ src/components/parameter-selector-input/parameter-selector-input-field.tsx|TS232
 src/components/parameter-selector-input/parameter-selector-input-popover.tsx|TS2339|Property 'emptyState' does not exist on type 'ParameterSelectorInputPopoverProps'.
 src/components/parameter-selector-input/parameter-selector-input-popover.tsx|TS2339|Property 'filterParameters' does not exist on type 'ParameterSelectorInputPopoverProps'.
 src/components/parameter-selector-input/parameter-selector-input-popover.tsx|TS2339|Property 'showCreateNewParameter' does not exist on type 'ParameterSelectorInputPopoverProps'.
-src/components/parameter-selector-input/parameter-selector-input-popover.tsx|TS2345|Argument of type 'void | { transform: string; }' is not assignable to parameter of type 'SetStateAction<PopoverStyle>'.
 src/components/parameter-selector-input/parameter-selector-input-popover.tsx|TS2741|Property 'offsetTop' is missing in type '{ children: Element; rootId: string; }' but required in type '{ children: ReactNode; rootId: string; offsetTop: number; }'.
-src/components/parameter-selector-input/utils.tsx|TS2339|Property 'bottom' does not exist on type '{ transform: string; }'.
-src/components/parameter-selector-input/utils.tsx|TS2339|Property 'left' does not exist on type '{ transform: string; }'.
-src/components/parameter-selector-input/utils.tsx|TS2339|Property 'left' does not exist on type '{ transform: string; }'.
-src/components/parameter-selector-input/utils.tsx|TS2339|Property 'top' does not exist on type '{ transform: string; }'.
-src/components/parameter-selector-input/utils.tsx|TS2339|Property 'top' does not exist on type '{ transform: string; }'.
-src/components/parameter-selector-input/utils.tsx|TS2339|Property 'top' does not exist on type '{ transform: string; }'.
 src/components/parameter-widget/ParameterWidget.tsx|TS2322|Type '{ menuOptions: any; menuOpen: boolean; closeMenu: () => void; showMenu: boolean; toggleMenu: () => void; }' is not assignable to type 'Props'.
 src/components/parameter-widget/ParameterWidget.tsx|TS2339|Property 'col' does not exist on type 'String'.
 src/components/parameter-widget/ParameterWidget.tsx|TS2339|Property 'column' does not exist on type 'ParameterDefinition'.
@@ -1692,7 +1637,6 @@ src/vega/components/TimeDimBinning/TimeExtract.tsx|TS2745|This JSX tag's 'childr
 src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2322|Type '"bottom" | AxisOrientation' is not assignable to type 'AxisOrientation'.
 src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2339|Property 'layout' does not exist on type 'Props'.
 src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2339|Property 'markDashboardUnsaved' does not exist on type 'Props'.
-src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2741|Property 'getPopoverPosition' is missing in type '{ layout: any; popoverOrientation: PopoverOrientation.LEFT | PopoverOrientation.RIGHT; scrollingElements: HTMLElement[]; }' but required in type 'PortalProps'.
 src/vega/components/TopN/BaseDimOrMeasureTopN.tsx|TS2345|Argument of type 'FC<Props>' is not assignable to parameter of type 'JSXElementConstructor<Matching<{ data: TransformedTopNData[]; options: any; selector: ColumnExpression | CustomSqlExpression | (CountExpression & { ...; }) | (ColumnAggregateExpression & { ...; }) | (TimeLagExpression & { ...; }); ... 5 more ...; customRange: any; } & { ...; }, StateProps & OwnProps>>'.
 src/vega/components/TopN/TopN.tsx|TS2322|Type 'VegaCustomizableTopNOptions | { allOthers: { disabled: false; }; }' is not assignable to type 'VegaCustomizableTopNOptions'.
 src/vega/components/TopN/TopN.tsx|TS2339|Property 'column' does not exist on type 'CountExpression | ColumnExpression | ColumnAggregateExpression | TimeLagExpression | ... 7 more ... | (TimeLagExpression & { ...; })'.

@@ -22,10 +22,11 @@ export enum PopoverOrientation {
 
 export type PortalProps = {
   scrollingElements: HTMLElement[]
-  getPopoverPosition: (
+  getPopoverPosition?: (
     currentInputRef: HTMLElement | null,
-    isParameterSelectorOpen: boolean
-  ) => void
+    isParameterSelectorOpen: boolean,
+    orientation?: PopoverOrientation
+  ) => PopoverStyle | undefined
   popoverOrientation?: PopoverOrientation
   layout?: Layout
 }

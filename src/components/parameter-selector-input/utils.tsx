@@ -3,7 +3,8 @@
 
 import {
   SELECTOR_HEIGHT,
-  PopoverOrientation
+  PopoverOrientation,
+  PopoverStyle
 } from "components/parameter-selector-input/constants"
 import { AxisOrientation } from "vega/charts/types"
 
@@ -34,7 +35,8 @@ export const getDefaultPopoverPosition = (
   const { top, left } = currentInputRef.getBoundingClientRect() || {}
   const { offsetWidth, offsetHeight } = currentInputRef || {}
 
-  const popoverPosition = {
+  const popoverPosition: PopoverStyle = {
+    left: 0,
     transform: "translate(-50%)"
   }
 

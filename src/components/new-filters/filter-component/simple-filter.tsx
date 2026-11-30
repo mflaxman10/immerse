@@ -36,34 +36,51 @@ import {
   notEqual as NOT_EQUAL_OPERATOR
 } from "./filter-component-options"
 import { FILTER_TYPE_SQL } from "vega/constants/filter-type-constants"
+import { FilterMetadata } from "vega/constants/filter-metadata-types"
 
 import "./simple-filter.scss"
 
+type FilterOperatorInfo = {
+  name: string
+  label?: string
+  isRelative?: boolean
+}
+
+type AutosuggestQuery = {
+  dataSource: string
+  column: string
+  searchTerm?: string
+  excludeFilter: string
+}
+
 type SimpleFilterProps = {
   isFilterIncomplete: boolean
-  filterMetaData: object
+  filterMetaData: FilterMetadata
   filterDisplayName: string
-  filterOperatorInfo: object
+  filterOperatorInfo: FilterOperatorInfo
   filterType: string
-  textInputValue: string
-  textInputStartValue: string
-  textInputEndValue: string
+  textInputValue: string | null
+  textInputStartValue: string | null
+  textInputEndValue: string | null
   shouldShowAutosuggest: boolean
-  autosuggestResults: any[]
-  getAutosuggestResults: Function
-  clearAutosuggestResults: Function
-  toggleFilter: Function
-  updateFilter: Function
-  updateCohort: Function
-  submitFilter: Function
-  submitMultiSelectFilter: Function
-  openTimePicker: Function
-  closeTimePicker: Function
+  autosuggestResults: { col: string }[]
+  getAutosuggestResults: (query: AutosuggestQuery) => void
+  clearAutosuggestResults: (dataSource: string, column: string) => void
+  toggleFilter: () => void
+  updateFilter: (
+    fieldName: string,
+    value: string,
+    shouldSubmit?: boolean
+  ) => void
+  updateCohort: (option: string) => void
+  submitFilter: () => void
+  submitMultiSelectFilter: (values: (string | null)[]) => void
+  openTimePicker: () => void
   dataSource: string
   column: string
   minValue: number
   maxValue: number
-  getMinMax: Function
+  getMinMax: (dataSource: string, column: string) => void
 }
 
 const SimpleFilter: FC<SimpleFilterProps> = ({
@@ -93,7 +110,7 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
 }) => {
   const [autosuggestDropdownOpen, setAutosuggestDropdownOpen] = useState(false)
   const [isInputFocused, setIsInputFocused] = useState(false)
-  const inputRef = useRef()
+  const inputRef = useRef<HTMLInputElement | null>(null)
 
   useEffect(() => {
     if (
@@ -131,7 +148,7 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
     transformFromSlider: (dateTimeValue) => moment.utc(dateTimeValue).format()
   }
 
-  const showAutosuggest = (value) => {
+  const showAutosuggest = (value?: string | false) => {
     if (shouldShowAutosuggest) {
       if (
         // We just show true/false for Boolean filters so no need to query
@@ -140,7 +157,7 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
         getAutosuggestResults({
           dataSource,
           column,
-          value,
+          searchTerm: typeof value === "string" ? value : undefined,
           excludeFilter: filterMetaData.name
         })
       }
@@ -166,7 +183,7 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
       }}
       onKeyUp={(e) => {
         if (e.key === "Enter") {
-          e.currentTarget.blur(filterOperatorArg, e.currentTarget.value)
+          e.currentTarget.blur()
         }
       }}
       onClick={(e) => {
@@ -260,7 +277,7 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
               },
               onKeyUp: (e) => {
                 if (e.key === "Enter") {
-                  e.currentTarget.blur(FILTER_VALUE, e.currentTarget.value)
+                  e.currentTarget.blur()
                 }
               },
               onClick: (e) => {
@@ -284,7 +301,7 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
   }
 
   const renderSlider = ({ transformForSlider, transformFromSlider }) => {
-    let trackDisplayValue = "normal"
+    let trackDisplayValue: "normal" | "inverted" | false = "normal"
     if (
       filterOperatorInfo.name === GREATER_THAN_OPERATOR.name ||
       filterOperatorInfo.name === GREATER_THAN_OR_EQUAL_OPERATOR.name
@@ -436,7 +453,7 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
         ({filterMetaData.cohortDimension.cohortName})
       </span>
       <Tooltip
-        content={process(buildOmnifilterSql(filterMetaData), {
+        content={process(buildOmnifilterSql(filterMetaData, dataSource), {
           useDisplayName: true
         })}
         enterDelay={500}
@@ -580,7 +597,7 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
         </span>
       ) : null}
 
-      {renderFilterControls(filterOperatorInfo)}
+      {renderFilterControls()}
     </div>
   )
 }

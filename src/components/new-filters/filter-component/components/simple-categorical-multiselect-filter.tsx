@@ -29,7 +29,7 @@ type CategoricalMultiSelectProps = {
   getColumnValues: Function
   initialSelections: string[]
   submitMultiSelectFilter: Function
-  excludeFilter: string[]
+  excludeFilter: string
 }
 
 const CategoricalMultiSelect: FC<CategoricalMultiSelectProps> = ({
