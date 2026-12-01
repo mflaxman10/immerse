@@ -650,11 +650,11 @@ export type OmniColorScheme =
  * (`store.userConfigurableUI`). See the `user-configurable-ui` reducer for more
  * info
  * */
-export function getColors(key: OmniColorScheme): Record<string, any> {
+export function getColors(key: OmniColorScheme | string): Record<string, any> {
   const colorObj =
-    typeof colorMap[key] === "function"
-      ? (colorMap[key] as Function)()
-      : colorMap[key]
+    typeof (colorMap as Record<string, any>)[key] === "function"
+      ? ((colorMap as Record<string, any>)[key] as Function)()
+      : (colorMap as Record<string, any>)[key]
 
   switch (getFeatureFlag(COLOR_BLIND)) {
     case "protanopia":

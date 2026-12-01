@@ -40,6 +40,7 @@ export interface ColorDefinition {
     name: string
     val: string[]
     type: PaletteType
+    key?: string
   }
 }
 export interface MultiSource {

@@ -578,7 +578,7 @@ export const shouldInvertTopNLegendOrder = (
  * Comparison function for sorting top N values
  */
 export const topNLegendSort = (invertSort: boolean) => {
-  return function sort(a: { order: number }, b: { order: number }) {
+  return function sort(a: { order?: number }, b: { order?: number }) {
     return invertSort ? b.order - a.order : a.order - b.order
   }
 }

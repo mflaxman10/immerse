@@ -22,7 +22,9 @@ import MeasureDomainOverlay, {
   MeasureDomain
 } from "vega/components/MeasureDomainOverlay/MeasureDomainOverlay"
 import TitleOverlay from "vega/components/TitleOverlay/TitleOverlay"
-import LayersLegend from "vega/components/LayersLegend"
+import LayersLegend, {
+  LayersLegendSourceItem
+} from "vega/components/LayersLegend"
 import ContinuousLegend from "vega/components/ContinuousLegend/ContinuousLegend"
 import { BaselineMenu } from "vega/components/BaselineMenu"
 import Annotations from "components/annotations"
@@ -185,7 +187,7 @@ interface Props {
   showLayersLegend?: boolean
 
   /** Data for the layers legend */
-  layersLegendData?: object[]
+  layersLegendData?: LayersLegendSourceItem[]
 
   /** Whether or not to show the binning header */
   showBinningHeader?: boolean

@@ -9,6 +9,8 @@ import { VegaCustomizableTopNOptions } from "vega/charts/types"
 import {
   CUSTOM_SQL_SELECTOR_TYPE,
   Column,
+  ColumnExpression,
+  CustomSqlExpression,
   Expression
 } from "vega/constants/data-selection-types"
 
@@ -65,14 +67,16 @@ type StateProps = {
   // Color palettes to use for TopN Colors
   colors: SimpleColorPalette
 
-  invertOrder: boolean
+  customRange: string[]
 
-  disabled: boolean
+  invertOrder?: boolean
+
+  disabled?: boolean
   canLock: boolean
   hasSettings: boolean
 
   actions: {
-    lock(
+    lock?(
       chartId: string,
       layerId: string,
       propertyName: string,
@@ -97,13 +101,13 @@ type StateProps = {
       layerId: string,
       propertyName: string
     ): void
-    unlock(
+    unlock?(
       chartId: string,
       layerId: string,
       propertyName: string,
       key: string
     ): void
-    updateN(
+    updateN?(
       chartId: string,
       layerId: string,
       propertyName: string,
@@ -118,12 +122,12 @@ type StateProps = {
       isAllOther?: boolean,
       isMeasure?: boolean
     ): void
-    showAllOthersInLegend(
+    showAllOthersInLegend?(
       chartId: string,
       layerId: string,
       enabled: boolean
     ): void
-    allowNullKeys(chartId: string, layerId: string, enabled: boolean): void
+    allowNullKeys?(chartId: string, layerId: string, enabled: boolean): void
     openCategorySelectionModal(
       dataSource: string,
       column: string,
@@ -143,7 +147,7 @@ const TopNComponent: FC<Props> = ({
   data,
   selector,
   propertyName,
-  options = { allOthers: { disabled: false } },
+  options = { allOthers: { disabled: false } } as VegaCustomizableTopNOptions,
   colors,
   invertOrder,
   customRange,
@@ -163,8 +167,8 @@ const TopNComponent: FC<Props> = ({
   }
   const getSelectorValue = () => {
     return selector.type === CUSTOM_SQL_SELECTOR_TYPE
-      ? selector.sql
-      : selector.column?.value
+      ? (selector as CustomSqlExpression).sql
+      : (selector as ColumnExpression).column?.value
   }
 
   const clickManualSelection = () => {
@@ -172,7 +176,7 @@ const TopNComponent: FC<Props> = ({
       .filter((d) => d.locked)
       .map((d) => d.originalKey)
     actions.openCategorySelectionModal(
-      selector.table,
+      (selector as CustomSqlExpression).table,
       getSelectorValue(),
       {
         type: OnApplyActionTypes.APPLY_TO_TOP_N,

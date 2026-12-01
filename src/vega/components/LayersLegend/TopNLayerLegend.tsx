@@ -3,7 +3,11 @@
 
 import React, { FC } from "react"
 import { ThunkDispatch } from "redux-thunk"
-import { AppState, VegaComboChart } from "vega/charts/types"
+import {
+  AppState,
+  VegaComboChart,
+  VegaCustomizableTopNAllOther
+} from "vega/charts/types"
 import { AnyAction, bindActionCreators } from "redux"
 import {
   topnLock,
@@ -28,13 +32,8 @@ type OwnProps = {
   invertOrder: boolean
   propertyName: "topNoptions" | "measureTopNOptions"
   options: any[]
-  allOthers: any[]
+  allOthers: VegaCustomizableTopNAllOther
   disabled: boolean
-  showAllOthersInLegend?: boolean
-  hasPaletteMapping: boolean
-  hasColorMeasure: boolean
-  colorPalette: string[]
-  customRange: string[]
 }
 
 const mapStateToProps = (

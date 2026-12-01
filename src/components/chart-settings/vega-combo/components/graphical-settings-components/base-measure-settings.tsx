@@ -34,7 +34,9 @@ import FoldySection from "../widgets/foldy-section"
 import { useJoinFromParameter } from "components/join-manager/use-join-from-parameter"
 import { PaletteMappingSelector } from "components/shared-settings/palette-mapping/palette-mapping-selector"
 import { useSharedSettingsEnabled } from "hooks/useSharedSettingsEnabled"
-import { BaseDimOrMeasureTopN } from "vega/components/TopN/BaseDimOrMeasureTopN"
+import { BaseDimOrMeasureTopN as _BaseDimOrMeasureTopN } from "vega/components/TopN/BaseDimOrMeasureTopN"
+
+const BaseDimOrMeasureTopN = _BaseDimOrMeasureTopN as any
 import { CategoricalColorPicker } from "vega/components/CategoricalColorPicker/CategoricalColorPicker"
 import { DEFAULT_CATEGORICAL_PALETTE } from "constants/colors"
 import { CHART_TYPES } from "constants/chart-types"

@@ -6,11 +6,13 @@ import { ScaleType } from "constants/scale-types"
 type SolidColorPalette = {
   type: "solid"
   name: string
+  key?: string
 }
 
 type OrdinalColorPalette = {
   type: "ordinal"
   name: string
+  key?: string
 }
 
 export type CategoricalColorPalette = SolidColorPalette | OrdinalColorPalette
@@ -18,6 +20,7 @@ export type CategoricalColorPalette = SolidColorPalette | OrdinalColorPalette
 export type QuantitativeColorPalette = {
   type: "quantitative"
   name: string
+  key?: string
 }
 
 export type ColorPalette = CategoricalColorPalette | QuantitativeColorPalette

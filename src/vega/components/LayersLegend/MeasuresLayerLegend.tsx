@@ -11,6 +11,7 @@ import {
 } from "vega/constants/data-selection-types"
 
 import { getMeasureLabel } from "vega/utils/data-selection"
+import { AppState } from "vega/charts/types"
 import { process } from "utils/ImmerseSQLPlusPlus/parser"
 import { useSelector } from "react-redux"
 
@@ -25,7 +26,7 @@ type OwnProps = {
 
 const MeasuresLayerLegend: FC<OwnProps> = ({ measures, dataUi, chartId }) => {
   const timeLagSettings = useSelector(
-    ({ charts }) => charts[chartId].timeLagSettings
+    ({ charts }: AppState) => charts[chartId].timeLagSettings
   )
 
   return (

@@ -1,7 +1,6 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { Filter } from "vega/constants/filter-types"
 import {
   ChartFilterMetadata,
   FilterAndCohort
@@ -38,7 +37,7 @@ import { TransformedTopNData } from "./top-n-utils"
 //             MICROSECOND, NANOSECOND, DOW, ISODOW, DOY, EPOCH, QUARTERDAY,
 //             WEEK, DATEEPOCH]
 
-type DateTruncTimeUnit =
+export type DateTruncTimeUnit =
   | "nanosecond"
   | "microsecond"
   | "millisecond"
@@ -219,11 +218,13 @@ export type VegaCustomizableTopNOptions = VegaTopNOptions & {
 type SolidColorPalette = {
   type: "solid"
   name: string
+  key?: string
 }
 
 type OrdinalColorPalette = {
   type: "ordinal"
   name: string
+  key?: string
 }
 
 export type CategoricalColorPalette = SolidColorPalette | OrdinalColorPalette
@@ -231,6 +232,7 @@ export type CategoricalColorPalette = SolidColorPalette | OrdinalColorPalette
 export type QuantitativeColorPalette = {
   type: "quantitative"
   name: string
+  key?: string
 }
 
 export type ColorPalette = CategoricalColorPalette | QuantitativeColorPalette

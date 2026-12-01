@@ -126,7 +126,6 @@ src/components/chart-settings/vega-combo/components/data-formatting-components/p
 src/components/chart-settings/vega-combo/components/data-formatting-components/pdf-cdf.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
 src/components/chart-settings/vega-combo/components/data-formatting-settings.tsx|TS2322|Type '{ children: Element; label: string; }' is not assignable to type 'IntrinsicAttributes & Props'.
 src/components/chart-settings/vega-combo/components/data-formatting-settings.tsx|TS2322|Type '{ children: Element; label: string; }' is not assignable to type 'IntrinsicAttributes & Props'.
-src/components/chart-settings/vega-combo/components/graphical-settings-components/base-measure-settings.tsx|TS2322|Type '{ chartId: string; layerId: string; propertyName: string; }' is not assignable to type 'IntrinsicAttributes & ((Omit<Matching<{ data: TransformedTopNData[]; options: any; selector: ColumnExpression | CustomSqlExpression | (CountExpression & { ...; }) | (ColumnAggregateExpression & { ...; }) | (TimeLagExpression & { ...; }); ... 5 more ...; customRange: any; } & { ...; }, StateProps & OwnProps>, "select...'.
 src/components/chart-settings/vega-combo/components/graphical-settings-components/base-measure-settings.tsx|TS2322|Type '{ children: Element[]; label: string; secondaryLabel: string; icon: Element; }' is not assignable to type 'IntrinsicAttributes & Props'.
 src/components/chart-settings/vega-combo/components/widgets/foldy-section.tsx|TS2339|Property 'children' does not exist on type 'Props'.
 src/components/crosslink-panel/EditCrossLink.tsx|TS2339|Property 'joinDataSources' does not exist on type 'DefaultRootState'.
@@ -461,7 +460,6 @@ src/reducers/charts/charts-reducer.ts|TS2554|Expected 1 arguments, but got 0.
 src/reducers/charts/charts-reducer.ts|TS2554|Expected 2 arguments, but got 1.
 src/reducers/charts/charts-reducer.ts|TS2769|No overload matches this call.
 src/reducers/charts/charts-reducer.ts|TS2769|No overload matches this call.
-src/reducers/charts/helpers/color-helpers.ts|TS2322|Type '{ key: any; type: "solid"; name: string; val: any; } | { key: any; type: "ordinal"; name: string; val: any; } | { key: any; type: "quantitative"; name: string; val: any; }' is not assignable to type '{ name: string; val: string[]; type: PaletteType; }'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'data' does not exist on type 'ChartState'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'dimensions' does not exist on type 'ComboDataSelection[]'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'measures' does not exist on type 'ComboDataSelection[]'.
@@ -518,17 +516,11 @@ src/vega/charts/box-plot-chart/helpers/transformData.ts|TS2322|Type 'unknown' is
 src/vega/charts/box-plot-chart/helpers/transformData.ts|TS2339|Property 'disabled' does not exist on type '{}'.
 src/vega/charts/box-plot-chart/types.ts|TS2304|Cannot find name 'SerializedAnnotationKey'.
 src/vega/charts/box-plot-chart/types.ts|TS2304|Cannot find name 'SimpleOperator'.
-src/vega/charts/color-utils.ts|TS2339|Property 'key' does not exist on type 'ColorPalette'.
 src/vega/charts/deckgl/deckgl-chart-component.tsx|TS2353|Object literal may only specify known properties, and 'strategy' does not exist in type 'TerrainLayerProps<any>'.
 src/vega/charts/deckgl/deckgl-chart.ts|TS2339|Property 'deckglViewState' does not exist on type 'ChartState'.
 src/vega/charts/deckgl/deckgl-chart.ts|TS2339|Property 'height' does not exist on type 'ChartState'.
 src/vega/charts/deckgl/deckgl-chart.ts|TS2339|Property 'width' does not exist on type 'ChartState'.
 src/vega/charts/raster/utils.ts|TS2683|'this' implicitly has type 'any' because it does not have a type annotation.
-src/vega/charts/top-n-utils.ts|TS2339|Property 'key' does not exist on type 'ColorPalette'.
-src/vega/charts/top-n-utils.ts|TS2339|Property 'key' does not exist on type '{ name: string; val: string[]; type: PaletteType; }'.
-src/vega/charts/top-n-utils.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'OmniColorScheme'.
-src/vega/charts/top-n-utils.ts|TS2353|Object literal may only specify known properties, and 'key' does not exist in type 'OrdinalColorPalette'.
-src/vega/charts/vega-chart-component.tsx|TS2322|Type 'object[]' is not assignable to type '({ type: "MEASURE" | "TOPN"; legendCollapsed: boolean; name: string; layerId: string; propertyName: string; isColorMeasureSelected: boolean; topNoptions: any[]; allOthers: any[]; measures: { size: ComboSizeMeasureExpression[]; color: MeasureExpression; }; } & object)[]'.
 src/vega/charts/vega-chart-component.tsx|TS2339|Property 'scaleType' does not exist on type 'Props'.
 src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2322|Type '{ onClick: (e: any) => void; }' is not assignable to type 'IntrinsicAttributes'.
 src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2322|Type '{ onMouseDown: (e: any) => void; }' is not assignable to type 'IntrinsicAttributes'.
@@ -537,19 +529,10 @@ src/vega/components/ChartFormatting/VegaChartFormatting.tsx|TS2322|Type 'DateOpt
 src/vega/components/ChartFormatting/VegaChartFormatting.tsx|TS2322|Type '{ label: string; example: string; hint: string; value: string; }[]' is not assignable to type '[FormatOption]'.
 src/vega/components/ChartFormatting/VegaChartFormatting.tsx|TS2322|Type '{ label: string; example: string; hint: string; value: string; }[]' is not assignable to type '[FormatOption]'.
 src/vega/components/ChartTooltip/ChartTooltip.tsx|TS2322|Type 'TooltipTable | { dimension: string; measures: TooltipMeasure[]; }' is not assignable to type '{ dimension: string; measures: TooltipMeasure[]; } & TooltipTable'.
-src/vega/components/ColorSelectors/ColorSchemePopupSwatchGroup.tsx|TS2339|Property 'key' does not exist on type 'ColorPalette | { type: undefined; name: undefined; }'.
 src/vega/components/ContinuousColorPicker/ContinuousColorPickerPopup.tsx|TS2322|Type '(schemeName: QuantitativeColorPalette) => void' is not assignable to type '(scheme: ColorPalette) => void'.
 src/vega/components/ContourIntervalPanel/index.tsx|TS2339|Property 'children' does not exist on type 'Props'.
 src/vega/components/ContourIntervalPanel/index.tsx|TS2345|Argument of type 'string' is not assignable to parameter of type 'number'.
 src/vega/components/ContourIntervalPanel/index.tsx|TS2741|Property 'onColorChange' is missing in type '{ selectedColor: string; onColorBlur: (c: string) => null; colorPalette: any; validateColor: (hex: string) => boolean; }' but required in type 'OwnProps'.
-src/vega/components/LayersLegend/MeasuresLayerLegend.tsx|TS2339|Property 'charts' does not exist on type 'DefaultRootState'.
-src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2339|Property 'color' does not exist on type 'any[]'.
-src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2339|Property 'disabled' does not exist on type 'any[]'.
-src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2339|Property 'isAllOther' does not exist on type 'any[]'.
-src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2339|Property 'isAllOther' does not exist on type 'any[]'.
-src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2339|Property 'key' does not exist on type 'ColorPalette'.
-src/vega/components/LayersLegend/TopNLayerLegend.tsx|TS2551|Property 'key' does not exist on type 'any[]'. Did you mean 'keys'?
-src/vega/components/LayersLegend/index.tsx|TS2322|Type 'string' is not assignable to type '"measureTopNOptions" | "topNoptions"'.
 src/vega/components/NumericalDimBinning/NumericalDimBinning.tsx|TS2322|Type '{ disabled: boolean; checked: false; onChange: () => void; inputprops: { "aria-label": string; }; }' is not assignable to type 'IntrinsicAttributes & ISwitchProps'.
 src/vega/components/NumericalDimBinning/NumericalDimBinning.tsx|TS2322|Type '{ disabled: boolean; checked: true; onChange: () => void; inputprops: { "aria-label": string; }; }' is not assignable to type 'IntrinsicAttributes & ISwitchProps'.
 src/vega/components/NumericalSlider/NumericalSlider.tsx|TS2322|Type 'DebouncedFunc<(v: number) => void>' is not assignable to type 'undefined'.
@@ -561,7 +544,6 @@ src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2322
 src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2339|Property 'numOfBins' does not exist on type 'BaseDimensionScaleSettings'.
 src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2339|Property 'numOfBins' does not exist on type 'BaseDimensionScaleSettings'.
 src/vega/components/SelectorSubComponent/TimeBinningSubComponent.tsx|TS2769|No overload matches this call.
-src/vega/components/SortTopN/SortMeasureSelector.tsx|TS2339|Property 'column' does not exist on type 'ColumnExpression | ColumnAggregateExpression | CustomSqlExpression | TimeLagExpression | ... 7 more ... | (TimeLagExpression & { ...; })'.
 src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS18033|Type 'string' is not assignable to type 'number' as required for computed enum member values.
 src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS18033|Type 'string' is not assignable to type 'number' as required for computed enum member values.
 src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS18033|Type 'string' is not assignable to type 'number' as required for computed enum member values.
@@ -584,12 +566,6 @@ src/vega/components/TimeComparison/TimeComparison.tsx|TS2740|Type '{ millisecond
 src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2322|Type '"bottom" | AxisOrientation' is not assignable to type 'AxisOrientation'.
 src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2339|Property 'layout' does not exist on type 'Props'.
 src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2339|Property 'markDashboardUnsaved' does not exist on type 'Props'.
-src/vega/components/TopN/BaseDimOrMeasureTopN.tsx|TS2345|Argument of type 'FC<Props>' is not assignable to parameter of type 'JSXElementConstructor<Matching<{ data: TransformedTopNData[]; options: any; selector: ColumnExpression | CustomSqlExpression | (CountExpression & { ...; }) | (ColumnAggregateExpression & { ...; }) | (TimeLagExpression & { ...; }); ... 5 more ...; customRange: any; } & { ...; }, StateProps & OwnProps>>'.
-src/vega/components/TopN/TopN.tsx|TS2322|Type 'VegaCustomizableTopNOptions | { allOthers: { disabled: false; }; }' is not assignable to type 'VegaCustomizableTopNOptions'.
-src/vega/components/TopN/TopN.tsx|TS2339|Property 'column' does not exist on type 'CountExpression | ColumnExpression | ColumnAggregateExpression | TimeLagExpression | ... 7 more ... | (TimeLagExpression & { ...; })'.
-src/vega/components/TopN/TopN.tsx|TS2339|Property 'customRange' does not exist on type 'Props'.
-src/vega/components/TopN/TopN.tsx|TS2339|Property 'table' does not exist on type 'Expression'.
-src/vega/components/TopN/TopN.tsx|TS2345|Argument of type '(a: { order: number; }, b: { order: number; }) => number' is not assignable to parameter of type '(a: Record<string, any>, b: Record<string, any>) => number'.
 src/vega/components/VegaSelector/VegaSelector.tsx|TS2339|Property 'globalCustom' does not exist on type 'Option'.
 src/vega/components/VegaSelector/VegaSelector.tsx|TS2339|Property 'isCustom' does not exist on type 'Option'.
 src/vega/components/VegaSelector/VegaSelector.tsx|TS2339|Property 'sharedCustom' does not exist on type 'Option'.
@@ -607,24 +583,9 @@ src/vega/data-selection/dimension-selector.tsx|TS2353|Object literal may only sp
 src/vega/data-selection/dimension-selector.tsx|TS2353|Object literal may only specify known properties, and 'isCustom' does not exist in type 'Column'.
 src/vega/data-selection/measure-selector.tsx|TS2339|Property 'globalCustom' does not exist on type 'MeasureOption'.
 src/vega/data-selection/measure-selector.tsx|TS2339|Property 'sharedCustom' does not exist on type 'MeasureOption'.
-src/vega/reducers/mark-settings-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
-src/vega/reducers/mark-settings-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
-src/vega/reducers/mark-settings-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
-src/vega/reducers/mark-settings-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
-src/vega/reducers/mark-settings-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
-src/vega/reducers/mark-settings-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
-src/vega/reducers/mark-settings-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
 src/vega/reducers/time-lag-settings-reducer.ts|TS2339|Property 'measures' does not exist on type 'unknown'.
 src/vega/reducers/time-lag-settings-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
 src/vega/reducers/time-lag-settings-reducer.ts|TS2698|Spread types may only be created from object types.
-src/vega/utils/binning.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'Base'.
-src/vega/utils/binning.ts|TS2358|The left-hand side of an 'instanceof' expression must be of type 'any', an object type or a type parameter.
-src/vega/utils/binning.ts|TS2358|The left-hand side of an 'instanceof' expression must be of type 'any', an object type or a type parameter.
-src/vega/utils/binning.ts|TS2358|The left-hand side of an 'instanceof' expression must be of type 'any', an object type or a type parameter.
-src/vega/utils/binning.ts|TS2358|The left-hand side of an 'instanceof' expression must be of type 'any', an object type or a type parameter.
-src/vega/utils/binning.ts|TS2367|This comparison appears to be unintentional because the types '"microsecond"' and '"millisecond"' have no overlap.
-src/vega/utils/binning.ts|TS2367|This comparison appears to be unintentional because the types '"minute"' and '"hour"' have no overlap.
-src/vega/utils/binning.ts|TS2459|Module '"vega/charts/types"' declares 'DateTruncTimeUnit' locally, but it is not exported.
 src/vega/utils/data.ts|TS2339|Property 'filters' does not exist on type 'Filter'.
 src/vega/utils/data.ts|TS2339|Property 'filters' does not exist on type 'Filter'.
 src/vega/utils/data.ts|TS2339|Property 'filters' does not exist on type 'Filter'.

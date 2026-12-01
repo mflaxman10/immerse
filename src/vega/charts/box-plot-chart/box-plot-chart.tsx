@@ -6,6 +6,7 @@ import ChartTooltip from "vega/components/ChartTooltip/ChartTooltip"
 import { BoxPlotTooltip } from "vega/components/ChartTooltip/BoxPlotTooltip"
 
 import Vega from "vega/components/Vega/Vega"
+import { LayersLegendSourceItem } from "vega/components/LayersLegend"
 import VegaLink from "vega/components/Vega/VegaLink"
 import { getPopoverOrientationFromAxis } from "components/parameter-selector-input/utils"
 import MeasureDomainOverlay, {
@@ -165,7 +166,7 @@ interface Props {
   showLayersLegend?: boolean
 
   /** Data for the layers legend */
-  layersLegendData?: object[]
+  layersLegendData?: LayersLegendSourceItem[]
 
   /** Whether or not to show the binning header */
   showBinningHeader?: boolean

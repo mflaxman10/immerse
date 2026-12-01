@@ -180,4 +180,4 @@ const mapDispatchToProps = (dispatch) => ({
 export const BaseDimOrMeasureTopN = connect(
   mapStateToProps,
   mapDispatchToProps
-)(TopNComponent)
+)(TopNComponent as any)

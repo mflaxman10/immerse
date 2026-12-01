@@ -67,8 +67,8 @@ export const getMaxTimeBins = (numGroups: number): number =>
 export const getAutoBinUnit = (
   { min, max }: ComputedMinMax,
   maxBins = MAX_NUM_OF_TIME_BINS
-): BinnedTimeUnit => {
-  if (min instanceof Date || max instanceof Date) {
+): DateTruncTimeUnit => {
+  if ((min as any) instanceof Date || (max as any) instanceof Date) {
     throw new Error("Unexpected date")
   }
 
@@ -83,7 +83,7 @@ export const getAutoBinUnit = (
       (t) => timeRange / (t.numSeconds * 1000) < maxBins
     )
 
-    return interval ? (interval.value as BinnedTimeUnit) : "century"
+    return interval ? (interval.value as DateTruncTimeUnit) : "century"
   }
 }
 
@@ -111,7 +111,10 @@ export const getTimeBinOptionsInRange = (
     return [{ value: "auto", label: "Auto" }]
   }
 
-  if (minmax.min instanceof Date || minmax.max instanceof Date) {
+  if (
+    (minmax.min as any) instanceof Date ||
+    (minmax.max as any) instanceof Date
+  ) {
     throw new Error("Unexpected date")
   }
 
@@ -130,7 +133,7 @@ export const getAppropriateTimeFormat = (
   min: number,
   max: number
 ): string => {
-  const requiredParts = [
+  const requiredParts: string[] = [
     "microsecond",
     "millisecond",
     "second",
@@ -163,7 +166,7 @@ export const getAppropriateTimeFormat = (
   const diff = moment.duration(maxMoment.diff(minMoment))
   while (
     requiredParts.length > 1 &&
-    diff.get(requiredParts[requiredParts.length - 1]) === 0
+    diff.get(requiredParts[requiredParts.length - 1] as any) === 0
   ) {
     requiredParts.pop()
   }
@@ -172,7 +175,7 @@ export const getAppropriateTimeFormat = (
   if (requiredParts[0] === "microsecond") {
     format = `.%f${format}`
     requiredParts.shift()
-    if (requiredParts[0] === "millisecond") {
+    if ((requiredParts[0] as string) === "millisecond") {
       requiredParts.shift()
     }
   }
@@ -187,7 +190,7 @@ export const getAppropriateTimeFormat = (
   if (requiredParts[0] === "minute") {
     format = `%H:%M${format}`
     requiredParts.shift()
-    if (requiredParts[0] === "hour") {
+    if ((requiredParts[0] as string) === "hour") {
       requiredParts.shift()
     }
   }

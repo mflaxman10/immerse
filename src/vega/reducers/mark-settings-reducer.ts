@@ -3,6 +3,7 @@
 
 import * as markSettingsConstants from "vega/constants/mark-settings-action-types"
 import { getLayerIndex } from "vega/utils/data-selection"
+import { ComboDataSelection } from "vega/constants/data-selection-types"
 
 // TODO: abstract the top level chart reducer portion out
 export default {
@@ -10,7 +11,9 @@ export default {
     state,
     { chartId, layerId, measureIndex, markType }
   ) {
-    const dataSelections = Array.from(state[chartId].dataSelections)
+    const dataSelections = Array.from(
+      state[chartId].dataSelections
+    ) as ComboDataSelection[]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
       return state
@@ -45,7 +48,9 @@ export default {
     state,
     { chartId, layerId, measureIndex, lineStyle }
   ) {
-    const dataSelections = Array.from(state[chartId].dataSelections)
+    const dataSelections = Array.from(
+      state[chartId].dataSelections
+    ) as ComboDataSelection[]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
       return state
@@ -80,7 +85,9 @@ export default {
     state,
     { chartId, layerId, measureIndex, axis }
   ) {
-    const dataSelections = Array.from(state[chartId].dataSelections)
+    const dataSelections = Array.from(
+      state[chartId].dataSelections
+    ) as ComboDataSelection[]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
       return state
@@ -117,7 +124,9 @@ export default {
     state,
     { chartId, layerId, measureIndex, hideLine }
   ) {
-    const dataSelections = Array.from(state[chartId].dataSelections)
+    const dataSelections = Array.from(
+      state[chartId].dataSelections
+    ) as ComboDataSelection[]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
       return state
@@ -156,7 +165,9 @@ export default {
     state,
     { chartId, layerId, measureIndex, lineThickness }
   ) {
-    const dataSelections = Array.from(state[chartId].dataSelections)
+    const dataSelections = Array.from(
+      state[chartId].dataSelections
+    ) as ComboDataSelection[]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
       return state
@@ -191,7 +202,9 @@ export default {
     state,
     { chartId, layerId, measureIndex, lineShadow }
   ) {
-    const dataSelections = Array.from(state[chartId].dataSelections)
+    const dataSelections = Array.from(
+      state[chartId].dataSelections
+    ) as ComboDataSelection[]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
       return state
@@ -226,7 +239,9 @@ export default {
     state,
     { chartId, layerId, measureIndex, markColor }
   ) {
-    const dataSelections = Array.from(state[chartId].dataSelections)
+    const dataSelections = Array.from(
+      state[chartId].dataSelections
+    ) as ComboDataSelection[]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
       return state

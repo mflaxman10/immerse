@@ -8,6 +8,7 @@ import VegaSelector from "vega/components/VegaSelector/VegaSelector"
 
 import {
   COUNT_OPTION,
+  ColumnExpression,
   MeasureOption,
   MeasureExpression,
   Aggregate
@@ -34,7 +35,7 @@ const SortMeasureSelector: FC<Props> = ({
   const selectedOption = selectedMeasure
     ? selectedMeasure.type === "count"
       ? COUNT_OPTION
-      : selectedMeasure.column
+      : (selectedMeasure as ColumnExpression).column
     : undefined
 
   return (

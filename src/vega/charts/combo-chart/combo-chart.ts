@@ -112,6 +112,7 @@ import {
   BinnedNumericDimensionScaleSettings,
   BinnedTimeUnit,
   ComputedMinMax,
+  DateTruncTimeUnit,
   GetChartBodySizeAndPosition,
   TimeLagSettings,
   VegaComboChart,
@@ -2594,7 +2595,7 @@ export const mapStateToProps = () => {
         } else if (binSettings.dimensionType === "binned_time") {
           if (!dimensionFormat) {
             dimensionFormat = getAppropriateTimeFormat(
-              binnedTimeUnit,
+              binnedTimeUnit as DateTruncTimeUnit,
               continuousDimensionDomain.min,
               continuousDimensionDomain.max
             )

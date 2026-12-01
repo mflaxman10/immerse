@@ -6,7 +6,7 @@ import { connect, ConnectedProps } from "react-redux"
 import cx from "classnames"
 import { bindActionCreators, AnyAction } from "redux"
 import { ThunkDispatch } from "redux-thunk"
-import { AppState } from "vega/charts/types"
+import { AppState, VegaCustomizableTopNAllOther } from "vega/charts/types"
 
 import { toggleLegendCollapsed } from "vega/actions/legend-action-creators"
 
@@ -28,26 +28,28 @@ import { getDisplayOrParameterName } from "utils/get-display-or-parameter-name"
 
 const { HIDE_VEGA_COMBO_CHART_LEGEND_HEADER } = available_feature_flags
 
+export type LayersLegendSourceItem = {
+  type: "TOPN" | "MEASURE"
+  legendCollapsed: boolean
+  name: string
+  layerId: string
+  propertyName: "topNoptions" | "measureTopNOptions"
+  isColorMeasureSelected: boolean
+  topNoptions: any[]
+  allOthers?: VegaCustomizableTopNAllOther
+  measures?: {
+    size: ComboSizeMeasureExpression[]
+    color: MeasureExpression | null
+  }
+}
+
 type OwnProps = {
   chartId: string
 
-  layersLegendData: ({
-    type: "TOPN" | "MEASURE"
-    legendCollapsed: boolean
-    name: string
-    layerId: string
-    propertyName: string
-    isColorMeasureSelected: boolean
-    topNoptions: any[]
-    allOthers: any[]
-    measures: {
-      size: ComboSizeMeasureExpression[]
-      color: MeasureExpression | null
-    }
-  } & object)[]
+  layersLegendData: LayersLegendSourceItem[]
 
   /** Reverse sort topN legend items */
-  invertTopnOrder: boolean
+  invertTopnLegend: boolean
 
   /** When the legend is pinned, the chart width shrinks to accomodate the
    * legend. If not pinned, the legend floats on top of the chart */
@@ -82,7 +84,7 @@ const LayersLegend: FC<Props> = ({
   pinned,
   onPin,
   style = {},
-  invertTopnOrder,
+  invertTopnLegend,
   actions
 }) => {
   return (
@@ -143,7 +145,7 @@ const LayersLegend: FC<Props> = ({
                   <TopNLayerLegend
                     chartId={chartId}
                     layerId={source.layerId}
-                    invertOrder={invertTopnOrder}
+                    invertOrder={invertTopnLegend}
                     propertyName={source.propertyName}
                     options={source.topNoptions}
                     allOthers={source.allOthers}
