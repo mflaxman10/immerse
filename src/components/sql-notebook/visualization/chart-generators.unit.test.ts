@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { compile } from "vega-lite"
+import { ChartTypeState } from "../types"
 import {
   histogram,
   barChart,
@@ -15,7 +16,7 @@ import {
 
 describe("histogram function", () => {
   it("generates valid Vega-Lite spec", () => {
-    const state = {
+    const state: ChartTypeState = {
       x: {
         type: "quantitative",
         field: "G",
@@ -35,7 +36,7 @@ describe("histogram function", () => {
 describe("barChart generator function", () => {
   describe("generates valid Vega-Lite spec with", () => {
     test("one string and one numeric field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "tmid",
           type: "nominal",
@@ -69,7 +70,7 @@ describe("barChart generator function", () => {
     })
 
     test("two string and one numeric field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "tmid",
           type: "nominal",
@@ -113,7 +114,7 @@ describe("barChart generator function", () => {
     })
 
     test("one string, one date and one numeric field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "tmid",
           type: "nominal",
@@ -155,7 +156,7 @@ describe("barChart generator function", () => {
     })
 
     test("two date and one numeric field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "EXPR$0",
           type: "temporal",
@@ -197,7 +198,7 @@ describe("barChart generator function", () => {
     })
 
     test("two numeric fields", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "g",
           type: "quantitative",
@@ -241,7 +242,7 @@ describe("barChart generator function", () => {
 
 describe("layeredBarChart generator function", () => {
   it("generates valid Vega-Lite spec", () => {
-    const state = {
+    const state: ChartTypeState = {
       x: {
         field: "tmid",
         type: "nominal",
@@ -310,7 +311,7 @@ describe("layeredBarChart generator function", () => {
 describe("lineChart generator function", () => {
   describe("generates valid Vega-Lite spec with", () => {
     test("one date, one numeric and one string field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "EXPR$0",
           type: "temporal",
@@ -352,7 +353,7 @@ describe("lineChart generator function", () => {
     })
 
     test("two date and one numeric field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "EXPR$0",
           type: "temporal",
@@ -396,7 +397,7 @@ describe("lineChart generator function", () => {
     })
 
     test("one date and one numeric field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "EXPR$0",
           type: "temporal",
@@ -433,7 +434,7 @@ describe("lineChart generator function", () => {
 
 describe("layeredLineChart generator function", () => {
   it("generates valid Vega-Lite spec", () => {
-    const state = {
+    const state: ChartTypeState = {
       x: {
         field: "EXPR$0",
         type: "temporal"
@@ -493,7 +494,7 @@ describe("layeredLineChart generator function", () => {
 describe("scatterplot generator function", () => {
   describe("generates valid Vega-Lite spec with", () => {
     test("one date, one numeric and one string field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "_day",
           type: "temporal",
@@ -542,7 +543,7 @@ describe("scatterplot generator function", () => {
     })
 
     test("one date, one numeric and two string fields", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "_day",
           type: "temporal",
@@ -592,7 +593,7 @@ describe("scatterplot generator function", () => {
     })
 
     test("two date and one numeric field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "_day",
           type: "temporal",
@@ -641,7 +642,7 @@ describe("scatterplot generator function", () => {
     })
 
     test("three date and one numeric field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "_day",
           type: "temporal",
@@ -693,7 +694,7 @@ describe("scatterplot generator function", () => {
     })
 
     test("two date and one string field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "_day",
           type: "temporal",
@@ -742,7 +743,7 @@ describe("scatterplot generator function", () => {
     })
 
     test("three date and one string field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "_day",
           type: "temporal",
@@ -792,7 +793,7 @@ describe("scatterplot generator function", () => {
     })
 
     test("two numeric and one string field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "_postg",
           type: "quantitative",
@@ -841,7 +842,7 @@ describe("scatterplot generator function", () => {
     })
 
     test("three numeric and one string field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "_postg",
           type: "quantitative",
@@ -891,7 +892,7 @@ describe("scatterplot generator function", () => {
     })
 
     test("three numeric fields", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "g",
           type: "quantitative",
@@ -940,7 +941,7 @@ describe("scatterplot generator function", () => {
     })
 
     test("four numeric fields", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "g",
           type: "quantitative",
@@ -994,7 +995,7 @@ describe("scatterplot generator function", () => {
 describe("heatmap generator function", () => {
   describe("generates valid Vega-Lite spec with", () => {
     test("two date and one numeric field", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "_day",
           type: "temporal",
@@ -1036,7 +1037,7 @@ describe("heatmap generator function", () => {
     })
 
     test("three numeric fields", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "g",
           type: "quantitative",
@@ -1078,7 +1079,7 @@ describe("heatmap generator function", () => {
     })
 
     test("one date and two numeric fields", () => {
-      const state = {
+      const state: ChartTypeState = {
         x: {
           field: "EXPR$0",
           type: "temporal",
@@ -1124,7 +1125,7 @@ describe("heatmap generator function", () => {
 describe("vegaChoropleth generator function", () => {
   describe("generates valid Vega-Lite spec with", () => {
     test("one join string field and one numeric field", () => {
-      const state = {
+      const state: ChartTypeState = {
         color: {
           field: "population",
           type: "quantitative",
@@ -1166,7 +1167,7 @@ describe("vegaChoropleth generator function", () => {
     })
 
     test("one join numeric field and one string field", () => {
-      const state = {
+      const state: ChartTypeState = {
         color: {
           field: "EXPR$1",
           type: "nominal",
@@ -1208,7 +1209,7 @@ describe("vegaChoropleth generator function", () => {
     })
 
     test("one join string field and one non-join string field", () => {
-      const state = {
+      const state: ChartTypeState = {
         color: {
           field: "sub_region",
           type: "nominal",
@@ -1250,7 +1251,7 @@ describe("vegaChoropleth generator function", () => {
     })
 
     test("one join string field and one date field", () => {
-      const state = {
+      const state: ChartTypeState = {
         color: {
           field: "EXPR$1",
           type: "temporal",
@@ -1292,7 +1293,7 @@ describe("vegaChoropleth generator function", () => {
     })
 
     test("one join numeric field and one date field", () => {
-      const state = {
+      const state: ChartTypeState = {
         color: {
           field: "EXPR$1",
           type: "temporal",
@@ -1334,7 +1335,7 @@ describe("vegaChoropleth generator function", () => {
     })
 
     test("one join numeric field and one non-join numeric field", () => {
-      const state = {
+      const state: ChartTypeState = {
         color: {
           field: "med_age",
           type: "quantitative",

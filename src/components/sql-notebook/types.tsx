@@ -123,7 +123,7 @@ export type ChartDef = {
 
 export type ChartField = {
   field: string
-  type: VegaTypeMap
+  type: VegaTypeMap | `${VegaTypeMap}`
   required?: boolean
   active?: boolean
   binning?: boolean
@@ -176,10 +176,10 @@ export enum VegaTypeMap {
   NON_LOCATION_NUMBER = "non-location-number"
 }
 
-export const VALID_NUMBER_TYPES = [
-  VegaTypeMap.NUMBER,
-  VegaTypeMap.NON_LOCATION_NUMBER
-]
+export const VALID_NUMBER_TYPES: readonly (
+  | VegaTypeMap
+  | `${VegaTypeMap}`
+)[] = [VegaTypeMap.NUMBER, VegaTypeMap.NON_LOCATION_NUMBER]
 
 export enum ChartFieldAssignment {
   X = "x",
