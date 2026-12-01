@@ -103,7 +103,8 @@ import {
   CUSTOM_SQL_SELECTOR_TYPE,
   DimensionExpression,
   MarkSettings,
-  TIME_LAG_EXPRESSION_TYPE
+  TIME_LAG_EXPRESSION_TYPE,
+  VegaMarkTypes
 } from "vega/constants/data-selection-types"
 import {
   AxisOrientation,
@@ -117,6 +118,7 @@ import {
   VegaComboData,
   VegaComboLayerBeatData,
   VegaComboQuerySpec,
+  VegaCustomizableTopNItem,
   VegaCustomizableTopNOptions
 } from "vega/charts/types"
 import {
@@ -137,7 +139,7 @@ import {
   getFiltersAppliedToChart
 } from "vega/constants/filter-metadata-types"
 import { CrossLink } from "constants/crosslink-types"
-import { TooltipData } from "vega/components/ChartTooltip/ChartTooltip"
+import { TooltipMeasure } from "vega/components/ChartTooltip/ChartTooltip"
 import {
   AnnotationKey,
   CalcDefaultSettingsFunc,
@@ -241,8 +243,9 @@ export type TransformedDatum = {
   measureColor?: number
   categoricalColor?: string
   categoricalMeasureValue?: string | number
-  annotationKey: SerializedAnnotationKey
+  annotationKey?: SerializedAnnotationKey
   sortableVal?: number
+  measure0?: number
 }
 
 type Datum = TransformedDatum & {
@@ -263,7 +266,7 @@ type DataByAxisAndVisualization = {
   secondary?: DataByVisualization
 }
 
-type MeasureSettings = {
+export type MeasureSettings = {
   dataSelectionIndex: number
   measureIndex: number
   key: string
@@ -546,7 +549,7 @@ export function transformData(
         : `measure${i}_${keySuffix}`
       const measureSettings = measureSettingsLookup[measureKey]
 
-      const colorMeasureSettings =
+      const colorMeasureSettings: Partial<VegaCustomizableTopNItem> =
         measureTopNOptions[dataSelectionIndex]?.dynamicValues?.find(
           (dv) => dv.key === d.measureColor
         ) ?? {}
@@ -1138,14 +1141,17 @@ export function getColorMeasureMinMax(
 }
 
 export function fillTooltipData(
-  tooltipData: Record<string, TooltipData>,
+  tooltipData: Record<
+    string,
+    { key: string; dimension: string; measures: TooltipMeasure[] }
+  >,
   data: DataByVisualization,
   measureSettingsLookup: Record<string, MeasureSettings>,
   measureExtents?: number[],
   rawMeasureFormat?: string | null,
   measureFormat?: string | null,
   colorMeasureScale?: (m: number) => string,
-  dataSelections: ComboDataSelection[]
+  dataSelections?: ComboDataSelection[]
 ) {
   const customFormatters = Object.values(CUSTOM_FORMATTER_TYPE)
   // For compatibility with old charts, if there is no set format, display the
@@ -2593,7 +2599,7 @@ export const mapStateToProps = () => {
               continuousDimensionDomain.max
             )
           }
-          dimensionFormatter = vega
+          dimensionFormatter = (vega as any)
             .timeFormatLocale()
             .utcFormat(dimensionFormat)
         } else {
@@ -2765,7 +2771,7 @@ export const mapStateToProps = () => {
           if (dataSelection.dimensions.color) {
             if (layerTopNData) {
               const measure = dataSelection.measures.size[0] || {
-                markSettings: {}
+                markSettings: {} as MarkSettings
               }
               return layerTopNData.map((d) => ({
                 ...d,
@@ -2774,7 +2780,7 @@ export const mapStateToProps = () => {
                 label: "originalKey" in d ? String(d.originalKey) : "Others",
                 applyColorMeasure,
                 axis: measure.markSettings.axis || "primary",
-                visualizeAs: measure.markSettings.markType || "bar",
+                visualizeAs: measure.markSettings.markType || VegaMarkTypes.BAR,
                 hideLine: Boolean(measure.markSettings.hideLine),
                 lineStyle: measure.markSettings.lineStyle || "solid",
                 lineThickness:
@@ -2793,7 +2799,7 @@ export const mapStateToProps = () => {
               color: measure.markSettings.markColor,
               applyColorMeasure,
               axis: measure.markSettings.axis || "primary",
-              visualizeAs: measure.markSettings.markType || "bar",
+              visualizeAs: measure.markSettings.markType || VegaMarkTypes.BAR,
               hideLine: Boolean(measure.markSettings.hideLine),
               lineStyle: measure.markSettings.lineStyle || "solid",
               lineThickness:
@@ -2899,19 +2905,16 @@ export const mapStateToProps = () => {
     dataSelectionsSelector,
     idSelector,
     (_, dataSelections, chartId) => {
-      return dataSelections.reduce(
-        (acc: { [key: string]: Array<object> }, ds) => {
-          const dataSource = ds.table?.name
-          const layerId = ds.layerId
-          const tables = getTablesForDataSource(dataSource)
-          acc[layerId] = getJoinFilters({
-            tables,
-            chartId
-          })
-          return acc
-        },
-        {}
-      )
+      return dataSelections.reduce((acc: { [key: string]: string[] }, ds) => {
+        const dataSource = ds.table?.name
+        const layerId = ds.layerId
+        const tables = getTablesForDataSource(dataSource)
+        acc[layerId] = getJoinFilters({
+          tables,
+          chartId
+        })
+        return acc
+      }, {})
     }
   )
 
@@ -3559,7 +3562,7 @@ export const mapStateToProps = () => {
           .scale("sequential-linear")()
           .domain(colorMeasureDomain)
           .interpolator(
-            vega.interpolateColors(
+            (vega as any).interpolateColors(
               invertColorMeasure
                 ? colorMeasureRange.reverse()
                 : colorMeasureRange
@@ -3759,7 +3762,7 @@ export const mapStateToProps = () => {
     omnifiltersSelector,
     crossfilterNameSelector,
     (filters, name): ChartFilterMetadata | undefined =>
-      filters.find((f) => f.name === name),
+      filters.find((f) => f.name === name) as ChartFilterMetadata | undefined,
     { equal: isEqual }
   )
 
@@ -3839,12 +3842,12 @@ export const mapStateToProps = () => {
       lastParameterValuesInUse = parameterValuesInUse
       lastCrossfilterTokenFilters = crossfilterTokenFilters
 
-      const querySpec = {
+      const querySpec = ({
         type: "vega-combo" as const,
         dataKey: isRangeChart ? ("range" as const) : ("focus" as const),
         groupByDimension: topNQuerySpecs,
         table: tableQuerySpecs
-      } as unknown as VegaComboQuerySpec
+      } as unknown) as VegaComboQuerySpec
       debouncedFetchData(dashboardId, tabId, id, querySpec, isEditingChart)
       return querySpec
     }
@@ -4191,9 +4194,10 @@ export const mapStateToProps = () => {
 
               useDebouncedSetSignalValues = true
 
+              const values = evt.values as [number, number]
               if (
-                dimensionDomainExtents[0] >= evt.values[0] &&
-                dimensionDomainExtents[1] <= evt.values[1]
+                dimensionDomainExtents[0] >= values[0] &&
+                dimensionDomainExtents[1] <= values[1]
               ) {
                 store.dispatch(clearFilterByName(crossfilterNames.range))
               } else {
@@ -4202,7 +4206,7 @@ export const mapStateToProps = () => {
                     id,
                     crossfilterNames.range,
                     dataSelections,
-                    evt.values
+                    values
                   )
 
                   // Zooming should re-enable any disabled filter
@@ -4210,7 +4214,11 @@ export const mapStateToProps = () => {
                     toggleFilterByName(crossfilterNames.range, true)
                   )
 
-                  overwriteManualMinMax(id, evt.values, binSettings)
+                  overwriteManualMinMax(
+                    id,
+                    values,
+                    binSettings as BinnedNumericDimensionScaleSettings
+                  )
                 })
               }
             },
@@ -4250,28 +4258,28 @@ export const mapStateToProps = () => {
           }
 
           if (continuousDimension) {
+            const values = evt.values as [number, number]
             if (
               (continuousDimensionDomain &&
-                continuousDimensionDomain[0] >= evt.values[0] &&
-                continuousDimensionDomain[1] <= evt.values[1]) ||
-              evt.values[0] >= evt.values[1]
+                continuousDimensionDomain[0] >= values[0] &&
+                continuousDimensionDomain[1] <= values[1]) ||
+              values[0] >= values[1]
             ) {
               store.dispatch(clearFilterByName(crossfilterName))
             } else {
               batch(() => {
                 // for continuous dimensions, we create a range filter
-                buildRangeFilters(
-                  id,
-                  crossfilterName,
-                  dataSelections,
-                  evt.values
-                )
+                buildRangeFilters(id, crossfilterName, dataSelections, values)
 
                 // changing the filter should enable it
                 store.dispatch(toggleFilterByName(crossfilterName, true))
 
                 if (isRangeChart) {
-                  overwriteManualMinMax(id, evt.values, binSettings)
+                  overwriteManualMinMax(
+                    id,
+                    values,
+                    binSettings as BinnedNumericDimensionScaleSettings
+                  )
                 }
               })
             }
@@ -4554,7 +4562,9 @@ export const mapStateToProps = () => {
             const dimensions = { ...annotation.dimensions }
             sourceToDims[annotation.dataSource].forEach((dim) => {
               if (dim in dimensions) {
-                const val = toEpochIfDate(dimensions[dim])
+                const val = toEpochIfDate(
+                  dimensions[dim] as string | number | Date
+                )
                 if (val > domain.max) {
                   // we only check the domain max here because scale() will
                   // return null if it's below the min

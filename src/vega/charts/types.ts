@@ -128,6 +128,9 @@ export type BinnedTimeDimensionScaleSettings = {
 export type ExtractTimeDimensionScaleSettings = {
   dimensionType: "extract_time"
   timeUnit: ExtractTimeUnit
+  format?: string | null
+  manualMin?: string | number | null
+  manualMax?: string | number | null
 }
 
 export type BinnedNumericDimensionScaleSettings = {
@@ -141,6 +144,8 @@ export type BinnedNumericDimensionScaleSettings = {
 export type UnbinnedDimensionScaleSettings = {
   dimensionType: "unbinned"
   format: string
+  manualMin?: string | number | null
+  manualMax?: string | number | null
 }
 
 export type BaseDimensionScaleSettings =
@@ -582,8 +587,8 @@ export type VegaComboChartQuerySpec = {
   appliedFilters: FilterAndCohort[]
   sortColumn: SortColumn
   binSettings: BaseDimensionScaleSettings | null
-  timeLagSettings: TimeLagSettings | null
-  rangeFilter: ChartFilterMetadata | undefined
+  timeLagSettings?: TimeLagSettings | null
+  rangeFilter?: ChartFilterMetadata | undefined
   joinFilters: string[]
 }
 export type VegaBoxPlotChartQuerySpec = {
@@ -592,7 +597,7 @@ export type VegaBoxPlotChartQuerySpec = {
   table: string
   baseDimensions: DimensionExpression[]
   // Version 2 will have group by
-  // groupByDimension: DimensionExpression | null
+  groupByDimension?: DimensionExpression | null
   // TODO: will we have size measures? seems to be just color
   sizeMeasures: ComboSizeMeasureExpression[]
   colorMeasure: MeasureExpression | null

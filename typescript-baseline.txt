@@ -284,7 +284,6 @@ src/components/chart-settings/number-formatting.tsx|TS2554|Expected 0 arguments,
 src/components/chart-settings/number-formatting.tsx|TS2740|Type 'Dictionary<Measure>' is missing the following properties from type 'any[]': length, pop, push, concat, and 35 more.
 src/components/chart-settings/number-formatting.tsx|TS2769|No overload matches this call.
 src/components/chart-settings/number-formatting.tsx|TS2769|No overload matches this call.
-src/components/chart-settings/vega-combo/components/data-formatting-components/formatting-settings.tsx|TS2339|Property 'format' does not exist on type 'BaseDimensionScaleSettings'.
 src/components/chart-settings/vega-combo/components/data-formatting-components/pdf-cdf.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
 src/components/chart-settings/vega-combo/components/data-formatting-components/pdf-cdf.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
 src/components/chart-settings/vega-combo/components/data-formatting-settings.tsx|TS2322|Type '{ children: Element; label: string; }' is not assignable to type 'IntrinsicAttributes & Props'.
@@ -698,7 +697,10 @@ src/selectors/data-sources.ts|TS2339|Property 'dataSource' does not exist on typ
 src/services/ImmerseCrossFilter/build-filter-string.ts|TS2339|Property 'table' does not exist on type 'Filter'.
 src/services/colors.ts|TS2322|Type '{}' is not assignable to type '{ red: string[]; lime: string[]; purple: string[]; orange: string[]; green: string[]; pink: string[]; silver: string[]; yellow: string[]; purpleCool: string[]; greenPastel: string[]; blue: string[]; } & { red: string[]; pink: string[]; ... 7 more ...; brown: string[]; } & ... 5 more ... & { ...; }'.
 src/services/create-filter-service.ts|TS2307|Cannot find module '@heavyai/data-layer' or its corresponding type declarations.
-src/utils/auto-formatter.ts|TS2305|Module '"import-shims/heavyai-d3-combo-chart"' has no exported member 'autoFormatter'.
+src/services/vega.ts|TS2322|Type '(v: number, k: string) => any' is not assignable to type '(d: any) => string'.
+src/services/vega.ts|TS2554|Expected 2 arguments, but got 1.
+src/services/vega.ts|TS2554|Expected 2 arguments, but got 1.
+src/services/vega.ts|TS2554|Expected 2 arguments, but got 1.
 src/utils/formatter-helper.ts|TS2367|This comparison appears to be unintentional because the types 'DataTypes' and 'string' have no overlap.
 src/utils/formatter-helper.ts|TS2367|This comparison appears to be unintentional because the types 'DataTypes' and 'string' have no overlap.
 src/utils/formatter-helper.ts|TS2367|This comparison appears to be unintentional because the types 'DataTypes' and 'string' have no overlap.
@@ -757,8 +759,6 @@ src/vega/actions/vega-data-thunks.ts|TS2339|Property 'dataKey' does not exist on
 src/vega/actions/vega-data-thunks.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaQuerySpec'.
 src/vega/actions/vega-data-thunks.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaQuerySpec'.
 src/vega/actions/vega-data-thunks.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'manualMax' does not exist on type 'BaseDimensionScaleSettings'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'manualMin' does not exist on type 'BaseDimensionScaleSettings'.
 src/vega/actions/vega-data-thunks.ts|TS2339|Property 'rangeFilter' does not exist on type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec'.
 src/vega/actions/vega-data-thunks.ts|TS2339|Property 'reduce' does not exist on type 'string | VegaComboChartQuerySpec[] | VegaBoxPlotChartQuerySpec[]'.
 src/vega/actions/vega-data-thunks.ts|TS2339|Property 'some' does not exist on type 'string | VegaComboChartQuerySpec[] | VegaBoxPlotChartQuerySpec[]'.
@@ -782,75 +782,9 @@ src/vega/charts/box-plot-chart/helpers/spec/buildSpec.ts|TS2322|Type '{ name: st
 src/vega/charts/box-plot-chart/helpers/spec/marks.ts|TS2322|Type '{ type: string; from: { data: string; }; encode: { enter: { shape: { value: string; }; fill: { test: string; field: string; }; fillOpacity: ({ test: string; value: number; } | { value: number; test?: undefined; })[]; size: { ...; }; }; update: { ...; }; }; }' is not assignable to type 'Mark'.
 src/vega/charts/box-plot-chart/helpers/transformData.ts|TS2322|Type 'unknown' is not assignable to type 'object'.
 src/vega/charts/box-plot-chart/helpers/transformData.ts|TS2339|Property 'disabled' does not exist on type '{}'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaBoxPlotChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2345|Argument of type 'VegaBoxPlotChartQuerySpec' is not assignable to parameter of type 'VegaComboChartQuerySpec'.
-src/vega/charts/box-plot-chart/query-building.ts|TS2488|Type 'number[] | { min: number | Date; max: number | Date; }' must have a '[Symbol.iterator]()' method that returns an iterator.
-src/vega/charts/box-plot-chart/query-building.ts|TS2552|Cannot find name 'getBinnedDimExpression'. Did you mean 'binnedExpression'?
-src/vega/charts/box-plot-chart/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
-src/vega/charts/box-plot-chart/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
-src/vega/charts/box-plot-chart/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
-src/vega/charts/box-plot-chart/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
-src/vega/charts/box-plot-chart/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
 src/vega/charts/box-plot-chart/types.ts|TS2304|Cannot find name 'SerializedAnnotationKey'.
 src/vega/charts/box-plot-chart/types.ts|TS2304|Cannot find name 'SimpleOperator'.
 src/vega/charts/color-utils.ts|TS2339|Property 'key' does not exist on type 'ColorPalette'.
-src/vega/charts/combo-chart/column-spec.ts|TS2322|Type '{ [k: string]: any; }' is not assignable to type 'T'.
-src/vega/charts/combo-chart/column-spec.ts|TS2322|Type '{ orient: string; labelAlign: string; labelAngle: number; labelBaseline: string; scale: string; gridScale?: string; format?: string | TimeFormatSpecifier | SignalRef; ... 71 more ...; zindex?: number; }' is not assignable to type 'Axis'.
-src/vega/charts/combo-chart/column-spec.ts|TS2339|Property 'forEach' does not exist on type 'SignalRef | { field: Field; } | { scale: Field; value: string | number | boolean; } | { scale: Field; field: Field; } | { scale: Field; band: number | boolean; } | ... 15 more ... | ({ ...; } & StringValueRef)[]'.
-src/vega/charts/combo-chart/column-spec.ts|TS2339|Property 'update' does not exist on type 'OnEvent'.
-src/vega/charts/combo-chart/combo-chart.ts|TS1016|A required parameter cannot follow an optional parameter.
-src/vega/charts/combo-chart/combo-chart.ts|TS2322|Type 'FilterMetadata' is not assignable to type 'ChartFilterMetadata'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'axis' does not exist on type 'MarkSettings | {}'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'disabled' does not exist on type '{}'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'format' does not exist on type 'BaseDimensionScaleSettings'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'hideLine' does not exist on type 'MarkSettings | {}'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'interpolateColors' does not exist on type 'typeof import("vega")'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'lineShadow' does not exist on type 'MarkSettings | {}'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'lineStyle' does not exist on type 'MarkSettings | {}'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'lineThickness' does not exist on type 'MarkSettings | {}'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'manualMax' does not exist on type 'BaseDimensionScaleSettings'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'manualMin' does not exist on type 'BaseDimensionScaleSettings'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'markType' does not exist on type 'MarkSettings | {}'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'measures' does not exist on type 'TooltipData'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2339|Property 'utcFormat' does not exist on type 'void'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2345|Argument of type '(this: undefined, dataSelection: ComboDataSelection, layerIndex: number) => { dataSelectionIndex: number; measureIndex: number; label: string; applyColorMeasure: boolean; ... 11 more ...; disabled?: boolean; }[] | { ...; }[]' is not assignable to parameter of type '(this: undefined, value: ComboDataSelection, index: number, array: ComboDataSelection[]) => { dataSelectionIndex: number; measureIndex: number; ... 13 more ...; disabled?: boolean; } | readonly { ...; }[]'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2345|Argument of type 'NonNullable<ValueType>[]' is not assignable to parameter of type '[string | number | Date, string | number | Date]'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2345|Argument of type 'NonNullable<ValueType>[]' is not assignable to parameter of type '[string | number | Date, string | number | Date]'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2345|Argument of type 'NonNullable<ValueType>[]' is not assignable to parameter of type 'number[]'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2345|Argument of type 'NonNullable<ValueType>[]' is not assignable to parameter of type 'number[]'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2345|Argument of type 'ValueType' is not assignable to parameter of type 'string | number | Date'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2345|Argument of type '{ [k: string]: { key: string; dimension: string; measures: any[]; }; }' is not assignable to parameter of type 'Record<string, TooltipData>'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2345|Argument of type '{ [k: string]: { key: string; dimension: string; measures: any[]; }; }' is not assignable to parameter of type 'Record<string, TooltipData>'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2345|Argument of type '{ gap: true; dataSelectionIndex: number; measureIndex: number; dimension: string; dimensions: any; dimensionFormatted: string; measureKey: string; measure: number; rawMeasure: number; measureMin: number; measureMax: number; axis: string; }' is not assignable to parameter of type 'Datum'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2345|Argument of type '{ scaleType: ScaleType; }' is not assignable to parameter of type '{ minProperty: string; maxProperty: string; scaleType: SCALE_TYPES; }'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2345|Argument of type '{ scaleType: ScaleType; }' is not assignable to parameter of type '{ minProperty: string; maxProperty: string; scaleType: SCALE_TYPES; }'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2349|This expression is not callable.
-src/vega/charts/combo-chart/combo-chart.ts|TS2365|Operator '<=' cannot be applied to types 'number' and 'NonNullable<ValueType>'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2365|Operator '<=' cannot be applied to types 'number' and 'NonNullable<ValueType>'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2365|Operator '>=' cannot be applied to types 'number' and 'NonNullable<ValueType>'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2365|Operator '>=' cannot be applied to types 'number' and 'NonNullable<ValueType>'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2367|This comparison appears to be unintentional because the types 'VegaMarkTypes.BAR | VegaMarkTypes.BOX | VegaMarkTypes.VIOLIN' and '"area"' have no overlap.
-src/vega/charts/combo-chart/combo-chart.ts|TS2551|Property 'measure0' does not exist on type 'TransformedDatum'. Did you mean 'measure'?
-src/vega/charts/combo-chart/combo-chart.ts|TS2554|Expected 1 arguments, but got 0.
-src/vega/charts/combo-chart/combo-chart.ts|TS2698|Spread types may only be created from object types.
-src/vega/charts/combo-chart/combo-chart.ts|TS2741|Property 'violinDistributionPrecision' is missing in type '{ enableContinuousDimension: boolean; continuousTimeDimension: boolean; groupingMode: "grouped" | "stacked" | "percent"; showPrimaryAxis: boolean; showSecondaryAxis: boolean; showBarLabels: boolean; ... 7 more ...; primaryMeasureScaleType: ScaleType; }' but required in type 'SpecOptions'.
-src/vega/charts/combo-chart/combo-chart.ts|TS2769|No overload matches this call.
-src/vega/charts/combo-chart/combo-chart.unit.test.ts|TS2345|Argument of type '{ table: { name: string; }; dimensions: { xAxis: { type: string; column: { name: string; }; }[]; }; measures: { size: { type: string; }[]; }; }' is not assignable to parameter of type 'ComboDataSelection'.
-src/vega/charts/combo-chart/combo-chart.unit.test.ts|TS2345|Argument of type '{ table: { name: string; }; dimensions: { xAxis: { type: string; column: { name: string; }; }[]; }; measures: { size: { type: string; }[]; }; }' is not assignable to parameter of type 'ComboDataSelection'.
-src/vega/charts/combo-chart/combo-chart.unit.test.ts|TS2345|Argument of type '{ table: { name: string; }; dimensions: { xAxis: { type: string; column: { name: string; }; }[]; }; measures: { size: { type: string; }[]; }; }' is not assignable to parameter of type 'ComboDataSelection'.
-src/vega/charts/combo-chart/combo-chart.unit.test.ts|TS2345|Argument of type '{ table: { name: string; }; dimensions: { xAxis: { type: string; column: { name: string; }; }[]; }; measures: { size: { type: string; }[]; }; }' is not assignable to parameter of type 'ComboDataSelection'.
-src/vega/charts/combo-chart/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
-src/vega/charts/combo-chart/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
-src/vega/charts/combo-chart/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
-src/vega/charts/combo-chart/query-building.unit.test.ts|TS2322|Type '{ name: string; value: string; type: "INT"; precision: number; is_array: false; is_dict: false; }' is not assignable to type 'Column'.
-src/vega/charts/combo-chart/query-building.unit.test.ts|TS2322|Type '{ name: string; value: string; type: "STR"; precision: number; is_array: false; is_dict: true; }' is not assignable to type 'Column'.
-src/vega/charts/combo-chart/query-building.unit.test.ts|TS2322|Type '{ name: string; value: string; type: "STR"; precision: number; is_array: false; is_dict: true; }' is not assignable to type 'Column'.
-src/vega/charts/combo-chart/query-building.unit.test.ts|TS2322|Type '{ name: string; value: string; type: "STR"; precision: number; is_array: false; is_dict: true; }' is not assignable to type 'Column'.
-src/vega/charts/combo-chart/query-building.unit.test.ts|TS2322|Type '{ name: string; value: string; type: "STR"; precision: number; is_array: false; is_dict: true; }' is not assignable to type 'Column'.
-src/vega/charts/combo-chart/query-building.unit.test.ts|TS2322|Type '{ name: string; value: string; type: "STR"; precision: number; is_array: false; is_dict: true; }' is not assignable to type 'Column'.
-src/vega/charts/combo-chart/row-spec.ts|TS2304|Cannot find name 'ScaleType'.
-src/vega/charts/combo-chart/row-spec.ts|TS2304|Cannot find name 'ScaleType'.
 src/vega/charts/deckgl/deckgl-chart-component.tsx|TS2353|Object literal may only specify known properties, and 'strategy' does not exist in type 'TerrainLayerProps<any>'.
 src/vega/charts/deckgl/deckgl-chart.ts|TS2339|Property 'deckglViewState' does not exist on type 'ChartState'.
 src/vega/charts/deckgl/deckgl-chart.ts|TS2339|Property 'height' does not exist on type 'ChartState'.
@@ -920,9 +854,6 @@ src/vega/charts/raster/raster-chart-component.tsx|TS2493|Tuple type '[]' of leng
 src/vega/charts/raster/raster-chart-component.tsx|TS2532|Object is possibly 'undefined'.
 src/vega/charts/raster/raster-chart-component.tsx|TS2554|Expected 10 arguments, but got 9.
 src/vega/charts/raster/raster-chart-component.tsx|TS2554|Expected 8 arguments, but got 7.
-src/vega/charts/raster/raster-query-building.ts|TS2339|Property 'filter' does not exist on type 'Filter'.
-src/vega/charts/raster/raster-query-building.ts|TS2554|Expected 1 arguments, but got 2.
-src/vega/charts/raster/raster-query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
 src/vega/charts/raster/utils-latlon.ts|TS2339|Property 'Math' does not exist on type 'typeof import("/Users/mflaxman/immerse-rastermap/src/import-shims/heavyai-draw")'.
 src/vega/charts/raster/utils-latlon.ts|TS2339|Property 'Math' does not exist on type 'typeof import("/Users/mflaxman/immerse-rastermap/src/import-shims/heavyai-draw")'.
 src/vega/charts/raster/utils-latlon.ts|TS2339|Property 'Math' does not exist on type 'typeof import("/Users/mflaxman/immerse-rastermap/src/import-shims/heavyai-draw")'.
@@ -1100,13 +1031,5 @@ src/vega/utils/filter.ts|TS2339|Property 'negated' does not exist on type 'Objec
 src/vega/utils/filter.ts|TS2339|Property 'output' does not exist on type 'Object'.
 src/vega/utils/filter.ts|TS2339|Property 'value' does not exist on type 'Object'.
 src/vega/utils/filter.ts|TS2345|Argument of type 'BetweenFilter | BoundingBoxFilter | DistanceFilter | EmptyCohortFilter | InFilter | NotInFilter | ... 7 more ... | SqlFilter' is not assignable to parameter of type 'string'.
-src/vega/utils/query-building.ts|TS1016|A required parameter cannot follow an optional parameter.
-src/vega/utils/query-building.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaChartQuerySpec'.
-src/vega/utils/query-building.ts|TS2339|Property 'timeUnit' does not exist on type 'BaseDimensionScaleSettings'.
-src/vega/utils/query-building.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'boolean'.
-src/vega/utils/query-building.ts|TS2345|Argument of type '{ min: number | Date; max: number | Date; }' is not assignable to parameter of type 'ComputedMinMax'.
-src/vega/utils/query-building.ts|TS2551|Property 'toISOString' does not exist on type 'string'. Did you mean 'toString'?
-src/vega/utils/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
-src/vega/utils/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
 src/widgets/dialog/Dialog.tsx|TS2322|Type '{ icon: string; onClick: () => any; ripple: boolean; }' is not assignable to type 'IntrinsicAttributes & IIconButtonProps'.
 webpack.config.prod.ts|TS2345|Argument of type '{ test: RegExp; parallel: true; terserOptions: { sourceMap: false; ie8: false; ecma: number; compress: { dead_code: true; warnings: false; comparisons: false; }; mangle: true; output: { ecma: number; }; }; exclude: RegExp[]; }' is not assignable to parameter of type 'BasePluginOptions & { minify: BasicMinimizerImplementation<{ sourceMap: boolean; ie8: boolean; ecma: number; compress: { dead_code: boolean; warnings: boolean; comparisons: boolean; }; mangle: boolean; output: { ...; }; }> & MinimizeFunctionHelpers; minimizerOptions?: { ...; }; terserOptions?: { ...; }; }'.

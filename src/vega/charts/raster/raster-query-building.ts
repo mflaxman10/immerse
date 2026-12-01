@@ -26,7 +26,7 @@ const buildPointmapQuery = (querySpec: VegaPointmapQuerySpec) => {
 
   if (querySpec.appliedFilters.length) {
     querySpec.appliedFilters.forEach((f) => {
-      where = where.concat(buildFilterSql([f.filter]))
+      where = where.concat(buildFilterSql([f], table))
     })
   }
 
@@ -40,11 +40,11 @@ const buildPointmapQuery = (querySpec: VegaPointmapQuerySpec) => {
 
 export const buildQuery = (
   querySpec: VegaQuerySpec,
-  bounds: VegaMapBounds
+  _bounds: VegaMapBounds
 ): string => {
   switch (querySpec.type) {
     case "vega-pointmap":
-      return buildPointmapQuery(querySpec, bounds)
+      return buildPointmapQuery(querySpec)
     default:
       throw Error("Unhandled Vega chart type")
   }

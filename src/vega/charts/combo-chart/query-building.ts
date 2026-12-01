@@ -87,7 +87,7 @@ export const buildComboQuery = ({
         af.cohortDimension.postFilters
       )
     } else {
-      return buildFilterSql([af.filter])[0]
+      return buildFilterSql([af.filter], querySpec.table)[0]
     }
   })
 
@@ -341,7 +341,9 @@ export const buildComboQuery = ({
           )
         }
 
-        buildFilterSql(binningWhereFilters).map((bwf) => where.push(bwf))
+        buildFilterSql(binningWhereFilters, dataSource).map((bwf) =>
+          where.push(bwf)
+        )
 
         if (querySpec.binSettings.dimensionType === "binned_numeric") {
           const andFilterHaving = []
@@ -370,7 +372,9 @@ export const buildComboQuery = ({
             orFilter([andFilter(andFilterHaving), isNullFilterHaving])
           )
 
-          buildFilterSql(binningHavingFilters).map((bhf) => having.push(bhf))
+          buildFilterSql(binningHavingFilters, dataSource).map((bhf) =>
+            having.push(bhf)
+          )
         }
       } else if (!querySpec.binSettings && !nullDimensionsEnabled) {
         where.push(`${dimensionExpr} IS NOT NULL`)

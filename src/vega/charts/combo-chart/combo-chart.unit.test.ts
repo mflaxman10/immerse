@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { buildCrossFilterMetadata } from "vega/constants/filter-metadata-types"
+import { ComboDataSelection } from "vega/constants/data-selection-types"
 import {
   andFilter,
   orFilter,
@@ -10,6 +11,7 @@ import {
 } from "vega/constants/filter-types"
 import {
   fillLineGaps,
+  MeasureSettings,
   selectedValuesFromCrossfilter,
   separateData,
   transformData
@@ -73,17 +75,17 @@ describe("transformData", () => {
     measures: {
       size: [{ type: "count" }]
     }
-  }
+  } as ComboDataSelection
   const data = [
     { dimension0: "Dim00", dimension1: "Dim01", measure0: 1 },
     { dimension0: "Dim10", dimension1: "Dim11", measure0: 2 },
     { dimension0: "Dim20", dimension1: "Dim21", measure0: 3 }
   ]
-  const measureSettingsLookup = {
+  const measureSettingsLookup = ({
     measure0_0: { disabled: false },
     measure0_1: { disabled: false },
     [buildKey("color", "0")]: { disabled: false }
-  }
+  } as unknown) as Record<string, MeasureSettings>
   const dimensionFormatter = (v) => String(v)
   const dimensionScaler = (v) => v
 

@@ -22,6 +22,8 @@ import {
 import pushid from "pushid"
 import {
   BaseDimensionScaleSettings,
+  BinnedTimeDimensionScaleSettings,
+  ComputedMinMax,
   VegaChartQuerySpec,
   VegaComboChartQuerySpec,
   VegaComboTopNQuerySpec,
@@ -92,7 +94,10 @@ export function getBinnedDimExpression(
 
       let { timeUnit } = binSettings
       if (timeUnit === "auto") {
-        timeUnit = getAutoBinUnit(minmax, getMaxTimeBins(numTopNGroups))
+        timeUnit = getAutoBinUnit(
+          minmax as ComputedMinMax,
+          getMaxTimeBins(numTopNGroups)
+        )
       }
       if (timeUnit === "week") {
         timeUnit = getFeatureFlag(START_OF_WEEK)
@@ -146,11 +151,14 @@ export const getDimensionExpression = (
 
 export const buildTimeLagExpr = (
   measure: TimeLagExpression,
-  minmax?: MinMax,
-  numTopNGroups?: number,
+  minmax: MinMax,
+  numTopNGroups: number,
   { baseDimensions, timeLagSettings, binSettings }: VegaComboChartQuerySpec
 ) => {
-  if (timeLagSettings.binnedTimeUnit === binSettings.timeUnit) {
+  if (
+    timeLagSettings.binnedTimeUnit ===
+    (binSettings as BinnedTimeDimensionScaleSettings).timeUnit
+  ) {
     // NOTE: It is only possible for one dimension to exist with a binned time unit
     // If a binnable date dimension is paired with any other dimension, it will only
     // be possible to use an extract date bin.
@@ -189,7 +197,8 @@ export const getSentinelValue = (
       // exist in the data. If we cannot find a sentinel, we
       // have to fall back to a different SQL approach that has
       // a hefty performance penalty on the backend.
-      const groupByType = tableSpec.groupByDimension?.column?.type
+      const groupByType = (tableSpec as VegaComboChartQuerySpec)
+        .groupByDimension?.column?.type
       let tries = 10
       if (isStringType(groupByType)) {
         do {
@@ -209,7 +218,7 @@ export const getSentinelValue = (
       } else if (isTimeType(groupByType)) {
         const existingValues = new Set(
           enabledTopNGroups.flatMap((g) =>
-            g === null ? [] : [g.toISOString()]
+            g === null ? [] : [((g as unknown) as Date).toISOString()]
           )
         )
         do {
@@ -222,7 +231,9 @@ export const getSentinelValue = (
         // possible values (true, false, and null). In that
         // case, we can basically just disable "All Others".
         const possibleValues = new Set([true, false, null])
-        enabledTopNGroups.forEach((g) => possibleValues.delete(g))
+        enabledTopNGroups.forEach((g) =>
+          possibleValues.delete((g as unknown) as boolean | null)
+        )
         if (possibleValues.size > 0) {
           // if there is at least one possible value left,
           // use it as our sentinel
@@ -271,7 +282,7 @@ export const buildMinMaxQuery = (querySpec: VegaComboChartQuerySpec) => {
         af.cohortDimension.postFilters
       )
     } else {
-      return buildFilterSql([af.filter])[0]
+      return buildFilterSql([af.filter], table)[0]
     }
   })
 
@@ -307,7 +318,7 @@ export const buildFullMinMaxQuery = (querySpec: VegaComboChartQuerySpec) => {
           af.cohortDimension.postFilters
         )
       } else {
-        return buildFilterSql([af.filter])[0]
+        return buildFilterSql([af.filter], table)[0]
       }
     })
 

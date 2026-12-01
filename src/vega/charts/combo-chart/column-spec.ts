@@ -74,7 +74,7 @@ const SPECIAL_CASES: Record<string, Function> = {
         labelAlign: opts.enableContinuousDimension ? "center" : "right",
         labelAngle: opts.enableContinuousDimension ? 0 : 270,
         labelBaseline: opts.enableContinuousDimension ? "top" : "middle"
-      }
+      } as Axis
       return newAxis
     } else if (axis.orient === "bottom") {
       const newAxis = translateSpecFragment("axes[]", axis, opts)
@@ -110,7 +110,8 @@ const SPECIAL_CASES: Record<string, Function> = {
         { field: "y", offset: 5 }
       ]
     } else if (mark.name === "area" || mark.name === "line") {
-      mark.encode.update.path.forEach((path) => {
+      const paths = mark.encode.update.path as { signal?: string }[]
+      paths.forEach((path) => {
         if (path.signal) {
           // The path's signal looks something like this:
           //   'M' + x + ',' + y + 'L' + x + ',' + y + ...
@@ -138,7 +139,10 @@ const SPECIAL_CASES: Record<string, Function> = {
         on.events === "wheel!"
           ? {
               ...on,
-              update: on.update.replace(/\bevent\.deltaX\b/g, "event.deltaY")
+              update: (on as { update: string }).update.replace(
+                /\bevent\.deltaX\b/g,
+                "event.deltaY"
+              )
             }
           : on
       )
@@ -175,7 +179,7 @@ function translateSpecFragment<T>(
   inverted = false
 ): T {
   const propertyMap = inverted ? PROPERTY_MAP_INVERTED : PROPERTY_MAP
-  return Object.fromEntries(
+  return (Object.fromEntries(
     Object.entries(fragment).map(([key, value]) => {
       if (propertyMap[key]) {
         key = propertyMap[key]
@@ -189,7 +193,7 @@ function translateSpecFragment<T>(
       )
       return [key, value]
     })
-  )
+  ) as unknown) as T
 }
 
 export function transformRowSpecToColumn(spec: Spec, opts: SpecOptions): Spec {

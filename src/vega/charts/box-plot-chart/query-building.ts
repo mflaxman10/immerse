@@ -13,7 +13,7 @@ import {
   simpleFilter,
   getDataExpressionsForFilter
 } from "vega/constants/filter-types"
-import { VegaBoxPlotChartQuerySpec } from "../types"
+import { VegaBoxPlotChartQuerySpec, VegaComboChartQuerySpec } from "../types"
 import {
   ComboSizeMeasureExpression,
   DimensionExpression,
@@ -25,6 +25,7 @@ import { dimensionToExprStr, measureToExprStr } from "vega/utils/data-selection"
 
 import {
   getDimensionExpression,
+  getBinnedDimExpression,
   buildTimeLagExpr,
   MinMax
 } from "vega/utils/query-building"
@@ -66,7 +67,12 @@ export const buildBoxPlotQuery = ({
   const dimensions = querySpec.baseDimensions
   const sizeMeasureExprs = querySpec.sizeMeasures.map((sizeMeasure) =>
     sizeMeasure.type === TIME_LAG_EXPRESSION_TYPE
-      ? buildTimeLagExpr(sizeMeasure, minmax, numTopNGroups, querySpec)
+      ? buildTimeLagExpr(
+          sizeMeasure,
+          minmax,
+          numTopNGroups,
+          (querySpec as unknown) as VegaComboChartQuerySpec
+        )
       : rawMeasureExprStr(sizeMeasure)
   )
 
@@ -135,7 +141,7 @@ export const buildBoxPlotQuery = ({
         af.cohortDimension.postFilters
       )
     } else {
-      return buildFilterSql([af.filter])[0]
+      return buildFilterSql([af.filter], querySpec.table)[0]
     }
   })
 
@@ -394,7 +400,9 @@ export const buildBoxPlotQuery = ({
           )
         }
 
-        buildFilterSql(binningWhereFilters).map((bwf) => where.push(bwf))
+        buildFilterSql(binningWhereFilters, dataSource).map((bwf) =>
+          where.push(bwf)
+        )
 
         if (querySpec.binSettings.dimensionType === "binned_numeric") {
           const andFilterHaving = []
@@ -423,7 +431,9 @@ export const buildBoxPlotQuery = ({
             orFilter([andFilter(andFilterHaving), isNullFilterHaving])
           )
 
-          buildFilterSql(binningHavingFilters).map((bhf) => having.push(bhf))
+          buildFilterSql(binningHavingFilters, dataSource).map((bhf) =>
+            having.push(bhf)
+          )
         }
       } else if (!querySpec.binSettings && !nullDimensionsEnabled) {
         where.push(`${dimensionExpr} IS NOT NULL`)
@@ -498,7 +508,7 @@ export const buildOutliersQuery = ({
         af.cohortDimension.postFilters
       )
     } else {
-      return buildFilterSql([af.filter])[0]
+      return buildFilterSql([af.filter], querySpec.table)[0]
     }
   })
 
@@ -579,7 +589,7 @@ export const buildViolinPlotQuery = ({
     !querySpec.binSettings && querySpec.nullDimensionsEnabled
   let sortColumnName = querySpec.sortColumn.col.name
 
-  const [min, max] = minmax ?? [0, 1]
+  const { min, max } = minmax ?? { min: 0, max: 1 }
 
   if (min === max) {
     throw new Error(
@@ -649,7 +659,7 @@ export const buildViolinPlotQuery = ({
         af.cohortDimension.postFilters
       )
     } else {
-      return buildFilterSql([af.filter])[0]
+      return buildFilterSql([af.filter], querySpec.table)[0]
     }
   })
   sizeMeasureExprs.forEach((measureExpression) => {

@@ -229,8 +229,8 @@ export const extentByAxis = (
     maxProperty = "measureMax",
     scaleType = SCALE_TYPES.LINEAR
   }: {
-    minProperty: string
-    maxProperty: string
+    minProperty?: string
+    maxProperty?: string
     scaleType: SCALE_TYPES
   }
 ): [number, number] | undefined => {

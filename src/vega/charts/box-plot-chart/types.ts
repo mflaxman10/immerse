@@ -51,7 +51,7 @@ export type TransformedDatum = {
   measureColor?: number
   categoricalColor?: string
   categoricalMeasureValue?: string | number
-  annotationKey: SerializedAnnotationKey
+  annotationKey?: SerializedAnnotationKey
   sortableVal?: number
 }
 

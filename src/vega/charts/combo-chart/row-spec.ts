@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { BandScale, Spec, TimeScale } from "vega"
+import { BandScale, Scale, ScaleType, Spec, TimeScale } from "vega"
 import { config as defaultVegaConfig } from "vega-parser"
 import {
   getFeatureFlag,
@@ -52,7 +52,7 @@ export type SpecOptions = {
   showSecondaryAxisTitle: boolean
   isRangeChart: boolean
   gridEnabled: boolean
-  violinDistributionPrecision: number
+  violinDistributionPrecision?: number
   primaryMeasureScaleType?: string
   centerLineType?: string
   baseMeasureSettings?: MeasureSettings
@@ -632,7 +632,7 @@ function buildScales(opts: SpecOptions): Spec["scales"] {
       zero: false,
       nice: Boolean(getFeatureFlag(EXTEND_COMBO_MEASURE_RANGE)),
       range: "width"
-    },
+    } as Scale,
     {
       name: "secondaryMeasure",
       type: (opts?.primaryMeasureScaleType || "linear") as ScaleType,
@@ -641,7 +641,7 @@ function buildScales(opts: SpecOptions): Spec["scales"] {
       zero: false,
       nice: Boolean(getFeatureFlag(EXTEND_COMBO_MEASURE_RANGE)),
       range: "width"
-    },
+    } as Scale,
     {
       name: "dimension",
       type: "scrollingband" as any,

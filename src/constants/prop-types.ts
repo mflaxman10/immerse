@@ -86,11 +86,11 @@ export interface ColumnMetadata {
   is_array: boolean
   is_dict: boolean
   is_join?: boolean | undefined
-  name_is_ambiguous: boolean
+  name_is_ambiguous?: boolean
   precision: number
-  table: string
-  column: string
-  label: string
+  table?: string
+  column?: string
+  label?: string
   type: DataType
   value: string
   parameter?: boolean

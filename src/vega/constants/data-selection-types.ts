@@ -135,6 +135,7 @@ export type Expression = DimensionExpression | MeasureExpression
 export enum VegaMarkTypes {
   BAR = "bar",
   LINE = "line",
+  AREA = "area",
   BOX = "box",
   VIOLIN = "violin"
 }
