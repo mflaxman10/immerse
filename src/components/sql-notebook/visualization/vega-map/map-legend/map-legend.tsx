@@ -13,9 +13,9 @@ import { SizeGradient } from "./size-gradient"
 
 type BaseScale = {
   name: string
-  type: LegendScaleType
+  type: LegendScaleType | string
   domain: number[] | string[]
-  range: string[]
+  range: number[] | string[]
 }
 type QuantizeScale = BaseScale & {} // TODO: Add props when figured
 
@@ -87,7 +87,7 @@ const CategoricalLegend = ({ scale }: { scale: LegendScale }) => {
             <div
               className="categorical-color-block"
               style={{
-                backgroundColor: color
+                backgroundColor: String(color)
               }}
             />
             <div className="categorical-label">
@@ -129,7 +129,7 @@ const QuantizeLegend = ({
               className="color-block"
               key={color}
               style={{
-                backgroundColor: color,
+                backgroundColor: String(color),
                 width: width / scale.range.length
               }}
             />
@@ -160,7 +160,7 @@ const LinearLegend = ({ scale }: { scale: LegendScale }) => {
 }
 
 const SizeLegend = ({ scale }: { scale: LegendScale }) => {
-  const sizeEl = useRef()
+  const sizeEl = useRef<HTMLDivElement | null>(null)
   return (
     <div className="size-legend">
       <div className="size-row">
@@ -173,9 +173,9 @@ const SizeLegend = ({ scale }: { scale: LegendScale }) => {
         <div ref={sizeEl} className="size-gradient">
           <SizeGradient
             height={30}
-            width={sizeEl.current?.clientWidth}
-            minRadius={scale.range[0] / 2}
-            maxRadius={scale.range[1] / 2}
+            width={sizeEl.current?.clientWidth ?? 0}
+            minRadius={Number(scale.range[0]) / 2}
+            maxRadius={Number(scale.range[1]) / 2}
           />
         </div>
       </div>

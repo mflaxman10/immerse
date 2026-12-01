@@ -1,13 +1,14 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { ViewState, WebMercatorViewport } from "react-map-gl"
+import { WebMercatorViewport } from "react-map-gl"
 import { getBounds } from "../utils"
 import { HeavyVega } from "../heavy-vega"
 import { useCallback, useEffect, useState } from "react"
 import {
   LineMapSettings,
   MapSettings,
+  MapViewState,
   PointMapSettings,
   PolygonMapSettings
 } from "../types"
@@ -283,7 +284,7 @@ const getContinuousSizeScale = ({
 }: {
   chartKey: string
   sizeField: ChartField
-  mapConfig: PointMapSettings
+  mapConfig: MapSettings
 }) => {
   const sizeFieldName = sizeField.field
   const sizeDataName = `${chartKey}_sizeData`
@@ -505,7 +506,7 @@ const getMarkProperties = ({
 export const useVegaChart = (
   chartKey: LAYER_TYPE = LAYER_TYPE.POINT,
   mapConfig: MapSettings,
-  viewState: ViewState
+  viewState: MapViewState
 ) => {
   const [vegaSpec, setVegaSpec] = useState(null)
   const [error, setError] = useState(null)
@@ -592,7 +593,7 @@ export const useVegaChart = (
 
   const getVegaSpec = useCallback((): any => {
     const [nw, se] = getBounds(viewState)
-    const viewport = new WebMercatorViewport(viewState)
+    const viewport = new WebMercatorViewport(viewState as any)
     // We need to get the data "name" so we can use it for hit testing
     const spec = HeavyVega()
     const { query, latFieldName, lonFieldName } = parseLocation(mapConfig)
@@ -676,7 +677,8 @@ export const useVegaChart = (
         setVegaSpec(newVegaSpec)
       }
     } catch (e) {
-      setError(e.message || e.error_msg || "Unknown error generating chart")
+      const err = e as { message?: string; error_msg?: string }
+      setError(err.message || err.error_msg || "Unknown error generating chart")
       // Very helpful to log this so we know where its coming from
       // eslint-disable-next-line no-console
       console.error(e)

@@ -10,15 +10,15 @@ import { ChartTypes } from "components/sql-notebook/types"
 import { MapSettings } from "../types"
 
 export const useGeometryBounds = (mapConfig: MapSettings) => {
-  const [dataBounds, setDataBounds] = useState()
-  const [error, setError] = useState()
+  const [dataBounds, setDataBounds] = useState<any>()
+  const [error, setError] = useState<string | undefined>()
   const [loading, setLoading] = useState(false)
 
   const getLocationBoundsQuery = useCallback(() => {
     const getPointColumns = () => {
       // Assume it's a column
-      let xField = column(mapConfig.lonField?.field)
-      let yField = column(mapConfig.latField?.field)
+      let xField: object = column(mapConfig.lonField?.field)
+      let yField: object = column(mapConfig.latField?.field)
 
       // If it's a point, grab lat/lng with ST_X, ST_Y
       if (mapConfig.latField?.type === "point") {
@@ -97,7 +97,8 @@ export const useGeometryBounds = (mapConfig: MapSettings) => {
       try {
         boundsQuery = getLocationBoundsQuery()
       } catch (e) {
-        setError(e.message || e.error_msg || "Error parsing query")
+        const err = e as { message?: string; error_msg?: string }
+        setError(err.message || err.error_msg || "Error parsing query")
       }
       if (boundsQuery) {
         setLoading(true)

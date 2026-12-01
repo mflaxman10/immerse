@@ -1,9 +1,8 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { ViewState } from "react-map-gl"
 import { LAYER_TYPE } from "../constants"
-import { MapSettings } from "../types"
+import { MapSettings, MapViewState } from "../types"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import {
   addBoundingBoxFilter,
@@ -19,7 +18,7 @@ import { debounce } from "lodash"
 export const useResultCount = (
   chartKey: LAYER_TYPE,
   query: string,
-  viewState: ViewState,
+  viewState: MapViewState,
   mapConfig: MapSettings
 ) => {
   const [count, setCount] = useState<number | null>(null)
@@ -68,5 +67,5 @@ export const useResultCount = (
     }
   }, [queryResultCountDebounced])
 
-  return [count, loading]
+  return [count, loading] as [number | null, boolean]
 }

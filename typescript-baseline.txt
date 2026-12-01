@@ -574,7 +574,6 @@ src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS23
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2322|Type '{ paletteMapping: PaletteMapping; isDirty: boolean; onClear: () => void; onSave: () => void; onSaveAs: () => void; onDelete: () => void; onReset: () => void; }' is not assignable to type 'IntrinsicAttributes & { paletteMapping: PaletteMapping; onClear: () => void; onSave: () => void; onDelete: () => void; onReset: () => void; isDirty: boolean; }'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2739|Type 'ColorDefinition' is missing the following properties from type 'PaletteMapping': id, name, mapping
 src/components/sql-editor/sql-editor-data-table.tsx|TS2554|Expected 0 arguments, but got 1.
-src/components/sql-notebook/cells/sql-notebook-analysis-input-cell.tsx|TS2786|'Switch' cannot be used as a JSX component.
 src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2322|Type '(tab: ResultTabKey) => void' is not assignable to type '(value: string) => void'.
 src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2322|Type 'ResultSqlCell | ResultAnalysisCell' is not assignable to type 'ResultAnalysisCell'.
 src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2322|Type '{ label: string; Component: React.ForwardRefExoticComponent<{ cell: ResultAnalysisCell | ResultSqlCell; cellIndex: number; initExpanded: boolean; } & React.RefAttributes<CollapsibleResultRef>>; show: () => boolean; value: ResultTabKey; }' is not assignable to type 'ButtonTab<NotebookCell>'.
@@ -585,7 +584,6 @@ src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2551|P
 src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2551|Property 'iqError' does not exist on type 'ResultSqlCell | ResultAnalysisCell'. Did you mean 'error'?
 src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2741|Property 'setIsFocused' is missing in type '{ setActiveEditor: (editor: Editor) => void; inputValue: string; storeInputValue: (val: string) => void; onEscape: () => void; onEnter: () => void; onSelection: (editor: Editor) => void; onFocus: (editor: Editor) => void; lineWrapping: boolean; autofocus: false; }' but required in type 'SqlNotebookEditorProps'.
 src/components/sql-notebook/cells/sql-notebook-editor.tsx|TS2769|No overload matches this call.
-src/components/sql-notebook/cells/sql-notebook-sql-runner.tsx|TS2786|'Switch' cannot be used as a JSX component.
 src/components/sql-notebook/components/snackbar.tsx|TS2322|Type '{ messages: ArrayEmitter<SnackbarQueueMessage>; open?: boolean; onOpen?: (evt: SnackbarOnOpenEventT) => void; onClose?: (evt: SnackbarOnCloseEventT) => void; ... 8 more ...; className: string; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<SnackbarQueue> & Readonly<SnackbarQueueProps>'.
 src/components/sql-notebook/data-panel/list-item-with-actions.tsx|TS2322|Type 'I[D]' is not assignable to type 'ReactNode'.
 src/components/sql-notebook/data-panel/list-item-with-actions.tsx|TS2322|Type 'I[D]' is not assignable to type 'ReactNode'.
@@ -661,54 +659,13 @@ src/components/sql-notebook/visualization/chart-generators/vega-generators.ts|TS
 src/components/sql-notebook/visualization/chart-generators/vega-generators.ts|TS2363|The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
 src/components/sql-notebook/visualization/chart-generators/vega-generators.ts|TS2363|The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
 src/components/sql-notebook/visualization/chart-generators/vega-generators.ts|TS2554|Expected 1 arguments, but got 2.
-src/components/sql-notebook/visualization/chart-settings/chart-data-field.tsx|TS2786|'Switch' cannot be used as a JSX component.
-src/components/sql-notebook/visualization/chart-settings/chart-data-field.tsx|TS2786|'Switch' cannot be used as a JSX component.
 src/components/sql-notebook/visualization/chart-settings/line-map/line-map-settings.tsx|TS2339|Property 'checked' does not exist on type 'EventTarget'.
 src/components/sql-notebook/visualization/chart-settings/pointmap/pointmap-settings.tsx|TS2339|Property 'checked' does not exist on type 'EventTarget'.
 src/components/sql-notebook/visualization/chart-settings/polygon-map/polygon-map-settings.tsx|TS2339|Property 'checked' does not exist on type 'EventTarget'.
-src/components/sql-notebook/visualization/chart-settings/visualization-settings.tsx|TS2786|'Switch' cannot be used as a JSX component.
-src/components/sql-notebook/visualization/chart-settings/visualization-settings.tsx|TS2786|'Switch' cannot be used as a JSX component.
 src/components/sql-notebook/visualization/sql-notebook-visualization-manager.tsx|TS2740|Type '{}' is missing the following properties from type 'FieldsByType': nominal, quantitative, temporal, latitude, and 5 more.
 src/components/sql-notebook/visualization/sql-notebook-visualization-view.tsx|TS2322|Type '"dark" | "default"' is not assignable to type '"dark" | "excel" | "ggplot2" | "quartz" | "vox"'.
 src/components/sql-notebook/visualization/utils.ts|TS2322|Type '{ field: string; type: string; }[]' is not assignable to type 'ChartField[]'.
 src/components/sql-notebook/visualization/utils.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'ChartFieldAssignment'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'as' does not exist on type '{ expr: { type: string; name: string; args: { type: string; value: object[]; }; over: any; }; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-domain.ts|TS2339|Property 'message' does not exist on type 'unknown'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-domain.ts|TS2339|Property 'message' does not exist on type 'unknown'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'error_msg' does not exist on type 'unknown'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'message' does not exist on type 'unknown'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2741|Property 'column' is missing in type '{ type: string; name: string; args: { type: string; value: object[]; }; over: any; }' but required in type '{ type: string; column: string; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2741|Property 'column' is missing in type '{ type: string; name: string; args: { type: string; value: object[]; }; over: any; }' but required in type '{ type: string; column: string; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2322|Type 'MapSettings' is not assignable to type 'PointMapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'border' does not exist on type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; } | { border: boolean; renderLimit: number; } | { strokeWidth: number; renderLimit: number; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'dotDensity' does not exist on type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; } | { border: boolean; renderLimit: number; } | { strokeWidth: number; renderLimit: number; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'error_msg' does not exist on type 'unknown'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'message' does not exist on type 'unknown'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'pointSize' does not exist on type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; } | { border: boolean; renderLimit: number; } | { strokeWidth: number; renderLimit: number; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'sizeRange' does not exist on type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'strokeWidth' does not exist on type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; } | { border: boolean; renderLimit: number; } | { strokeWidth: number; renderLimit: number; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2345|Argument of type 'ViewState' is not assignable to parameter of type 'WebMercatorViewportProps'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2365|Operator '>' cannot be applied to types 'number | boolean' and 'number'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2322|Type '{ border: false; }' is not assignable to type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; } | { border: boolean; renderLimit: number; } | { strokeWidth: number; renderLimit: number; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2322|Type '{ border: true; }' is not assignable to type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; } | { border: boolean; renderLimit: number; } | { strokeWidth: number; renderLimit: number; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2322|Type '{ pointSize: number; dotDensity: false; }' is not assignable to type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; } | { border: boolean; renderLimit: number; } | { strokeWidth: number; renderLimit: number; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'LAYER_TYPE'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'LAYER_TYPE'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'LAYER_TYPE'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2353|Object literal may only specify known properties, and 'height' does not exist in type 'ViewState'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2353|Object literal may only specify known properties, and 'height' does not exist in type 'ViewState'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-metadata.ts|TS2339|Property 'scales' does not exist on type '{}'.
-src/components/sql-notebook/visualization/vega-map/map-legend/map-legend.tsx|TS18048|'sizeEl.current' is possibly 'undefined'.
-src/components/sql-notebook/visualization/vega-map/map-legend/map-legend.tsx|TS2362|The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-src/components/sql-notebook/visualization/vega-map/map-legend/map-legend.tsx|TS2362|The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-src/components/sql-notebook/visualization/vega-map/vega-map/vega-line-map.tsx|TS2322|Type 'Dispatch<SetStateAction<{ longitude: number; latitude: number; zoom: number; pitch: number; bearing: number; }>>' is not assignable to type '(vs: ViewState) => void'.
-src/components/sql-notebook/visualization/vega-map/vega-map/vega-point-map.tsx|TS2322|Type 'Dispatch<SetStateAction<{ longitude: number; latitude: number; zoom: number; pitch: number; bearing: number; }>>' is not assignable to type '(vs: ViewState) => void'.
-src/components/sql-notebook/visualization/vega-map/vega-map/vega-polygon-map.tsx|TS2322|Type 'Dispatch<SetStateAction<{ longitude: number; latitude: number; zoom: number; pitch: number; bearing: number; }>>' is not assignable to type '(vs: ViewState) => void'.
-src/components/sql-notebook/visualization/vega-map/vega-map/vega-raster-map.tsx|TS2322|Type '({ bitmap }: { bitmap: any; }) => void' is not assignable to type 'LayerInputHandler<unknown>'.
-src/components/sql-notebook/visualization/vega-map/vega-map/vega-raster-map.tsx|TS2322|Type 'BaseScale[] | ((vegaMetadata: string, vegaSpec: any) => void)' is not assignable to type 'BaseScale[]'.
-src/components/sql-notebook/visualization/vega-map/vega-map/vega-raster-map.tsx|TS2339|Property 'height' does not exist on type 'ViewState'.
-src/components/sql-notebook/visualization/vega-map/vega-map/vega-raster-map.tsx|TS2345|Argument of type '(vs: any) => any' is not assignable to parameter of type 'ViewState'.
-src/components/sql-notebook/visualization/vega-map/vega-map/vega-raster-map.tsx|TS2349|This expression is not callable.
 src/components/svg-icons/icon-copy-arrow.tsx|TS2304|Cannot find name 'IconProps'.
 src/components/table-importer/data-catalog/data-catalog-card.tsx|TS2322|Type 'string' is not assignable to type 'number'.
 src/components/table-importer/import-settings-modal.tsx|TS2322|Type '{ id: string; className: string; checked: any; onChange: (e: any) => void; }' is not assignable to type 'IntrinsicAttributes & ISwitchProps'.
@@ -1076,7 +1033,6 @@ src/vega/charts/top-n-utils.ts|TS2345|Argument of type 'string' is not assignabl
 src/vega/charts/top-n-utils.ts|TS2353|Object literal may only specify known properties, and 'key' does not exist in type 'OrdinalColorPalette'.
 src/vega/charts/vega-chart-component.tsx|TS2322|Type 'object[]' is not assignable to type '({ type: "MEASURE" | "TOPN"; legendCollapsed: boolean; name: string; layerId: string; propertyName: string; isColorMeasureSelected: boolean; topNoptions: any[]; allOthers: any[]; measures: { size: ComboSizeMeasureExpression[]; color: MeasureExpression; }; } & object)[]'.
 src/vega/charts/vega-chart-component.tsx|TS2339|Property 'scaleType' does not exist on type 'Props'.
-src/vega/components/BaselineMenu/BaselineToggle.tsx|TS2786|'Switch' cannot be used as a JSX component.
 src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2322|Type '{ onClick: (e: any) => void; }' is not assignable to type 'IntrinsicAttributes'.
 src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2322|Type '{ onMouseDown: (e: any) => void; }' is not assignable to type 'IntrinsicAttributes'.
 src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2345|Argument of type 'any[]' is not assignable to parameter of type 'SetStateAction<[FormatOption]>'.
@@ -1250,5 +1206,4 @@ src/vega/utils/query-building.ts|TS2551|Property 'toISOString' does not exist on
 src/vega/utils/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
 src/vega/utils/query-building.ts|TS2554|Expected 2-3 arguments, but got 1.
 src/widgets/dialog/Dialog.tsx|TS2322|Type '{ icon: string; onClick: () => any; ripple: boolean; }' is not assignable to type 'IntrinsicAttributes & IIconButtonProps'.
-src/widgets/switch/Switch.tsx|TS2786|'RMWCSwitch' cannot be used as a JSX component.
 webpack.config.prod.ts|TS2345|Argument of type '{ test: RegExp; parallel: true; terserOptions: { sourceMap: false; ie8: false; ecma: number; compress: { dead_code: true; warnings: false; comparisons: false; }; mangle: true; output: { ecma: number; }; }; exclude: RegExp[]; }' is not assignable to parameter of type 'BasePluginOptions & { minify: BasicMinimizerImplementation<{ sourceMap: boolean; ie8: boolean; ecma: number; compress: { dead_code: boolean; warnings: boolean; comparisons: boolean; }; mangle: boolean; output: { ...; }; }> & MinimizeFunctionHelpers; minimizerOptions?: { ...; }; terserOptions?: { ...; }; }'.

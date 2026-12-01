@@ -89,7 +89,18 @@ export const funcWithAlias = (
   alias?: string,
   exprType = "function"
 ) => {
-  const astExpr = {
+  const astExpr: {
+    expr: {
+      type: string
+      name: string
+      args: {
+        type: string
+        value: object[]
+      }
+      over: null
+    }
+    as?: string
+  } = {
     expr: {
       type: exprType,
       name: func,

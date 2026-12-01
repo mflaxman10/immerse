@@ -4,8 +4,7 @@
 /* eslint-disable init-declarations */
 import { renderHook } from "@testing-library/react-hooks/dom"
 import { useVegaChart } from "./use-vega-chart"
-import { MapSettings } from "../types"
-import { ViewState } from "react-map-gl"
+import { MapSettings, MapViewState } from "../types"
 import { ChartTypes, VegaTypeMap } from "components/sql-notebook/types"
 import Services from "services/immerse"
 import { waitFor } from "@testing-library/react"
@@ -13,7 +12,7 @@ import { LAYER_TYPE } from "../constants"
 import { POINT_RENDER_LIMIT } from "components/sql-notebook/constants"
 
 describe("useVegaChart", () => {
-  let viewState: ViewState
+  let viewState: MapViewState
   let mapSettings: MapSettings
   const dbCon = Services.get("DbCon")
   let queryAsyncSpy: jest.SpyInstance
@@ -277,7 +276,7 @@ describe("useVegaChart", () => {
 
     it("should update spec when color measure is activated", async () => {
       const { result, rerender } = renderHook(
-        ({ key, ms, vs }: { key: string; ms: MapSettings; vs: ViewState }) =>
+        ({ key, ms, vs }: { key: LAYER_TYPE; ms: MapSettings; vs: MapViewState }) =>
           useVegaChart(key, ms, vs),
         {
           initialProps: {
@@ -398,7 +397,7 @@ describe("useVegaChart", () => {
     it("should have format polys in data block", async () => {
       queryAsyncSpy.mockResolvedValue([1, 100])
       const { result } = renderHook(
-        ({ key, ms, vs }: { key: string; ms: MapSettings; vs: ViewState }) =>
+        ({ key, ms, vs }: { key: LAYER_TYPE; ms: MapSettings; vs: MapViewState }) =>
           useVegaChart(key, ms, vs),
         {
           initialProps: {
@@ -419,7 +418,7 @@ describe("useVegaChart", () => {
     it("should set stroke according to border setting", async () => {
       queryAsyncSpy.mockResolvedValue([1, 100])
       const { result, rerender } = renderHook(
-        ({ key, ms, vs }: { key: string; ms: MapSettings; vs: ViewState }) =>
+        ({ key, ms, vs }: { key: LAYER_TYPE; ms: MapSettings; vs: MapViewState }) =>
           useVegaChart(key, ms, vs),
         {
           initialProps: {

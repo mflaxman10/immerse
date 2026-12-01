@@ -5,7 +5,7 @@ import React, { useEffect, useMemo, useState } from "react"
 import { INITIAL_VIEW_STATE, LAYER_TYPE } from "../constants"
 import { IVegaMap, VegaRasterMap } from "./vega-raster-map"
 import { useVegaChart } from "../hooks/use-vega-chart"
-import { PolygonMapSettings } from "../types"
+import { MapViewState, PolygonMapSettings } from "../types"
 import { useGeometryBounds } from "../hooks/use-geometry-bounds"
 
 export const VegaPolygonMap = ({
@@ -15,7 +15,7 @@ export const VegaPolygonMap = ({
   showLegend = true
 }: IVegaMap) => {
   const chartKey = LAYER_TYPE.POLYGON
-  const [viewState, setViewState] = useState(INITIAL_VIEW_STATE)
+  const [viewState, setViewState] = useState<MapViewState>(INITIAL_VIEW_STATE)
   const { vegaSpec, error: vegaError, loading: vegaLoading } = useVegaChart(
     chartKey,
     chartSettings as PolygonMapSettings,

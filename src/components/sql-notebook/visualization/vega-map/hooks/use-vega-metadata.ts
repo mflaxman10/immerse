@@ -11,7 +11,7 @@ export const useVegaMetadata = (chartKey: string) => {
     (vegaMetadata: string, vegaSpec: any) => {
       const colorScaleName = `${chartKey}_fillColor`
       const sizeScaleName = `${chartKey}_size`
-      let vegaMetadataJson = {}
+      let vegaMetadataJson: { scales?: LegendScale[] } = {}
       try {
         vegaMetadataJson = JSON.parse(vegaMetadata)
       } catch (e) {
@@ -53,5 +53,8 @@ export const useVegaMetadata = (chartKey: string) => {
     [chartKey]
   )
 
-  return [setLegendData, legendScales]
+  return [setLegendData, legendScales] as [
+    typeof setLegendData,
+    Array<LegendScale>
+  ]
 }

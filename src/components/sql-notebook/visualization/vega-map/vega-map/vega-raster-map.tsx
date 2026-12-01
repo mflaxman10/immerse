@@ -10,7 +10,12 @@ import { DEFAULT_BASEMAP, INITIAL_VIEW_STATE, LAYER_TYPE } from "../constants"
 import { clampLat, clampLon, getBounds } from "../utils"
 import { debounce } from "lodash"
 import { MapPopup } from "../map-popup/map-popup"
-import { MapSettings, PopupResults, PopupState } from "../types"
+import {
+  MapSettings,
+  MapViewState,
+  PopupResults,
+  PopupState
+} from "../types"
 import { MESSAGE_TYPES, Message } from "components/message/message"
 import { HeavyBitmapLayer } from "../layers/heavy-bitmap-layer"
 import { BASEMAP_OPTIONS } from "constants/charts"
@@ -32,9 +37,9 @@ export type IVegaMap = {
 type IVegaRasterMap = IVegaMap & {
   chartKey: LAYER_TYPE
   popupColumns: Array<string>
-  children: JSX.Element
-  viewState?: ViewState
-  setViewState?: (vs: ViewState) => void
+  children?: JSX.Element
+  viewState?: MapViewState
+  setViewState?: React.Dispatch<React.SetStateAction<MapViewState>>
   vegaSpec: any
   error?: string
   dataBounds: any
@@ -91,7 +96,7 @@ export const VegaRasterMap = ({
   }, [viewState, mapId, popupColumns, chartKey])
 
   const onHover = useCallback(
-    ({ bitmap }) => {
+    ({ bitmap }: any) => {
       if (bitmap?.pixel) {
         const pixel = bitmap.pixel
         getPopup(pixel)

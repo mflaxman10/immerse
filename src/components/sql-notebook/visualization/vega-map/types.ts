@@ -2,6 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { ChartField, ChartTypes } from "components/sql-notebook/types"
+import { ViewState } from "react-map-gl"
+
+export type MapViewState = ViewState & {
+  width?: number
+  height?: number
+}
 
 /**
  * PointMap Settings
@@ -21,35 +27,34 @@ type MapSettingsBase = {
   sizeField?: ChartField
 }
 
+export type MapSettingsValues = {
+  pointSize?: ChartField | number
+  dotDensity?: boolean
+  sizeRange?: number[] | null
+  border?: boolean
+  strokeWidth?: number
+  renderLimit?: number
+}
+
 export type PointMapSettings = MapSettingsBase & {
   latField: ChartField
   lonField: ChartField
-  colorField: ChartField
-  sizeField: ChartField
-  settings: {
-    pointSize: ChartField | number
-    dotDensity: boolean
-    renderLimit: number
-  }
+  colorField?: ChartField
+  sizeField?: ChartField
+  settings: MapSettingsValues
 }
 
 export type PolygonMapSettings = MapSettingsBase & {
   geomField: ChartField
-  colorField: ChartField
-  settings: {
-    border: boolean
-    renderLimit: number
-  }
+  colorField?: ChartField
+  settings: MapSettingsValues
 }
 
 export type LineMapSettings = MapSettingsBase & {
   geomField: ChartField
-  colorField: ChartField
-  sizeField: ChartField
-  settings: {
-    strokeWidth: number
-    renderLimit: number
-  }
+  colorField?: ChartField
+  sizeField?: ChartField
+  settings: MapSettingsValues
 }
 
 export type MapSettings =

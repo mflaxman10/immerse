@@ -33,7 +33,7 @@ export const useDomain = (
       try {
         domainQuery = asOrdinalDomainQuery(query, limit, field.field)
       } catch (e) {
-        setError(`Error parsing query: ${e?.message || "Unknown Error"}`)
+        setError(`Error parsing query: ${(e as Error)?.message || "Unknown Error"}`)
       }
       if (domainQuery) {
         setLoading(true)
@@ -54,7 +54,7 @@ export const useDomain = (
       try {
         domainQuery = asContinuousDomainQuery(query, field.field)
       } catch (e) {
-        setError(`Error parsing query: ${e?.message || "Unknown Error"}`)
+        setError(`Error parsing query: ${(e as Error)?.message || "Unknown Error"}`)
       }
 
       setLoading(true)
