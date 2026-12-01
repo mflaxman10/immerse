@@ -141,7 +141,7 @@ describe("combo chart reducer", () => {
   describe("CHANGE_DIMENSION_FORMAT", () => {
     const dateFormat = "dateFormat"
     const action = Line2Actions.changeDimensionFormat(id, dateFormat)
-    const state = line2Reducer[action.type](initialState, action)
+    const state = (line2Reducer[action.type] as any)(initialState, action)
 
     it("should set the dateFormat of all dimensions with a non-null value", () => {
       const nonNullDimensions = state[id].dimensions.filter((dim) =>

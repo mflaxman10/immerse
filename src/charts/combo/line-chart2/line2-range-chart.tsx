@@ -31,16 +31,16 @@ const getRangeConfigSpec = (configSpec: Config) => ({
 })
 
 const fetchData = ({
-  baseCrossfilter: { getCrossfilter = noop },
+  baseCrossfilter: { getCrossfilter = noop as any },
   fetchRangeData = noop,
-  dataSources = {},
-  configSpec = {},
-  querySpec = {},
-  id = null
+  dataSources = {} as any,
+  configSpec = {} as any,
+  querySpec = {} as any,
+  id = null as any
 }: Props) => {
-  const multiGlobalFilterStrings = Object.values(dataSources).map(({ table }) =>
-    getCrossfilter(table).getGlobalFilterString()
-  )
+  const multiGlobalFilterStrings = Object.values(
+    dataSources
+  ).map(({ table }: any) => getCrossfilter(table).getGlobalFilterString())
 
   // Map and pass in list of globalfilterstrings
   fetchRangeData({ ...querySpec, multiGlobalFilterStrings }, configSpec, id)
@@ -63,7 +63,7 @@ const getBindings = (
     setFocusChartExtentAndClearFilter,
     clearFocusChartExtent
   },
-  { props: { id: chartId } = {} }
+  { props: { id: chartId } = {} as any }
 ) => ({
   "brushMove.component": setFocusChartExtent,
   "brushEnd.component": setFocusChartExtentAndClearFilter,

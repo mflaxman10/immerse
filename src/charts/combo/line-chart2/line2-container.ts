@@ -56,13 +56,14 @@ import { COLOR_DIMENSION_LABEL, X_AXIS_DIMENSION_LABEL } from "./line2-consts"
 
 export interface QuerySpec extends BaseQuerySpec {
   id: string
+  dataSources?: Dictionary<any>
   multiGlobalFilterStrings?: string[]
 }
 
 type RangeQuerySpec = BaseQuerySpec
 
 export interface BaseQuerySpec {
-  dimension: any[]
+  dimensions: any[]
   measures: any[]
   dataSource: string
   filterString: string
@@ -107,7 +108,7 @@ interface ConfigSpec {
 }
 
 export interface DataSource {
-  index: number
+  index: string
   table: string
 }
 
@@ -178,7 +179,7 @@ const normalizeSourcesAndDimension = ({
 }: NormalizeSourcesParams) => ({
   dataSources: filterMultiSources(
     singleDataSource
-      ? { 0: { table: singleDataSource, index: 0 } }
+      ? { 0: { table: singleDataSource, index: "0" } }
       : dataSources
   ),
   dimensions: normalizeSelectors(dimensions),
@@ -298,9 +299,9 @@ export function mapStateToProps(state, { id, baseCrossfilter }) {
   const dimensionFormats = getDimensionFormats(dimensions)
 
   // Use "map over sources" helper
-  const binExtent = values(dataSources).reduce(
+  const binExtent = (values(dataSources) as DataSource[]).reduce(
     // Changed from reduce index to 'index' prop stored on dataSource - re-test
-    (currentExtent, { index }) => {
+    (currentExtent: any[], { index }) => {
       const xDimensionForSource = getXAxisDimension(dimensions, index)
       return [
         xDimensionForSource.currentLowValue,
@@ -390,7 +391,8 @@ export function mapStateToProps(state, { id, baseCrossfilter }) {
       legendTitle: chartState.dimensions[1].label || "Legend",
       legendIsEnabled: Boolean(hasColorDimension || hasMultipleMeasures),
       xDomain:
-        rangeBrushExtent || getXDomain(chartState.dimensions, xDim.extract),
+        rangeBrushExtent ||
+        getXDomain(chartState.dimensions, Boolean(xDim.extract)),
       yDomain: getLockedDomain(yMeasures),
       y2Domain: getLockedDomain(y2Measures),
       // TODO: multiSource
@@ -478,7 +480,7 @@ const filterDimensionsByMultiSourceIndex = (dimensions, multiSourceIndex) =>
       Number(dimension.multiSourceIndex) === Number(multiSourceIndex)
   )
 
-function getPalette(chartState) {
+function getPalette(chartState): any[] {
   const dataSourceKeys = Object.keys(chartState.multiSources || {}).filter(
     (multiSourceIndex) =>
       getMeasuresForDataSourceIndex(
@@ -493,25 +495,32 @@ function getPalette(chartState) {
           chartState.color[multiSourceIndex]
             ? transformColorToPalette(
                 chartState.color[multiSourceIndex],
-                isSelectorUsable(
-                  filterDimensionsByMultiSourceIndex(
-                    chartState.dimensions,
-                    multiSourceIndex
-                  )[1]
-                ) &&
-                  filterDimensionsByMultiSourceIndex(
-                    chartState.dimensions,
-                    multiSourceIndex
-                  )[1].showOther,
+                Boolean(
+                  isSelectorUsable(
+                    filterDimensionsByMultiSourceIndex(
+                      chartState.dimensions,
+                      multiSourceIndex
+                    )[1]
+                  ) &&
+                    filterDimensionsByMultiSourceIndex(
+                      chartState.dimensions,
+                      multiSourceIndex
+                    )[1].showOther
+                ),
                 Number(multiSourceIndex)
               )
-            : {}
+            : []
         )
-        .reduce((colors, sourceColors) => [...colors, ...sourceColors], [])
+        .reduce(
+          (colors: any[], sourceColors: any[]) => [...colors, ...sourceColors],
+          []
+        )
     : transformColorToPalette(
         chartState.color,
-        isSelectorUsable(chartState.dimensions[1]) &&
-          chartState.dimensions[1].showOther,
+        Boolean(
+          isSelectorUsable(chartState.dimensions[1]) &&
+            chartState.dimensions[1].showOther
+        ),
         0
       )
 }

@@ -225,6 +225,7 @@ export interface Measure extends BaseSelector {
 
 export interface Dimension extends BaseSelector {
   newHeatMapDimension?: Boolean
+  showOther?: boolean
   autobin: boolean
   extentsSet: boolean
   currentHighValue: BinValue

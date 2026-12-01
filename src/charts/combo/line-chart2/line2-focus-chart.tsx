@@ -21,17 +21,17 @@ const defaultBinTranslations = {
 
 const fetchData = (
   {
-    baseCrossfilter = {},
+    baseCrossfilter = {} as any,
     fetchFocusData = noop,
-    querySpec = {},
-    configSpec = {},
-    id = null,
-    dataSource = {},
-    dataSources = {}
+    querySpec = {} as any,
+    configSpec = {} as any,
+    id = null as any,
+    dataSource = {} as any,
+    dataSources = {} as any
   }: Readonly<Line2FocusChartProps>,
   sourcesNeedingColorGroupReset: boolean
 ): void => {
-  const multiGlobalFilterStrings = values(dataSources).map(({ table }) =>
+  const multiGlobalFilterStrings = values(dataSources).map(({ table }: any) =>
     baseCrossfilter.getCrossfilter(table, id).getGlobalFilterString()
   )
   // Map and pass in list of globalfilterstrings
@@ -77,7 +77,7 @@ const getBindings = (
     hideTooltip,
     moveTooltip
   },
-  { props: { id: chartId } = {} }
+  { props: { id: chartId } = {} as any }
 ) => {
   return {
     "brushMove.component brushEnd.component": (...args) =>
@@ -124,10 +124,11 @@ const getBindings = (
 interface Line2FocusChartProps extends Props {
   rangeChartIsVisible: boolean
   legendCollapsed: boolean
-  toggleChartLegend: () => {}
+  toggleChartLegend: (id?: any) => void
+  hasRightAxisMeasure?: boolean
 }
 
-class Line2FocusChart extends PureComponent<Line2FocusChartProps, {}> {
+class Line2FocusChart extends PureComponent<Line2FocusChartProps, any> {
   constructor(props) {
     super(props)
 
@@ -135,7 +136,7 @@ class Line2FocusChart extends PureComponent<Line2FocusChartProps, {}> {
 
     this.state = { ...Line2FocusChart.initialState }
     this.bindings = {
-      ...getBindings(this.props, this),
+      ...getBindings(this.props as any, this),
       "tooltipMove.component": this.moveFloatingLegend,
       "tooltipHide.component": this.hideFloatingLegend
     }
@@ -217,7 +218,7 @@ class Line2FocusChart extends PureComponent<Line2FocusChartProps, {}> {
         shouldTransformPercentage,
         rangeChartIsVisible
       } = {},
-      configSpec = {},
+      configSpec = {} as any,
       querySpec,
       chart: { multiSources = {}, dataSource = "" },
       chart,
@@ -231,7 +232,9 @@ class Line2FocusChart extends PureComponent<Line2FocusChartProps, {}> {
     const chartIsMultiSource = isChartMultiSource(chart)
     const chartExtent = rangeBrushExtent || binExtent
     if (this.isBinnedByTime) {
-      this.binTranslations.auto = this.selectAutoTimeBin(chartExtent)
+      this.binTranslations.auto = this.selectAutoTimeBin(
+        chartExtent as [any, any]
+      )
     }
     const dataSources = chartIsMultiSource
       ? multiSources

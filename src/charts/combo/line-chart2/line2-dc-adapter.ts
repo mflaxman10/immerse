@@ -153,26 +153,28 @@ export class DcAdapter {
     this.dataSources = {}
   }
   init(dataSources, baseCrossfilter, querySpec, setFilterString: Function) {
-    Object.values(dataSources).forEach(({ table, index }) => {
-      const xDimension = getXAxisDimension(querySpec.dimensions, index)
-      const crossfilter = baseCrossfilter.getCrossfilter(table, querySpec.id)
-      const dimension =
-        xDimension &&
-        xDimension.value &&
-        crossfilter.dimension(xDimension.value)
+    ;(Object.values(dataSources) as { table: any; index: any }[]).forEach(
+      ({ table, index }) => {
+        const xDimension = getXAxisDimension(querySpec.dimensions, index)
+        const crossfilter = baseCrossfilter.getCrossfilter(table, querySpec.id)
+        const dimension =
+          xDimension &&
+          xDimension.value &&
+          crossfilter.dimension(xDimension.value)
 
-      this.setDataSource(index, table)
-      this.setDimension(table, dimension)
-      this.getEvents(table).on("redrawGroup.component", (filterString) => {
-        if (this.dataSources[table]) {
-          this.dataSources[table].multiSourceIndexes.forEach(
-            (multiSourceIndex: string) => {
-              setFilterString(multiSourceIndex, filterString)
-            }
-          )
-        }
-      })
-    })
+        this.setDataSource(index, table)
+        this.setDimension(table, dimension)
+        this.getEvents(table).on("redrawGroup.component", (filterString) => {
+          if (this.dataSources[table]) {
+            this.dataSources[table].multiSourceIndexes.forEach(
+              (multiSourceIndex: string) => {
+                setFilterString(multiSourceIndex, filterString)
+              }
+            )
+          }
+        })
+      }
+    )
     return this
   }
 }

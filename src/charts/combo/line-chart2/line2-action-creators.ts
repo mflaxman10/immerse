@@ -526,7 +526,7 @@ export function changeMeasureFormat(id: string, index, format, formatType) {
 export function changeDimensionFormat(
   id: string,
   format: string,
-  dimensionIndex: number
+  dimensionIndex?: number
 ) {
   return {
     type: CHANGE_DIMENSION_FORMAT,
@@ -818,7 +818,7 @@ const query = async (
   dispatch,
   isMulti,
   dashboardId,
-  sourcesNeedingColorGroupReset
+  sourcesNeedingColorGroupReset?
 ) => {
   const unqueuedConnector = services.get("DbCon")
 
@@ -829,11 +829,13 @@ const query = async (
     dispatch(requestData(id))
   }
 
-  const loadedDataSources = Object.values(
+  const loadedDataSources = (Object.values(
     querySpec.dataSources
-  ).filter((dataSource) => sourceHasRequirements(querySpec, dataSource))
+  ) as any[]).filter((dataSource) =>
+    sourceHasRequirements(querySpec, dataSource)
+  )
   const querySpecsBySource = map(
-    scopeQuerySpecToSource(querySpec, id, configSpec, isRangeQuery),
+    scopeQuerySpecToSource(querySpec, id),
     loadedDataSources
   )
 
@@ -969,13 +971,13 @@ const query = async (
     }
   })
 
-  const pairsWithGroups = await Promise.all(pairsPromisesWithGroups).catch(
+  const pairsWithGroups = (await Promise.all(pairsPromisesWithGroups).catch(
     (error) => {
       // eslint-disable-next-line no-console
       console.error(error)
       dispatch(receiveError(error, id))
     }
-  )
+  )) as { groups: any; orderedData: { sourceIndex: any; data: any } }[]
   const groupSets = pairsWithGroups.map((d) => d.groups)
   const data = pairsWithGroups.reduce(
     (result, d) => ({

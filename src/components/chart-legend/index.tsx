@@ -12,17 +12,24 @@ type DataSource = {
 
 interface ChartLegendProps {
   hasRightAxisMeasure?: boolean
-  palette: any
-  chartType: string
-  dataSources: DataSource[]
+  palette?: any
+  chartType?: string
+  dataSources?: DataSource[]
   maxHeight: number
   legendCollapsed?: boolean
   toggleChartLegend?: () => void
-  top: number
-  left: number
-  isTooltipMode: boolean
-  tooltipDataPoint: any
+  top?: number
+  left?: number
+  isTooltipMode?: boolean
+  tooltipDataPoint?: any
   collapsible?: boolean
+  title?: string
+  children?: any
+  className?: string
+  forwardedRef?: any
+  collapsed?: boolean
+  uiConfigId?: string
+  onHeaderClick?: () => void
 }
 
 const getStyle = (top: number, left: number, maxHeight: number) => ({

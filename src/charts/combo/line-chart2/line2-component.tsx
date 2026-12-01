@@ -82,7 +82,7 @@ export default class Line2Component extends PureComponent<Props, {}> {
     deregisterDCAdapter(this.props.id)
   }
 
-  containerRef: HTMLDivElement = React.createRef()
+  containerRef = React.createRef<HTMLDivElement>()
   focusChartDcAdapter: DcAdapter
 
   addLineChart(lineChart) {
@@ -103,10 +103,12 @@ export default class Line2Component extends PureComponent<Props, {}> {
     })
   }
 
-  shouldSwitchToAutoBin = (extent) => {
+  shouldSwitchToAutoBin = (extent?) => {
     const { querySpec, chart } = this.props
     const dimensions = (isChartMultiSource(chart)
-      ? Object.values(chart.multiSources).map((ms) =>
+      ? (Object.values(chart.multiSources) as {
+          index: string
+        }[]).map((ms: { index: string }) =>
           getXAxisDimension(querySpec.dimensions, ms.index)
         )
       : [getXAxisDimension(querySpec.dimensions)]
@@ -123,7 +125,10 @@ export default class Line2Component extends PureComponent<Props, {}> {
           d.currentLowValue || d.min_val,
           d.currentHighValue || d.max_val
         ])
-        .reduce((acc, e) => [Math.min(acc[0], e[0]), Math.max(acc[1], e[1])])
+        .reduce((acc: any[], e: any[]) => [
+          Math.min(acc[0], e[0]),
+          Math.max(acc[1], e[1])
+        ])
     }
 
     if (extent && extent[0] instanceof Date) {

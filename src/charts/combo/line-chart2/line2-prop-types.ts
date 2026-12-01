@@ -7,6 +7,7 @@ import { DcAdapter } from "./line2-dc-adapter"
 
 export interface Config {
   palette: any[]
+  dimensions?: any[]
   dirtyPalettes: object
   chartType: string
   topN: any[]
@@ -56,7 +57,7 @@ export interface Props {
   clearFilterExtent: Function
   clearChartFilterString: Function
   baseCrossfilter: {
-    getCrossfilter: (dim: string) => Crossfilter
+    getCrossfilter: (dim: string, chartId?: string) => Crossfilter
   }
   chart: any
   configSpec: Config
@@ -76,6 +77,9 @@ export interface Props {
   setAutoBin: Function
   setBinning: Function
   setChartExtent: Function
+  setFocusChartExtent?: Function
+  setFocusChartExtentAndClearFilter?: Function
+  clearFocusChartExtent?: Function
   setFilterExtent: Function
   setFilterString: Function
   setXAxisDomain: Function
@@ -104,6 +108,9 @@ export interface Props {
   moveTooltip: Function
   legendCollapsed: boolean
   toggleChartLegend: () => void
+  parameterValues?: any
+  unlockColors: Function
+  onMouseMove?: Function
 }
 
 export const configSpecShape = {

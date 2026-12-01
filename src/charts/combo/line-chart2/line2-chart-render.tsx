@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import React, { ReactNode, PureComponent } from "react"
+import React, { PureComponent } from "react"
 import { Props, configSpecShape } from "./line2-prop-types"
 import lineChart2 from "./line2-adapter"
 import { DcAdapter } from "./line2-dc-adapter"
@@ -290,7 +290,7 @@ export default class Line2ChartRenderer extends PureComponent<Props, {}> {
     destroyChart(this.props.id)
   }
 
-  chartRef: ReactNode = React.createRef()
+  chartRef: React.MutableRefObject<HTMLDivElement | null> = { current: null }
   dcAdapter: DcAdapter = null
   lineChart = null
   hasChanges = false

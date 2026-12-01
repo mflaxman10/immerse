@@ -15,9 +15,15 @@ import "./styles.scss"
 type Props = {
   chartId: string
   yAxisLabel: string
+  y2AxisLabel?: string
   xAxisLabel: string
   updateYAxisLabel(value: string): void
   updateXAxisLabel(value: string): void
+  updateY2AxisLabel?(value: string): void
+  isEdit?: boolean
+  layout?: any
+  hasContinuousLegend?: boolean
+  markDashboardUnsaved?: () => void
 }
 
 // This is an overlay for charts that render their axes in heavyai-charting and heavyai-d3.

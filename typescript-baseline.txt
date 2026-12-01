@@ -32,85 +32,6 @@ src/actions/tables-meta-action-creators.ts|TS2345|Argument of type 'unknown' is 
 src/actions/user-configurable-ui-action-creators.ts|TS2339|Property 'savedThemeTint' does not exist on type '{ serversJSONColors: OmniColorSchemes; savedDatabaseStyles: UserConfig; previewStyles: Partial<Omit<UserConfig, "version">>; themeTint: any; }'.
 src/actions/user-configurable-ui-action-creators.ts|TS2339|Property 'savedUITheme' does not exist on type '{ serversJSONColors: OmniColorSchemes; savedDatabaseStyles: UserConfig; previewStyles: Partial<Omit<UserConfig, "version">>; themeTint: any; }'.
 src/actions/user-configurable-ui-action-creators.ts|TS2345|Argument of type '(dispatch: Dispatch, getState: () => AppState) => void' is not assignable to parameter of type 'AnyAction'.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2339|Property 'map' does not exist on type 'void | { groups: any; orderedData: { sourceIndex: any; data: any; }; }[]'.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2339|Property 'queryAsync' does not exist on type 'void'.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2339|Property 'queryAsync' does not exist on type 'void'.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2339|Property 'queryAsync' does not exist on type 'void'.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2339|Property 'queryAsync' does not exist on type 'void'.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2339|Property 'reduce' does not exist on type 'void | { groups: any; orderedData: { sourceIndex: any; data: any; }; }[]'.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2339|Property 'showOther' does not exist on type 'Dimension'.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2345|Argument of type '({ index: multiSourceIndex }: { index: any; }, idx: number) => void' is not assignable to parameter of type '(value: unknown, index: number, array: unknown[]) => void'.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2554|Expected 0 arguments, but got 1.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2554|Expected 0 arguments, but got 1.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2554|Expected 0 arguments, but got 1.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2554|Expected 0 arguments, but got 1.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2554|Expected 0 arguments, but got 1.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2554|Expected 0 arguments, but got 1.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2554|Expected 10 arguments, but got 9.
-src/charts/combo/line-chart2/line2-action-creators.ts|TS2554|Expected 2 arguments, but got 4.
-src/charts/combo/line-chart2/line2-chart-render.tsx|TS2322|Type 'ReactNode' is not assignable to type 'LegacyRef<HTMLDivElement>'.
-src/charts/combo/line-chart2/line2-chart-render.tsx|TS2322|Type 'RefObject<unknown>' is not assignable to type 'ReactNode'.
-src/charts/combo/line-chart2/line2-chart-render.tsx|TS2339|Property 'current' does not exist on type 'ReactNode'.
-src/charts/combo/line-chart2/line2-chart-render.tsx|TS2339|Property 'current' does not exist on type 'ReactNode'.
-src/charts/combo/line-chart2/line2-chart-render.tsx|TS2339|Property 'onMouseMove' does not exist on type 'Readonly<Props>'.
-src/charts/combo/line-chart2/line2-chart-render.tsx|TS2339|Property 'onMouseMove' does not exist on type 'Readonly<Props>'.
-src/charts/combo/line-chart2/line2-chart-render.tsx|TS2339|Property 'parameterValues' does not exist on type 'Readonly<Props>'.
-src/charts/combo/line-chart2/line2-chart-render.tsx|TS2339|Property 'parameterValues' does not exist on type 'Readonly<Props>'.
-src/charts/combo/line-chart2/line2-chart-render.tsx|TS2339|Property 'unlockColors' does not exist on type 'Readonly<Props>'.
-src/charts/combo/line-chart2/line2-chart-render.tsx|TS2551|Property 'dimensions' does not exist on type 'QuerySpec'. Did you mean 'dimension'?
-src/charts/combo/line-chart2/line2-chart-render.tsx|TS2551|Property 'dimensions' does not exist on type 'QuerySpec'. Did you mean 'dimension'?
-src/charts/combo/line-chart2/line2-component.tsx|TS2322|Type '{ chartId: string; yAxisLabel: string; y2AxisLabel: string; xAxisLabel: string; updateXAxisLabel: (value: string) => any; updateYAxisLabel: (value: string) => any; updateY2AxisLabel: (value: any) => any; }' is not assignable to type 'IntrinsicAttributes & Omit<Props, never>'.
-src/charts/combo/line-chart2/line2-component.tsx|TS2322|Type '{ children: Element[]; className: string; id: string; ref: HTMLDivElement; }' is not assignable to type 'DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>'.
-src/charts/combo/line-chart2/line2-component.tsx|TS2322|Type '{ rangeChartIsVisible: boolean; addLineChart: (lineChart: any) => void; removeLineChart: (lineChart: any) => void; containerRef: any; dcAdapter: DcAdapter; setFocusChartExtent: (d: any) => void; ... 50 more ...; moveTooltip: Function; }' is not assignable to type 'Readonly<Line2FocusChartProps>'.
-src/charts/combo/line-chart2/line2-component.tsx|TS2339|Property 'current' does not exist on type 'HTMLDivElement'.
-src/charts/combo/line-chart2/line2-component.tsx|TS2339|Property 'current' does not exist on type 'HTMLDivElement'.
-src/charts/combo/line-chart2/line2-component.tsx|TS2339|Property 'current' does not exist on type 'HTMLDivElement'.
-src/charts/combo/line-chart2/line2-component.tsx|TS2339|Property 'current' does not exist on type 'HTMLDivElement'.
-src/charts/combo/line-chart2/line2-component.tsx|TS2339|Property 'current' does not exist on type 'HTMLDivElement'.
-src/charts/combo/line-chart2/line2-component.tsx|TS2339|Property 'current' does not exist on type 'HTMLDivElement'.
-src/charts/combo/line-chart2/line2-component.tsx|TS2339|Property 'index' does not exist on type 'unknown'.
-src/charts/combo/line-chart2/line2-component.tsx|TS2339|Property 'unlockColors' does not exist on type 'Readonly<Props>'.
-src/charts/combo/line-chart2/line2-component.tsx|TS2345|Argument of type 'BinValue' is not assignable to parameter of type 'number'.
-src/charts/combo/line-chart2/line2-component.tsx|TS2345|Argument of type 'BinValue' is not assignable to parameter of type 'number'.
-src/charts/combo/line-chart2/line2-component.tsx|TS2551|Property 'dimensions' does not exist on type 'QuerySpec'. Did you mean 'dimension'?
-src/charts/combo/line-chart2/line2-component.tsx|TS2551|Property 'dimensions' does not exist on type 'QuerySpec'. Did you mean 'dimension'?
-src/charts/combo/line-chart2/line2-component.tsx|TS2554|Expected 1 arguments, but got 0.
-src/charts/combo/line-chart2/line2-component.tsx|TS2740|Type 'RefObject<unknown>' is missing the following properties from type 'HTMLDivElement': align, addEventListener, removeEventListener, accessKey, and 315 more.
-src/charts/combo/line-chart2/line2-container.ts|TS2339|Property 'filter' does not exist on type '{}'.
-src/charts/combo/line-chart2/line2-container.ts|TS2339|Property 'length' does not exist on type '{}'.
-src/charts/combo/line-chart2/line2-container.ts|TS2339|Property 'length' does not exist on type '{}'.
-src/charts/combo/line-chart2/line2-container.ts|TS2345|Argument of type 'number' is not assignable to parameter of type 'string'.
-src/charts/combo/line-chart2/line2-container.ts|TS2345|Argument of type 'number' is not assignable to parameter of type 'string'.
-src/charts/combo/line-chart2/line2-container.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'boolean'.
-src/charts/combo/line-chart2/line2-container.ts|TS2488|Type '{}' must have a '[Symbol.iterator]()' method that returns an iterator.
-src/charts/combo/line-chart2/line2-container.ts|TS2488|Type '{}' must have a '[Symbol.iterator]()' method that returns an iterator.
-src/charts/combo/line-chart2/line2-container.ts|TS2769|No overload matches this call.
-src/charts/combo/line-chart2/line2-dc-adapter.ts|TS2345|Argument of type '({ table, index }: { table: any; index: any; }) => void' is not assignable to parameter of type '(value: unknown, index: number, array: unknown[]) => void'.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2322|Type '{ fetchData: ({ baseCrossfilter, fetchFocusData, querySpec, configSpec, id, dataSource, dataSources }: Readonly<Line2FocusChartProps>, sourcesNeedingColorGroupReset: boolean) => void; onFilterExtentChange: (dcAdapter: any, filterExtent: any[], { timeBin, extract }: Config) => void; ... 50 more ...; moveTooltip: Func...' is not assignable to type 'Readonly<Props>'.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2322|Type '{}' is not assignable to type 'string'.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2339|Property 'floatingLegend' does not exist on type 'Readonly<{}>'.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2339|Property 'floatingLegend' does not exist on type 'Readonly<{}>'.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2339|Property 'hasRightAxisMeasure' does not exist on type 'Readonly<Line2FocusChartProps>'.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2339|Property 'id' does not exist on type '{}'.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2339|Property 'table' does not exist on type 'string | number | (() => ArrayIterator<string>) | { (callbackfn: (previousValue: string, currentValue: string, currentIndex: number, array: string[]) => string): string; (callbackfn: (previousValue: string, currentValue: string, currentIndex: number, array: string[]) => string, initialValue: string): string; <U>(cal...'.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2339|Property 'xAxisLabel' does not exist on type '{}'.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2345|Argument of type 'Readonly<Line2FocusChartProps>' is not assignable to parameter of type '{ setFilterExtent: any; setFocusChartExtentAndClearFilter: any; clearFocusChartExtent: any; clearFilterExtent: any; setXAxisLabel: any; setYAxisLabel: any; setY2AxisLabel: any; setBinning: any; ... 9 more ...; moveTooltip: any; }'.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2345|Argument of type 'any[]' is not assignable to parameter of type '[any, any]'.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2554|Expected 0 arguments, but got 1.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2554|Expected 1 arguments, but got 2.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2740|Type '{ children: Element; hasRightAxisMeasure: any; maxHeight: number; onHeaderClick: () => {}; collapsed: boolean; }' is missing the following properties from type 'ChartLegendProps': palette, chartType, dataSources, top, and 3 more.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2740|Type '{}' is missing the following properties from type 'Config': palette, dirtyPalettes, chartType, topN, and 34 more.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2740|Type '{}' is missing the following properties from type 'QuerySpec': id, dimension, measures, dataSource, and 4 more.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2740|Type '{}' is missing the following properties from type 'string[]': length, pop, push, concat, and 35 more.
-src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2741|Property 'getCrossfilter' is missing in type '{}' but required in type '{ getCrossfilter: (dim: string) => Crossfilter; }'.
-src/charts/combo/line-chart2/line2-range-chart.tsx|TS2322|Type '() => void' is not assignable to type '(dim: string) => Crossfilter'.
-src/charts/combo/line-chart2/line2-range-chart.tsx|TS2339|Property 'dimensions' does not exist on type 'Config'.
-src/charts/combo/line-chart2/line2-range-chart.tsx|TS2339|Property 'id' does not exist on type '{}'.
-src/charts/combo/line-chart2/line2-range-chart.tsx|TS2339|Property 'table' does not exist on type 'String'.
-src/charts/combo/line-chart2/line2-range-chart.tsx|TS2740|Type '{}' is missing the following properties from type 'Config': palette, dirtyPalettes, chartType, topN, and 34 more.
-src/charts/combo/line-chart2/line2-range-chart.tsx|TS2740|Type '{}' is missing the following properties from type 'QuerySpec': id, dimension, measures, dataSource, and 4 more.
-src/charts/combo/line-chart2/line2-range-chart.tsx|TS2740|Type '{}' is missing the following properties from type 'string[]': length, pop, push, concat, and 35 more.
-src/charts/combo/line-chart2/line2-reducer.unit.spec.ts|TS2554|Expected 3 arguments, but got 2.
 src/charts/combo/line2-chart-settings.tsx|TS2304|Cannot find name 'Dimension'.
 src/charts/combo/line2-chart-settings.tsx|TS2304|Cannot find name 'Measure'.
 src/charts/combo/line2-chart-settings.tsx|TS2304|Cannot find name 'Measure'.
@@ -139,12 +60,6 @@ src/components/annotations/index.ts|TS2345|Argument of type 'string | string[]' 
 src/components/annotations/index.ts|TS2345|Argument of type 'string | string[]' is not assignable to parameter of type 'string'.
 src/components/annotations/index.ts|TS2554|Expected 1 arguments, but got 2.
 src/components/annotations/index.ts|TS2554|Expected 1 arguments, but got 2.
-src/components/chart-axis-overlay/index.tsx|TS2339|Property 'hasContinuousLegend' does not exist on type 'Props'.
-src/components/chart-axis-overlay/index.tsx|TS2339|Property 'isEdit' does not exist on type 'Props'.
-src/components/chart-axis-overlay/index.tsx|TS2339|Property 'layout' does not exist on type 'Props'.
-src/components/chart-axis-overlay/index.tsx|TS2339|Property 'markDashboardUnsaved' does not exist on type 'Props'.
-src/components/chart-axis-overlay/index.tsx|TS2339|Property 'updateY2AxisLabel' does not exist on type 'Props'.
-src/components/chart-axis-overlay/index.tsx|TS2339|Property 'y2AxisLabel' does not exist on type 'Props'.
 src/components/chart-legend/floating-chart-legend.tsx|TS2322|Type '{ dataSources: any; palette: any; chartType: any; dataSourcesValues: {}; }' is not assignable to type 'SourceListProps'.
 src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'binningResolution' does not exist on type 'Readonly<{}>'.
 src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'chartType' does not exist on type 'Readonly<{}>'.
@@ -162,16 +77,8 @@ src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'measureFo
 src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'mousePosition' does not exist on type 'Readonly<{}>'.
 src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'palette' does not exist on type 'Readonly<{}>'.
 src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'yAxisPercentageFormat' does not exist on type 'Readonly<{}>'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2739|Type '{ children: Element; className: string; uiConfigId: string; collapsible: false; hasRightAxisMeasure: any; maxHeight: any; top: number; left: number; title: any; forwardedRef: RefObject<unknown>; }' is missing the following properties from type 'ChartLegendProps': palette, chartType, dataSources, isTooltipMode, tooltipDataPoint
 src/components/chart-legend/floating-chart-legend.tsx|TS2740|Type '{}' is missing the following properties from type 'DOMRect': height, width, x, y, and 5 more.
 src/components/chart-legend/floating-chart-legend.tsx|TS2740|Type '{}' is missing the following properties from type 'DOMRect': height, width, x, y, and 5 more.
-src/components/chart-legend/index.tsx|TS2339|Property 'children' does not exist on type 'ChartLegendProps'.
-src/components/chart-legend/index.tsx|TS2339|Property 'className' does not exist on type 'ChartLegendProps'.
-src/components/chart-legend/index.tsx|TS2339|Property 'collapsed' does not exist on type 'ChartLegendProps'.
-src/components/chart-legend/index.tsx|TS2339|Property 'forwardedRef' does not exist on type 'ChartLegendProps'.
-src/components/chart-legend/index.tsx|TS2339|Property 'onHeaderClick' does not exist on type 'ChartLegendProps'.
-src/components/chart-legend/index.tsx|TS2339|Property 'title' does not exist on type 'ChartLegendProps'.
-src/components/chart-legend/index.tsx|TS2339|Property 'uiConfigId' does not exist on type 'ChartLegendProps'.
 src/components/chart-legend/source-list.tsx|TS2304|Cannot find name 'DataValue'.
 src/components/chart-settings-format/chart-date-format.tsx|TS2322|Type '{}' is not assignable to type 'Dimension | Measure'.
 src/components/chart-settings-format/chart-date-format.tsx|TS2339|Property 'dateFormat' does not exist on type 'Dimension | Measure'.
@@ -557,7 +464,7 @@ src/reducers/charts/charts-reducer.ts|TS2322|Type 'string' is not assignable to 
 src/reducers/charts/charts-reducer.ts|TS2345|Argument of type '(l: any) => any' is not assignable to parameter of type 'number'.
 src/reducers/charts/charts-reducer.ts|TS2345|Argument of type '<T>(obj: T) => T' is not assignable to parameter of type 'number'.
 src/reducers/charts/charts-reducer.ts|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'object'.
-src/reducers/charts/charts-reducer.ts|TS2345|Argument of type '{ chartId: any; selectorType: string; trueIndex: any; setter: (selector: Dimension) => { numOfBins: number; loading: boolean; inactive: boolean; minMax: any[]; initDomain: any[]; min_val: any; max_val: any; ... 19 more ...; value: string; } | { ...; }; multiSourceIndex: any; elasticX: any; elasticY: any; }' is not assignable to parameter of type '{ chartId: any; selectorType: any; selectorIndex: any; trueIndex: any; multiSourceIndex: any; setter: any; elasticX: any; elasticY: any; }'.
+src/reducers/charts/charts-reducer.ts|TS2345|Argument of type '{ chartId: any; selectorType: string; trueIndex: any; setter: (selector: Dimension) => { numOfBins: number; loading: boolean; inactive: boolean; minMax: any[]; initDomain: any[]; min_val: any; max_val: any; ... 20 more ...; value: string; } | { ...; }; multiSourceIndex: any; elasticX: any; elasticY: any; }' is not assignable to parameter of type '{ chartId: any; selectorType: any; selectorIndex: any; trueIndex: any; multiSourceIndex: any; setter: any; elasticX: any; elasticY: any; }'.
 src/reducers/charts/charts-reducer.ts|TS2345|Argument of type '{ value: any; categories: any; type: any; hideOther: any; initMinMax: any; color: any; }' is not assignable to parameter of type '{ value: any; categories: any; type: any; hideOther: any; initMinMax: any; color: any; customRange: any; }'.
 src/reducers/charts/charts-reducer.ts|TS2554|Expected 0 arguments, but got 1.
 src/reducers/charts/charts-reducer.ts|TS2554|Expected 1 arguments, but got 0.
@@ -604,17 +511,15 @@ src/utils/global-expressions.ts|TS2554|Expected 0 arguments, but got 1.
 src/utils/global-expressions.ts|TS2554|Expected 0 arguments, but got 1.
 src/utils/positioning-helpers.tsx|TS2353|Object literal may only specify known properties, and 'defaultValue' does not exist in type '{ asJSON?: boolean; }'.
 src/utils/theme-hooks.tsx|TS2339|Property 'connection' does not exist on type 'DefaultRootState'.
-src/vega/actions/custom-sql-data-selection-thunks.ts|TS2339|Property 'validateQuery' does not exist on type 'void'.
-src/vega/actions/custom-sql-data-selection-thunks.ts|TS2339|Property 'validateQuery' does not exist on type 'void'.
-src/vega/actions/custom-sql-data-selection-thunks.ts|TS2554|Expected 0 arguments, but got 1.
-src/vega/actions/custom-sql-data-selection-thunks.ts|TS2554|Expected 0 arguments, but got 1.
+src/vega/actions/custom-sql-data-selection-thunks.ts|TS2353|Object literal may only specify known properties, and 'table' does not exist in type '{ connector: any; dashboardId?: any; chartId?: any; keyModifier?: any; tableName?: string; }'.
+src/vega/actions/custom-sql-data-selection-thunks.ts|TS2353|Object literal may only specify known properties, and 'table' does not exist in type '{ connector: any; dashboardId?: any; chartId?: any; keyModifier?: any; tableName?: string; }'.
 src/vega/actions/custom-sql-data-selection-thunks.ts|TS2554|Expected 0 arguments, but got 2.
 src/vega/actions/data-selection-thunks.ts|TS2322|Type 'string' is not assignable to type 'number'.
 src/vega/actions/data-selection-thunks.ts|TS2322|Type '{ type: string; table: any; column: any; name: any; sql: any; sharedCustom: boolean; globalCustom: boolean; }' is not assignable to type 'CustomSqlExpression'.
 src/vega/actions/data-selection-thunks.ts|TS2322|Type '{ type: string; table: any; column: any; name: any; sql: any; sharedCustom: boolean; globalCustom: boolean; }' is not assignable to type 'CustomSqlExpression'.
 src/vega/actions/data-selection-thunks.ts|TS2345|Argument of type '{ chartId: string; layerId: string; isMeasure: true; }' is not assignable to parameter of type '{ chartId: string; layerId: string; isMeasure: boolean; pmId: string; }'.
 src/vega/actions/data-selection-thunks.ts|TS2345|Argument of type '{ chartId: string; layerId: string; isMeasure: true; }' is not assignable to parameter of type '{ chartId: string; layerId: string; isMeasure: boolean; pmId: string; }'.
-src/vega/actions/data-selection-thunks.ts|TS2554|Expected 0 arguments, but got 1.
+src/vega/actions/data-selection-thunks.ts|TS2353|Object literal may only specify known properties, and 'table' does not exist in type '{ connector: any; dashboardId?: any; chartId?: any; keyModifier?: any; tableName?: string; }'.
 src/vega/actions/data-selection-thunks.ts|TS2554|Expected 0 arguments, but got 2.
 src/vega/actions/data-selection-thunks.ts|TS2554|Expected 0 arguments, but got 2.
 src/vega/actions/data-selection-thunks.ts|TS2554|Expected 0 arguments, but got 2.

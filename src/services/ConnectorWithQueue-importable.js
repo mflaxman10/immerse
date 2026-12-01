@@ -12,6 +12,7 @@
 //
 // yes, this is as dumb as it sounds.
 
+/** @type {(options: { connector: any; dashboardId?: any; chartId?: any; keyModifier?: any; tableName?: string }) => any} */
 export let importableCreateQueuedConnector = () => {}
 
 export function populateImportableCreateQueuedConnector(
