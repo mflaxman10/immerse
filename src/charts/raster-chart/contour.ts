@@ -201,7 +201,7 @@ export function* createContourLayer(
 
 export function* createContourPolygonLayer(
   chartId: string,
-  layerIdx: number | null | undefined
+  layerIdx?: number | null
 ) {
   const dc = Services.get("dc")
   const cfManager = Services.get("crossfilter")
@@ -264,7 +264,7 @@ export function* handleUpdateContourSettings({
   layerId = null
 }: {
   chartId: string
-  layerId: number | null | undefined
+  layerId?: number | null
 }): Generator {
   const { dcFlag, ...masterChartSpec } = yield select(
     rasterUtils.selectChart(chartId)
@@ -379,12 +379,12 @@ export function* setContourDimension(action) {
   } catch (e) {
     yield put(AppActions.setAppError("CHART_RENDER_ERROR", e))
     yield put(
-      ChartActions.updateSelector(
+      (ChartActions.updateSelector(
         action.chartId,
         "dimensions",
         action.index,
         mergeR({ loading: false, isError: true })
-      )
+      ) as unknown) as AnyAction
     )
     yield put(
       (updateChart(action.chartId, { loading: false }) as unknown) as AnyAction
@@ -426,12 +426,12 @@ export function* setContourMeasure(action) {
   } catch (e) {
     yield put(AppActions.setAppError("CHART_RENDER_ERROR", e))
     yield put(
-      ChartActions.updateSelector(
+      (ChartActions.updateSelector(
         action.chartId,
         "measures",
         action.index,
         mergeR({ loading: false, isError: true })
-      )
+      ) as unknown) as AnyAction
     )
     yield put(
       (updateChart(action.chartId, { loading: false }) as unknown) as AnyAction

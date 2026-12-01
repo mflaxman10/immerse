@@ -40,12 +40,12 @@ export function* setPointmapPostFilter(action) {
   } catch (e) {
     yield put(AppActions.setAppError("CHART_RENDER_ERROR", e))
     yield put(
-      updateSelector(
+      (updateSelector(
         action.chartId,
         "postFilters",
         action.index,
         mergeR({ loading: false, isError: true })
-      )
+      ) as unknown) as AnyAction
     )
     yield put(
       (updateChart(action.chartId, { loading: false }) as unknown) as AnyAction

@@ -25,12 +25,12 @@ import {
 export function* handleUpdateWindbarbSettings({
   chartId,
   layerName = null,
-  layerSpec
+  layerSpec = null
 }): Generator {
   const { dcFlag, ...chartStateSpec } = yield select(selectChart(chartId))
 
   const { id: dashboardId, selectedTabId: tabId } = yield select(
-    (state) => state.dashboard
+    (state: any) => state.dashboard
   )
 
   const chartSpec = layerSpec ? layerSpec : chartStateSpec
@@ -70,7 +70,8 @@ export function* handleUpdateWindbarbSettings({
         rasterLegendConfig(chartSpec, "colorDomain"),
         rasterLegendConfig(chartSpec, "legendLocked") || false,
         rasterShowOther,
-        chartSpec.dataSource
+        chartSpec.dataSource,
+        chartSpec.fullColorHashing
       )
     )
 

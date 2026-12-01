@@ -525,7 +525,9 @@ export function getColorBlock(
         title: `${colorMeasure.label} ${
           colorMeasure.custom
             ? "[custom]"
-            : `[${process(colorMeasure.table, { useDisplayName: true })}]`
+            : `[${(process as any)(colorMeasure.table, {
+                useDisplayName: true
+              })}]`
         }`,
         open: legendOpen,
         locked: legendLocked
@@ -558,7 +560,7 @@ export function isLayerHidden(layer) {
 
 export function* getChartColor(color) {
   const paletteMappings: Array<PaletteMapping> = yield select(
-    (state) => state.sharedSettings?.mappings
+    (state: any) => state.sharedSettings?.mappings
   )
 
   const sharedColorsEnabled = getFeatureFlag(

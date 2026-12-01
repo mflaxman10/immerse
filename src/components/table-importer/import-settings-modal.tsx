@@ -28,7 +28,9 @@ const ImportSettingsModal: FC<IImportSettingsModalProps> = ({
   requestImportPreviewData,
   shouldShowGeoImportOptions
 }) => {
-  const [localCopyParams, setLocalCopyParams] = useState({})
+  const [localCopyParams, setLocalCopyParams] = useState<
+    Partial<ImportSettings>
+  >({})
   const dispatch = useDispatch()
   const copyParams: ImportSettings = useSelector(
     ({ importer }: { importer: ImporterState }) => importer.settings

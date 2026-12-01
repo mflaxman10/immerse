@@ -128,7 +128,7 @@ function buildHostToIdx(basemaps: Basemap[]): Record<string, number[]> {
       addHost(value, idx)
     } else {
       if (value.sources) {
-        Object.values(value.sources).forEach((source) => {
+        Object.values(value.sources).forEach((source: any) => {
           if (source.tiles) {
             source.tiles.forEach((tile) => addHost(tile, idx))
           } else if (source.url) {

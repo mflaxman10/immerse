@@ -123,9 +123,9 @@ export function* createHeatLayer(layerSpec) {
 
 export function* handleUpdateGeoHeatSettings({
   chartId,
-  layerName,
-  type,
-  layerSpec
+  layerName = null,
+  type = null,
+  layerSpec = null
 }): Generator {
   const { dcFlag, ...chartStateSpec } = yield select(
     rasterUtils.selectChart(chartId)
@@ -205,12 +205,12 @@ export function* setGeoHeatDimension(action) {
   } catch (e) {
     yield put(AppActions.setAppError("CHART_RENDER_ERROR", e))
     yield put(
-      ChartActions.updateSelector(
+      (ChartActions.updateSelector(
         action.chartId,
         "dimensions",
         action.index,
         mergeR({ loading: false, isError: true })
-      )
+      ) as unknown) as AnyAction
     )
     yield put(
       (updateChart(action.chartId, { loading: false }) as unknown) as AnyAction

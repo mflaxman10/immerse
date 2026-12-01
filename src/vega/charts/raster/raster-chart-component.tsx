@@ -5,7 +5,9 @@ import React, { FC, useEffect, useState } from "react"
 import * as HeavyAIDraw from "import-shims/heavyai-draw"
 
 import {
+  BoundingBoxFilter,
   Filter,
+  Point,
   andFilter,
   distanceFilter,
   notNullFilter,
@@ -13,6 +15,7 @@ import {
   polygonFilter,
   boundingBoxFilter
 } from "vega/constants/filter-types"
+import { VegaPointmapQuerySpec } from "vega/charts/types"
 import MapComponent from "./map-component"
 import { VegaMapSize, VegaMapBounds } from "./types"
 import * as LatLonUtils from "./utils-latlon"
@@ -21,12 +24,12 @@ interface Props {
   chartId: string
   imageData: string
   isDataLoading: boolean
-  querySpec: object
+  querySpec: VegaPointmapQuerySpec
   dataBounds: VegaMapBounds | null
   basemap: any
   width: number
   height: number
-  layerBBOXfilters: []
+  layerBBOXfilters: { chartId?: string; filter: BoundingBoxFilter }[]
   actions: {
     setCrossFilter: Function
     fetchRasterData: Function
@@ -98,6 +101,7 @@ const RasterChartComponent: FC<Props> = ({
           shapeFilters.push(
             distanceFilter(
               querySpec.table,
+              querySpec.table,
               querySpec.latMeasure.label,
               querySpec.lonMeasure.label,
               querySpec.latMeasure.type,
@@ -126,12 +130,13 @@ const RasterChartComponent: FC<Props> = ({
           shapeFilters.push(
             polygonFilter(
               querySpec.table,
+              querySpec.table,
               querySpec.latMeasure.label,
               querySpec.lonMeasure.label,
               querySpec.latMeasure.type,
               querySpec.lonMeasure.type,
               verts.map((vert) => {
-                const point = [0, 0]
+                const point: Point = [0, 0]
                 HeavyAIDraw.Point2d.transformMat2d(point, vert, xform)
                 LatLonUtils.conv900913To4326(point, point)
                 return point
@@ -169,6 +174,7 @@ const RasterChartComponent: FC<Props> = ({
   useEffect(() => {
     if (size && size.width && size.height && bounds && querySpec) {
       const bboxFilter = boundingBoxFilter(
+        querySpec.table,
         querySpec.table,
         querySpec.latMeasure.label,
         querySpec.lonMeasure.label,

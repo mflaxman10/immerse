@@ -75,7 +75,7 @@ const MapComponent: FC<Props> = ({
   const pointLayer = {
     id: "overlay",
     source: "overlay",
-    type: "raster",
+    type: "raster" as const,
     paint: { "raster-opacity": 0.85, "raster-fade-duration": 0 }
   }
 

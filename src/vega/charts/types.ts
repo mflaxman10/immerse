@@ -653,7 +653,7 @@ export type VegaPointmapQuerySpec = {
   table: string
   lonMeasure: VegaPointmapMeasure
   latMeasure: VegaPointmapMeasure
-  appliedFilters: Filter[]
+  appliedFilters: FilterAndCohort[]
 }
 
 export type VegaChart = VegaComboChart | VegaPointmapChart | VegaBoxPlotChart

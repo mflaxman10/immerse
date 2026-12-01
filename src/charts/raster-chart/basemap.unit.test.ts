@@ -21,7 +21,15 @@ describe("getAvailableBasemapsForChart", () => {
   it("excludes styled variants from the rastermap list", () => {
     const options = getAvailableBasemapsForChart({ type: "rastermap" } as any)
     const labels = options.map((o) => o.label)
-    for (const variant of ["Odyssey", "Vintage", "Decimal", "North-Star", "Basic", "Bright", "Outdoors"]) {
+    for (const variant of [
+      "Odyssey",
+      "Vintage",
+      "Decimal",
+      "North-Star",
+      "Basic",
+      "Bright",
+      "Outdoors"
+    ]) {
       expect(labels).not.toContain(variant)
     }
   })

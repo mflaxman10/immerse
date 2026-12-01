@@ -26,7 +26,7 @@ const buildPointmapQuery = (querySpec: VegaPointmapQuerySpec) => {
 
   if (querySpec.appliedFilters.length) {
     querySpec.appliedFilters.forEach((f) => {
-      where = where.concat(buildFilterSql([f], table))
+      where = where.concat(buildFilterSql([f.filter], table))
     })
   }
 

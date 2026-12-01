@@ -33,11 +33,11 @@ export function* setPointmapOrWindbarbMeasure(action) {
       // If POINT type, update both x and y measures simultaneously (POINT fills both)
       const { measures } = chart
       const xMeasureIndex = findIndex(
-        (measure) => measure.name === "x",
+        (measure: any) => measure.name === "x",
         measures
       )
       const yMeasureIndex = findIndex(
-        (measure) => measure.name === "y",
+        (measure: any) => measure.name === "y",
         measures
       )
 
@@ -62,25 +62,35 @@ export function* setPointmapOrWindbarbMeasure(action) {
 
       if (dimensions.filter((d) => isSelectorUsable(d)).length > 0) {
         // when dimension selected, we add lat & lon columns for popup columns
-        yield put(ActionTypes.addPopupColumn(action.chartId, newMeasure))
+        yield put(
+          (ActionTypes.addPopupColumn(
+            action.chartId,
+            newMeasure
+          ) as unknown) as AnyAction
+        )
         // Apply default format for the new popup column
         yield put(
-          ActionTypes.setPopupColumnFormat(
+          (ActionTypes.setPopupColumnFormat(
             action.chartId,
             action.selector,
             getDefaultFormat(newMeasure.type)
-          )
+          ) as unknown) as AnyAction
         )
       } else if (action.index !== 0 && action.index !== 1) {
         // without dimension, we don't show lat & lon in popups but color and size measures
-        yield put(ActionTypes.addPopupColumn(action.chartId, newMeasure))
+        yield put(
+          (ActionTypes.addPopupColumn(
+            action.chartId,
+            newMeasure
+          ) as unknown) as AnyAction
+        )
         // Apply default format for the new popup column
         yield put(
-          ActionTypes.setPopupColumnFormat(
+          (ActionTypes.setPopupColumnFormat(
             action.chartId,
             action.selector,
             getDefaultFormat(newMeasure.type)
-          )
+          ) as unknown) as AnyAction
         )
       }
 
@@ -104,12 +114,12 @@ export function* setPointmapOrWindbarbMeasure(action) {
   } catch (e) {
     yield put(AppActions.setAppError("CHART_RENDER_ERROR", e))
     yield put(
-      ChartActions.updateSelector(
+      (ChartActions.updateSelector(
         action.chartId,
         "measures",
         action.index,
         mergeR({ loading: false, isError: true })
-      )
+      ) as unknown) as AnyAction
     )
     yield put(
       (updateChart(action.chartId, { loading: false }) as unknown) as AnyAction

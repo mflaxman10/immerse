@@ -186,7 +186,7 @@ function* handlePopups(chartId: string, PolyLayer, spec) {
   const { measures, dimensions, hoverSelectedColumns = [] } = spec
   if (doJoin(spec)) {
     const popupColumns = ["key0"]
-    const popupColumnsMapped = {
+    const popupColumnsMapped: Record<string, any> = {
       key0: dimensions[0].label
     }
     // Color measure, add if exists
@@ -379,9 +379,9 @@ export function* handleUpdatePolySettings({
   chartId,
   layerSpec
 }: {
-  layerName: string
+  layerName?: string
   chartId: string
-  layerSpec: any
+  layerSpec?: any
 }): Generator {
   const { dcFlag, ...chartStateSpec } = yield select(
     rasterUtils.selectChart(chartId)
@@ -534,15 +534,20 @@ export function* setPolyMeasure(action) {
       const { measures } = updatedChart
       const newMeasure = measures[action.index]
 
-      yield put(ActionTypes.addPopupColumn(action.chartId, newMeasure))
+      yield put(
+        (ActionTypes.addPopupColumn(
+          action.chartId,
+          newMeasure
+        ) as unknown) as AnyAction
+      )
 
       // Apply default format for the new popup column
       yield put(
-        ActionTypes.setPopupColumnFormat(
+        (ActionTypes.setPopupColumnFormat(
           action.chartId,
           action.selector,
           getDefaultFormat(newMeasure.type)
-        )
+        ) as unknown) as AnyAction
       )
     }
 
@@ -550,12 +555,12 @@ export function* setPolyMeasure(action) {
   } catch (e) {
     yield put(AppActions.setAppError("CHART_RENDER_ERROR", e))
     yield put(
-      ChartActions.updateSelector(
+      (ChartActions.updateSelector(
         action.chartId,
         "measures",
         action.index,
         mergeR({ loading: false, isError: true })
-      )
+      ) as unknown) as AnyAction
     )
     yield put(
       (updateChart(action.chartId, { loading: false }) as unknown) as AnyAction

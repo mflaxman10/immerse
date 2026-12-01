@@ -280,6 +280,10 @@ export function* handleUpdateRastermapSettings({
   chartId,
   layerName,
   layerSpec
+}: {
+  chartId: string
+  layerName?: string
+  layerSpec?: any
 }): Generator {
   const { dcFlag, ...chartStateSpec } = yield select(
     rasterUtils.selectChart(chartId)
@@ -318,11 +322,11 @@ export function* setRastermapMeasure(action) {
       // (same behavior as pointmap)
       const { measures } = yield select(rasterUtils.selectChart(action.chartId))
       const xMeasureIndex = findIndex(
-        (measure) => measure.name === "x",
+        (measure: { name: string }) => measure.name === "x",
         measures
       )
       const yMeasureIndex = findIndex(
-        (measure) => measure.name === "y",
+        (measure: { name: string }) => measure.name === "y",
         measures
       )
 
@@ -341,12 +345,12 @@ export function* setRastermapMeasure(action) {
   } catch (e) {
     yield put(AppActions.setAppError("CHART_RENDER_ERROR", e))
     yield put(
-      ChartActions.updateSelector(
+      (ChartActions.updateSelector(
         action.chartId,
         "measures",
         action.index,
         mergeR({ loading: false, isError: true })
-      )
+      ) as unknown) as AnyAction
     )
     yield put(
       (updateChart(action.chartId, { loading: false }) as unknown) as AnyAction

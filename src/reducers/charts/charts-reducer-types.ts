@@ -49,6 +49,7 @@ export interface MultiSource {
 export type Basemap = {
   label: string
   value: Style | string
+  default?: boolean
 }
 export type RestrictedDimensionType = "Numeric" | "Time"
 export interface ChartState {

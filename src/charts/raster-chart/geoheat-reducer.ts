@@ -279,7 +279,11 @@ function deleteRasterLayerReducer(state, { chartId, deleteLayerId }) {
     dimensions
   )
 
-  const layers = remove(deleteLayerId, 1, state[chartId].layers)
+  const layers = remove(
+    deleteLayerId as number,
+    1,
+    state[chartId].layers as any[]
+  )
   let currentLayer = chart.currentLayer
 
   if (currentLayer === "master") {
@@ -296,7 +300,9 @@ function deleteRasterLayerReducer(state, { chartId, deleteLayerId }) {
     ...state,
     [chartId]: {
       ...chart,
-      ...(currentLayer === "master" ? {} : layers[currentLayer]),
+      ...(currentLayer === "master"
+        ? {}
+        : (layers[currentLayer] as Record<string, any>)),
       layers,
       currentLayer
     }
@@ -394,7 +400,11 @@ function saveLegendOpenStateReducer(state, { chartId, layerIndex, open }) {
       ...state,
       [chartId]: {
         ...chart,
-        layers: adjust((l) => ({ ...l, legendOpen: open }), layerIndex, layers)
+        layers: (adjust as any)(
+          (l) => ({ ...l, legendOpen: open }),
+          layerIndex,
+          layers
+        )
       }
     }
   } else {
@@ -435,10 +445,10 @@ function swapRasterLayersReducer(state, { chartId, source, target }) {
     ...state,
     [chartId]: {
       ...chart,
-      layers: compose(
-        set(lensIndex(source), targetVal),
-        set(lensIndex(target), sourceVal)
-      )(layers)
+      layers: (compose(
+        (set as any)(lensIndex(source), targetVal),
+        (set as any)(lensIndex(target), sourceVal)
+      ) as any)(layers)
     }
   }
 }

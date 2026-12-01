@@ -272,10 +272,10 @@ const setupListeners = ({ chartId, type }, dcChart) => {
   if (type === "backendScatter") {
     mountAction("xLabel", (_chart, _id, label) =>
       store.dispatch(createLabelUpdate(chartId, 0, label))
-    )({ chartId }, dcChart)
+    )({ id: chartId }, dcChart)
     mountAction("yLabel", (_chart, _id, label) =>
       store.dispatch(createLabelUpdate(chartId, 1, label))
-    )({ chartId }, dcChart)
+    )({ id: chartId }, dcChart)
   } else {
     dcChart.map().on("moveend", () => {
       if (chartId) {
@@ -363,7 +363,7 @@ const setupListeners = ({ chartId, type }, dcChart) => {
       }
     })
 
-    dcChart.map().on("zoomstart", () => zoomCallback(chartId, dcChart))
+    dcChart.map().on("zoomstart", () => zoomCallback(chartId))
   }
 }
 

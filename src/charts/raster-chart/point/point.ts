@@ -258,14 +258,14 @@ export function* createPointLayer({
 export function* handleUpdatePointmapSettings({
   chartId,
   layerName = null,
-  layerSpec
+  layerSpec = null
 }): Generator {
   const { dcFlag, ...chartStateSpec } = yield select(
     rasterUtils.selectChart(chartId)
   )
 
   const { id: dashboardId, selectedTabId: tabId } = yield select(
-    (state) => state.dashboard
+    (state: any) => state.dashboard
   )
   const chartSpec = layerSpec ? layerSpec : chartStateSpec
   const dcChart = yield call(Services.get("dc").getChart, dcFlag)

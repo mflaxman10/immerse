@@ -219,6 +219,8 @@ export interface Measure extends BaseSelector {
   axisLabel?: string
   aggregate?: Aggregate
   colorType?: string
+  minMax?: number[]
+  initMinMax?: number[]
 }
 
 export interface Dimension extends BaseSelector {

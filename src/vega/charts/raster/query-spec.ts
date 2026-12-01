@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { VegaPointmapChart, VegaPointmapQuerySpec } from "../types"
-import { Filter } from "vega/constants/filter-types"
+import { FilterAndCohort } from "vega/constants/filter-metadata-types"
 
 export const pointmapChartToQuerySpec = (
   chartId: string,
   chart: VegaPointmapChart,
-  appliedFilters: Filter[]
+  appliedFilters: FilterAndCohort[]
 ): VegaPointmapQuerySpec => {
   const { dataSource, measures } = chart
 

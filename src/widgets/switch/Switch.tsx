@@ -10,6 +10,7 @@ import "./switch.scss"
  * Switch properties.
  */
 export interface ISwitchProps {
+  id?: string
   /** Disables the control. */
   disabled?: boolean
   /** Toggle the control on and off. */

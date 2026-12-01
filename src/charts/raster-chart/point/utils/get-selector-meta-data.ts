@@ -21,7 +21,7 @@ export function* getSelectorMetaData(action) {
   let result = null
   if (action.selector.type === "POINT" && isEmpty(dimensions)) {
     // Get the geo domain (min / max) for point types
-    const { currentDataSource } = yield select((state) => state.dashboard)
+    const { currentDataSource } = yield select((state: any) => state.dashboard)
     const domain = yield call(
       Services.get("crossfilter").getCrossfilter(
         currentDataSource,
@@ -37,7 +37,7 @@ export function* getSelectorMetaData(action) {
       type: action.selector.type
     }
   } else if (action.selector.type === "CUSTOM" && isEmpty(dimensions)) {
-    const { table } = yield select((state) => state.dashboard)
+    const { table } = yield select((state: any) => state.dashboard)
     const type = yield call(getColumnType, action.selector.value, table)
     const domain = yield call(
       Services.get("crossfilter").getCrossfilter(table, action.chartId)
@@ -61,7 +61,7 @@ export function* getSelectorMetaData(action) {
       rasterUtils.selectChart(action.chartId)
     )
     const measure = measures[action.index]
-    const { id: dashboardId } = yield select((state) => state.dashboard)
+    const { id: dashboardId } = yield select((state: any) => state.dashboard)
     const domain = yield call(
       getGroupedDomain,
       dimensions,

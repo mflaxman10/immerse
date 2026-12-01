@@ -241,6 +241,7 @@ const mergeColumnNames = (
 
 export interface ImportSettings extends TCopyParams {
   has_header?: TImportHeaderRow
+  geo_coords_encoding?: number
   null_str: string
   delimiter: string
   quoted: boolean

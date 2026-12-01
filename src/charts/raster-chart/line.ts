@@ -453,7 +453,7 @@ export function* createLineLayer(layerSpec) {
 export function* handleUpdateLinemapSettings({
   chartId,
   layerName = null,
-  layerSpec
+  layerSpec = null
 }): Generator {
   const { dcFlag, ...chartStateSpec } = yield select(
     rasterUtils.selectChart(chartId)
@@ -610,15 +610,20 @@ export function* setLinemapMeasure(action) {
       const updatedChart = yield select(rasterUtils.selectChart(action.chartId))
       const { measures } = updatedChart
       const newMeasure = measures[action.index]
-      yield put(ActionTypes.addPopupColumn(action.chartId, newMeasure))
+      yield put(
+        (ActionTypes.addPopupColumn(
+          action.chartId,
+          newMeasure
+        ) as unknown) as AnyAction
+      )
 
       // Apply default format for the new popup column
       yield put(
-        ActionTypes.setPopupColumnFormat(
+        (ActionTypes.setPopupColumnFormat(
           action.chartId,
           action.selector,
           getDefaultFormat(newMeasure.type)
-        )
+        ) as unknown) as AnyAction
       )
     }
 
@@ -629,12 +634,12 @@ export function* setLinemapMeasure(action) {
   } catch (e) {
     yield put(AppActions.setAppError("CHART_RENDER_ERROR", e))
     yield put(
-      ChartActions.updateSelector(
+      (ChartActions.updateSelector(
         action.chartId,
         "measures",
         action.index,
         mergeR({ loading: false, isError: true })
-      )
+      ) as unknown) as AnyAction
     )
     yield put(
       (updateChart(action.chartId, { loading: false }) as unknown) as AnyAction

@@ -349,10 +349,11 @@ export function buildRasterExportSql(chartId, chart, layerIndex, maxLimit) {
       includeCharts: true,
       tables: cfDim.crossfilter.getTables(),
       dataSource: cfDim.crossfilter.getDataSource(),
-      LayerId: layerIndex
+      layerId: layerIndex
     }),
     chartId,
     newCrossFilter: cfDim.crossfilter,
+    layerName: undefined,
     layerId: layerIndex
   })
 

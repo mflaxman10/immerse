@@ -650,7 +650,7 @@ export type OmniColorScheme =
  * (`store.userConfigurableUI`). See the `user-configurable-ui` reducer for more
  * info
  * */
-export function getColors(key: OmniColorScheme): Record<string, string[]> {
+export function getColors(key: OmniColorScheme): Record<string, any> {
   const colorObj =
     typeof colorMap[key] === "function"
       ? (colorMap[key] as Function)()

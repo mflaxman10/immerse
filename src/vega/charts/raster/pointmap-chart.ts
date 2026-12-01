@@ -38,7 +38,9 @@ export function mapStateToProps({ charts, omnifilters }, { id }) {
   } = querySpec
 
   const layerBBOXfilters = querySpec.appliedFilters.filter(
-    (f) => f.chartId === id && f.filter.filterType === FILTER_TYPE_BOUNDING_BOX
+    (f) =>
+      (f as any).chartId === id &&
+      f.filter.filterType === FILTER_TYPE_BOUNDING_BOX
   )
 
   const dataBounds = cleanBounds({

@@ -97,7 +97,9 @@ export function* createWindbarbLayer({
       legendLocked,
       rasterShowOther === undefined
         ? updatedChart.rasterShowOther
-        : rasterShowOther
+        : rasterShowOther,
+      dataSource,
+      updatedChart.fullColorHashing
     )
   )
 
