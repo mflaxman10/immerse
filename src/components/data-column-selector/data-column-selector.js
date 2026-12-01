@@ -18,10 +18,10 @@ const DataColumnSelector = ({
   onSelectRow,
   activeRow = {},
   searchFieldLabel,
-  rowIconOptions,
+  rowIconOptions = undefined,
   data,
   dataHeaders = DATA_TABLE_HEADERS,
-  loading,
+  loading = false,
   ...restProps
 }) => {
   const dataSourcesList = uniq(data.map((column) => column.table))

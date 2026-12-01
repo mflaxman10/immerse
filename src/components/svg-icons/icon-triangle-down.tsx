@@ -3,7 +3,7 @@
 
 import React, { FC } from "react"
 
-const IconTriangleDown: FC = (props) => (
+const IconTriangleDown: FC<React.SVGProps<SVGSVGElement>> = (props) => (
   <svg width="100%" height="100%" fill="#BBBBBB" viewBox="0 0 8 8" {...props}>
     <path d="M4,6l4,-4l-8,0l4,4Z" />
   </svg>

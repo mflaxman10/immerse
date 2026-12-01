@@ -7,14 +7,14 @@ import {connect, ConnectedProps} from "react-redux"
 import cx from "classnames"
 import HoverSelectorRow from "./hover-selector-row"
 import {AppState} from "vega/charts/types";
-import {Dispatch} from "redux";
+import {Dispatch, AnyAction} from "redux";
 import "./styles.scss"
 import {PopupColumnType} from "../../constants/prop-types"
 import DataColumnSelector from "../data-column-selector/data-column-selector";
 import Popover from "../popover/popover";
 import makeDropAndDraggable from "components/selector-pill/make-drop-and-draggable"
 import {getDefaultFormat} from "../../utils/formatter-helper";
-import { isGeo } from "constants/data-types"
+import { isGeo, DataTypes } from "constants/data-types"
 
 const excludes = (excludedList) => (listItem) => excludedList.every((el) => el.value !== listItem.value)
 
@@ -41,15 +41,30 @@ const mapDispatchToProps = (dispatch: Dispatch, { chartId }: OwnProps) => ({
     },
     removeColumn: (removedColumn: PopupColumnType) => {
       dispatch(
-          RasterChartActions.removePopupColumn(chartId, removedColumn)
+          RasterChartActions.removePopupColumn(
+            chartId,
+            removedColumn
+          ) as unknown as AnyAction
       )
     },
     updatePopupColumnFormat: (selectedColumn: PopupColumnType, format: string) => {
-      dispatch(RasterChartActions.setPopupColumnFormat(chartId, selectedColumn, format))
+      dispatch(
+          RasterChartActions.setPopupColumnFormat(
+            chartId,
+            selectedColumn,
+            format
+          ) as unknown as AnyAction
+      )
     },
     swapPopupColumns: (source, target) => {
       if (source !== target) {
-        dispatch(RasterChartActions.swapPopupColumns(chartId, source, target))
+        dispatch(
+          RasterChartActions.swapPopupColumns(
+            chartId,
+            source,
+            target
+          ) as unknown as AnyAction
+        )
       }
     }
   }
@@ -86,7 +101,7 @@ const HoverSelector: FC<Props> = ({
     actions.addColumn(column)
 
     // set default format, Imperial for numeric and "%Y-%m-%d" for time type, to a new popup column
-    actions.updatePopupColumnFormat(column, getDefaultFormat(column.type))
+    actions.updatePopupColumnFormat(column, getDefaultFormat(column.type as DataTypes))
   }
 
   const openPopup = () => {
@@ -119,7 +134,7 @@ const HoverSelector: FC<Props> = ({
           columnOption={columnOption}
           key={index}
           selectorType={"popupColumns"}
-          selectedFormat={columnOption.format || getDefaultFormat(columnOption.type)}
+          selectedFormat={columnOption.format || getDefaultFormat(columnOption.type as DataTypes)}
           removeColumn={removeColumn}
           updatePopupColumnFormat={actions.updatePopupColumnFormat}
           swapSelectors={actions.swapPopupColumns}

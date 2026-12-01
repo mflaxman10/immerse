@@ -80,7 +80,7 @@ function mapDispatchToProps(dispatch) {
                 action: hideModal,
                 text: "No, Cancel"
               }
-            })
+            } as any)
           )
         } else {
           nextAction()
@@ -101,7 +101,7 @@ function mapDispatchToProps(dispatch) {
       setCurrentTheme(themeName, charts) {
         setCurrentTheme(themeName)
 
-        Object.values(charts).forEach((chart) => {
+        Object.values(charts as Record<string, any>).forEach((chart) => {
           const RasterChart = Services.get("dc").getChart(chart.dcFlag)
           if (
             RasterChart &&
@@ -160,7 +160,7 @@ const AccountPanelParent = ({
         onDocsClick={actions.handleDocsClick}
       />
       <AccountPanel
-        {...{
+        {...({
           isOpen: userMenuOpen,
           onToggleOpen: actions.toggleUserMenu,
           username,
@@ -180,7 +180,7 @@ const AccountPanelParent = ({
           onLogoutClick: actions.handleLogoutClick,
           helpLinks: helpDropdownLinks,
           isSuperuser
-        }}
+        } as any)}
       />
     </>
   )

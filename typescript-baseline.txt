@@ -21,12 +21,6 @@ src/charts/combo/line2-chart-settings.tsx|TS2345|Argument of type 'number' is no
 src/charts/text/html-editor/quill.htmlEditButton.ts|TS2307|Cannot find module 'quill-next/modules/toolbar' or its corresponding type declarations.
 src/charts/text/html-editor/quill.htmlEditButton.ts|TS2339|Property 'editorModules' does not exist on type 'QuillHtmlEditButtonOptions'.
 src/charts/utils/shared-chart-settings-handlers.ts|TS2554|Expected 4 arguments, but got 3.
-src/components/account-panel/account-panel-parent.tsx|TS2322|Type '{ isOpen: any; onToggleOpen: any; username: any; database: any; wrapDatabaseChange: (next: any) => any; onThemeSelection: (themeName: any) => void; onCancelClick: any; onLogoutClick: any; helpLinks: any; isSuperuser: any; }' is not assignable to type '{ isOpen: any; onToggleOpen?: () => void; username: any; wrapDatabaseChange: any; onThemeSelection?: () => void; onCancelClick?: () => void; onLogoutClick?: () => void; helpLinks?: any[]; disableHelpMenu?: boolean; database: any; isSuperuser: any; }'.
-src/components/account-panel/account-panel-parent.tsx|TS2339|Property 'basemap' does not exist on type 'unknown'.
-src/components/account-panel/account-panel-parent.tsx|TS2339|Property 'basemap' does not exist on type 'unknown'.
-src/components/account-panel/account-panel-parent.tsx|TS2339|Property 'dcFlag' does not exist on type 'unknown'.
-src/components/account-panel/account-panel-parent.tsx|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'ChartState'.
-src/components/account-panel/account-panel-parent.tsx|TS2345|Argument of type '{ type: string; heading: string; content: string; primaryAction: { action: () => any; text: string; }; secondaryAction: { action: () => { type: string; }; text: string; }; }' is not assignable to parameter of type '{ type?: any; className: any; heading: any; content: any; primaryAction: any; secondaryAction: any; closeOnAction?: boolean; hideCloseIcon?: boolean; }'.
 src/components/annotations/Annotations.tsx|TS2322|Type 'MutableRefObject<HTMLInputElement>' is not assignable to type 'LegacyRef<HTMLTextAreaElement>'.
 src/components/annotations/Annotations.tsx|TS2339|Property 'id' does not exist on type 'Annotation'.
 src/components/annotations/Annotations.tsx|TS2551|Property 'msElementsFromPoint' does not exist on type 'Document'. Did you mean 'elementsFromPoint'?
@@ -41,27 +35,8 @@ src/components/annotations/index.ts|TS2345|Argument of type 'string | string[]' 
 src/components/annotations/index.ts|TS2345|Argument of type 'string | string[]' is not assignable to parameter of type 'string'.
 src/components/annotations/index.ts|TS2554|Expected 1 arguments, but got 2.
 src/components/annotations/index.ts|TS2554|Expected 1 arguments, but got 2.
-src/components/chart-settings-format/chart-date-format.tsx|TS2322|Type '{}' is not assignable to type 'Dimension | Measure'.
-src/components/chart-settings-format/chart-date-format.tsx|TS2339|Property 'dateFormat' does not exist on type 'Dimension | Measure'.
-src/components/chart-settings-format/chart-date-format.tsx|TS2339|Property 'dateFormat' does not exist on type 'Dimension | Measure'.
-src/components/chart-settings-format/chart-date-format.tsx|TS2339|Property 'dateFormat' does not exist on type 'Dimension | Measure'.
-src/components/chart-settings-format/chart-date-format.tsx|TS2339|Property 'timeBin' does not exist on type 'Dimension | Measure'.
-src/components/chart-settings-format/chart-date-format.tsx|TS2339|Property 'timeBin' does not exist on type 'Dimension | Measure'.
-src/components/chart-settings-format/chart-number-format.tsx|TS2339|Property 'example' does not exist on type 'OptionValue'.
-src/components/chart-settings-format/chart-number-format.tsx|TS2339|Property 'hint' does not exist on type 'OptionValue'.
-src/components/chart-settings-format/chart-number-format.tsx|TS2339|Property 'hint' does not exist on type 'OptionValue'.
-src/components/chart-settings-format/chart-number-format.tsx|TS2339|Property 'newOption' does not exist on type 'OptionValue'.
-src/components/chart-settings-format/chart-number-format.tsx|TS2769|No overload matches this call.
-src/components/chart-settings-format/chart-number-format.tsx|TS2769|No overload matches this call.
 src/components/chart-settings-geojson-dropdown/chart-settings-geojson-dropdown-parent.ts|TS2304|Cannot find name 'TTableMeta'.
 src/components/chart-settings-geojson-dropdown/chart-settings-geojson-dropdown-parent.ts|TS2339|Property 'columnMetadata' does not exist on type '{}'.
-src/components/chart-settings/box-plot/components/data-formatting-components/data-settings.tsx|TS2339|Property 'centerLineType' does not exist on type 'VegaChart'.
-src/components/chart-settings/box-plot/components/data-formatting-components/data-settings.tsx|TS2339|Property 'numberOfGroups' does not exist on type 'VegaChart'.
-src/components/chart-settings/box-plot/components/data-formatting-components/data-settings.tsx|TS2339|Property 'numberOfGroups' does not exist on type 'VegaChart'.
-src/components/chart-settings/box-plot/components/data-formatting-components/data-settings.tsx|TS2339|Property 'showNullDimensions' does not exist on type 'VegaChart'.
-src/components/chart-settings/box-plot/components/data-formatting-components/data-settings.tsx|TS2339|Property 'violinDistributionPrecision' does not exist on type 'VegaChart'.
-src/components/chart-settings/box-plot/components/data-formatting-settings.tsx|TS2322|Type '{ children: Element; label: string; }' is not assignable to type 'IntrinsicAttributes & Props'.
-src/components/chart-settings/box-plot/components/data-formatting-settings.tsx|TS2322|Type '{ children: Element; label: string; }' is not assignable to type 'IntrinsicAttributes & Props'.
 src/components/chart-settings/box-plot/components/featured-settings.tsx|TS2339|Property 'outliersEnabled' does not exist on type 'VegaChart'.
 src/components/chart-settings/box-plot/components/featured-settings.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
 src/components/chart-settings/box-plot/components/featured-settings.tsx|TS2345|Argument of type 'VegaChart' is not assignable to parameter of type 'VegaComboChart'.
@@ -72,10 +47,6 @@ src/components/chart-settings/number-formatting.tsx|TS2769|No overload matches t
 src/components/chart-settings/number-formatting.tsx|TS2769|No overload matches this call.
 src/components/chart-settings/vega-combo/components/data-formatting-components/pdf-cdf.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
 src/components/chart-settings/vega-combo/components/data-formatting-components/pdf-cdf.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
-src/components/chart-settings/vega-combo/components/data-formatting-settings.tsx|TS2322|Type '{ children: Element; label: string; }' is not assignable to type 'IntrinsicAttributes & Props'.
-src/components/chart-settings/vega-combo/components/data-formatting-settings.tsx|TS2322|Type '{ children: Element; label: string; }' is not assignable to type 'IntrinsicAttributes & Props'.
-src/components/chart-settings/vega-combo/components/graphical-settings-components/base-measure-settings.tsx|TS2322|Type '{ children: Element[]; label: string; secondaryLabel: string; icon: Element; }' is not assignable to type 'IntrinsicAttributes & Props'.
-src/components/chart-settings/vega-combo/components/widgets/foldy-section.tsx|TS2339|Property 'children' does not exist on type 'Props'.
 src/components/crosslink-panel/EditCrossLink.tsx|TS2339|Property 'joinDataSources' does not exist on type 'DefaultRootState'.
 src/components/crosslink-panel/EditCrossLink.tsx|TS2345|Argument of type 'string[]' is not assignable to parameter of type 'DataSourceGroup[]'.
 src/components/crosslink-panel/index.tsx|TS2322|Type 'string' is not assignable to type 'boolean'.
@@ -88,7 +59,6 @@ src/components/custom-sql-manager/custom-sql-manager.tsx|TS2339|Property 'messag
 src/components/custom-sql-manager/custom-sql-manager.tsx|TS2339|Property 'message' does not exist on type 'unknown'.
 src/components/custom-sql-side-browser/custom-sql-side-browser.tsx|TS2322|Type 'any[]' is not assignable to type '[{ options: [{ label: string; value: string; }]; }]'.
 src/components/custom-sql-side-browser/custom-sql-side-browser.tsx|TS2339|Property 'joinDataSources' does not exist on type 'DefaultRootState'.
-src/components/custom-sql-side-browser/custom-sql-side-browser.tsx|TS2741|Property 'loading' is missing in type '{ data: any[]; searchFieldLabel: string; onSelectRow: (column: any) => void; rowIconOptions: { icon: string; style: { transform: string; }; title: string; }; }' but required in type '{ [x: string]: any; onSelectRow: any; activeRow?: {}; searchFieldLabel: any; rowIconOptions: any; data: any; dataHeaders?: { columnHeader: string; columnKey: string; }[]; loading: any; }'.
 src/components/custom-sql-side-browser/table-function-argument-field-cursor.tsx|TS2339|Property 'parameters' does not exist on type 'DefaultRootState'.
 src/components/custom-sql-side-browser/table-function-argument-field-cursor.tsx|TS2345|Argument of type '({ displayName, name: n }: { displayName: any; name: any; }) => { label: any; value: string; }' is not assignable to parameter of type '(value: unknown, index: number, array: unknown[]) => { label: any; value: string; }'.
 src/components/custom-sql-side-browser/table-function-argument-field-cursor.tsx|TS2769|No overload matches this call.
@@ -96,15 +66,8 @@ src/components/custom-sql-side-browser/table-function-argument-field-cursor.tsx|
 src/components/custom-sql-side-browser/table-function-browser.tsx|TS2339|Property 'backendFunctions' does not exist on type 'DefaultRootState'.
 src/components/custom-sql-side-browser/table-function-browser.tsx|TS2339|Property 'backendFunctions' does not exist on type 'DefaultRootState'.
 src/components/custom-sql-side-browser/table-function-details-item.tsx|TS2322|Type '{ key: string; name: string; value: any; inputTypes: number[]; helpText: string; fields: string[]; sourceSelectOptions: [{ options: [{ label: string; value: string; }]; }]; onChange: (fieldName: string, newVal: any) => void; formFields: Record<...>; }' is not assignable to type 'IntrinsicAttributes & TableFunctionArgumentFieldProps'.
-src/components/dashboard-config-panel/components/handles.tsx|TS2339|Property 'IMMERSE_UI_CONFIG_UI' does not exist on type '{}'.
-src/components/dashboard-config-panel/components/handles.tsx|TS2339|Property 'IMMERSE_UI_CROSSLINK' does not exist on type '{}'.
-src/components/dashboard-config-panel/components/handles.tsx|TS2339|Property 'IMMERSE_UI_FILTERS' does not exist on type '{}'.
-src/components/dashboard-config-panel/components/handles.tsx|TS2339|Property 'IMMERSE_UI_PARAMETERS' does not exist on type '{}'.
-src/components/dashboard-config-panel/components/handles.tsx|TS2339|Property 'IMMERSE_UI_SIDE_PANELS' does not exist on type '{}'.
 src/components/dashboard-config-panel/components/section-title.tsx|TS2339|Property 'icon' does not exist on type 'Props'.
 src/components/dashboard-config-panel/index.tsx|TS2339|Property 'configPanelWidth' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
-src/components/dashboards/dashboard-bulk-actions/BulkActions.tsx|TS2353|Object literal may only specify known properties, and 'hideCloseIcon' does not exist in type '{ type?: string; className?: string; heading: string; content: string; closeOnAction?: boolean; primaryAction?: ModalAction; secondaryAction?: ModalAction; }'.
-src/components/dashboards/dashboard-bulk-actions/BulkActions.tsx|TS2353|Object literal may only specify known properties, and 'hideCloseIcon' does not exist in type '{ type?: string; className?: string; heading: string; content: string; closeOnAction?: boolean; primaryAction?: ModalAction; secondaryAction?: ModalAction; }'.
 src/components/dashboards/dashboard-manager-filters/DashboardManagerFilterView.tsx|TS2345|Argument of type '{ oldFilterView: { filterViewName: string; filterTags: FilterTag[]; }; newFilterViewName: string; filterTags: FilterTag[]; }' is not assignable to parameter of type 'UpdateFilterView'.
 src/components/dashboards/dashboard-manager-filters/DashboardManagerFilterView.tsx|TS2345|Argument of type '{ oldFilterView: { filterViewName: string; filterTags: FilterTag[]; }; newFilterViewName: string; filterTags: FilterTag[]; }' is not assignable to parameter of type 'UpdateFilterView'.
 src/components/dashboards/dashboard-manager-filters/FilterTypePickerComponent.tsx|TS2307|Cannot find module 'dashboard-manager-filter-types' or its corresponding type declarations.
@@ -137,11 +100,6 @@ src/components/data-manager/import-local-file.tsx|TS2345|Argument of type '{ hea
 src/components/data-manager/import-page/import-page.tsx|TS2345|Argument of type '{}' is not assignable to parameter of type '{ dbName: string | number | boolean; } & { tableName?: string | number | boolean; }'.
 src/components/data-manager/import-page/import-page.tsx|TS2554|Expected 1 arguments, but got 2.
 src/components/data-manager/import-page/import-page.tsx|TS2740|Type '{}' is missing the following properties from type 'Omit<ImportTablePreviewProps, never>': tableName, appendTableName, requestImportPreviewData, updateTableName, and 2 more.
-src/components/data-manager/import-s3.tsx|TS2345|Argument of type 'DataManagerImportRouteParams' is not assignable to parameter of type '{ dbName: string | number | boolean; } & { tableName?: string | number | boolean; } & { importAction: string | number | boolean; }'.
-src/components/data-manager/import-s3.tsx|TS2345|Argument of type 'FC<ImportS3Props>' is not assignable to parameter of type 'JSXElementConstructor<Matching<{ submitS3Connector: ({ filenames, region, requiresCredentials, accessKey, secretKey, bucket, path, sourceType }: SubmitS3ConnectorArg) => void; }, ImportS3Props>>'.
-src/components/data-manager/import-s3.tsx|TS2353|Object literal may only specify known properties, and 'bucket' does not exist in type '{ filenames: string[]; region: string; requiresCredentials: boolean; accessKey: string; secretKey: string; }'.
-src/components/data-manager/import-s3.tsx|TS2769|No overload matches this call.
-src/components/data-manager/import-s3.tsx|TS2769|No overload matches this call.
 src/components/data-manager/import-server-file.tsx|TS2307|Cannot find module '../../../vega/charts/types' or its corresponding type declarations.
 src/components/data-manager/import-snowflake.tsx|TS2322|Type '({ key: SnowflakeFieldKey; label: string; getError: (fieldKey: FieldKey, values: any, fieldLabel: string) => string; } | { key: SnowflakeFieldKey; label: string; getError?: undefined; })[]' is not assignable to type 'Field[]'.
 src/components/data-manager/import-table-preview-header/import-table-preview-header.tsx|TS2345|Argument of type '{ connect: string; connectorType: ConnectorType; dbName: string; }' is not assignable to parameter of type '{ dbName: string | number | boolean; } & { tableName?: string | number | boolean; } & { importAction: string | number | boolean; }'.
@@ -171,13 +129,6 @@ src/components/drawer/drawer.tsx|TS2322|Type 'Element | FC<any>' is not assignab
 src/components/drawer/drawer.tsx|TS2322|Type 'Element | FC<any>' is not assignable to type 'ReactNode'.
 src/components/global-side-nav/GlobalSideNav.tsx|TS2322|Type 'boolean | match<Params>' is not assignable to type 'boolean'.
 src/components/global-side-nav/GlobalSideNav.tsx|TS2739|Type '{ isOpen: any; onToggleOpen: any; username: any; wrapDatabaseChange: (next: any) => any; themeTint: any; onThemeSelection: (themeName: any) => void; onTintSelection: (color: any) => void; onCancelClick: any; onLogoutClick: () => void; helpLinks: any; disableHelpMenu: any; showUsage: boolean; }' is missing the following properties from type '{ isOpen: any; onToggleOpen?: () => void; username: any; wrapDatabaseChange: any; onThemeSelection?: () => void; onCancelClick?: () => void; onLogoutClick?: () => void; helpLinks?: any[]; disableHelpMenu?: boolean; database: any; isSuperuser: any; }': database, isSuperuser
-src/components/hover-selector/hover-selector-row.tsx|TS2322|Type 'string | DataTypes' is not assignable to type 'DataTypes'.
-src/components/hover-selector/hover-selector.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => void' is not assignable to parameter of type 'AnyAction'.
-src/components/hover-selector/hover-selector.tsx|TS2345|Argument of type 'Function' is not assignable to parameter of type 'AnyAction'.
-src/components/hover-selector/hover-selector.tsx|TS2345|Argument of type 'string | DataTypes' is not assignable to parameter of type 'DataTypes'.
-src/components/hover-selector/hover-selector.tsx|TS2345|Argument of type 'string | DataTypes' is not assignable to parameter of type 'DataTypes'.
-src/components/hover-selector/hover-selector.tsx|TS2739|Type '{ searchFieldLabel: string; data: any; onSelectRow: (column: PopupColumnType) => void; activeRow: any; }' is missing the following properties from type '{ [x: string]: any; onSelectRow: any; activeRow?: {}; searchFieldLabel: any; rowIconOptions: any; data: any; dataHeaders?: { columnHeader: string; columnKey: string; }[]; loading: any; }': rowIconOptions, loading
-src/components/hover-selector/popup-formatter-component.tsx|TS2322|Type 'any[]' is not assignable to type '[FormatOption]'.
 src/components/jupyter/JupyterButton.tsx|TS2741|Property 'onClick' is missing in type '{ children: string; icon: Element; }' but required in type 'IButtonProps'.
 src/components/layer-drawer/layer-drawer.tsx|TS2322|Type 'Element' is not assignable to type 'Element | FC<any>'.
 src/components/layer-drawer/layer-drawer.tsx|TS2345|Argument of type '{ width: number; }' is not assignable to parameter of type '{ width: number; height: number; }'.
@@ -191,21 +142,10 @@ src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2322|T
 src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2604|JSX element type 'Dropzone' does not have any construct or call signatures.
 src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2786|'Dropzone' cannot be used as a JSX component.
 src/components/new-filters/filter-component/filter-column-editor-actions.ts|TS2339|Property 'name' does not exist on type '{}'.
-src/components/parameter-panel/index.tsx|TS2339|Property 'actions' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
-src/components/parameter-panel/index.tsx|TS2339|Property 'getParameterHide' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
-src/components/parameter-panel/index.tsx|TS2339|Property 'hideHiddenParameters' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
-src/components/parameter-panel/index.tsx|TS2339|Property 'paramSetId' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
-src/components/parameter-panel/index.tsx|TS2339|Property 'toggleHideHiddenParameters' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
 src/components/parameter-widget/index.tsx|TS2554|Expected 2 arguments, but got 1.
 src/components/parameters/parameters-types.ts|TS2345|Argument of type 'ParameterType' is not assignable to parameter of type 'GlobalCustomSqlParameterTypes'.
 src/components/parameters/parameters-types.ts|TS2345|Argument of type 'ParameterType' is not assignable to parameter of type 'SharedCustomSqlParameterTypes | GlobalCustomSqlParameterTypes'.
 src/components/parameters/parameters-types.ts|TS2345|Argument of type 'ParameterType' is not assignable to parameter of type 'UserFacingParameterTypes'.
-src/components/post-filter/operator-selector.tsx|TS2339|Property 'args' does not exist on type '{}'.
-src/components/post-filter/operator-selector.tsx|TS2339|Property 'args' does not exist on type '{}'.
-src/components/post-filter/operator-selector.tsx|TS2339|Property 'containerRef' does not exist on type 'OperatorSelector'.
-src/components/post-filter/operator-selector.tsx|TS2339|Property 'containerRef' does not exist on type 'OperatorSelector'.
-src/components/post-filter/operator-selector.tsx|TS2339|Property 'label' does not exist on type '{}'.
-src/components/post-filter/operator-selector.tsx|TS2339|Property 'name' does not exist on type '{}'.
 src/components/responsive-virtualized-list/ResponsiveVirtualizedList.tsx|TS2322|Type '{ children: Element; key: any; onClick: () => void; style: any; index: any; selected: boolean; }' is not assignable to type 'IntrinsicAttributes & SimpleListItemProps & ComponentProps'.
 src/components/settings-panel/index.tsx|TS2339|Property 'children' does not exist on type 'Props'.
 src/components/settings-panel/index.tsx|TS2339|Property 'toUpperCase' does not exist on type 'string | Node'.
@@ -277,14 +217,8 @@ src/utils/theme-hooks.tsx|TS2339|Property 'connection' does not exist on type 'D
 src/vega/actions/raster-action-creators.ts|TS2304|Cannot find name 'getState'.
 src/vega/actions/time-lag-settings-thunks.ts|TS2304|Cannot find name 'CHART_TYPES'.
 src/vega/actions/time-lag-settings-thunks.ts|TS2345|Argument of type '"line"' is not assignable to parameter of type 'VegaMarkTypes'.
-src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2304|Cannot find name 'CrossLink'.
-src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2322|Type 'FilterMetadata' is not assignable to type 'ChartFilterMetadata'.
-src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2339|Property 'zoomTo' does not exist on type 'Props'.
-src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2345|Argument of type 'Record<string, any>' is not assignable to parameter of type 'BoxPlotData'.
-src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2345|Argument of type 'Record<string, any>[]' is not assignable to parameter of type 'BoxPlotData[]'.
-src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2345|Argument of type 'VegaBoxPlotChart' is not assignable to parameter of type 'VegaComboChart'.
-src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2345|Argument of type '{ boxPlotTable: any[]; violinPlotTable: any[]; outliersTable: any[]; tooltipTable: TooltipTable[]; }' is not assignable to parameter of type 'TransformedDatum[]'.
-src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2559|Type '{ box: Record<string, any>[]; }' has no properties in common with type 'DataByVisualization'.
+src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2304|Cannot find name 'BoxPlotData'.
+src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2345|Argument of type '{ top: any; bottom: any; } | { top?: undefined; bottom?: undefined; }' is not assignable to parameter of type 'SortedOutliersData'.
 src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2345|Argument of type 'VegaLayerBeatData' is not assignable to parameter of type 'VegaComboLayerBeatData'.
 src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'Error'.
 src/vega/charts/box-plot-chart/box-plot-data-thunks.ts|TS2740|Type 'Record<string, any>' is missing the following properties from type 'any[]': length, pop, push, concat, and 35 more.
@@ -300,12 +234,6 @@ src/vega/charts/deckgl/deckgl-chart.ts|TS2339|Property 'height' does not exist o
 src/vega/charts/deckgl/deckgl-chart.ts|TS2339|Property 'width' does not exist on type 'ChartState'.
 src/vega/charts/raster/utils.ts|TS2683|'this' implicitly has type 'any' because it does not have a type annotation.
 src/vega/charts/vega-chart-component.tsx|TS2339|Property 'scaleType' does not exist on type 'Props'.
-src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2322|Type '{ onClick: (e: any) => void; }' is not assignable to type 'IntrinsicAttributes'.
-src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2322|Type '{ onMouseDown: (e: any) => void; }' is not assignable to type 'IntrinsicAttributes'.
-src/vega/components/ChartFormatting/VegaChartFormatSelector.tsx|TS2345|Argument of type 'any[]' is not assignable to parameter of type 'SetStateAction<[FormatOption]>'.
-src/vega/components/ChartFormatting/VegaChartFormatting.tsx|TS2322|Type 'DateOption[]' is not assignable to type '[FormatOption]'.
-src/vega/components/ChartFormatting/VegaChartFormatting.tsx|TS2322|Type '{ label: string; example: string; hint: string; value: string; }[]' is not assignable to type '[FormatOption]'.
-src/vega/components/ChartFormatting/VegaChartFormatting.tsx|TS2322|Type '{ label: string; example: string; hint: string; value: string; }[]' is not assignable to type '[FormatOption]'.
 src/vega/components/ChartTooltip/ChartTooltip.tsx|TS2322|Type 'TooltipTable | { dimension: string; measures: TooltipMeasure[]; }' is not assignable to type '{ dimension: string; measures: TooltipMeasure[]; } & TooltipTable'.
 src/vega/components/ContinuousColorPicker/ContinuousColorPickerPopup.tsx|TS2322|Type '(schemeName: QuantitativeColorPalette) => void' is not assignable to type '(scheme: ColorPalette) => void'.
 src/vega/components/ContourIntervalPanel/index.tsx|TS2339|Property 'children' does not exist on type 'Props'.

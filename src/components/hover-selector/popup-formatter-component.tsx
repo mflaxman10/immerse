@@ -29,10 +29,6 @@ const PopupFormatterComponent: FC<Props> = ({
     setMenuIsOpen(false)
   }
 
-  const handleToggleDropdown = () => {
-    setMenuIsOpen(!menuIsOpen)
-  }
-
   let formatOptions = []
   if (isNumericType(columnType)) {
     formatOptions = numberFormatOptions
@@ -50,7 +46,6 @@ const PopupFormatterComponent: FC<Props> = ({
         disabled={false}
         tooltip={"Popup formatter"}
         wrapperMenuIsOpen={menuIsOpen}
-        toggleFormatSelector={handleToggleDropdown}
       />
     </div>
   )

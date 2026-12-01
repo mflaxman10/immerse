@@ -91,7 +91,7 @@ function renderOption(option) {
     )
   }
 }
-const defaultSelector = {}
+const defaultSelector: any = {}
 function createFromSearch(options, search) {
   if (
     search.length === 0 ||
@@ -106,13 +106,13 @@ function createFromSearch(options, search) {
   }
 }
 
-const getDefaultValue = (selector: Dimension | Measure) =>
+const getDefaultValue = (selector: any) =>
   selector.dateFormat
-    ? {
+    ? ({
         label: selector.dateFormat,
         example: "",
         value: selector.dateFormat
-      }
+      } as any)
     : null
 
 const ChartDateFormatter = ({
@@ -128,7 +128,7 @@ const ChartDateFormatter = ({
       >
         <div className="format-selector-label">
           <span className="format-selector-label-agg">
-            {selector.timeBin ? `${selector.timeBin} ` : ""}
+            {(selector as any).timeBin ? `${(selector as any).timeBin} ` : ""}
           </span>
           <span className="format-selector-label-name">{label}</span>
         </div>

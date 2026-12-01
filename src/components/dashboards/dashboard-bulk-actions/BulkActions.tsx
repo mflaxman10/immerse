@@ -30,6 +30,7 @@ type Props = {
     heading: string
     content: string
     closeOnAction?: boolean
+    hideCloseIcon?: boolean
     primaryAction?: ModalAction
     secondaryAction?: ModalAction
   }): void

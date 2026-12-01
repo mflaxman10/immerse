@@ -36,7 +36,7 @@ const customOption = (format: string) => {
   }
 }
 
-const createCustomOption = (options: [FormatOption], searchText = "") => {
+const createCustomOption = (options: FormatOption[], searchText = "") => {
   if (
     searchText.length === 0 ||
     options.some((option) => option.label === searchText)
@@ -52,7 +52,7 @@ type Props = {
   axisLabel: string
   onFormatValueChange: (v: string) => void
   lockToPercentage?: boolean
-  baseOptions: [FormatOption]
+  baseOptions: FormatOption[]
   disabled?: boolean
   tooltip?: string
   wrapperMenuIsOpen?: boolean

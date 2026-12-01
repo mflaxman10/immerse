@@ -10,6 +10,7 @@ import { focusChartFilterName, rangeChartFilterName } from "vega/utils/filter"
 import { getSelectedFilterSetId } from "components/new-filters/filter-sets-selectors"
 import { process as processParameters } from "utils/ImmerseSQLPlusPlus/parser"
 import { buildCrossLinkFilters } from "utils/crosslink-utils"
+import { CrossLink } from "constants/crosslink-types"
 
 // utilities
 import { importableStore as store } from "store/importableStore"
@@ -159,6 +160,7 @@ type Props = {
   isRangeChart?: boolean
   gridEnabled?: boolean
   barValuesEnabled?: boolean
+  zoomTo?: any
 }
 
 export const mapStateToProps = () => {
@@ -224,7 +226,7 @@ export const mapStateToProps = () => {
   )
   const gridEnabledSelector = selectors.createSelector(
     "gridEnabled",
-    (_, { chart }) => Boolean(isGridEnabled(chart))
+    (_, { chart }) => Boolean(isGridEnabled(chart as any))
   )
   const isEditingChartSelector = selectors.createSelector(
     "isEditingChart",
@@ -567,7 +569,7 @@ export const mapStateToProps = () => {
     (data, scaleType) => {
       return {
         primary: data?.primary
-          ? extentByAxis(data.primary, {
+          ? extentByAxis(data.primary as any, {
               scaleType,
               minProperty: "measure0_min",
               maxProperty: "measure0_max"
@@ -603,7 +605,7 @@ export const mapStateToProps = () => {
       // otherwise, use auto scaled range
       const range = outliersEnabled
         ? computedMeasureDomainExtents.primary
-        : getBoxPlotAutoScaling(data)
+        : getBoxPlotAutoScaling(data as any)
 
       const domain = buildMeasureDomain(
         manualPrimaryMeasureDomainMin,
@@ -699,7 +701,7 @@ export const mapStateToProps = () => {
                 }
               : {}
           return fillTooltipData(
-            row,
+            row as BoxPlotData,
             sortedOutliers,
             dataSelection,
             layerTopNOptions,
@@ -1102,7 +1104,7 @@ export const mapStateToProps = () => {
     omnifiltersSelector,
     crossfilterNameSelector,
     (filters, name): ChartFilterMetadata | undefined =>
-      filters.find((f) => f.name === name),
+      filters.find((f) => f.name === name) as ChartFilterMetadata | undefined,
     { equal: isEqual }
   )
 
@@ -1196,7 +1198,14 @@ export const mapStateToProps = () => {
         return
       }
 
-      buildFilters(store, id, crossfilterName, data, dataSelections, values)
+      buildFilters(
+        store,
+        id,
+        crossfilterName,
+        data as any,
+        dataSelections,
+        values
+      )
     }
   )
 

@@ -34,7 +34,7 @@ export const DataSettings = ({ chartId }: { chartId: string }) => {
     showNullDimensionsToggle,
     centerLineType
   } = useSelector((state: AppState) => {
-    const chart = state.charts[chartId]
+    const chart = state.charts[chartId] as any
 
     return {
       showNumberOfGroupsSlider: !chart.binSettings,

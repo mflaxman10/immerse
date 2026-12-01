@@ -85,6 +85,8 @@ export default class OperatorSelector extends PureComponent<
     document.removeEventListener("mousedown", this.handleClickOut)
   }
 
+  containerRef: HTMLElement | null = null
+
   handleClickOut = (e) => {
     const node = this.containerRef
     if (this.props.menuIsOpen && !(node && node.contains(e.target))) {
@@ -118,7 +120,7 @@ export default class OperatorSelector extends PureComponent<
   }
 
   render() {
-    let selectedOperator = {}
+    let selectedOperator: any = {}
     let hasMin = false
     let hasMax = false
     let label = ""

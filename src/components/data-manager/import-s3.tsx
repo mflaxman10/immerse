@@ -84,19 +84,7 @@ enum S3FormType {
 }
 
 type ImportS3Props = {
-  submitS3Connector: ({
-    filenames,
-    region,
-    requiresCredentials,
-    accessKey,
-    secretKey
-  }: {
-    filenames: string[]
-    region: string | null
-    requiresCredentials: boolean
-    accessKey: string
-    secretKey: string
-  }) => void
+  submitS3Connector: (args: SubmitS3ConnectorArg) => void
 }
 
 export type S3FormFields = {
@@ -565,7 +553,7 @@ const ImportS3: FC<ImportS3Props> = ({ submitS3Connector }) => {
       </div>
 
       <footer>
-        <Link to={generatePath(ROUTE_DATA_MANAGEMENT_IMPORT, params)}>
+        <Link to={generatePath(ROUTE_DATA_MANAGEMENT_IMPORT, params as any)}>
           <SecondaryButton onClick={noop}>Cancel</SecondaryButton>
         </Link>
         <div>

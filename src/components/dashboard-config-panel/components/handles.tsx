@@ -41,7 +41,7 @@ const Handles: FC<Props> = ({
       IMMERSE_UI_CONFIG_UI,
       IMMERSE_UI_CROSSLINK
     }
-  } = useImmerseUIContext()
+  } = useImmerseUIContext() as any
 
   const handleTypes = [
     IMMERSE_UI_SIDE_PANELS &&

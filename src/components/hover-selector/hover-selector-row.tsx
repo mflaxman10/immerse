@@ -5,7 +5,11 @@ import React, { FC, ReactNode } from "react"
 import Icon from "components/icon/icon"
 import PopupFormatterComponent from "./popup-formatter-component"
 import { PopupColumnType } from "../../constants/prop-types"
-import { isNumericType, isTimeType } from "../../constants/data-types"
+import {
+  isNumericType,
+  isTimeType,
+  DataTypes
+} from "../../constants/data-types"
 import cx from "classnames"
 import { process } from "utils/ImmerseSQLPlusPlus/parser"
 import IconDrag from "../svg-icons/icon-drag"
@@ -60,7 +64,7 @@ const HoverSelectorRow: FC<Props> = ({
         <PopupFormatterComponent
           onPopupColumnFormat={onUpdatePopupColumnFormat}
           selected={selectedFormat}
-          columnType={columnOption.type}
+          columnType={columnOption.type as DataTypes}
         />
       ) : null}
       {removeColumn && !isGrouped && (

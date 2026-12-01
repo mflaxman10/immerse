@@ -13,6 +13,7 @@ interface Props {
   label: string
   secondaryLabel?: string
   icon?: JSX.Element
+  children?: React.ReactNode
 }
 
 const FoldySection: FC<Props> = ({ label, icon, secondaryLabel, children }) => {

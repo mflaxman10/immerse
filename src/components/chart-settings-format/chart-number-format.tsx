@@ -125,11 +125,11 @@ export default function ChartNumberFormat({
                 theme="format-selector"
                 value={
                   measure.numberFormat
-                    ? {
+                    ? ({
                         label: getFormatName(measure.numberFormat),
                         example: "",
                         value: measure.numberFormat
-                      }
+                      } as any)
                     : null
                 }
                 options={numberFormatOptions}
@@ -140,12 +140,12 @@ export default function ChartNumberFormat({
                 filterOptions={function filterOptions(options, search) {
                   const lowercaseSearch = search.toLowerCase()
                   return options.filter(
-                    (option) =>
+                    (option: any) =>
                       option.hint.includes(search) ||
                       option.label.toLowerCase().includes(lowercaseSearch)
                   )
                 }}
-                renderOption={function renderOption(option) {
+                renderOption={function renderOption(option: any) {
                   if (option.newOption) {
                     return (
                       <div className="simple-option new">
@@ -171,8 +171,8 @@ export default function ChartNumberFormat({
                   if (
                     search.length === 0 ||
                     contains(
-                      options.map((option) => option.label),
-                      search
+                      search,
+                      options.map((option) => option.label)
                     )
                   ) {
                     return null

@@ -87,6 +87,11 @@ const ParameterPanel = ({
   parameters: ParameterData[]
   parameterDefinitions: Record<string, ParameterDefinition>
   hasDashboardEditPrivileges: boolean
+  actions: any
+  hideHiddenParameters?: boolean
+  getParameterHide?: (name: string) => boolean
+  toggleHideHiddenParameters?: (paramSetId?: any, hidden?: any) => void
+  paramSetId?: string
 }) => {
   const [addParameterMenuOpen, setAddParameterMenuOpen] = useState(false)
   const onSelectParameter = (param: ParameterDefinition) => {
@@ -176,4 +181,7 @@ const ParameterPanel = ({
   )
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(ParameterPanel)
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps
+)(ParameterPanel as any)
