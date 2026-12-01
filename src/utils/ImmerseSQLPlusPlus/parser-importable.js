@@ -12,6 +12,7 @@
 //
 // yes, this is as dumb as it sounds.
 
+/** @type {(...args: any[]) => any} */
 export let importableProcess = () => {}
 
 export function populateImportableProcess(newImportableProcess) {

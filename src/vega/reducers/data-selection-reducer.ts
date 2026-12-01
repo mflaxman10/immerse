@@ -8,7 +8,10 @@ import {
   createVegaComboDataSelection,
   createMarkSettings
 } from "vega/utils/data-selection"
-import { VegaMarkTypes } from "vega/constants/data-selection-types"
+import {
+  ComboDataSelection,
+  VegaMarkTypes
+} from "vega/constants/data-selection-types"
 import { CHART_TYPES } from "constants/chart-types"
 
 // Default sort column is the first dimension
@@ -81,7 +84,7 @@ export default {
     if (state[chartId].data) {
       const data = Object.fromEntries(
         Object.entries(state[chartId].data).map(([dataKey, chartData]) => {
-          const newChartData = [...chartData]
+          const newChartData = [...(chartData as any[])]
           newChartData.splice(dataSelectionIndex, 1)
           return [dataKey, newChartData]
         })
@@ -156,7 +159,9 @@ export default {
     state,
     { chartId, layerId, dimensionName, dimensionIndex, expression }
   ) {
-    const dataSelections = Array.from(state[chartId].dataSelections)
+    const dataSelections = Array.from(
+      state[chartId].dataSelections
+    ) as ComboDataSelection[]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
       return state
@@ -215,7 +220,9 @@ export default {
     state,
     { chartId, layerId, dimensionName, dimensionIndex }
   ) {
-    const dataSelections = Array.from(state[chartId].dataSelections)
+    const dataSelections = Array.from(
+      state[chartId].dataSelections
+    ) as ComboDataSelection[]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
       return state
@@ -312,7 +319,7 @@ export default {
 
     if (
       removedDimensionIndices.includes(sortDimensionIndex) &&
-      newDataSelections.xAxis.length
+      (newDataSelections as any).xAxis.length
     ) {
       sortColumn.col = {
         ...vegaSortColumn.col,
@@ -387,7 +394,7 @@ export default {
 
     if (
       removedMeasureIndices.includes(sortMeasureIndex) &&
-      newDataSelections.xAxis.length
+      (newDataSelections as any).xAxis.length
     ) {
       sortColumn.col = {
         ...vegaSortColumn.col,
@@ -410,7 +417,9 @@ export default {
     { chartId, layerId, measureName, measureIndex, expression, markColor }
   ) {
     const chart = state[chartId]
-    const dataSelections = Array.from(chart.dataSelections)
+    const dataSelections = Array.from(
+      chart.dataSelections
+    ) as ComboDataSelection[]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
       return state
@@ -480,7 +489,9 @@ export default {
     state,
     { chartId, layerId, measureName, measureIndex }
   ) {
-    const dataSelections = Array.from(state[chartId].dataSelections)
+    const dataSelections = Array.from(
+      state[chartId].dataSelections
+    ) as ComboDataSelection[]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
       return state

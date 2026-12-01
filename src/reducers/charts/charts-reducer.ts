@@ -882,6 +882,7 @@ const chartReducers = {
     return updateSelectorReducer(state, {
       chartId,
       selectorType: "dimensions",
+      selectorIndex,
       trueIndex: selectorIndex,
       setter,
       multiSourceIndex: dimension.multiSourceIndex,

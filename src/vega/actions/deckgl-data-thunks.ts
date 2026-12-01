@@ -9,6 +9,7 @@ import {
   buildDeckglCardinalityQuery
 } from "../charts/deckgl/query-building"
 import { setCrossFilter } from "vega/actions/filter-action-creators"
+import { DataType } from "constants/prop-types"
 import {
   boundingBoxFilter,
   boundingBoxGeoFilter,
@@ -99,7 +100,7 @@ export const updateViewState = (
   viewState
 ) => async (dispatch) => {
   const viewport = new WebMercatorViewport(viewState)
-  const bounds = viewport.getBounds()
+  const bounds = (viewport as any).getBounds()
   const [, latMin, , latMax] = bounds
   let [lonMin, , lonMax] = bounds
   if (lonMin < -180 || lonMax > 180) {
@@ -137,8 +138,8 @@ export const updateViewState = (
           layerSpec.table,
           layerSpec.latMeasure.value,
           layerSpec.lonMeasure.value,
-          layerSpec.latMeasure.type,
-          layerSpec.lonMeasure.type,
+          layerSpec.latMeasure.type as DataType,
+          layerSpec.lonMeasure.type as DataType,
           latMin,
           latMax,
           lonMin,
@@ -155,7 +156,7 @@ export const updateViewState = (
           layerSpec.geoMeasure.table,
           layerSpec.table,
           layerSpec.geoMeasure.value,
-          layerSpec.geoMeasure.type,
+          layerSpec.geoMeasure.type as DataType,
           latMin,
           latMax,
           lonMin,

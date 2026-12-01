@@ -72,6 +72,9 @@ if (getFeatureFlag(available_feature_flags.CROSSFILTER_PAUSE_MAPMOVE)) {
   pauseMapMoveCrossFilter(true, "-all")
 }
 
+/**
+ * @param {{ connector: any; dashboardId?: any; chartId?: any; keyModifier?: any; tableName?: string }} options
+ */
 export function createQueuedConnector({
   connector,
   dashboardId,

@@ -48,7 +48,8 @@ export const vegaChartHasError = (
   returnErrors?: boolean
 ): boolean | ComboDataSelection[] => {
   if (isVegaChart(chart.type)) {
-    const dataSelections: ComboDataSelection[] = chart.dataSelections
+    const dataSelections: ComboDataSelection[] = (chart as VegaComboChart)
+      .dataSelections
 
     const erroneousDataSelections = dataSelections.reduce(
       (errorDSs: ComboDataSelection[], dataSelection: ComboDataSelection) => {
@@ -69,7 +70,8 @@ export const vegaChartHasError = (
 
 export const vegaChartHasDataSource = (chart: Chart): boolean => {
   if (isVegaChart(chart.type)) {
-    const dataSelections: ComboDataSelection[] = chart.dataSelections
+    const dataSelections: ComboDataSelection[] = (chart as VegaComboChart)
+      .dataSelections
 
     return dataSelections.every((dataSelection) => dataSelection.table)
   } else {
@@ -79,7 +81,8 @@ export const vegaChartHasDataSource = (chart: Chart): boolean => {
 
 export const vegaChartSelectorsEmpty = (chart: Chart): boolean => {
   if (isVegaChart(chart.type)) {
-    const dataSelections: ComboDataSelection[] = chart.dataSelections
+    const dataSelections: ComboDataSelection[] = (chart as VegaComboChart)
+      .dataSelections
 
     return dataSelections.some(
       (dataSelection) =>
@@ -159,8 +162,9 @@ export const createCustomSqlExpression = (
 })
 
 export const getDimensionLabel = (dimension: DimensionExpression) => {
-  if (dimension.sharedCustom || dimension.globalCustom) {
-    return dimension.sql
+  const customDimension = dimension as CustomSqlExpression
+  if (customDimension.sharedCustom || customDimension.globalCustom) {
+    return customDimension.sql
   }
 
   switch (dimension.type) {
@@ -203,8 +207,9 @@ export const getSelectorLabel = (
   selector: Expression,
   timeLagSettings: TimeLagSettings | null = null
 ) => {
-  if (selector.sharedCustom || selector.globalCustom) {
-    return selector.sql
+  const customSelector = selector as CustomSqlExpression
+  if (customSelector.sharedCustom || customSelector.globalCustom) {
+    return customSelector.sql
   }
   switch (selector.type) {
     case "count":

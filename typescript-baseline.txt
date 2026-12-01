@@ -133,13 +133,9 @@ src/components/crosslink-panel/EditCrossLink.tsx|TS2339|Property 'joinDataSource
 src/components/crosslink-panel/EditCrossLink.tsx|TS2345|Argument of type 'string[]' is not assignable to parameter of type 'DataSourceGroup[]'.
 src/components/crosslink-panel/index.tsx|TS2322|Type 'string' is not assignable to type 'boolean'.
 src/components/crosslink-panel/index.tsx|TS2345|Argument of type 'FC<Props>' is not assignable to parameter of type 'JSXElementConstructor<Matching<{ dataSources: any[][]; isLoadingDataSources: any; crossLinks: any; } & DispatchProp<AnyAction>, Props>>'.
-src/components/custom-source-manager/custom-source-manager-actions.ts|TS2345|Argument of type '{ connector: any; dashboardId: any; chartId: any; }' is not assignable to parameter of type '{ connector: any; dashboardId: any; chartId: any; keyModifier?: string; tableName: any; }'.
 src/components/custom-source-manager/custom-source-manager.tsx|TS18048|'refTextArea.current' is possibly 'undefined'.
 src/components/custom-source-manager/custom-source-manager.tsx|TS2339|Property 'message' does not exist on type 'unknown'.
 src/components/custom-source-manager/custom-source-manager.tsx|TS2741|Property 'disableParameterBrowser' is missing in type '{ activeDataSource: any; onSelectRow: (value: any) => void; showDataSourceTransforms: true; }' but required in type 'Omit<{ actions: any; activeDataSource: any; allDataSources: any; isLoadingDataSources: any; disableParameterBrowser: any; onSelectRow: any; showDataSourceTransforms?: boolean; }, "actions" | "isLoadingDataSources" | "allDataSources">'.
-src/components/custom-sql-manager/custom-sql-manager-actions.ts|TS2339|Property 'filter' does not exist on type '{ customSelectorValue: string; activeDataSource: string; chartId: string; layerId?: number; selectorIndex?: number; selectorType: string; customSQLType: CustomSQLTypes; isOldSelector: boolean; }'.
-src/components/custom-sql-manager/custom-sql-manager-actions.ts|TS2554|Expected 0 arguments, but got 2.
-src/components/custom-sql-manager/custom-sql-manager-actions.ts|TS2554|Expected 0 arguments, but got 2.
 src/components/custom-sql-manager/custom-sql-manager.tsx|TS18048|'refTextArea.current' is possibly 'undefined'.
 src/components/custom-sql-manager/custom-sql-manager.tsx|TS2339|Property 'message' does not exist on type 'unknown'.
 src/components/custom-sql-manager/custom-sql-manager.tsx|TS2339|Property 'message' does not exist on type 'unknown'.
@@ -235,7 +231,6 @@ src/components/drawer/drawer.tsx|TS2322|Type 'Element | FC<any>' is not assignab
 src/components/global-side-nav/GlobalSideNav.tsx|TS2322|Type 'boolean | match<Params>' is not assignable to type 'boolean'.
 src/components/global-side-nav/GlobalSideNav.tsx|TS2739|Type '{ isOpen: any; onToggleOpen: any; username: any; wrapDatabaseChange: (next: any) => any; themeTint: any; onThemeSelection: (themeName: any) => void; onTintSelection: (color: any) => void; onCancelClick: any; onLogoutClick: () => void; helpLinks: any; disableHelpMenu: any; showUsage: boolean; }' is missing the following properties from type '{ isOpen: any; onToggleOpen?: () => void; username: any; wrapDatabaseChange: any; onThemeSelection?: () => void; onCancelClick?: () => void; onLogoutClick?: () => void; helpLinks?: any[]; disableHelpMenu?: boolean; database: any; isSuperuser: any; }': database, isSuperuser
 src/components/hover-selector/hover-selector-row.tsx|TS2322|Type 'string | DataTypes' is not assignable to type 'DataTypes'.
-src/components/hover-selector/hover-selector.tsx|TS2339|Property 'format' does not exist on type 'PopupColumnType'.
 src/components/hover-selector/hover-selector.tsx|TS2345|Argument of type '(dispatch: any, getState: any) => void' is not assignable to parameter of type 'AnyAction'.
 src/components/hover-selector/hover-selector.tsx|TS2345|Argument of type 'Function' is not assignable to parameter of type 'AnyAction'.
 src/components/hover-selector/hover-selector.tsx|TS2345|Argument of type 'string | DataTypes' is not assignable to parameter of type 'DataTypes'.
@@ -376,11 +371,6 @@ src/components/settings/settings-sections/theming/index.tsx|TS2339|Property 'use
 src/components/settings/settings-sections/theming/index.tsx|TS2345|Argument of type 'DefaultRootState' is not assignable to parameter of type '{ connection: any; }'.
 src/components/settings/settings-sections/users/index.tsx|TS2345|Argument of type '(user: UserMetadata) => React.JSX.Element' is not assignable to parameter of type '(value: ListItem, index: number, array: ListItem[]) => Element'.
 src/components/shared-settings/import/use-import-palette-mapping.tsx|TS2739|Type 'ColorDefinition' is missing the following properties from type 'PaletteMapping': id, name, mapping
-src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'currentLayer' does not exist on type 'ChartState'.
-src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'currentLayer' does not exist on type 'ChartState'.
-src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'currentLayer' does not exist on type 'ChartState'.
-src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'layers' does not exist on type 'ChartState'.
-src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'layers' does not exist on type 'ChartState'.
 src/components/shared-settings/palette-mapping-thunks.ts|TS2314|Generic type 'ThunkDispatch<S, E, A>' requires 3 type argument(s).
 src/components/shared-settings/palette-mapping-thunks.ts|TS2339|Property 'charts' does not exist on type 'unknown'.
 src/components/shared-settings/palette-mapping-thunks.ts|TS2339|Property 'charts' does not exist on type 'unknown'.
@@ -464,7 +454,6 @@ src/reducers/charts/charts-reducer.ts|TS2322|Type 'string' is not assignable to 
 src/reducers/charts/charts-reducer.ts|TS2345|Argument of type '(l: any) => any' is not assignable to parameter of type 'number'.
 src/reducers/charts/charts-reducer.ts|TS2345|Argument of type '<T>(obj: T) => T' is not assignable to parameter of type 'number'.
 src/reducers/charts/charts-reducer.ts|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'object'.
-src/reducers/charts/charts-reducer.ts|TS2345|Argument of type '{ chartId: any; selectorType: string; trueIndex: any; setter: (selector: Dimension) => { numOfBins: number; loading: boolean; inactive: boolean; minMax: any[]; initDomain: any[]; min_val: any; max_val: any; ... 20 more ...; value: string; } | { ...; }; multiSourceIndex: any; elasticX: any; elasticY: any; }' is not assignable to parameter of type '{ chartId: any; selectorType: any; selectorIndex: any; trueIndex: any; multiSourceIndex: any; setter: any; elasticX: any; elasticY: any; }'.
 src/reducers/charts/charts-reducer.ts|TS2345|Argument of type '{ value: any; categories: any; type: any; hideOther: any; initMinMax: any; color: any; }' is not assignable to parameter of type '{ value: any; categories: any; type: any; hideOther: any; initMinMax: any; color: any; customRange: any; }'.
 src/reducers/charts/charts-reducer.ts|TS2554|Expected 0 arguments, but got 1.
 src/reducers/charts/charts-reducer.ts|TS2554|Expected 1 arguments, but got 0.
@@ -507,67 +496,11 @@ src/services/vega.ts|TS2554|Expected 2 arguments, but got 1.
 src/utils/formatter-helper.ts|TS2367|This comparison appears to be unintentional because the types 'DataTypes' and 'string' have no overlap.
 src/utils/formatter-helper.ts|TS2367|This comparison appears to be unintentional because the types 'DataTypes' and 'string' have no overlap.
 src/utils/formatter-helper.ts|TS2367|This comparison appears to be unintentional because the types 'DataTypes' and 'string' have no overlap.
-src/utils/global-expressions.ts|TS2554|Expected 0 arguments, but got 1.
-src/utils/global-expressions.ts|TS2554|Expected 0 arguments, but got 1.
 src/utils/positioning-helpers.tsx|TS2353|Object literal may only specify known properties, and 'defaultValue' does not exist in type '{ asJSON?: boolean; }'.
 src/utils/theme-hooks.tsx|TS2339|Property 'connection' does not exist on type 'DefaultRootState'.
-src/vega/actions/custom-sql-data-selection-thunks.ts|TS2353|Object literal may only specify known properties, and 'table' does not exist in type '{ connector: any; dashboardId?: any; chartId?: any; keyModifier?: any; tableName?: string; }'.
-src/vega/actions/custom-sql-data-selection-thunks.ts|TS2353|Object literal may only specify known properties, and 'table' does not exist in type '{ connector: any; dashboardId?: any; chartId?: any; keyModifier?: any; tableName?: string; }'.
-src/vega/actions/custom-sql-data-selection-thunks.ts|TS2554|Expected 0 arguments, but got 2.
-src/vega/actions/data-selection-thunks.ts|TS2322|Type 'string' is not assignable to type 'number'.
-src/vega/actions/data-selection-thunks.ts|TS2322|Type '{ type: string; table: any; column: any; name: any; sql: any; sharedCustom: boolean; globalCustom: boolean; }' is not assignable to type 'CustomSqlExpression'.
-src/vega/actions/data-selection-thunks.ts|TS2322|Type '{ type: string; table: any; column: any; name: any; sql: any; sharedCustom: boolean; globalCustom: boolean; }' is not assignable to type 'CustomSqlExpression'.
-src/vega/actions/data-selection-thunks.ts|TS2345|Argument of type '{ chartId: string; layerId: string; isMeasure: true; }' is not assignable to parameter of type '{ chartId: string; layerId: string; isMeasure: boolean; pmId: string; }'.
-src/vega/actions/data-selection-thunks.ts|TS2345|Argument of type '{ chartId: string; layerId: string; isMeasure: true; }' is not assignable to parameter of type '{ chartId: string; layerId: string; isMeasure: boolean; pmId: string; }'.
-src/vega/actions/data-selection-thunks.ts|TS2353|Object literal may only specify known properties, and 'table' does not exist in type '{ connector: any; dashboardId?: any; chartId?: any; keyModifier?: any; tableName?: string; }'.
-src/vega/actions/data-selection-thunks.ts|TS2554|Expected 0 arguments, but got 2.
-src/vega/actions/data-selection-thunks.ts|TS2554|Expected 0 arguments, but got 2.
-src/vega/actions/data-selection-thunks.ts|TS2554|Expected 0 arguments, but got 2.
-src/vega/actions/deckgl-data-thunks.ts|TS2339|Property 'getBounds' does not exist on type 'WebMercatorViewport'.
-src/vega/actions/deckgl-data-thunks.ts|TS2339|Property 'table' does not exist on type 'Measure'.
-src/vega/actions/deckgl-data-thunks.ts|TS2339|Property 'table' does not exist on type 'Measure'.
-src/vega/actions/deckgl-data-thunks.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'DataType'.
-src/vega/actions/deckgl-data-thunks.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'DataType'.
-src/vega/actions/filter-action-creators-actual.ts|TS2339|Property 'filters' does not exist on type 'unknown'.
-src/vega/actions/filter-action-creators-actual.ts|TS2339|Property 'filters' does not exist on type 'unknown'.
-src/vega/actions/filter-action-creators-actual.ts|TS2339|Property 'selected' does not exist on type 'unknown'.
-src/vega/actions/filter-action-creators-actual.ts|TS2339|Property 'selected' does not exist on type 'unknown'.
-src/vega/actions/filter-action-creators.ts|TS1064|The return type of an async function or method must be the global Promise<T> type. Did you mean to write 'Promise<void>'?
-src/vega/actions/filter-action-creators.ts|TS2339|Property 'crossfilterId' does not exist on type 'OldFilterMetadata'.
-src/vega/actions/filter-action-creators.ts|TS2339|Property 'index' does not exist on type 'OldFilterMetadata'.
-src/vega/actions/filter-action-creators.ts|TS2339|Property 'index' does not exist on type 'OldFilterMetadata'.
-src/vega/actions/filter-action-creators.ts|TS2367|This comparison appears to be unintentional because the types '"CROSSFILTER"' and '"GLOBAL"' have no overlap.
 src/vega/actions/raster-action-creators.ts|TS2304|Cannot find name 'getState'.
-src/vega/actions/raster-action-creators.ts|TS2353|Object literal may only specify known properties, and 'table' does not exist in type '{ connector: any; dashboardId: any; chartId: any; keyModifier?: string; tableName: any; }'.
 src/vega/actions/time-lag-settings-thunks.ts|TS2304|Cannot find name 'CHART_TYPES'.
 src/vega/actions/time-lag-settings-thunks.ts|TS2345|Argument of type '"line"' is not assignable to parameter of type 'VegaMarkTypes'.
-src/vega/actions/vega-data-thunks.ts|TS2322|Type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec' is not assignable to type 'VegaComboChartQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2322|Type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec' is not assignable to type 'VegaComboChartQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2322|Type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec' is not assignable to type 'VegaComboChartQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'baseDimensions' does not exist on type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'dataKey' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'groupByDimension' does not exist on type 'VegaQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'rangeFilter' does not exist on type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'reduce' does not exist on type 'string | VegaComboChartQuerySpec[] | VegaBoxPlotChartQuerySpec[]'.
-src/vega/actions/vega-data-thunks.ts|TS2339|Property 'some' does not exist on type 'string | VegaComboChartQuerySpec[] | VegaBoxPlotChartQuerySpec[]'.
-src/vega/actions/vega-data-thunks.ts|TS2345|Argument of type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec' is not assignable to parameter of type 'VegaChartQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2345|Argument of type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec' is not assignable to parameter of type 'VegaComboChartQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2345|Argument of type 'string | VegaComboChartQuerySpec | VegaBoxPlotChartQuerySpec' is not assignable to parameter of type 'VegaComboChartQuerySpec'.
-src/vega/actions/vega-data-thunks.ts|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'Error'.
-src/vega/actions/vega-data-thunks.ts|TS2741|Property 'allOthersSentinel' is missing in type '{ minmaxQuery: string; minmax: any; groupByDimensionQuery: any; groupByDimension: any; tableQuery: string; table: any; fullMinMax: any; }' but required in type 'VegaComboLayerBeatData'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2304|Cannot find name 'CrossLink'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2322|Type 'FilterMetadata' is not assignable to type 'ChartFilterMetadata'.
 src/vega/charts/box-plot-chart/box-plot-chart-parent.tsx|TS2339|Property 'zoomTo' does not exist on type 'Props'.
@@ -590,33 +523,6 @@ src/vega/charts/deckgl/deckgl-chart-component.tsx|TS2353|Object literal may only
 src/vega/charts/deckgl/deckgl-chart.ts|TS2339|Property 'deckglViewState' does not exist on type 'ChartState'.
 src/vega/charts/deckgl/deckgl-chart.ts|TS2339|Property 'height' does not exist on type 'ChartState'.
 src/vega/charts/deckgl/deckgl-chart.ts|TS2339|Property 'width' does not exist on type 'ChartState'.
-src/vega/charts/deckgl/layers.ts|TS2322|Type '(d: GeoheatData, { target }: ObjectInfo<GeoheatData>) => number[]' is not assignable to type '(d: GeoheatData) => Position'.
-src/vega/charts/deckgl/layers.ts|TS2322|Type '(d: PointData, { target }: ObjectInfo<PointData>) => number[]' is not assignable to type '(d: any) => Position'.
-src/vega/charts/deckgl/layers.ts|TS2322|Type '(d: PointData, { target }: ObjectInfo<PointData>) => number[]' is not assignable to type '(d: any) => Position'.
-src/vega/charts/deckgl/layers.ts|TS2322|Type '(d: ProcessedChoroplethData) => number[][][]' is not assignable to type '(x: ProcessedChoroplethData) => Position[] | Position[][]'.
-src/vega/charts/deckgl/layers.ts|TS2322|Type '(d: ProcessedLineData) => number[][]' is not assignable to type '(d: ProcessedLineData) => Position[] | TypedArray'.
-src/vega/charts/deckgl/layers.ts|TS2322|Type '[number, number, number]' is not assignable to type 'DeckGLGetColor'.
-src/vega/charts/deckgl/layers.ts|TS2339|Property 'getFillColor' does not exist on type 'LayerProps<any>'.
-src/vega/charts/deckgl/layers.ts|TS2339|Property 'getFillColor' does not exist on type 'LayerProps<any>'.
-src/vega/charts/deckgl/layers.ts|TS2353|Object literal may only specify known properties, and 'extruded' does not exist in type 'Partial<LayerProps<any>>'.
-src/vega/charts/deckgl/layers.ts|TS2353|Object literal may only specify known properties, and 'getColor' does not exist in type 'Partial<LayerProps<any>>'.
-src/vega/charts/deckgl/layers.ts|TS2353|Object literal may only specify known properties, and 'getColor' does not exist in type 'Partial<LayerProps<any>>'.
-src/vega/charts/deckgl/layers.ts|TS2353|Object literal may only specify known properties, and 'getColor' does not exist in type 'Partial<LayerProps<any>>'.
-src/vega/charts/deckgl/layers.ts|TS2353|Object literal may only specify known properties, and 'getFillColor' does not exist in type 'Partial<LayerProps<any>>'.
-src/vega/charts/deckgl/layers.ts|TS2353|Object literal may only specify known properties, and 'getFillColor' does not exist in type 'Partial<LayerProps<any>>'.
-src/vega/charts/deckgl/layers.ts|TS2353|Object literal may only specify known properties, and 'getFillColor' does not exist in type 'Partial<LayerProps<any>>'.
-src/vega/charts/deckgl/layers.ts|TS2353|Object literal may only specify known properties, and 'getFillColor' does not exist in type 'Partial<LayerProps<any>>'.
-src/vega/charts/deckgl/layers.ts|TS2353|Object literal may only specify known properties, and 'getRadius' does not exist in type 'Partial<LayerProps<any>>'.
-src/vega/charts/deckgl/layers.ts|TS2353|Object literal may only specify known properties, and 'pointSize' does not exist in type 'Partial<LayerProps<any>>'.
-src/vega/charts/deckgl/query-spec.ts|TS2339|Property 'currentLayer' does not exist on type 'ChartState'.
-src/vega/charts/deckgl/query-spec.ts|TS2339|Property 'layers' does not exist on type 'ChartState'.
-src/vega/charts/deckgl/visual-spec.ts|TS2339|Property 'currentLayer' does not exist on type 'ChartState'.
-src/vega/charts/deckgl/visual-spec.ts|TS2339|Property 'format' does not exist on type 'Measure'.
-src/vega/charts/deckgl/visual-spec.ts|TS2339|Property 'format' does not exist on type 'Measure'.
-src/vega/charts/deckgl/visual-spec.ts|TS2339|Property 'format' does not exist on type 'Measure'.
-src/vega/charts/deckgl/visual-spec.ts|TS2339|Property 'layers' does not exist on type 'ChartState'.
-src/vega/charts/deckgl/visual-spec.ts|TS2339|Property 'sizeRange' does not exist on type 'ChartState'.
-src/vega/charts/deckgl/visual-spec.ts|TS2339|Property 'sizeRange' does not exist on type 'ChartState'.
 src/vega/charts/raster/utils.ts|TS2683|'this' implicitly has type 'any' because it does not have a type annotation.
 src/vega/charts/top-n-utils.ts|TS2339|Property 'key' does not exist on type 'ColorPalette'.
 src/vega/charts/top-n-utils.ts|TS2339|Property 'key' does not exist on type '{ name: string; val: string[]; type: PaletteType; }'.
@@ -650,13 +556,6 @@ src/vega/components/NumericalSlider/NumericalSlider.tsx|TS2322|Type 'DebouncedFu
 src/vega/components/NumericalSlider/NumericalSlider.tsx|TS2345|Argument of type 'string' is not assignable to parameter of type 'SetStateAction<number>'.
 src/vega/components/NumericalSlider/NumericalSlider.tsx|TS2722|Cannot invoke an object which is possibly 'undefined'.
 src/vega/components/NumericalSlider/index.ts|TS5097|An import path can only end with a '.tsx' extension when 'allowImportingTsExtensions' is enabled.
-src/vega/components/PreFilter/PreFilter.tsx|TS2322|Type '{ key: string; enabled: boolean; name: string; filterMetaData: BaseFilterMetadata; updateFilter: (updatedFilter: any, name: any, enabled: any) => void; removeFilter: ({ name }: any) => void; ... 18 more ...; dataSource: string; }' is not assignable to type 'IntrinsicAttributes & Omit<Pick<InferProps<{ updateFilter: Requireable<(...args: any[]) => any>; removeFilter: Requireable<(...args: any[]) => any>; ... 20 more ...; dataSource: Validator<...>; }>, "dataSources" | ... 18 more ... | "isLastTouchedFilter"> & InexactPartial<...> & InexactPartial<...>, never> & { ...; }'.
-src/vega/components/PreFilter/PreFilter.tsx|TS2339|Property 'editParameterizedCustomSQLSelector' does not exist on type '{ updateChartFilter(filter: Filter, chartId: string, layerId?: string, name?: string, valid?: boolean): void; updateChartCohort(dimension: CohortDimension, filter: Filter, chartId: string, layerId?: string, name?: string): void; ... 5 more ...; makeCategorySelection(selectedCategories: string[], onApplyAction: Apply...'.
-src/vega/components/PreFilter/PreFilter.tsx|TS2339|Property 'openCustomSQLFilterModal' does not exist on type '{ updateChartFilter(filter: Filter, chartId: string, layerId?: string, name?: string, valid?: boolean): void; updateChartCohort(dimension: CohortDimension, filter: Filter, chartId: string, layerId?: string, name?: string): void; ... 5 more ...; makeCategorySelection(selectedCategories: string[], onApplyAction: Apply...'.
-src/vega/components/PreFilter/PreFilter.tsx|TS2367|This comparison appears to be unintentional because the types 'string' and 'number' have no overlap.
-src/vega/components/RangeSlider/RangeSlider.tsx|TS2322|Type 'DebouncedFunc<(v: [number, number]) => void>' is not assignable to type 'undefined'.
-src/vega/components/RangeSlider/RangeSlider.tsx|TS2722|Cannot invoke an object which is possibly 'undefined'.
-src/vega/components/RangeSlider/RangeSlider.tsx|TS2769|No overload matches this call.
 src/vega/components/SelectorSubComponent/AggregateSubComponent.tsx|TS2769|No overload matches this call.
 src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2322|Type 'BaseDimensionScaleSettings' is not assignable to type 'BinnedNumericDimensionScaleSettings'.
 src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2339|Property 'numOfBins' does not exist on type 'BaseDimensionScaleSettings'.
@@ -695,21 +594,6 @@ src/vega/components/VegaSelector/VegaSelector.tsx|TS2339|Property 'globalCustom'
 src/vega/components/VegaSelector/VegaSelector.tsx|TS2339|Property 'isCustom' does not exist on type 'Option'.
 src/vega/components/VegaSelector/VegaSelector.tsx|TS2339|Property 'sharedCustom' does not exist on type 'Option'.
 src/vega/constants/data-selection-types.ts|TS2339|Property 'isBinned' does not exist on type 'DimensionExpression'.
-src/vega/constants/filter-metadata-types.ts|TS2322|Type 'string' is not assignable to type 'string[]'.
-src/vega/constants/filter-metadata-types.ts|TS2322|Type '{ appliesTo: "CHART"; chartId: string; layerId: string; name: string; enabled: boolean; dataSources: string[]; quickFilter: QuickFilter; filter: Filter; sharedCustom: boolean; globalCustom: boolean; }' is not assignable to type 'ChartFilterMetadata'.
-src/vega/constants/filter-metadata-types.ts|TS2322|Type '{ appliesTo: "CROSSFILTER"; chartId: string; layerId: string; name: string; enabled: boolean; dataSources: string[]; filter: Filter; }' is not assignable to type 'ChartFilterMetadata'.
-src/vega/constants/filter-metadata-types.ts|TS2322|Type '{ appliesTo: "GLOBAL"; cohortDimension: CohortDimension; name: string; enabled: boolean; simpleModeEnabled: boolean; dataSources: string[]; filter: Filter; }' is not assignable to type 'DashboardFilterMetadata'.
-src/vega/constants/filter-metadata-types.ts|TS2339|Property 'table' does not exist on type 'BetweenFilter | BoundingBoxFilter | DistanceFilter | EmptyCohortFilter | InFilter | NotInFilter | ... 10 more ... | UnlikelyFilter'.
-src/vega/constants/filter-metadata-types.ts|TS2339|Property 'table' does not exist on type 'Filter'.
-src/vega/constants/filter-types.ts|TS2322|Type 'FilterDataExpression' is not assignable to type 'string'.
-src/vega/constants/filter-types.ts|TS2339|Property 'columnMetadata' does not exist on type 'unknown'.
-src/vega/constants/filter-types.ts|TS2339|Property 'columnMetadata' does not exist on type 'unknown'.
-src/vega/constants/filter-types.ts|TS2339|Property 'getCohortTableName' does not exist on type 'Window & typeof globalThis'.
-src/vega/constants/filter-types.ts|TS2339|Property 'layerId' does not exist on type 'Filter'.
-src/vega/constants/filter-types.ts|TS2339|Property 'layerId' does not exist on type 'Filter'.
-src/vega/constants/filter-types.ts|TS2339|Property 'layerId' does not exist on type 'Filter'.
-src/vega/constants/filter-types.ts|TS2345|Argument of type 'Filter[]' is not assignable to parameter of type 'string | string[]'.
-src/vega/constants/filter-types.ts|TS2554|Expected 2-3 arguments, but got 1.
 src/vega/data-selection/data-selection-panel-component.tsx|TS2339|Property 'joinDataSources' does not exist on type 'DefaultRootState'.
 src/vega/data-selection/data-selection-panel-layer.tsx|TS2322|Type '{ chartId: string; layerId: string; selectedTable: string; onChange: (newTable: string) => void; onClear: () => void; required: true; }' is not assignable to type 'IntrinsicAttributes & Omit<Props, never> & { tableMetaFilter: TablesMetaFilter; }'.
 src/vega/data-selection/data-selection-panel-layer.tsx|TS2739|Type '{ chartId: string; layerId: string; }' is missing the following properties from type 'Omit<OwnProps & StateProps, never>': binSettings, timeLagSettings, sizeMeasures, timeComparisonEligible
@@ -723,31 +607,6 @@ src/vega/data-selection/dimension-selector.tsx|TS2353|Object literal may only sp
 src/vega/data-selection/dimension-selector.tsx|TS2353|Object literal may only specify known properties, and 'isCustom' does not exist in type 'Column'.
 src/vega/data-selection/measure-selector.tsx|TS2339|Property 'globalCustom' does not exist on type 'MeasureOption'.
 src/vega/data-selection/measure-selector.tsx|TS2339|Property 'sharedCustom' does not exist on type 'MeasureOption'.
-src/vega/reducers/data-selection-reducer.ts|TS2339|Property 'measures' does not exist on type 'unknown'.
-src/vega/reducers/data-selection-reducer.ts|TS2339|Property 'measures' does not exist on type 'unknown'.
-src/vega/reducers/data-selection-reducer.ts|TS2339|Property 'xAxis' does not exist on type 'any[]'.
-src/vega/reducers/data-selection-reducer.ts|TS2339|Property 'xAxis' does not exist on type 'any[]'.
-src/vega/reducers/data-selection-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
-src/vega/reducers/data-selection-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
-src/vega/reducers/data-selection-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
-src/vega/reducers/data-selection-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
-src/vega/reducers/data-selection-reducer.ts|TS2488|Type 'unknown' must have a '[Symbol.iterator]()' method that returns an iterator.
-src/vega/reducers/filters-reducer.ts|TS2339|Property 'dataExpression' does not exist on type 'Filter'.
-src/vega/reducers/filters-reducer.ts|TS2339|Property 'dataExpression' does not exist on type 'Filter'.
-src/vega/reducers/filters-reducer.ts|TS2339|Property 'dataSource' does not exist on type 'Filter'.
-src/vega/reducers/filters-reducer.ts|TS2339|Property 'dataSource' does not exist on type 'Filter'.
-src/vega/reducers/filters-reducer.ts|TS2339|Property 'quickFilter' does not exist on type 'FilterMetadata'.
-src/vega/reducers/filters-reducer.ts|TS2339|Property 'quickFilter' does not exist on type 'FilterMetadata'.
-src/vega/reducers/filters-reducer.ts|TS2339|Property 'quickFilter' does not exist on type 'FilterMetadata'.
-src/vega/reducers/filters-reducer.ts|TS2339|Property 'quickFilter' does not exist on type 'FilterMetadata'.
-src/vega/reducers/filters-reducer.ts|TS2339|Property 'quickFilter' does not exist on type 'FilterMetadata'.
-src/vega/reducers/filters-reducer.ts|TS2339|Property 'quickFilter' does not exist on type 'FilterMetadata'.
-src/vega/reducers/filters-reducer.ts|TS2339|Property 'quickFilter' does not exist on type 'FilterMetadata'.
-src/vega/reducers/filters-reducer.ts|TS2339|Property 'quickFilter' does not exist on type 'FilterMetadata'.
-src/vega/reducers/filters-reducer.ts|TS2339|Property 'value' does not exist on type 'Filter'.
-src/vega/reducers/filters-reducer.ts|TS2339|Property 'value' does not exist on type 'Filter'.
-src/vega/reducers/filters-reducer.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'boolean'.
-src/vega/reducers/filters-reducer.ts|TS2345|Argument of type '{} | QuickFilter' is not assignable to parameter of type 'QuickFilter'.
 src/vega/reducers/mark-settings-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
 src/vega/reducers/mark-settings-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
 src/vega/reducers/mark-settings-reducer.ts|TS2345|Argument of type 'unknown[]' is not assignable to parameter of type 'ComboDataSelection[]'.
@@ -766,15 +625,6 @@ src/vega/utils/binning.ts|TS2358|The left-hand side of an 'instanceof' expressio
 src/vega/utils/binning.ts|TS2367|This comparison appears to be unintentional because the types '"microsecond"' and '"millisecond"' have no overlap.
 src/vega/utils/binning.ts|TS2367|This comparison appears to be unintentional because the types '"minute"' and '"hour"' have no overlap.
 src/vega/utils/binning.ts|TS2459|Module '"vega/charts/types"' declares 'DateTruncTimeUnit' locally, but it is not exported.
-src/vega/utils/data-selection.ts|TS2339|Property 'dataSelections' does not exist on type 'Chart'.
-src/vega/utils/data-selection.ts|TS2339|Property 'dataSelections' does not exist on type 'Chart'.
-src/vega/utils/data-selection.ts|TS2339|Property 'dataSelections' does not exist on type 'Chart'.
-src/vega/utils/data-selection.ts|TS2339|Property 'globalCustom' does not exist on type 'DimensionExpression'.
-src/vega/utils/data-selection.ts|TS2339|Property 'globalCustom' does not exist on type 'Expression'.
-src/vega/utils/data-selection.ts|TS2339|Property 'sharedCustom' does not exist on type 'DimensionExpression'.
-src/vega/utils/data-selection.ts|TS2339|Property 'sharedCustom' does not exist on type 'Expression'.
-src/vega/utils/data-selection.ts|TS2339|Property 'sql' does not exist on type 'DimensionExpression'.
-src/vega/utils/data-selection.ts|TS2339|Property 'sql' does not exist on type 'Expression'.
 src/vega/utils/data.ts|TS2339|Property 'filters' does not exist on type 'Filter'.
 src/vega/utils/data.ts|TS2339|Property 'filters' does not exist on type 'Filter'.
 src/vega/utils/data.ts|TS2339|Property 'filters' does not exist on type 'Filter'.

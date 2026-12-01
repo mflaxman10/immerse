@@ -207,6 +207,8 @@ interface BaseSelector {
   type: string
   value: string
   loading: boolean
+  table?: string
+  format?: string
 }
 
 export interface Measure extends BaseSelector {

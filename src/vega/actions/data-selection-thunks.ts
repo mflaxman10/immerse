@@ -152,7 +152,7 @@ export const selectTable = (
     connector: services.get("DbCon"),
     dashboardId: getState().dashboard.id,
     chartId,
-    table: dataSource
+    tableName: dataSource
   })
 
   const tables = getTablesForDataSource(dataSource)
@@ -395,7 +395,10 @@ export const setMeasureAggregate = (
   }
 }
 
-const buildParameterizedCustomSelectorFromOption = (option, table) => ({
+const buildParameterizedCustomSelectorFromOption = (
+  option,
+  table
+): CustomSqlExpression => ({
   type: "custom_sql",
   table,
   column: option.column,

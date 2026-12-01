@@ -50,7 +50,7 @@ export type BaseFilterMetadata = FilterAndCohort & {
   enabled: boolean
 
   /** Whether or not the filter should be shown in Simple Filter Mode */
-  simpleModeEnabled: boolean
+  simpleModeEnabled?: boolean
 
   /**
    * A globally unique identifier for a filter. It's possible to manually set
@@ -58,8 +58,17 @@ export type BaseFilterMetadata = FilterAndCohort & {
    * automatically.
    */
   name: string
-  sharedCustom: boolean
-  globalCustom: boolean
+  sharedCustom?: boolean
+  globalCustom?: boolean
+
+  /** Whether this is a generated filter for a binned dimension. */
+  isBinnedFilter?: boolean
+
+  /**
+   * Quick filter properties, i.e. whether or not the filter should be visible
+   * on the dashboard as a quick filter and what values are available to
+   * quick filter on */
+  quickFilter?: QuickFilter
 }
 
 /** Metadata for dashboard filters */
@@ -96,15 +105,6 @@ export type ChartFilterMetadata = BaseFilterMetadata & {
    * whole chart.
    */
   layerId?: string
-
-  /** Whether this is a generated filter for a binned dimension. */
-  isBinnedFilter?: boolean
-
-  /**
-   * Quick filter properties, i.e. whether or not the filter should be visible
-   * on the dashboard as a quick filter and what values are available to
-   * quick filter on */
-  quickFilter?: QuickFilter
 }
 
 // TODO: remove everything down to the next todo and then uncomment
@@ -114,13 +114,15 @@ export type ChartFilterMetadata = BaseFilterMetadata & {
 //
 // export type FilterMetadata = DashboardFilterMetadata | ChartFilterMetadata
 export type OldFilterMetadata = BaseFilterMetadata & {
-  appliesTo: "CROSSFILTER"
+  appliesTo: "CROSSFILTER" | "GLOBAL"
   chartId: string
   chartFilters: any[]
   chartRangeFilter: any[]
   isRangeFilter: boolean
   label: string
   isOldFilter: true
+  crossfilterId?: string
+  index?: number
 }
 export type NewFilterMetadata = DashboardFilterMetadata | ChartFilterMetadata
 export type FilterMetadata = OldFilterMetadata | NewFilterMetadata
@@ -230,7 +232,7 @@ export function buildChartCohortFilterMetadata(
     name,
     enabled,
     cohortDimension,
-    dataSources: cohortDimension.dataSource,
+    dataSources: cohortDimension.dataSource ? [cohortDimension.dataSource] : [],
     filter
   }
 }
@@ -245,11 +247,11 @@ export const filterMultiSourceFilterByDataSources = (
       ([_, singleSourceFilter]) => {
         if (filterHasChildren(singleSourceFilter)) {
           return singleSourceFilter.filters.every((ssf) =>
-            chartTables.includes(ssf.table)
+            chartTables.includes((ssf as any).table)
           )
         } else {
           // Our chart has this table, use the filter
-          return chartTables.includes(singleSourceFilter.table)
+          return chartTables.includes((singleSourceFilter as any).table)
         }
       }
     )

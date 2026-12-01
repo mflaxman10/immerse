@@ -87,7 +87,7 @@ export const submitCustomSqlMeasure = (
     connector: services.get("DbCon"),
     dashboardId: getState().dashboard.id,
     chartId,
-    table: customSqlMeasure.table
+    tableName: customSqlMeasure.table
   })
   const chart = getState().charts[chartId]
   const dataSelection = getLayerById(chart.dataSelections, layerId)
@@ -202,7 +202,7 @@ export const submitCustomSqlDimension = (
     connector: services.get("DbCon"),
     dashboardId: _getState().dashboard.id,
     chartId,
-    table: customSqlDimension.table
+    tableName: customSqlDimension.table
   })
 
   try {

@@ -30,7 +30,7 @@ export const fetchRasterData = (
     connector: services.get("DbCon"),
     dashboardId: getState().dashboard.id,
     chartId,
-    table: querySpec.table
+    tableName: querySpec.table
   })
 
   dispatch(requestRasterData(chartId))

@@ -128,8 +128,8 @@ export function clearCrossFilters(chartId: string, layerId?: string) {
   return (dispatch, getState) => {
     const { omnifilters, filterZones } = getState()
     const activeFilterZone = Object.values(filterZones).find(
-      (zone) => zone.selected
-    )
+      (zone: any) => zone.selected
+    ) as any
     const filterNames = activeFilterZone?.filters
     const clearedFilterNames = omnifilters
       .filter(
@@ -161,8 +161,8 @@ export function clearDashboardFilters(chartId?: string, layerId?: string) {
   return (dispatch, getState) => {
     const { omnifilters, filterZones } = getState()
     const activeFilterZone = Object.values(filterZones).find(
-      (zone) => zone.selected
-    )
+      (zone: any) => zone.selected
+    ) as any
     const filterNames = activeFilterZone?.filters
     const clearedFilterNames = omnifilters
       .filter(

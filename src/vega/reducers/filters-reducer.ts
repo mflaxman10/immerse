@@ -78,7 +78,7 @@ type DashboardMetaPayload = {
 type SetDashboardMetaPayload = DashboardMetaPayload & {
   filter: Filter
   name?: string
-  enable?: string
+  enable?: boolean
 }
 
 type ChartMetaPayload = {
@@ -170,10 +170,10 @@ function getQuickFilterState(
 
   // Make sure the current value for the filter is visible as a dropdown value.
   const optionValuesFromNewFilter =
-    filter.value === null
+    (filter as any).value === null
       ? {}
       : {
-          [filter.value]: true
+          [(filter as any).value]: true
         }
 
   // If this is a new filter, or it's being edited from an incompatible filter
@@ -195,8 +195,10 @@ function getQuickFilterState(
 
     // Transfer existing quick filter option values if column is unchanged
     if (
-      filter.dataSource === oldFilterMetadata.filter.dataSource &&
-      filter.dataExpression === oldFilterMetadata.filter.dataExpression
+      (filter as any).dataSource ===
+        (oldFilterMetadata.filter as any).dataSource &&
+      (filter as any).dataExpression ===
+        (oldFilterMetadata.filter as any).dataExpression
     ) {
       optionValuesFromOldFilter = oldFilterMetadata.quickFilter.optionValues
     }
@@ -319,7 +321,7 @@ const crossfilterReducers = {
       enabled,
       chartId,
       layerId,
-      quickFilter,
+      quickFilter as QuickFilter,
       sharedCustom,
       globalCustom
     )

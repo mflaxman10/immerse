@@ -70,6 +70,17 @@ const MIN_SQL_RESIZE_HEIGHT = 60
 
 export class FilterComponent extends PureComponent {
   static propTypes = {
+    enabled: PropTypes.bool,
+    name: PropTypes.string,
+    chartId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    layerId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    allowedDataSources: PropTypes.arrayOf(PropTypes.string),
+    canSelectDataSource: PropTypes.bool,
+    columnSelectAction: PropTypes.string,
+    makeCategorySelection: PropTypes.func,
+    dataTypeFilter: PropTypes.func,
+    openCustomSQLFilterModal: PropTypes.func,
+    editParameterizedCustomSQL: PropTypes.func,
     updateFilter: PropTypes.func,
     removeFilter: PropTypes.func,
     removeFromNewlyCreated: PropTypes.func,

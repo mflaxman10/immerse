@@ -21,6 +21,7 @@ import {
   ComputedMinMax,
   DataKey,
   VegaQuerySpec,
+  VegaComboQuerySpec,
   VegaComboLayerBeatData,
   VegaComboChart,
   VegaComboTopNQuerySpec,
@@ -89,7 +90,7 @@ const vegaComboQueryThunk = (
   dashboardId: string,
   tabId: string,
   chartId: string,
-  querySpec: VegaQuerySpec,
+  querySpec: VegaComboQuerySpec,
   isEditingChart: boolean,
   force?: boolean
 ) => async (dispatch, getState, services) => {
@@ -584,7 +585,7 @@ const vegaComboQueryThunk = (
                     querySpec.dataKey,
                     layerIndex,
                     beatIds[layerIndex],
-                    error
+                    error as Error
                   )
                 )
               }

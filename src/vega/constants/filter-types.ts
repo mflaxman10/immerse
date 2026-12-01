@@ -712,8 +712,13 @@ export const setDataSourcesAndColumns = (dataSources) => {
   if (dataSources) {
     dataSourcesAndColumns = Object.fromEntries(
       Object.entries(dataSources).flatMap(([dataSource, metadata]) =>
-        metadata && metadata.columnMetadata
-          ? [[dataSource, metadata.columnMetadata.map(({ value }) => value)]]
+        metadata && (metadata as any).columnMetadata
+          ? [
+              [
+                dataSource,
+                (metadata as any).columnMetadata.map(({ value }) => value)
+              ]
+            ]
           : []
       )
     )
@@ -763,7 +768,7 @@ export const buildDataExpression = (
       const { function: func, value } = dataExpression
       return `${func}(${buildDataExpression(dataSource, value)})`
     }
-    return dataExpression
+    return dataExpression as string
   } else if (typeof dataExpression === "string") {
     if (isColumn(dataSource, dataExpression)) {
       dataSource = escapeName(dataSource)
@@ -811,7 +816,7 @@ function getLonExpression(
 
 export const buildFilterSql = (
   filters: Filter[],
-  dataSource: string,
+  dataSource?: string,
   layerId?: string
 ): string[] => {
   const filtersSql = filters.map((filter) => {
@@ -826,9 +831,9 @@ export const buildFilterSql = (
     if (
       filter === undefined ||
       (layerId !== undefined &&
-        filter.layerId !== undefined &&
-        filter.layerId !== layerId &&
-        filter.layerId !== "master" &&
+        (filter as any).layerId !== undefined &&
+        (filter as any).layerId !== layerId &&
+        (filter as any).layerId !== "master" &&
         filter.filterType !== FILTER_TYPE_MULTISOURCE &&
         filter.filterType !== FILTER_TYPE_AND &&
         filter.filterType !== FILTER_TYPE_OR &&
@@ -1186,7 +1191,7 @@ export function buildCohortSql(
     getFeatureFlag(available_feature_flags.USE_CACHED_COHORTS) &&
     filterMetadata?.cohortDimension.cohortName
   ) {
-    const table = window.getCohortTableName(
+    const table = (window as any).getCohortTableName(
       filterMetadata.cohortDimension.cohortName
     )
 
@@ -1233,7 +1238,7 @@ export const buildCohortCountSql = (
   dataSource: string,
   dimension: string,
   dataType: DataType,
-  filters?: Filter[]
+  filters?: (Filter | string)[]
 ): string => {
   // If the user saved a cohort with no filters, it'll have a single filter with
   // filterType FILTER_TYPE_EMPTY_COHORT
@@ -1244,7 +1249,7 @@ export const buildCohortCountSql = (
   if (
     filters &&
     filters.length === 1 &&
-    filters[0].filterType === FILTER_TYPE_EMPTY_COHORT
+    (filters[0] as Filter).filterType === FILTER_TYPE_EMPTY_COHORT
   ) {
     return sqltag`
       ${sqltag.select(`${count} as n`)}
@@ -1253,7 +1258,7 @@ export const buildCohortCountSql = (
     return sqltag`
       ${sqltag.select(`${count} as n`)}
       ${sqltag.from(dataSource)}
-      ${filters ? sqltag.where(sqltag.and(filters)) : ""}`
+      ${filters ? sqltag.where(sqltag.and(filters as string[])) : ""}`
   }
 }
 

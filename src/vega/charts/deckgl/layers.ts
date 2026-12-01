@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { COORDINATE_SYSTEM } from "@deck.gl/core"
+import type { Position } from "@deck.gl/core"
 import {
   Layer,
   ScatterplotLayer,
@@ -105,7 +106,7 @@ export function buildGetColor(
     return getColor
   }
 
-  const getColor: DeckGLGetColor = palette[0]
+  const getColor: DeckGLGetColor = (palette[0] as unknown) as DeckGLGetColor
   getColor.palette = palette
   getColor.minmax = minmax
   return getColor
@@ -167,12 +168,12 @@ export function buildPointLayerWithDefaults(hasAlt: boolean): Layer<any> {
   if (hasAlt) {
     return new PointCloudLayer<any>({
       data: [],
-      getPosition: (d: PointData, { target }: ObjectInfo<PointData>) => {
+      getPosition: ((d: PointData, { target }: ObjectInfo<PointData>) => {
         target[0] = d.lon
         target[1] = d.lat
         target[2] = d.alt as number
         return target
-      },
+      }) as any,
       getColor: DEFAULT_GET_COLOR,
       pointSize: 3,
       coordinateSystem: COORDINATE_SYSTEM.LNGLAT
@@ -180,11 +181,11 @@ export function buildPointLayerWithDefaults(hasAlt: boolean): Layer<any> {
   } else {
     return new ScatterplotLayer<any>({
       data: [],
-      getPosition: (d: PointData, { target }: ObjectInfo<PointData>) => {
+      getPosition: ((d: PointData, { target }: ObjectInfo<PointData>) => {
         target[0] = d.lon
         target[1] = d.lat
         return target
-      },
+      }) as any,
       getFillColor: DEFAULT_GET_COLOR,
       getRadius: 3,
       radiusUnits: "pixels",
@@ -204,7 +205,7 @@ export function buildPointLayer(
   id: string,
   spec: DeckGLPointmapLayerVisualSpec,
   onHover: PopupSetter,
-  existing?: Layer<any>
+  existing?: any
 ): Layer<any> {
   let getColor = existing
     ? existing instanceof PointCloudLayer
@@ -256,7 +257,7 @@ export function buildPointLayer(
 export function updatePointLayerData(
   id: string,
   data: PointData[],
-  existing?: Layer<any>
+  existing?: any
 ): Layer<any> {
   let getColor = existing
     ? existing instanceof PointCloudLayer
@@ -315,7 +316,7 @@ export function linestringToArray(str: string): number[][] {
 export function buildLineLayerWithDefaults(): Layer<any> {
   return new PathLayer<ProcessedLineData>({
     data: [],
-    getPath: (d: ProcessedLineData) => d.geo,
+    getPath: (d: ProcessedLineData) => d.geo as Position[],
     getWidth: 3,
     widthUnits: "pixels",
     coordinateSystem: COORDINATE_SYSTEM.LNGLAT,
@@ -334,7 +335,7 @@ export function buildLineLayer(
   id: string,
   spec: DeckGLLinemapLayerVisualSpec,
   onHover: PopupSetter,
-  existing?: Layer<any>
+  existing?: any
 ): Layer<any> {
   let getColor =
     existing && existing instanceof PathLayer ? existing.props.getColor : null
@@ -366,7 +367,7 @@ export function buildLineLayer(
 export function updateLineLayerData(
   id: string,
   data: LineData[],
-  existing?: Layer<any>
+  existing?: any
 ): Layer<any> {
   let getColor =
     existing && existing instanceof PathLayer ? existing.props.getColor : null
@@ -401,11 +402,11 @@ export function buildGeoheatLayerWithDefaults(): Layer<any> {
   // TODO
   return new ScatterplotLayer<GeoheatData>({
     data: [],
-    getPosition: (d: GeoheatData, { target }: ObjectInfo<GeoheatData>) => {
+    getPosition: ((d: GeoheatData, { target }: ObjectInfo<GeoheatData>) => {
       target[0] = d.lon
       target[1] = d.lat
       return target
-    },
+    }) as any,
     getRadius: 3,
     radiusUnits: "pixels",
     coordinateSystem: COORDINATE_SYSTEM.LNGLAT,
@@ -424,7 +425,7 @@ export function buildGeoheatLayer(
   id: string,
   spec: DeckGLGeoheatLayerVisualSpec,
   onHover: PopupSetter,
-  existing?: Layer<any>
+  existing?: any
 ): Layer<any> {
   // TODO
   let getFillColor =
@@ -457,7 +458,7 @@ export function buildGeoheatLayer(
 export function updateGeoheatLayerData(
   id: string,
   data: GeoheatData[],
-  existing?: Layer<any>
+  existing?: any
 ): Layer<any> {
   // TODO
   let getFillColor =
@@ -539,7 +540,7 @@ export function buildChoroplethLayerWithDefaults(
 ): Layer<any> {
   return new SolidPolygonLayer<ProcessedChoroplethData>({
     data: [],
-    getPolygon: (d: ProcessedChoroplethData) => d.geo,
+    getPolygon: (d: ProcessedChoroplethData) => d.geo as Position[][],
     extruded: hasElevation,
     coordinateSystem: COORDINATE_SYSTEM.LNGLAT,
     getFillColor: DEFAULT_GET_COLOR,
@@ -554,7 +555,7 @@ export function buildChoroplethLayer(
   id: string,
   spec: DeckGLChoroplethLayerVisualSpec,
   onHover: PopupSetter,
-  existing?: Layer<any>
+  existing?: any
 ): Layer<any> {
   let getFillColor =
     existing && existing instanceof SolidPolygonLayer
@@ -589,7 +590,7 @@ export function buildChoroplethLayer(
 export function updateChoroplethLayerData(
   id: string,
   data: ChoroplethData[],
-  existing?: Layer<any>
+  existing?: any
 ): Layer<any> {
   let getFillColor =
     existing && existing instanceof SolidPolygonLayer
@@ -624,7 +625,7 @@ export function buildLayer(
   id: string,
   spec: DeckGLLayerVisualSpec,
   popupSetter: PopupSetter,
-  existing?: Layer<any>
+  existing?: any
 ): Layer<any> {
   if (spec.type === "pointmap") {
     return buildPointLayer(id, spec, popupSetter, existing)
@@ -649,7 +650,7 @@ export function updateLayerData(
   id: string,
   type: DeckGLLayerVisualSpec["type"],
   data: any,
-  existing?: Layer<any>
+  existing?: any
 ): Layer<any> {
   if (type === "pointmap") {
     return updatePointLayerData(id, data, existing)

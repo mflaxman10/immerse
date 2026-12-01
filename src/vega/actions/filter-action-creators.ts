@@ -39,7 +39,7 @@ type DbCon = {}
 
 type CFManager = {
   getCrossfilter(key: string): CFCrossFilter
-  getCrossfilterById(id: number): CFCrossFilter | null
+  getCrossfilterById(id: string | number): CFCrossFilter | null
   setCrossfilter(key: string, cf: CFCrossFilter): void
 }
 
@@ -78,7 +78,7 @@ export async function doRedrawAll(
   getState: Function,
   tables: Set<string>,
   options: { onlyLinked?: boolean; skipLinked?: boolean } = {}
-): void {
+): Promise<void> {
   const {
     dc: { initialRender },
     charts,

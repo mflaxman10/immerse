@@ -263,7 +263,7 @@ export type VegaComboLayerBeatData = {
   groupByDimension: Record<string, any>[] | null
   measureTopNData?: TransformedTopNData | null
   allOthersGroupEnabled?: boolean
-  allOthersSentinel: any
+  allOthersSentinel?: any
   tableQuery: string | null
   table: Record<string, any>[] | null
   error?: string

@@ -234,7 +234,7 @@ export const clearPaletteMapping = ({
   chartId: string
   layerId: string
   isMeasure: boolean
-  pmId: string
+  pmId?: string
 }) => {
   return async (dispatch: ThunkDispatch, getState) => {
     const chart = getState().charts[chartId]

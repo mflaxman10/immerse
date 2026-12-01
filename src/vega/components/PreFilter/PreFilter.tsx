@@ -31,7 +31,6 @@ import {
 } from "vega/actions/filter-action-creators"
 import { Filter } from "../../constants/filter-types"
 import {
-  BaseFilterMetadata,
   CohortDimension,
   FilterMetadata
 } from "vega/constants/filter-metadata-types"
@@ -48,7 +47,7 @@ type OwnProps = {
 }
 
 type StateProps = {
-  layerFilters: BaseFilterMetadata[]
+  layerFilters: FilterMetadata[]
   categorySelector: CategorySelectorSelections
   newlyCreatedFilters: { name: boolean }
   dataSources: {
@@ -80,6 +79,8 @@ type StateProps = {
       selectedCategories: string[],
       onApplyAction: ApplyToFilterOptions
     ): void
+    openCustomSQLFilterModal(): void
+    editParameterizedCustomSQLSelector(): void
   }
 }
 
@@ -211,7 +212,7 @@ const getFiltersForLayer = (
   omnifilters: FilterMetadata[],
   layerDataSource: string,
   chartId: string,
-  layerId: number
+  layerId: string
 ): FilterMetadata[] => {
   return omnifilters.filter((f) => {
     // If this is a new filter... just check datasource

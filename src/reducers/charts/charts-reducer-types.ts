@@ -71,6 +71,10 @@ export interface ChartState {
   timeLagSettings: object | null
   scales: Scales
   layersLegendPinned?: boolean
+  layers?: ChartState[]
+  currentLayer?: number | string
+  sizeRange?: number[]
+  opacity?: number
   numberOfGroups: number
   violinDistributionPrecision: number
   centerLineType: BoxPlotCenterLineType

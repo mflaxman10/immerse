@@ -94,11 +94,12 @@ export const editParameterizedCustomSQLSelector = ({
   chartId: string
   // layerId and selectorIndex only need to be passed if this custom SQL is
   // in use as a selector
-  layerId?: number
+  layerId?: string | number
   selectorIndex?: number
-  selectorType: string
+  selectorType?: string
   customSQLType: CustomSQLTypes
   isOldSelector: boolean
+  filter?: any
 }) => ({
   type: OPEN_CUSTOM_SQL_MANAGER,
   filter,

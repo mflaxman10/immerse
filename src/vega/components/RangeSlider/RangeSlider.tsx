@@ -74,7 +74,7 @@ const RangeSlider: FC<Props> = ({
   onChange,
   testId = "range-slider"
 }) => {
-  const fire = useRef()
+  const fire = useRef<any>()
   const buttonPrimaryColor = useSelector(
     ({ connection }: any) => connection.user.customStyles?.buttonPrimaryColor
   )
@@ -130,14 +130,15 @@ const RangeSlider: FC<Props> = ({
     }
   }
 
-  const sliderOnChange = (event: any, v: string[]) => {
-    if (v[0] !== currentMinTextVal) {
-      setCurrentMinTextVal(v[0])
+  const sliderOnChange = (event: any, v: number | number[]) => {
+    const [low, high] = v as number[]
+    if (String(low) !== currentMinTextVal) {
+      setCurrentMinTextVal(String(low))
     }
-    if (v[1] !== currentMaxTextVal) {
-      setCurrentMaxTextVal(v[1])
+    if (String(high) !== currentMaxTextVal) {
+      setCurrentMaxTextVal(String(high))
     }
-    setCurrentValueAndFire(null, [Number(v[0]), Number(v[1])])
+    setCurrentValueAndFire(null, [low, high])
   }
 
   useEffect(() => {
