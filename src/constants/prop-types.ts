@@ -239,6 +239,26 @@ export interface Dimension extends BaseSelector {
   extract: string
 }
 
+export type LegacyMeasure = Partial<Measure> & {
+  categories?: string[]
+  dateFormat?: string
+  hideOther?: boolean
+  initMinMax?: unknown[]
+  is_array?: boolean
+  minMax?: BinValue[]
+  numberFormat?: string
+  table?: string
+}
+
+export type LegacyDimension = Partial<Dimension> & {
+  categories?: string[]
+  hideOther?: boolean
+  initMinMax?: unknown[]
+  numberFormat?: string
+  showOther?: boolean
+  table?: string
+}
+
 export type Selector = Measure | Dimension
 
 export type SelectorIndex = string | number

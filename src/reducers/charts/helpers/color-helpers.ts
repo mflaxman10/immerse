@@ -11,7 +11,7 @@ import {
   DEFAULT_CATEGORICAL_PALETTE,
   DEFAULT_OTHER_DOMAIN
 } from "constants/colors"
-import { Measure } from "constants/prop-types"
+import { LegacyMeasure, Measure } from "constants/prop-types"
 import { compose, keys, map } from "ramda"
 import {
   CUSTOM_COLORS,
@@ -317,7 +317,7 @@ export const customCategoricalColor = ({
 }
 
 export const categoricalColorFromMeasure = (
-  measure: Measure = {},
+  measure: LegacyMeasure = {},
   colorKey = DEFAULT_CATEGORICAL_PALETTE
 ) => {
   const { value, categories, type, hideOther, initMinMax } = measure
@@ -412,7 +412,8 @@ export const createD3CategoricalColor = (
     type: dimension.type,
     hideOther: !chart.showAllOthers,
     initMinMax: categories,
-    color: palette
+    color: palette,
+    customRange: undefined
   })
 }
 

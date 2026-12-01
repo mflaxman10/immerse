@@ -3,7 +3,11 @@
 
 import type { Style } from "mapbox-gl"
 
-import { Dimension, Measure, PopupColumnType } from "constants/prop-types"
+import {
+  LegacyDimension,
+  LegacyMeasure,
+  PopupColumnType
+} from "constants/prop-types"
 import { Filter } from "constants/filter-types"
 import {
   ComboDataSelection,
@@ -73,14 +77,14 @@ export interface ChartState {
 
   dcFlag: any
   densityAccumulatorEnabled: boolean
-  dimensions: Dimension[] | [{}]
+  dimensions: LegacyDimension[]
   elasticX: boolean
   elasticY: boolean
   filters: Filter[]
   geoJson: any
   loading: boolean
   legendCollapsed: boolean
-  measures: Measure[] | [{}]
+  measures: LegacyMeasure[]
   rangeChartEnabled: boolean
   rangeFilter: any[]
   savedColors: any

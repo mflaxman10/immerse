@@ -21,6 +21,7 @@ import { getTrueSelectorIndex } from "reducers/charts/helpers/multi-source-helpe
 
 import { VegaComboChart } from "vega/charts/types"
 import {
+  CUSTOM_SQL_SELECTOR_TYPE,
   DimensionExpression,
   MeasureExpression,
   TIME_LAG_EXPRESSION_TYPE
@@ -45,7 +46,10 @@ const migrateDimension = (
       },
       multiSourceIndex > 0 ? multiSourceIndex : undefined
     )
-  } else if (dim.sharedCustom || dim.globalCustom) {
+  } else if (
+    dim.type === CUSTOM_SQL_SELECTOR_TYPE &&
+    (dim.sharedCustom || dim.globalCustom)
+  ) {
     const { name: _, ...newColumn } = dim.column
     return addSelector("dimensions")(
       chartId,
@@ -108,7 +112,10 @@ const migrateMeasure = (
       },
       multiSourceIndex > 0 ? multiSourceIndex : undefined
     )
-  } else if (measure.sharedCustom || measure.globalCustom) {
+  } else if (
+    measure.type === CUSTOM_SQL_SELECTOR_TYPE &&
+    (measure.sharedCustom || measure.globalCustom)
+  ) {
     return addSelector("measures")(
       chartId,
       chartType,
@@ -124,7 +131,7 @@ const migrateMeasure = (
       },
       multiSourceIndex > 0 ? multiSourceIndex : undefined
     )
-  } else {
+  } else if (measure.type === CUSTOM_SQL_SELECTOR_TYPE) {
     return customMeasure(
       chartId,
       chartType,
@@ -139,6 +146,7 @@ const migrateMeasure = (
       multiSourceIndex > 0 ? multiSourceIndex : undefined
     )
   }
+  return undefined
 }
 
 export default (
@@ -181,10 +189,14 @@ export default (
 
           const newState = getState().charts[chartId]
           baseDimensionIndex = Number(
-            getTrueSelectorIndex(newState.dimensions, 0, multiSourceIndex)
+            getTrueSelectorIndex(
+              newState.dimensions,
+              0,
+              String(multiSourceIndex)
+            )
           )
           baseMeasureIndex = Number(
-            getTrueSelectorIndex(newState.measures, 0, multiSourceIndex)
+            getTrueSelectorIndex(newState.measures, 0, String(multiSourceIndex))
           )
         }
 

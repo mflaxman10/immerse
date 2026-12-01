@@ -196,23 +196,29 @@ export type SortColumn = {
 // difference from simply categorizing the types is excluding array columns
 // and string columns that aren't dictionary-encoded.
 
-export const isGroupableCategorical = (column: Column) =>
+type GroupableColumn = {
+  type?: string
+  is_array?: boolean
+  is_dict?: boolean
+}
+
+export const isGroupableCategorical = (column: GroupableColumn) =>
   // This fixes the problem of array columns being filtered out, but will there be other side effects?
   // !column.is_array &&
   (TEXT_TYPES[column.type] && column.is_dict) ||
   BOOL_TYPES[column.type] ||
   isIntegerType(column.type)
 
-export const isGroupableNumeric = (column: Column) =>
+export const isGroupableNumeric = (column: GroupableColumn) =>
   !column.is_array && isNumericType(column.type)
 
-export const isGroupableTime = (column: Column) =>
+export const isGroupableTime = (column: GroupableColumn) =>
   !column.is_array && isTimeType(column.type)
 
-export const isGroupableQuantitative = (column: Column) =>
+export const isGroupableQuantitative = (column: GroupableColumn) =>
   isGroupableNumeric(column) || isGroupableTime(column)
 
-export const isGroupable = (column: Column) =>
+export const isGroupable = (column: GroupableColumn) =>
   isGroupableCategorical(column) || isGroupableQuantitative(column)
 
 export const isGeo = ({ type }: TTypeInfo) =>

@@ -441,77 +441,6 @@ src/components/layer-drawer/layer-tile.tsx|TS2339|Property 'blur' does not exist
 src/components/logged-out/logged-out.tsx|TS2339|Property 'SAMLurl' does not exist on type '{}'.
 src/components/logged-out/logged-out.tsx|TS2559|Type '{ SAMLurl: string; }' has no properties in common with type 'IntrinsicAttributes'.
 src/components/login/login.tsx|TS2304|Cannot find name 'User'.
-src/components/migration/chart-migrations/chart-switch-migrator.ts|TS2339|Property 'multiSourceIndex' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/chart-switch-migrator.ts|TS2339|Property 'multiSourceIndex' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/chart-switch-migrator.ts|TS2339|Property 'multiSourceIndex' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/chart-switch-migrator.ts|TS2339|Property 'multiSourceIndex' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/chart-switch-migrator.ts|TS2339|Property 'multiSourceIndex' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/chart-switch-migrator.ts|TS2339|Property 'multiSourceIndex' does not exist on type '{}'.
-src/components/migration/chart-migrations/chart-switch-migrator.ts|TS2339|Property 'multiSourceIndex' does not exist on type '{}'.
-src/components/migration/chart-migrations/chart-switch-migrator.ts|TS2339|Property 'name' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/chart-switch-migrator.ts|TS2339|Property 'name' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/chart-switch-migrator.ts|TS2339|Property 'name' does not exist on type '{}'.
-src/components/migration/chart-migrations/chart-switch-migrator.ts|TS2339|Property 'showOther' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/chart-switch-migrator.ts|TS2345|Argument of type 'boolean' is not assignable to parameter of type 'DimensionExpression'.
-src/components/migration/chart-migrations/chart-switch-migrator.ts|TS2345|Argument of type '{}' is not assignable to parameter of type 'Column'.
-src/components/migration/chart-migrations/chart-switch-to-old-migrator.ts|TS2339|Property 'column' does not exist on type 'ColumnExpression | CustomSqlExpression | TimeLagExpression | (ColumnExpression & { linkedTimeLagId?: string; markSettings: MarkSettings; minMax?: number[]; }) | ... 4 more ... | (TimeLagExpression & { ...; })'.
-src/components/migration/chart-migrations/chart-switch-to-old-migrator.ts|TS2339|Property 'globalCustom' does not exist on type 'ColumnExpression | CustomSqlExpression | TimeLagExpression | (ColumnExpression & { linkedTimeLagId?: string; markSettings: MarkSettings; minMax?: number[]; }) | ... 4 more ... | (TimeLagExpression & { ...; })'.
-src/components/migration/chart-migrations/chart-switch-to-old-migrator.ts|TS2339|Property 'globalCustom' does not exist on type 'ColumnExpression | CustomSqlExpression | TimeLagExpression | (ColumnExpression & { linkedTimeLagId?: string; markSettings: MarkSettings; minMax?: number[]; }) | ... 4 more ... | (TimeLagExpression & { ...; })'.
-src/components/migration/chart-migrations/chart-switch-to-old-migrator.ts|TS2339|Property 'name' does not exist on type 'ColumnExpression | CustomSqlExpression | TimeLagExpression | (ColumnExpression & { linkedTimeLagId?: string; markSettings: MarkSettings; minMax?: number[]; }) | ... 4 more ... | (TimeLagExpression & { ...; })'.
-src/components/migration/chart-migrations/chart-switch-to-old-migrator.ts|TS2339|Property 'sharedCustom' does not exist on type 'ColumnExpression | CustomSqlExpression | TimeLagExpression | (ColumnExpression & { linkedTimeLagId?: string; markSettings: MarkSettings; minMax?: number[]; }) | ... 4 more ... | (TimeLagExpression & { ...; })'.
-src/components/migration/chart-migrations/chart-switch-to-old-migrator.ts|TS2339|Property 'sharedCustom' does not exist on type 'ColumnExpression | CustomSqlExpression | TimeLagExpression | (ColumnExpression & { linkedTimeLagId?: string; markSettings: MarkSettings; minMax?: number[]; }) | ... 4 more ... | (TimeLagExpression & { ...; })'.
-src/components/migration/chart-migrations/chart-switch-to-old-migrator.ts|TS2339|Property 'sql' does not exist on type 'ColumnExpression | CustomSqlExpression | TimeLagExpression | (ColumnExpression & { linkedTimeLagId?: string; markSettings: MarkSettings; minMax?: number[]; }) | ... 4 more ... | (TimeLagExpression & { ...; })'.
-src/components/migration/chart-migrations/chart-switch-to-old-migrator.ts|TS2339|Property 'sql' does not exist on type 'ColumnExpression | CustomSqlExpression | TimeLagExpression | (ColumnExpression & { linkedTimeLagId?: string; markSettings: MarkSettings; minMax?: number[]; }) | ... 4 more ... | (TimeLagExpression & { ...; })'.
-src/components/migration/chart-migrations/chart-switch-to-old-migrator.ts|TS2339|Property 'sql' does not exist on type 'ColumnExpression | CustomSqlExpression | TimeLagExpression | (ColumnExpression & { linkedTimeLagId?: string; markSettings: MarkSettings; minMax?: number[]; }) | ... 4 more ... | (TimeLagExpression & { ...; })'.
-src/components/migration/chart-migrations/chart-switch-to-old-migrator.ts|TS2345|Argument of type 'number' is not assignable to parameter of type 'string'.
-src/components/migration/chart-migrations/chart-switch-to-old-migrator.ts|TS2345|Argument of type 'number' is not assignable to parameter of type 'string'.
-src/components/migration/chart-migrations/histogram-migrator.ts|TS2345|Argument of type 'boolean' is not assignable to parameter of type 'DimensionExpression'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2304|Cannot find name 'VegaComboChart'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2322|Type '{ type: "custom_sql"; table: string; column: any; sql: any; }' is not assignable to type 'DimensionExpression'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2322|Type '{} | Dimension' is not assignable to type 'any[]'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'currentHighValue' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'currentHighValue' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'currentHighValue' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'currentHighValue' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'currentHighValue' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'currentHighValue' does not exist on type '{}'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'currentLowValue' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'currentLowValue' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'currentLowValue' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'currentLowValue' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'currentLowValue' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'currentLowValue' does not exist on type '{}'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'dateFormat' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'dateFormat' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'dateFormat' does not exist on type '{} | Measure'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'extract' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'isBinnable' does not exist on type '{}'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'isBinned' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'isBinnedFilter' does not exist on type 'ChartFilterMetadata'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'layerId' does not exist on type '{}'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'minMax' does not exist on type '{} | Measure'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'minMax' does not exist on type '{} | Measure'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'minMax' does not exist on type '{} | Measure'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'minMax' does not exist on type '{} | Measure'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'numOfBins' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'numberFormat' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'numberFormat' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'numberFormat' does not exist on type '{} | Measure'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'timeBin' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'type' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'type' does not exist on type '{} | Dimension'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'type' does not exist on type '{} | Measure'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'type' does not exist on type '{} | Measure'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'yAxisOrientation' does not exist on type '{} | Measure'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'yAxisOrientation' does not exist on type '{} | Measure'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'yAxisOrientation' does not exist on type '{} | Measure'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2339|Property 'yAxisOrientation' does not exist on type '{} | Measure'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2345|Argument of type '{ sql: any; type: "custom_sql"; table: any; column: any; }' is not assignable to parameter of type 'MeasureExpression'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2353|Object literal may only specify known properties, and 'label' does not exist in type 'SortColumn'.
-src/components/migration/chart-migrations/migration-utils.ts|TS2488|Type '{} | Dimension' must have a '[Symbol.iterator]()' method that returns an iterator.
-src/components/migration/chart-migrations/migration-utils.ts|TS2488|Type '{}' must have a '[Symbol.iterator]()' method that returns an iterator.
-src/components/migration/chart-migrations/migration-utils.ts|TS2740|Type '{}' is missing the following properties from type 'any[]': length, pop, push, concat, and 35 more.
-src/components/migration/chart-migrations/stacked-bar-migrator.ts|TS2345|Argument of type 'boolean' is not assignable to parameter of type 'DimensionExpression'.
 src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2322|Type '{ id: string; label: string; num: number; }[]' is not assignable to type 'Category[]'.
 src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2339|Property 'filterName' does not exist on type 'OnApplyAction'.
 src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2339|Property 'filterName' does not exist on type 'OnApplyAction'.
@@ -620,8 +549,6 @@ src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'curre
 src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'currentLayer' does not exist on type 'ChartState'.
 src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'layers' does not exist on type 'ChartState'.
 src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'layers' does not exist on type 'ChartState'.
-src/components/shared-settings/palette-mapping-helpers.ts|TS2339|Property 'name' does not exist on type '{}'.
-src/components/shared-settings/palette-mapping-helpers.ts|TS2345|Argument of type '{}' is not assignable to parameter of type 'Measure'.
 src/components/shared-settings/palette-mapping-thunks.ts|TS2314|Generic type 'ThunkDispatch<S, E, A>' requires 3 type argument(s).
 src/components/shared-settings/palette-mapping-thunks.ts|TS2339|Property 'charts' does not exist on type 'unknown'.
 src/components/shared-settings/palette-mapping-thunks.ts|TS2339|Property 'charts' does not exist on type 'unknown'.
@@ -645,13 +572,6 @@ src/components/shared-settings/palette-mapping/palette-mapping-delete-modal.tsx|
 src/components/shared-settings/palette-mapping/palette-mapping-delete-modal.tsx|TS2339|Property 'type' does not exist on type 'unknown'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2304|Cannot find name 'WarningAction'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2322|Type '{ paletteMapping: PaletteMapping; isDirty: boolean; onClear: () => void; onSave: () => void; onSaveAs: () => void; onDelete: () => void; onReset: () => void; }' is not assignable to type 'IntrinsicAttributes & { paletteMapping: PaletteMapping; onClear: () => void; onSave: () => void; onDelete: () => void; onReset: () => void; isDirty: boolean; }'.
-src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'name' does not exist on type '{}'.
-src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'table' does not exist on type '{} | Dimension'.
-src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'table' does not exist on type '{}'.
-src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'value' does not exist on type '{} | Dimension'.
-src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'value' does not exist on type '{} | Dimension'.
-src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'value' does not exist on type '{}'.
-src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2339|Property 'value' does not exist on type '{}'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2739|Type 'ColorDefinition' is missing the following properties from type 'PaletteMapping': id, name, mapping
 src/components/sql-editor/sql-editor-data-table.tsx|TS2554|Expected 0 arguments, but got 1.
 src/components/sql-notebook/cells/sql-notebook-analysis-input-cell.tsx|TS2786|'Switch' cannot be used as a JSX component.
@@ -1024,7 +944,6 @@ src/reducers/charts/charts-reducer.ts|TS2554|Expected 2 arguments, but got 1.
 src/reducers/charts/charts-reducer.ts|TS2769|No overload matches this call.
 src/reducers/charts/charts-reducer.ts|TS2769|No overload matches this call.
 src/reducers/charts/helpers/color-helpers.ts|TS2322|Type '{ key: any; type: "solid"; name: string; val: string[]; } | { key: any; type: "ordinal"; name: string; val: string[]; } | { key: any; type: "quantitative"; name: string; val: string[]; }' is not assignable to type '{ name: string; val: string[]; type: PaletteType; }'.
-src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'categories' does not exist on type 'Measure'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'data' does not exist on type 'ChartState'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'defaultOtherRange' does not exist on type 'string[]'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'defaultOtherRange' does not exist on type 'string[]'.
@@ -1032,20 +951,12 @@ src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'defaultOtherRange'
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'defaultOtherRange' does not exist on type 'string[]'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'defaultOtherRange' does not exist on type 'string[]'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'dimensions' does not exist on type 'ComboDataSelection[]'.
-src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'hideOther' does not exist on type 'Measure'.
-src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'inactive' does not exist on type '{}'.
-src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'initMinMax' does not exist on type 'Measure'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'measures' does not exist on type 'ComboDataSelection[]'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'type' does not exist on type 'string[]'.
 src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'type' does not exist on type 'string[]'.
-src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'type' does not exist on type '{} | Dimension'.
-src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'value' does not exist on type '{} | Dimension'.
-src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'value' does not exist on type '{}'.
 src/reducers/charts/helpers/color-helpers.ts|TS2345|Argument of type 'TableProperties' is not assignable to parameter of type 'string'.
-src/reducers/charts/helpers/color-helpers.ts|TS2345|Argument of type '{ value: any; categories: any; type: any; hideOther: boolean; initMinMax: any; color: { type: string; key: string; val: string[]; }; }' is not assignable to parameter of type '{ value: any; categories: any; type: any; hideOther: any; initMinMax: any; color: any; customRange: any; }'.
 src/reducers/charts/helpers/color-helpers.ts|TS2551|Property 'key' does not exist on type 'string[]'. Did you mean 'keys'?
 src/reducers/charts/helpers/color-helpers.ts|TS2740|Type '{}' is missing the following properties from type 'ChartState': id, autoSize, areFiltersInverse, cap, and 45 more.
-src/reducers/charts/helpers/color-helpers.ts|TS2740|Type '{}' is missing the following properties from type 'Measure': aggType, custom, is_dict, name, and 9 more.
 src/reducers/charts/helpers/multi-source-helpers.ts|TS2345|Argument of type 'BinValue' is not assignable to parameter of type 'number'.
 src/reducers/charts/helpers/multi-source-helpers.ts|TS2345|Argument of type 'BinValue' is not assignable to parameter of type 'number'.
 src/reducers/connection.ts|TS2339|Property 'fetchComplete' does not exist on type 'object'.
@@ -1336,7 +1247,6 @@ src/vega/components/NumericalSlider/NumericalSlider.tsx|TS2722|Cannot invoke an 
 src/vega/components/NumericalSlider/index.ts|TS5097|An import path can only end with a '.tsx' extension when 'allowImportingTsExtensions' is enabled.
 src/vega/components/PreFilter/PreFilter.tsx|TS2322|Type '{ key: string; enabled: boolean; name: string; filterMetaData: BaseFilterMetadata; updateFilter: (updatedFilter: any, name: any, enabled: any) => void; removeFilter: ({ name }: any) => void; ... 18 more ...; dataSource: string; }' is not assignable to type 'IntrinsicAttributes & Omit<Pick<InferProps<{ updateFilter: Requireable<(...args: any[]) => any>; removeFilter: Requireable<(...args: any[]) => any>; ... 20 more ...; dataSource: Validator<...>; }>, "dataSources" | ... 18 more ... | "isLastTouchedFilter"> & InexactPartial<...> & InexactPartial<...>, never> & { ...; }'.
 src/vega/components/PreFilter/PreFilter.tsx|TS2339|Property 'editParameterizedCustomSQLSelector' does not exist on type '{ updateChartFilter(filter: Filter, chartId: string, layerId?: string, name?: string, valid?: boolean): void; updateChartCohort(dimension: CohortDimension, filter: Filter, chartId: string, layerId?: string, name?: string): void; ... 5 more ...; makeCategorySelection(selectedCategories: string[], onApplyAction: Apply...'.
-src/vega/components/PreFilter/PreFilter.tsx|TS2339|Property 'isBinnedFilter' does not exist on type 'ChartFilterMetadata'.
 src/vega/components/PreFilter/PreFilter.tsx|TS2339|Property 'openCustomSQLFilterModal' does not exist on type '{ updateChartFilter(filter: Filter, chartId: string, layerId?: string, name?: string, valid?: boolean): void; updateChartCohort(dimension: CohortDimension, filter: Filter, chartId: string, layerId?: string, name?: string): void; ... 5 more ...; makeCategorySelection(selectedCategories: string[], onApplyAction: Apply...'.
 src/vega/components/PreFilter/PreFilter.tsx|TS2367|This comparison appears to be unintentional because the types 'string' and 'number' have no overlap.
 src/vega/components/RangeSlider/RangeSlider.tsx|TS2322|Type 'DebouncedFunc<(v: [number, number]) => void>' is not assignable to type 'undefined'.

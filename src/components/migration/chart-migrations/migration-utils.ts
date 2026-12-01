@@ -88,22 +88,46 @@ import { setColorDomain } from "vega/actions/scale-settings-action-creators"
 import { makeGetParameterValueObject } from "../../parameters/selectors"
 import { varExtractRegex } from "../../parameters/validation"
 import { CHART_DEFS } from "constants/charts"
+import type {
+  BinnedTimeUnit,
+  ExtractTimeUnit,
+  VegaComboChart
+} from "vega/charts/types"
+
+type MultiSourceLayerMapping = {
+  layerId: string
+  dimension: number
+  measure: number
+}
+
+type MultiSourceMap = MultiSourceLayerMapping & {
+  [multiSourceIndex: string]: string | number | MultiSourceLayerMapping
+}
+
+type SelectorKind = "dimension" | "measure"
 
 export const getSelectorIndex = (
-  type: string,
-  multiSourceIndex: string,
-  multiSourceMap
+  type: SelectorKind,
+  multiSourceIndex: string | number | undefined,
+  multiSourceMap: MultiSourceMap
 ) => {
-  return multiSourceIndex === undefined
-    ? multiSourceMap[type]++
-    : multiSourceMap[multiSourceIndex][type]++
+  if (multiSourceIndex === undefined) {
+    return multiSourceMap[type]++
+  }
+  const sourceMap = multiSourceMap[multiSourceIndex]
+  return typeof sourceMap === "object"
+    ? sourceMap[type]++
+    : multiSourceMap[type]++
 }
 
 export const migrateDataSelections = (
   sourceChart: ChartState,
   newChartId: string
 ) => async (dispatch: Function, getState: Function) => {
-  const additionalMultiSourceMappings = {}
+  const additionalMultiSourceMappings: Record<
+    string,
+    MultiSourceLayerMapping
+  > = {}
   const multiSourceIndexes = sourceChart.multiSources
     ? Object.keys(sourceChart.multiSources).filter((k) => k !== "0")
     : []
@@ -122,24 +146,31 @@ export const migrateDataSelections = (
 export const migrateSources = (
   newChartId: string,
   sourceChart: ChartState,
-  multiSourceMap: any
+  multiSourceMap: MultiSourceMap
 ) => async (dispatch: Function) => {
-  for (const [multiSourceIndex, { layerId }] of Object.entries(
-    multiSourceMap
-  )) {
+  for (const [multiSourceIndex, mapping] of Object.entries(multiSourceMap)) {
+    if (typeof mapping !== "object") {
+      // eslint-disable-next-line no-continue
+      continue
+    }
     const table =
       sourceChart.multiSources?.[multiSourceIndex]?.table ||
       sourceChart.dataSource
     if (table) {
-      await dispatch(selectTable(newChartId, layerId, table))
+      await dispatch(selectTable(newChartId, mapping.layerId, table))
     }
   }
 }
 
-export const getLayerId = (multiSourceIndex: string, multiSourceMap: any) => {
-  return multiSourceIndex === undefined
-    ? multiSourceMap.layerId
-    : multiSourceMap[multiSourceIndex].layerId
+export const getLayerId = (
+  multiSourceIndex: string | number | undefined,
+  multiSourceMap: MultiSourceMap
+) => {
+  if (multiSourceIndex === undefined) {
+    return multiSourceMap.layerId
+  }
+  const mapping = multiSourceMap[multiSourceIndex]
+  return typeof mapping === "object" ? mapping.layerId : undefined
 }
 
 export const migrateChartBinningInfo = (
@@ -163,7 +194,8 @@ export const migrateChartBinningInfo = (
       // this issue is ancient (and I think it's been resolved at some point), but you can still have charts
       // with extract true and a timeBin of auto. Immerse implicitly sets the bin to isodow in that case to
       // keep the chart working, so we'll just explicitly set it here in the migration.
-      const repairedTimeBin = timeBin === "auto" ? "isodow" : timeBin
+      const repairedTimeBin: ExtractTimeUnit =
+        timeBin === "auto" ? "isodow" : (timeBin as ExtractTimeUnit)
       // Extract time
       await dispatch(
         setChartBin(newChartId, createExtractScaleSettings(repairedTimeBin))
@@ -176,10 +208,10 @@ export const migrateChartBinningInfo = (
         minmax = sourceChart.dimensions.reduce(
           ([min, max], dim) => [
             ![undefined, null].includes(dim.currentLowValue)
-              ? Math.min(dim.currentLowValue, min)
+              ? Math.min(comparableValue(dim.currentLowValue), min)
               : min,
             ![undefined, null].includes(dim.currentHighValue)
-              ? Math.max(dim.currentHighValue, max)
+              ? Math.max(comparableValue(dim.currentHighValue), max)
               : max
           ],
           [Infinity, -Infinity]
@@ -187,7 +219,7 @@ export const migrateChartBinningInfo = (
       }
       await dispatch(
         setChartBin(newChartId, {
-          ...createTimeScaleSettings(timeBin),
+          ...createTimeScaleSettings(timeBin as BinnedTimeUnit),
           manualMin: comparableValue(minmax[0]),
           manualMax: comparableValue(minmax[1])
         })
@@ -202,8 +234,8 @@ export const migrateChartBinningInfo = (
           .filter((dim) => dim && dim.isBinnable)
           .reduce(
             ([min, max], dim) => [
-              Math.min(dim.currentLowValue, min),
-              Math.max(dim.currentHighValue, max)
+              Math.min(comparableValue(dim.currentLowValue), min),
+              Math.max(comparableValue(dim.currentHighValue), max)
             ],
             [Infinity, -Infinity]
           )
@@ -252,6 +284,7 @@ export const migrateParameterizedCustomSqlDimension = (
 
     const expression: DimensionExpression = {
       type: CUSTOM_SQL_SELECTOR_TYPE,
+      name: dimension.label || dimension.value,
       table,
       column: {
         ...columnMetadata,
@@ -273,7 +306,7 @@ export const migrateChartDimension = (
   newChartId: string,
   layerId: string,
   dimensionIndex: number,
-  isXAxis: DimensionExpression
+  isXAxis: boolean
 ) => async (dispatch: Function, getState: Function) => {
   const table =
     dimension.multiSourceIndex !== undefined
@@ -352,7 +385,6 @@ export const sortByFirstDimension = (
       setBaseDimensionSortOptions(chartId, {
         col: { name: dimensionSortByOption.value },
         index: 0,
-        label: dimensionSortByOption.label,
         order: ASC
       })
     )
@@ -439,6 +471,7 @@ const migrateParameterizedCustomSqlMeasure = (
     const newMeasure = {
       sql: measure.value,
       type: CUSTOM_SQL_SELECTOR_TYPE,
+      name: measure.label || measure.value,
       table: columnMetadata?.source,
       column: {
         ...columnMetadata,

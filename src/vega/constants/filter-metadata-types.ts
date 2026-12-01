@@ -96,6 +96,10 @@ export type ChartFilterMetadata = BaseFilterMetadata & {
    * whole chart.
    */
   layerId?: string
+
+  /** Whether this is a generated filter for a binned dimension. */
+  isBinnedFilter?: boolean
+
   /**
    * Quick filter properties, i.e. whether or not the filter should be visible
    * on the dashboard as a quick filter and what values are available to
