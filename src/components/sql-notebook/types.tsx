@@ -59,8 +59,8 @@ export type ResultData = {
   results: { [key: string]: any }[]
   table?: string
   query?: string
-  timing: { execution_time: number; total_time_ms: number }
-  numBins: number
+  timing?: { execution_time: number; total_time_ms: number }
+  numBins?: number
   image?: string
 }
 
@@ -124,8 +124,8 @@ export type ChartDef = {
 export type ChartField = {
   field: string
   type: VegaTypeMap
-  required: boolean
-  active: boolean
+  required?: boolean
+  active?: boolean
   binning?: boolean
   numBins?: number
   assignedTo?: string
