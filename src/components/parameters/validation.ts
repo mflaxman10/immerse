@@ -22,15 +22,16 @@ export const sourceNameRegex = new RegExp("^(?! )\\w+[\\w]*$")
 export const varFinderRegexPattern = `(.)?\\\${(${paramNameString})}`
 export const varExtractRegex = new RegExp(`\\\${(${paramNameString})}`)
 
-export const isValidName = (name) => Boolean(name.match(paramNameRegex))
+export const isValidName = (name: any) => Boolean(name.match(paramNameRegex))
 
-export const isValidRequiredValue = (defaultValue) => Boolean(defaultValue)
+export const isValidRequiredValue = (defaultValue: any) => Boolean(defaultValue)
 
 const PARAMETER_TYPE_VALIDATORS = {
   [ParameterTypes.TEXT]: {
     defaultValue: [
       {
-        isValid: (parameter) => isValidRequiredValue(parameter.defaultValue),
+        isValid: (parameter: any) =>
+          isValidRequiredValue(parameter.defaultValue),
         error: "Default value is required"
       }
     ]
@@ -38,7 +39,8 @@ const PARAMETER_TYPE_VALIDATORS = {
   [ParameterTypes.TABLE]: {
     defaultValue: [
       {
-        isValid: (parameter) => isValidRequiredValue(parameter.defaultValue),
+        isValid: (parameter: any) =>
+          isValidRequiredValue(parameter.defaultValue),
         error: "Default value is required"
       }
     ]
@@ -46,21 +48,22 @@ const PARAMETER_TYPE_VALIDATORS = {
   [ParameterTypes.NUMBER]: {
     defaultValue: [
       {
-        isValid: (parameter) => isValidRequiredValue(parameter.defaultValue),
+        isValid: (parameter: any) =>
+          isValidRequiredValue(parameter.defaultValue),
         error: "Default value is required"
       },
       {
-        isValid: (parameter) => !isNaN(parameter.defaultValue),
+        isValid: (parameter: any) => !isNaN(parameter.defaultValue),
         error: "Default value should be a number"
       },
       {
-        isValid: (parameter) =>
+        isValid: (parameter: any) =>
           !parameter.min ||
           Number(parameter.defaultValue) >= Number(parameter.min),
         error: "Default value should be greater than the minimum"
       },
       {
-        isValid: (parameter) =>
+        isValid: (parameter: any) =>
           !parameter.max ||
           Number(parameter.defaultValue) <= Number(parameter.max),
         error: "Default value should be less than the maximum"
@@ -68,11 +71,11 @@ const PARAMETER_TYPE_VALIDATORS = {
     ],
     min: [
       {
-        isValid: (parameter) => !isNaN(parameter.min),
+        isValid: (parameter: any) => !isNaN(parameter.min),
         error: "Minimum should be a number"
       },
       {
-        isValid: (parameter) =>
+        isValid: (parameter: any) =>
           !(parameter.min && parameter.max) ||
           Number(parameter.min) < Number(parameter.max),
         error: "Minimum should be less than maximum"
@@ -80,11 +83,11 @@ const PARAMETER_TYPE_VALIDATORS = {
     ],
     max: [
       {
-        isValid: (parameter) => !isNaN(parameter.max),
+        isValid: (parameter: any) => !isNaN(parameter.max),
         error: "Maximum should be a number"
       },
       {
-        isValid: (parameter) =>
+        isValid: (parameter: any) =>
           !(parameter.min && parameter.max) ||
           Number(parameter.min) < Number(parameter.max),
         error: "Minimum should be less than maximum"
@@ -92,7 +95,7 @@ const PARAMETER_TYPE_VALIDATORS = {
     ],
     stepPrecision: [
       {
-        isValid: (parameter) => {
+        isValid: (parameter: any) => {
           return Object.values(NUMBER_STEP_PRECISIONS).includes(
             parameter.stepPrecision === NUMBER_STEP_PRECISIONS.AUTO
               ? parameter.stepPrecision
@@ -106,13 +109,14 @@ const PARAMETER_TYPE_VALIDATORS = {
   [ParameterTypes.COLUMN]: {
     source: [
       {
-        isValid: (parameter) => isValidRequiredValue(parameter.source),
+        isValid: (parameter: any) => isValidRequiredValue(parameter.source),
         error: "Source is required"
       }
     ],
     defaultValue: [
       {
-        isValid: (parameter) => isValidRequiredValue(parameter.defaultValue),
+        isValid: (parameter: any) =>
+          isValidRequiredValue(parameter.defaultValue),
         error: "Default column is required"
       }
     ]
@@ -120,19 +124,20 @@ const PARAMETER_TYPE_VALIDATORS = {
   [ParameterTypes.COLUMN_VALUE]: {
     source: [
       {
-        isValid: (parameter) => isValidRequiredValue(parameter.source),
+        isValid: (parameter: any) => isValidRequiredValue(parameter.source),
         error: "Source is required"
       }
     ],
     column: [
       {
-        isValid: (parameter) => isValidRequiredValue(parameter.column),
+        isValid: (parameter: any) => isValidRequiredValue(parameter.column),
         error: "Column is required"
       }
     ],
     defaultValue: [
       {
-        isValid: (parameter) => isValidRequiredValue(parameter.defaultValue),
+        isValid: (parameter: any) =>
+          isValidRequiredValue(parameter.defaultValue),
         error: "Default column value is required"
       }
     ]
@@ -140,54 +145,57 @@ const PARAMETER_TYPE_VALIDATORS = {
   [ParameterTypes.COORDINATE]: {
     defaultValue: [
       {
-        isValid: (parameter) => isValidRequiredValue(parameter.defaultValue),
+        isValid: (parameter: any) =>
+          isValidRequiredValue(parameter.defaultValue),
         error: "Default value is required"
       }
     ],
     parentChartId: [
       {
-        isValid: (parameter) => !isNaN(parameter.parentChartId),
+        isValid: (parameter: any) => !isNaN(parameter.parentChartId),
         error: "Parent chart ID is required"
       }
     ],
     shape: [
       {
-        isValid: (parameter) => isValidRequiredValue(parameter.shape),
+        isValid: (parameter: any) => isValidRequiredValue(parameter.shape),
         error: "Shape type is required"
       }
     ],
     index: [
       {
-        isValid: (parameter) => !isNaN(parameter.index),
+        isValid: (parameter: any) => !isNaN(parameter.index),
         error: "Index is required"
       }
     ]
   }
 }
 
-export const getParameterPropertyError = (parameter, property) => {
-  const validatorsForType =
-    PARAMETER_TYPE_VALIDATORS[parameter.type || ParameterTypes.TEXT]
+export const getParameterPropertyError = (parameter: any, property: any) => {
+  const validatorsForType = (PARAMETER_TYPE_VALIDATORS as any)[
+    parameter.type || ParameterTypes.TEXT
+  ]
 
   const invalidProperty = validatorsForType[property].find(
-    (propertyValidator) => !propertyValidator.isValid(parameter)
+    (propertyValidator: any) => !propertyValidator.isValid(parameter)
   )
 
   return invalidProperty?.error
 }
 
-export const getParameterErrors = (parameter) => {
-  const validatorsForType =
-    PARAMETER_TYPE_VALIDATORS[parameter.type || ParameterTypes.TEXT]
+export const getParameterErrors = (parameter: any) => {
+  const validatorsForType = (PARAMETER_TYPE_VALIDATORS as any)[
+    parameter.type || ParameterTypes.TEXT
+  ]
 
   const parameterErrors = Object.keys(validatorsForType).reduce(
     (errors, property) => {
       const invalidProperty = validatorsForType[property].find(
-        (propertyValidator) => !propertyValidator.isValid(parameter)
+        (propertyValidator: any) => !propertyValidator.isValid(parameter)
       )
 
       if (invalidProperty) {
-        errors[property] = invalidProperty.error
+        ;(errors as any)[property] = invalidProperty.error
       }
 
       return errors
@@ -198,5 +206,5 @@ export const getParameterErrors = (parameter) => {
   return parameterErrors
 }
 
-export const isValidParameter = (parameter) =>
+export const isValidParameter = (parameter: any) =>
   isValidName(parameter.name) && isEmpty(getParameterErrors(parameter))

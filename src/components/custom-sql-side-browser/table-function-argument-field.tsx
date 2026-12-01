@@ -9,7 +9,7 @@ import { Radio } from "@rmwc/radio"
 import { TableFunctionArgumentFieldCursor } from "./table-function-argument-field-cursor"
 
 export type TableFunctionArgumentFieldProps = {
-  inputTypes: TExtArgumentType[]
+  inputTypes: any[]
   onChange: (fieldName: string, newVal: any) => void
   name: string
   fields: string[]
@@ -58,14 +58,18 @@ const TableFunctionArgumentField: FC<TableFunctionArgumentFieldProps> = ({
         <Radio
           value="true"
           checked={value === "true"}
-          onChange={(evt) => onChange(name, String(evt.currentTarget.value))}
+          onChange={(evt: any) =>
+            onChange(name, String(evt.currentTarget.value))
+          }
         >
           True
         </Radio>
         <Radio
           value="false"
           checked={value === "false"}
-          onChange={(evt) => onChange(name, String(evt.currentTarget.value))}
+          onChange={(evt: any) =>
+            onChange(name, String(evt.currentTarget.value))
+          }
         >
           False
         </Radio>

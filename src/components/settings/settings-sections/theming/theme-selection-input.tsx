@@ -34,7 +34,7 @@ export const ThemeSelectionInput = ({
           label: `${capitalizeFirstLetter(name)}`,
           value: name
         }))}
-        onChange={(option) => onChange(option.value)}
+        onChange={(option: any) => onChange(option.value)}
         className="theming-settings__list__item__input--ui-theme"
       />
     </div>

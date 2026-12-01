@@ -63,7 +63,7 @@ const MaxLegendWidth: FC<Props> = ({ chartSettings, setChartSettings }) => {
           onBlur={(e) => {
             setLegendWidth(e.currentTarget.value)
           }}
-          onKeyUp={(e) => {
+          onKeyUp={(e: any) => {
             if (e.keyCode === KEYCODE.Enter) {
               setLegendWidth(e.currentTarget.value)
             }

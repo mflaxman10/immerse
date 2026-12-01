@@ -74,7 +74,7 @@ const JoinColumnSelector = ({
   const toggleShowHidden = () => setShowHidden((prevHidden) => !prevHidden)
 
   const geoJoinsEnabled = getFeatureFlag(
-    available_feature_flags.ENABLE_GEO_JOINS
+    (available_feature_flags as any).ENABLE_GEO_JOINS
   )
   const joinableTypes = geoJoinsEnabled
     ? new Set([...JOINABLE_TYPES, ...GEO_JOINABLE_TYPES])

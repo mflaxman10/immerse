@@ -11,7 +11,7 @@ import {
 } from "components/control-panel/featureflags"
 import { useSelector } from "react-redux"
 
-const { PARSE_CROSSFILTER_TOKENS } = available_feature_flags
+const { PARSE_CROSSFILTER_TOKENS } = available_feature_flags as any
 
 export type TableFunctionArgumentFieldCursorProps = {
   label: string
@@ -76,7 +76,7 @@ export const TableFunctionArgumentFieldCursor: FC<TableFunctionArgumentFieldCurs
               }
             : label
         }
-        onChange={(option) => {
+        onChange={(option: any) => {
           onChange(name, option.value)
           fields.forEach((cursorFieldName: string) => {
             onChange(`${name}_${cursorFieldName}`, "")
@@ -90,7 +90,7 @@ export const TableFunctionArgumentFieldCursor: FC<TableFunctionArgumentFieldCurs
               blurInputOnSelect
               placeholder={cursorFieldName}
               options={allOptions}
-              onChange={(option) =>
+              onChange={(option: any) =>
                 onChange(`${name}_${cursorFieldName}`, option?.value || "")
               }
             />

@@ -36,7 +36,7 @@ import {
 
 const { COLOR, SIZE, GEO } = SELECTOR_ASSIGNMENTS
 
-function doJoin(layerSpec) {
+function doJoin(layerSpec: any) {
   return (
     layerSpec.dimensions.length > 0 &&
     layerSpec.dimensions[0]?.value &&
@@ -44,12 +44,12 @@ function doJoin(layerSpec) {
   )
 }
 
-function getLineDataBlock(layerSpec) {
-  const geoCol = layerSpec.measures.find((d) => d.name === GEO)
+function getLineDataBlock(layerSpec: any) {
+  const geoCol = layerSpec.measures.find((d: any) => d.name === GEO)
 
   if (doJoin(layerSpec)) {
     const factDim = layerSpec.dimensions[0]
-    const customDim = layerSpec.dimensions.find((d) => d.custom === true)
+    const customDim = layerSpec.dimensions.find((d: any) => d.custom === true)
     const factTable = customDim ? layerSpec.dataSource : factDim.table
     const factColumn = factDim.is_join ? factDim.label : factDim.value
 
@@ -89,18 +89,18 @@ function getLineDataBlock(layerSpec) {
  * @returns {*}
  */
 function getLinemapColor(
-  color,
-  colorMeasure,
-  density,
-  opacity,
-  legendOpen,
+  color: any,
+  colorMeasure: any,
+  density: any,
+  opacity: any,
+  legendOpen: any,
   isAgg = false,
-  colorDomain,
-  legendLocked,
-  groupby,
-  rasterShowOther,
-  dataSource,
-  fullColorHashing
+  colorDomain: any,
+  legendLocked: any,
+  groupby: any,
+  rasterShowOther: any,
+  dataSource: any,
+  fullColorHashing: any
 ) {
   legendOpen = typeof legendOpen === "undefined" ? true : legendOpen
   const colorMeasureValue = colorMeasure?.is_join
@@ -167,7 +167,7 @@ function getLinemapColor(
     const colorLegendBound = colorDomain || colorMeasure.minMax // changing the color legend bounds updates colorDomain,
     // if user sets colorDomain, it will regard the value. If not, it will take color measure minMax
 
-    const allNullCol = colorLegendBound?.every((clb) => clb === null)
+    const allNullCol = colorLegendBound?.every((clb: any) => clb === null)
 
     let colorVal = null
     if (color.type === "quantitative" && allNullCol) {
@@ -224,10 +224,10 @@ function getLinemapColor(
  * @returns {*}
  */
 function getLinemapSize(
-  sizeMeasure,
-  sizeRange,
-  autoSize,
-  sizeDomain,
+  sizeMeasure: any,
+  sizeRange: any,
+  autoSize: any,
+  sizeDomain: any,
   isAgg = false
 ) {
   if (autoSize) {
@@ -264,12 +264,12 @@ function getLinemapSize(
  * @param hoverSelectedColumns
  */
 function handlePopup(
-  groupby,
-  LineLayer,
-  dimensions,
-  measures,
-  hoverSelectedColumns,
-  chartId
+  groupby: any,
+  LineLayer: any,
+  dimensions: any,
+  measures: any,
+  hoverSelectedColumns: any,
+  chartId: any
 ) {
   const [columns, aliases] = rasterPopupUtils.reduceAggAndAliasMapPopupColumns(
     "linemap",
@@ -293,7 +293,7 @@ function handlePopup(
  * @param layerSpec
  * @returns {object}
  */
-export function* createLineLayer(layerSpec) {
+export function* createLineLayer(layerSpec: any): any {
   const dc = Services.get("dc")
   const cfManager = Services.get("crossfilter")
   const cf = yield call(
@@ -333,7 +333,7 @@ export function* createLineLayer(layerSpec) {
     fullColorHashing
   } = layerSpec
 
-  const geoMeasure = measures.find((d) => d.name === GEO)
+  const geoMeasure = measures.find((d: any) => d.name === GEO)
   const geocol = geoMeasure.is_join ? geoMeasure.label : geoMeasure.value
   const geoTable = geoMeasure.table
 
@@ -368,7 +368,7 @@ export function* createLineLayer(layerSpec) {
 
   const groupby = layerSpec.dimensions
     .filter(isSelectorUsable)
-    .map((d) => d.value)
+    .map((d: any) => d.value)
 
   if (geoMeasure?.is_join) {
     groupby.push(`rowid`)
@@ -376,7 +376,7 @@ export function* createLineLayer(layerSpec) {
 
   const sizeSpec = yield call(
     getLinemapSize,
-    measures.find((m) => m.name === SIZE),
+    measures.find((m: any) => m.name === SIZE),
     sizeRange,
     autoSize,
     sizeDomain,
@@ -408,7 +408,7 @@ export function* createLineLayer(layerSpec) {
       size: sizeSpec,
       color: getLinemapColor(
         finalColor,
-        measures.find((m) => m.name === COLOR),
+        measures.find((m: any) => m.name === COLOR),
         densityAccumulatorEnabled,
         opacity,
         legendOpen,
@@ -454,7 +454,7 @@ export function* handleUpdateLinemapSettings({
   chartId,
   layerName = null,
   layerSpec = null
-}): Generator {
+}: any): Generator {
   const { dcFlag, ...chartStateSpec } = yield select(
     rasterUtils.selectChart(chartId)
   )
@@ -481,9 +481,9 @@ export function* handleUpdateLinemapSettings({
   } = chartSpec
 
   if (dcChart && !chartSpec.hasError) {
-    const groupby = dimensions.filter(isSelectorUsable).map((d) => d.value)
+    const groupby = dimensions.filter(isSelectorUsable).map((d: any) => d.value)
     const LineLayer = yield call(dcChart.getLayer, layerName || chartSpec.type)
-    const geoMeasure = measures.find((d) => d.name === GEO)
+    const geoMeasure = measures.find((d: any) => d.name === GEO)
 
     if (geoMeasure?.is_join) {
       groupby.push(`rowid`)
@@ -493,7 +493,7 @@ export function* handleUpdateLinemapSettings({
 
     if (LineLayer) {
       const finalColor = yield rasterUtils.getChartColor(color)
-      LineLayer.setState((state) => ({
+      LineLayer.setState((state: any) => ({
         ...state,
         data: getLineDataBlock(chartSpec),
         transform: {
@@ -508,7 +508,7 @@ export function* handleUpdateLinemapSettings({
           ...state.encoding,
           color: getLinemapColor(
             finalColor,
-            measures.find((d) => d.name === COLOR),
+            measures.find((d: any) => d.name === COLOR),
             densityAccumulatorEnabled,
             opacity,
             chartSpec.legendOpen,
@@ -521,7 +521,7 @@ export function* handleUpdateLinemapSettings({
             fullColorHashing
           ),
           size: getLinemapSize(
-            measures.find((m) => m.name === SIZE),
+            measures.find((m: any) => m.name === SIZE),
             sizeRange,
             autoSize,
             sizeDomain,
@@ -548,7 +548,7 @@ export function* handleUpdateLinemapSettings({
   }
 }
 
-function* getSelectorMetaData(action) {
+function* getSelectorMetaData(action: any): any {
   const { dimensions, measures } = yield select(
     rasterUtils.selectChart(action.chartId)
   )
@@ -595,7 +595,7 @@ function* getSelectorMetaData(action) {
   }
 }
 
-export function* setLinemapMeasure(action) {
+export function* setLinemapMeasure(action: any): any {
   try {
     yield put(ActionTypes.addMeasure(action))
 
@@ -647,7 +647,7 @@ export function* setLinemapMeasure(action) {
   }
 }
 
-export function* updateLinemapMeasure({ chartId, index }) {
+export function* updateLinemapMeasure({ chartId, index }: any) {
   const { measures } = yield select(rasterUtils.selectChart(chartId))
 
   yield* getSelectorMetaData({
@@ -669,13 +669,13 @@ export function* updateLinemapMeasure({ chartId, index }) {
   }
 }
 
-export function* handleUpdateLinemapAggTransition(action) {
+export function* handleUpdateLinemapAggTransition(action: any): any {
   const chartSpec = yield select(rasterUtils.selectChart(action.chartId))
   const colorMeasureIndex = chartSpec.measures.findIndex(
-    (measure) => measure.name === COLOR
+    (measure: any) => measure.name === COLOR
   )
 
-  const colorMeasure = chartSpec.measures.find((m) => m.name === COLOR)
+  const colorMeasure = chartSpec.measures.find((m: any) => m.name === COLOR)
 
   if (isSelectorUsable(colorMeasure)) {
     yield* setLinemapMeasure({

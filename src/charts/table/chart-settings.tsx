@@ -55,7 +55,7 @@ const TableChartSettings = (props: any) => {
 
   const { id, updateChart } = props
   const onValueChangeWithTableCellBorders = useCallback(
-    (renderTableBorders) => {
+    (renderTableBorders: any) => {
       updateChart(id, { renderTableBorders })
     },
     [id, updateChart]

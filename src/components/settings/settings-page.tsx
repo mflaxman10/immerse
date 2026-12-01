@@ -8,7 +8,7 @@ import {
   getFeatureFlag,
   available_feature_flags
 } from "components/control-panel/featureflags"
-const { ENABLE_CONTROL_PANEL_2 } = available_feature_flags
+const { ENABLE_CONTROL_PANEL_2 } = available_feature_flags as any
 import SettingsNavList from "./settings-nav-list"
 import SettingsContent from "./settings-content"
 import { SettingsContext } from "./settings-context"

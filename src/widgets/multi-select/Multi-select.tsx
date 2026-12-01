@@ -31,7 +31,7 @@ export interface IMultiSelectProps {
 }
 
 export class MultiSelect extends React.PureComponent<IMultiSelectProps, {}> {
-  private SelectContainer = ({ children, ...childProps }) => {
+  private SelectContainer = ({ children, ...childProps }: any) => {
     const labelShouldFloat =
       childProps.hasValue || childProps.selectProps.inputValue
     return (
@@ -61,35 +61,35 @@ export class MultiSelect extends React.PureComponent<IMultiSelectProps, {}> {
     )
   }
 
-  private Placeholder = () => null
+  private Placeholder = (): any => null
 
   private customStyles = {
-    menuPortal: (base) => ({
+    menuPortal: (base: any) => ({
       ...base,
       zIndex: 9999
     }),
-    control: (provided) => ({
+    control: (provided: any) => ({
       ...provided,
       minHeight: "32px",
       height: "32px"
     }),
-    indicatorsContainer: (provided) => ({
+    indicatorsContainer: (provided: any) => ({
       ...provided,
       height: "32px"
     }),
-    clearIndicator: (provided) => ({
+    clearIndicator: (provided: any) => ({
       ...provided,
       padding: "4px"
     }),
-    dropdownIndicator: (provided) => ({
+    dropdownIndicator: (provided: any) => ({
       ...provided,
       padding: "4px"
     }),
-    valueContainer: (base) => ({
+    valueContainer: (base: any) => ({
       ...base,
       padding: "0px 6px"
     }),
-    input: (base) => ({
+    input: (base: any) => ({
       ...base,
       margin: 0,
       padding: 0

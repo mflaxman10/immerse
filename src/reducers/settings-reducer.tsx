@@ -17,8 +17,8 @@ import {
 } from "components/settings/types"
 
 const initialState = {
-  users: { loading: false, metadata: [] },
-  roles: { loading: false, metadata: [] }
+  users: { loading: false, metadata: [] as any },
+  roles: { loading: false, metadata: [] as any }
 }
 
 const reducer = {

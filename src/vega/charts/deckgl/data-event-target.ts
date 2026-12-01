@@ -1,11 +1,10 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import type { Table as ArrowTable } from "apache-arrow"
 import type { DeckGLLayerQuerySpec } from "./query-spec"
 
 export type DeckGLData = {
-  data: ArrowTable
+  data: any
   cardinality: number
   loading: boolean
   error?: Error

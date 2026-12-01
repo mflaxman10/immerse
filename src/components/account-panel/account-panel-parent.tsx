@@ -22,7 +22,7 @@ import { useImmerseUITheme } from "utils/theme/use-immerse-ui-theme"
 import { ImmerseUITheme } from "utils/theme/types"
 import DocsPanel from "components/docs-panel/docs-panel"
 
-function mapStateToProps(state) {
+function mapStateToProps(state: any) {
   return {
     appVersion: state.connection.appVersion,
     coreVersion: state.connection.version,
@@ -45,16 +45,16 @@ function mapStateToProps(state) {
         (!state.connection.isDemo && state.dashboard.privileges.editDashboard)
     ),
     canViewKeyManager:
-      getFeatureFlag(available_feature_flags.ENABLE_KEY_MANAGER) &&
+      getFeatureFlag((available_feature_flags as any).ENABLE_KEY_MANAGER) &&
       state.connection.isSuperuser,
     isSuperuser: state.connection.isSuperuser
   }
 }
 
-function mapDispatchToProps(dispatch) {
+function mapDispatchToProps(dispatch: any) {
   return {
     actions: {
-      navigateHome(e) {
+      navigateHome(e: any) {
         if (e && e.metaKey) {
           openUrlInWindow(`/`, e.shiftKey)
         } else {
@@ -64,8 +64,12 @@ function mapDispatchToProps(dispatch) {
       navigateToHomeOverride() {
         dispatch(NavBarActions.routeToHomeOverride())
       },
-      discardUnsavedDashboardChanges(nextAction) {
-        if (getFeatureFlag(available_feature_flags.WARN_UNSAVED_DASHBOARD)) {
+      discardUnsavedDashboardChanges(nextAction: any) {
+        if (
+          getFeatureFlag(
+            (available_feature_flags as any).WARN_UNSAVED_DASHBOARD
+          )
+        ) {
           dispatch(
             showModal({
               type: WARNING,
@@ -98,7 +102,7 @@ function mapDispatchToProps(dispatch) {
       cancelQueries() {
         dispatch(NavBarActions.cancelQueries())
       },
-      setCurrentTheme(themeName, charts) {
+      setCurrentTheme(themeName: any, charts: any) {
         setCurrentTheme(themeName)
 
         Object.values(charts as Record<string, any>).forEach((chart) => {
@@ -121,7 +125,7 @@ function mapDispatchToProps(dispatch) {
   }
 }
 
-export function mergeProps(stateProps, dispatchProps, ownProps) {
+export function mergeProps(stateProps: any, dispatchProps: any, ownProps: any) {
   return {
     ...ownProps,
     ...stateProps,
@@ -150,7 +154,7 @@ const AccountPanelParent = ({
   charts,
   unsavedDashboard,
   isSuperuser
-}) => {
+}: any) => {
   const { setTheme } = useImmerseUITheme()
   return (
     <>
@@ -165,13 +169,13 @@ const AccountPanelParent = ({
           onToggleOpen: actions.toggleUserMenu,
           username,
           database,
-          wrapDatabaseChange: (next) =>
+          wrapDatabaseChange: (next: any) =>
             unsavedWrapDatabaseChangeHandler({
               next,
               actions,
               unsavedDashboard
             }),
-          onThemeSelection: (themeName) => {
+          onThemeSelection: (themeName: any) => {
             setTheme(themeName as ImmerseUITheme)
             actions.setCurrentTheme(themeName, charts, user)
             actions.toggleUserMenu()

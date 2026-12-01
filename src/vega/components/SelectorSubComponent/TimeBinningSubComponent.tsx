@@ -174,7 +174,7 @@ const TimeBinningSubComponent: FC<Props> = ({
     throw new Error("Invalid selected value")
   }
 
-  const Menu = ({ innerProps }) => (
+  const Menu = ({ innerProps }: any) => (
     <TimeDimBinning
       onMouseDown={innerProps.onMouseDown}
       binSettings={binSettings}

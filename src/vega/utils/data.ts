@@ -114,8 +114,8 @@ export const getDataMinMax = (
 
 export const getRangeFilterMinMax = (rangeFilter: FilterMetadata) => {
   let minMax = {
-    min: null,
-    max: null
+    min: null as any,
+    max: null as any
   }
 
   if (!rangeFilter.enabled || !isMultiSourceFilter(rangeFilter.filter)) {
@@ -129,7 +129,7 @@ export const getRangeFilterMinMax = (rangeFilter: FilterMetadata) => {
     (f) =>
       f.filterType === FILTER_TYPE_AND &&
       (f as any).filters.every(
-        (filter) => filter.filterType === FILTER_TYPE_BETWEEN
+        (filter: any) => filter.filterType === FILTER_TYPE_BETWEEN
       )
   )
 
@@ -246,9 +246,9 @@ export const extentByAxis = (
     if (markData) {
       for (const datum of markData) {
         if (!datum.gap) {
-          extent[0] = Math.min(extent[0], datum[minProperty])
-          extent[1] = Math.max(extent[1], datum[maxProperty])
-          nonZeroMin = Math.min(extent[0], datum[maxProperty])
+          extent[0] = Math.min(extent[0], (datum as any)[minProperty])
+          extent[1] = Math.max(extent[1], (datum as any)[maxProperty])
+          nonZeroMin = Math.min(extent[0], (datum as any)[maxProperty])
         }
       }
     }

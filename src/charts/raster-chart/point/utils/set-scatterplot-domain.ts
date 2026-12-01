@@ -10,7 +10,7 @@ export function* setBackendScatterDomains(
   chartType: string,
   measures: Measure[]
 ) {
-  if (!dcChart || chartType !== CHART_TYPES.BACKEND_SCATTER) {
+  if (!dcChart || chartType !== (CHART_TYPES as any).BACKEND_SCATTER) {
     return
   }
 

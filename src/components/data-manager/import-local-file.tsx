@@ -22,7 +22,6 @@ import { pushImportPreviewRoute } from "./utils/push-import-preview-route"
 
 import "./import-form.scss"
 import "./import-local-file.scss"
-import { TSourceType } from "@heavyai/connector/dist/browser-connector"
 import { hideModal, showModal } from "../../actions/ui-action-creators"
 import { filenameToSourceTypeHeuristics } from "./utils/source-type-heuristics"
 
@@ -31,7 +30,7 @@ type ImportLocalFileProps = {
   sessionId: string
   submitLocalFileConnector: (
     uploadedFilenames: string[],
-    sourceType: TSourceType
+    sourceType: any
   ) => void
   displayError: (errorHeading: string, errorMessage: string) => void
 }
@@ -72,7 +71,7 @@ const ImportLocalFile: FC<ImportLocalFileProps> = ({
       }
 
       const fileExtension = parseExtension(filename)
-      const newImportType = IMPORT_FILE_TYPES[fileExtension]
+      const newImportType = (IMPORT_FILE_TYPES as any)[fileExtension]
       setImportType(newImportType)
 
       setUploadedFilenames((oldUploadedFilenames) => {
@@ -217,16 +216,14 @@ const mapStateToProps = ({
     user: { host, port, protocol },
     sessionId
   }
-}) => ({
+}: any) => ({
   serverUrl: `${protocol}://${host}:${port}`,
   sessionId
 })
 
-const mapDispatchToProps = (dispatch) => ({
-  submitLocalFileConnector: (
-    uploadedFilenames: string[],
-    sourceType: TSourceType
-  ) => dispatch(submitLocalFileConnectorAction(uploadedFilenames, sourceType)),
+const mapDispatchToProps = (dispatch: any) => ({
+  submitLocalFileConnector: (uploadedFilenames: string[], sourceType: any) =>
+    dispatch(submitLocalFileConnectorAction(uploadedFilenames, sourceType)),
   displayError(errorHeading: string, errorMessage: string) {
     dispatch(
       showModal({

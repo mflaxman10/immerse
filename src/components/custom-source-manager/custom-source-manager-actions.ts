@@ -22,7 +22,7 @@ export const openCustomSourceManager = ({
   chartId,
   layerId,
   customSource = {}
-}) => ({
+}: any) => ({
   type: OPEN_CUSTOM_SOURCE_MANAGER,
   customSourceManagerProps: {
     activeDataSource,
@@ -36,15 +36,15 @@ export const closeCustomSourceManager = () => ({
   type: CLOSE_CUSTOM_SOURCE_MANAGER
 })
 
-export const submitCustomSource = (chartId, layerId, customSource) => (
-  dispatch,
-  getState,
-  services
-) => {
+export const submitCustomSource = (
+  chartId: any,
+  layerId: any,
+  customSource: any
+) => (dispatch: any, getState: any, services: any) => {
   customSource.defaultValue = customSource.defaultValue.replace(/;\s*$/, "")
   process(customSource.defaultValue, {
     // First, check for invalid parameters
-    onProcessComplete: ({ invalidParameters }) => {
+    onProcessComplete: ({ invalidParameters }: any) => {
       if (invalidParameters.size) {
         dispatch(
           setCustomSqlFilterError(
@@ -68,9 +68,10 @@ export const submitCustomSource = (chartId, layerId, customSource) => (
             )
 
             if (
-              [CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(
-                getState().charts[chartId].type
-              )
+              [
+                (CHART_TYPES as any).VEGA_COMBO,
+                (CHART_TYPES as any).BOX_PLOT
+              ].includes(getState().charts[chartId].type)
             ) {
               await dispatch(
                 selectTable(chartId, layerId, `\${${customSource.name}}`)
@@ -87,7 +88,7 @@ export const submitCustomSource = (chartId, layerId, customSource) => (
 
             await dispatch(closeCustomSourceManager())
           })
-          .catch((error) => {
+          .catch((error: any) => {
             dispatch(
               setCustomSqlFilterError(getErrorMessageFromBackendError(error))
             )

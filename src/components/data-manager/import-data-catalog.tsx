@@ -21,12 +21,12 @@ import { pushImportPreviewRoute } from "./utils/push-import-preview-route"
 const mapStateToProps = ({
   importer: { dataCatalog },
   connection: { user }
-}) => ({
+}: any) => ({
   dataCatalog,
   serverURL: buildPostUrl(user)
 })
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = (dispatch: any) => ({
   submitDataCatalogConnector(item: DataCatalogItem) {
     dispatch(submitDataCatalogConnectorAction(item))
   }

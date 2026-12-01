@@ -9,10 +9,13 @@ import {
 import { PIN_GLOBAL_SIDE_NAV_CACHE_KEY } from "components/global-side-nav/GlobalSideNav"
 import { retrieveFromLocalStorage } from "utils/local-storage"
 
-export const useScrollRecalculate = (recalculate, scrollingElements) => {
+export const useScrollRecalculate = (
+  recalculate: any,
+  scrollingElements: any
+) => {
   useEffect(() => {
     if (scrollingElements) {
-      scrollingElements.forEach((el) => {
+      scrollingElements.forEach((el: any) => {
         if (el) {
           el.addEventListener("scroll", recalculate)
         }
@@ -32,7 +35,7 @@ export const useScrollRecalculate = (recalculate, scrollingElements) => {
 }
 
 export const getGlobalSideNavOffset = () => {
-  const { GLOBAL_SIDE_NAV } = available_feature_flags
+  const { GLOBAL_SIDE_NAV } = available_feature_flags as any
   const sidebarEnabled = getFeatureFlag(GLOBAL_SIDE_NAV)
   const sidebarPinned = retrieveFromLocalStorage(
     PIN_GLOBAL_SIDE_NAV_CACHE_KEY,

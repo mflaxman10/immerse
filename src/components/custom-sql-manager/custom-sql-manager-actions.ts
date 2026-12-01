@@ -37,8 +37,8 @@ export const closeCustomSQLManager = () => ({
 
 // Actions for opening specific flavors of the Custom SQL Manager
 export const openCustomSQLFilterModal = (
-  existingFilterData,
-  shouldAutoEnable
+  existingFilterData: any,
+  shouldAutoEnable: any
 ) => ({
   type: OPEN_CUSTOM_SQL_MANAGER,
   filter: existingFilterData,
@@ -47,7 +47,7 @@ export const openCustomSQLFilterModal = (
     activeDataSource: existingFilterData.dataSource,
     shouldAutoEnable,
     shared: getFeatureFlag(
-      available_feature_flags.ENABLE_DASHBOARD_SHARED_CUSTOM_SQL
+      (available_feature_flags as any).ENABLE_DASHBOARD_SHARED_CUSTOM_SQL
     )
   }
 })
@@ -73,7 +73,7 @@ export const openCustomSQLSelectorModal = (
     isOldSelector,
     customSQLType: selectorType,
     shared: getFeatureFlag(
-      available_feature_flags.ENABLE_DASHBOARD_SHARED_CUSTOM_SQL
+      (available_feature_flags as any).ENABLE_DASHBOARD_SHARED_CUSTOM_SQL
     )
   }
 })

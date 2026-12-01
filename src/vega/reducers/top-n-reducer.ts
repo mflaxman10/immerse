@@ -16,11 +16,11 @@ import produce from "immer"
 import { PaletteMapping } from "components/shared-settings/types"
 
 // Mutates `dyamicValues` input, removing item with matching `key`
-const removeValueFromDynamicValues = (dynamicValues, key) => {
-  const idx = dynamicValues.findIndex((dv) => dv.key === key)
+const removeValueFromDynamicValues = (dynamicValues: any, key: any) => {
+  const idx = dynamicValues.findIndex((dv: any) => dv.key === key)
   if (idx > -1) {
     const { order } = dynamicValues.splice(idx, 1)[0]
-    dynamicValues = dynamicValues.map((dv) => {
+    dynamicValues = dynamicValues.map((dv: any) => {
       if (dv.order > order) {
         return { ...dv, order: dv.order - 1 }
       }
@@ -30,9 +30,9 @@ const removeValueFromDynamicValues = (dynamicValues, key) => {
 }
 
 const initializeOptionsProperty = (
-  dataSelection,
-  dataSelectionIndex,
-  propertyName
+  dataSelection: any,
+  dataSelectionIndex: any,
+  propertyName: any
 ) => {
   if (!dataSelection[propertyName]) {
     dataSelection[propertyName] = buildDefaultCustomizableTopNOptions(
@@ -44,8 +44,8 @@ const initializeOptionsProperty = (
 
 export default {
   [topnConstants.TOPN_RESET_OPTIONS](
-    state,
-    { chartId, layerId, propertyName, options }
+    state: any,
+    { chartId, layerId, propertyName, options }: any
   ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
@@ -68,8 +68,8 @@ export default {
     }
   },
   [topnConstants.TOPN_SET_OPTIONS](
-    state,
-    { chartId, layerId, propertyName, options }
+    state: any,
+    { chartId, layerId, propertyName, options }: any
   ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
@@ -92,7 +92,10 @@ export default {
     }
   },
 
-  [topnConstants.TOPN_UPDATE_N](state, { chartId, layerId, propertyName, n }) {
+  [topnConstants.TOPN_UPDATE_N](
+    state: any,
+    { chartId, layerId, propertyName, n }: any
+  ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
@@ -118,8 +121,8 @@ export default {
   },
 
   [topnConstants.TOPN_SET_MEASURE](
-    state,
-    { chartId, layerId, propertyName, measure }
+    state: any,
+    { chartId, layerId, propertyName, measure }: any
   ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
@@ -146,8 +149,8 @@ export default {
   },
 
   [topnConstants.TOPN_SET_MEASURE_AGGREGATE](
-    state,
-    { chartId, layerId, propertyName, aggregate }
+    state: any,
+    { chartId, layerId, propertyName, aggregate }: any
   ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
@@ -178,8 +181,8 @@ export default {
   },
 
   [topnConstants.TOPN_SET_SORT_ORDER](
-    state,
-    { chartId, layerId, propertyName, sort }
+    state: any,
+    { chartId, layerId, propertyName, sort }: any
   ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
@@ -206,8 +209,8 @@ export default {
   },
 
   [topnConstants.TOPN_LOCK](
-    state,
-    { chartId, layerId, propertyName, key, color, disabled }
+    state: any,
+    { chartId, layerId, propertyName, key, color, disabled }: any
   ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
@@ -258,8 +261,8 @@ export default {
   //        regenerate the palette with ALL colors and assign colors starting
   //        "fresh"
   [topnConstants.TOPN_MANUAL_SELECTION](
-    state,
-    { chartId, layerId, propertyName, selections, topNData, topNOptions }
+    state: any,
+    { chartId, layerId, propertyName, selections, topNData, topNOptions }: any
   ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
@@ -279,7 +282,7 @@ export default {
     const staticValues: VegaCustomizableTopNOrderedItem[] = (selections as string[]).map(
       (s, i) => {
         const previousValue = topNData.find(
-          (option) => option.originalKey === s
+          (option: any) => option.originalKey === s
         )
         let color = previousValue && previousValue.color
         if (!color) {
@@ -324,7 +327,10 @@ export default {
     }
   },
 
-  [topnConstants.TOPN_UNLOCK](state, { chartId, layerId, propertyName, key }) {
+  [topnConstants.TOPN_UNLOCK](
+    state: any,
+    { chartId, layerId, propertyName, key }: any
+  ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
@@ -380,8 +386,8 @@ export default {
   },
 
   [topnConstants.TOPN_SET_POSITION](
-    state,
-    { chartId, layerId, propertyName, key, order }
+    state: any,
+    { chartId, layerId, propertyName, key, order }: any
   ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
@@ -432,8 +438,8 @@ export default {
   },
 
   [topnConstants.TOPN_SET_COLOR](
-    state,
-    { chartId, layerId, propertyName, key, color, isAllOther }
+    state: any,
+    { chartId, layerId, propertyName, key, color, isAllOther }: any
   ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
@@ -454,7 +460,7 @@ export default {
 
     let staticValues = dataSelection[propertyName].staticValues
     if (staticValues) {
-      const idx = staticValues.findIndex((sv) => sv.key === key)
+      const idx = staticValues.findIndex((sv: any) => sv.key === key)
       if (idx >= 0) {
         staticValues = [...staticValues]
         staticValues.splice(idx, 1, {
@@ -469,7 +475,7 @@ export default {
     let dynamicValues = dataSelection[propertyName].dynamicValues
 
     if (!found && dynamicValues) {
-      const idx = dynamicValues.findIndex((dv) => dv.key === key)
+      const idx = dynamicValues.findIndex((dv: any) => dv.key === key)
       if (idx >= 0) {
         dynamicValues = [...dynamicValues]
         dynamicValues.splice(idx, 1, {
@@ -505,7 +511,10 @@ export default {
     }
   },
 
-  [topnConstants.TOPN_TOGGLE](state, { chartId, layerId, propertyName, key }) {
+  [topnConstants.TOPN_TOGGLE](
+    state: any,
+    { chartId, layerId, propertyName, key }: any
+  ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
@@ -519,7 +528,7 @@ export default {
     let found = false
     let staticValues = dataSelection[propertyName].staticValues
     if (staticValues) {
-      const idx = staticValues.findIndex((sv) => sv.key === key)
+      const idx = staticValues.findIndex((sv: any) => sv.key === key)
       if (idx >= 0) {
         staticValues = [...staticValues]
         staticValues.splice(idx, 1, {
@@ -533,7 +542,7 @@ export default {
     // check if it's already in the dynamic properties
     let dynamicValues = dataSelection[propertyName].dynamicValues
     if (!found && dynamicValues) {
-      const idx = dynamicValues.findIndex((dv) => dv.key === key)
+      const idx = dynamicValues.findIndex((dv: any) => dv.key === key)
       if (idx >= 0) {
         dynamicValues = [...dynamicValues]
         dynamicValues.splice(idx, 1, {
@@ -569,8 +578,8 @@ export default {
   },
 
   [topnConstants.TOPN_TOGGLE_ALL_OTHERS](
-    state,
-    { chartId, layerId, propertyName }
+    state: any,
+    { chartId, layerId, propertyName }: any
   ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
@@ -602,8 +611,8 @@ export default {
   },
 
   [topnConstants.TOPN_SHOW_ALL_OTHERS_IN_LEGEND](
-    state,
-    { chartId, layerId, enabled }
+    state: any,
+    { chartId, layerId, enabled }: any
   ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
@@ -634,7 +643,10 @@ export default {
     }
   },
 
-  [topnConstants.TOPN_ALLOW_NULL_KEYS](state, { chartId, layerId, enabled }) {
+  [topnConstants.TOPN_ALLOW_NULL_KEYS](
+    state: any,
+    { chartId, layerId, enabled }: any
+  ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {

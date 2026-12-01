@@ -44,7 +44,7 @@ const FilterValueMultiSelect: FC<Props> = ({
   const [searchText, setSearchText] = useState("")
   const [filteredOptions, setFilteredOptions] = useState(options)
 
-  const handleTextFieldChange = (e) => setSearchText(e.target.value)
+  const handleTextFieldChange = (e: any) => setSearchText(e.target.value)
   const clearSearchText = () => setSearchText("")
 
   const filterBySearchText = () => {
@@ -97,7 +97,7 @@ const FilterValueMultiSelect: FC<Props> = ({
     setDropdownIsOpen(true)
   }, [label])
 
-  const toggleSelectedValue = (value, newState) => {
+  const toggleSelectedValue = (value: any, newState: any) => {
     if (newState) {
       setSelectedValues({ ...selectedValues, [value]: true })
     } else {

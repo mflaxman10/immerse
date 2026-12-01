@@ -209,12 +209,12 @@ export const saveDatabaseStyles = () => async (
 }
 
 // Save tint theme color
-export const setThemeTint = (color) => ({
+export const setThemeTint = (color: any) => ({
   type: SET_THEME_TINT,
   color
 })
 
-export const setSavedThemeTint = (color) => ({
+export const setSavedThemeTint = (color: any) => ({
   type: SET_SAVED_THEME_TINT,
   color
 })

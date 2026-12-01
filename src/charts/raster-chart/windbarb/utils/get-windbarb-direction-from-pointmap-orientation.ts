@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 export const getWindbarbDirectionFromPointmapOrientation = (
-  pointmapOrientationSpec
+  pointmapOrientationSpec: any
 ) => {
   const { domain, range, ...rest } = pointmapOrientationSpec
   return {

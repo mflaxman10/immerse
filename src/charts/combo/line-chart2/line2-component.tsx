@@ -48,7 +48,7 @@ const getFocusChartSize = (
     offsetHeight: 0,
     offsetWidth: 0
   },
-  rangeChartIsVisible
+  rangeChartIsVisible: any
 ) => {
   const height = containerRef ? containerRef.offsetHeight : 0
   const width = containerRef ? containerRef.offsetWidth : 0
@@ -61,7 +61,7 @@ const getFocusChartSize = (
 }
 
 export default class Line2Component extends PureComponent<Props, {}> {
-  constructor(props) {
+  constructor(props: any) {
     super(props)
     this.addLineChart = this.addLineChart.bind(this)
     this.removeLineChart = this.removeLineChart.bind(this)
@@ -73,7 +73,7 @@ export default class Line2Component extends PureComponent<Props, {}> {
   }
 
   state = {
-    lineCharts: []
+    lineCharts: [] as any
   }
 
   componentWillUnmount(): void {
@@ -85,15 +85,17 @@ export default class Line2Component extends PureComponent<Props, {}> {
   containerRef = React.createRef<HTMLDivElement>()
   focusChartDcAdapter: DcAdapter
 
-  addLineChart(lineChart) {
+  addLineChart(lineChart: any) {
     this.setState({
       lineCharts: [...this.state.lineCharts, ...[lineChart]]
     })
   }
 
-  removeLineChart(lineChart) {
+  removeLineChart(lineChart: any) {
     this.setState({
-      lineCharts: this.state.lineCharts.filter((chart) => chart !== lineChart)
+      lineCharts: this.state.lineCharts.filter(
+        (chart: any) => chart !== lineChart
+      )
     })
   }
 
@@ -103,7 +105,7 @@ export default class Line2Component extends PureComponent<Props, {}> {
     })
   }
 
-  shouldSwitchToAutoBin = (extent?) => {
+  shouldSwitchToAutoBin = (extent?: any) => {
     const { querySpec, chart } = this.props
     const dimensions = (isChartMultiSource(chart)
       ? (Object.values(chart.multiSources) as {
@@ -138,8 +140,8 @@ export default class Line2Component extends PureComponent<Props, {}> {
     return false
   }
 
-  setFocusChartExtent = (d): void => {
-    const hasNaNValues = (value) => isNil(value) || isNaN(value)
+  setFocusChartExtent = (d: any): void => {
+    const hasNaNValues = (value: any) => isNil(value) || isNaN(value)
     const shouldUpdateFilter = d && !any(hasNaNValues)(d)
 
     if (shouldUpdateFilter) {
@@ -150,7 +152,7 @@ export default class Line2Component extends PureComponent<Props, {}> {
     }
   }
 
-  setFocusChartExtentAndClearFilter = (d): void => {
+  setFocusChartExtentAndClearFilter = (d: any): void => {
     this.setFocusChartExtent(d)
 
     const config = this.props.configSpec
@@ -164,7 +166,7 @@ export default class Line2Component extends PureComponent<Props, {}> {
     }
   }
 
-  clearFocusChartExtent = (d): void => {
+  clearFocusChartExtent = (d: any): void => {
     if (this.shouldSwitchToAutoBin()) {
       this.props.setAutoBin(this.props.id, { isSelected: true })
     }
@@ -247,7 +249,7 @@ export default class Line2Component extends PureComponent<Props, {}> {
               .setFocusChartExtentAndClearFilter,
             clearFocusChartExtent: this.clearFocusChartExtent,
             hasRightAxisMeasure: Boolean(
-              measures.find((m) => m.yAxisOrientation === "right")
+              measures.find((m: any) => m.yAxisOrientation === "right")
             ),
             legendCollapsed,
             toggleChartLegend,

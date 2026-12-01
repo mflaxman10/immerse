@@ -43,54 +43,58 @@ export type DeckGLLayerQuerySpec =
   | DeckGLLinemapLayerQuerySpec
   | DeckGLChoroplethLayerQuerySpec
 
-export const deckgl3dChartToQuerySpecs = (
+export const deckgl3dChartToQuerySpecs: any = (
   chart: ChartState,
   appliedFilters: FilterAndCohort[],
   prev: Array<DeckGLLayerQuerySpec | null> = []
 ): Array<DeckGLLayerQuerySpec | null> => {
-  let layers = chart.layers ?? [chart]
+  let layers: any = chart.layers ?? [chart]
   const currentLayer = chart.currentLayer ?? 0
   if (currentLayer !== "master") {
     layers = [...layers]
-    layers[currentLayer] = chart
+    ;(layers as any)[currentLayer] = chart
   }
-  return layers.map((layer, layerIndex): DeckGLLayerQuerySpec | null => {
-    if (currentLayer !== "master" && currentLayer !== layerIndex) {
-      return null
-    }
+  return layers.map(
+    (layer: any, layerIndex: any): DeckGLLayerQuerySpec | null => {
+      if (currentLayer !== "master" && currentLayer !== layerIndex) {
+        return null
+      }
 
-    const type = layer.type.substr(7) || "pointmap"
-    const table = layer.dataSource
-    const dimensions = layer.dimensions.filter(isSelectorUsable) as Dimension[]
-    const measures = layer.measures.filter(isSelectorUsable) as Measure[]
-    const popupColumns = (layer.hoverSelectedColumns ?? []).filter(
-      isSelectorUsable
-    ) as Dimension[]
-    const colorMeasure = measures.find(({ name }) => name === "color")
-    const base: BaseDeckGLLayerQuerySpec = {
-      table,
-      dimensions,
-      popupColumns,
-      colorMeasure,
-      appliedFilters: getFiltersForDataSources(appliedFilters, [table]),
-      limit: layer.cap
-    }
+      const type = layer.type.substr(7) || "pointmap"
+      const table = layer.dataSource
+      const dimensions = layer.dimensions.filter(
+        isSelectorUsable
+      ) as Dimension[]
+      const measures = layer.measures.filter(isSelectorUsable) as Measure[]
+      const popupColumns = (layer.hoverSelectedColumns ?? []).filter(
+        isSelectorUsable
+      ) as Dimension[]
+      const colorMeasure = measures.find(({ name }) => name === "color")
+      const base: BaseDeckGLLayerQuerySpec = {
+        table,
+        dimensions,
+        popupColumns,
+        colorMeasure,
+        appliedFilters: getFiltersForDataSources(appliedFilters, [table]),
+        limit: layer.cap
+      }
 
-    let spec: DeckGLLayerQuerySpec | null = null
-    if (type === "pointmap") {
-      spec = buildPointmapQuerySpec(measures, base)
-    } else if (type === "linemap") {
-      spec = buildLinemapQuerySpec(measures, base)
-    } else if (type === "choropleth") {
-      spec = buildChoroplethQuerySpec(measures, base)
-    }
+      let spec: DeckGLLayerQuerySpec | null = null
+      if (type === "pointmap") {
+        spec = buildPointmapQuerySpec(measures, base)
+      } else if (type === "linemap") {
+        spec = buildLinemapQuerySpec(measures, base)
+      } else if (type === "choropleth") {
+        spec = buildChoroplethQuerySpec(measures, base)
+      }
 
-    if (deepEquals(spec, prev[layerIndex])) {
-      return prev[layerIndex]
-    }
+      if (deepEquals(spec, prev[layerIndex])) {
+        return prev[layerIndex]
+      }
 
-    return spec
-  })
+      return spec
+    }
+  )
 }
 
 function buildPointmapQuerySpec(

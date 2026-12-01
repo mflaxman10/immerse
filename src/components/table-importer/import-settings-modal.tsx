@@ -120,10 +120,11 @@ const ImportSettingsModal: FC<IImportSettingsModalProps> = ({
 
   const DEFAULT_GEO_COORDS_COMP_PARAM = new TCopyParams().geo_coords_comp_param
 
-  const updateCopyParam = (setting) => (value) =>
+  const updateCopyParam = (setting: any) => (value: any) =>
     setLocalCopyParams((existing) => ({ ...existing, [setting]: value }))
-  const updateCopyParamEventHandler = (setting, property) => (e) =>
-    updateCopyParam(setting)(e.target[property])
+  const updateCopyParamEventHandler = (setting: any, property: any) => (
+    e: any
+  ) => updateCopyParam(setting)(e.target[property])
 
   const applySettings = () => {
     dispatch(setImportSettings(localCopyParams))
@@ -160,7 +161,7 @@ const ImportSettingsModal: FC<IImportSettingsModalProps> = ({
               <CustomSelector
                 className="raster-point-type-options"
                 currentValue={localCopyParams.raster_point_type}
-                onChange={(newVal: TRasterPointType) => {
+                onChange={(newVal: any) => {
                   if (
                     [TRasterPointType.SMALLINT, TRasterPointType.INT].includes(
                       newVal
@@ -188,7 +189,7 @@ const ImportSettingsModal: FC<IImportSettingsModalProps> = ({
               <CustomSelector
                 className="raster-point-type-options"
                 currentValue={localCopyParams.raster_point_transform}
-                onChange={(newVal: TRasterPointTransform) => {
+                onChange={(newVal: any) => {
                   updateCopyParam("raster_point_transform")(newVal)
                 }}
                 options={RASTER_POINT_TRANSFORM_OPTIONS}
@@ -205,7 +206,7 @@ const ImportSettingsModal: FC<IImportSettingsModalProps> = ({
                 id="has-header-checkbox"
                 className="table-importer-option-checkbox"
                 checked={localCopyParams.raster_point_compute_angle}
-                onChange={(event) => {
+                onChange={(event: any) => {
                   const computeAngle = event.target.checked
                   if (computeAngle) {
                     updateCopyParam("raster_point_transform")(
@@ -253,7 +254,7 @@ const ImportSettingsModal: FC<IImportSettingsModalProps> = ({
                   checked={
                     localCopyParams.has_header !== TImportHeaderRow.NO_HEADER
                   }
-                  onChange={(event) => {
+                  onChange={(event: any) => {
                     const hasHeader = event.target.checked
                       ? TImportHeaderRow.HAS_HEADER
                       : TImportHeaderRow.NO_HEADER
@@ -335,7 +336,7 @@ const ImportSettingsModal: FC<IImportSettingsModalProps> = ({
               <CustomSelector
                 className="delimiter-options"
                 currentValue={localCopyParams.geo_coords_encoding}
-                onChange={(value) => {
+                onChange={(value: any) => {
                   updateCopyParam("geo_coords_encoding")(value)
                   updateCopyParam("geo_coords_comp_param")(
                     value === 0 ? 0 : DEFAULT_GEO_COORDS_COMP_PARAM

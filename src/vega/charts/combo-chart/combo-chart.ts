@@ -194,7 +194,7 @@ import {
 } from "utils/auto-formatter"
 import { isThemeDark } from "utils/theme/use-immerse-ui-theme"
 
-const { COMBO_QUERY_THROTTLE, START_OF_WEEK } = available_feature_flags
+const { COMBO_QUERY_THROTTLE, START_OF_WEEK } = available_feature_flags as any
 
 const SET_SIGNAL_DEBOUNCE = 250
 
@@ -323,9 +323,9 @@ export function selectedValuesFromCrossfilter(
 ) {
   if (!ourCrossfilter) {
     return {
-      selectedValues: [],
-      negativeSelectedValues: [],
-      rangeValues: []
+      selectedValues: [] as any,
+      negativeSelectedValues: [] as any,
+      rangeValues: [] as any
     }
   }
 
@@ -479,7 +479,7 @@ export function transformData(
   const numMeasures = dataSelection.measures.size.length
   const keySuffix = String(dataSelectionIndex)
   const hasCategoricalColoring = chartHasCategoricalColoring({
-    chartType: CHART_TYPES.VEGA_COMBO,
+    chartType: (CHART_TYPES as any).VEGA_COMBO,
     colorType: "",
     colorMeasure: dataSelection.measures?.color
   })
@@ -1166,7 +1166,7 @@ export function fillTooltipData(
           .scale("customlinear")()
           .domain(measureExtents || [0, 1])
           .tickFormat(null, rawMeasureFormat)
-      : (d) => (d?.toLocaleString ? d.toLocaleString("en-us") : String(d))
+      : (d: any) => (d?.toLocaleString ? d.toLocaleString("en-us") : String(d))
   }
   let format = null
   if (customFormatters.includes(measureFormat as CUSTOM_FORMATTER_TYPE)) {
@@ -1177,7 +1177,7 @@ export function fillTooltipData(
           .scale("customlinear")()
           .domain(measureExtents || [0, 1])
           .tickFormat(null, measureFormat)
-      : (d) => (d?.toLocaleString ? d.toLocaleString("en-us") : String(d))
+      : (d: any) => (d?.toLocaleString ? d.toLocaleString("en-us") : String(d))
   }
 
   // data.area and data.line will contain roughly the same data depending on
@@ -1531,10 +1531,12 @@ const buildFilters = (
   )
 
   if (Object.keys(finalFiltersByDataSource).length === 0) {
-    store.dispatch(clearFilterByName(crossfilterName))
+    ;(store as any).dispatch(clearFilterByName(crossfilterName))
   } else {
-    const filter = multiSourceFilter(finalFiltersByDataSource)
-    store.dispatch(setCrossFilter(filter, id, undefined, crossfilterName))
+    const currentFilter: any = multiSourceFilter(finalFiltersByDataSource)
+    ;(store as any).dispatch(
+      setCrossFilter(currentFilter, id, undefined, crossfilterName)
+    )
   }
 }
 
@@ -1574,8 +1576,10 @@ const buildRangeFilters = (
     ])
   )
 
-  const filter = multiSourceFilter(filtersByDataSource)
-  store.dispatch(setCrossFilter(filter, id, undefined, crossfilterName))
+  const currentFilter: any = multiSourceFilter(filtersByDataSource)
+  ;(store as any).dispatch(
+    setCrossFilter(currentFilter, id, undefined, crossfilterName)
+  )
 }
 
 /**
@@ -1588,11 +1592,11 @@ const overwriteManualMinMax = (
   binSettings: BinnedNumericDimensionScaleSettings
 ) => {
   if (binSettings.manualMin !== null) {
-    store.dispatch(setBinningManualMin(chartId, range[0]))
+    ;(store as any).dispatch(setBinningManualMin(chartId, range[0]))
   }
 
   if (binSettings.manualMax !== null) {
-    store.dispatch(setBinningManualMax(chartId, range[1]))
+    ;(store as any).dispatch(setBinningManualMax(chartId, range[1]))
   }
 }
 
@@ -1654,7 +1658,7 @@ export const mapStateToProps = () => {
     vegaChannel.setSignalValues(signals)
     useDebouncedSetSignalValues = false
   }, SET_SIGNAL_DEBOUNCE)
-  const setData = (data) => {
+  const setData = (data: any) => {
     debouncedSetSignalValues.flush()
     vegaChannel.setData(data)
   }
@@ -1664,7 +1668,7 @@ export const mapStateToProps = () => {
   // component from another component
   const debouncedFetchData = debounce(
     (dashboardId, tabId, id, querySpec, isEditingChart) => {
-      store.dispatch(
+      ;(store as any).dispatch(
         fetchData(dashboardId, tabId, id, querySpec, isEditingChart, forceFetch)
       )
       forceFetch = false
@@ -2567,8 +2571,8 @@ export const mapStateToProps = () => {
       isContinuous,
       binnedTimeUnit
     ) => {
-      let dimensionScale = (v) => v
-      let dimensionFormatter = (v) =>
+      let dimensionScale = (v: any) => v
+      let dimensionFormatter = (v: any) =>
         v instanceof Date ? v.toUTCString() : String(v)
 
       if (binSettings && continuousDimensionDomain) {
@@ -2658,7 +2662,7 @@ export const mapStateToProps = () => {
       specialCases.set(undefined, "𝘶𝘯𝘥𝘦𝘧𝘪𝘯𝘦𝘥")
       specialCases.set(NaN, "𝘕𝘢𝘕")
 
-      let formatter = (v) =>
+      let formatter = (v: any) =>
         specialCases.get(v) || dimensionFormatter(dimensionScale(v))
       if (bins && !isContinuous) {
         // If the dimension is binned, but we aren't in continuous mode (ex:
@@ -2848,7 +2852,9 @@ export const mapStateToProps = () => {
                   params[p] !== lastParameterValuesInUse[p]
               )
             ) {
-              store.dispatch(topnResetOptions(chartId, layerId, "topNoptions"))
+              ;(store as any).dispatch(
+                topnResetOptions(chartId, layerId, "topNoptions")
+              )
             }
           }
         })
@@ -2985,7 +2991,7 @@ export const mapStateToProps = () => {
           colorMeasure?.type === "column_aggregate" &&
           colorMeasure.aggregate === "Mode"
         const paletteMapping = paletteMappings.find(
-          (pm) => pm.id === dataSelection.measures.color?.paletteMappingId
+          (pm: any) => pm.id === dataSelection.measures.color?.paletteMappingId
         )
         const measureOptions = dataSelection.measureTopNOptions
         const colorKey = getColorKey(measureOptions, paletteMapping)
@@ -3131,11 +3137,11 @@ export const mapStateToProps = () => {
         } else if (
           // Size measure #Records is not included as countval but measure0
           sortColumn.col.name === "countval" &&
-          !datum[sortColumn.col.name]
+          !(datum as any)[sortColumn.col.name]
         ) {
           sortableVal = datum.measure0
         } else {
-          sortableVal = datum[sortColumn.col.name]
+          sortableVal = (datum as any)[sortColumn.col.name]
         }
 
         if (datum.dimension in grouped) {
@@ -3154,8 +3160,8 @@ export const mapStateToProps = () => {
 
       const sorter =
         sortColumn.order === "desc"
-          ? (a, b) => (a[1] < b[1] ? 1 : a[1] > b[1] ? -1 : 0)
-          : (a, b) => (a[1] > b[1] ? 1 : a[1] < b[1] ? -1 : 0)
+          ? (a: any, b: any) => (a[1] < b[1] ? 1 : a[1] > b[1] ? -1 : 0)
+          : (a: any, b: any) => (a[1] > b[1] ? 1 : a[1] < b[1] ? -1 : 0)
 
       // sort and return an array of dimensions
       const dimensions = Object.entries(grouped)
@@ -3581,7 +3587,7 @@ export const mapStateToProps = () => {
               dimension += ` - ${nextDimension}`
             }
           }
-          return [key, { key, dimension, measures: [] }]
+          return [key, { key, dimension, measures: [] as any }]
         })
       )
 
@@ -3783,7 +3789,9 @@ export const mapStateToProps = () => {
     crossfilterTokensSelector,
     (id, dataSelections, crossfilterTokens) => {
       const dataSources = new Set(
-        crossfilterTokens.filter((r) => r.chartId === id).map((r) => r.table)
+        crossfilterTokens
+          .filter((r: any) => r.chartId === id)
+          .map((r: any) => r.table)
       )
       dataSelections.forEach((ds) => {
         if (ds.table && ds.table.name) {
@@ -3911,7 +3919,7 @@ export const mapStateToProps = () => {
             layerId: dataSelection.layerId,
             // Probably we need measure data here
             topNoptions: layerMeasureData.filter(
-              (td) => `others${index}` !== td.key && !td.isAllOther
+              (td: any) => `others${index}` !== td.key && !td.isAllOther
             ),
             isColorMeasureSelected: true,
             propertyName: "measureTopNOptions",
@@ -4146,7 +4154,7 @@ export const mapStateToProps = () => {
 
       // if there are no remaining filters, clear all filters
       if (values.length === 0) {
-        store.dispatch(clearFilterByName(crossfilterName))
+        ;(store as any).dispatch(clearFilterByName(crossfilterName))
         return
       }
 
@@ -4167,7 +4175,7 @@ export const mapStateToProps = () => {
     }
   )
 
-  const onOutgoingZoomSelector = selectors.createSelector(
+  const onOutgoingZoomSelector: any = selectors.createSelector(
     "onOutgoingZoom",
     enableContinuousDimensionSelector,
     isRangeChartSelector,
@@ -4200,7 +4208,9 @@ export const mapStateToProps = () => {
                 dimensionDomainExtents[0] >= values[0] &&
                 dimensionDomainExtents[1] <= values[1]
               ) {
-                store.dispatch(clearFilterByName(crossfilterNames.range))
+                ;(store as any).dispatch(
+                  clearFilterByName(crossfilterNames.range)
+                )
               } else {
                 batch(() => {
                   buildRangeFilters(
@@ -4211,7 +4221,7 @@ export const mapStateToProps = () => {
                   )
 
                   // Zooming should re-enable any disabled filter
-                  store.dispatch(
+                  ;(store as any).dispatch(
                     toggleFilterByName(crossfilterNames.range, true)
                   )
 
@@ -4229,7 +4239,7 @@ export const mapStateToProps = () => {
         : undefined
   )
 
-  const onRangeFilterSelector = selectors.createSelector(
+  const onRangeFilterSelector: any = selectors.createSelector(
     "onRangeFilter",
     idSelector,
     crossfilterNameSelector,
@@ -4266,14 +4276,16 @@ export const mapStateToProps = () => {
                 continuousDimensionDomain[1] <= values[1]) ||
               values[0] >= values[1]
             ) {
-              store.dispatch(clearFilterByName(crossfilterName))
+              ;(store as any).dispatch(clearFilterByName(crossfilterName))
             } else {
               batch(() => {
                 // for continuous dimensions, we create a range filter
                 buildRangeFilters(id, crossfilterName, dataSelections, values)
 
                 // changing the filter should enable it
-                store.dispatch(toggleFilterByName(crossfilterName, true))
+                ;(store as any).dispatch(
+                  toggleFilterByName(crossfilterName, true)
+                )
 
                 if (isRangeChart) {
                   overwriteManualMinMax(
@@ -4319,7 +4331,7 @@ export const mapStateToProps = () => {
     (crossfilterName) => (_name: string, evt: boolean | null) => {
       if (evt) {
         setTimeout(() => {
-          store.dispatch(clearFilterByName(crossfilterName))
+          ;(store as any).dispatch(clearFilterByName(crossfilterName))
         }, 0)
       }
     }
@@ -4331,7 +4343,7 @@ export const mapStateToProps = () => {
     rawCommunicateZoomSelector,
     (setter) =>
       setter
-        ? (_, evt: ZoomFilterValue | null) => {
+        ? (_: any, evt: ZoomFilterValue | null) => {
             if (evt === null || evt) {
               setter(evt)
             }
@@ -4347,7 +4359,13 @@ export const mapStateToProps = () => {
     onClearFiltersSelector,
     communicateZoomSelector,
     onOutgoingZoomSelector,
-    (filter, rangeFilter, clearFilters, zoom, outgoingZoom) => {
+    (
+      filter: any,
+      rangeFilter: any,
+      clearFilters: any,
+      zoom: any,
+      outgoingZoom: any
+    ) => {
       const listeners = {
         filter,
         rangeFilter,
@@ -4664,7 +4682,7 @@ export const mapStateToProps = () => {
     }
   )
 
-  return (state, props) => {
+  return (state: any, props: any) => {
     if (process.env.NODE_ENV === "development") {
       /* eslint-disable-next-line no-console */
       console.debug(
@@ -4826,17 +4844,17 @@ export const mapDispatchToProps = () => {
 
   // this function also receives ownProps - we don't want it to "recalculate"
   // the action creators if ownProps changes
-  return (dispatch) => actions(dispatch)
+  return (dispatch: any) => actions(dispatch)
 }
 
-export const mergeProps = (stateProps, dispatchProps) => ({
+export const mergeProps = (stateProps: any, dispatchProps: any) => ({
   ...stateProps,
   ...dispatchProps
 })
 
 export const options = {
   pure: true,
-  areStatesEqual: (next, prev) =>
+  areStatesEqual: (next: any, prev: any) =>
     next.omnifilters === prev.omnifilters && next.parameters === prev.parameters
 }
 

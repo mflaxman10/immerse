@@ -4,7 +4,10 @@
 import * as legendConstants from "../constants/legend-action-types"
 
 export default {
-  [legendConstants.TOGGLE_LEGEND_PINNING](state, { chartId, pinned }) {
+  [legendConstants.TOGGLE_LEGEND_PINNING](
+    state: any,
+    { chartId, pinned }: any
+  ) {
     return {
       ...state,
       [chartId]: {
@@ -14,8 +17,8 @@ export default {
     }
   },
   [legendConstants.TOGGLE_LEGEND_COLLAPSED](
-    state,
-    { chartId, layerId, collapsed }
+    state: any,
+    { chartId, layerId, collapsed }: any
   ) {
     return {
       ...state,

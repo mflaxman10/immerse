@@ -14,7 +14,7 @@ import "./styles.css"
 
 const SUBTYPES = ["pointmap", "linemap", "choropleth"]
 
-const getTypeAlias = (type: string) => typeAliases[type] ?? type
+const getTypeAlias = (type: string) => (typeAliases as any)[type] ?? type
 
 const DeckGLDataSelectionPanel = ({ id, chart, ...props }: any) => {
   const dispatch = useDispatch()

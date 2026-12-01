@@ -144,7 +144,7 @@ export const buildComboQuery = ({
     // this is a bit brutal to match the subquery dimension alias with the sortColumn col name, so may need to
     // change when we add layer specific sorting
     // eslint-disable-next-line consistent-return
-    const getSortDimensionAliasForSubquery = (dimString) => {
+    const getSortDimensionAliasForSubquery = (dimString: any) => {
       if (dimString && typeof dimString === "string") {
         const nthDimension = dimString.substr(9) // expecting string "dimension" in first 9 characters
         return `key${nthDimension}`

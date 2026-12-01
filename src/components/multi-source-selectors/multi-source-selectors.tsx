@@ -33,16 +33,16 @@ interface MultiSourceSelectorsProps {
   measures: object[]
 }
 
-function mapStateToProps({ chartEditor: { selectedMultiSourcePanel } }) {
+function mapStateToProps({ chartEditor: { selectedMultiSourcePanel } }: any) {
   return {
     selectedMultiSourcePanel
   }
 }
 
-function mapDispatchToProps(dispatch) {
+function mapDispatchToProps(dispatch: any) {
   return {
     dispatch,
-    selectMultiSourcePanel(selectedMultiSourcePanel) {
+    selectMultiSourcePanel(selectedMultiSourcePanel: any) {
       dispatch(selectMultiSourcePanel(selectedMultiSourcePanel))
     }
   }

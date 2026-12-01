@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import Services from "services/immerse"
-import { TUserDefinedTableFunction } from "@heavyai/connector/dist/browser-connector"
 
 const stripName = (name: string) => {
   if (name.includes("__cpu")) {
@@ -29,16 +28,14 @@ export async function getTableFunctionNames(): Promise<string[]> {
 
 export async function getTableFunctionDetails(
   functionNames: string | string[]
-): Promise<TUserDefinedTableFunction[]> {
+): Promise<any[]> {
   const connector = Services.get("DbCon")
   return connector.getTableFunctionDetailsAsync(
     Array.isArray(functionNames) ? functionNames : [functionNames]
   )
 }
 
-export async function getTableFunctions(): Promise<
-  TUserDefinedTableFunction[]
-> {
+export async function getTableFunctions(): Promise<any[]> {
   const tableFunctionDetails = await getTableFunctionDetails(
     cleanNames(await getTableFunctionNames())
   )

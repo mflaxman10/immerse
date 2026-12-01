@@ -32,7 +32,11 @@ import {
 } from "components/data-manager/utils/global-custom-sql"
 import { getDimensionExpression } from "vega/utils/query-building"
 
-const getDimensionExpressions = (dataSelection, binSettings, data) => {
+const getDimensionExpressions = (
+  dataSelection: any,
+  binSettings: any,
+  data: any
+) => {
   // Include the dimensions in the validate query so that it's possible to
   // build custom measures that include window functions using them
   const { xAxis, color } = dataSelection.dimensions
@@ -41,10 +45,10 @@ const getDimensionExpressions = (dataSelection, binSettings, data) => {
   const minmaxData = data
     ? data.focus
         .map(getLatestBeatData)
-        .map((beatData) => (beatData ? beatData.minmax : null))
+        .map((beatData: any) => (beatData ? beatData.minmax : null))
     : []
   const minmax = getComputedMinMax(minmaxData, binSettings)
-  const dimensionExpressions = xAxis.map((dimension, index) => {
+  const dimensionExpressions = xAxis.map((dimension: any, index: any) => {
     return `${getDimensionExpression(
       dimension,
       minmax,
@@ -64,15 +68,17 @@ const getDimensionExpressions = (dataSelection, binSettings, data) => {
 
 // the custom measure MUST be the first column in the generated sql
 const buildMeasureValidationQuery = (
-  dimensionExpressions,
-  customSqlMeasure
+  dimensionExpressions: any,
+  customSqlMeasure: any
 ) => sql`
     ${sql.select(
       `${customSqlMeasure.sql} AS custom_measure`,
       dimensionExpressions
     )}
     ${sql.from(customSqlMeasure.table)}
-    ${sql.groupBy(dimensionExpressions.map((_, index) => `dimension${index}`))}`
+    ${sql.groupBy(
+      dimensionExpressions.map((_: any, index: any) => `dimension${index}`)
+    )}`
 
 export const submitCustomSqlMeasure = (
   chartId: string,
@@ -82,7 +88,7 @@ export const submitCustomSqlMeasure = (
   customSqlMeasure: CustomSqlExpression,
   isShared = false,
   isGlobal = false
-) => async (dispatch, getState, services) => {
+) => async (dispatch: any, getState: any, services: any) => {
   const connector = createQueuedConnector({
     connector: services.get("DbCon"),
     dashboardId: getState().dashboard.id,
@@ -197,7 +203,7 @@ export const submitCustomSqlDimension = (
   customSqlDimension: CustomSqlExpression,
   isShared = false,
   isGlobal = false
-) => async (dispatch, _getState, services) => {
+) => async (dispatch: any, _getState: any, services: any) => {
   const connector = createQueuedConnector({
     connector: services.get("DbCon"),
     dashboardId: _getState().dashboard.id,

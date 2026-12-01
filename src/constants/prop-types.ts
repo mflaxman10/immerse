@@ -338,7 +338,11 @@ const contourSettings = shape({
 })
 
 // eslint-disable-next-line consistent-return
-const geoJsonChecker = (props, propName, componentName): Error | void => {
+const geoJsonChecker = (
+  props: any,
+  propName: any,
+  componentName: any
+): Error | void => {
   const prop = props[propName]
   if (prop !== null && !/json/.test(prop)) {
     return new Error(
@@ -348,7 +352,11 @@ const geoJsonChecker = (props, propName, componentName): Error | void => {
 }
 
 // eslint-disable-next-line consistent-return
-const savedColorChecker = (props, propName, componentName): Error | void => {
+const savedColorChecker = (
+  props: any,
+  propName: any,
+  componentName: any
+): Error | void => {
   const savedColors = isChartMultiSource(props)
     ? values(props[propName])
     : [props[propName]]

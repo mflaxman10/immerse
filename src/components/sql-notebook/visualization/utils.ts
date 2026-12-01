@@ -93,7 +93,7 @@ export const aggregateFieldsByType = (
   fields: ResultDataField[]
 ): FieldsByType => {
   return Object.entries(fieldTypeToDetector).reduce((acc, [type, detector]) => {
-    acc[type] = fields
+    (acc as any)[type] = fields
       .filter((f) => detector(f))
       .map((f) => ({ field: f.name, type }))
     return acc
@@ -153,7 +153,7 @@ export const findJoinKeys = (data: any[]): SetResult | null => {
     const sets = setFunction()
 
     for (const jsonField of Object.keys(sets)) {
-      const set = sets[jsonField]
+      const set = (sets as any)[jsonField]
 
       // Find a key with >= 40% match in the data array
       const matchingKey = dataKeys.find((dataKey) => {

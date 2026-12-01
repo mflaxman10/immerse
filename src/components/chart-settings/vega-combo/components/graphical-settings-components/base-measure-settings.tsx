@@ -171,10 +171,10 @@ const BaseMeasureSettings: FC<Props> = ({
       ...new Set(customRange?.filter((r) => r && !paletteColors?.includes(r)))
     ].sort()
     const markType = measure.markSettings.markType
-    const Icon = CHART_TYPES_ICONS[markType]
+    const Icon = (CHART_TYPES_ICONS as any)[markType]
     const iconColor = measure.markSettings.markColor
     const markTypeOptions =
-      chart.type === CHART_TYPES.BOX_PLOT
+      chart.type === (CHART_TYPES as any).BOX_PLOT
         ? [
             {
               label: "Box Plot",
@@ -291,7 +291,7 @@ const BaseMeasureSettings: FC<Props> = ({
               propertyName="topNoptions"
             />
           )}
-          {chart.type !== CHART_TYPES.BOX_PLOT && (
+          {chart.type !== (CHART_TYPES as any).BOX_PLOT && (
             <AxisButtons
               chartId={chartId}
               layerId={layerId}

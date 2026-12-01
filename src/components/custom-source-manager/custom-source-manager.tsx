@@ -34,7 +34,7 @@ const CustomSourceManager = ({
   customSQLError,
   customSource,
   customSources
-}) => {
+}: any) => {
   const [showSourceNameError, setShowSourceNameError] = useState(false)
   const [showLoading, setShowLoading] = useState(false)
   const [sourceName, setSourceName] = useState(customSource.name || "")
@@ -58,11 +58,11 @@ const CustomSourceManager = ({
     setShowLoading(false)
   }, [customSQLError])
 
-  const insertValueIntoExpression = (value) => {
+  const insertValueIntoExpression = (value: any) => {
     const cursorPosition = refTextArea.current?.selectionStart
 
     setExpression(
-      (currentExpression) =>
+      (currentExpression: any) =>
         `${currentExpression.slice(
           0,
           cursorPosition
@@ -184,7 +184,7 @@ const CustomSourceManager = ({
   )
 }
 
-const mapStateToProps = (state) => {
+const mapStateToProps = (state: any) => {
   const {
     ui: {
       customSQLFilterError,
@@ -207,7 +207,7 @@ const mapStateToProps = (state) => {
   }
 }
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = (dispatch: any) => ({
   actions: bindActionCreators(
     {
       loadTableFunctions,

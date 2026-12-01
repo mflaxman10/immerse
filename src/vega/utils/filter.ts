@@ -167,8 +167,8 @@ export function findFilterWithAttribute({
     )
     return found[0]
   } else if (
-    (filter[attribute] === value && !negated) ||
-    (filter[attribute] !== value && negated)
+    ((filter as any)[attribute] === value && !negated) ||
+    ((filter as any)[attribute] !== value && negated)
   ) {
     output.push(filter)
     return filter
@@ -187,7 +187,7 @@ export function hasNonBoundingBoxFilter(filter: Filter): boolean {
 
 export function hasNonBoundingBoxNonGeoJoinFilter(filter: Filter): boolean {
   // okay. We need to do this in two stages. First, we're gonna find all of the non bbox filters.
-  const nonbboxFilters = []
+  const nonbboxFilters: any = []
   findFilterWithAttribute({
     filter,
     attribute: "filterType",
@@ -198,7 +198,7 @@ export function hasNonBoundingBoxNonGeoJoinFilter(filter: Filter): boolean {
 
   // if we have any of 'em, we're gonna reduce and check 'em all to see if we have a geojoinBoundingBox filter.
   const nonGeoJoin = nonbboxFilters.reduce(
-    (nonGeo, f) =>
+    (nonGeo: any, f: any) =>
       nonGeo ||
       Boolean(
         findFilterWithAttribute({
@@ -214,11 +214,15 @@ export function hasNonBoundingBoxNonGeoJoinFilter(filter: Filter): boolean {
   return nonGeoJoin
 }
 
-export function formatCoordinate(coordinate) {
-  if (getFeatureFlag(available_feature_flags.TRUNCATE_MAP_COORDINATES)) {
+export function formatCoordinate(coordinate: any) {
+  if (
+    getFeatureFlag((available_feature_flags as any).TRUNCATE_MAP_COORDINATES)
+  ) {
     return parseFloat(
       coordinate.toFixed(
-        getFeatureFlag(available_feature_flags.MAP_COORDINATES_PRECISION)
+        getFeatureFlag(
+          (available_feature_flags as any).MAP_COORDINATES_PRECISION
+        )
       )
     )
   } else {

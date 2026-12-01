@@ -6,7 +6,7 @@
 //
 // Copied here instead of using the library directly because the library
 // works by modifying the String prototype
-export const toSmartTitleCase = (str) => {
+export const toSmartTitleCase = (str: any) => {
   const smallWords = /^(a|an|and|as|at|but|by|en|for|if|in|nor|of|on|or|per|the|to|v.?|vs.?|via)$/i
   const alphanumericPattern = /([A-Za-z0-9\u00C0-\u00FF])/
   const wordSeparators = /([ :–—-])/
@@ -17,7 +17,7 @@ export const toSmartTitleCase = (str) => {
       // the underscores in table and column names with spaces
       .replace(/_/g, " ")
       .split(wordSeparators)
-      .map((current, index, array) => {
+      .map((current: any, index: any, array: any) => {
         if (
           /* Check for small words */
           current.search(smallWords) > -1 &&
@@ -45,7 +45,7 @@ export const toSmartTitleCase = (str) => {
         }
 
         /* Capitalize the first letter */
-        return current.replace(alphanumericPattern, (match) =>
+        return current.replace(alphanumericPattern, (match: any) =>
           match.toUpperCase()
         )
       })

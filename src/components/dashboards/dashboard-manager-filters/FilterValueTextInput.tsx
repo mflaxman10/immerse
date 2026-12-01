@@ -21,11 +21,11 @@ const FilterValueTextInput: FC<Props> = ({
     setFilterValue({ value })
   }
 
-  const onChange = (e) => {
+  const onChange = (e: any) => {
     setValue(e.target.value)
   }
 
-  const onKeyUp = (e) => {
+  const onKeyUp = (e: any) => {
     if (e.key === "Enter") {
       onApplyValue()
     }
@@ -41,7 +41,7 @@ const FilterValueTextInput: FC<Props> = ({
       // Sorry, this is immediately hit by a mysterious blur, auto-submitting
       // when we enter edit mode from the dropdown. :( Remove if you can solve
       // the mystery!
-      inputRef={(input) => setTimeout(() => input && input.focus(), 0)}
+      inputRef={(input: any) => setTimeout(() => input && input.focus(), 0)}
       data-testid="dashboard-manager-filter-tag-text-input"
       className={"dashboard-manager-filter-tag-text-input"}
     />

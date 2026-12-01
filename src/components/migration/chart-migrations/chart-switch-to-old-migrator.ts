@@ -155,8 +155,8 @@ export default (
   prevState: VegaComboChart,
   chartFilters: ChartFilterMetadata[]
 ) => {
-  return async (dispatch, getState) => {
-    const chartTypeMeta = CHARTS[chartType]
+  return async (dispatch: any, getState: any) => {
+    const chartTypeMeta = (CHARTS as any)[chartType]
 
     // Nuke the state, then copy over the data selections - we're going to
     // pretend we're an old combo (line2)

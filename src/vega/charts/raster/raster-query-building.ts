@@ -22,7 +22,7 @@ const buildPointmapQuery = (querySpec: VegaPointmapQuerySpec) => {
     `conv_4326_900913_y(${latValue}) AS y`
   ]
 
-  let where = []
+  let where: any = []
 
   if (querySpec.appliedFilters.length) {
     querySpec.appliedFilters.forEach((f) => {

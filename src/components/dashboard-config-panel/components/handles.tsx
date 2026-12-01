@@ -53,7 +53,9 @@ const Handles: FC<Props> = ({
     IMMERSE_UI_SIDE_PANELS &&
       IMMERSE_UI_PARAMETERS && {
         type: PanelTypes.PARAMETER,
-        hideHandle: !getFeatureFlag(available_feature_flags.ENABLE_PARAMETERS),
+        hideHandle: !getFeatureFlag(
+          (available_feature_flags as any).ENABLE_PARAMETERS
+        ),
         icon: <ParameterPanelIcon />,
         tooltip: "Parameters"
       },
@@ -61,7 +63,7 @@ const Handles: FC<Props> = ({
       IMMERSE_UI_CROSSLINK && {
         type: PanelTypes.CROSSLINK,
         hideHandle: !getFeatureFlag(
-          available_feature_flags.ENABLE_CROSSLINK_PANEL
+          (available_feature_flags as any).ENABLE_CROSSLINK_PANEL
         ),
         icon: <CrossLinkIcon />,
         tooltip: "Cross-linking"

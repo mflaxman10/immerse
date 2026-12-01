@@ -32,10 +32,10 @@ const validatedValue = (
   return numericValue.toString()
 }
 
-const getAutoStepPrecision = (min, max, resetValue) => {
+const getAutoStepPrecision = (min: any, max: any, resetValue: any) => {
   const sliderConfigValues = { min, max, resetValue }
   const precisions = Object.keys(sliderConfigValues).map((k) =>
-    getNumberPrecision(parseFloat(sliderConfigValues[k]))
+    getNumberPrecision(parseFloat((sliderConfigValues as any)[k]))
   )
   const highestPrecision = Math.max(...precisions)
   if (highestPrecision <= 0) {
@@ -112,12 +112,12 @@ const ParameterWidgetInputNumeric = ({
       <TextField
         value={localValue}
         onBlur={submitLocalValue}
-        onKeyUp={(e) => {
+        onKeyUp={(e: any) => {
           if (e.key === "Enter") {
             e.currentTarget.blur()
           }
         }}
-        onClick={(e) => {
+        onClick={(e: any) => {
           e.currentTarget.select()
         }}
         onChange={(e) => {

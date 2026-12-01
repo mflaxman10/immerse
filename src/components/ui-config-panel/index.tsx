@@ -41,7 +41,7 @@ const {
   SHOW_UI_CONFIG_PANEL_AXIS_TRUNC,
   SHOW_UI_CONFIG_PANEL_COLOR_PALETTES,
   SHOW_UI_CONFIG_PANEL_CHART_MARGIN
-} = available_feature_flags
+} = available_feature_flags as any
 
 const mapStateToProps = (state: AppState) => {
   const isAdminUser =

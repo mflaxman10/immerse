@@ -19,7 +19,7 @@ import ParameterManagerIcon from "components/svg-icons/icon-parameter-manager"
 
 import "./parameter-selector.scss"
 
-const mapStateToProps = (state) => {
+const mapStateToProps = (state: any) => {
   const parameterDefinitions = getUserFacingParameterDefinitions(state)
   const getParameterValue = makeGetParameterValue(state)
   const parametersWithCurrentValues = Object.values(parameterDefinitions).map(
@@ -49,7 +49,7 @@ const mapDispatchToProps = (dispatch: Dispatch) => ({
   }
 })
 
-const mergeProps = (stateProps, dispatchProps, ownProps) => {
+const mergeProps = (stateProps: any, dispatchProps: any, ownProps: any) => {
   return {
     ...stateProps,
     ...dispatchProps,
@@ -71,7 +71,7 @@ const ParameterSelector = ({
   parameterSelectorRef,
   customEmptyState,
   showCreateNewParameter = true
-}) => {
+}: any) => {
   const createNewParameter = () => {
     onCreateParameter()
     actions.showParameterManager()

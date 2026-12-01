@@ -34,7 +34,10 @@ const customInput = {
   type: "CUSTOM"
 }
 
-const restrictByType = (column, typeRestriction /* "Time" or "Numeric" */) => {
+const restrictByType = (
+  column: any,
+  typeRestriction: any /* "Time" or "Numeric" */
+) => {
   if (column.type === "CUSTOM") {
     return true
   }
@@ -42,7 +45,7 @@ const restrictByType = (column, typeRestriction /* "Time" or "Numeric" */) => {
   return type === typeRestriction
 }
 
-const isRestrictedColumn = (typeRestriction) => (column) => {
+const isRestrictedColumn = (typeRestriction: any) => (column: any) => {
   if (isNil(typeRestriction)) {
     return true
   }
@@ -50,16 +53,16 @@ const isRestrictedColumn = (typeRestriction) => (column) => {
 }
 
 function filterDimensions(
-  DIMENSIONS,
-  selectorName,
-  columns,
+  DIMENSIONS: any,
+  selectorName: any,
+  columns: any,
   dimensionTypes = DEFAULT_SELECTOR_TYPES,
-  typeRestriction
+  typeRestriction: any
 ) {
   return (compose as any)(
     filterOptions(DIMENSIONS, selectorName),
     filter((column) => !isNonDictString(column)),
-    filter((column: any) => dimensionTypes[column.type]),
+    filter((column: any) => (dimensionTypes as any)[column.type]),
     selectorName === COLOR_DIMENSION_LABEL
       ? identity
       : filter(isRestrictedColumn(typeRestriction)),
@@ -67,16 +70,21 @@ function filterDimensions(
   )(columns)
 }
 
-const isCustomAndCategorical = (selector) =>
-  selector.custom && TEXT_AND_BOOL_TYPES[selector.type]
+const isCustomAndCategorical = (selector: any) =>
+  selector.custom && (TEXT_AND_BOOL_TYPES as any)[selector.type]
 
-export const isLineChartAndRangeChartFilterAppliedAndNotExtract = (chart) =>
+export const isLineChartAndRangeChartFilterAppliedAndNotExtract = (
+  chart: any
+) =>
   chart.rangeChartEnabled &&
   chart.type === "line" &&
   Boolean(chart.filters.length) &&
   !chart.dimensions[0].extract
 
-export function mapStateToProps({ charts, dashboard: { dataSources } }, props) {
+export function mapStateToProps(
+  { charts, dashboard: { dataSources } }: any,
+  props: any
+) {
   const { selector, chartId, index, isDropdownOpen } = props
   const { isBinnable, isError, loading, custom } = selector
   const restrictedDimensionType = charts[chartId][restrictedDimensionTypeKey] // "Time" or "Numeric" or undefined
@@ -118,7 +126,7 @@ export function mapStateToProps({ charts, dashboard: { dataSources } }, props) {
         parameterDefinitionToOldSelectorMetadata
       ),
       ...filterDimensions(
-        CHARTS[charts[chartId].type].dimensions,
+        (CHARTS as any)[charts[chartId].type].dimensions,
         selector.name,
         props.dataSource
           ? enhanceColumnMetadata(
@@ -126,19 +134,19 @@ export function mapStateToProps({ charts, dashboard: { dataSources } }, props) {
               props.dataSource
             )
           : [],
-        CHARTS[charts[chartId].type].dimensionTypes,
+        (CHARTS as any)[charts[chartId].type].dimensionTypes,
         restrictedDimensionType
       )
     ],
     timeBinInputVal: charts[chartId].dimensions[index].timeBin,
     showBinSettings: Boolean(
       (shouldShowBinSettings || shouldShowCustomBinSettings) &&
-        !TIME_UNITS[selector.type] &&
+        !(TIME_UNITS as any)[selector.type] &&
         !loading
     ),
     showTimeBinSettings: Boolean(
       (shouldShowBinSettings || shouldShowCustomBinSettings) &&
-        TIME_UNITS[selector.type] &&
+        (TIME_UNITS as any)[selector.type] &&
         !loading
     ),
     showCustomInput: Boolean(
@@ -148,13 +156,13 @@ export function mapStateToProps({ charts, dashboard: { dataSources } }, props) {
   }
 }
 
-export function mapDispatchToProps(dispatch, { chartId, index }) {
+export function mapDispatchToProps(dispatch: any, { chartId, index }: any) {
   return {
-    async updateBinInterval(timeBinInputVal) {
+    async updateBinInterval(timeBinInputVal: any) {
       await dispatch(updateTimeBinInputVal(chartId, index, timeBinInputVal))
       await dispatch(setChartSpecificBinFilters(chartId))
     },
-    async updateExtractInterval(timeBinInputVal) {
+    async updateExtractInterval(timeBinInputVal: any) {
       await dispatch(updateExtractInterval(chartId, index, timeBinInputVal))
       await dispatch(setChartSpecificBinFilters(chartId))
     }

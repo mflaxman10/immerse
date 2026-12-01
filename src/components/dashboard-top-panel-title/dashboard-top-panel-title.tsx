@@ -70,7 +70,7 @@ const DashboardTopPanelTitle: FunctionComponent<DashboardTopPanelTitleProps> = (
 
   const { sets, definitions, values } = parameters
   const parameterSetIDs = Object.keys(sets)
-  const sharedSetId = useMemo(() => {
+  const sharedSetId = useMemo((): any => {
     return parameterSetIDs.length > 0
       ? parameterSetIDs.reduce((sharedSetID, setID) =>
           sets[setID] && sets[setID].name === SHARED_PARAM_SET_NAME

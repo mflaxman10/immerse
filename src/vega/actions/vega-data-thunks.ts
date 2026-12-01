@@ -93,7 +93,7 @@ const vegaComboQueryThunk = (
   querySpec: VegaComboQuerySpec,
   isEditingChart: boolean,
   force?: boolean
-) => async (dispatch, getState, services) => {
+) => async (dispatch: any, getState: any, services: any) => {
   // Create a queued connector for each table
   const connectors: Record<
     string,
@@ -471,7 +471,7 @@ const vegaComboQueryThunk = (
 
                 if (topNData) {
                   const selectedPaletteMapping = getState().sharedSettings.mappings.find(
-                    (m) =>
+                    (m: any) =>
                       m.id === dataSelection.dimensions.color?.paletteMappingId
                   )
                   const transformedTopNData = transformCustomTopNData(

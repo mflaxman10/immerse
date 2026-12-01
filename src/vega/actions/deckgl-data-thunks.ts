@@ -97,8 +97,8 @@ export const updateViewState = (
   tabId: string,
   chartId: string,
   querySpecs: Array<DeckGLLayerQuerySpec | null>,
-  viewState
-) => async (dispatch) => {
+  viewState: any
+) => async (dispatch: any) => {
   const viewport = new WebMercatorViewport(viewState)
   const bounds = (viewport as any).getBounds()
   const [, latMin, , latMax] = bounds

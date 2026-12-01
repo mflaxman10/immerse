@@ -91,7 +91,7 @@ export const ColumnTable = React.memo<IColumnTable>(
     }
 
     useEffect(() => {
-      const sortRows = (rowA, rowB) => {
+      const sortRows = (rowA: any, rowB: any) => {
         let rowAValue = rowA[sortKey]
         let rowBValue = rowB[sortKey]
 
@@ -121,7 +121,7 @@ export const ColumnTable = React.memo<IColumnTable>(
     ])
 
     const handleKeyDown = useCallback(
-      (e) => {
+      (e: any) => {
         if (e.keyCode === KEYCODE.ArrowUp && activeRowIndex > 0) {
           setActiveRowIndex(activeRowIndex - 1)
         } else if (

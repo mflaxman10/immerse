@@ -5,7 +5,7 @@ import { BitmapLayer } from "deck.gl"
 
 // Not sure why this works, but i'm not going to question it
 export class HeavyBitmapLayer<D, _> extends BitmapLayer<D> {
-  shouldUpdateState({ changeFlags }) {
+  shouldUpdateState({ changeFlags }: any) {
     // Omits propsChanged changeFlag, which is causing the flicker
     const {
       viewportChanged,

@@ -221,12 +221,12 @@ const MapDCChartAxisOverlay: FC<Props> = ({
   )
 }
 
-const mapStateToProps = ({ dashboard: { layout }, router }) => ({
+const mapStateToProps = ({ dashboard: { layout }, router }: any) => ({
   layout,
   isEdit: onEditPath(router.location.pathname)
 })
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = (dispatch: any) => ({
   markDashboardUnsaved: () => dispatch(updateDashboardSaveState())
 })
 

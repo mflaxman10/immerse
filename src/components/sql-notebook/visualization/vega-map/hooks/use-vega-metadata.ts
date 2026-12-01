@@ -25,7 +25,7 @@ export const useVegaMetadata = (chartKey: string) => {
       const metadataScales =
         vegaMetadataJson?.scales?.map((s: LegendScale) => ({
           ...s,
-          domain: s.domain?.sort((a, b) => a - b)
+          domain: s.domain?.sort((a: any, b: any) => a - b)
         })) ?? []
 
       const allScales = []

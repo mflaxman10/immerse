@@ -9,7 +9,7 @@ import JupyterIcon from "components/svg-icons/icon-jupyter"
 import { DEFAULT_JUPYTER_ROLE } from "./constants"
 import "./JupyterButton.scss"
 
-const mapStateToProps = (state) => ({
+const mapStateToProps = (state: any) => ({
   showButton: Boolean(
     state.connection &&
       state.connection.user &&

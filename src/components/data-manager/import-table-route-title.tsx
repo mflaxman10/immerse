@@ -10,7 +10,7 @@ const ImportTableRouteTitle = () => {
   const { connectorType } = useParams<any>()
 
   const connectorsHeader = `Connectors${
-    connectorType ? ` - ${IMPORTERS[connectorType]?.label}` : ""
+    connectorType ? ` - ${(IMPORTERS as any)[connectorType]?.label}` : ""
   }`
 
   return <h2 className="import-table__title">{connectorsHeader}</h2>

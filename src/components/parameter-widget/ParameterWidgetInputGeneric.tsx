@@ -19,7 +19,7 @@ const ParameterWidgetInputGeneric = ({
     setInputValue(value)
   }, [value])
 
-  const blurOnEnter = (e) => {
+  const blurOnEnter = (e: any) => {
     if (e.key === "Enter") {
       e.currentTarget.blur()
     }

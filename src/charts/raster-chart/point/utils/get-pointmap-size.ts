@@ -8,10 +8,10 @@ import {
 } from "../../../../constants/magic-variables"
 
 export function getPointmapSize(
-  sizeMeasure,
-  sizeRange,
-  autoSize,
-  sizeDomain,
+  sizeMeasure: any,
+  sizeRange: any,
+  autoSize: any,
+  sizeDomain: any,
   isAgg = false
 ) {
   if (autoSize) {

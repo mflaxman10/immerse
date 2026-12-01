@@ -44,7 +44,7 @@ import ParameterWidget from "./ParameterWidget"
 import "./parameter-widget.scss"
 import { setParameterHideInTab } from "../parameters/actions"
 
-const mapStateToProps = (state) => {
+const mapStateToProps = (state: any) => {
   const selectedTabId = getSelectedTab(state)
 
   return {
@@ -82,7 +82,7 @@ const mapDispatchToProps = (dispatch: AppThunkDispatch) => ({
     },
     toggleHide: (name: string, hide: boolean) => () =>
       dispatch(setParameterHideInTab(name, !hide)),
-    setValue: (name) => (value: { value: string }) => {
+    setValue: (name: any) => (value: { value: string }) => {
       dispatch(simpleSetParameterValue(name, value))
     },
     openParameterManager: (parameter: ParameterDefinition) => () => {
@@ -106,7 +106,7 @@ const mapDispatchToProps = (dispatch: AppThunkDispatch) => ({
   }
 })
 
-const mergeProps = (stateProps, dispatchProps, ownProps) => {
+const mergeProps = (stateProps: any, dispatchProps: any, ownProps: any) => {
   const {
     selectedTabId,
     getParameterValue,

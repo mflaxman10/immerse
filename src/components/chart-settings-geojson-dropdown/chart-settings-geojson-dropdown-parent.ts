@@ -26,8 +26,8 @@ export const geoJsonDataSourceFilterFcn = (table: TTableMeta): boolean =>
   (table as any).col_types.some(isGeo)
 
 export function mapStateToProps(
-  { charts, connection, dashboard: { joinTable = {} }, joinDataSources },
-  { chartId }
+  { charts, connection, dashboard: { joinTable = {} }, joinDataSources }: any,
+  { chartId }: any
 ) {
   const chart = charts[chartId]
   const currentGeoJsonValue = chart.geoJson
@@ -47,7 +47,7 @@ export function mapStateToProps(
       : null
 
   const isJoinDataSource = joinDataSources.find(
-    (jds) => toParameterSyntax(jds.parameter) === chart.dataSource
+    (jds: any) => toParameterSyntax(jds.parameter) === chart.dataSource
   )
   let isDisabled = false
   let disabledTooltip = null
@@ -67,29 +67,29 @@ export function mapStateToProps(
   }
 }
 
-export function setDefaultValue(geoJsonConfig, currentGeoJsonValue) {
+export function setDefaultValue(geoJsonConfig: any, currentGeoJsonValue: any) {
   return createSortByOptions(geoJsonConfig).filter(
     (o) => o.value === currentGeoJsonValue
   )[0]
 }
 
-export function createSortByOptions(geoJsonConfig) {
+export function createSortByOptions(geoJsonConfig: any) {
   return Object.keys(geoJsonConfig).map((value) => ({
     value,
     label: geoJsonConfig[value].label
   }))
 }
 
-export function mapDispatchToProps(dispatch, { chartId }) {
+export function mapDispatchToProps(dispatch: any, { chartId }: any) {
   return {
-    updateGeoJsonValue(e) {
+    updateGeoJsonValue(e: any) {
       const value = e ? e.value : null
       dispatch(updateChart(chartId, { geoJson: value }))
     },
-    selectJoinDataSource(table) {
+    selectJoinDataSource(table: any) {
       dispatch(selectJoinDataSource(chartId, table))
     },
-    updateGeoJoinValue(e) {
+    updateGeoJoinValue(e: any) {
       const value = e ? e.value : null
       dispatch(updateGeoJoinColumn(chartId, value))
     },

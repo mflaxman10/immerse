@@ -16,7 +16,7 @@ import { addPostFilter } from "charts/raster-chart/raster-chart-actions"
 import { updateSelector } from "actions/charts-action-creators"
 import { updateChart } from "actions/update-chart-action-creator"
 
-export function* setPointmapPostFilter(action) {
+export function* setPointmapPostFilter(action: any): any {
   try {
     yield put(addPostFilter(action))
 

@@ -81,7 +81,7 @@ export const getTrueSelectorIndex = (
       matcher(selector.multiSourceIndex)
     )
 
-    return selectorPairsForSource[selectorIndexInSource][0]
+    return (selectorPairsForSource as any)[selectorIndexInSource][0]
   }
 }
 
@@ -92,7 +92,7 @@ export const getSelectorIndexInSource = (
   selectorIndex: TrueSelectorIndex
 ): SelectorIndex => {
   const selectorsBeforeIndex = take(Number(selectorIndex), selectors)
-  const multiSourceIndex = selectors[selectorIndex].multiSourceIndex
+  const multiSourceIndex = (selectors as any)[selectorIndex].multiSourceIndex
 
   return selectorsBeforeIndex.reduce(
     (count, selector) =>
@@ -242,7 +242,7 @@ export const getDataSource = (
   multiSourceIndex: MultiSourceIndex
 ) =>
   isChartMultiSource(chart)
-    ? chart.multiSources[multiSourceIndex].table
+    ? (chart.multiSources as any)[multiSourceIndex].table
     : chart.dataSource
 
 // Return whether the original chart state (prior to mapping in the continer) is multi source
@@ -254,7 +254,10 @@ export const chartStateIsMulti = (chart: ChartState): boolean => {
     ? { 0: { table: singleDataSource, index: 0 } }
     : multiDataSources
   const result = Object.keys(sources).reduce(
-    (agg, key) => (sources[key].table ? { ...agg, [key]: sources[key] } : agg),
+    (agg, key) =>
+      (sources as any)[key].table
+        ? { ...agg, [key]: (sources as any)[key] }
+        : agg,
     {}
   )
 
@@ -271,4 +274,4 @@ export const convertPositionalIndexMultiSourceIndex = (
 ) =>
   isNil(chart.multiSources) || isEmpty(chart.multiSources)
     ? positionalIndex
-    : Object.keys(chart.multiSources)[positionalIndex]
+    : (Object.keys(chart.multiSources) as any)[positionalIndex]

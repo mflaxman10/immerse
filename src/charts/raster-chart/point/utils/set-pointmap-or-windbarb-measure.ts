@@ -17,7 +17,7 @@ import { updateChart } from "../../../../actions/update-chart-action-creator"
 import { getSelectorMetaData } from "./get-selector-meta-data"
 import { handleUpdateWindbarbSettings } from "../../windbarb/utils/handle-update-windbarb-settings"
 
-export function* setPointmapOrWindbarbMeasure(action) {
+export function* setPointmapOrWindbarbMeasure(action: any): any {
   try {
     yield put(ActionTypes.addMeasure(action))
     const chart = yield select(selectChart(action.chartId))
@@ -60,7 +60,7 @@ export function* setPointmapOrWindbarbMeasure(action) {
 
       const newMeasure = measures[action.index]
 
-      if (dimensions.filter((d) => isSelectorUsable(d)).length > 0) {
+      if (dimensions.filter((d: any) => isSelectorUsable(d)).length > 0) {
         // when dimension selected, we add lat & lon columns for popup columns
         yield put(
           (ActionTypes.addPopupColumn(

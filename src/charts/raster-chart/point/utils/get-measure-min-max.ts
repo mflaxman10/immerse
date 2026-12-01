@@ -9,7 +9,7 @@
 import { getSelectorMetaData } from "./get-selector-meta-data"
 import cloneDeep from "lodash/cloneDeep"
 
-export function* getMeasureMinMax(measures, chartId) {
+export function* getMeasureMinMax(measures: any, chartId: any) {
   const updatedMeasures = cloneDeep(measures)
 
   for (let i = 0; i < updatedMeasures.length; i += 1) {

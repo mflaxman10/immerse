@@ -6,9 +6,9 @@ import * as Line2Actions from "charts/combo/line-chart2/line2-action-creators"
 import * as LineChartActions from "charts/line/line-chart-action-creators"
 import * as ChartsActions from "actions/charts-action-creators"
 
-export const useOnValueChangeWithCap = (id, updateChart) => {
+export const useOnValueChangeWithCap = (id: any, updateChart: any) => {
   return useCallback(
-    (value) => {
+    (value: any) => {
       updateChart(id, { cap: value })
     },
     [id, updateChart]
@@ -16,9 +16,9 @@ export const useOnValueChangeWithCap = (id, updateChart) => {
 }
 
 export const useOnValueChangeWithShowNulls = (
-  id,
-  updateChart,
-  showNullDimensions
+  id: any,
+  updateChart: any,
+  showNullDimensions: any
 ) => {
   return useCallback(() => {
     const currentValue = showNullDimensions
@@ -27,9 +27,9 @@ export const useOnValueChangeWithShowNulls = (
 }
 
 export const useOnValueChangeWithShowNullMeasures = (
-  id,
-  updateChart,
-  showNullMeasures
+  id: any,
+  updateChart: any,
+  showNullMeasures: any
 ) => {
   return useCallback(() => {
     const currentValue = showNullMeasures
@@ -37,9 +37,9 @@ export const useOnValueChangeWithShowNullMeasures = (
   }, [id, updateChart, showNullMeasures])
 }
 
-export const useOnValueChangeWithNullOrder = (id, updateChart) => {
+export const useOnValueChangeWithNullOrder = (id: any, updateChart: any) => {
   return useCallback(
-    (value) => {
+    (value: any) => {
       updateChart(id, { nullsOrder: value })
     },
     [id, updateChart]
@@ -47,9 +47,9 @@ export const useOnValueChangeWithNullOrder = (id, updateChart) => {
 }
 
 export const useOnValueChangeWithShowAbsoluteValues = (
-  id,
-  updateChart,
-  currentValue
+  id: any,
+  updateChart: any,
+  currentValue: any
 ) => {
   return useCallback(() => {
     updateChart(id, { showAbsoluteValues: !currentValue })
@@ -57,9 +57,9 @@ export const useOnValueChangeWithShowAbsoluteValues = (
 }
 
 export const useOnValueChangeWithPercentageView = (
-  id,
-  dispatch,
-  percentageViewEnabled
+  id: any,
+  dispatch: any,
+  percentageViewEnabled: any
 ) => {
   return useCallback(() => {
     const shouldBeOn = !percentageViewEnabled
@@ -67,18 +67,18 @@ export const useOnValueChangeWithPercentageView = (
   }, [id, dispatch, percentageViewEnabled])
 }
 
-export const useOnValueChangeWithChartStyle = (id, updateChart) => {
+export const useOnValueChangeWithChartStyle = (id: any, updateChart: any) => {
   return useCallback(
-    (value) => {
+    (value: any) => {
       updateChart(id, { renderArea: value === "area" })
     },
     [id, updateChart]
   )
 }
 
-export const useOnValueChangeWithFormat = (id, dispatch) => {
+export const useOnValueChangeWithFormat = (id: any, dispatch: any) => {
   return useCallback(
-    (measureIndex, format) => {
+    (measureIndex: any, format: any) => {
       dispatch(Line2Actions.changeMeasureFormat(id, measureIndex, format))
 
       dispatch(ChartsActions.changeMeasureFormat(id))
@@ -87,9 +87,9 @@ export const useOnValueChangeWithFormat = (id, dispatch) => {
   )
 }
 
-export const useOnMeasureValueChangeWithFormat = (id, dispatch) => {
+export const useOnMeasureValueChangeWithFormat = (id: any, dispatch: any) => {
   return useCallback(
-    (format, measureIndex, formatType) => {
+    (format: any, measureIndex: any, formatType: any) => {
       dispatch(
         Line2Actions.changeMeasureFormat(id, measureIndex, format, formatType)
       )
@@ -99,9 +99,9 @@ export const useOnMeasureValueChangeWithFormat = (id, dispatch) => {
   )
 }
 
-export const useOnDimensionValueChangeWithFormat = (id, dispatch) => {
+export const useOnDimensionValueChangeWithFormat = (id: any, dispatch: any) => {
   return useCallback(
-    (format, dimensionIndex) => {
+    (format: any, dimensionIndex: any) => {
       dispatch(Line2Actions.changeDimensionFormat(id, format, dimensionIndex))
       dispatch(ChartsActions.changeDimensionFormat(id))
     },
@@ -109,9 +109,9 @@ export const useOnDimensionValueChangeWithFormat = (id, dispatch) => {
   )
 }
 
-export const useOnValueChangeWithDateFormat = (id, dispatch) => {
+export const useOnValueChangeWithDateFormat = (id: any, dispatch: any) => {
   return useCallback(
-    (format, dimensionIndex) => {
+    (format: any, dimensionIndex: any) => {
       dispatch(Line2Actions.changeDimensionFormat(id, format, dimensionIndex))
       dispatch(ChartsActions.changeDimensionFormat(id))
     },
@@ -120,9 +120,9 @@ export const useOnValueChangeWithDateFormat = (id, dispatch) => {
 }
 
 export const useOnValueChangeWithRangeChart = (
-  id,
-  dispatch,
-  rangeChartEnabled
+  id: any,
+  dispatch: any,
+  rangeChartEnabled: any
 ) => {
   return useCallback(() => {
     const currentValue = rangeChartEnabled

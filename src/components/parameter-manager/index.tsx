@@ -63,7 +63,7 @@ type EditableParameter = {
   displayName?: string
 }
 
-const mapStateToProps = (state) => ({
+const mapStateToProps = (state: any) => ({
   allDataSources: sortedDataSourcesSelector(
     state.dashboard.dataSources,
     state.tables.list
@@ -76,12 +76,12 @@ const mapStateToProps = (state) => ({
   isParameterInUse: makeIsParameterInUse(state)
 })
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = (dispatch: any) => ({
   actions: {
-    addParameterDefinition: (definition) => {
+    addParameterDefinition: (definition: any) => {
       dispatch(addParameterDefinition(definition))
     },
-    addParameterToParameterSet: ({ name, defaultValue }) => {
+    addParameterToParameterSet: ({ name, defaultValue }: any) => {
       dispatch(
         addParameterToParameterSet({
           parameterSetId: undefined,
@@ -92,10 +92,10 @@ const mapDispatchToProps = (dispatch) => ({
       )
       dispatch(linkParameter(name, defaultValue))
     },
-    updateParameterDefinition: (definition) => {
+    updateParameterDefinition: (definition: any) => {
       dispatch(updateParameterDefinition(definition))
     },
-    removeParameterDefinition: (name) => {
+    removeParameterDefinition: (name: any) => {
       dispatch(removeParameterDefinition(name))
     },
     closeModal: () => {
@@ -112,7 +112,7 @@ const mapDispatchToProps = (dispatch) => ({
   }
 })
 
-const parameterTypeRequiresSource = (type) =>
+const parameterTypeRequiresSource = (type: any) =>
   [ParameterTypes.COLUMN, ParameterTypes.COLUMN_VALUE].includes(type)
 
 const ParameterManager = ({
@@ -124,7 +124,7 @@ const ParameterManager = ({
   tablePreview,
   isParameterInUse,
   actions
-}) => {
+}: any) => {
   const [parameters, setParameters] = useState<
     Record<string, EditableParameter>
   >(savedParameters)
@@ -155,7 +155,7 @@ const ParameterManager = ({
   useEffect(() => {
     if (
       parameterTypeRequiresSource(parameterToEdit?.type) &&
-      allDataSources.every((dataSourceGroup) => !dataSourceGroup.length) &&
+      allDataSources.every((dataSourceGroup: any) => !dataSourceGroup.length) &&
       !loadingDataSources
     ) {
       actions.getDataSourcesList()
@@ -220,7 +220,7 @@ const ParameterManager = ({
     setShowErrors(false)
   }, [currentParameter, pendingParameter.type])
 
-  const parameterHasUnsavedChanges = (parameter) =>
+  const parameterHasUnsavedChanges = (parameter: any) =>
     (parameter.pending &&
       !isEqual(
         omit(pendingParameter, "type"),
@@ -231,16 +231,16 @@ const ParameterManager = ({
   const hasUnsavedChanges = () =>
     parameterList.some((parameter) => parameterHasUnsavedChanges(parameter))
 
-  const isValidPendingParameterName = (name) =>
+  const isValidPendingParameterName = (name: any) =>
     isValidName(name) &&
     !savedParameters[name] &&
     !name.match(/^(GLOBAL|CUSTOM)_/i)
 
-  const isValidPendingParameter = (parameter) =>
+  const isValidPendingParameter = (parameter: any) =>
     isValidPendingParameterName(parameter.name) && isValidParameter(parameter)
 
-  const getWarningContent = (type, action) => ({
-    ...WARNING_DIALOG_CONTENT[type],
+  const getWarningContent = (type: any, action: any) => ({
+    ...(WARNING_DIALOG_CONTENT as any)[type],
     action
   })
 
@@ -309,7 +309,7 @@ const ParameterManager = ({
     }${parameter.name}`
   }))
 
-  const setParameterProperties = (properties) =>
+  const setParameterProperties = (properties: any) =>
     currentParameter.pending
       ? setPendingParameter({
           ...pendingParameter,
@@ -326,7 +326,7 @@ const ParameterManager = ({
   const {
     DASHBOARD_TABS,
     CREATE_COORDINATE_PARAMETERS
-  } = available_feature_flags
+  } = available_feature_flags as any
 
   return (
     <>
@@ -359,10 +359,10 @@ const ParameterManager = ({
               hideFilterCategoryOptions
               filterCategoryColumnKey="type"
               getFilterCategoryLabel={(type) =>
-                PARAMETER_TYPE_PROPERTIES[type]?.label
+                (PARAMETER_TYPE_PROPERTIES as any)[type]?.label
               }
               getFilterCategoryIcon={(type) =>
-                PARAMETER_TYPE_PROPERTIES[type]?.icon
+                (PARAMETER_TYPE_PROPERTIES as any)[type]?.icon
               }
               activeRow={parameterTableData.find((parameter) =>
                 currentParameter.pending
@@ -435,17 +435,18 @@ const ParameterManager = ({
                             getFeatureFlag(CREATE_COORDINATE_PARAMETERS)
                         )
                         .map((type) => ({
-                          label: PARAMETER_TYPE_PROPERTIES[type]?.label,
+                          label: (PARAMETER_TYPE_PROPERTIES as any)[type]
+                            ?.label,
                           value: type
                         }))}
                       placeholder="Parameter type"
                       value={{
-                        label:
-                          PARAMETER_TYPE_PROPERTIES[pendingParameter.type]
-                            ?.label,
+                        label: (PARAMETER_TYPE_PROPERTIES as any)[
+                          pendingParameter.type
+                        ]?.label,
                         value: pendingParameter.type
                       }}
-                      onChange={(option) => {
+                      onChange={(option: any) => {
                         const { name, desc } = pendingParameter
 
                         setPendingParameter({

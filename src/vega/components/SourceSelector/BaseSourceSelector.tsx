@@ -198,7 +198,11 @@ const BaseSourceSelector: FC<Props> = ({
   }
 
   const actionOptions = []
-  if (getFeatureFlag(available_feature_flags.ENABLE_CUSTOM_SOURCE_MANAGER)) {
+  if (
+    getFeatureFlag(
+      (available_feature_flags as any).ENABLE_CUSTOM_SOURCE_MANAGER
+    )
+  ) {
     actionOptions.push({
       value: SourceSelectorOptionKeys.CUSTOM,
       label: SourceSelectorOptionKeys.CUSTOM

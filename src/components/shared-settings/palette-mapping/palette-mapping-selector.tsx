@@ -67,8 +67,8 @@ export const PaletteMappingSelector = ({
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
   const colorMeasure = chart.measures.find((m) => m.name === COLOR)
   const isComboOrBoxPlotChart = [
-    CHART_TYPES.VEGA_COMBO,
-    CHART_TYPES.BOX_PLOT
+    (CHART_TYPES as any).VEGA_COMBO,
+    (CHART_TYPES as any).BOX_PLOT
   ].includes(chart.type)
   const lastPaletteMappingId = useLastPaletteMappingId(
     chart,
@@ -177,7 +177,11 @@ export const PaletteMappingSelector = ({
     setNameModalOpen(false)
     let dataSource = chart.dataSource
     let column = colorMeasure?.value ?? chart?.dimensions[0]?.value
-    if ([CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(chart.type)) {
+    if (
+      [(CHART_TYPES as any).VEGA_COMBO, (CHART_TYPES as any).BOX_PLOT].includes(
+        chart.type
+      )
+    ) {
       const layer = getLayerById(chart.dataSelections, layerId)
       dataSource = layer?.table?.name
       const measureColor = layer?.measures?.color

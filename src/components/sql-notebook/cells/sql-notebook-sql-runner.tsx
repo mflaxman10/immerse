@@ -74,9 +74,9 @@ export const SqlNotebookSqlRunner = ({
       />
       <footer>
         <div>
-          {getFeatureFlag(available_feature_flags.ENABLE_TRANSCRIPTION) && (
-            <WhisperRecorder onTranscriptUpdate={setInputValue} />
-          )}
+          {getFeatureFlag(
+            (available_feature_flags as any).ENABLE_TRANSCRIPTION
+          ) && <WhisperRecorder onTranscriptUpdate={setInputValue} />}
           {iqEnabled && (
             <div className="cell-type-toggle cell-type-toggle--checked">
               <label>SQL Editor</label>

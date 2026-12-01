@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import {
-  TColumnType,
-  TCopyParams,
-  TTableRefreshInfo,
   TTableRefreshIntervalType,
   TTableRefreshTimingType,
   TTableRefreshUpdateType
@@ -12,9 +9,9 @@ import {
 import { invert } from "lodash"
 import Services from "../../../services/immerse"
 
-export const mapRowDescriptorFields = (rowDescriptor: TColumnType[]) => {
+export const mapRowDescriptorFields = (rowDescriptor: any[]) => {
   const { _datumEnum, TEncodingTypeMap } = Services.get("DbCon")
-  return rowDescriptor.map((colType: TColumnType) => {
+  return rowDescriptor.map((colType: any) => {
     const { col_type, col_name, clean_col_name } = colType
     return {
       ...colType,
@@ -31,7 +28,7 @@ export const mapRowDescriptorFields = (rowDescriptor: TColumnType[]) => {
   })
 }
 
-export const mapCopyParamsFields = (copyParams: TCopyParams) => {
+export const mapCopyParamsFields = (copyParams: any) => {
   const {
     TImportHeaderRowMap,
     TFileTypeMap,
@@ -54,7 +51,7 @@ export const mapCopyParamsFields = (copyParams: TCopyParams) => {
   }
 }
 
-export const mapRefreshInfoFields = (refreshInfo: TTableRefreshInfo) => {
+export const mapRefreshInfoFields = (refreshInfo: any) => {
   return {
     ...refreshInfo,
     timing_type: invert(TTableRefreshTimingType)[refreshInfo.timing_type],

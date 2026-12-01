@@ -16,8 +16,12 @@ export function getDisplayOrParameterName(value: string) {
   }
 
   const dataSourceParameterName = value.match(varExtractRegex)?.[1]
-  const parameterDefinitions = getParameterDefinitions(store.getState())
-  const dataSourceParameter = parameterDefinitions[dataSourceParameterName]
+  const parameterDefinitions = getParameterDefinitions(
+    (store as any).getState()
+  )
+  const dataSourceParameter = (parameterDefinitions as any)[
+    dataSourceParameterName
+  ]
 
   return dataSourceParameter?.displayName ?? value
 }

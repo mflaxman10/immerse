@@ -31,12 +31,12 @@ export function reduceAggAndAliasMapPopupColumns(
   const aliases: Record<string, string> = {}
   let paramsInPopupColumns: string[] = []
 
-  hoverSelectedColumns.forEach((hsc, i) => {
+  ;(hoverSelectedColumns as any).forEach((hsc: any, i: any) => {
     const label =
       hsc.label &&
       process(hsc.label, {
         useDisplayName: true,
-        onProcessComplete: ({ parametersInUse }) => {
+        onProcessComplete: ({ parametersInUse }: any) => {
           paramsInPopupColumns = paramsInPopupColumns.concat(
             Array.from(parametersInUse)
           )
@@ -89,7 +89,7 @@ export function reduceAggAndAliasMapPopupColumns(
   // We are calling `noteParameterUsage` manually here rather than letting the `process`
   // in the `hoverSelectedColumns` loop above because if a user adds a param popup column
   // and then removes it from `hoverSelectedColumns`, we won't know to remove the associated usage
-  store.dispatch(
+  ;(store as any).dispatch(
     noteParameterUsage({
       token: "rasterHoverSelectedColumns",
       chartId,

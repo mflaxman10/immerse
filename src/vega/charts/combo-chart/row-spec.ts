@@ -8,7 +8,7 @@ import {
   available_feature_flags
 } from "components/control-panel/featureflags"
 import { MeasureSettings } from "vega/charts/box-plot-chart/types"
-const { EXTEND_COMBO_MEASURE_RANGE } = available_feature_flags
+const { EXTEND_COMBO_MEASURE_RANGE } = available_feature_flags as any
 
 import { BaseDimensionAxisSettings } from "vega/constants/presentation-settings-types"
 

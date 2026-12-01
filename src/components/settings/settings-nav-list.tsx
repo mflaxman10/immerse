@@ -9,7 +9,7 @@ import {
   getFeatureFlag,
   available_feature_flags
 } from "components/control-panel/featureflags"
-const { GLOBAL_SIDE_NAV } = available_feature_flags
+const { GLOBAL_SIDE_NAV } = available_feature_flags as any
 import {
   useIsControlPanelAdmin,
   useIsSuperuser

@@ -3,7 +3,7 @@
 
 import React from "react"
 
-const IconCustom = ({ className }) => (
+const IconCustom = ({ className }: any) => (
   <svg
     fill="none"
     viewBox="0 0 14 12"

@@ -45,7 +45,7 @@ const PinIcon = (
   </svg>
 )
 
-export const PinToggle = ({ handleToggle, classNames, isPinned }) => (
+export const PinToggle = ({ handleToggle, classNames, isPinned }: any) => (
   <div className={classNames || "inline-icon pin"} onClick={handleToggle}>
     {isPinned ? UnpinIcon : PinIcon}
   </div>

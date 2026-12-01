@@ -3,7 +3,7 @@
 
 import { VegaMapBounds } from "./types"
 
-export const conv4326To900913 = (coord) => {
+export const conv4326To900913 = (coord: any) => {
   const transCoord = [0.0, 0.0]
   transCoord[0] = coord[0] * 111319.49077777777778
   transCoord[1] =
@@ -12,9 +12,9 @@ export const conv4326To900913 = (coord) => {
   return transCoord
 }
 
-export function debounce(func, wait, immediate) {
-  let timeout = null
-  return function debounced(this: any, ...args) {
+export function debounce(func: any, wait: any, immediate: any) {
+  let timeout: any = null
+  return function debounced(this: any, ...args: any[]) {
     // eslint-disable-next-line @typescript-eslint/no-this-alias
     const context = this
     const later = () => {
@@ -32,7 +32,7 @@ export function debounce(func, wait, immediate) {
   }
 }
 
-export function valuesOb(obj) {
+export function valuesOb(obj: any) {
   return Object.keys(obj).map((key) => obj[key])
 }
 

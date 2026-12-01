@@ -167,7 +167,7 @@ export const ColumnBrowser = ({
             tooltip={
               selectedFilters?.length > 1
                 ? selectedFilters
-                    .map((sf) => DATA_TYPE_CATEGORY_TEXT[sf])
+                    .map((sf) => (DATA_TYPE_CATEGORY_TEXT as any)[sf])
                     .join(", ")
                 : null
             }

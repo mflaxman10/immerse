@@ -54,7 +54,7 @@ export const initialSqlNotebookState: SqlNotebookState = {
   defaultAnalysisSources: [],
   scrollToCellIndex: null,
   fastforwardDefault: Boolean(
-    getFeatureFlag(available_feature_flags.IQ_FASTFORWARD)
+    getFeatureFlag((available_feature_flags as any).IQ_FASTFORWARD)
   ),
   guidanceSnippets: {
     loading: false,
@@ -202,10 +202,11 @@ export const notebookReducer = produce(
           input: action.sql
         }
 
-        const usedSnippets = action.snippetIds.map((id) => {
+        const usedSnippets = action.snippetIds.map((id: any) => {
           const snippet =
-            state.guidanceSnippets.snippets?.find((s) => s.snippet_id === id) ||
-            {}
+            state.guidanceSnippets.snippets?.find(
+              (s: any) => s.snippet_id === id
+            ) || {}
 
           // Omit edited timestamp, we'll want to lookup the latest from snippets state.
           // Snippet content is only cached here as it will display content at the time the query was generated.

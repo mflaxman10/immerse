@@ -26,18 +26,18 @@ const DeckGLChoroplethSettings: FC<Props> = () => {
 
   const { chart, chartId } = useCurrentEditingChart()
   const updateCap = useCallback(
-    (cap) => dispatch(updateChart(chartId, { cap })),
+    (cap: any) => dispatch(updateChart(chartId, { cap })),
     [dispatch, chartId]
   )
 
   const updateOpacity = useCallback(
-    (opacity) =>
+    (opacity: any) =>
       dispatch(updateChart(chartId, { opacity: (opacity / 100).toFixed(2) })),
     [dispatch, chartId]
   )
 
   const updatePopupEnabled = useCallback(
-    (evt) =>
+    (evt: any) =>
       dispatch(updateChart(chartId, { popupEnabled: evt.target.checked })),
     [dispatch, chartId]
   )
@@ -51,8 +51,8 @@ const DeckGLChoroplethSettings: FC<Props> = () => {
         <CustomSlider
           defaultValue={chart.cap}
           testid={"point-number"}
-          max={CHARTS.deckgl.capMax}
-          min={CHARTS.deckgl.capMin}
+          max={(CHARTS as any).deckgl.capMax}
+          min={(CHARTS as any).deckgl.capMin}
           onValueChange={updateCap}
           step={1}
         />

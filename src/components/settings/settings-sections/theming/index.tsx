@@ -261,7 +261,7 @@ export const ImmerseTheming = () => {
             name={elem.name}
             description={elem.description}
             type={elem.type}
-            value={customStyles[elem.key] || elem.value}
+            value={(customStyles as any)[elem.key] || elem.value}
             singleLine={elem?.singleLine}
             onUpdate={updateCustomStyles}
           />

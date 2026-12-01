@@ -22,7 +22,7 @@ export const GraphicalSettings = ({ chartId }: { chartId: string }) => {
     dataSelections,
     hasColorMeasure,
     isColorMeasureContinuous
-  } = useSelector((state: AppState) => {
+  }: any = useSelector((state: AppState): any => {
     const chart = state.charts[chartId] as VegaBoxPlotChart
 
     return {
@@ -59,8 +59,8 @@ export const GraphicalSettings = ({ chartId }: { chartId: string }) => {
           handleToggleColorScheme={actions.toggleSelectedColorPalette}
         />
       )}
-      {dataSelections.flatMap(({ layerId, measures }) =>
-        measures.size.map((_, measureIndex) => {
+      {dataSelections.flatMap(({ layerId, measures }: any) =>
+        measures.size.map((_: any, measureIndex: any) => {
           return (
             <BaseMeasureSettings
               key={`${layerId}-${measureIndex}`}

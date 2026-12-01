@@ -22,14 +22,14 @@ export const getWindbarbLayerState = ({
   directionSpec,
   currentLayer,
   postFilters
-}) => ({
+}: any) => ({
   transform: [
     {
       sample: cap,
       ...(tableSize ? { tableSize } : {})
     },
     {
-      limit: CHARTS.windbarb.capMax
+      limit: (CHARTS as any).windbarb.capMax
     }
   ],
   mark: {
@@ -63,7 +63,7 @@ export const getWindbarbLayerState = ({
   enableHitTesting: false,
   currentLayer,
   postFilters:
-    postFilters?.map((postFilter) => {
+    postFilters?.map((postFilter: any) => {
       if (
         postFilter.aggType === "# Unique" ||
         postFilter.aggType === "Median"
@@ -75,5 +75,5 @@ export const getWindbarbLayerState = ({
       } else {
         return postFilter
       }
-    }) ?? CHARTS[CHART_TYPE_WINDBARB].postFilters
+    }) ?? (CHARTS as any)[CHART_TYPE_WINDBARB].postFilters
 })

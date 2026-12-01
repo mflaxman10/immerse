@@ -139,13 +139,14 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
   }
 
   const NUMERICAL_SLIDER_OPTIONS = {
-    transformForSlider: (value) => Number(value),
-    transformFromSlider: (value) => String(value)
+    transformForSlider: (value: any) => Number(value),
+    transformFromSlider: (value: any) => String(value)
   }
 
   const DATE_SLIDER_OPTIONS = {
-    transformForSlider: (utcTime) => moment.utc(utcTime).valueOf(),
-    transformFromSlider: (dateTimeValue) => moment.utc(dateTimeValue).format()
+    transformForSlider: (utcTime: any) => moment.utc(utcTime).valueOf(),
+    transformFromSlider: (dateTimeValue: any) =>
+      moment.utc(dateTimeValue).format()
   }
 
   const showAutosuggest = (value?: string | false) => {
@@ -168,10 +169,10 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
   // Each operator has a different list of "args" that determines how many text
   // fields we need to render, and for which values keys ("start", "end", "value").
   // See filter-component-options
-  const renderTextFieldForArg = (filterOperatorArg) => (
+  const renderTextFieldForArg = (filterOperatorArg: any) => (
     <TextField
       className="simple-filter__input"
-      value={OPERATOR_ARG_TO_INPUT_VALUE[filterOperatorArg] || ""}
+      value={(OPERATOR_ARG_TO_INPUT_VALUE as any)[filterOperatorArg] || ""}
       data-testid={`simple-filter-input-field-${column}`}
       onBlur={() => {
         submitFilter()
@@ -181,12 +182,12 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
           clearAutosuggestResults(dataSource, column)
         }
       }}
-      onKeyUp={(e) => {
+      onKeyUp={(e: any) => {
         if (e.key === "Enter") {
           e.currentTarget.blur()
         }
       }}
-      onClick={(e) => {
+      onClick={(e: any) => {
         e.currentTarget.select()
         showAutosuggest()
       }}
@@ -237,7 +238,7 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
     if (displayParameterValue) {
       inputValue = process(inputValue, {
         useDisplayName: true,
-        onProcessComplete: ({ parametersInUse }) => {
+        onProcessComplete: ({ parametersInUse }: any) => {
           inputValueUsesParameter = Boolean(parametersInUse.size)
         }
       })
@@ -300,7 +301,7 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
     )
   }
 
-  const renderSlider = ({ transformForSlider, transformFromSlider }) => {
+  const renderSlider = ({ transformForSlider, transformFromSlider }: any) => {
     let trackDisplayValue: "normal" | "inverted" | false = "normal"
     if (
       filterOperatorInfo.name === GREATER_THAN_OPERATOR.name ||
@@ -333,8 +334,11 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
     )
   }
 
-  const renderRangeSlider = ({ transformForSlider, transformFromSlider }) => {
-    const handleRangeChange = (e, values) => {
+  const renderRangeSlider = ({
+    transformForSlider,
+    transformFromSlider
+  }: any) => {
+    const handleRangeChange = (e: any, values: any) => {
       const newStartValue = transformFromSlider(values[0])
       const newEndValue = transformFromSlider(values[1])
 
@@ -602,7 +606,10 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
   )
 }
 
-const mapStateToProps = ({ columnValues }, { dataSource, column }) => {
+const mapStateToProps = (
+  { columnValues }: any,
+  { dataSource, column }: any
+) => {
   const columnData =
     (columnValues[dataSource] && columnValues[dataSource][column]) || {}
 
@@ -612,8 +619,8 @@ const mapStateToProps = ({ columnValues }, { dataSource, column }) => {
   }
 }
 
-const mapDispatchToProps = (dispatch) => ({
-  getMinMax: (dataSource, column) => {
+const mapDispatchToProps = (dispatch: any) => ({
+  getMinMax: (dataSource: any, column: any) => {
     dispatch(getColumnMinMax(dataSource, column))
   }
 })

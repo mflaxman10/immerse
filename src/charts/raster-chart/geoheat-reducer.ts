@@ -46,7 +46,7 @@ function setMarkTypeReducer(
   return {
     ...state,
     [action.chartId]: {
-      ...state[action.chartId],
+      ...(state as any)[action.chartId],
       mark: action.mark
     }
   }
@@ -65,10 +65,10 @@ function updateGeoHeatColorRangeReducer(
   return {
     ...state,
     [action.chartId]: {
-      ...state[action.chartId],
+      ...(state as any)[action.chartId],
       color: colorUpdate,
       savedColors: {
-        ...state[action.chartId].savedColors,
+        ...(state as any)[action.chartId].savedColors,
         [color.type]: colorUpdate
       }
     }
@@ -82,15 +82,15 @@ function setPixelSizeReducer(
   return {
     ...state,
     [action.chartId]: {
-      ...state[action.chartId],
+      ...(state as any)[action.chartId],
       pixelSize: action.size
     }
   }
 }
 
 export const setRasterLayerIdReducer = (
-  state,
-  { chartId, layerIndex, rasterLayerId }
+  state: any,
+  { chartId, layerIndex, rasterLayerId }: any
 ) => {
   const chart = state[chartId]
   const layers = [...(chart.layers || [])]
@@ -112,10 +112,10 @@ export const setRasterLayerIdReducer = (
  * @param chart - The chart to copy properties FROM
  * @returns - Returns the updated layer with properties copied from parent chart
  */
-function copyChartSettings(layer, chart) {
+function copyChartSettings(layer: any, chart: any) {
   // Using different name for BE Choropleth sampling cap value since we introduced sampling later and
   // needed to apply the new defaultCap to existing Choropleth charts
-  if (layer.type === CHART_TYPES.BACKEND_CHOROPLETH) {
+  if (layer.type === (CHART_TYPES as any).BACKEND_CHOROPLETH) {
     layer.polyCap = chart.polyCap
   }
 
@@ -124,7 +124,7 @@ function copyChartSettings(layer, chart) {
     layer.postFilters = chart.postFilters
   }
 
-  if (layer.type === CHART_TYPES.CONTOUR) {
+  if (layer.type === (CHART_TYPES as any).CONTOUR) {
     const copyProps = Object.values(CONTOUR_SETTINGS_KEYS)
     copyProps.forEach((p) => {
       layer[p] = cloneDeep(chart[p])
@@ -134,7 +134,7 @@ function copyChartSettings(layer, chart) {
   return layer
 }
 
-function saveCurrentRasterLayerReducer(state, { chartId, layerId }) {
+function saveCurrentRasterLayerReducer(state: any, { chartId, layerId }: any) {
   const chart = state[chartId]
   const layers = state[chartId].layers || []
   const hoverSelectedColumns = chart.hoverSelectedColumns || []
@@ -147,8 +147,8 @@ function saveCurrentRasterLayerReducer(state, { chartId, layerId }) {
 
   const baseLayer = {
     ...layers[layerId],
-    measures: [...chart.measures.map((m) => ({ ...m }))],
-    dimensions: [...chart.dimensions.map((d) => ({ ...d }))],
+    measures: [...chart.measures.map((m: any) => ({ ...m }))],
+    dimensions: [...chart.dimensions.map((d: any) => ({ ...d }))],
     color: {
       ...chart.color,
       val: [...(chart.color?.val ?? [])]
@@ -191,7 +191,7 @@ function saveCurrentRasterLayerReducer(state, { chartId, layerId }) {
   }
 }
 
-function setRasterLayerReducer(state, { chartId, layerId }) {
+function setRasterLayerReducer(state: any, { chartId, layerId }: any) {
   const chart = state[chartId]
   return {
     ...state,
@@ -209,9 +209,9 @@ const toggleRasterLayerReducer = produce((state, { chartId, layerId }) => {
 })
 
 function addRasterLayerReducer(
-  state,
-  { chartId, chartType },
-  rasterLayerIdOnlyForUnitTest
+  state: any,
+  { chartId, chartType }: any,
+  rasterLayerIdOnlyForUnitTest: any
 ) {
   const chart = state[chartId]
   const layers = state[chartId].layers
@@ -257,7 +257,7 @@ function addRasterLayerReducer(
       borderWidth: DEFAULT_POLY_BORDER_WIDTH,
       borderColor: DEFAULT_POLY_BORDER_COLOR,
       hasBorderColorFromFill: false,
-      postFilters: CHARTS[newChartType].postFilters,
+      postFilters: (CHARTS as any)[newChartType].postFilters,
       popupEnabled: true,
       rasterShowOther: true,
       active: true,
@@ -267,7 +267,7 @@ function addRasterLayerReducer(
   })
 }
 
-function deleteRasterLayerReducer(state, { chartId, deleteLayerId }) {
+function deleteRasterLayerReducer(state: any, { chartId, deleteLayerId }: any) {
   const chart = state[chartId]
 
   const { dataSource, type, measures, dimensions } = chart.layers[deleteLayerId]
@@ -309,7 +309,7 @@ function deleteRasterLayerReducer(state, { chartId, deleteLayerId }) {
   }
 }
 
-function clearFilters(state, { chartId }) {
+function clearFilters(state: any, { chartId }: any) {
   return {
     ...state,
     [chartId]: {
@@ -319,9 +319,9 @@ function clearFilters(state, { chartId }) {
   }
 }
 
-function setLayerOpacity(state, { chartId, layerId, opacity }) {
+function setLayerOpacity(state: any, { chartId, layerId, opacity }: any) {
   const chart = state[chartId]
-  const layers = chart.layers.map((layer, id) => {
+  const layers = chart.layers.map((layer: any, id: any) => {
     if (id === layerId) {
       return {
         ...layer,
@@ -343,9 +343,9 @@ function setLayerOpacity(state, { chartId, layerId, opacity }) {
 /*
   Batch update for chart layers' active flag
  */
-function setLayersVisibilityReducer(state, { chartId, param }) {
+function setLayersVisibilityReducer(state: any, { chartId, param }: any) {
   const chart = state[chartId]
-  const layers = chart.layers.map((layer, id) => {
+  const layers = chart.layers.map((layer: any, id: any) => {
     // We can control layer visibility by min/max zoom threshold slider besides the layer toggle on/off checkbox
     if (id in param) {
       const activeZoomLevel = param[id]
@@ -367,11 +367,11 @@ function setLayersVisibilityReducer(state, { chartId, param }) {
 }
 
 function setLayerZoomThresholdReducer(
-  state,
-  { chartId, layerId, zoomMinThreshold, zoomMaxThreshold }
+  state: any,
+  { chartId, layerId, zoomMinThreshold, zoomMaxThreshold }: any
 ) {
   const chart = state[chartId]
-  const layers = chart.layers.map((layer, id) => {
+  const layers = chart.layers.map((layer: any, id: any) => {
     if (id === layerId) {
       return {
         ...layer,
@@ -391,7 +391,10 @@ function setLayerZoomThresholdReducer(
   }
 }
 
-function saveLegendOpenStateReducer(state, { chartId, layerIndex, open }) {
+function saveLegendOpenStateReducer(
+  state: any,
+  { chartId, layerIndex, open }: any
+) {
   const chart = state[chartId]
   const layers = chart.layers
 
@@ -401,7 +404,7 @@ function saveLegendOpenStateReducer(state, { chartId, layerIndex, open }) {
       [chartId]: {
         ...chart,
         layers: (adjust as any)(
-          (l) => ({ ...l, legendOpen: open }),
+          (l: any) => ({ ...l, legendOpen: open }),
           layerIndex,
           layers
         )
@@ -418,7 +421,7 @@ function saveLegendOpenStateReducer(state, { chartId, layerIndex, open }) {
   }
 }
 
-function combineRasterLayersReducer(state, { chartId }) {
+function combineRasterLayersReducer(state: any, { chartId }: any) {
   const chart = state[chartId]
   let layers = chart.layers
   if (!chart.isNotDc) {
@@ -435,7 +438,7 @@ function combineRasterLayersReducer(state, { chartId }) {
   }
 }
 
-function swapRasterLayersReducer(state, { chartId, source, target }) {
+function swapRasterLayersReducer(state: any, { chartId, source, target }: any) {
   const chart = state[chartId]
   const layers = chart.layers
   const sourceVal = layers[source]
@@ -454,16 +457,16 @@ function swapRasterLayersReducer(state, { chartId, source, target }) {
 }
 
 // backward compatibility to support postFilter on existing Pointmap and Scatter chart
-function applyPostFilterOnExistingChart(state, { chartId }) {
+function applyPostFilterOnExistingChart(state: any, { chartId }: any) {
   const chart = state[chartId]
   const layers = chart.layers
 
   if (layers && layers.length > 1) {
-    const updatedLayers = layers.map((l) => {
+    const updatedLayers = layers.map((l: any) => {
       if (l.type === "pointmap" && !l.postFilters) {
         return {
           ...l,
-          postFilters: CHARTS[l.type].postFilters
+          postFilters: (CHARTS as any)[l.type].postFilters
         }
       } else {
         return l
@@ -481,7 +484,7 @@ function applyPostFilterOnExistingChart(state, { chartId }) {
       ...state,
       [chartId]: {
         ...state[chartId],
-        postFilters: CHARTS[chart.type].postFilters
+        postFilters: (CHARTS as any)[chart.type].postFilters
       }
     }
   } else {
@@ -490,12 +493,12 @@ function applyPostFilterOnExistingChart(state, { chartId }) {
 }
 
 // backward compatibility to support popup on existing raster charts
-function applyPopupPropsOnExistingCharts(state, { chartId }) {
+function applyPopupPropsOnExistingCharts(state: any, { chartId }: any) {
   const chart = state[chartId]
-  function getPopupColumns(layer) {
+  function getPopupColumns(layer: any) {
     const { measures, dimensions = [], dcFlag, isNotDc } = layer
     let popupColumns = []
-    const dims = dimensions.filter(isSelectorUsable).map((d) => {
+    const dims = dimensions.filter(isSelectorUsable).map((d: any) => {
       return {
         ...d,
         format: getDefaultFormat(d.type)
@@ -505,19 +508,20 @@ function applyPopupPropsOnExistingCharts(state, { chartId }) {
     if (dims.length) {
       const mes = measures
         .filter(
-          (m) => isSelectorUsable(m) && m.label !== "geom" && !isGeo(m.type)
+          (m: any) =>
+            isSelectorUsable(m) && m.label !== "geom" && !isGeo(m.type)
         )
-        .reduce((a, c) => {
+        .reduce((a: any, c: any) => {
           // If chart has measures with the same value and the same agg, we choose only one
           const exist = a.find(
-            (m) => m.value === c.value && m.aggType === c.aggType
+            (m: any) => m.value === c.value && m.aggType === c.aggType
           )
           if (!exist) {
             return a.concat([c])
           }
           return a
         }, [])
-        .map((m) => {
+        .map((m: any) => {
           return {
             ...m,
             format: getDefaultFormat(m.type)
@@ -530,8 +534,8 @@ function applyPopupPropsOnExistingCharts(state, { chartId }) {
 
     const dcChart = Services.get("dc").getChart(dcFlag)
     const popupColumnFormats = popupColumns
-      .filter((col) => col.format)
-      .map((col) => ({ key: col.label, format: col.format }))
+      .filter((col: any) => col.format)
+      .map((col: any) => ({ key: col.label, format: col.format }))
 
     // Applying the new popup columns format to heavyai-charting formatter
     if (!isNotDc && dcChart) {
@@ -544,7 +548,7 @@ function applyPopupPropsOnExistingCharts(state, { chartId }) {
 
   const layers = chart.layers
   if (layers && layers.length > 1) {
-    const updatedLayers = layers.map((l) => {
+    const updatedLayers = layers.map((l: any) => {
       if (!l.hoverSelectedColumns || l.popupEnabled === undefined) {
         return {
           ...l,
@@ -577,7 +581,10 @@ function applyPopupPropsOnExistingCharts(state, { chartId }) {
 }
 
 // backward compatibility to support orientation measure on existing Pointmap and BE Scatter chart
-function applyOrientationMeasureOnExistingPointmap(state, { chartId }) {
+function applyOrientationMeasureOnExistingPointmap(
+  state: any,
+  { chartId }: any
+) {
   const chart = state[chartId]
   const layers = chart.layers
   const initialOrientationMeasure = {
@@ -588,7 +595,7 @@ function applyOrientationMeasureOnExistingPointmap(state, { chartId }) {
   }
 
   if (layers && layers.length > 1) {
-    const updatedLayers = layers.map((l) => {
+    const updatedLayers = layers.map((l: any) => {
       const { measures: layerMeasures = [] } = l
       const updatedMeasures = [...layerMeasures]
       updatedMeasures.push(initialOrientationMeasure)
@@ -625,12 +632,12 @@ function applyOrientationMeasureOnExistingPointmap(state, { chartId }) {
 }
 
 // backward compatibility to support layer visibility on existing raster charts
-function applyLayerVisibilityOnExistingChart(state, { chartId }) {
+function applyLayerVisibilityOnExistingChart(state: any, { chartId }: any) {
   const chart = state[chartId]
   const layers = chart.layers
 
   if (layers && layers.length > 1) {
-    const updatedLayers = layers.map((l) => {
+    const updatedLayers = layers.map((l: any) => {
       if (!l.hasOwnProperty("active")) {
         return {
           ...l,
@@ -661,12 +668,12 @@ function applyLayerVisibilityOnExistingChart(state, { chartId }) {
 }
 
 // backward compatibility to add rasterShowOther property on existing raster charts
-function applyRasterShowOtherOnExistingChart(state, { chartId }) {
+function applyRasterShowOtherOnExistingChart(state: any, { chartId }: any) {
   const chart = state[chartId]
   const layers = chart.layers
 
   if (layers && layers.length > 1) {
-    const updatedLayers = layers.map((l) => {
+    const updatedLayers = layers.map((l: any) => {
       if (!l.hasOwnProperty("rasterShowOther")) {
         return {
           ...l,

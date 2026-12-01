@@ -6,7 +6,10 @@ import { CLEAR_BY_NAME } from "../constants/filter-action-types"
 import { isRangeChartFilterName } from "../utils/filter"
 
 export default {
-  [binSettingsConstants.SET_CHART_BIN](state, { chartId, binSettings }) {
+  [binSettingsConstants.SET_CHART_BIN](
+    state: any,
+    { chartId, binSettings }: any
+  ) {
     return {
       ...state,
       [chartId]: {
@@ -16,7 +19,7 @@ export default {
     }
   },
 
-  [binSettingsConstants.CLEAR_CHART_BIN](state, { chartId }) {
+  [binSettingsConstants.CLEAR_CHART_BIN](state: any, { chartId }: any) {
     return {
       ...state,
       [chartId]: {
@@ -27,8 +30,8 @@ export default {
   },
 
   [binSettingsConstants.SET_BINNING_NUMBER_OF_BINS](
-    state,
-    { chartId, numOfBins }
+    state: any,
+    { chartId, numOfBins }: any
   ) {
     const binSettings = state[chartId].binSettings
 
@@ -48,7 +51,10 @@ export default {
     }
   },
 
-  [binSettingsConstants.SET_BINNING_TIME_UNIT](state, { chartId, timeUnit }) {
+  [binSettingsConstants.SET_BINNING_TIME_UNIT](
+    state: any,
+    { chartId, timeUnit }: any
+  ) {
     return {
       ...state,
       [chartId]: {
@@ -61,7 +67,10 @@ export default {
     }
   },
 
-  [binSettingsConstants.SET_EXTRACT_TIME_UNIT](state, { chartId, timeUnit }) {
+  [binSettingsConstants.SET_EXTRACT_TIME_UNIT](
+    state: any,
+    { chartId, timeUnit }: any
+  ) {
     return {
       ...state,
       [chartId]: {
@@ -74,7 +83,10 @@ export default {
     }
   },
 
-  [binSettingsConstants.SET_BINNING_MANUAL_MIN](state, { chartId, min }) {
+  [binSettingsConstants.SET_BINNING_MANUAL_MIN](
+    state: any,
+    { chartId, min }: any
+  ) {
     return {
       ...state,
       [chartId]: {
@@ -87,7 +99,10 @@ export default {
     }
   },
 
-  [binSettingsConstants.SET_BINNING_MANUAL_MAX](state, { chartId, max }) {
+  [binSettingsConstants.SET_BINNING_MANUAL_MAX](
+    state: any,
+    { chartId, max }: any
+  ) {
     return {
       ...state,
       [chartId]: {
@@ -101,8 +116,8 @@ export default {
   },
 
   [binSettingsConstants.SET_BINNING_MANUAL_MIN_MAX](
-    state,
-    { chartId, minmax }
+    state: any,
+    { chartId, minmax }: any
   ) {
     return {
       ...state,
@@ -117,7 +132,10 @@ export default {
     }
   },
 
-  [binSettingsConstants.CLEAR_BINNING_MANUAL_MIN](state, { chartId }) {
+  [binSettingsConstants.CLEAR_BINNING_MANUAL_MIN](
+    state: any,
+    { chartId }: any
+  ) {
     return {
       ...state,
       [chartId]: {
@@ -130,7 +148,10 @@ export default {
     }
   },
 
-  [binSettingsConstants.CLEAR_BINNING_MANUAL_MAX](state, { chartId }) {
+  [binSettingsConstants.CLEAR_BINNING_MANUAL_MAX](
+    state: any,
+    { chartId }: any
+  ) {
     return {
       ...state,
       [chartId]: {
@@ -144,8 +165,8 @@ export default {
   },
 
   [binSettingsConstants.SET_BASE_DIMENSION_FORMAT](
-    state,
-    { chartId, baseDimensionFormat }
+    state: any,
+    { chartId, baseDimensionFormat }: any
   ) {
     // If we explicitly turned binning off, binSettings will be null. In this
     // state, we can still set the format, though. When we do that, we'll set
@@ -164,7 +185,7 @@ export default {
   },
 
   // Clear manual min/max if clearing a range chart filter by name
-  [CLEAR_BY_NAME](state, { name, chartId }) {
+  [CLEAR_BY_NAME](state: any, { name, chartId }: any) {
     if (!chartId) {
       return state
     }

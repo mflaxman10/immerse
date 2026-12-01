@@ -2,10 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React, { FC, useMemo, useState } from "react"
-import {
-  TUserDefinedTableFunction,
-  TExtArgumentType
-} from "@heavyai/connector/dist/browser-connector"
+import { TExtArgumentType } from "@heavyai/connector/dist/browser-connector"
 import { SimpleListItem } from "@rmwc/list"
 import TableFunctionArgumentField from "./table-function-argument-field"
 import { PrimaryButton } from "../../widgets/button/Button"
@@ -13,7 +10,7 @@ import groupBy from "lodash/groupBy"
 
 export type TableFunctionDetailsItemProps = {
   functionName: string
-  functionSignatures: TUserDefinedTableFunction[]
+  functionSignatures: any[]
   onSelectFunction: (func: string) => void
   sourceSelectOptions: { options: { label: string; value: string }[] }[]
   goBack: () => void
@@ -89,9 +86,7 @@ const TableFunctionDetailsItem: FC<TableFunctionDetailsItemProps> = ({
   const isAddDisabled = functionInputs.some(({ name }) => !formFields[name])
 
   const selectFunction = () => {
-    const functionSignature = variants[
-      selectedVariantIdx
-    ][0] as TUserDefinedTableFunction
+    const functionSignature = variants[selectedVariantIdx][0] as any
     const outputs = functionSignature.annotations
       .slice(functionInputs.length, functionSignature.annotations.length - 1)
       .map(({ name }: { name: string }) => name)

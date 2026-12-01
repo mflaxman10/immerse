@@ -24,7 +24,7 @@ import {
 } from "../../constants/magic-variables"
 import { CHART_TYPES } from "constants/chart-types"
 
-function isValidPostFilter(postFilter) {
+function isValidPostFilter(postFilter: any) {
   const { operator, min, max, aggType, value, custom } = postFilter
 
   if (value && (aggType || custom)) {
@@ -60,11 +60,11 @@ function isValidPostFilter(postFilter) {
   }
 }
 
-function getLineDataBlock(layerSpec) {
-  const geocol = layerSpec.measures.find((d) => d.name === "geo")
+function getLineDataBlock(layerSpec: any) {
+  const geocol = layerSpec.measures.find((d: any) => d.name === "geo")
 
   if (doJoin(layerSpec)) {
-    const customDim = layerSpec.dimensions.find((d) => d.custom === true)
+    const customDim = layerSpec.dimensions.find((d: any) => d.custom === true)
     const factTable = customDim
       ? layerSpec.dataSource
       : path(["dimensions", "0", "table"], layerSpec)
@@ -89,7 +89,7 @@ function getLineDataBlock(layerSpec) {
   }
 }
 
-function getPolyDataBlock(layerSpec) {
+function getPolyDataBlock(layerSpec: any) {
   const geoCol = layerSpec.measures[0]
 
   if (doJoin(layerSpec)) {
@@ -119,15 +119,15 @@ function currentLayer(dcFlag: string, layerId: string) {
 }
 
 export function getTransforms(
-  layerSpec,
-  filter,
-  globalFilter,
-  transform,
-  encoding,
-  filteredSize,
-  dcFlag,
-  layerId,
-  mapZoomCenter
+  layerSpec: any,
+  filter: any,
+  globalFilter: any,
+  transform: any,
+  encoding: any,
+  filteredSize: any,
+  dcFlag: any,
+  layerId: any,
+  mapZoomCenter: any
 ) {
   const { dataSource, postFilters, type, filters } = layerSpec
 
@@ -137,7 +137,12 @@ export function getTransforms(
     ...(postFilters && isValidPostFilter(postFilters[0]) ? { postFilters } : {})
   }
 
-  if ([CHART_TYPES.BACKEND_CHOROPLETH, CHART_TYPES.CONTOUR].includes(type)) {
+  if (
+    [
+      (CHART_TYPES as any).BACKEND_CHOROPLETH,
+      (CHART_TYPES as any).CONTOUR
+    ].includes(type)
+  ) {
     state = { ...state, ...{ data: getPolyDataBlock(layerSpec) } }
 
     // the same way we include bbox for BE Choropleth in heavyai-charting.
@@ -164,16 +169,16 @@ export function getTransforms(
     })
   } else if (
     [
-      CHART_TYPES.POINTMAP,
-      CHART_TYPES.BACKEND_SCATTER,
-      CHART_TYPES.LINEMAP
+      (CHART_TYPES as any).POINTMAP,
+      (CHART_TYPES as any).BACKEND_SCATTER,
+      (CHART_TYPES as any).LINEMAP
     ].includes(type)
   ) {
-    if (type === CHART_TYPES.LINEMAP) {
+    if (type === (CHART_TYPES as any).LINEMAP) {
       state = { ...state, ...{ data: getLineDataBlock(layerSpec) } }
     }
     // All the other raster charts are geospatial in nature
-    const isGeo = type !== CHART_TYPES.BACKEND_SCATTER
+    const isGeo = type !== (CHART_TYPES as any).BACKEND_SCATTER
 
     return currentLayer(dcFlag, layerId).getTransforms(
       dataSource,
@@ -194,7 +199,7 @@ export function getTransforms(
  * @param chart Redux chartspec
  * @param layerIndex Index for the layer in redux store
  */
-function getVisibleLayerIndex(chart, layerIndex: number) {
+function getVisibleLayerIndex(chart: any, layerIndex: number) {
   if (chart.layers && isLayerHidden(chart.layers[layerIndex])) {
     return -1
   }
@@ -203,7 +208,8 @@ function getVisibleLayerIndex(chart, layerIndex: number) {
     const numLayersHiddenBeforeLayer = chart.layers
       .slice(0, layerIndex)
       .reduce(
-        (sum: number, currLayer) => (isLayerHidden(currLayer) ? sum + 1 : sum),
+        (sum: number, currLayer: any) =>
+          isLayerHidden(currLayer) ? sum + 1 : sum,
         0
       )
     return layerIndex - numLayersHiddenBeforeLayer
@@ -211,7 +217,12 @@ function getVisibleLayerIndex(chart, layerIndex: number) {
   return 0
 }
 
-export function buildRasterExportSql(chartId, chart, layerIndex, maxLimit) {
+export function buildRasterExportSql(
+  chartId: any,
+  chart: any,
+  layerIndex: any,
+  maxLimit: any
+) {
   const visibleLayerIndex = getVisibleLayerIndex(chart, layerIndex)
 
   if (visibleLayerIndex < 0) {
@@ -224,11 +235,12 @@ export function buildRasterExportSql(chartId, chart, layerIndex, maxLimit) {
   const cfManager = Services.get("crossfilter")
   const cf = cfManager.getCrossfilter(layer.dataSource, chartId)
 
-  const geoMeasure = layer.measures.find((d) => d.name === "geo")
+  const geoMeasure = layer.measures.find((d: any) => d.name === "geo")
 
-  const cfCol = [CHART_TYPES.POINTMAP, CHART_TYPES.BACKEND_SCATTER].includes(
-    layer.type
-  )
+  const cfCol = [
+    (CHART_TYPES as any).POINTMAP,
+    (CHART_TYPES as any).BACKEND_SCATTER
+  ].includes(layer.type)
     ? pointValue(layer.measures, 1)
     : doJoin(layer)
     ? layer.dimensions[0].value
@@ -243,10 +255,13 @@ export function buildRasterExportSql(chartId, chart, layerIndex, maxLimit) {
 
   const filteredSize = lastFilteredSize(cfDim.crossfilter.getId())
 
-  const groupby = layer.dimensions.filter(isSelectorUsable).map((d) => d.value)
+  const groupby = layer.dimensions
+    .filter(isSelectorUsable)
+    .map((d: any) => d.value)
 
   let limit =
-    layer.type === "backendChoropleth" || layer.type === CHART_TYPES.CONTOUR
+    layer.type === "backendChoropleth" ||
+    layer.type === (CHART_TYPES as any).CONTOUR
       ? layer.polyCap
       : layer.cap
   if (maxLimit) {
@@ -262,7 +277,10 @@ export function buildRasterExportSql(chartId, chart, layerIndex, maxLimit) {
 
   let sizeRangeDefaults = null
   if (
-    [CHART_TYPES.POINTMAP, CHART_TYPES.BACKEND_SCATTER].includes(layer.type)
+    [
+      (CHART_TYPES as any).POINTMAP,
+      (CHART_TYPES as any).BACKEND_SCATTER
+    ].includes(layer.type)
   ) {
     sizeRangeDefaults = SIZE_RANGE_DEFAULTS
   } else if (layer.type === "linemap") {
@@ -272,13 +290,13 @@ export function buildRasterExportSql(chartId, chart, layerIndex, maxLimit) {
   let size = null
   if (
     [
-      CHART_TYPES.POINTMAP,
-      CHART_TYPES.BACKEND_SCATTER,
-      CHART_TYPES.LINEMAP
+      (CHART_TYPES as any).POINTMAP,
+      (CHART_TYPES as any).BACKEND_SCATTER,
+      (CHART_TYPES as any).LINEMAP
     ].includes(layer.type)
   ) {
     size = getPointOrLineSize(
-      layer.measures.find((m) => m.name === "size"),
+      layer.measures.find((m: any) => m.name === "size"),
       layer.sizeRange,
       layer.autoSize,
       layer.sizeDomain || chart.sizeDomain,
@@ -289,7 +307,7 @@ export function buildRasterExportSql(chartId, chart, layerIndex, maxLimit) {
 
   const color = getColorBlock(
     layer.color,
-    layer.measures.find((m) => m.name === "color"),
+    layer.measures.find((m: any) => m.name === "color"),
     layer.densityAccumulatorEnabled,
     layer.opacity || chart.opacity,
     layer.legendOpen || chart.legendOpen,
@@ -302,8 +320,8 @@ export function buildRasterExportSql(chartId, chart, layerIndex, maxLimit) {
   )
 
   const hasXYEncoding = [
-    CHART_TYPES.POINTMAP,
-    CHART_TYPES.BACKEND_SCATTER
+    (CHART_TYPES as any).POINTMAP,
+    (CHART_TYPES as any).BACKEND_SCATTER
   ].includes(layer.type)
   const encoding = {
     ...(hasXYEncoding

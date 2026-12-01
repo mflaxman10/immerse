@@ -51,7 +51,7 @@ const ParameterSelectorInputField = ({
     ...restInputProps
   } = inputProps
 
-  const detectParameterSyntax = (e) => {
+  const detectParameterSyntax = (e: any) => {
     const cursorPosition = e.target.selectionStart
 
     const openParameterMatch = e.target.value
@@ -61,12 +61,12 @@ const ParameterSelectorInputField = ({
     setLastOpenParamMatch(openParameterMatch)
   }
 
-  const onChange = (e) => {
+  const onChange = (e: any) => {
     detectParameterSyntax(e)
     onChangeProp(e)
   }
 
-  const onKeyDown = (e) => {
+  const onKeyDown = (e: any) => {
     if (parameterSelectorOpen) {
       if (e.key === "Escape") {
         setParameterSelectorOpen(false)

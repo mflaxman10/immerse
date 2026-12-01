@@ -21,7 +21,9 @@ export const clearPaletteMapping = ({
   isMeasure: boolean
 }) => {
   if (
-    [CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(chart.type) &&
+    [(CHART_TYPES as any).VEGA_COMBO, (CHART_TYPES as any).BOX_PLOT].includes(
+      chart.type
+    ) &&
     layerId
   ) {
     const layer = chart.dataSelections.find((ds) => ds.layerId === layerId)
@@ -42,9 +44,9 @@ export const clearPaletteMapping = ({
     // if layerId is 0, it will be treated as a falsey value and block will
     // be bypassed, so explicitly check for a defined layerId
     if (chart.layers && (layerId !== undefined ? true : chart.currentLayer)) {
-      const currentLayer = chart.layers[layerId ?? chart.currentLayer]
+      const currentLayer = (chart.layers as any)[layerId ?? chart.currentLayer]
       currentLayer.color = categoricalColorFromMeasure(
-        currentLayer.measures.find((m) => m.name === "color")
+        currentLayer.measures.find((m: any) => m.name === "color")
       )
       currentLayer.color.paletteMappingId = null
     }

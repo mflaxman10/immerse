@@ -15,7 +15,7 @@ interface Props {
   onDimensionFormat: (value: string, index: number) => void
 }
 
-const defaultArray = []
+const defaultArray: any = []
 const ChartFormatting = ({
   dimensions = defaultArray,
   measures = defaultArray,

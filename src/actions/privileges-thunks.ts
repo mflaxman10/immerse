@@ -54,11 +54,11 @@ const TABLE_PRIVS_NAME_MAP = {
   7: "alter"
 }
 
-export const createPrivsMapFromBoolArray = (boolArray) =>
+export const createPrivsMapFromBoolArray = (boolArray: any) =>
   boolArray.reduce(
-    (privSet, val, index) => ({
+    (privSet: any, val: any, index: any) => ({
       ...privSet,
-      [TABLE_PRIVS_NAME_MAP[index]]: val
+      [(TABLE_PRIVS_NAME_MAP as any)[index]]: val
     }),
     {}
   )
@@ -74,7 +74,7 @@ type TablePrivileges = {
   alter: boolean
 }
 
-const modifyDataSourcePrivileges = (tablePrivileges) =>
+const modifyDataSourcePrivileges = (tablePrivileges: any) =>
   createPrivsMapFromBoolArray(collapsePrivileges(tablePrivileges))
 
 export const getDataSourcePrivileges = async (
@@ -86,7 +86,7 @@ export const getDataSourcePrivileges = async (
     : privsResp.text().then((error) => Promise.reject(error))
 }
 
-function setUserPrivileges(privileges) {
+function setUserPrivileges(privileges: any) {
   return {
     type: SET_USER_PRIVILEGES,
     payload: privileges,
@@ -94,7 +94,7 @@ function setUserPrivileges(privileges) {
   }
 }
 
-export const getUserPrivileges = (dbName: string) => async (dispatch) => {
+export const getUserPrivileges = (dbName: string) => async (dispatch: any) => {
   const getPrivilegesResp = await getPrivileges(dbName)
   const {
     dashboard: dashboardDbObjects,
@@ -106,7 +106,9 @@ export const getUserPrivileges = (dbName: string) => async (dispatch) => {
   dispatch(setUserPrivileges({ createDashboard, createTable, viewSqlEditor }))
 }
 
-export const handleGetDashboardPrivileges = (id) => async (dispatch) => {
+export const handleGetDashboardPrivileges = (id: any) => async (
+  dispatch: any
+) => {
   const connector = Services.get("DbCon")
 
   const dashboardPrivs = await connector.getDbObjectPrivsAsync(

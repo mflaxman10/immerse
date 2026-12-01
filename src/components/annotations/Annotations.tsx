@@ -593,13 +593,13 @@ const Annotations: FC<Props> = ({
         // set the dragging flag
         setDragging(true)
       },
-      dragEvent: (_, val) => {
+      dragEvent: (_: any, val: any) => {
         if (val) {
           positionAnnotation(val.id, val.xOffset, val.yOffset)
         }
         setDragging(false)
       },
-      editAnnotation: (_, val) => {
+      editAnnotation: (_: any, val: any) => {
         if (val && val.bounds) {
           setEditLabelStyle({
             fontWeight,

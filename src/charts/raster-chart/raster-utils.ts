@@ -61,9 +61,9 @@ export function toAggExpression(type: string, field: string) {
   }
 }
 
-export const selectChart = (id) => ({ charts }) => charts[id] || {}
+export const selectChart = (id: any) => ({ charts }: any) => charts[id] || {}
 
-export const colorDomainSetter = (domain) => (state) => ({
+export const colorDomainSetter = (domain: any) => (state: any) => ({
   ...state,
   encoding: {
     ...state.encoding,
@@ -78,91 +78,97 @@ export const colorDomainSetter = (domain) => (state) => ({
   }
 })
 
-export const getRasterLayersDiff = (layersA, layersB) =>
+export const getRasterLayersDiff = (layersA: any, layersB: any) =>
   layersB.filter(
-    (layerB) =>
-      !layersA.find((layerA) => layerB.rasterLayerId === layerA.rasterLayerId)
+    (layerB: any) =>
+      !layersA.find(
+        (layerA: any) => layerB.rasterLayerId === layerA.rasterLayerId
+      )
   )
 
-export const findRasterLayerIndexById = (layers, rasterLayerId) =>
-  layers.findIndex((layer) => layer.rasterLayerId === rasterLayerId)
+export const findRasterLayerIndexById = (layers: any, rasterLayerId: any) =>
+  layers.findIndex((layer: any) => layer.rasterLayerId === rasterLayerId)
 
-export function isLayerValid({ type, ...layer }) {
+export function isLayerValid({ type, ...layer }: any) {
   switch (type) {
     case "geoheat":
       return Boolean(
         layer.dimensions &&
-          layer.dimensions.every((d) => d.value && !d.isError) &&
+          layer.dimensions.every((d: any) => d.value && !d.isError) &&
           layer.measures &&
-          layer.measures.every((m) => m.value && !m.isError)
+          layer.measures.every((m: any) => m.value && !m.isError)
       )
     case "pointmap":
       return Boolean(
         layer.measures &&
-          layer.measures.slice(0, 2).every((m) => m.value && !m.isError)
+          layer.measures.slice(0, 2).every((m: any) => m.value && !m.isError)
       )
     case "linemap":
       return Boolean(
         layer.measures &&
-          layer.measures.slice(0, 1).every((m) => m.value && !m.isError)
+          layer.measures.slice(0, 1).every((m: any) => m.value && !m.isError)
       )
     case "backendChoropleth":
       return Boolean(
         layer.measures &&
-          layer.measures.slice(0, 1).every((m) => m.value && !m.isError)
+          layer.measures.slice(0, 1).every((m: any) => m.value && !m.isError)
       )
-    case CHART_TYPES.CONTOUR:
+    case (CHART_TYPES as any).CONTOUR:
       return Boolean(
-        layer.dimensions?.every((d) => d.value && !d.isError) &&
-          layer.measures?.every((m) => m.value && !m.isError)
+        layer.dimensions?.every((d: any) => d.value && !d.isError) &&
+          layer.measures?.every((m: any) => m.value && !m.isError)
       )
-    case CHART_TYPES.RASTERMAP:
+    case (CHART_TYPES as any).RASTERMAP:
       // x/y are required; the color slot is optional — an unbound slot
       // renders the raster's native encoding. Same optional-measure
       // shape as windbarb/cross-section.
       return Boolean(
         layer.measures &&
           layer.measures.length >= 2 &&
-          layer.measures.every((m) => (m.value || !m.isRequired) && !m.isError)
+          layer.measures.every(
+            (m: any) => (m.value || !m.isRequired) && !m.isError
+          )
       )
     case CHART_TYPE_WINDBARB:
       return Boolean(
-        layer.measures?.every((m) => (m.value || !m.isRequired) && !m.isError)
+        layer.measures?.every(
+          (m: any) => (m.value || !m.isRequired) && !m.isError
+        )
       )
-    case CHART_TYPES.CROSS_SECTION:
-    case CHART_TYPES.CROSS_SECTION_TERRAIN:
+    case (CHART_TYPES as any).CROSS_SECTION:
+    case (CHART_TYPES as any).CROSS_SECTION_TERRAIN:
       return layer.measures?.every(
-        (m) => (m.value || !m.isRequired) && !m.isError
+        (m: any) => (m.value || !m.isRequired) && !m.isError
       )
     case "deckgl":
     case "deckgl-pointmap":
       return Boolean(
         layer.measures &&
-          layer.measures.slice(0, 2).every((m) => m.value && !m.isError)
+          layer.measures.slice(0, 2).every((m: any) => m.value && !m.isError)
       )
     case "deckgl-linemap":
       return Boolean(
         layer.measures &&
-          layer.measures.slice(0, 1).every((m) => m.value && !m.isError)
+          layer.measures.slice(0, 1).every((m: any) => m.value && !m.isError)
       )
     case "deckgl-geoheat":
       return Boolean(
         layer.dimensions &&
-          layer.dimensions.every((d) => d.value && !d.isError) &&
+          layer.dimensions.every((d: any) => d.value && !d.isError) &&
           layer.measures &&
-          layer.measures.every((m) => m.value && !m.isError)
+          layer.measures.every((m: any) => m.value && !m.isError)
       )
     case "deckgl-choropleth":
       return Boolean(
         layer.measures &&
-          layer.measures.slice(0, 1).every((m) => m.value && !m.isError)
+          layer.measures.slice(0, 1).every((m: any) => m.value && !m.isError)
       )
     default:
       return false
   }
 }
 
-export function rasterLegendConfig(chartSpec, legendProp) {
+export function rasterLegendConfig(chartSpec: any, legendProp: any) {
   const currentLayer =
     chartSpec.currentLayer && chartSpec.currentLayer !== "master"
       ? chartSpec.currentLayer
@@ -172,27 +178,27 @@ export function rasterLegendConfig(chartSpec, legendProp) {
     : chartSpec[legendProp]
 }
 
-export function getRasterLegendProp(chartSpec, legendProp) {
+export function getRasterLegendProp(chartSpec: any, legendProp: any) {
   return chartSpec.currentLayer === "master"
     ? null
     : rasterLegendConfig(chartSpec, legendProp)
 }
 
-export function isRasterPointChart(chartType) {
+export function isRasterPointChart(chartType: any) {
   return ["pointmap", "backendScatter", CHART_TYPE_WINDBARB].includes(chartType)
 }
 
-export const isRasterChart = (type) =>
+export const isRasterChart = (type: any) =>
   [
     "geoheat",
     "pointmap",
     "backendScatter",
     "backendChoropleth",
     "linemap",
-    CHART_TYPES.CROSS_SECTION,
-    CHART_TYPES.CROSS_SECTION_TERRAIN,
-    CHART_TYPES.CONTOUR,
-    CHART_TYPES.RASTERMAP,
+    (CHART_TYPES as any).CROSS_SECTION,
+    (CHART_TYPES as any).CROSS_SECTION_TERRAIN,
+    (CHART_TYPES as any).CONTOUR,
+    (CHART_TYPES as any).RASTERMAP,
     CHART_TYPE_WINDBARB
   ].includes(type)
 
@@ -210,38 +216,38 @@ export const isMultiLayer = (type: string) => {
     "deckgl-linemap",
     "deckgl-geoheat",
     "deckgl-choropleth",
-    CHART_TYPES.CONTOUR,
-    CHART_TYPES.RASTERMAP,
+    (CHART_TYPES as any).CONTOUR,
+    (CHART_TYPES as any).RASTERMAP,
     CHART_TYPE_WINDBARB
   ].includes(type)
   return isMultiLayerType || isCrossSectionAndEnabled
 }
 
-export const isGeoChart = (type) =>
+export const isGeoChart = (type: any) =>
   [
     "geoheat",
     "pointmap",
     "backendChoropleth",
     "linemap",
-    CHART_TYPES.CONTOUR,
-    CHART_TYPES.RASTERMAP,
+    (CHART_TYPES as any).CONTOUR,
+    (CHART_TYPES as any).RASTERMAP,
     CHART_TYPE_WINDBARB
   ].includes(type)
 // this const could be removed once we refactor and combine geoheat only functionality
-export const isRasterChartButNotGeoheat = (type) =>
+export const isRasterChartButNotGeoheat = (type: any) =>
   [
     "pointmap",
     "backendScatter",
     "backendChoropleth",
     "linemap",
-    CHART_TYPES.CROSS_SECTION,
-    CHART_TYPES.CROSS_SECTION_TERRAIN,
-    CHART_TYPES.CONTOUR,
-    CHART_TYPES.RASTERMAP,
+    (CHART_TYPES as any).CROSS_SECTION,
+    (CHART_TYPES as any).CROSS_SECTION_TERRAIN,
+    (CHART_TYPES as any).CONTOUR,
+    (CHART_TYPES as any).RASTERMAP,
     CHART_TYPE_WINDBARB
   ].includes(type)
 
-export const isDeckGLButNotGeoheat = (type) =>
+export const isDeckGLButNotGeoheat = (type: any) =>
   type === "deckgl" ||
   type === "deckgl-pointmap" ||
   type === "deckgl-linemap" ||
@@ -252,21 +258,21 @@ export const isGeoTypeSupportedRasterChart = (type: string) =>
 
 // this list does NOT include backendChoropleth because that is handled
 // separately due to two versions of choropleth chart
-export const isBERendered = (type) =>
+export const isBERendered = (type: any) =>
   [
     "pointmap",
     "backendScatter",
     "geoheat",
     "linemap",
-    CHART_TYPES.CROSS_SECTION,
-    CHART_TYPES.CROSS_SECTION_TERRAIN,
-    CHART_TYPES.CONTOUR,
-    CHART_TYPES.RASTERMAP,
+    (CHART_TYPES as any).CROSS_SECTION,
+    (CHART_TYPES as any).CROSS_SECTION_TERRAIN,
+    (CHART_TYPES as any).CONTOUR,
+    (CHART_TYPES as any).RASTERMAP,
     CHART_TYPE_WINDBARB
   ].includes(type)
 
 // We accept POINT type column for Pointmap and Heatmap as lat/lon selectors
-export function pointValue(selectors, index) {
+export function pointValue(selectors: any, index: any) {
   const selector = selectors && selectors[index]
 
   return (
@@ -281,12 +287,12 @@ export function pointValue(selectors, index) {
 export const layerAdapterDimensionMap = {}
 // gets the mapping from key -> is internal crossfilter dimension
 export function setLayerAdapterDimensionMapping(
-  chartId,
-  dataSource,
-  dimensionVal,
-  dimension
+  chartId: any,
+  dataSource: any,
+  dimensionVal: any,
+  dimension: any
 ) {
-  layerAdapterDimensionMap[
+  ;(layerAdapterDimensionMap as any)[
     `${chartId}+${dataSource}+${dimensionVal}`
   ] = dimension
   return dimension
@@ -294,29 +300,34 @@ export function setLayerAdapterDimensionMapping(
 
 // given a key, returns its internal dimension
 export function getLayerAdapterDimensionMapping(
-  chartId,
-  dataSource,
-  dimensionVal
+  chartId: any,
+  dataSource: any,
+  dimensionVal: any
 ) {
-  return layerAdapterDimensionMap[`${chartId}+${dataSource}+${dimensionVal}`]
+  return (layerAdapterDimensionMap as any)[
+    `${chartId}+${dataSource}+${dimensionVal}`
+  ]
 }
 
 export function removeLayerAdapterDimensionMapping(
-  chartId,
-  dataSource,
-  dimensionVal
+  chartId: any,
+  dataSource: any,
+  dimensionVal: any
 ) {
-  delete layerAdapterDimensionMap[`${chartId}+${dataSource}+${dimensionVal}`]
+  delete (layerAdapterDimensionMap as any)[
+    `${chartId}+${dataSource}+${dimensionVal}`
+  ]
 }
 
 export function removeLayerAdapterDimensionMappingHandler(
-  chartId,
-  dataSource,
-  type,
-  measures = [],
-  dimensions = []
+  chartId: any,
+  dataSource: any,
+  type: any,
+  measures: any = [],
+  dimensions: any = []
 ) {
-  const findName = (items, name) => items.find((item) => item.name === name)
+  const findName = (items: any, name: any) =>
+    items.find((item: any) => item.name === name)
 
   // Need to match with the selector name that was added from the creation of Pointmap and Heatmap.
   // NOTE: we prepend ST_X/ST_Y for POINT type selectors
@@ -367,10 +378,10 @@ export function removeLayerAdapterDimensionMappingHandler(
 }
 
 export function getLayerCrossfilterDimension(
-  chartId,
-  dataSource,
-  dimValue,
-  cf
+  chartId: any,
+  dataSource: any,
+  dimValue: any,
+  cf: any
 ) {
   let dimension = getLayerAdapterDimensionMapping(chartId, dataSource, dimValue)
 
@@ -382,10 +393,10 @@ export function getLayerCrossfilterDimension(
   return dimension
 }
 
-export function doJoin(layerSpec) {
+export function doJoin(layerSpec: any) {
   return (
     layerSpec.dimensions &&
-    layerSpec.dimensions.filter(isSelectorUsable).map((d) => d.value) &&
+    layerSpec.dimensions.filter(isSelectorUsable).map((d: any) => d.value) &&
     path(["geoJoin", "column"], layerSpec)
   )
 }
@@ -401,12 +412,12 @@ export function doJoin(layerSpec) {
  * @returns {*}
  */
 export function getPointOrLineSize(
-  sizeMeasure,
-  sizeRange,
-  autoSize,
-  sizeDomain,
+  sizeMeasure: any,
+  sizeRange: any,
+  autoSize: any,
+  sizeDomain: any,
   isAgg = false,
-  sizeRangeDefaults
+  sizeRangeDefaults: any
 ) {
   if (autoSize) {
     return "auto"
@@ -441,17 +452,17 @@ export function getPointOrLineSize(
  * @returns {*}
  */
 export function getColorBlock(
-  color,
-  colorMeasure,
-  density,
-  layerOpacity,
-  legendOpen,
+  color: any,
+  colorMeasure: any,
+  density: any,
+  layerOpacity: any,
+  legendOpen: any,
   isAgg = false,
-  colorDomain,
-  legendLocked,
-  layerType,
-  rasterShowOther,
-  dataSource
+  colorDomain: any,
+  legendLocked: any,
+  layerType: any,
+  rasterShowOther: any,
+  dataSource: any
 ) {
   legendOpen = typeof legendOpen === "undefined" ? true : legendOpen
   const opacity = layerOpacity || layerDefaultOpacity(layerType)
@@ -493,7 +504,7 @@ export function getColorBlock(
     const colorLegendBound = colorDomain || colorMeasure.minMax // changing the color legend bounds updates colorDomain,
     // if user sets colorDomain, it will regard the value. If not, it will take color measure minMax
 
-    const allNullCol = (clb) => equals(clb, [null, null])
+    const allNullCol = (clb: any) => equals(clb, [null, null])
 
     let colorVal = null
     if (color.type === "quantitative" && allNullCol(colorLegendBound)) {
@@ -542,29 +553,31 @@ const POSITION_MEASURE_NAMES = ["x", "y"]
 export const isPositionMeasure = ({ name }: { name: string }) =>
   POSITION_MEASURE_NAMES.includes(name)
 
-export const isWindbarbChartType = (type) => type === CHART_TYPE_WINDBARB
+export const isWindbarbChartType = (type: any) => type === CHART_TYPE_WINDBARB
 
 export const getMultiLayerName = (name: string, idx: number) => {
   return `${name}Layer${idx}`
 }
 
-export const layerSupportsMasterSetting = (type, setting) => {
-  return CHART_DEFS[type]?.masterLayerSettings?.includes(setting) ?? false
+export const layerSupportsMasterSetting = (type: any, setting: any) => {
+  return (
+    (CHART_DEFS as any)[type]?.masterLayerSettings?.includes(setting) ?? false
+  )
 }
 
 // Returns true if layer is either toggled off from master layer or if the current
 // zoom level is outside of its visible zoom range
-export function isLayerHidden(layer) {
+export function isLayerHidden(layer: any) {
   return layer.active === false || layer.activeZoomLevel === false
 }
 
-export function* getChartColor(color) {
+export function* getChartColor(color: any) {
   const paletteMappings: Array<PaletteMapping> = yield select(
     (state: any) => state.sharedSettings?.mappings
   )
 
   const sharedColorsEnabled = getFeatureFlag(
-    available_feature_flags.ENABLE_SHARED_COLOR_SETTINGS
+    (available_feature_flags as any).ENABLE_SHARED_COLOR_SETTINGS
   )
   const savedMapping = paletteMappings?.find(
     (pm) => pm.id === color.paletteMappingId

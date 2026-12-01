@@ -52,12 +52,12 @@ export const buildFilters = (
   values.forEach((value) => {
     ;["boxPlotTable", "violinPlotTable", "outliersTable"].forEach(
       (tableName) => {
-        const tableData = data[tableName]
+        const tableData = (data as any)[tableName]
         // find all data matching this dimension and build corresponding filters
         const matchingData = tableData.filter(
-          (datum) => datum.dimension === value.value
+          (datum: any) => datum.dimension === value.value
         )
-        matchingData.forEach((datum) => {
+        matchingData.forEach((datum: any) => {
           // TODO: when we implement layers, will need to store dataSelectionIndex on each val and reference here
           const {
             dimensions: { xAxis: baseDimensions }

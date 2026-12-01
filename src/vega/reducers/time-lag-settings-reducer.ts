@@ -7,8 +7,8 @@ import { ComboDataSelection } from "vega/constants/data-selection-types"
 
 export default {
   [timeLagSettingsConstants.SET_CHART_TIME_LAG](
-    state,
-    { chartId, timeLagSettings }
+    state: any,
+    { chartId, timeLagSettings }: any
   ) {
     return {
       ...state,
@@ -19,7 +19,10 @@ export default {
     }
   },
 
-  [timeLagSettingsConstants.CLEAR_CHART_TIME_LAG](state, { chartId }) {
+  [timeLagSettingsConstants.CLEAR_CHART_TIME_LAG](
+    state: any,
+    { chartId }: any
+  ) {
     return {
       ...state,
       [chartId]: {
@@ -30,8 +33,8 @@ export default {
   },
 
   [timeLagSettingsConstants.LINK_BASE_MEASURE_TIME_LAG](
-    state,
-    { chartId, layerId, measureIndex, timeLagId }
+    state: any,
+    { chartId, layerId, measureIndex, timeLagId }: any
   ) {
     const chart = state[chartId]
     const layerIndex = getLayerIndex(chart.dataSelections, layerId)
@@ -49,8 +52,8 @@ export default {
   },
 
   [timeLagSettingsConstants.UNLINK_BASE_MEASURE_TIME_LAG](
-    state,
-    { chartId, layerId, measureIndex }
+    state: any,
+    { chartId, layerId, measureIndex }: any
   ) {
     const chart = state[chartId]
     const layerIndex = getLayerIndex(chart.dataSelections, layerId)
@@ -67,8 +70,8 @@ export default {
   },
 
   [timeLagSettingsConstants.SET_TIME_LAG_INTERVAL](
-    state,
-    { chartId, label, interval }
+    state: any,
+    { chartId, label, interval }: any
   ) {
     return {
       ...state,
@@ -84,8 +87,8 @@ export default {
   },
 
   [timeLagSettingsConstants.SET_TIME_LAG_BINNED_TIME_UNIT](
-    state,
-    { chartId, binnedTimeUnit }
+    state: any,
+    { chartId, binnedTimeUnit }: any
   ) {
     return {
       ...state,
@@ -100,8 +103,8 @@ export default {
   },
 
   [timeLagSettingsConstants.SET_TIME_LAG_MEASURE_MODE](
-    state,
-    { chartId, layerId, timeLagMeasureId, mode }
+    state: any,
+    { chartId, layerId, timeLagMeasureId, mode }: any
   ) {
     const dataSelections = Array.from(
       state[chartId].dataSelections
@@ -113,7 +116,7 @@ export default {
     measures.size = Array.from(measures.size)
 
     const measureIndex = measures.size.findIndex(
-      ({ id }) => id === timeLagMeasureId
+      ({ id }: any) => id === timeLagMeasureId
     )
 
     measures.size[measureIndex] = {

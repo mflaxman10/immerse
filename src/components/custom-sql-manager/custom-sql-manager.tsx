@@ -101,7 +101,7 @@ const CustomSQLManager = ({
   parameterId,
   globalExpressionId,
   warningText
-}) => {
+}: any) => {
   const [expressionName, setExpressionName] = useState(
     customSQLName || defaultCustomSQLName
   )
@@ -116,7 +116,7 @@ const CustomSQLManager = ({
   const refTextArea = useRef<any>(null)
 
   const sharedCustomEnabled = getFeatureFlag(
-    available_feature_flags.ENABLE_DASHBOARD_SHARED_CUSTOM_SQL
+    (available_feature_flags as any).ENABLE_DASHBOARD_SHARED_CUSTOM_SQL
   )
 
   useEffect(() => {
@@ -141,7 +141,7 @@ const CustomSQLManager = ({
     const cursorPosition = refTextArea.current?.selectionStart
 
     setExpression(
-      (currentExpression) =>
+      (currentExpression: any) =>
         `${currentExpression.slice(
           0,
           cursorPosition
@@ -167,7 +167,7 @@ const CustomSQLManager = ({
     }
     try {
       processSQL(expression, {
-        onProcessComplete: ({ invalidParameters }) => {
+        onProcessComplete: ({ invalidParameters }: any) => {
           // This check will only apply to local scope expressions
           // since global expression check happens above
           if (invalidParameters.size) {
@@ -205,7 +205,7 @@ const CustomSQLManager = ({
     }
   }
 
-  const onNameFieldChange = (e) => {
+  const onNameFieldChange = (e: any) => {
     setExpressionName(e.currentTarget.value)
     setDisplayNameError(null)
   }
@@ -299,7 +299,7 @@ const CustomSQLManager = ({
                       }
                     : { label: "Global across dashboards", value: "GLOBAL" }
                 }
-                onChange={(e) => setExpressionScope(e.value)}
+                onChange={(e: any) => setExpressionScope(e.value)}
                 isDisabled={!activeDataSource || disableScopeField}
                 options={[
                   {
@@ -344,7 +344,7 @@ const CustomSQLManager = ({
   )
 }
 
-function mapStateToProps(state) {
+function mapStateToProps(state: any) {
   const {
     customSQLType,
     selectorExpression,
@@ -356,7 +356,7 @@ function mapStateToProps(state) {
   const currParamValue = makeGetParameterValue(state)
 
   const parameterDefinition =
-    parameterName && getParameterDefinitions(state)[parameterName]
+    parameterName && (getParameterDefinitions(state) as any)[parameterName]
   const parameterUsage =
     (parameterName && makeGetParameterUsage(state)(parameterName)) || new Set()
   const chart = state.charts[state.ui.customSQLManagerProps.chartId]
@@ -384,7 +384,7 @@ function mapStateToProps(state) {
 
   const expressionIsUsedInThisFilter =
     filterEditing &&
-    filtersUsingParameter.some((f) => f.name === filterEditing.name)
+    filtersUsingParameter.some((f: any) => f.name === filterEditing.name)
   const expressionIsUsedInOtherFilters =
     filterEditing && expressionIsUsedInThisFilter
       ? filtersUsingParameter.length > 1
@@ -439,13 +439,13 @@ function mapStateToProps(state) {
 
   return {
     ...state.ui.customSQLManagerProps,
-    ...EXPRESSION_PROPERTIES[customSQLType],
+    ...(EXPRESSION_PROPERTIES as any)[customSQLType],
     filterEditing,
     customSQLFilterError: state.ui.customSQLFilterError,
     parameterDefinition,
     showInUseWarning:
       getFeatureFlag(
-        available_feature_flags.ENABLE_DASHBOARD_SHARED_CUSTOM_SQL
+        (available_feature_flags as any).ENABLE_DASHBOARD_SHARED_CUSTOM_SQL
       ) &&
       (parameterDefinition?.type === ParameterTypes.CUSTOM_FILTER
         ? expressionIsUsedInOtherFilters
@@ -460,7 +460,9 @@ function mapStateToProps(state) {
     clearSelectorsOnDelete,
     canWriteGlobalExpressions:
       activeDataSource?.match(sourceNameRegex) && // can not create global expression for custom datasource
-      getFeatureFlag(available_feature_flags.ENABLE_GLOBAL_CUSTOM_SQL) &&
+      getFeatureFlag(
+        (available_feature_flags as any).ENABLE_GLOBAL_CUSTOM_SQL
+      ) &&
       state.connection.isSuperuser &&
       [
         CustomSQLTypes.CUSTOM_SQL_DIMENSION,
@@ -477,7 +479,7 @@ function mapStateToProps(state) {
   }
 }
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = (dispatch: any) => ({
   actions: bindActionCreators(
     {
       closeCustomSQLManager,
@@ -504,7 +506,7 @@ const mapDispatchToProps = (dispatch) => ({
   )
 })
 
-const mergeProps = (stateProps, dispatchProps, ownProps) => {
+const mergeProps = (stateProps: any, dispatchProps: any, ownProps: any) => {
   const {
     activeDataSource,
     chartId,
@@ -687,7 +689,7 @@ const mergeProps = (stateProps, dispatchProps, ownProps) => {
     const parameterType = stateProps.parameterDefinition.type
 
     if (parameterType === ParameterTypes.CUSTOM_FILTER) {
-      filtersUsingParameter.forEach((f) => {
+      filtersUsingParameter.forEach((f: any) => {
         dispatchProps.actions.clearFilterByName(f.name)
       })
     } else if (chartId && selectorIndex !== undefined && isOldSelector) {
@@ -718,7 +720,7 @@ const mergeProps = (stateProps, dispatchProps, ownProps) => {
     deleteGlobalExpressionsAsync(globalExpressionId)
 
     if (parameterType === ParameterTypes.CUSTOM_FILTER) {
-      filtersUsingParameter.forEach((f) => {
+      filtersUsingParameter.forEach((f: any) => {
         dispatchProps.actions.clearFilterByName(f.name)
       })
     } else if (chartId && selectorIndex !== undefined && isOldSelector) {
@@ -804,8 +806,8 @@ const mergeProps = (stateProps, dispatchProps, ownProps) => {
     ...ownProps,
     actions: {
       ...dispatchProps.actions,
-      submitSQLExpression: APPLY_ACTIONS[customSQLType],
-      deleteSQLExpression: DELETE_ACTIONS[customSQLType]
+      submitSQLExpression: (APPLY_ACTIONS as any)[customSQLType],
+      deleteSQLExpression: (DELETE_ACTIONS as any)[customSQLType]
     }
   }
 }

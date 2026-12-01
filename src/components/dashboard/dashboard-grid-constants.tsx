@@ -11,9 +11,13 @@ export const OFFSET = 165 // fixed nav height + subnav + extra pixels for numVis
 export const NUM_VISIBLE_ROWS = 2
 
 export const getMinWidth = () =>
-  getFeatureFlag(available_feature_flags.MINIMIZE_CHART_SIZE) ? 12 : 120
+  getFeatureFlag((available_feature_flags as any).MINIMIZE_CHART_SIZE)
+    ? 12
+    : 120
 export const getMinHeight = () =>
-  getFeatureFlag(available_feature_flags.MINIMIZE_CHART_SIZE) ? 12 : 110
+  getFeatureFlag((available_feature_flags as any).MINIMIZE_CHART_SIZE)
+    ? 12
+    : 110
 
 /** The width of the handles used to open the filter / config UI panel, plus 4px
  * of padding */

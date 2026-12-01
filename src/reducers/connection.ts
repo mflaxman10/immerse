@@ -204,7 +204,7 @@ const reducer = {
     }
   }),
 
-  [CONNECTION_ERROR](state: ConnectionState, { error }): ConnectionState {
+  [CONNECTION_ERROR](state: ConnectionState, { error }: any): ConnectionState {
     return Object.assign({}, state, {
       loading: false,
       serversJsonPending: false,
@@ -214,7 +214,7 @@ const reducer = {
 
   [CONNECTION_SUCCESS](
     state: ConnectionState,
-    { sessionId, sessionInfo, statuses, GTM }
+    { sessionId, sessionInfo, statuses, GTM }: any
   ): ConnectionState {
     const status = statuses[0]
     return {
@@ -248,13 +248,16 @@ const reducer = {
 
   [UPDATE_SESSION_INFO]: (
     state: ConnectionState,
-    { sessionInfo }
+    { sessionInfo }: any
   ): ConnectionState => ({
     ...state,
     sessionInfo
   }),
 
-  [UPDATE_SESSION_ID](state: ConnectionState, { sessionId }): ConnectionState {
+  [UPDATE_SESSION_ID](
+    state: ConnectionState,
+    { sessionId }: any
+  ): ConnectionState {
     return {
       ...state,
       sessionId
@@ -263,7 +266,7 @@ const reducer = {
 
   [GET_HARDWARE_INFO_SUCCESS](
     state: ConnectionState,
-    { hardware_info }
+    { hardware_info }: any
   ): ConnectionState {
     return {
       ...state,
@@ -271,14 +274,14 @@ const reducer = {
     }
   },
 
-  [RETURN_ON_LOGIN](state: ConnectionState, { payload }): ConnectionState {
+  [RETURN_ON_LOGIN](state: ConnectionState, { payload }: any): ConnectionState {
     return {
       ...state,
       returnOnLogin: payload
     }
   },
 
-  [DROP_CONNECTION](state): ConnectionState {
+  [DROP_CONNECTION](state: any): ConnectionState {
     return Object.assign({}, state, {
       ...initialState,
       user: state.user,
@@ -286,13 +289,19 @@ const reducer = {
     })
   },
 
-  [LOAD_GEOJSON_CONFIG](state: ConnectionState, { config }): ConnectionState {
+  [LOAD_GEOJSON_CONFIG](
+    state: ConnectionState,
+    { config }: any
+  ): ConnectionState {
     return Object.assign({}, state, {
       geoJsonConfig: config
     })
   },
 
-  [SET_DATABASE_NAME](state: ConnectionState, { database }): ConnectionState {
+  [SET_DATABASE_NAME](
+    state: ConnectionState,
+    { database }: any
+  ): ConnectionState {
     const updatedDatabase = Object.assign({}, state.user, { database })
     return Object.assign({}, state, {
       user: updatedDatabase,
@@ -302,7 +311,7 @@ const reducer = {
 
   [SET_USER_PRIVILEGES](
     state: ConnectionState,
-    { payload, fetchComplete }
+    { payload, fetchComplete }: any
   ): ConnectionState {
     return {
       ...state,
@@ -316,7 +325,7 @@ const reducer = {
 
   [SET_USER_ROLES](
     state: ConnectionState,
-    { payload: { isSuperuser, roles } }
+    { payload: { isSuperuser, roles } }: any
   ): ConnectionState {
     return {
       ...state,
@@ -328,8 +337,8 @@ const reducer = {
 
 export default createReducer(reducer, initialState)
 
-export const customStyleSelector = ({ connection }) =>
+export const customStyleSelector = ({ connection }: any) =>
   connection.user.customStyles || {}
 
-export const customThemeSelector = ({ connection }) =>
+export const customThemeSelector = ({ connection }: any) =>
   connection.user.theme || null

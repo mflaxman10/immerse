@@ -33,7 +33,7 @@ import { ParameterData } from "../parameter-widget/parameter-widget-types"
 import "./parameter-panel.scss"
 import { setHideHiddenParameterSet } from "../parameters/actions"
 
-const mapStateToProps = (state) => {
+const mapStateToProps = (state: any) => {
   const getParameterHide = makeGetParameterHide(state)
   const parameterSetNames = makeGetParametersInSet(state)()
   const parameterDefinitions = getParameterDefinitions(state)
@@ -44,7 +44,7 @@ const mapStateToProps = (state) => {
     parameterDefinitions,
     parameters: Object.values(
       [...parameterSetNames].map((name) => {
-        return parameterDefinitions[name]
+        return (parameterDefinitions as any)[name]
       })
     ).filter((p) => parameterIsVisibleInPanel(p.name)),
     getParameterHide,
@@ -70,7 +70,7 @@ const mapDispatchToProps = (dispatch: AppThunkDispatch) => ({
       dispatch(addParameterToPanel(name, defaultValue))
     }
   },
-  toggleHideHiddenParameters: (paramSetId, hideHiddenParameters) =>
+  toggleHideHiddenParameters: (paramSetId: any, hideHiddenParameters: any) =>
     dispatch(setHideHiddenParameterSet(paramSetId, !hideHiddenParameters))
 })
 

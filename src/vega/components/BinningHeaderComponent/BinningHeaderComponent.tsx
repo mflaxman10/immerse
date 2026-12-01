@@ -40,7 +40,7 @@ import {
   available_feature_flags
 } from "components/control-panel/featureflags"
 
-const { HIDE_VEGA_COMBO_CHART_DATE_BIN_UNITS } = available_feature_flags
+const { HIDE_VEGA_COMBO_CHART_DATE_BIN_UNITS } = available_feature_flags as any
 
 type OwnProps = {
   chartId: string
@@ -125,11 +125,11 @@ const BinningHeaderComponent: FC<Props> = ({
   maxTimeBins,
   actions
 }) => {
-  const onSelectBin = (binValue) => () => {
+  const onSelectBin = (binValue: any) => () => {
     actions.updateBinInterval(binValue)
   }
 
-  const onSelectExtract = (binValue) => () => {
+  const onSelectExtract = (binValue: any) => () => {
     actions.updateExtractInterval(binValue)
   }
 
@@ -160,7 +160,7 @@ const BinningHeaderComponent: FC<Props> = ({
               key={`time-bin-element${i}`}
               title={bin.label}
             >
-              {EXTRACT_TRANSLATION[bin.value]}
+              {(EXTRACT_TRANSLATION as any)[bin.value]}
             </a>
           ))}
         </div>
@@ -210,7 +210,9 @@ const BinningHeaderComponent: FC<Props> = ({
               key={`time-bin-element${i}`}
               title={bin.label}
             >
-              {bin.value === "auto" ? "auto" : BIN_TRANSLATION[bin.value]}
+              {bin.value === "auto"
+                ? "auto"
+                : (BIN_TRANSLATION as any)[bin.value]}
             </a>
           ))}
         </div>

@@ -12,21 +12,24 @@ import { isColorDimension } from "reducers/charts/helpers/multi-source-helpers"
 import { valueContainsParameter } from "components/parameters/utils"
 
 const isDifferent = curry(
-  (objA, objB, accessor) => !deepEquals(accessor(objA), accessor(objB))
+  (objA: any, objB: any, accessor: any) =>
+    !deepEquals(accessor(objA), accessor(objB))
 )
 
-const differencesFromKeys = curry((_next, _current, _list, _accessor) => {
-  const currVal = _accessor(_current)
-  const nextVal = _accessor(_next)
-  return _list.reduce(
-    (changed, k) =>
-      deepEquals(currVal[k], nextVal[k]) ? changed : [...changed, k],
-    []
-  )
-})
+const differencesFromKeys = curry(
+  (_next: any, _current: any, _list: any, _accessor: any) => {
+    const currVal = _accessor(_current)
+    const nextVal = _accessor(_next)
+    return _list.reduce(
+      (changed: any, k: any) =>
+        deepEquals(currVal[k], nextVal[k]) ? changed : [...changed, k],
+      []
+    )
+  }
+)
 
 export default class Line2ChartRenderer extends PureComponent<Props, {}> {
-  constructor(props) {
+  constructor(props: any) {
     super(props)
     this.setFilterString = this.setFilterString.bind(this)
   }
@@ -118,11 +121,11 @@ export default class Line2ChartRenderer extends PureComponent<Props, {}> {
         "rangeFilter",
         "showOther"
       ],
-      (d) => d.querySpec
+      (d: any) => d.querySpec
     )
     const configSpecChangedKeys = hasChangedFromKeys(
       ["timeBin", "extract", "autoBin", "binExtent", "palette"],
-      (d) => d.configSpec
+      (d: any) => d.configSpec
     )
     const { configSpec } = this.props
     const {
@@ -141,8 +144,8 @@ export default class Line2ChartRenderer extends PureComponent<Props, {}> {
       nextConfigSpec.palette.length - configSpec.palette.length
     const paletteKeysChanged =
       configSpecChangedKeys.includes("palette") &&
-      hasChangedFromKeys(Object.keys(configSpec.palette), (d) =>
-        d.configSpec.palette.map((p) => p.key)
+      hasChangedFromKeys(Object.keys(configSpec.palette), (d: any) =>
+        d.configSpec.palette.map((p: any) => p.key)
       ).length > 0
 
     const changedParamNames = Object.keys(
@@ -180,7 +183,9 @@ export default class Line2ChartRenderer extends PureComponent<Props, {}> {
             dimensionParamValueChanged
 
           if (changed) {
-            sourcesNeedingColorGroupReset[dimension.multiSourceIndex] = true
+            ;(sourcesNeedingColorGroupReset as any)[
+              dimension.multiSourceIndex
+            ] = true
           }
 
           if (dimensionParamValueChanged) {
@@ -193,7 +198,7 @@ export default class Line2ChartRenderer extends PureComponent<Props, {}> {
     }
 
     if (
-      hasChanged((d) => d.configSpec.rangeBrushExtent) &&
+      hasChanged((d: any) => d.configSpec.rangeBrushExtent) &&
       typeof nextOnRangeBrushExtentChange === "function"
     ) {
       nextOnRangeBrushExtentChange(nextConfigSpec, this.setChartConfig)
@@ -201,7 +206,8 @@ export default class Line2ChartRenderer extends PureComponent<Props, {}> {
 
     // trigger crossfilter w/ filter extent or range filter extent
     if (
-      (hasChanged((d) => d.filterExtent) || hasChanged((d) => d.rangeExtent)) &&
+      (hasChanged((d: any) => d.filterExtent) ||
+        hasChanged((d: any) => d.rangeExtent)) &&
       typeof nextOnFilterExtentChange === "function"
     ) {
       nextOnFilterExtentChange(
@@ -245,8 +251,8 @@ export default class Line2ChartRenderer extends PureComponent<Props, {}> {
     )
 
     if (
-      hasChanged((d) => d.data) ||
-      (hasChanged((d) => d.isLoadingData) && !nextProps.isLoadingData) ||
+      hasChanged((d: any) => d.data) ||
+      (hasChanged((d: any) => d.isLoadingData) && !nextProps.isLoadingData) ||
       yAxisOrientationChanged ||
       configSpec.shouldTransformPercentage !==
         nextConfigSpec.shouldTransformPercentage
@@ -256,7 +262,7 @@ export default class Line2ChartRenderer extends PureComponent<Props, {}> {
       this.lineChart.render()
     }
 
-    if (hasChanged((d) => d.dataSources) && this.dcAdapter) {
+    if (hasChanged((d: any) => d.dataSources) && this.dcAdapter) {
       //
       window.setTimeout(() => {
         if (this.dcAdapter) {
@@ -292,7 +298,7 @@ export default class Line2ChartRenderer extends PureComponent<Props, {}> {
 
   chartRef: React.MutableRefObject<HTMLDivElement | null> = { current: null }
   dcAdapter: DcAdapter = null
-  lineChart = null
+  lineChart: any = null
   hasChanges = false
   width = 0
   height = 0
@@ -303,7 +309,7 @@ export default class Line2ChartRenderer extends PureComponent<Props, {}> {
      has changed do we care and fall through to the action.
   */
 
-  setFilterString(multiSourceIndex, filterString) {
+  setFilterString(multiSourceIndex: any, filterString: any) {
     const oldFilterString = this.props.chart.filterString
     if (
       typeof oldFilterString === "object" &&
@@ -316,11 +322,11 @@ export default class Line2ChartRenderer extends PureComponent<Props, {}> {
     this.props.setFilterString(this.props.id, multiSourceIndex, filterString)
   }
 
-  setupChartRef = (node) => {
+  setupChartRef = (node: any) => {
     this.chartRef.current = node
   }
 
-  setChartConfig = (config) => {
+  setChartConfig = (config: any) => {
     this.lineChart.setConfig(config)
     this.hasChanges = true
   }
@@ -328,11 +334,11 @@ export default class Line2ChartRenderer extends PureComponent<Props, {}> {
   bindListeners(): void {
     const { bindings = {} } = this.props
     Object.keys(bindings).forEach((key) =>
-      this.lineChart.events.on(key, bindings[key])
+      this.lineChart.events.on(key, (bindings as any)[key])
     )
   }
 
-  onMouseMove = (e) =>
+  onMouseMove = (e: any) =>
     typeof this.props.onMouseMove === "function" && this.props.onMouseMove(e)
 
   render() {

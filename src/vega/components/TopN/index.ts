@@ -20,7 +20,7 @@ import TopNComponent, { Props as TopNProps } from "./TopN"
 import { getLatestBeatData } from "vega/utils/data"
 import { getOrdinalOrSolidPalette } from "vega/charts/color-utils"
 
-const dataSelector = ({ charts }, { chartId, layerId }) => {
+const dataSelector = ({ charts }: any, { chartId, layerId }: any) => {
   const chart = charts[chartId] as VegaComboChart
   const layerIndex = getLayerIndex(chart.dataSelections, layerId)
 
@@ -30,22 +30,25 @@ const dataSelector = ({ charts }, { chartId, layerId }) => {
   return beatData?.groupByDimension
 }
 
-const dimensionSelector = ({ charts }, { chartId, layerId }) => {
+const dimensionSelector = ({ charts }: any, { chartId, layerId }: any) => {
   const chart = charts[chartId] as VegaComboChart
   const dataSelection = getLayerById(chart.dataSelections, layerId)
 
   return dataSelection?.dimensions.color
 }
 
-const optionsSelector = ({ charts }, { chartId, layerId, propertyName }) => {
+const optionsSelector = (
+  { charts }: any,
+  { chartId, layerId, propertyName }: any
+) => {
   const chart = charts[chartId] as VegaComboChart
   const dataSelectionIndex = getLayerIndex(chart.dataSelections, layerId)
 
-  return chart.dataSelections[dataSelectionIndex][propertyName]
+  return (chart.dataSelections[dataSelectionIndex] as any)[propertyName]
 }
 
 // pass the available columns for topN measure dropdown
-const columnsSelector = ({ charts }, { chartId, layerId }) => {
+const columnsSelector = ({ charts }: any, { chartId, layerId }: any) => {
   const chart = charts[chartId] as VegaComboChart
   const dataSelectionIndex = getLayerIndex(chart.dataSelections, layerId)
 
@@ -54,7 +57,7 @@ const columnsSelector = ({ charts }, { chartId, layerId }) => {
 
 const selectedPaletteMappingSelector = (
   { charts, sharedSettings }: AppState,
-  { chartId, layerId }
+  { chartId, layerId }: any
 ) => {
   const chart = charts[chartId] as VegaComboChart
   const dataSelection = getLayerById(chart.dataSelections, layerId)
@@ -63,14 +66,14 @@ const selectedPaletteMappingSelector = (
   )
 }
 // color measure selection hides topN item colors
-const colorMeasureChecker = ({ charts }, { chartId, layerId }) => {
+const colorMeasureChecker = ({ charts }: any, { chartId, layerId }: any) => {
   const chart = charts[chartId] as VegaComboChart
   const dataSelectionIndex = getLayerIndex(chart.dataSelections, layerId)
 
   return Boolean(chart.dataSelections[dataSelectionIndex].measures.color)
 }
 
-const shouldInvertOrder = ({ charts }, { chartId }) => {
+const shouldInvertOrder = ({ charts }: any, { chartId }: any) => {
   const {
     presentation: {
       orientation,
@@ -87,11 +90,14 @@ const customRangeSelector = (
 ) => {
   const chart = charts[chartId] as VegaComboChart
   const dataSelectionIndex = getLayerIndex(chart.dataSelections, layerId)
-  const topNOptions =
-    chart?.dataSelections?.[dataSelectionIndex]?.[propertyName]
-  const dynamicColors = topNOptions?.dynamicValues?.map((dv) => dv.color) ?? []
+  const topNOptions = (chart?.dataSelections?.[dataSelectionIndex] as any)?.[
+    propertyName
+  ]
+  const dynamicColors =
+    topNOptions?.dynamicValues?.map((dv: any) => dv.color) ?? []
 
-  const staticColors = topNOptions?.staticValues?.map((dv) => dv.color) ?? []
+  const staticColors =
+    topNOptions?.staticValues?.map((dv: any) => dv.color) ?? []
 
   return [...dynamicColors, ...staticColors]
 }
@@ -105,7 +111,7 @@ const mapStateToProps = () => {
       transformCustomTopNData(data, options, "", selectedPaletteMapping)
   )
 
-  return (state, props) => {
+  return (state: any, props: any) => {
     const options = optionsSelector(state, props)
     const data = transformedDataSelector(state, props)
     const selector = dimensionSelector(state, props)
@@ -134,7 +140,7 @@ const mapStateToProps = () => {
     }
   }
 }
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = (dispatch: any) => ({
   actions: bindActionCreators(
     {
       lock: topnActions.topnLock,

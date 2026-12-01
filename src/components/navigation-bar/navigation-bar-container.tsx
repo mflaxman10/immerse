@@ -90,7 +90,7 @@ export interface MappedProps {
   showUnsavedChangesDialog: boolean
 }
 
-export function mapStateToProps(state): MappedProps {
+export function mapStateToProps(state: any): MappedProps {
   return {
     title: state.dashboard.title,
     appVersion: state.connection.appVersion,
@@ -115,7 +115,7 @@ export function mapStateToProps(state): MappedProps {
     ),
     enableSqlEditor:
       state.connection.privileges.viewSqlEditor &&
-      !getFeatureFlag(available_feature_flags.DISABLE_SQL_EDITOR),
+      !getFeatureFlag((available_feature_flags as any).DISABLE_SQL_EDITOR),
     canEditDashboard: Boolean(
       state.connection.isSuperuser ||
         (!state.connection.isDemo && state.dashboard.privileges.editDashboard)
@@ -154,7 +154,7 @@ export interface MappedDispatch {
   }
 }
 
-export function mapDispatchToProps(dispatch): MappedDispatch {
+export function mapDispatchToProps(dispatch: any): MappedDispatch {
   return {
     dispatch,
     actions: {
@@ -165,7 +165,11 @@ export function mapDispatchToProps(dispatch): MappedDispatch {
         dispatch(showDashboardImportModal())
       },
       discardUnsavedDashboardChanges(nextAction: Function) {
-        if (getFeatureFlag(available_feature_flags.WARN_UNSAVED_DASHBOARD)) {
+        if (
+          getFeatureFlag(
+            (available_feature_flags as any).WARN_UNSAVED_DASHBOARD
+          )
+        ) {
           dispatch(
             showModal({
               type: WARNING,
@@ -252,13 +256,13 @@ export function mapDispatchToProps(dispatch): MappedDispatch {
       toggleUserMenu() {
         dispatch(NavBarActions.toggleUserMenu())
       },
-      setThemeTint(color) {
+      setThemeTint(color: any) {
         dispatch(UserConfigActions.setThemeTint(color))
       },
       handleAboutClick(specs: React.MouseEvent) {
         dispatch(NavBarActions.handleAboutClick(specs))
       },
-      setCurrentTheme(themeName, charts) {
+      setCurrentTheme(themeName: any, charts: any) {
         setCurrentTheme(themeName)
 
         Object.values(charts as Record<string, any>).forEach((chart) => {
@@ -320,7 +324,9 @@ export function mergeProps(
         dispatchProps.actions.discardUnsavedChanges(() => history.push(dest))
       } else if (
         !stateProps.warnDashboardUnsaved ||
-        !getFeatureFlag(available_feature_flags.WARN_UNSAVED_DASHBOARD) ||
+        !getFeatureFlag(
+          (available_feature_flags as any).WARN_UNSAVED_DASHBOARD
+        ) ||
         !stateProps.canEditDashboard
       ) {
         return
@@ -346,7 +352,7 @@ export function NavigationBarContainer({
   enableSqlEditor,
   database
 }: MappedProps & MappedDispatch & MergedProps) {
-  const { GLOBAL_SIDE_NAV } = available_feature_flags
+  const { GLOBAL_SIDE_NAV } = available_feature_flags as any
   const showNavigationControls =
     connected && !isDemo && !atLoginPath(route) && !atLoggedOutPath(route)
 

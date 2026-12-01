@@ -55,7 +55,7 @@ const FilterSetsListItem: FC<Props> = (props) => {
     }
   }
 
-  const renameFilterSet = (e) =>
+  const renameFilterSet = (e: any) =>
     props.renameFilterSet(props.filterSetId, `${e.currentTarget.textContent}`)
 
   const cancelFilterSetRename = () => {
@@ -72,7 +72,7 @@ const FilterSetsListItem: FC<Props> = (props) => {
     }
   }
 
-  const onKeyboardEnter = (e) => {
+  const onKeyboardEnter = (e: any) => {
     if (e.key === "Enter") {
       e.preventDefault()
       renameFilterSet(e)

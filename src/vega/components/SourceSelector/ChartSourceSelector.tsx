@@ -67,7 +67,7 @@ const sortContextTablesToTop = (
   const filteredJoinDataSources = joinDataSources
     .filter((jds) => {
       const joinParam = toParameterSyntax(jds.parameter)
-      const parameterInDataSources = Boolean(tables[joinParam])
+      const parameterInDataSources = Boolean((tables as any)[joinParam])
       const parameterInTables = Boolean(
         tables.find((t) => t.dataSource === joinParam)
       )
@@ -135,7 +135,7 @@ const createTableOptionsFromMeta = defaultMemoize(
 
     // sortContextTablesToTop expects contextTables to be an object
     const contextTables = contextTableNames?.reduce((prev, name) => {
-      prev[name] = { name }
+      ;(prev as any)[name] = { name }
       return prev
     }, {})
 
@@ -187,7 +187,7 @@ const mapStateToProps = (
   }
 }
 
-export function mapDispatchToProps(dispatch) {
+export function mapDispatchToProps(dispatch: any) {
   return {
     actions: bindActionCreators(
       {
@@ -201,7 +201,7 @@ export function mapDispatchToProps(dispatch) {
   }
 }
 
-const mergeProps = (stateProps, { actions }, ownProps) => ({
+const mergeProps = (stateProps: any, { actions }: any, ownProps: any) => ({
   ...stateProps,
   actions,
   ...ownProps,

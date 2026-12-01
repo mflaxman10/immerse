@@ -47,7 +47,7 @@ enum ColumnStatus {
 export const JoinManagerModal = () => {
   const dispatch = useDispatch()
   const geoJoinsEnabled = getFeatureFlag(
-    available_feature_flags.ENABLE_GEO_JOINS
+    (available_feature_flags as any).ENABLE_GEO_JOINS
   )
 
   // Use the currently selected database, fallback to the database used to log in

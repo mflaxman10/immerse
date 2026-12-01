@@ -25,7 +25,7 @@ import {
   available_feature_flags
 } from "components/control-panel/featureflags"
 
-const { SHOW_UI_CONFIG_PANEL, KIOSK_MODE } = available_feature_flags
+const { SHOW_UI_CONFIG_PANEL, KIOSK_MODE } = available_feature_flags as any
 
 import "./styles.scss"
 
@@ -85,7 +85,7 @@ const DashboardConfigPanel: FC<Props> = ({
       state.dashboard.configPanelWidth || MIN_DASHBOARD_CONFIG_PANEL_WIDTH
   )
 
-  const onResize = (event, { size }) => {
+  const onResize = (event: any, { size }: any) => {
     dispatch(setConfigPanelWidth(size.width))
   }
 

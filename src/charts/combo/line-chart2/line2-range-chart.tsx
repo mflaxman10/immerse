@@ -62,14 +62,15 @@ const getBindings = (
     setFocusChartExtent,
     setFocusChartExtentAndClearFilter,
     clearFocusChartExtent
-  },
+  }: any,
   { props: { id: chartId } = {} as any }
 ) => ({
   "brushMove.component": setFocusChartExtent,
   "brushEnd.component": setFocusChartExtentAndClearFilter,
   "brushClear.component": clearFocusChartExtent,
-  "domainChange.component": ({ extent }) => setXAxisDomain(chartId, extent),
-  "domainLockToggle.component": ({ isLocked, extent }) =>
+  "domainChange.component": ({ extent }: any) =>
+    setXAxisDomain(chartId, extent),
+  "domainLockToggle.component": ({ isLocked, extent }: any) =>
     toggleXDomainLockAndRefresh(chartId, isLocked, extent)
 })
 
@@ -82,12 +83,12 @@ interface Line2RangeChartProps extends Props {
 export default class Line2RangeChart extends PureComponent<
   Line2RangeChartProps
 > {
-  constructor(props) {
+  constructor(props: any) {
     super(props)
     this.bindings = getBindings(this.props, this)
   }
 
-  bindings = undefined
+  bindings: any = undefined
 
   render() {
     const { rangeData, rangeQuerySpec, configSpec } = this.props

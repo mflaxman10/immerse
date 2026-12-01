@@ -7,7 +7,7 @@ import ContinuousColorPicker from "./ContinuousColorPicker"
 import { ColorPalette, VegaComboChart } from "vega/charts/types"
 import { setColorMeasureColorScheme } from "vega/actions/scale-settings-action-creators"
 
-const mapStateToProps = ({ charts }, { chartId }) => {
+const mapStateToProps = ({ charts }: any, { chartId }: any) => {
   const chart = charts[chartId] as VegaComboChart
 
   return {
@@ -15,7 +15,7 @@ const mapStateToProps = ({ charts }, { chartId }) => {
   }
 }
 
-const mapDispatchToProps = (dispatch, { chartId }) => ({
+const mapDispatchToProps = (dispatch: any, { chartId }: any) => ({
   handleSelectColorScheme: (scheme: ColorPalette) => {
     if (scheme.type === "quantitative") {
       dispatch(setColorMeasureColorScheme(chartId, scheme))

@@ -67,7 +67,7 @@ const optionsSelector = (
 
   return (
     dataSelection?.measureTopNOptions ||
-    dataSelection?.[propertyName] ||
+    (dataSelection as any)?.[propertyName] ||
     buildDefaultCustomizableTopNOptions(dataSelection?.table?.name, layerIndex)
   )
 }
@@ -92,9 +92,9 @@ const customRangeSelector = (
 
   const dynamicValues =
     dataSelection?.measureTopNOptions?.dynamicValues ??
-    dataSelection?.[propertyName]?.dynamicValues
+    (dataSelection as any)?.[propertyName]?.dynamicValues
 
-  return dynamicValues?.map((dv) => dv.color) ?? []
+  return dynamicValues?.map((dv: any) => dv.color) ?? []
 }
 
 const isBaseDimensionSelector = (
@@ -148,7 +148,7 @@ const mapStateToProps = () => {
   }
 }
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = (dispatch: any) => ({
   actions: bindActionCreators(
     {
       setOptions: topnActions.topnSetOptions,

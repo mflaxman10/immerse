@@ -38,7 +38,7 @@ const FilterValuePickerComponent: FC<Props> = ({
   scrollTagsContainer
 }) => {
   const selectedFilterType = Object.keys(selectedFilter)[0]
-  const selectedFilterValue = selectedFilter[selectedFilterType]
+  const selectedFilterValue = (selectedFilter as any)[selectedFilterType]
   const [menuIsOpen, setMenuIsOpen] = useState(defaultMenuOpenState)
 
   useEffect(scrollTagsContainer, [scrollTagsContainer, selectedFilter])

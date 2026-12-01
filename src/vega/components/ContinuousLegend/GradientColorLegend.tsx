@@ -35,7 +35,7 @@ const GradientColorLegend: FC<Props> = ({ colors, reverse, domain }) => {
     .range(domain)
     .clamp(true)
 
-  const onMouseMoveEvent = (e) => {
+  const onMouseMoveEvent = (e: any) => {
     if (legendColorRef.current) {
       const legendDiv = e.target.getBoundingClientRect()
       const mousePositionOnLegend = e.clientX - legendDiv.left

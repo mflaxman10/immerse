@@ -1,13 +1,13 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { DataType, Field, Table } from "apache-arrow"
+import { DataType } from "apache-arrow"
 
 // Arrow has a valueOf() function on its big numbers, but it has a bug that
 // fails on negative numbers. This is a replacement. I've submitted this fix as
 // a PR to the Arrow project and it has been merged in early April 2022, so,
 // theoretically, it should be in the next version.
-function bignumToNumber(bn) {
+function bignumToNumber(bn: any) {
   if (!bn) {
     // BN fields may have nulls
     return bn
@@ -32,7 +32,7 @@ function bignumToNumber(bn) {
 }
 
 type ValueMapper = (v: any) => any
-function buildConversionFunction(field: Field<any>["type"]): ValueMapper {
+function buildConversionFunction(field: any): ValueMapper {
   if (DataType.isTimestamp(field)) {
     return (v) => (v === null ? v : new Date(v))
   } else if (DataType.isTime(field)) {
@@ -50,7 +50,7 @@ function buildConversionFunction(field: Field<any>["type"]): ValueMapper {
  * @param table The Arrow Table
  * @returns an array of plain javascript objects
  */
-export function tableToJson(table: Table): any[] {
+export function tableToJson(table: any): any[] {
   performance.mark("tableToJson-start")
 
   const valueMappers: Record<string, ValueMapper> = {}
@@ -89,7 +89,7 @@ export function tableToJson(table: Table): any[] {
  * correspondence between the Arrow types and SQL types, so this isn't
  * completely accurate.
  */
-function arrowTypeToSQL(t) {
+function arrowTypeToSQL(t: any) {
   if (DataType.isInt(t)) {
     if (t.bitWidth === 8) {
       return "TINYINT"
@@ -134,8 +134,8 @@ function arrowTypeToSQL(t) {
  * @param table An Arrow table
  * @returns an array of fields
  */
-export function tableToFields(table) {
-  return table.schema.fields.map((field) => ({
+export function tableToFields(table: any) {
+  return table.schema.fields.map((field: any) => ({
     name: field.name,
     type: arrowTypeToSQL(field.type),
     is_array: false

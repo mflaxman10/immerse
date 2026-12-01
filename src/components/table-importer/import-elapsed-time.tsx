@@ -26,7 +26,7 @@ interface State {
 
 // Class to manage a second-interval timeout for a smooth, clock-like elapsed-time update
 class ImportElapsedTime extends React.PureComponent<Props, State> {
-  constructor(props) {
+  constructor(props: any) {
     super(props)
 
     this.timeoutId = undefined
@@ -42,7 +42,7 @@ class ImportElapsedTime extends React.PureComponent<Props, State> {
     this.tick()
   }
 
-  UNSAFE_componentWillReceiveProps(nextProps) {
+  UNSAFE_componentWillReceiveProps(nextProps: any) {
     if (this.startTime !== nextProps.startTime) {
       if (this.timeoutId) {
         clearTimeout(this.timeoutId)

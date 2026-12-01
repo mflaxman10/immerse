@@ -64,7 +64,7 @@ export const PercentageViewToggle = ({
 
 type Props = OwnProps & MappedProps
 
-const multiSourceLabel = (source, selectedMultiSourcePanel) => (
+const multiSourceLabel = (source: any, selectedMultiSourcePanel: any) => (
   <div className="chart-editor-source">
     Source {selectedMultiSourcePanel + 1}
     {source && source.table ? ` - ${source.table}` : ""}
@@ -72,7 +72,7 @@ const multiSourceLabel = (source, selectedMultiSourcePanel) => (
 )
 
 const mapStateToProps = (
-  _state,
+  _state: any,
   {
     formattedDimensions,
     formattedMeasures,

@@ -3,7 +3,6 @@
 
 import { numberWithCommas } from "utils/helpers"
 import moment from "moment"
-import { TTableRefreshInfo } from "@heavyai/connector/dist/browser-connector"
 
 export const buildTablePreviewMetrics = ({
   columns = 0,
@@ -22,7 +21,7 @@ export const buildTablePreviewMetrics = ({
   importStartTime?: number
   importEndTime?: number
   isFsiConnectedSource?: boolean
-  refreshInfo?: TTableRefreshInfo
+  refreshInfo?: any
 }) => {
   const metrics = [
     {

@@ -151,7 +151,9 @@ export const columnsInExpression = (
   }
   if (expr.type === "expr_list") {
     return columnList.concat(
-      ...expr.value.map((e) => columnsInExpression(e, includeAlias, columnList))
+      ...expr.value.map((e: any) =>
+        columnsInExpression(e, includeAlias, columnList)
+      )
     )
   }
 
@@ -221,7 +223,7 @@ export const aggrFuncWithAlias = (
     type: "aggr_func",
     name: func,
     args,
-    over: null,
+    over: null as any,
     as: alias
   }
 }
@@ -514,7 +516,7 @@ export const addSampleRatio = (query: string, limit: number) => {
             // Use filters + data sources from the original query
             from: queryAST.from,
             where: queryAST.where,
-            limit: null
+            limit: null as any
           }
         }
       ]

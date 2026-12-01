@@ -181,7 +181,7 @@ export const mapStateToProps = () => {
     vegaChannel.setSignalValues(signals)
     useDebouncedSetSignalValues = false
   }, SET_SIGNAL_DEBOUNCE)
-  const setData = (data) => {
+  const setData = (data: any) => {
     debouncedSetSignalValues.flush()
     vegaChannel.setData(data)
   }
@@ -191,7 +191,7 @@ export const mapStateToProps = () => {
   // component from another component
   const debouncedFetchData = debounce(
     (dashboardId, tabId, id, querySpec, isEditingChart) => {
-      store.dispatch(
+      ;(store as any).dispatch(
         fetchData(dashboardId, tabId, id, querySpec, isEditingChart, forceFetch)
       )
       forceFetch = false
@@ -685,19 +685,22 @@ export const mapStateToProps = () => {
         if (outliersEnabled && outliersData?.length > 0) {
           for (const o of outliersData) {
             const key = o.dimension0
-            if (!outliersByDimension[key]) {
-              outliersByDimension[key] = []
+            if (!(outliersByDimension as any)[key]) {
+              ;(outliersByDimension as any)[key] = []
             }
-            outliersByDimension[key].push(o)
+            ;(outliersByDimension as any)[key].push(o)
           }
 
           Object.keys(outliersByDimension).forEach((key) => {
-            outliersByDimension[key].sort((a, b) => a.measure0 - b.measure0)
+            ;(outliersByDimension as any)[key].sort(
+              (a: any, b: any) => a.measure0 - b.measure0
+            )
           })
         }
 
         return table.map((row) => {
-          const rowOutliers = outliersByDimension[row?.dimension0] || []
+          const rowOutliers =
+            (outliersByDimension as any)[row?.dimension0] || []
           const sortedOutliers =
             rowOutliers.length > 0
               ? {
@@ -754,7 +757,7 @@ export const mapStateToProps = () => {
         }
       })
 
-      const transformBoxPlotAndOutliersData = (source, index) => {
+      const transformBoxPlotAndOutliersData = (source: any, index: any) => {
         if (!source || source.length === 0) {
           return []
         }
@@ -795,7 +798,7 @@ export const mapStateToProps = () => {
       { boxPlotTable, violinPlotTable, tooltipTable },
       baseMeasureSettings
     ) => {
-      const isArrayWithData = (arr) => Array.isArray(arr) && arr.length > 0
+      const isArrayWithData = (arr: any) => Array.isArray(arr) && arr.length > 0
 
       const baseEmpty =
         !isArrayWithData(boxPlotTable) || !isArrayWithData(tooltipTable)
@@ -833,11 +836,11 @@ export const mapStateToProps = () => {
           formatted: {}
         }
       }
-      const sortedDimensions = data.reduce(
+      const sortedDimensions: any = data.reduce(
         (acc, datum) => {
-          const dimension = datum.dimension0
+          const dimension = (datum as any).dimension0
           acc.dimensions.push(dimension)
-          acc.formatted[dimension] = dimension
+          ;(acc.formatted as any)[dimension] = dimension
           return acc
         },
         { dimensions: [], formatted: {} }
@@ -1058,7 +1061,7 @@ export const mapStateToProps = () => {
     "colorDomainSelector",
     dataSelectionsSelector,
     dataSelector,
-    () => {
+    (): any => {
       return []
       // return data.reduce((layerMappingsAcc, layer, index) => {
       //   const { table: layerData } = layer
@@ -1128,7 +1131,9 @@ export const mapStateToProps = () => {
     crossfilterTokensSelector,
     (id, dataSelections, crossfilterTokens) => {
       const dataSources = new Set(
-        crossfilterTokens.filter((r) => r.chartId === id).map((r) => r.table)
+        crossfilterTokens
+          .filter((r: any) => r.chartId === id)
+          .map((r: any) => r.table)
       )
       dataSelections.forEach((ds) => {
         if (ds.table && ds.table.name) {
@@ -1199,7 +1204,7 @@ export const mapStateToProps = () => {
 
       // if there are no remaining filters, clear all filters
       if (values.length === 0) {
-        store.dispatch(clearFilterByName(crossfilterName))
+        ;(store as any).dispatch(clearFilterByName(crossfilterName))
         return
       }
 
@@ -1220,7 +1225,7 @@ export const mapStateToProps = () => {
     (crossfilterName) => (_name: string, evt: boolean | null) => {
       if (evt) {
         setTimeout(() => {
-          store.dispatch(clearFilterByName(crossfilterName))
+          ;(store as any).dispatch(clearFilterByName(crossfilterName))
         }, 0)
       }
     }
@@ -1465,7 +1470,7 @@ export const mapStateToProps = () => {
     }
   )
 
-  return (state, props) => {
+  return (state: any, props: any) => {
     selectors.recalculate(state, props)
 
     const { width } = props.chart
@@ -1541,16 +1546,16 @@ export const mapDispatchToProps = () => {
 
   // this function also receives ownProps - we don't want it to "recalculate"
   // the action creators if ownProps changes
-  return (dispatch) => actions(dispatch)
+  return (dispatch: any) => actions(dispatch)
 }
-export const mergeProps = (stateProps, dispatchProps) => ({
+export const mergeProps = (stateProps: any, dispatchProps: any) => ({
   ...stateProps,
   ...dispatchProps
 })
 
 export const options = {
   pure: true,
-  areStatesEqual: (next, prev) =>
+  areStatesEqual: (next: any, prev: any) =>
     next.omnifilters === prev.omnifilters && next.parameters === prev.parameters
 }
 

@@ -36,7 +36,7 @@ ChartSettings.propTypes = {
   updateChart: PropTypes.func.isRequired
 }
 
-export function ChartSettings(props) {
+export function ChartSettings(props: any) {
   const { id, dispatch, updateChart } = props
 
   const onValueChangeWithShowNulls = useOnValueChangeWithShowNulls(
@@ -55,7 +55,7 @@ export function ChartSettings(props) {
   const onValueChangeWithCap = useOnValueChangeWithCap(id, updateChart)
 
   const onValueChangeWithLayerVisibility = useCallback(
-    (layerId) => (value) => {
+    (layerId: any) => (value: any) => {
       dispatch(
         RasterChartActions.setLayerZoomThreshold(
           id,
@@ -70,7 +70,7 @@ export function ChartSettings(props) {
   )
 
   const onValueChangeWithLayerOpacity = useCallback(
-    (layerId) => (value) => {
+    (layerId: any) => (value: any) => {
       dispatch(
         RasterChartActions.setLayerOpacity(
           id,
@@ -101,7 +101,7 @@ export function ChartSettings(props) {
             </div>
           </>
         )}
-        {props.chart.layers.map((layer, i) => (
+        {props.chart.layers.map((layer: any, i: any) => (
           <SettingsPanel panelTitle={`Layer ${i + 1}`} key={i}>
             {layerSupportsMasterSetting(
               layer.type,
@@ -146,7 +146,7 @@ export function ChartSettings(props) {
   }
 
   const ChartSettingsComponent =
-    chartSettingsComponents[props.chart.type] || DefaultChartSettings
+    (chartSettingsComponents as any)[props.chart.type] || DefaultChartSettings
 
   return (
     <ChartSettingsComponent

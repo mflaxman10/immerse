@@ -12,7 +12,7 @@ import { isBaseDimCategoricalColoringChart } from "reducers/charts/helpers/color
 export default {
   [scalesConstants.SET_COLOR_DOMAIN](
     state: ChartsState,
-    { chartId, colorDomain }
+    { chartId, colorDomain }: any
   ) {
     return {
       ...state,
@@ -29,7 +29,10 @@ export default {
     }
   },
 
-  [scalesConstants.CLEAR_COLOR_DOMAIN](state: ChartsState, { chartId }) {
+  [scalesConstants.CLEAR_COLOR_DOMAIN](
+    state: ChartsState,
+    { chartId }: any
+  ): any {
     return {
       ...state,
       [chartId]: {
@@ -47,7 +50,7 @@ export default {
 
   [scalesConstants.SET_COLOR_MEASURE_COLOR_SCHEME](
     state: ChartsState,
-    { chartId, colorScheme }
+    { chartId, colorScheme }: any
   ) {
     return {
       ...state,
@@ -66,7 +69,7 @@ export default {
 
   [scalesConstants.TOGGLE_REVERSE_COLOR_MEASURE_COLOR_PALETTE](
     state: ChartsState,
-    { chartId, paletteReversed }
+    { chartId, paletteReversed }: any
   ) {
     return {
       ...state,

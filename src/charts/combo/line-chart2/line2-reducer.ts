@@ -12,7 +12,7 @@ import { X_AXIS_DIMENSION_LABEL } from "./line2-consts"
 import { Y_AXIS_ORIENTATIONS } from "constants/charts"
 
 export default {
-  [line2ActionTypes.RECEIVE_DATA](state, { id, data }) {
+  [line2ActionTypes.RECEIVE_DATA](state: any, { id, data }: any) {
     return {
       ...state,
       [id]: {
@@ -22,7 +22,7 @@ export default {
       }
     }
   },
-  [line2ActionTypes.REQUEST_DATA](state, { id }) {
+  [line2ActionTypes.REQUEST_DATA](state: any, { id }: any) {
     return {
       ...state,
       [id]: {
@@ -31,7 +31,7 @@ export default {
       }
     }
   },
-  [line2ActionTypes.REQUEST_RANGE_DATA](state, { id }) {
+  [line2ActionTypes.REQUEST_RANGE_DATA](state: any, { id }: any) {
     return {
       ...state,
       [id]: {
@@ -40,7 +40,7 @@ export default {
       }
     }
   },
-  [line2ActionTypes.RECEIVE_RANGE_DATA](state, { id, rangeData }) {
+  [line2ActionTypes.RECEIVE_RANGE_DATA](state: any, { id, rangeData }: any) {
     return {
       ...state,
       [id]: {
@@ -50,7 +50,7 @@ export default {
       }
     }
   },
-  [line2ActionTypes.ENABLE_RANGE_CHART](state, { id, shouldBeOn }) {
+  [line2ActionTypes.ENABLE_RANGE_CHART](state: any, { id, shouldBeOn }: any) {
     return {
       ...state,
       [id]: {
@@ -64,16 +64,19 @@ export default {
       }
     }
   },
-  [line2ActionTypes.SET_CUSTOM_X_DOMAIN_LABEL]: (charts, { id, label }) => ({
+  [line2ActionTypes.SET_CUSTOM_X_DOMAIN_LABEL]: (
+    charts: any,
+    { id, label }: any
+  ) => ({
     ...charts,
     [id]: {
       ...charts[id],
       customXDomainLabel: label
     }
   }),
-  [line2ActionTypes.SET_X_AXIS_LABEL](state, { id, label }) {
+  [line2ActionTypes.SET_X_AXIS_LABEL](state: any, { id, label }: any) {
     const chart = state[id]
-    const dimensions = chart.dimensions.map((dimension) =>
+    const dimensions = chart.dimensions.map((dimension: any) =>
       isXAxisDimension(dimension)
         ? {
             ...dimension,
@@ -89,7 +92,7 @@ export default {
       }
     }
   },
-  [line2ActionTypes.SET_Y_AXIS_LABEL](state, { id, label }) {
+  [line2ActionTypes.SET_Y_AXIS_LABEL](state: any, { id, label }: any) {
     return {
       ...state,
       [id]: {
@@ -98,7 +101,7 @@ export default {
       }
     }
   },
-  [line2ActionTypes.SET_Y2_AXIS_LABEL](state, { id, label }) {
+  [line2ActionTypes.SET_Y2_AXIS_LABEL](state: any, { id, label }: any) {
     return {
       ...state,
       [id]: {
@@ -107,9 +110,9 @@ export default {
       }
     }
   },
-  [line2ActionTypes.SET_Y_AXIS_DOMAIN](state, { id, extent }) {
+  [line2ActionTypes.SET_Y_AXIS_DOMAIN](state: any, { id, extent }: any) {
     const measures = clone(state[id].measures)
-    measures.forEach((measure) => {
+    measures.forEach((measure: any) => {
       if (measure.yAxisOrientation !== Y_AXIS_ORIENTATIONS.RIGHT) {
         measure.minMax = extent
       }
@@ -123,9 +126,9 @@ export default {
       }
     }
   },
-  [line2ActionTypes.SET_Y2_AXIS_DOMAIN](state, { id, extent }) {
+  [line2ActionTypes.SET_Y2_AXIS_DOMAIN](state: any, { id, extent }: any) {
     const measures = clone(state[id].measures)
-    measures.forEach((measure) => {
+    measures.forEach((measure: any) => {
       if (measure.yAxisOrientation === Y_AXIS_ORIENTATIONS.RIGHT) {
         measure.minMax = extent
       }
@@ -139,9 +142,9 @@ export default {
       }
     }
   },
-  [line2ActionTypes.SET_X_AXIS_DOMAIN](state, { id, extent }) {
+  [line2ActionTypes.SET_X_AXIS_DOMAIN](state: any, { id, extent }: any) {
     const chart = state[id]
-    const dimensions = chart.dimensions.map((dimension) =>
+    const dimensions = chart.dimensions.map((dimension: any) =>
       isXAxisDimension(dimension)
         ? {
             ...dimension,
@@ -160,9 +163,12 @@ export default {
       }
     }
   },
-  [line2ActionTypes.SET_X_AXIS_DOMAIN_AUTO](state, { chartId, extent }) {
+  [line2ActionTypes.SET_X_AXIS_DOMAIN_AUTO](
+    state: any,
+    { chartId, extent }: any
+  ) {
     const chart = state[chartId]
-    const dimensions = chart.dimensions.map((dimension) =>
+    const dimensions = chart.dimensions.map((dimension: any) =>
       isXAxisDimension(dimension)
         ? {
             ...dimension,
@@ -181,8 +187,8 @@ export default {
     }
   },
   [line2ActionTypes.SET_X_AXIS_DOMAIN_AUTO_MULTI_SOURCE](
-    state,
-    { chartId, multiSourceIndex, extent }
+    state: any,
+    { chartId, multiSourceIndex, extent }: any
   ) {
     const chart = state[chartId]
     const index = getXAxisDimensionIndex(chart.dimensions, multiSourceIndex)
@@ -203,7 +209,10 @@ export default {
       }
     }
   },
-  [line2ActionTypes.SET_MARK_TYPE](state, { id, index, newMarkType }) {
+  [line2ActionTypes.SET_MARK_TYPE](
+    state: any,
+    { id, index, newMarkType }: any
+  ) {
     const chart = state[id]
     const { markTypes } = chart
     const newMarkTypes =
@@ -217,7 +226,7 @@ export default {
       }
     }
   },
-  [line2ActionTypes.REMOVE_MARK_TYPE](state, { id, index }) {
+  [line2ActionTypes.REMOVE_MARK_TYPE](state: any, { id, index }: any) {
     const chart = state[id]
 
     // markTypes may be "sparse", ex: ["line",, "line"] - index 1 is a "hole".
@@ -235,7 +244,7 @@ export default {
       }
     }
   },
-  [line2ActionTypes.TOGGLE_X_DOMAIN_LOCK](state, { id, isLocked }) {
+  [line2ActionTypes.TOGGLE_X_DOMAIN_LOCK](state: any, { id, isLocked }: any) {
     return {
       ...state,
       [id]: {
@@ -244,13 +253,13 @@ export default {
       }
     }
   },
-  [line2ActionTypes.CLEAR_X_DOMAIN_LOCKS](state, { id }) {
+  [line2ActionTypes.CLEAR_X_DOMAIN_LOCKS](state: any, { id }: any) {
     const chart = state[id]
     if (chart.elasticX) {
       return state
     }
 
-    const dimensions = chart.dimensions.map((dimension) =>
+    const dimensions = chart.dimensions.map((dimension: any) =>
       isXAxisDimension(dimension)
         ? {
             ...dimension,
@@ -268,9 +277,12 @@ export default {
       }
     }
   },
-  [line2ActionTypes.TOGGLE_Y_DOMAIN_LOCK](state, { id, isLocked, extent }) {
+  [line2ActionTypes.TOGGLE_Y_DOMAIN_LOCK](
+    state: any,
+    { id, isLocked, extent }: any
+  ) {
     const measures = clone(state[id].measures)
-    measures.forEach((measure) => {
+    measures.forEach((measure: any) => {
       if (measure.yAxisOrientation !== Y_AXIS_ORIENTATIONS.RIGHT) {
         measure.minMax = isLocked ? extent : null
       }
@@ -284,9 +296,12 @@ export default {
       }
     }
   },
-  [line2ActionTypes.TOGGLE_Y2_DOMAIN_LOCK](state, { id, isLocked, extent }) {
+  [line2ActionTypes.TOGGLE_Y2_DOMAIN_LOCK](
+    state: any,
+    { id, isLocked, extent }: any
+  ) {
     const measures = clone(state[id].measures)
-    measures.forEach((measure) => {
+    measures.forEach((measure: any) => {
       if (measure.yAxisOrientation === Y_AXIS_ORIENTATIONS.RIGHT) {
         measure.minMax = isLocked ? extent : null
       }
@@ -300,7 +315,10 @@ export default {
       }
     }
   },
-  [line2ActionTypes.SET_Y_AXIS_ORIENTATION](state, { id, index, orientation }) {
+  [line2ActionTypes.SET_Y_AXIS_ORIENTATION](
+    state: any,
+    { id, index, orientation }: any
+  ) {
     const chart = state[id]
 
     return {
@@ -319,9 +337,9 @@ export default {
       }
     }
   },
-  [line2ActionTypes.SET_EXTRACT](state, { id, extract }) {
+  [line2ActionTypes.SET_EXTRACT](state: any, { id, extract }: any) {
     const chart = state[id]
-    const dimensions = chart.dimensions.map((dimension) =>
+    const dimensions = chart.dimensions.map((dimension: any) =>
       dimension.name === X_AXIS_DIMENSION_LABEL && dimension.value
         ? {
             ...dimension,
@@ -340,9 +358,9 @@ export default {
       }
     }
   },
-  [line2ActionTypes.SET_BINNING](state, { id, bin }) {
+  [line2ActionTypes.SET_BINNING](state: any, { id, bin }: any) {
     const chart = state[id]
-    const dimensions = chart.dimensions.map((dimension) =>
+    const dimensions = chart.dimensions.map((dimension: any) =>
       dimension.name === X_AXIS_DIMENSION_LABEL && dimension.value
         ? {
             ...dimension,
@@ -361,9 +379,9 @@ export default {
       }
     }
   },
-  [line2ActionTypes.SET_AUTO_BIN](state, { id, isSelected }) {
+  [line2ActionTypes.SET_AUTO_BIN](state: any, { id, isSelected }: any) {
     const chart = state[id]
-    const dimensions = chart.dimensions.map((dimension) =>
+    const dimensions = chart.dimensions.map((dimension: any) =>
       dimension.name === X_AXIS_DIMENSION_LABEL && dimension.value && isSelected
         ? {
             ...dimension,
@@ -381,7 +399,7 @@ export default {
       }
     }
   },
-  [line2ActionTypes.BRUSH_RANGE_CHANGE](state, { id, extent }) {
+  [line2ActionTypes.BRUSH_RANGE_CHANGE](state: any, { id, extent }: any) {
     return {
       ...state,
       [id]: {
@@ -390,7 +408,10 @@ export default {
       }
     }
   },
-  [line2ActionTypes.DISABLE_LINE_CHART_DIMENSION](state, { id, index }) {
+  [line2ActionTypes.DISABLE_LINE_CHART_DIMENSION](
+    state: any,
+    { id, index }: any
+  ) {
     const chart = state[id]
     return {
       ...state,
@@ -404,7 +425,10 @@ export default {
       }
     }
   },
-  [line2ActionTypes.ENABLE_LINE_CHART_DIMENSION](state, { id, index }) {
+  [line2ActionTypes.ENABLE_LINE_CHART_DIMENSION](
+    state: any,
+    { id, index }: any
+  ) {
     const chart = state[id]
     return {
       ...state,
@@ -419,8 +443,8 @@ export default {
     }
   },
   [line2ActionTypes.ENABLE_LINE_CHART_COLOR_DIMENSION_MULTI_SOURCE](
-    state,
-    { id, multiSourceIndex }
+    state: any,
+    { id, multiSourceIndex }: any
   ) {
     const chart = state[id]
     const index = getColorDimensionIndex(chart.dimensions, multiSourceIndex)
@@ -437,7 +461,10 @@ export default {
       }
     }
   },
-  [line2ActionTypes.DISABLE_LINE_CHART_MEASURE](state, { id, index }) {
+  [line2ActionTypes.DISABLE_LINE_CHART_MEASURE](
+    state: any,
+    { id, index }: any
+  ) {
     const chart = state[id]
     return {
       ...state,
@@ -451,7 +478,7 @@ export default {
       }
     }
   },
-  [line2ActionTypes.ENABLE_LINE_CHART_MEASURE](state, { id, index }) {
+  [line2ActionTypes.ENABLE_LINE_CHART_MEASURE](state: any, { id, index }: any) {
     const chart = state[id]
     return {
       ...state,
@@ -466,8 +493,8 @@ export default {
     }
   },
   [line2ActionTypes.CHANGE_MEASURE_FORMAT](
-    state,
-    { id, index, format, formatType }
+    state: any,
+    { id, index, format, formatType }: any
   ) {
     const chart = state[id]
     const measures =
@@ -495,14 +522,14 @@ export default {
     }
   },
   [line2ActionTypes.CHANGE_DIMENSION_FORMAT](
-    state,
-    { id, format: dateFormat, dimensionIndex }
+    state: any,
+    { id, format: dateFormat, dimensionIndex }: any
   ) {
     const chart = state[id]
 
     const dimensions =
       chart.type === "heat"
-        ? chart.dimensions.map((dimension, index) =>
+        ? chart.dimensions.map((dimension: any, index: any) =>
             index === dimensionIndex
               ? {
                   ...dimension,
@@ -510,7 +537,7 @@ export default {
                 }
               : dimension
           )
-        : chart.dimensions.map((dimension) =>
+        : chart.dimensions.map((dimension: any) =>
             dimension.value
               ? {
                   ...dimension,
@@ -527,7 +554,7 @@ export default {
       }
     }
   },
-  [line2ActionTypes.CLEAR_AXIS_LABELS](state, { id }) {
+  [line2ActionTypes.CLEAR_AXIS_LABELS](state: any, { id }: any) {
     return {
       ...state,
       [id]: {
@@ -537,7 +564,10 @@ export default {
       }
     }
   },
-  [line2ActionTypes.SET_COLORS_NOT_DIRTY](state, { id, multiSourceIndex }) {
+  [line2ActionTypes.SET_COLORS_NOT_DIRTY](
+    state: any,
+    { id, multiSourceIndex }: any
+  ) {
     const chart = state[id]
 
     if (multiSourceIndex === undefined) {
@@ -567,7 +597,7 @@ export default {
       }
     }
   },
-  [line2ActionTypes.RESET_COLORS](state, { id, multiSourceIndex }) {
+  [line2ActionTypes.RESET_COLORS](state: any, { id, multiSourceIndex }: any) {
     const chart = state[id]
     const { key, val, lineStyle } =
       multiSourceIndex === undefined
@@ -592,8 +622,8 @@ export default {
     }
   },
   [line2ActionTypes.SET_CHART_FILTER_STRING_MULTISOURCE](
-    state,
-    { chartId, multiSourceIndex, filter }
+    state: any,
+    { chartId, multiSourceIndex, filter }: any
   ) {
     const chart = state[chartId]
 
@@ -611,8 +641,8 @@ export default {
     }
   },
   [line2ActionTypes.SET_CHART_BIN_EXTENT_AND_FILTER_STRING_MULTISOURCE](
-    state,
-    { chartId, multiSourceIndex, extent, filter }
+    state: any,
+    { chartId, multiSourceIndex, extent, filter }: any
   ) {
     const chart = state[chartId]
     const index = getXAxisDimensionIndex(chart.dimensions, multiSourceIndex)

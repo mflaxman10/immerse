@@ -64,7 +64,7 @@ const CustomSQLSideBrowser = ({
 
   useEffect(() => {
     if (
-      allDataSources.every((dataSourceGroup) => !dataSourceGroup.length) &&
+      allDataSources.every((dataSourceGroup: any) => !dataSourceGroup.length) &&
       !isLoadingDataSources
     ) {
       actions.getDataSourcesList()
@@ -149,13 +149,13 @@ const CustomSQLSideBrowser = ({
                       }
                     : "Source"
                 }
-                onChange={(option) => setDataSource(option.value)}
+                onChange={(option: any) => setDataSource(option.value)}
               />
 
               <DataColumnSelector
                 data={columnData}
                 searchFieldLabel="Search columns"
-                onSelectRow={(column) => {
+                onSelectRow={(column: any) => {
                   const columnVal = getFullColumnName(column, "value")
                   onSelectRow(columnVal, column.is_array)
                 }}
@@ -188,7 +188,7 @@ const CustomSQLSideBrowser = ({
   )
 }
 
-const mapStateToProps = (state) => ({
+const mapStateToProps = (state: any) => ({
   allDataSources: sortedDataSourcesSelector(
     state.dashboard.dataSources,
     state.tables.list
@@ -196,7 +196,7 @@ const mapStateToProps = (state) => ({
   isLoadingDataSources: state.tables.loading
 })
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = (dispatch: any) => ({
   actions: bindActionCreators(
     {
       getDataSourcesList

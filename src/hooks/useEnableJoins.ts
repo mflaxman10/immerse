@@ -12,7 +12,7 @@ import { AppState } from "vega/charts/types"
 export const useEnableJoins = () => {
   const roles = useSelector((state: AppState) => state.connection.roles)
   return (
-    getFeatureFlag(available_feature_flags.ENABLE_JOINS) ||
+    getFeatureFlag((available_feature_flags as any).ENABLE_JOINS) ||
     roles.includes(JOINS_ACCESS)
   )
 }

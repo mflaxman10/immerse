@@ -36,11 +36,11 @@ describe("combo chart reducer", () => {
   describe("SET_EXTRACT action", () => {
     const extract = "day"
     const action = Line2Actions.setExtract(id, extract)
-    const state = line2Reducer[action.type](initialState, action)
+    const state = (line2Reducer as any)[action.type](initialState, action)
 
     it("should only set extract of x axis dimensions", () => {
       const nonXDimension = state[id].dimensions.filter(
-        (dim) => dim.name !== X_AXIS_DIMENSION_LABEL
+        (dim: any) => dim.name !== X_AXIS_DIMENSION_LABEL
       )
       expect(nonXDimension).to.not.have.property("autobin")
       expect(nonXDimension).to.not.have.property("extract")
@@ -49,7 +49,7 @@ describe("combo chart reducer", () => {
 
     it("should not set extract on X dimensions that have no value", () => {
       const nullXDimension = state[id].dimensions.filter(
-        (dim) => dim.name === X_AXIS_DIMENSION_LABEL && !dim.value
+        (dim: any) => dim.name === X_AXIS_DIMENSION_LABEL && !dim.value
       )
 
       expect(nullXDimension).to.not.have.property("autobin")
@@ -58,10 +58,10 @@ describe("combo chart reducer", () => {
     })
     it("should set all extract params on x dimensions with a truthy value", () => {
       const xDimensions = state[id].dimensions.filter(
-        (dim) => dim.name === X_AXIS_DIMENSION_LABEL && dim.value
+        (dim: any) => dim.name === X_AXIS_DIMENSION_LABEL && dim.value
       )
 
-      xDimensions.forEach((dim) => {
+      xDimensions.forEach((dim: any) => {
         expect(dim).to.have.property("autobin", false)
         expect(dim).to.have.property("extract", true)
         expect(dim).to.have.property("timeBin", "day")
@@ -72,11 +72,11 @@ describe("combo chart reducer", () => {
   describe("SET_BINNING action", () => {
     const bin = "quater"
     const action = Line2Actions.setBinning(id, bin)
-    const state = line2Reducer[action.type](initialState, action)
+    const state = (line2Reducer as any)[action.type](initialState, action)
 
     it("should only set binning of x axis dimensions", () => {
       const nonXDimension = state[id].dimensions.filter(
-        (dim) => dim.name !== X_AXIS_DIMENSION_LABEL
+        (dim: any) => dim.name !== X_AXIS_DIMENSION_LABEL
       )
       expect(nonXDimension).to.not.have.property("autobin")
       expect(nonXDimension).to.not.have.property("extract")
@@ -85,7 +85,7 @@ describe("combo chart reducer", () => {
 
     it("should not set binning on X dimensions that have no value", () => {
       const nullXDimension = state[id].dimensions.filter(
-        (dim) => dim.name === X_AXIS_DIMENSION_LABEL && !dim.value
+        (dim: any) => dim.name === X_AXIS_DIMENSION_LABEL && !dim.value
       )
 
       expect(nullXDimension).to.not.have.property("autobin")
@@ -94,9 +94,9 @@ describe("combo chart reducer", () => {
     })
     it("should set binning on all x dimensions with a truthy value", () => {
       const xDimensions = state[id].dimensions.filter(
-        (dim) => dim.name === X_AXIS_DIMENSION_LABEL && dim.value
+        (dim: any) => dim.name === X_AXIS_DIMENSION_LABEL && dim.value
       )
-      xDimensions.forEach((dim) => {
+      xDimensions.forEach((dim: any) => {
         expect(dim).to.have.property("autobin", false)
         expect(dim).to.have.property("extract", false)
         expect(dim).to.have.property("timeBin", bin)
@@ -106,11 +106,11 @@ describe("combo chart reducer", () => {
 
   describe("SET_AUTOBIN action", () => {
     const action = Line2Actions.setAutoBin(id, { isSelected: true })
-    const state = line2Reducer[action.type](initialState, action)
+    const state = (line2Reducer as any)[action.type](initialState, action)
 
     it("should only set autobinning of x axis dimensions", () => {
       const nonXDimension = state[id].dimensions.filter(
-        (dim) => dim.name !== X_AXIS_DIMENSION_LABEL
+        (dim: any) => dim.name !== X_AXIS_DIMENSION_LABEL
       )
       expect(nonXDimension).to.not.have.property("autobin")
       expect(nonXDimension).to.not.have.property("extract")
@@ -119,7 +119,7 @@ describe("combo chart reducer", () => {
 
     it("should not set autobinning on X dimensions that have no value", () => {
       const nullXDimension = state[id].dimensions.filter(
-        (dim) => dim.name === X_AXIS_DIMENSION_LABEL && !dim.value
+        (dim: any) => dim.name === X_AXIS_DIMENSION_LABEL && !dim.value
       )
 
       expect(nullXDimension).to.not.have.property("autobin")
@@ -128,9 +128,9 @@ describe("combo chart reducer", () => {
     })
     it("should set autobinning on all x dimensions with a truthy value", () => {
       const xDimensions = state[id].dimensions.filter(
-        (dim) => dim.name === X_AXIS_DIMENSION_LABEL && dim.value
+        (dim: any) => dim.name === X_AXIS_DIMENSION_LABEL && dim.value
       )
-      xDimensions.forEach((dim) => {
+      xDimensions.forEach((dim: any) => {
         expect(dim).to.have.property("autobin", true)
         expect(dim).to.have.property("extract", false)
         expect(dim).to.have.property("timeBin", "auto")
@@ -141,20 +141,25 @@ describe("combo chart reducer", () => {
   describe("CHANGE_DIMENSION_FORMAT", () => {
     const dateFormat = "dateFormat"
     const action = Line2Actions.changeDimensionFormat(id, dateFormat)
-    const state = (line2Reducer[action.type] as any)(initialState, action)
+    const state = ((line2Reducer as any)[action.type] as any)(
+      initialState,
+      action
+    )
 
     it("should set the dateFormat of all dimensions with a non-null value", () => {
-      const nonNullDimensions = state[id].dimensions.filter((dim) =>
+      const nonNullDimensions = state[id].dimensions.filter((dim: any) =>
         Boolean(dim.value)
       )
-      nonNullDimensions.forEach((dim) => {
+      nonNullDimensions.forEach((dim: any) => {
         expect(dim).to.have.property("dateFormat", dateFormat)
       })
     })
 
     it("should not set the dateFormat of all dimensions with a falsy value", () => {
-      const nullDimensions = state[id].dimensions.filter((dim) => !dim.value)
-      nullDimensions.forEach((dim) => {
+      const nullDimensions = state[id].dimensions.filter(
+        (dim: any) => !dim.value
+      )
+      nullDimensions.forEach((dim: any) => {
         expect(dim).to.not.have.property("dateFormat")
       })
     })
@@ -166,11 +171,11 @@ describe("combo chart reducer", () => {
     const action = {
       type: actionType,
       chartId: id,
-      multiSourceIndex: null,
+      multiSourceIndex: null as any,
       extent: [0, 1],
       filter: "filter"
     }
-    const state = line2Reducer[action.type](initialState, action)
+    const state = (line2Reducer as any)[action.type](initialState, action)
 
     it("updates filterString", () => {
       expect(state[id].filterString).to.deep.equal({ null: "filter" })

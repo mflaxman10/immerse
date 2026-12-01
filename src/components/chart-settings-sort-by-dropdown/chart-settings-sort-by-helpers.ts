@@ -66,10 +66,10 @@ export const buildSortByMeasures = (
   return sortByMeasures
 }
 
-export const buildSortByDimensions = (dimensions) =>
+export const buildSortByDimensions = (dimensions: any) =>
   Object.keys(dimensions).reduce((sortByDimensions, key) => {
     if (dimensions[key] && key !== "color" && dimensions[key].length) {
-      dimensions[key].forEach((dim) => {
+      dimensions[key].forEach((dim: any) => {
         const isCusomSql = dim.type === CUSTOM_SQL_SELECTOR_TYPE
         sortByDimensions.push({
           label: isCusomSql ? dim.name : dim.column.name || dim.column.value,
@@ -82,21 +82,28 @@ export const buildSortByDimensions = (dimensions) =>
   }, [])
 
 // dimension alias is called "dimension" in vega combo chart, so dimAlias is only from Vega Combo component
-export function createSortByOptions(dimensions, measures, dimAlias?) {
+export function createSortByOptions(
+  dimensions: any,
+  measures: any,
+  dimAlias?: any
+) {
   let allRowsValue = "countval"
 
-  const newDimensions = dimensions.reduce((total, current, index) => {
-    if (current.value && !current.inactive) {
-      total.push({
-        label: current.label,
-        value: dimAlias ? `${dimAlias}${index}` : `key${index}`,
-        type: current.custom ? "custom" : "A-Z"
-      })
-    }
-    return total
-  }, [])
+  const newDimensions = dimensions.reduce(
+    (total: any, current: any, index: any) => {
+      if (current.value && !current.inactive) {
+        total.push({
+          label: current.label,
+          value: dimAlias ? `${dimAlias}${index}` : `key${index}`,
+          type: current.custom ? "custom" : "A-Z"
+        })
+      }
+      return total
+    },
+    []
+  )
 
-  const newMeasures = measures.reduce((total, current) => {
+  const newMeasures = measures.reduce((total: any, current: any) => {
     const measureExistInArray = total.length ? measureValueAndAggType() : false
 
     if (
@@ -121,7 +128,7 @@ export function createSortByOptions(dimensions, measures, dimAlias?) {
     function measureValueAndAggType() {
       const aggType = current.aggType
       return total.every(
-        (measure) =>
+        (measure: any) =>
           aggType && measure.label === current.value && measure.type === aggType
       )
     }
@@ -134,7 +141,7 @@ export function createSortByOptions(dimensions, measures, dimAlias?) {
   return options
 }
 
-export function setCorrectOrderingValue(value) {
+export function setCorrectOrderingValue(value: any) {
   let order = "asc"
   if (value) {
     order = value.order === "asc" ? "desc" : "asc"

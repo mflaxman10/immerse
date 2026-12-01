@@ -39,7 +39,7 @@ export const SqlNotebookVisualization = ({
   }, [dataSize, data])
 
   // Updates chart state when settings change
-  const updateSettings = useCallback((settings) => {
+  const updateSettings = useCallback((settings: any) => {
     setChartState(settings)
   }, [])
 

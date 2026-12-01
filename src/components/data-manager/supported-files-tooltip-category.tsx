@@ -3,7 +3,7 @@
 
 import React from "react"
 
-const SupportedFilesTooltipCategory = ({ category, extensions, icon }) => (
+const SupportedFilesTooltipCategory = ({ category, extensions, icon }: any) => (
   <div className="table-importer-hint-pair">
     <div className="table-importer-hint-pair-icon">{icon}</div>
     <div className="table-importer-hint-pair-right">

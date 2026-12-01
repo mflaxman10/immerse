@@ -23,7 +23,7 @@ const measuresWithNumberFormat = (pipe as any)(
       )
   )
 )
-const defaultArray = []
+const defaultArray: any = []
 interface NumberFormattingProps {
   measures: Measure[]
   onNumberFormat: (value: string, index: number) => void

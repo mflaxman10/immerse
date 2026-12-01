@@ -1,10 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import {
-  TDatumType,
-  TTypeInfo
-} from "@heavyai/connector/dist/browser-connector"
+import { TDatumType } from "@heavyai/connector/dist/browser-connector"
 import { VegaCustomizableTopNOptions } from "vega/charts/types"
 import {
   isIntegerType,
@@ -212,8 +209,8 @@ type GroupableColumn = {
 export const isGroupableCategorical = (column: GroupableColumn) =>
   // This fixes the problem of array columns being filtered out, but will there be other side effects?
   // !column.is_array &&
-  (TEXT_TYPES[column.type] && column.is_dict) ||
-  BOOL_TYPES[column.type] ||
+  ((TEXT_TYPES as any)[column.type] && column.is_dict) ||
+  (BOOL_TYPES as any)[column.type] ||
   isIntegerType(column.type)
 
 export const isGroupableNumeric = (column: GroupableColumn) =>
@@ -228,7 +225,7 @@ export const isGroupableQuantitative = (column: GroupableColumn) =>
 export const isGroupable = (column: GroupableColumn) =>
   isGroupableCategorical(column) || isGroupableQuantitative(column)
 
-export const isGeo = ({ type }: TTypeInfo) =>
+export const isGeo = ({ type }: any) =>
   [
     // TODO: Maybe reconcile these w/ https://github.com/heavyai/immerse/blob/9ee79a0845dd8da82787e4be969a9a51a6d03706/src/components/table-importer/table-importer-helpers.js#L154-L158
     //  and https://github.com/heavyai/immerse/blob/3b9ce8e43bd786cf4afbd280d5748f55e74f7a99/src/reducers/importer-reducer.ts#L461-L466

@@ -35,7 +35,11 @@ export const getTablesMetaSuccess = (
 
 const TABLES_META_CACHE_KEY = "tablesmeta"
 
-export const getTablesMeta = () => async (dispatch, getState, services) => {
+export const getTablesMeta = () => async (
+  dispatch: any,
+  getState: any,
+  services: any
+) => {
   const {
     connection: {
       user: { url, username },

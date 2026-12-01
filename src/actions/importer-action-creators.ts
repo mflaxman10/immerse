@@ -2,11 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import {
-  TCopyParams,
-  TDetectResult,
   TImportHeaderRow,
-  TSourceType,
-  TTableRefreshInfo
+  TSourceType
 } from "@heavyai/connector/dist/browser-connector"
 import { AnyAction, Dispatch } from "redux"
 import moment from "moment"
@@ -90,13 +87,13 @@ import {
   setTableComment
 } from "../components/data-manager/services/comments.service"
 
-export const trackS3Import = (columnCount, rowCount) => ({
+export const trackS3Import = (columnCount: any, rowCount: any) => ({
   type: TRACK_S3_IMPORT,
   columnCount,
   rowCount
 })
 
-export const trackSourceImport = (columnCount, rowCount) => ({
+export const trackSourceImport = (columnCount: any, rowCount: any) => ({
   type: TRACK_SOURCE_IMPORT,
   columnCount,
   rowCount
@@ -120,12 +117,12 @@ export const updateColumnComment = (columnIndex: number, comment: string) => ({
   comment
 })
 
-export const toggleImportSettingsModal = (show) => ({
+export const toggleImportSettingsModal = (show: any) => ({
   type: TOGGLE_IMPORT_SETTINGS_MODAL,
   show
 })
 
-export const setImportSettings = (copyParams: TCopyParams) => ({
+export const setImportSettings = (copyParams: any) => ({
   type: SET_IMPORT_SETTINGS,
   copyParams
 })
@@ -146,7 +143,7 @@ export const createNewTableSuccess = () => ({
   type: CREATE_NEW_TABLE_SUCCESS
 })
 
-export const createNewTableError = (error) => ({
+export const createNewTableError = (error: any) => ({
   type: CREATE_NEW_TABLE_ERROR,
   error
 })
@@ -157,8 +154,8 @@ export const createNewTableError = (error) => ({
  * together with the row descriptors that we pass to createTablesAsync. So, since we're not calling
  * detectColumnTypes via connector for ODBC, we need to do the mashing-together ourselves here.
  */
-const cleanOdbcRowDescriptors = (rowDescriptor) =>
-  rowDescriptor.map((rowDesc) => ({
+const cleanOdbcRowDescriptors = (rowDescriptor: any) =>
+  rowDescriptor.map((rowDesc: any) => ({
     ...omit(rowDesc, ["is_not_valid", "clean_col_name", "col_name_modified"]),
     col_name: rowDesc.clean_col_name,
     col_type: {
@@ -203,7 +200,7 @@ export const importTableRequest = (filename: string) => ({
   filename
 })
 
-export const importTableError = (error) => ({
+export const importTableError = (error: any) => ({
   type: IMPORT_TABLE_ERROR,
   error
 })
@@ -220,22 +217,22 @@ export const importTableComplete = () => ({
   type: IMPORT_TABLE_COMPLETE
 })
 
-export const updateImportStartTime = (time) => ({
+export const updateImportStartTime = (time: any) => ({
   type: UPDATE_IMPORT_START_TIME,
   time
 })
 
-export const updateImportEndTime = (time) => ({
+export const updateImportEndTime = (time: any) => ({
   type: UPDATE_IMPORT_END_TIME,
   time
 })
 
-export const addEstimatedEndTime = (time) => ({
+export const addEstimatedEndTime = (time: any) => ({
   type: ADD_ESTIMATED_END_TIME,
   time
 })
 
-export const getImportStatusSuccess = (status) => ({
+export const getImportStatusSuccess = (status: any) => ({
   type: GET_IMPORT_STATUS_SUCCESS,
   status
 })
@@ -317,10 +314,10 @@ const setComments = async (importerState: ImporterState) => {
   }
 }
 
-const importFromOdbc = (appendTableName) => async (
-  dispatch,
-  getState,
-  services
+const importFromOdbc = (appendTableName: any) => async (
+  dispatch: any,
+  getState: any,
+  services: any
 ) => {
   dispatch(importTableRequest(""))
 
@@ -452,7 +449,7 @@ export const createNewTableAndImportData = () => async (
 
 // connecting
 
-export const setFSIRefreshInfo = (refreshInfo: TTableRefreshInfo) => ({
+export const setFSIRefreshInfo = (refreshInfo: any) => ({
   type: SET_FSI_CONNECT_REFRESH_INFO,
   refreshInfo
 })
@@ -662,12 +659,12 @@ export const getDataCatalogRequest = () => ({
   type: GET_DATA_CATALOG_REQUEST
 })
 
-export const getDataCatalogError = (error) => ({
+export const getDataCatalogError = (error: any) => ({
   type: GET_DATA_CATALOG_ERROR,
   error
 })
 
-export const getDataCatalogSuccess = (catalogItems) => ({
+export const getDataCatalogSuccess = (catalogItems: any) => ({
   type: GET_DATA_CATALOG_SUCCESS,
   catalogItems
 })
@@ -708,7 +705,7 @@ export const loadDataCatalogRequest = () => ({
   type: LOAD_DATA_CATALOG_FILE_REQUEST
 })
 
-export const loadDataCatalogError = (error) => ({
+export const loadDataCatalogError = (error: any) => ({
   type: LOAD_DATA_CATALOG_FILE_ERROR,
   error
 })
@@ -753,13 +750,13 @@ export const getImportPreviewDataRequest = (fileName = "") => ({
   pathName: fileName
 })
 
-export const getImportPreviewDataError = (error) => ({
+export const getImportPreviewDataError = (error: any) => ({
   type: GET_IMPORT_PREVIEW_DATA_ERROR,
   error
 })
 
 export const getImportPreviewDataSuccess = (
-  importPreviewData: TDetectResult,
+  importPreviewData: any,
   ctxTableFields?: RowDescription[] // columns from table being appended to, if table being appended to
 ) => ({
   type: GET_IMPORT_PREVIEW_DATA_SUCCESS,
@@ -864,7 +861,7 @@ const createRedshiftDetectColumnTypesPayload = (
   }
 }
 
-const detectOdbcColumnTypes = async (connectorState) => {
+const detectOdbcColumnTypes = async (connectorState: any) => {
   let detectColumnTypesPayload = {}
 
   switch (connectorState.type) {
@@ -892,7 +889,7 @@ const detectOdbcColumnTypes = async (connectorState) => {
       throw Error("detectOdbcColumnTypes failed with unknown connector type")
   }
 
-  const detectColumnTypesResponse: TDetectResult = await detectColumnTypesService(
+  const detectColumnTypesResponse: any = await detectColumnTypesService(
     detectColumnTypesPayload
   )
 
@@ -908,7 +905,7 @@ const buildCopyParams = (
   importerSettings: ImportSettings,
   fileName: string
 ) => {
-  const copyParams: TCopyParams = {
+  const copyParams: any = {
     ...importerSettings,
     has_header:
       importerSettings.has_header === undefined
@@ -1063,7 +1060,7 @@ export const getImportPreviewData = (appendTableName?: string | null) => async (
 
 export const submitLocalFileConnector = (
   uploadedFilenames: string[],
-  sourceType: TSourceType
+  sourceType: any
 ) => ({
   type: SUBMIT_LOCAL_FILE_CONNECTOR,
   uploadedFilenames, // await rewriteGeoArchiveFileNames(uploadedFilenames),
@@ -1083,7 +1080,7 @@ export const submitS3Connector = (
   requiresCredentials: boolean,
   accessKey = "",
   secretKey = "",
-  sourceType: TSourceType
+  sourceType: any
 ) => ({
   type: SUBMIT_S3_CONNECTOR,
   requiresCredentials,
@@ -1105,7 +1102,7 @@ export const submitServerFileConnector = (
   path
 })
 
-export const submitOdbcConnector = (payload) => ({
+export const submitOdbcConnector = (payload: any) => ({
   type: SUBMIT_ODBC_CONNECTOR,
   payload
 })
@@ -1114,7 +1111,7 @@ export const resetImporter = () => ({
   type: RESET_IMPORTER
 })
 
-export const displayImporterError = (errorMessage) => (dispatch) => {
+export const displayImporterError = (errorMessage: any) => (dispatch: any) => {
   dispatch(
     showDangerModal({
       title: "Importer Error",
@@ -1138,7 +1135,7 @@ interface ColumnTypeUpdate {
   encoding?: number
 }
 
-export const updateColumnName = (name, columnId) => ({
+export const updateColumnName = (name: any, columnId: any) => ({
   type: UPDATE_COLUMN_NAME,
   name,
   columnId

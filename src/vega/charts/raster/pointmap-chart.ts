@@ -20,7 +20,7 @@ import { getFiltersAppliedToChart } from "vega/constants/filter-metadata-types"
 
 import { FILTER_TYPE_BOUNDING_BOX } from "vega/constants/filter-type-constants"
 
-export function mapStateToProps({ charts, omnifilters }, { id }) {
+export function mapStateToProps({ charts, omnifilters }: any, { id }: any) {
   const chart = charts[id]
   const { data, isLoadingData } = chart
 
@@ -63,7 +63,7 @@ export function mapStateToProps({ charts, omnifilters }, { id }) {
   }
 }
 
-export function mapDispatchToProps(dispatch) {
+export function mapDispatchToProps(dispatch: any) {
   return {
     actions: bindActionCreators(
       {
@@ -78,7 +78,7 @@ export function mapDispatchToProps(dispatch) {
   }
 }
 
-export function mergeProps(stateProps, dispatchProps, ownProps) {
+export function mergeProps(stateProps: any, dispatchProps: any, ownProps: any) {
   return {
     ...ownProps,
     ...stateProps,
@@ -93,7 +93,7 @@ export const options = {
   pure: true,
 
   // I wish I had access to ownProps here so I could compare the actual chart
-  areStatesEqual: (next, prev) =>
+  areStatesEqual: (next: any, prev: any) =>
     next.charts === prev.charts && next.omnifilters === prev.omnifilters,
 
   areMergedPropsEqual: deepEqual

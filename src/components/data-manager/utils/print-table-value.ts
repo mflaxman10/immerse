@@ -4,7 +4,7 @@
 import moment from "moment"
 import "moment-duration-format"
 
-export const printFormattedTableValue = (value, meta) => {
+export const printFormattedTableValue = (value: any, meta: any) => {
   if (value === null) {
     return "NULL"
   }

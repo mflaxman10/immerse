@@ -33,7 +33,7 @@ import {
 import { ImmerseUITheme } from "utils/theme/types"
 import { currentTheme } from "utils/dark-mode-switcher"
 
-const { DASHBOARD_GRID_MARGIN } = available_feature_flags
+const { DASHBOARD_GRID_MARGIN } = available_feature_flags as any
 
 /**
  * This portion of the state exists to store user-configurable settings in

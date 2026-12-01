@@ -26,7 +26,7 @@ export function* handleUpdateWindbarbSettings({
   chartId,
   layerName = null,
   layerSpec = null
-}): Generator {
+}: any): Generator {
   const { dcFlag, ...chartStateSpec } = yield select(selectChart(chartId))
 
   const { id: dashboardId, selectedTabId: tabId } = yield select(
@@ -49,7 +49,7 @@ export function* handleUpdateWindbarbSettings({
   } = chartSpec
 
   if (dcChart && !chartSpec.hasError) {
-    const groupby = dimensions.filter(isSelectorUsable).map((d) => d.value)
+    const groupby = dimensions.filter(isSelectorUsable).map((d: any) => d.value)
 
     const xValue = pointValue(measures, 0)
     const yValue = pointValue(measures, 1)
@@ -62,7 +62,7 @@ export function* handleUpdateWindbarbSettings({
     const colorSpec = yield getWindbarbColorFromPointmapColor(
       getPointmapColor(
         color,
-        measures.find((m) => m.name === "color"),
+        measures.find((m: any) => m.name === "color"),
         densityAccumulatorEnabled,
         chartSpec.opacity,
         chartSpec.legendOpen,
@@ -79,13 +79,13 @@ export function* handleUpdateWindbarbSettings({
 
     const directionSpec = getWindbarbDirectionFromPointmapOrientation(
       getPointmapOrientation(
-        measures.find((m) => m.name === "orientation"),
+        measures.find((m: any) => m.name === "orientation"),
         groupby.length
       )
     )
 
     if (layer) {
-      layer.setState((state) => {
+      layer.setState((state: any) => {
         const newState = getWindbarbLayerState({
           xValue,
           yValue,
@@ -122,7 +122,7 @@ export function* handleUpdateWindbarbSettings({
         layer.setZIndexedLayers(dcChart, color.prioritizedColor)
       } else {
         const currentLayerNames = dcChart.getLayerNames(dcChart) || []
-        if (currentLayerNames.every((name) => name.includes("_z"))) {
+        if (currentLayerNames.every((name: any) => name.includes("_z"))) {
           layer.removeZIndexedLayers(dcChart)
         }
       }

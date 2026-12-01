@@ -38,7 +38,7 @@ import {
 import sql from "./sql-tag"
 import { isEqual } from "lodash"
 
-const { START_OF_WEEK } = available_feature_flags
+const { START_OF_WEEK } = available_feature_flags as any
 
 export type MinMax = {
   min: number | Date

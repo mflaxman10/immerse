@@ -52,10 +52,11 @@ export type Props = ComponentProps & {
   preprocessAnnotationFunc?: PreprocessAnnotationFunc
 }
 
-const settingsSelector = ({ annotations }: StateProps, _) => annotations
-const chartsSelector = ({ charts }, _) => charts
-const chartIdSelector = (_, { chartId }: Props) => chartId
-const uiConfigStylesSelector = (state) => getUserConfigurableUISettings(state)
+const settingsSelector = ({ annotations }: StateProps, _: any) => annotations
+const chartsSelector = ({ charts }: any, _: any) => charts
+const chartIdSelector = (_: any, { chartId }: Props) => chartId
+const uiConfigStylesSelector = (state: any) =>
+  getUserConfigurableUISettings(state)
 const chartDataSelectionsSelector = (
   _: StateProps,
   { chartDataSelections }: Props
@@ -171,7 +172,7 @@ const mapStateToProps = () => {
   }
 }
 
-const mapDispatchToProps = (dispatch, { chartId }: Props) => ({
+const mapDispatchToProps = (dispatch: any, { chartId }: Props) => ({
   addAnnotation: (
     dataSource: Annotation["dataSource"],
     dimensions: Annotation["dimensions"],

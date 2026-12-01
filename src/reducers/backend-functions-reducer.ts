@@ -7,11 +7,10 @@ import {
 } from "constants/action-types"
 
 import createReducer from "utils/redux/create-reducer"
-import { TUserDefinedTableFunction } from "@heavyai/connector/dist/browser-connector"
 
 type BackendFunctionsState = {
   loadingTableFunctions: boolean
-  tableFunctions: TUserDefinedTableFunction[]
+  tableFunctions: any[]
 }
 
 export const initialState: BackendFunctionsState = {
@@ -26,7 +25,7 @@ export const reducers = {
 
   [LOAD_TABLE_FUNCTIONS_SUCCESS](
     state: BackendFunctionsState,
-    { tableFunctions }: { tableFunctions: TUserDefinedTableFunction[] }
+    { tableFunctions }: { tableFunctions: any[] }
   ) {
     return { ...state, loadingTableFunctions: false, tableFunctions }
   }

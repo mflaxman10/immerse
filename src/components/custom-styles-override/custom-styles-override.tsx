@@ -22,7 +22,7 @@ import {
 } from "components/ui-config-panel/utils"
 import { getUserConfigurableUISettings } from "reducers/user-configurable-ui-reducer"
 
-const { COLOR_BLIND } = available_feature_flags
+const { COLOR_BLIND } = available_feature_flags as any
 
 function buildStyleString({ buttonPrimaryColor = "#0089D1" }) {
   switch (getFeatureFlag(COLOR_BLIND)) {
@@ -54,7 +54,7 @@ function buildStyleString({ buttonPrimaryColor = "#0089D1" }) {
     `
 }
 
-function buildUIVariables(theme, themeTint) {
+function buildUIVariables(theme: any, themeTint: any) {
   const { h, s } = theme === CUSTOM_THEME ? themeTint.hsl : { h: 200, s: 0 }
   return `
       html body {

@@ -121,7 +121,7 @@ export async function doRedrawAll(
       }
 
       const refreshedCharts = new Set()
-      crossfilterTokens[selectedTabId].forEach((r) => {
+      crossfilterTokens[selectedTabId].forEach((r: any) => {
         if (allgroups.has(r.table) && !refreshedCharts.has(r.chartId)) {
           if (charts[r.chartId] && charts[r.chartId].dcFlag) {
             const dcChart = Services.get("dc").getChart(
@@ -151,10 +151,10 @@ export async function doRedrawAll(
  * @param chartId The id of the chart to clear filters for
  */
 export function clearAllChartFilters(chartId: string) {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     const tables = getState()
-      .omnifilters.filter((f) => f.chartId === chartId)
-      .reduce((ds, f) => {
+      .omnifilters.filter((f: any) => f.chartId === chartId)
+      .reduce((ds: any, f: any) => {
         return new Set([
           ...ds,
           ...getTablesForFilter(f, { useDataSource: true })
@@ -179,10 +179,10 @@ export const clearAllFilters = actual.clearAllFilters
  * @param name The name of the filter to remove
  */
 export function clearFilterByName(name: string) {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     const tables = getState()
-      .omnifilters.filter((f) => f.name === name)
-      .reduce((ds, f) => {
+      .omnifilters.filter((f: any) => f.name === name)
+      .reduce((ds: any, f: any) => {
         return new Set([
           ...ds,
           ...getTablesForFilter(f, { useDataSource: true })
@@ -215,7 +215,7 @@ export const clearChartFilters = actual.clearChartFilters
  *   remove all crossfilters for the chart.
  */
 export function clearCrossFilters(chartId: string, layerId?: string) {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     const tables = getState()
       .omnifilters.filter(
         (f: FilterMetadata) =>
@@ -224,7 +224,7 @@ export function clearCrossFilters(chartId: string, layerId?: string) {
           f.chartId === chartId &&
           f.layerId === layerId
       )
-      .reduce((ds, f) => {
+      .reduce((ds: any, f: any) => {
         return new Set([
           ...ds,
           ...getTablesForFilter(f, { useDataSource: true })
@@ -250,7 +250,7 @@ export function clearCrossFilters(chartId: string, layerId?: string) {
  * @param layerId (optional) The layer of the chart to remove dashboard filters
  */
 export function clearDashboardFilters(chartId?: string, layerId?: string) {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     const tables = getState()
       .omnifilters.filter(
         chartId
@@ -261,7 +261,7 @@ export function clearDashboardFilters(chartId?: string, layerId?: string) {
               f.layerId === layerId
           : (f: FilterMetadata) => !isOldFilter(f) && f.appliesTo === "GLOBAL"
       )
-      .reduce((ds, f) => {
+      .reduce((ds: any, f: any) => {
         return new Set([
           ...ds,
           ...getTablesForFilter(f, { useDataSource: true })
@@ -306,7 +306,7 @@ export function setChartFilter(
   sharedCustom = false,
   globalCustom = false
 ) {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     if (!name) {
       name = pushid()
     }
@@ -347,7 +347,7 @@ export function setChartCohort(
   layerId?: string,
   name?: string
 ) {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     if (!name) {
       name = pushid()
     }
@@ -376,7 +376,7 @@ export function setCrossFilter(
   layerId?: string,
   name?: string
 ) {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     if (!name) {
       name = pushid()
     }
@@ -414,7 +414,7 @@ export function setDashboardCohort(
   filter: Filter,
   name?: string
 ) {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     if (!name) {
       name = pushid()
     }
@@ -453,14 +453,14 @@ export function setDashboardFilter(
   sharedCustom = false,
   globalCustom = false
 ) {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     if (!name) {
       name = pushid()
     }
 
     if (enabled === undefined) {
       const currentFilterMetaData = getState().omnifilters.find(
-        (f) => f.name === name
+        (f: any) => f.name === name
       ) || { enabled: true }
       enabled = currentFilterMetaData.enabled
     }
@@ -495,13 +495,13 @@ export function setDashboardFilter(
  *   not. If this argument is unset, the value will be toggled.
  */
 export function toggleFilterByName(name: string, enabled?: boolean) {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     // toggle in the new redux state
     dispatch(actual.toggleFilterByName(name, enabled))
 
     const tables = getState()
-      .omnifilters.filter((f) => f.name === name)
-      .reduce((ds, f) => {
+      .omnifilters.filter((f: any) => f.name === name)
+      .reduce((ds: any, f: any) => {
         return new Set([
           ...ds,
           ...getTablesForFilter(f, { useDataSource: true })
@@ -542,7 +542,7 @@ export function toggleCrossfilters(
   layerId?: string,
   enabled?: boolean
 ) {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     // toggle the filters in the new redux state
     dispatch(actual.toggleCrossfilters(chartId, layerId, enabled))
 
@@ -554,7 +554,7 @@ export function toggleCrossfilters(
           f.chartId === chartId &&
           f.layerId === layerId
       )
-      .reduce((ds, f) => {
+      .reduce((ds: any, f: any) => {
         return new Set([
           ...ds,
           ...getTablesForFilter(f, { useDataSource: true })
@@ -579,7 +579,7 @@ export function toggleDashboardFilters(
   chartId?: string,
   layerId?: string
 ) {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     // toggle the filters in the new redux state
     dispatch(actual.toggleDashboardFilters(enabled, chartId, layerId))
 
@@ -611,7 +611,7 @@ export function toggleDashboardFilters(
  * @param filter The new filter value
  */
 export function updateFilterByName(name: string, filter: Filter) {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     // update the filter in the new redux state
     dispatch(actual.updateFilterByName(name, filter))
 
@@ -629,7 +629,7 @@ export function updateFilterByName(name: string, filter: Filter) {
  * @param name The name of the filter to toggle
  */
 export function toggleOldFilter(name: string, enabled?: boolean) {
-  return (_, getState, services: Services) => {
+  return (_: any, getState: any, services: Services) => {
     const { omnifilters } = getState()
     const filter = (omnifilters as FilterMetadata[]).find(
       (f) => isOldFilter(f) && f.name === name

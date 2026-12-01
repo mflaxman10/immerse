@@ -3,7 +3,6 @@
 
 import React from "react"
 import { useDispatch, useSelector } from "react-redux"
-import { TTableRefreshInfo } from "@heavyai/connector/dist/browser-connector"
 import { DANGER as DANGER_MODAL_TYPE } from "constants/modal-types"
 import {
   getDataSourcePreview,
@@ -26,12 +25,12 @@ const EditTableRefreshScheduleModal = ({
   const refreshInfo = useSelector<{
     tablePreview: {
       tableDetails?: {
-        refresh_info: TTableRefreshInfo
+        refresh_info: any
       }
     }
   }>(({ tablePreview }) => tablePreview.tableDetails?.refresh_info)
 
-  const submitRefreshSchedule = async (newRefreshInfo: TTableRefreshInfo) => {
+  const submitRefreshSchedule = async (newRefreshInfo: any) => {
     try {
       const resp = await updateConnectedTableRefreshSchedule(
         tableName,

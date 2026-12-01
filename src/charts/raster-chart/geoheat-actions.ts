@@ -33,7 +33,7 @@ export type CREATE_GEOHEAT_CHART_ACTION = {
 }
 
 export function createGeoHeatChart(chartId: string, chartSpec: GeoHeatState) {
-  return (dispatch, getState) => {
+  return (dispatch: any, getState: any) => {
     const { id: dashboardId, selectedTabId: tabId } = getState().dashboard
 
     dispatch({
@@ -46,7 +46,11 @@ export function createGeoHeatChart(chartId: string, chartSpec: GeoHeatState) {
   }
 }
 
-export function resetRasterChart(chartId, chartSpec, prevChartSpec) {
+export function resetRasterChart(
+  chartId: any,
+  chartSpec: any,
+  prevChartSpec: any
+) {
   return {
     type: RESET_RASTER_CHART,
     chartId,
@@ -76,7 +80,7 @@ export function updateGeoHeatChart(
 }
 
 export function applyNewPropsToExistingChart(chartId: string) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     // Applying new properties to existing raster charts if needed
     dispatch({
       type: APPLY_POSTFILTER_ON_EXISTING_CHART,
@@ -174,7 +178,7 @@ export type SAVE_LEGEND_OPEN_STATE_ACTION = {
 
 export function saveLegendOpenState(
   chartId: string,
-  layerIndex,
+  layerIndex: any,
   open: boolean
 ) {
   return {

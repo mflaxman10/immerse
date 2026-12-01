@@ -17,7 +17,7 @@ export type Layout = {
   static: boolean
 }
 
-export function addChart(id) {
+export function addChart(id: any) {
   return {
     type: ADD_CHART,
     payload: { id }

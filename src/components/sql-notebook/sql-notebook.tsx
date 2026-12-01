@@ -81,7 +81,7 @@ export const SqlNotebook = () => {
       <div className={cx("sql-notebook", { "is-collapsed": isCollapsed })}>
         <div className="sql-notebook__data-panel-container">
           {getFeatureFlag(
-            available_feature_flags.ENABLE_SQL_NOTEBOOK_GUIDANCE
+            (available_feature_flags as any).ENABLE_SQL_NOTEBOOK_GUIDANCE
           ) ? (
             <LeftPanel
               insertAtCursor={insertAtCursor}

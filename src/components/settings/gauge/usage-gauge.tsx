@@ -7,7 +7,7 @@ import Gauge from "components/settings/gauge/gauge"
 
 import "./styles.scss"
 
-const UsageGauge = ({ limit, value, showWarning, label }) => {
+const UsageGauge = ({ limit, value, showWarning, label }: any) => {
   const gradientId = showWarning ? "gradient-warning" : "gradient-normal"
   return (
     <div className={cx("usage-gauge", { "usage-gauge--warning": showWarning })}>

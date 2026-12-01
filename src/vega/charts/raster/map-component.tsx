@@ -32,7 +32,7 @@ interface Props {
   }
 }
 
-const getCurrentMapBounds = (mapDivRef) => {
+const getCurrentMapBounds = (mapDivRef: any) => {
   // Can't seem to get bounds from viewport, so using the map ref to get the current bounding box
   const currentMapBounds = mapDivRef.current.getMap().getBounds()
   return {
@@ -43,12 +43,12 @@ const getCurrentMapBounds = (mapDivRef) => {
   }
 }
 
-const updateMapSize = (viewport, updateSize) => {
+const updateMapSize = (viewport: any, updateSize: any) => {
   const { width, height } = viewport
   updateSize({ width, height })
 }
 
-const updateMapBounds = (mapDivRef, updateBounds) => {
+const updateMapBounds = (mapDivRef: any, updateBounds: any) => {
   if (mapDivRef && mapDivRef.current) {
     updateBounds(getCurrentMapBounds(mapDivRef))
   }
@@ -81,7 +81,7 @@ const MapComponent: FC<Props> = ({
 
   const [imageBounds, setImageBounds] = useState(null)
 
-  const updateImageBounds = (bounds) => {
+  const updateImageBounds = (bounds: any) => {
     const { lonMin, lonMax, latMin, latMax } = bounds
     const currentImageBounds = [
       [lonMin, latMax],
@@ -92,7 +92,7 @@ const MapComponent: FC<Props> = ({
     setImageBounds(currentImageBounds)
   }
 
-  const updateViewport = (viewport) => {
+  const updateViewport = (viewport: any) => {
     setViewPort({
       ...viewport
     })

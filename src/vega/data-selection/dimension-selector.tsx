@@ -62,7 +62,8 @@ const mapStateToProps = (
 ) => {
   const chart = state.charts[chartId] as VegaLayeredChart
   const { binSettings, dataSelections } = chart
-  const chartDimensionSettings = CHART_DEFS[chart.type].dimensionSettings
+  const chartDimensionSettings = (CHART_DEFS as any)[chart.type]
+    .dimensionSettings
   const dimensionSettings = chartDimensionSettings?.dimensions?.[dimensionIndex]
 
   const dataSelection = getLayerById(dataSelections, layerId)
@@ -195,7 +196,7 @@ const mapDispatchToProps = (
   { chartId, layerId, dimensionName, dimensionIndex }: OwnProps
 ) => ({
   actions: {
-    setDimensionColumn(option) {
+    setDimensionColumn(option: any) {
       if (option.sharedCustom || option.globalCustom) {
         dispatch(
           setParameterizedCustomDimensionFromDropdown(
@@ -223,7 +224,7 @@ const mapDispatchToProps = (
         editCustomSqlDimension(chartId, layerId, dimensionName, dimensionIndex)
       )
     },
-    onEditParameterizedCustomSql(existingCustomSql, customSQLType) {
+    onEditParameterizedCustomSql(existingCustomSql: any, customSQLType: any) {
       dispatch(
         editParameterizedCustomSql(
           chartId,

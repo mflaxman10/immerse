@@ -216,7 +216,7 @@ export const TABLE_DATA_TYPES = [
   }
 ]
 
-export const findTypeStringByColumnType = (columnType) =>
+export const findTypeStringByColumnType = (columnType: any) =>
   (
     TABLE_DATA_TYPES.find((typeObj) => typeObj.value.type === columnType) || {
       label: ""
@@ -224,7 +224,7 @@ export const findTypeStringByColumnType = (columnType) =>
   ).label
 
 // Given column type information, find the most appropriate option in DATA_TYPES
-export const findColDataType = (backendType) => {
+export const findColDataType = (backendType: any) => {
   // Search by type, encoding, then precision until we have exactly one option left
   const byType = TABLE_DATA_TYPES.map((x) => x.value).filter(
     (x) => x.type === backendType.type

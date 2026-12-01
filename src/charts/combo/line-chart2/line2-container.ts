@@ -154,17 +154,17 @@ interface NormalizeSourcesParams {
   measures: any[]
 }
 
-const normalizeSelectors = (selectors) =>
+const normalizeSelectors = (selectors: any) =>
   selectors && selectors.length
     ? selectors
-        .map((selector, index) => ({
+        .map((selector: any, index: any) => ({
           ...selector,
           index,
           multiSourceIndex: isNil(selector.multiSourceIndex)
             ? 0
             : selector.multiSourceIndex
         }))
-        .filter((e) => e.value)
+        .filter((e: any) => e.value)
     : []
 
 const filterMultiSources = filter((dataSource: DataSource) =>
@@ -186,7 +186,7 @@ const normalizeSourcesAndDimension = ({
   measures: normalizeSelectors(measures)
 })
 
-const translateType = (type) => {
+const translateType = (type: any) => {
   if (find((d) => type === d, Object.keys(ALL_NUMERICAL_TYPES))) {
     return "number"
   } else if (find((d) => type === d, Object.keys(TIME_UNITS))) {
@@ -203,7 +203,7 @@ const getKeyTime = (dimension: any) =>
     ? "number"
     : translateType(dimension.type)
 
-export const getDirtyPalettes = (colorSets, isMulti) =>
+export const getDirtyPalettes = (colorSets: any, isMulti: any) =>
   isMulti
     ? Object.keys(colorSets).reduce(
         (dirtyPalettes, multiSourceIndex) => ({
@@ -219,7 +219,7 @@ export const getDirtyPalettes = (colorSets, isMulti) =>
         0: Boolean(colorSets.domainIsDirty)
       }
 
-export function mapStateToProps(state, { id, baseCrossfilter }) {
+export function mapStateToProps(state: any, { id, baseCrossfilter }: any) {
   const chartState = state.charts[id]
   const { customXDomainLabel } = chartState
   const sources: Dictionary<DataSource> = chartState.multiSources
@@ -245,12 +245,12 @@ export function mapStateToProps(state, { id, baseCrossfilter }) {
     palette.length > 0 &&
     isPercentageViewVisible(dimensions, isChartMultiSource(chartState))
 
-  const hasMultipleMeasures = measures.filter((d) => d.label).length > 1
+  const hasMultipleMeasures = measures.filter((d: any) => d.label).length > 1
   let yMeasures = measures.filter(
-    (d) => d.yAxisOrientation !== Y_AXIS_ORIENTATIONS.RIGHT
+    (d: any) => d.yAxisOrientation !== Y_AXIS_ORIENTATIONS.RIGHT
   )
   let y2Measures = measures.filter(
-    (d) => d.yAxisOrientation === Y_AXIS_ORIENTATIONS.RIGHT
+    (d: any) => d.yAxisOrientation === Y_AXIS_ORIENTATIONS.RIGHT
   )
   let yLabel = chartState.yAxisLabel || yMeasures.map(getLabel).join(", ")
   let y2Label = chartState.y2AxisLabel || y2Measures.map(getLabel).join(", ")
@@ -280,7 +280,7 @@ export function mapStateToProps(state, { id, baseCrossfilter }) {
   ) {
     // fill empty elements in markTypes array (e.g. [,"line"]) - also force
     // line mode for any source that has a color dimension
-    chartType = measures.flatMap((measure) => {
+    chartType = measures.flatMap((measure: any) => {
       const measureHasColorDimension = isMulti
         ? getColorDimension(chartState.dimensions, measure.multiSourceIndex)
             .label
@@ -311,7 +311,7 @@ export function mapStateToProps(state, { id, baseCrossfilter }) {
     defaultExtent
   )
 
-  const queryDimensions = dimensions.map((dimension) => {
+  const queryDimensions = dimensions.map((dimension: any) => {
     if (dimension.name === X_AXIS_DIMENSION_LABEL) {
       return dimension
     } else if (
@@ -329,7 +329,7 @@ export function mapStateToProps(state, { id, baseCrossfilter }) {
     }
   })
 
-  const getDimensionLabel = (d) => d.axisLabel || d.label
+  const getDimensionLabel = (d: any) => d.axisLabel || d.label
 
   const xAxisLabel =
     customXDomainLabel ||
@@ -366,7 +366,7 @@ export function mapStateToProps(state, { id, baseCrossfilter }) {
       measures,
       dataSources,
       filterString: chartState.filterString,
-      rangeFilter: [],
+      rangeFilter: [] as any,
       dataExtent: binExtent,
       showOther: chartState.showOther,
       limit: DEFAULT_PREFLIGHT_LIMIT
@@ -416,7 +416,7 @@ export function mapStateToProps(state, { id, baseCrossfilter }) {
 }
 
 function transformColorToPalette(
-  color,
+  color: any,
   showOther: boolean,
   multiSourceIndex: number
 ) {
@@ -427,7 +427,7 @@ function transformColorToPalette(
   let palette = []
   const styles = color.lineStyles || color.lineStyle
   if (colorRange && colorRange.length) {
-    palette = colorRange.map((d, i) => ({
+    palette = colorRange.map((d: any, i: any) => ({
       key: colorDomain[i],
       id: getSeriesID(multiSourceIndex, i),
       value: d,
@@ -437,7 +437,7 @@ function transformColorToPalette(
     if (
       otherDomain &&
       showOther &&
-      !palette.find((c) => c.key === CHARTS_DEFAULT_OTHER_ALIASES.other)
+      !palette.find((c: any) => c.key === CHARTS_DEFAULT_OTHER_ALIASES.other)
     ) {
       palette.push({
         key: CHARTS_DEFAULT_OTHER_ALIASES.other,
@@ -449,7 +449,7 @@ function transformColorToPalette(
     }
     if (!showOther) {
       const otherIndex = palette.findIndex(
-        (c) => c.key === CHARTS_DEFAULT_OTHER_ALIASES.other
+        (c: any) => c.key === CHARTS_DEFAULT_OTHER_ALIASES.other
       )
       if (otherIndex > -1) {
         palette.splice(otherIndex, 1)
@@ -469,18 +469,25 @@ function transformColorToPalette(
   return color.reverse ? palette.slice().reverse() : palette
 }
 
-const getMeasuresForDataSourceIndex = (measures, multiSourceIndex: number) =>
+const getMeasuresForDataSourceIndex = (
+  measures: any,
+  multiSourceIndex: number
+) =>
   measures.filter(
-    (measure) => measure.multiSourceIndex === multiSourceIndex && measure.label
+    (measure: any) =>
+      measure.multiSourceIndex === multiSourceIndex && measure.label
   )
 
-const filterDimensionsByMultiSourceIndex = (dimensions, multiSourceIndex) =>
+const filterDimensionsByMultiSourceIndex = (
+  dimensions: any,
+  multiSourceIndex: any
+) =>
   dimensions.filter(
-    (dimension) =>
+    (dimension: any) =>
       Number(dimension.multiSourceIndex) === Number(multiSourceIndex)
   )
 
-function getPalette(chartState): any[] {
+function getPalette(chartState: any): any[] {
   const dataSourceKeys = Object.keys(chartState.multiSources || {}).filter(
     (multiSourceIndex) =>
       getMeasuresForDataSourceIndex(
@@ -525,7 +532,7 @@ function getPalette(chartState): any[] {
       )
 }
 
-const setFilterString = (id, multiSourceIndex, filterString) => {
+const setFilterString = (id: any, multiSourceIndex: any, filterString: any) => {
   return getFilteredBinExtentAndSetFilterString(
     id,
     multiSourceIndex,

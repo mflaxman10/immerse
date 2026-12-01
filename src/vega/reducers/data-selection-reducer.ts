@@ -17,18 +17,18 @@ import { CHART_TYPES } from "constants/chart-types"
 // Default sort column is the first dimension
 const DEFAULT_SORT_COLUMN = "dimension0"
 
-const getSortColumnSelectorIndex = (chart, selectorType) => {
+const getSortColumnSelectorIndex = (chart: any, selectorType: any) => {
   const { vegaSortColumn } = chart
   const sortColumnName = vegaSortColumn?.col?.name || ""
   return vegaSortColumn && sortColumnName.split(selectorType)[1]
 }
 
 const updateSortColumn = (
-  selectorType,
-  chart,
-  dimensions,
-  selectorIndex,
-  selectorName
+  selectorType: any,
+  chart: any,
+  dimensions: any,
+  selectorIndex: any,
+  selectorName: any
 ) => {
   const { vegaSortColumn } = chart
   const sortColumnName =
@@ -56,7 +56,7 @@ const updateSortColumn = (
 
 // TODO: abstract the top level chart reducer portion out
 export default {
-  [dataSelectionConstants.ADD_DATA_SELECTION](state, { chartId }) {
+  [dataSelectionConstants.ADD_DATA_SELECTION](state: any, { chartId }: any) {
     return {
       ...state,
       [chartId]: {
@@ -69,7 +69,10 @@ export default {
     }
   },
 
-  [dataSelectionConstants.REMOVE_DATA_SELECTION](state, { chartId, layerId }) {
+  [dataSelectionConstants.REMOVE_DATA_SELECTION](
+    state: any,
+    { chartId, layerId }: any
+  ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
@@ -112,8 +115,8 @@ export default {
   },
 
   [dataSelectionConstants.SET_SELECTED_DATA_SELECTION](
-    state,
-    { chartId, layerId }
+    state: any,
+    { chartId, layerId }: any
   ) {
     return {
       ...state,
@@ -124,7 +127,10 @@ export default {
     }
   },
 
-  [dataSelectionConstants.SET_TABLE](state, { chartId, layerId, name }) {
+  [dataSelectionConstants.SET_TABLE](
+    state: any,
+    { chartId, layerId, name }: any
+  ) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
@@ -156,8 +162,8 @@ export default {
   },
 
   [dataSelectionConstants.SET_DIMENSION](
-    state,
-    { chartId, layerId, dimensionName, dimensionIndex, expression }
+    state: any,
+    { chartId, layerId, dimensionName, dimensionIndex, expression }: any
   ) {
     const dataSelections = Array.from(
       state[chartId].dataSelections
@@ -194,7 +200,7 @@ export default {
     }
   },
 
-  [dataSelectionConstants.CLEAR_TABLE](state, { chartId, layerId }) {
+  [dataSelectionConstants.CLEAR_TABLE](state: any, { chartId, layerId }: any) {
     const dataSelections = [...state[chartId].dataSelections]
     const dataSelectionIndex = getLayerIndex(dataSelections, layerId)
     if (dataSelectionIndex < 0) {
@@ -217,8 +223,8 @@ export default {
   },
 
   [dataSelectionConstants.CLEAR_DIMENSION](
-    state,
-    { chartId, layerId, dimensionName, dimensionIndex }
+    state: any,
+    { chartId, layerId, dimensionName, dimensionIndex }: any
   ) {
     const dataSelections = Array.from(
       state[chartId].dataSelections
@@ -271,8 +277,8 @@ export default {
   },
 
   [dataSelectionConstants.CLEAR_CUSTOM_DIMENSIONS_BY_VALUE](
-    state,
-    { chartId, value }
+    state: any,
+    { chartId, value }: any
   ) {
     const newDataSelections = [...state[chartId].dataSelections]
     const { vegaSortColumn } = state[chartId]
@@ -280,7 +286,7 @@ export default {
     const sortColumn = { ...vegaSortColumn }
     const removedDimensionIndices: number[] = []
 
-    state[chartId].dataSelections.forEach((ds, i) => {
+    state[chartId].dataSelections.forEach((ds: any, i: any) => {
       const newDimensionsByName = { ...ds.dimensions }
       Object.keys(newDimensionsByName).forEach((dimensionName) => {
         if (Array.isArray(newDimensionsByName[dimensionName])) {
@@ -339,15 +345,15 @@ export default {
   },
 
   [dataSelectionConstants.CLEAR_CUSTOM_MEASURES_BY_VALUE](
-    state,
-    { chartId, value }
+    state: any,
+    { chartId, value }: any
   ) {
     const newDataSelections = [...state[chartId].dataSelections]
     const removedMeasureIndices: number[] = []
     const { vegaSortColumn } = state[chartId]
     const sortColumn = { ...vegaSortColumn }
 
-    state[chartId].dataSelections.forEach((ds, i) => {
+    state[chartId].dataSelections.forEach((ds: any, i: any) => {
       const newMeasuresByName = { ...ds.measures }
       Object.keys(newMeasuresByName).forEach((measureName) => {
         if (Array.isArray(newMeasuresByName[measureName])) {
@@ -413,8 +419,8 @@ export default {
   },
 
   [dataSelectionConstants.SET_MEASURE](
-    state,
-    { chartId, layerId, measureName, measureIndex, expression, markColor }
+    state: any,
+    { chartId, layerId, measureName, measureIndex, expression, markColor }: any
   ) {
     const chart = state[chartId]
     const dataSelections = Array.from(
@@ -431,7 +437,7 @@ export default {
       ...dataSelection.measures
     }
     const markType =
-      chart.type === CHART_TYPES.BOX_PLOT
+      chart.type === (CHART_TYPES as any).BOX_PLOT
         ? VegaMarkTypes.BOX
         : VegaMarkTypes.BAR
 
@@ -445,19 +451,19 @@ export default {
       measures[measureName] = Array.from(measures[measureName])
       measures[measureName][measureIndex] = {
         ...expression,
-        linkedTimeLagId:
-          dataSelections[dataSelectionIndex]?.measures[measureName]?.[
-            measureIndex
-          ]?.linkedTimeLagId,
+        linkedTimeLagId: (dataSelections[dataSelectionIndex]
+          ?.measures as any)?.[measureName]?.[measureIndex]?.linkedTimeLagId,
         markSettings:
           // Persist existing mark settings or create new ones
-          dataSelections[dataSelectionIndex]?.measures[measureName]?.[
-            measureIndex
-          ]?.markSettings || createMarkSettings(markType, markColor)
+          (dataSelections[dataSelectionIndex]?.measures as any)?.[
+            measureName
+          ]?.[measureIndex]?.markSettings ||
+          createMarkSettings(markType, markColor)
       }
       if (measures[measureName][measureIndex].linkedTimeLagId) {
         const linkedTimeLagMeasureIndex = measures[measureName].findIndex(
-          ({ id }) => id === measures[measureName][measureIndex].linkedTimeLagId
+          ({ id }: any) =>
+            id === measures[measureName][measureIndex].linkedTimeLagId
         )
         if (linkedTimeLagMeasureIndex > -1) {
           delete expression.markSettings
@@ -486,8 +492,8 @@ export default {
   },
 
   [dataSelectionConstants.CLEAR_MEASURE](
-    state,
-    { chartId, layerId, measureName, measureIndex }
+    state: any,
+    { chartId, layerId, measureName, measureIndex }: any
   ) {
     const dataSelections = Array.from(
       state[chartId].dataSelections
@@ -510,7 +516,7 @@ export default {
       const [removedMeasure] = measures[measureName].splice(measureIndex, 1)
       if (removedMeasure.linkedTimeLagId) {
         const linkedTimeLagMeasureIndex = measures[measureName].findIndex(
-          ({ id }) => id === removedMeasure.linkedTimeLagId
+          ({ id }: any) => id === removedMeasure.linkedTimeLagId
         )
         if (linkedTimeLagMeasureIndex > -1) {
           measures[measureName].splice(linkedTimeLagMeasureIndex, 1)
@@ -543,8 +549,8 @@ export default {
   },
 
   [dataSelectionConstants.SET_BASE_DIMENSION_SORT_OPTIONS](
-    state,
-    { chartId, vegaSortColumn }
+    state: any,
+    { chartId, vegaSortColumn }: any
   ) {
     return {
       ...state,
@@ -556,8 +562,8 @@ export default {
   },
 
   [dataSelectionConstants.UPDATE_BASE_DIMENSION_SORT_COLUMN](
-    state,
-    { chartId, columnName }
+    state: any,
+    { chartId, columnName }: any
   ) {
     return {
       ...state,
@@ -575,8 +581,8 @@ export default {
   },
 
   [dataSelectionConstants.UPDATE_BASE_DIMENSION_SORT_ORDER](
-    state,
-    { chartId, order }
+    state: any,
+    { chartId, order }: any
   ) {
     return {
       ...state,
@@ -591,8 +597,8 @@ export default {
   },
 
   [dataSelectionConstants.SET_NUMBER_OF_GROUPS](
-    state,
-    { chartId, numberOfGroups }
+    state: any,
+    { chartId, numberOfGroups }: any
   ) {
     return {
       ...state,
@@ -609,8 +615,8 @@ export default {
   ),
 
   [dataSelectionConstants.SET_NULL_DIMENSIONS_ENABLED](
-    state,
-    { chartId, enabled }
+    state: any,
+    { chartId, enabled }: any
   ) {
     return {
       ...state,
@@ -622,8 +628,8 @@ export default {
   },
 
   [dataSelectionConstants.SET_CONNECT_NULLS_ACROSS_GAPS](
-    state,
-    { chartId, enabled }
+    state: any,
+    { chartId, enabled }: any
   ) {
     return {
       ...state,
@@ -635,8 +641,8 @@ export default {
   },
 
   [dataSelectionConstants.SET_RANGE_CHART_ENABLED](
-    state,
-    { chartId, enabled }
+    state: any,
+    { chartId, enabled }: any
   ) {
     return {
       ...state,
@@ -647,7 +653,10 @@ export default {
     }
   },
 
-  [dataSelectionConstants.SET_LEGEND_ENABLED](state, { chartId, enabled }) {
+  [dataSelectionConstants.SET_LEGEND_ENABLED](
+    state: any,
+    { chartId, enabled }: any
+  ) {
     return {
       ...state,
       [chartId]: {
@@ -657,7 +666,10 @@ export default {
     }
   },
 
-  [dataSelectionConstants.SET_GRID_ENABLED](state, { chartId, enabled }) {
+  [dataSelectionConstants.SET_GRID_ENABLED](
+    state: any,
+    { chartId, enabled }: any
+  ) {
     return {
       ...state,
       [chartId]: {
@@ -667,7 +679,10 @@ export default {
     }
   },
 
-  [dataSelectionConstants.SET_BAR_VALUES_ENABLED](state, { chartId, enabled }) {
+  [dataSelectionConstants.SET_BAR_VALUES_ENABLED](
+    state: any,
+    { chartId, enabled }: any
+  ) {
     return {
       ...state,
       [chartId]: {

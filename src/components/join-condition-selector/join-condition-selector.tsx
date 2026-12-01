@@ -45,8 +45,8 @@ export const JoinConditionSelector: FC<JoinConditionSelectorProps> = ({
     const compatibleTypes = GEO_JOIN_COMPATIBILITY[joinCondition.value]
     // If it's valid either way around then it's valid. It will be flipped when generating the query
     return (
-      !compatibleTypes?.[rightType]?.includes(leftType) &&
-      !compatibleTypes?.[leftType]?.includes(rightType)
+      !(compatibleTypes as any)?.[rightType]?.includes(leftType) &&
+      !(compatibleTypes as any)?.[leftType]?.includes(rightType)
     )
   }
   return (

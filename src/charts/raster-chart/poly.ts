@@ -31,32 +31,34 @@ import {
   calculateNewRangeWithAdditionalColors
 } from "reducers/charts/helpers/color-helpers"
 
-function createFilterListener(chartId, layerIndex) {
-  return (_layer, filters) => {
-    store.dispatch(ActionTypes.updateLayerFilters(chartId, layerIndex, filters))
+function createFilterListener(chartId: any, layerIndex: any) {
+  return (_layer: any, filters: any) => {
+    ;(store as any).dispatch(
+      ActionTypes.updateLayerFilters(chartId, layerIndex, filters)
+    )
   }
 }
 
-function doJoin(layerSpec) {
+function doJoin(layerSpec: any) {
   return (
     layerSpec.dimensions &&
-    layerSpec.dimensions.filter(isSelectorUsable).map((d) => d.value) &&
+    layerSpec.dimensions.filter(isSelectorUsable).map((d: any) => d.value) &&
     path(["geoJoin", "column"], layerSpec)
   )
 }
 
 function getPolyColorBlock(
-  color,
-  colorMeasure,
-  groupby,
-  opacity,
-  type,
-  colorDomain,
-  legendOpen,
-  legendLocked,
-  rasterShowOther,
-  dataSource,
-  fullColorHashing
+  color: any,
+  colorMeasure: any,
+  groupby: any,
+  opacity: any,
+  type: any,
+  colorDomain: any,
+  legendOpen: any,
+  legendLocked: any,
+  rasterShowOther: any,
+  dataSource: any,
+  fullColorHashing: any
 ) {
   if (color.type === "solid") {
     return {
@@ -149,7 +151,7 @@ function getPolyColorBlock(
   }
 }
 
-function getPolyDataBlock(layerSpec) {
+function getPolyDataBlock(layerSpec: any) {
   const geoCol = layerSpec.measures[0]
 
   if (doJoin(layerSpec)) {
@@ -182,7 +184,7 @@ function getPolyDataBlock(layerSpec) {
   }
 }
 
-function* handlePopups(chartId: string, PolyLayer, spec) {
+function* handlePopups(chartId: string, PolyLayer: any, spec: any) {
   const { measures, dimensions, hoverSelectedColumns = [] } = spec
   if (doJoin(spec)) {
     const popupColumns = ["key0"]
@@ -216,7 +218,7 @@ function* handlePopups(chartId: string, PolyLayer, spec) {
   }
 }
 
-export function* createPolyLayer({ chartId, ...layerSpec }) {
+export function* createPolyLayer({ chartId, ...layerSpec }: any): any {
   const {
     type,
     polyCap,
@@ -235,7 +237,7 @@ export function* createPolyLayer({ chartId, ...layerSpec }) {
     fullColorHashing
   } = layerSpec
 
-  const geoMeasure = measures.find((d) => d.name === "geo")
+  const geoMeasure = measures.find((d: any) => d.name === "geo")
   const geocol = geoMeasure.is_join ? geoMeasure.label : geoMeasure.value
   const geoTable = geoMeasure.table
   const dc = Services.get("dc")
@@ -284,9 +286,9 @@ export function* createPolyLayer({ chartId, ...layerSpec }) {
   yield call(PolyLayer.viewBoxDim, viewBoxDim)
 
   const tableSize = yield call(viewBoxDim.groupAll().valueAsync)
-  const colorMeasure = measures.find((m) => m.name === "color")
+  const colorMeasure = measures.find((m: any) => m.name === "color")
 
-  let groupby = dimensions.filter(isSelectorUsable).map((d) => d.value)
+  let groupby = dimensions.filter(isSelectorUsable).map((d: any) => d.value)
   if (geoMeasure?.is_join) {
     groupby = [`${geoTable}.rowid`]
   }
@@ -353,16 +355,18 @@ export function* createPolyLayer({ chartId, ...layerSpec }) {
 
   if (filters) {
     const filterKey = doJoin(layerSpec) ? "key0" : "rowid"
-    filters.forEach((f) => PolyLayer.filter(f, false, filterKey))
+    filters.forEach((f: any) => PolyLayer.filter(f, false, filterKey))
   }
 
   if (PolyLayer.setCustomFetchColorAggregate) {
-    PolyLayer.setCustomFetchColorAggregate((aggregate) => process(aggregate))
+    PolyLayer.setCustomFetchColorAggregate((aggregate: any) =>
+      process(aggregate)
+    )
   }
 
   if (PolyLayer.setCustomColorProjectionPostProcessor) {
     PolyLayer.setCustomColorProjectionPostProcessor(
-      (aggregate, projections) => {
+      (aggregate: any, projections: any) => {
         if (typeof aggregate === "string" && aggregate.includes("${")) {
           projections.factProjections = [aggregate]
         }
@@ -412,13 +416,13 @@ export function* handleUpdatePolySettings({
 
   const finalColor = yield rasterUtils.getChartColor(color)
 
-  const geoMeasure = measures.find((d) => d.name === "geo")
+  const geoMeasure = measures.find((d: any) => d.name === "geo")
   const geocol = geoMeasure.is_join ? geoMeasure.label : geoMeasure.value
   const geoTable = geoMeasure.table
 
   let groupBy: Array<string> = dimensions
     .filter(isSelectorUsable)
-    .map((d) => d.value)
+    .map((d: any) => d.value)
   if (geoMeasure?.is_join) {
     groupBy = [`${geoTable}.rowid`]
   }
@@ -427,7 +431,7 @@ export function* handleUpdatePolySettings({
     try {
       const PolyLayer = yield call(dcChart.getLayer, layerName || type)
       if (PolyLayer) {
-        PolyLayer.setState((state) => ({
+        PolyLayer.setState((state: any) => ({
           data: getPolyDataBlock(chartSpec),
           transform: {
             ...state.transform,
@@ -441,7 +445,7 @@ export function* handleUpdatePolySettings({
           encoding: {
             color: getPolyColorBlock(
               finalColor,
-              measures.find((m) => m.name === "color"),
+              measures.find((m: any) => m.name === "color"),
               groupBy,
               opacity,
               type,
@@ -474,7 +478,7 @@ export function* handleUpdatePolySettings({
   }
 }
 
-function* getSelectorMetaData(action) {
+function* getSelectorMetaData(action: any): any {
   const { dimensions, dataSource: chartDataSource, measures } = yield select(
     rasterUtils.selectChart(action.chartId)
   )
@@ -518,7 +522,7 @@ function* getSelectorMetaData(action) {
   }
 }
 
-export function* setPolyMeasure(action) {
+export function* setPolyMeasure(action: any): any {
   try {
     yield put(ActionTypes.addMeasure(action))
     yield* getSelectorMetaData(action)
@@ -568,7 +572,7 @@ export function* setPolyMeasure(action) {
   }
 }
 
-export function* updatePolyMeasure({ chartId, index }) {
+export function* updatePolyMeasure({ chartId, index }: any) {
   const { measures } = yield select(rasterUtils.selectChart(chartId))
 
   yield* getSelectorMetaData({

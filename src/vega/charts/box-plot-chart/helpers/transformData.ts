@@ -118,16 +118,16 @@ const fillViolinBuckets = (
 }
 
 export const transformViolinData = (
-  violinData,
-  layerTopNOptions,
-  violinDistributionPrecision,
-  dataSelection,
-  paletteMappings = []
+  violinData: any,
+  layerTopNOptions: any,
+  violinDistributionPrecision: any,
+  dataSelection: any,
+  paletteMappings: any = []
 ) => {
   const visibleViolinData = violinData.filter((vd: Record<string, any>) => {
     const colorSettings =
       layerTopNOptions?.dynamicValues?.find(
-        (dv) => dv.key === vd.dimensionColor
+        (dv: any) => dv.key === vd.dimensionColor
       ) ?? {}
     return !colorSettings.disabled
   })

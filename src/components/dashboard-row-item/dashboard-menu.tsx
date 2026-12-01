@@ -18,28 +18,28 @@ type Props = {
   exportDashboard: (dashboardId: string) => void
 }
 
-const handleClick = (fn) => (event) => {
+const handleClick = (fn: any) => (event: any) => {
   event.stopPropagation()
   event.preventDefault()
   fn()
 }
 
-const handleOpenMenu = (setMenuOpen) =>
+const handleOpenMenu = (setMenuOpen: any) =>
   handleClick(() => {
     setMenuOpen(true)
   })
 
-const handleCopyDashboard = (copyDashboard, dashboardId) =>
+const handleCopyDashboard = (copyDashboard: any, dashboardId: any) =>
   handleClick(() => {
     copyDashboard(dashboardId)
   })
 
-const handleDeleteDashboard = (deleteDashboard, dashboardId) =>
+const handleDeleteDashboard = (deleteDashboard: any, dashboardId: any) =>
   handleClick(() => {
     deleteDashboard(dashboardId)
   })
 
-const handleExportDashboard = (exportDashboard, dashboardId) =>
+const handleExportDashboard = (exportDashboard: any, dashboardId: any) =>
   handleClick(() => {
     exportDashboard(dashboardId)
   })

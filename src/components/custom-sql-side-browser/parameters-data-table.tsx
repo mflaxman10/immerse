@@ -10,13 +10,13 @@ import {
 } from "components/parameters/selectors"
 import { isUserFacingParameter } from "components/parameters/parameters-types"
 
-const mapStateToProps = (state) => {
+const mapStateToProps = (state: any) => {
   const parameters = getParameterDefinitions(state)
   const parametersForDataTable = {}
   Object.keys(parameters).forEach((name) => {
-    if (isUserFacingParameter(parameters[name])) {
-      parametersForDataTable[name] = {
-        ...parameters[name],
+    if (isUserFacingParameter((parameters as any)[name])) {
+      ;(parametersForDataTable as any)[name] = {
+        ...(parameters as any)[name],
         value: makeGetParameterValue(state)(name)
       }
     }
@@ -25,7 +25,7 @@ const mapStateToProps = (state) => {
   return { parameters: parametersForDataTable }
 }
 
-const ParametersDataTable = ({ parameters = {}, onSelectRow }) => {
+const ParametersDataTable = ({ parameters = {}, onSelectRow }: any) => {
   return (
     <DataTable
       data={Object.keys(parameters).map((name) => parameters[name])}

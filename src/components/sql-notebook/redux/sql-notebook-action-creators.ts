@@ -89,8 +89,8 @@ export function sqlNotebookExecuteRequest(
 export function sqlNotebookExecuteSuccess(
   isVega: boolean,
   query: string,
-  results,
-  cellIndex
+  results: any,
+  cellIndex: any
 ) {
   return {
     type: SQL_NOTEBOOK_EXECUTE_SUCCESS,
@@ -194,7 +194,7 @@ export function sqlNotebookExecute(
   return async function sqlNotebookExecuteThunk(
     dispatch: ThunkDispatch<AppState, any, AnyAction>,
     _getState: () => AppState,
-    services
+    services: any
   ) {
     const connector = services.get("DbCon")
 
@@ -216,7 +216,9 @@ export function sqlNotebookExecute(
       if (isVega) {
         result = await connector.renderVegaAsync(1, limitedQuery)
       } else if (
-        getFeatureFlag(available_feature_flags.USE_ARROW_IN_SQL_MANAGER)
+        getFeatureFlag(
+          (available_feature_flags as any).USE_ARROW_IN_SQL_MANAGER
+        )
       ) {
         const data = await connector.queryDFAsync(limitedQuery, {
           returnTiming: true,
@@ -341,7 +343,7 @@ export function sqlNotebookIQRequest(
 ) {
   return async (
     dispatch: ThunkDispatch<AppState, any, AnyAction>,
-    getState
+    getState: any
   ) => {
     // Adds a loading analysis cell
     dispatch({
@@ -686,7 +688,7 @@ function sqlNotebookGetGuidanceSnippetsError(error: string) {
   }
 }
 
-async function parseGuidanceSnippetError(response, defaultError: string) {
+async function parseGuidanceSnippetError(response: any, defaultError: string) {
   const contentType = response.headers.get("content-type")
   if (contentType?.includes("application/json")) {
     const { error } = await response.json()

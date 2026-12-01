@@ -7,7 +7,7 @@ import { isNumericType, isTimeType } from "constants/data-types"
 import { dateFormatOptions } from "vega/components/ChartFormatting/VegaChartDateFormatting"
 import { numberFormatOptions } from "components/chart-settings-format/chart-number-format"
 
-const preventDefault = (e) => {
+const preventDefault = (e: any) => {
   e.preventDefault()
 }
 

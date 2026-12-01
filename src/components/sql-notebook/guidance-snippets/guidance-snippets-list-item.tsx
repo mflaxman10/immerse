@@ -37,8 +37,8 @@ export const GuidanceSnippetsListItem = ({
         <div className="guidance-snippets-list-item__controls">
           <Checkbox
             checked={selected}
-            onChange={(e) => onSelect(e.currentTarget.checked)}
-            onClick={(e) => {
+            onChange={(e: any) => onSelect(e.currentTarget.checked)}
+            onClick={(e: any) => {
               e.stopPropagation()
             }}
           />

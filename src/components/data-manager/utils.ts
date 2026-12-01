@@ -33,5 +33,5 @@ export const getRequiredNumberError = (
   return `${fieldLabel} must be a number`
 }
 
-export const buildPostUrl = ({ host, port, protocol }) =>
+export const buildPostUrl = ({ host, port, protocol }: any) =>
   `${protocol}://${host}:${port}`

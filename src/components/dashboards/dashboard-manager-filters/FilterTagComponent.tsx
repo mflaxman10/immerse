@@ -24,7 +24,7 @@ const FilterTagComponent: FC<Props> = ({
 
   const setSelected = () => setSelectedFilter(filterTag)
 
-  const onRemove = (e) => {
+  const onRemove = (e: any) => {
     e.stopPropagation()
     removeFilterTag(filterTag)
   }

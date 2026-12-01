@@ -10,7 +10,7 @@ import {
 import { CrossLink } from "constants/crosslink-types"
 
 export function saveCrossLink(crosslink: CrossLink) {
-  return async function saveCrossLinkThunk(dispatch, getState) {
+  return async function saveCrossLinkThunk(dispatch: any, getState: any) {
     const { crossLinks } = getState() as { crossLinks: CrossLink[] }
     const oldCrosslink = crossLinks.find(({ id }) => id === crosslink.id)
 
@@ -29,7 +29,7 @@ export function saveCrossLink(crosslink: CrossLink) {
 }
 
 export function toggleCrossLink(id: CrossLink["id"]) {
-  return async function toggleCrossLinkThunk(dispatch, getState) {
+  return async function toggleCrossLinkThunk(dispatch: any, getState: any) {
     const { crossLinks } = getState() as { crossLinks: CrossLink[] }
     const crosslink = crossLinks.find(({ id: thisId }) => thisId === id)
 
@@ -50,7 +50,7 @@ export function toggleCrossLink(id: CrossLink["id"]) {
 }
 
 export function deleteCrossLink(id: CrossLink["id"]) {
-  return async function deleteCrossLinkThunk(dispatch, getState) {
+  return async function deleteCrossLinkThunk(dispatch: any, getState: any) {
     const { crossLinks } = getState() as { crossLinks: CrossLink[] }
     const crosslink = crossLinks.find(({ id: thisId }) => thisId === id)
 

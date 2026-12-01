@@ -14,7 +14,7 @@ import {
 import "./table-selector.scss"
 
 // Copied/modified from SQLEditorTableSelector
-const TableSelector = ({ tableData, rowActions, onSelectRow }) => {
+const TableSelector = ({ tableData, rowActions, onSelectRow }: any) => {
   const [filterText, setFilterText] = useState("")
 
   // Ensure we default to a string if the search field is cleared and returns nothing
@@ -22,11 +22,11 @@ const TableSelector = ({ tableData, rowActions, onSelectRow }) => {
     setFilterText(text)
   }
 
-  const tableDataFiltered = tableData.filter((row) =>
+  const tableDataFiltered = tableData.filter((row: any) =>
     String(row.value).toLowerCase().includes(filterText.toLowerCase())
   )
 
-  const rowRenderer = ({ index, key, style }) => {
+  const rowRenderer = ({ index, key, style }: any) => {
     const row = tableDataFiltered[index]
     return (
       <div

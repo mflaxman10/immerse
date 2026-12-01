@@ -11,8 +11,8 @@ export const useLastPaletteMappingId = (
   isMeasure = false
 ) => {
   const isComboOrBoxPlotChart = [
-    CHART_TYPES.VEGA_COMBO,
-    CHART_TYPES.BOX_PLOT
+    (CHART_TYPES as any).VEGA_COMBO,
+    (CHART_TYPES as any).BOX_PLOT
   ].includes(chart.type)
   const getSelectedPaletteMappingId = () => {
     const layer = getLayerById(chart.dataSelections, layerId)

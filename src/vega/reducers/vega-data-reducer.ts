@@ -5,7 +5,7 @@ import * as vegaConstants from "vega/constants/vega-data-action-types"
 import { getErrorMessageFromBackendError } from "utils/error-handling-helpers"
 
 export default {
-  [vegaConstants.DATA_LOADED](state, { id }) {
+  [vegaConstants.DATA_LOADED](state: any, { id }: any) {
     return {
       ...state,
       [id]: {
@@ -15,7 +15,7 @@ export default {
     }
   },
 
-  [vegaConstants.RECEIVE_DATA](state, { id, data, dataName }) {
+  [vegaConstants.RECEIVE_DATA](state: any, { id, data, dataName }: any) {
     const currentData =
       state[id].data &&
       !Array.isArray(state[id].data) &&
@@ -43,8 +43,8 @@ export default {
   },
 
   [vegaConstants.RECEIVE_DATA_MULTI](
-    state,
-    { chartId, dataKey, layerIndex, beatId, data }
+    state: any,
+    { chartId, dataKey, layerIndex, beatId, data }: any
   ) {
     const currentData = state[chartId].data?.[dataKey]
     const newData = Array.isArray(currentData) ? [...currentData] : []
@@ -82,8 +82,8 @@ export default {
   },
 
   [vegaConstants.RECEIVE_ERROR](
-    state,
-    { chartId, dataKey, layerIndex, beatId, error }
+    state: any,
+    { chartId, dataKey, layerIndex, beatId, error }: any
   ) {
     const currentData = state[chartId].data?.[dataKey]
     const newData = Array.isArray(currentData) ? [...currentData] : []
@@ -127,8 +127,8 @@ export default {
   },
 
   [vegaConstants.REQUEST_DATA](
-    state,
-    { chartId, dataKey, layerIndex, beatId }
+    state: any,
+    { chartId, dataKey, layerIndex, beatId }: any
   ) {
     const currentData = state[chartId].data?.[dataKey]
     const newData = Array.isArray(currentData) ? [...currentData] : []

@@ -83,7 +83,7 @@ const clearPaletteMappingForLayer = ({
   layerId,
   tabId = null,
   pmId
-}) => (dispatch) => {
+}: any) => (dispatch: any) => {
   const actionType = tabId
     ? CLEAR_PALETTE_MAPPING_INACTIVE_TAB
     : CLEAR_PALETTE_MAPPING
@@ -103,14 +103,20 @@ const clearPaletteMappingForLayer = ({
   }
 }
 
-const clearChartMappings = (charts, pmId, tabId = null) => (dispatch) => {
+const clearChartMappings = (charts: any, pmId: any, tabId: any = null) => (
+  dispatch: any
+) => {
   const actionType = tabId
     ? CLEAR_PALETTE_MAPPING_INACTIVE_TAB
     : CLEAR_PALETTE_MAPPING
 
   Object.entries(charts as Record<string, any>).forEach(([chartId, chart]) => {
-    if ([CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(chart.type)) {
-      chart.dataSelections.forEach((layer) => {
+    if (
+      [(CHART_TYPES as any).VEGA_COMBO, (CHART_TYPES as any).BOX_PLOT].includes(
+        chart.type
+      )
+    ) {
+      chart.dataSelections.forEach((layer: any) => {
         dispatch(
           clearPaletteMappingForLayer({
             chartId,
@@ -122,7 +128,7 @@ const clearChartMappings = (charts, pmId, tabId = null) => (dispatch) => {
         )
       })
     } else if (chart?.layers) {
-      chart.layers.forEach((layer, layerIndex) => {
+      chart.layers.forEach((layer: any, layerIndex: any) => {
         if (layer?.color?.paletteMappingId === pmId) {
           dispatch({
             type: actionType,
@@ -148,9 +154,9 @@ const clearChartMappings = (charts, pmId, tabId = null) => (dispatch) => {
   })
 }
 
-const deletePaletteMappingOtherTabs = ({ pmId }) => async (
-  dispatch,
-  getState
+const deletePaletteMappingOtherTabs = ({ pmId }: any) => async (
+  dispatch: any,
+  getState: any
 ) => {
   const { dashboard } = getState()
   const currentTabId = dashboard.selectedTabId
@@ -169,9 +175,9 @@ const deletePaletteMappingOtherTabs = ({ pmId }) => async (
   })
 }
 
-export const deletePaletteMapping = ({ pmId }) => async (
-  dispatch,
-  getState
+export const deletePaletteMapping = ({ pmId }: any) => async (
+  dispatch: any,
+  getState: any
 ) => {
   const { charts } = getState()
   dispatch(clearChartMappings(charts, pmId))
@@ -201,7 +207,7 @@ export const saveAndSetPaletteMapping = ({
   name: string
   isMeasure: boolean
 }) => {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     await dispatch(addPaletteMapping({ mapping, name, dataSource, column }))
 
     const chart = getState().charts[chartId]
@@ -263,7 +269,7 @@ const updateD3ChartsWithMapping = ({
     .filter(([_, value]) => value.color?.paletteMappingId === mapping.id)
     .filter(([_, value]) => isD3ChartWithCustomDomainRange(value))
     .reduce((acc, [key, value]) => {
-      acc[key] = value
+      ;(acc as any)[key] = value
       return acc
     }, {})
   Object.entries(d3ChartsWtihMapping).map(([_, value]: [string, any]) =>
@@ -287,7 +293,7 @@ export const updatePaletteMapping = ({
   color: ColorDefinition
   isMeasure: boolean
 }) => {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     const chart = getState().charts[chartId]
     dispatch({
       type: UPDATE_PALETTE_MAPPING,

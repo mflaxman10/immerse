@@ -4,7 +4,7 @@
 import * as rasterConstants from "vega/constants/raster-action-types"
 
 export default {
-  [rasterConstants.REQUEST_RASTER_DATA](state, { id }) {
+  [rasterConstants.REQUEST_RASTER_DATA](state: any, { id }: any) {
     return {
       ...state,
       [id]: {
@@ -14,7 +14,7 @@ export default {
     }
   },
 
-  [rasterConstants.RECEIVE_RASTER_DATA](state, { id, data }) {
+  [rasterConstants.RECEIVE_RASTER_DATA](state: any, { id, data }: any) {
     return {
       ...state,
       [id]: {

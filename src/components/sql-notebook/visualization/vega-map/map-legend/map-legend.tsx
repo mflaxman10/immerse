@@ -81,7 +81,7 @@ const CategoricalLegend = ({ scale }: { scale: LegendScale }) => {
     <div className="categorical-legend">
       {scale.domain.map((domainVal, idx) => {
         const color = scale.range[idx % scale.range.length]
-        const trimmedVal = domainVal?.trim?.() ?? domainVal
+        const trimmedVal = (domainVal as any)?.trim?.() ?? domainVal
         return (
           <div key={`${color}-${idx}`} className="categorical-row">
             <div

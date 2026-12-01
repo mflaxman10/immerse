@@ -15,7 +15,7 @@ type Props = {
   selectPriorityColor: (option: SelectOption) => void
 }
 
-function getPriorityColorOptions(categories = []) {
+function getPriorityColorOptions(categories: any = []) {
   const priorityColorOptions: SelectOption[] = []
   categories.forEach((category: string | boolean) => {
     priorityColorOptions.push({ label: category, value: category })

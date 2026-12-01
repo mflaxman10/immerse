@@ -101,7 +101,7 @@ export function destroyChart(id: string) {
   }
 }
 
-export const setCustomXDomainLabel = (id, label) => ({
+export const setCustomXDomainLabel = (id: any, label: any) => ({
   type: SET_CUSTOM_X_DOMAIN_LABEL,
   id,
   label
@@ -131,7 +131,7 @@ export function setY2AxisLabel(id: string, label: string) {
   }
 }
 
-export function setMarkType(id: string, index, newMarkType) {
+export function setMarkType(id: string, index: any, newMarkType: any) {
   return {
     type: SET_MARK_TYPE,
     id,
@@ -140,7 +140,7 @@ export function setMarkType(id: string, index, newMarkType) {
   }
 }
 
-export function removeMarkType(id: string, index) {
+export function removeMarkType(id: string, index: any) {
   return {
     type: REMOVE_MARK_TYPE,
     id,
@@ -148,7 +148,11 @@ export function removeMarkType(id: string, index) {
   }
 }
 
-export function toggleYAxisOrientation(id: string, index, orientation) {
+export function toggleYAxisOrientation(
+  id: string,
+  index: any,
+  orientation: any
+) {
   return {
     type: SET_Y_AXIS_ORIENTATION,
     id,
@@ -157,7 +161,7 @@ export function toggleYAxisOrientation(id: string, index, orientation) {
   }
 }
 
-export function setBinning(id: string, bin) {
+export function setBinning(id: string, bin: any) {
   return {
     type: SET_BINNING,
     id,
@@ -173,7 +177,7 @@ export function setExtract(id: string, extract: Extract) {
   }
 }
 
-export function setAutoBin(id: string, { isSelected }) {
+export function setAutoBin(id: string, { isSelected }: any) {
   return {
     type: SET_AUTO_BIN,
     id,
@@ -182,8 +186,8 @@ export function setAutoBin(id: string, { isSelected }) {
 }
 
 // For the user manually setting the domain, will toggle elasticX off
-export function setXAxisDomain(id: string, extent) {
-  return async (dispatch) => {
+export function setXAxisDomain(id: string, extent: any) {
+  return async (dispatch: any) => {
     await dispatch({
       type: SET_X_AXIS_DOMAIN,
       id,
@@ -193,7 +197,7 @@ export function setXAxisDomain(id: string, extent) {
   }
 }
 
-export function setYAxisDomain(id: string, extent) {
+export function setYAxisDomain(id: string, extent: any) {
   return {
     type: SET_Y_AXIS_DOMAIN,
     id,
@@ -201,7 +205,7 @@ export function setYAxisDomain(id: string, extent) {
   }
 }
 
-export function setY2AxisDomain(id: string, extent) {
+export function setY2AxisDomain(id: string, extent: any) {
   return {
     type: SET_Y2_AXIS_DOMAIN,
     id,
@@ -209,7 +213,7 @@ export function setY2AxisDomain(id: string, extent) {
   }
 }
 
-export function clearXAxisDomainLocks(id) {
+export function clearXAxisDomainLocks(id: any) {
   return {
     type: CLEAR_X_DOMAIN_LOCKS,
     id
@@ -226,7 +230,7 @@ export function toggleXDomainLock(id: string, isLocked: boolean) {
 
 // Set X Axis domain without toggling elasticX off
 const setXAxisDomainAuto = (chartId: string, extent: any[]) => {
-  return async (dispatch) => {
+  return async (dispatch: any) => {
     await dispatch({
       type: SET_X_AXIS_DOMAIN_AUTO,
       chartId,
@@ -241,7 +245,7 @@ const setXAxisDomainAutoMultiSource = (
   chartId: string,
   multiSourceIndex: string,
   extent: any[]
-) => async (dispatch) => {
+) => async (dispatch: any) => {
   await dispatch({
     type: SET_X_AXIS_DOMAIN_AUTO_MULTI_SOURCE,
     chartId,
@@ -254,7 +258,7 @@ const setXAxisDomainAutoMultiSource = (
 const refreshMinMaxForAllSources = (
   chartId: string,
   dashboardId: string
-) => async (dispatch, getState, services) => {
+) => async (dispatch: any, getState: any, services: any) => {
   const unqueuedConnector = services.get("DbCon")
 
   const crossfilter = services.get("crossfilter")
@@ -342,7 +346,7 @@ export function toggleXDomainLockAndRefresh(
   chartId: string,
   isLocked: boolean
 ) {
-  return async (dispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     await dispatch(toggleXDomainLock(chartId, isLocked))
 
     // Refresh X domain min/max if going from locked -> unlocked
@@ -354,7 +358,7 @@ export function toggleXDomainLockAndRefresh(
   }
 }
 
-export function toggleYDomainLock(id: string, isLocked, extent) {
+export function toggleYDomainLock(id: string, isLocked: any, extent: any) {
   return {
     type: TOGGLE_Y_DOMAIN_LOCK,
     id,
@@ -363,7 +367,7 @@ export function toggleYDomainLock(id: string, isLocked, extent) {
   }
 }
 
-export function toggleY2DomainLock(id: string, isLocked, extent) {
+export function toggleY2DomainLock(id: string, isLocked: any, extent: any) {
   return {
     type: TOGGLE_Y2_DOMAIN_LOCK,
     id,
@@ -372,7 +376,7 @@ export function toggleY2DomainLock(id: string, isLocked, extent) {
   }
 }
 
-export function brushRangeChange(id: string, { extent }) {
+export function brushRangeChange(id: string, { extent }: any) {
   // TO DO: reducer
   return {
     type: BRUSH_RANGE_CHANGE,
@@ -395,7 +399,7 @@ export function requestRangeData(id: string) {
   }
 }
 
-export function receiveData(data, id) {
+export function receiveData(data: any, id: any) {
   return {
     type: RECEIVE_DATA,
     data,
@@ -404,7 +408,7 @@ export function receiveData(data, id) {
   }
 }
 
-export function receiveRangeData(rangeData, id) {
+export function receiveRangeData(rangeData: any, id: any) {
   return {
     type: RECEIVE_RANGE_DATA,
     rangeData,
@@ -413,7 +417,7 @@ export function receiveRangeData(rangeData, id) {
   }
 }
 
-export function receiveError(error, id) {
+export function receiveError(error: any, id: any) {
   return {
     type: RECEIVE_ERROR,
     error,
@@ -441,7 +445,7 @@ export function enableLineChartColorDimensionMultiSource(
   }
 }
 
-export function disableLineChartDimension(id: string, index) {
+export function disableLineChartDimension(id: string, index: any) {
   return {
     type: DISABLE_LINE_CHART_DIMENSION,
     id,
@@ -449,7 +453,7 @@ export function disableLineChartDimension(id: string, index) {
   }
 }
 
-export function enableLineChartMeasure(id: string, index) {
+export function enableLineChartMeasure(id: string, index: any) {
   return {
     type: ENABLE_LINE_CHART_MEASURE,
     id,
@@ -457,7 +461,7 @@ export function enableLineChartMeasure(id: string, index) {
   }
 }
 
-export function disableLineChartMeasure(id: string, index) {
+export function disableLineChartMeasure(id: string, index: any) {
   return {
     type: DISABLE_LINE_CHART_MEASURE,
     id,
@@ -465,19 +469,19 @@ export function disableLineChartMeasure(id: string, index) {
   }
 }
 
-export const setChartExtent = (chartId, extent) => (dispatch) =>
+export const setChartExtent = (chartId: any, extent: any) => (dispatch: any) =>
   dispatch(updateChart(chartId, { rangeFilter: [extent] }))
 
-export function clearChartExtent(chartId) {
-  return (dispatch) => {
+export function clearChartExtent(chartId: any) {
+  return (dispatch: any) => {
     dispatch(updateChart(chartId, { rangeFilter: [] }))
   }
 }
 
 export function setChartFilterString(
   chartId: string,
-  multiSourceIndex,
-  filterString
+  multiSourceIndex: any,
+  filterString: any
 ) {
   return {
     type: SET_CHART_FILTER_STRING_MULTISOURCE,
@@ -487,8 +491,8 @@ export function setChartFilterString(
   }
 }
 
-export function clearChartFilterString(chartId) {
-  return (dispatch) => {
+export function clearChartFilterString(chartId: any) {
+  return (dispatch: any) => {
     dispatch(updateChart(chartId, { filterString: null, filters: [] }))
   }
 }
@@ -497,7 +501,7 @@ export const setChartFilterExtent = Line2FilterActions.setComboChartFilterExtent
 export const clearChartFilterExtent =
   Line2FilterActions.clearComboChartFilterExtent
 
-export function setColorsNotDirty(chartId: string, multiSourceIndex) {
+export function setColorsNotDirty(chartId: string, multiSourceIndex: any) {
   return {
     type: SET_COLORS_NOT_DIRTY,
     id: chartId,
@@ -505,7 +509,7 @@ export function setColorsNotDirty(chartId: string, multiSourceIndex) {
   }
 }
 
-export function resetColors(chartId: string, multiSourceIndex) {
+export function resetColors(chartId: string, multiSourceIndex: any) {
   return {
     type: RESET_COLORS,
     id: chartId,
@@ -513,7 +517,12 @@ export function resetColors(chartId: string, multiSourceIndex) {
   }
 }
 
-export function changeMeasureFormat(id: string, index, format, formatType?) {
+export function changeMeasureFormat(
+  id: string,
+  index: any,
+  format: any,
+  formatType?: any
+) {
   return {
     type: CHANGE_MEASURE_FORMAT,
     id,
@@ -536,14 +545,17 @@ export function changeDimensionFormat(
   }
 }
 
-export function clearAxisLabels(id) {
+export function clearAxisLabels(id: any) {
   return {
     type: CLEAR_AXIS_LABELS,
     id
   }
 }
 
-export const makePreflightQuery = async (querySpec, queuedConnector) => {
+export const makePreflightQuery = async (
+  querySpec: any,
+  queuedConnector: any
+) => {
   const data = await queuedConnector.queryAsync(
     genTopKSQL({
       ...querySpec,
@@ -553,16 +565,16 @@ export const makePreflightQuery = async (querySpec, queuedConnector) => {
     "genTopKSQL"
   )
   return data
-    .map((o) => o.key0)
+    .map((o: any) => o.key0)
     .slice(0, querySpec.limit || DEFAULT_PREFLIGHT_LIMIT)
 }
 
 const updateSelectorActionMultiSource = (
-  chartId,
-  selectorType,
-  selectorIndex,
-  multiSourceIndex,
-  setter
+  chartId: any,
+  selectorType: any,
+  selectorIndex: any,
+  multiSourceIndex: any,
+  setter: any
 ) => {
   return {
     type: UPDATE_SELECTOR,
@@ -574,11 +586,14 @@ const updateSelectorActionMultiSource = (
   }
 }
 
-const updateCustomColors = (chartId, groups, colorValue, multiSourceIndex) => (
-  dispatch
-) => {
+const updateCustomColors = (
+  chartId: any,
+  groups: any,
+  colorValue: any,
+  multiSourceIndex: any
+) => (dispatch: any) => {
   const groupsWithoutOther = groups.filter(
-    (g) => g !== CHARTS_DEFAULT_OTHER_ALIASES.other
+    (g: any) => g !== CHARTS_DEFAULT_OTHER_ALIASES.other
   )
 
   dispatch(
@@ -587,7 +602,7 @@ const updateCustomColors = (chartId, groups, colorValue, multiSourceIndex) => (
       "dimensions",
       COLOR_DIMENSION_INDEX,
       multiSourceIndex,
-      (dim) => ({
+      (dim: any) => ({
         ...dim,
         groups: groupsWithoutOther
       })
@@ -607,11 +622,11 @@ const updateCustomColors = (chartId, groups, colorValue, multiSourceIndex) => (
 
 function colorSideEffects(
   chartId: string,
-  groups,
-  querySpec,
-  configSpec,
-  dispatch,
-  multiSourceIndex
+  groups: any,
+  querySpec: any,
+  configSpec: any,
+  dispatch: any,
+  multiSourceIndex: any
 ) {
   if (groups && groups.length) {
     dispatch(
@@ -645,7 +660,13 @@ function colorSideEffects(
   }
 }
 
-const unbinData = (dim, rangeFilter, data, Crossfilter, isRangeQuery) => {
+const unbinData = (
+  dim: any,
+  rangeFilter: any,
+  data: any,
+  Crossfilter: any,
+  isRangeQuery: any
+) => {
   const timeBin =
     dim.timeBin === "auto"
       ? determineAutoBinInterval(
@@ -671,9 +692,9 @@ const unbinData = (dim, rangeFilter, data, Crossfilter, isRangeQuery) => {
 
   const unbinnedResults = Crossfilter.unBinResults(queryBinParams, data)
   if (dim.timeBin) {
-    unbinnedResults.forEach((d) => {
+    unbinnedResults.forEach((d: any) => {
       if (d.key0 && Array.isArray(d.key0)) {
-        d.key0 = d.key0.map((dB) => dB.value)
+        d.key0 = d.key0.map((dB: any) => dB.value)
       }
     })
   }
@@ -681,25 +702,25 @@ const unbinData = (dim, rangeFilter, data, Crossfilter, isRangeQuery) => {
   return unbinnedResults
 }
 
-const keysNotNil = (data) =>
+const keysNotNil = (data: any) =>
   (typeof data.key1 === "undefined" || data.key1 !== "undefined") &&
   data.key0 !== null &&
   data.key1 !== null
 
-const mapToDefaultDefaultAliases = (showOther) => (data) =>
+const mapToDefaultDefaultAliases = (showOther: any) => (data: any) =>
   showOther && (data.key1 === "other" || data.key1 === "All Others")
     ? { ...data, key1: CHARTS_DEFAULT_OTHER_ALIASES.other }
     : data
 
-const filterSelectorsBySource = (dataSource, selectors) =>
+const filterSelectorsBySource = (dataSource: any, selectors: any) =>
   getSelectorsForSource(selectors, dataSource.index)
 
-const filterLoadedSelectors = (selectors) =>
-  selectors.filter((selector) => selector.value && !selector.loading)
+const filterLoadedSelectors = (selectors: any) =>
+  selectors.filter((selector: any) => selector.value && !selector.loading)
 
 const LINE2_REQUIREMENTS = COMBO_CHART_DIMENSION_SETTINGS
 
-const sourceHasRequirements = (querySpec, dataSource) => {
+const sourceHasRequirements = (querySpec: any, dataSource: any) => {
   const loadedFilter = compose(filterLoadedSelectors, filterSelectorsBySource)
 
   const loadedDimensions = loadedFilter(dataSource, querySpec.dimensions)
@@ -711,7 +732,9 @@ const sourceHasRequirements = (querySpec, dataSource) => {
   )
 }
 
-const scopeQuerySpecToSource = (querySpec, chartId) => (dataSource) => {
+const scopeQuerySpecToSource = (querySpec: any, chartId: any) => (
+  dataSource: any
+) => {
   const { table, index } = dataSource
 
   if (table) {
@@ -740,16 +763,16 @@ const scopeQuerySpecToSource = (querySpec, chartId) => (dataSource) => {
   }
 }
 
-const handleQueryErrors = (err, dispatch, id) => {
+const handleQueryErrors = (err: any, dispatch: any, id: any) => {
   // eslint-disable-next-line no-console
   console.error(err)
   dispatch(receiveError(err, id))
 }
 
-export const unlockColors = (chartId, multiSourceIndex) => async (
-  dispatch,
-  getState,
-  services
+export const unlockColors = (chartId: any, multiSourceIndex: any) => async (
+  dispatch: any,
+  getState: any,
+  services: any
 ) => {
   const unqueuedConnector = services.get("DbCon")
   const dashboardId = getState().dashboard.id
@@ -794,7 +817,7 @@ export const unlockColors = (chartId, multiSourceIndex) => async (
   }
 
   if (topN !== null) {
-    const filteredTopN = topN.filter((d) => d !== null)
+    const filteredTopN = topN.filter((d: any) => d !== null)
 
     dispatch(
       updateCustomColors(
@@ -809,16 +832,16 @@ export const unlockColors = (chartId, multiSourceIndex) => async (
 }
 
 const query = async (
-  querySpec,
-  configSpec,
-  id,
-  isRangeQuery,
-  rangeFilter,
-  services,
-  dispatch,
-  isMulti,
-  dashboardId,
-  sourcesNeedingColorGroupReset?
+  querySpec: any,
+  configSpec: any,
+  id: any,
+  isRangeQuery: any,
+  rangeFilter: any,
+  services: any,
+  dispatch: any,
+  isMulti: any,
+  dashboardId: any,
+  sourcesNeedingColorGroupReset?: any
 ) => {
   const unqueuedConnector = services.get("DbCon")
 
@@ -841,7 +864,7 @@ const query = async (
 
   const sourcesWithColorEffects = {}
 
-  const getTopNForSpec = async (spec) => {
+  const getTopNForSpec = async (spec: any) => {
     const colorDimension = spec.dimensions[COLOR_DIMENSION_INDEX]
     const colorDimensionActive = colorDimension && colorDimension.value
     const dirtyPalette =
@@ -870,14 +893,14 @@ const query = async (
     })
 
     if (shouldSendPreflight) {
-      sourcesWithColorEffects[spec.multiSourceIndex] = true
+      ;(sourcesWithColorEffects as any)[spec.multiSourceIndex] = true
       topN = await makePreflightQuery(spec, queuedConnector).catch((err) =>
         handleQueryErrors(err, dispatch, id)
       )
     } else {
       if (!colorDimensionActive) {
         // Always fire color side effects for multi-y-measure mode
-        sourcesWithColorEffects[spec.multiSourceIndex] = true
+        ;(sourcesWithColorEffects as any)[spec.multiSourceIndex] = true
       }
 
       topN = colorDimension && colorDimension.groups
@@ -890,7 +913,11 @@ const query = async (
     return topN
   }
 
-  const getPairsFromQuery = async (sqlQuery, spec, colorDimension) => {
+  const getPairsFromQuery = async (
+    sqlQuery: any,
+    spec: any,
+    colorDimension: any
+  ) => {
     const msid = colorDimension
       ? colorDimension.multiSourceIndex
       : spec.multiSourceIndex
@@ -938,8 +965,8 @@ const query = async (
     const groups = await (sourcePaletteIsDirty
       ? Promise.resolve(
           configSpec.palette
-            .filter((c) => c.multiSourceIndex === spec.multiSourceIndex)
-            .map((c) => c.key)
+            .filter((c: any) => c.multiSourceIndex === spec.multiSourceIndex)
+            .map((c: any) => c.key)
         )
       : getTopNForSpec(spec))
 
@@ -990,7 +1017,7 @@ const query = async (
     dispatch(receiveRangeData(data, id))
   } else {
     loadedDataSources.forEach(({ index: multiSourceIndex }, idx) => {
-      if (sourcesWithColorEffects[multiSourceIndex]) {
+      if ((sourcesWithColorEffects as any)[multiSourceIndex]) {
         colorSideEffects(
           id,
           groupSets[idx],
@@ -1006,13 +1033,13 @@ const query = async (
 }
 
 export function fetchData(
-  querySpec,
-  configSpec,
-  id,
-  isMulti,
-  sourcesNeedingColorGroupReset
+  querySpec: any,
+  configSpec: any,
+  id: any,
+  isMulti: any,
+  sourcesNeedingColorGroupReset: any
 ) {
-  return (dispatch, getState, services) => {
+  return (dispatch: any, getState: any, services: any) => {
     const isRangeQuery = false
     const rangeFilter = getState().charts[id].rangeFilter
     const dashboardId = getState().dashboard.id
@@ -1032,8 +1059,13 @@ export function fetchData(
   }
 }
 
-export function fetchRangeData(querySpec, configSpec, id, isMulti) {
-  return (dispatch, getState, services) => {
+export function fetchRangeData(
+  querySpec: any,
+  configSpec: any,
+  id: any,
+  isMulti: any
+) {
+  return (dispatch: any, getState: any, services: any) => {
     const isRangeQuery = true
     const rangeFilter = getState().charts[id].rangeFilter
     const dashboardId = getState().dashboard.id
@@ -1053,11 +1085,11 @@ export function fetchRangeData(querySpec, configSpec, id, isMulti) {
 }
 
 export function getFilteredBinExtentAndSetFilterString(
-  chartId,
-  multiSourceIndex,
-  filterString
+  chartId: any,
+  multiSourceIndex: any,
+  filterString: any
 ) {
-  return async (dispatch, getState, services) => {
+  return async (dispatch: any, getState: any, services: any) => {
     // user set domain/binExtent, so only update filter
     if (!getState().charts[chartId].elasticX) {
       return dispatch(

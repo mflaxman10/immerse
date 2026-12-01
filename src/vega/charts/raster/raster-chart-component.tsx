@@ -38,7 +38,7 @@ interface Props {
   }
 }
 
-function getShapeType(shape) {
+function getShapeType(shape: any) {
   return shape.constructor ? shape.constructor.name : typeof shape
 }
 
@@ -63,9 +63,9 @@ const RasterChartComponent: FC<Props> = ({
 
   const [bounds, setBounds] = useState<VegaMapBounds>(defaultBounds)
 
-  function updateFilter(_shapesJSON, sortedShapes) {
+  function updateFilter(_shapesJSON: any, sortedShapes: any) {
     const filterName = `chart${chartId}-shapes`
-    sortedShapes = sortedShapes.filter((shape) => {
+    sortedShapes = sortedShapes.filter((shape: any) => {
       const shape_type = getShapeType(shape)
       return (
         (shape_type === "LatLonCircle" && shape.radius > 0) ||
@@ -135,7 +135,7 @@ const RasterChartComponent: FC<Props> = ({
               querySpec.lonMeasure.label,
               querySpec.latMeasure.type,
               querySpec.lonMeasure.type,
-              verts.map((vert) => {
+              verts.map((vert: any) => {
                 const point: Point = [0, 0]
                 HeavyAIDraw.Point2d.transformMat2d(point, vert, xform)
                 LatLonUtils.conv900913To4326(point, point)

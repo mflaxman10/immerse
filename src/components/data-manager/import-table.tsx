@@ -24,7 +24,7 @@ import { useConnectors } from "./hooks/use-connectors"
 import "./import-table.scss"
 import { CircularProgress } from "@material-ui/core"
 
-const { ENABLE_DATA_CATALOG } = available_feature_flags
+const { ENABLE_DATA_CATALOG } = available_feature_flags as any
 
 export type DataManagerImportRouteParams = {
   tableName: string
@@ -39,7 +39,7 @@ const mapDispatchToProps = (dispatch: Dispatch) => ({
 })
 
 const mapStateToProps = (
-  { connection: { isDataCatalogEnabled, sessionInfo, user } },
+  { connection: { isDataCatalogEnabled, sessionInfo, user } }: any,
   { location: { state: locationState = {} } = {} }
 ) => ({
   isDataCatalogEnabled,
@@ -55,7 +55,7 @@ type Props = {
   initializeImporter: () => void
 }
 
-const mergeProps = (stateProps, dispatchProps) => ({
+const mergeProps = (stateProps: any, dispatchProps: any) => ({
   ...stateProps,
   ...dispatchProps,
   initializeImporter() {

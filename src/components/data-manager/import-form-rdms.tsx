@@ -18,7 +18,7 @@ import {
 } from "./constants"
 
 const buildPayload = (
-  formValues,
+  formValues: any,
   driver: ODBCDriverName,
   connectorType: ConnectorType
 ) => ({

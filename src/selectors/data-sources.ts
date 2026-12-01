@@ -8,7 +8,7 @@ export type DataSourceGroup = string[]
 
 export const makeSelectGroupedOptions = (
   options: DataSourceGroup[],
-  joinDataSources = []
+  joinDataSources: any = []
 ) =>
   options.map((groups) => ({
     options: groups.map((dataSource) => {

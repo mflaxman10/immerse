@@ -9,9 +9,10 @@ import { DataValue } from "./palette-list-item"
 export const paletteItemsForMDSI = (palette: any[], mdsi: number) =>
   palette.filter((paletteItem) => paletteItem.multiSourceIndex === mdsi)
 
-const paletteItemsInSourceDataValues = (paletteItems, dataValues) =>
+const paletteItemsInSourceDataValues = (paletteItems: any, dataValues: any) =>
   paletteItems.filter(
-    (p) => dataValues && dataValues.map((d) => d.dataPointId).includes(p.id)
+    (p: any) =>
+      dataValues && dataValues.map((d: any) => d.dataPointId).includes(p.id)
   )
 
 interface SourceListProps {

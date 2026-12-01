@@ -119,7 +119,7 @@ const AnnotationsControls: FC<{
           <Switch
             id="annotations-show"
             checked={isAnnotationsEnabled}
-            onClick={(e) => toggleEnabled(e.currentTarget.checked)}
+            onClick={(e: any) => toggleEnabled(e.currentTarget.checked)}
           />
           <label htmlFor="annotations-show">Show annotations</label>
         </div>

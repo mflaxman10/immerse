@@ -48,7 +48,7 @@ const fetchData = (
 }
 
 const onFilterExtentChange = (
-  dcAdapter,
+  dcAdapter: any,
   filterExtent: any[],
   { timeBin, extract }: Config
 ) => {
@@ -76,14 +76,15 @@ const getBindings = (
     brushRangeChange,
     hideTooltip,
     moveTooltip
-  },
+  }: any,
   { props: { id: chartId } = {} as any }
 ) => {
   return {
-    "brushMove.component brushEnd.component": (...args) =>
+    "brushMove.component brushEnd.component": (...args: any[]) =>
       setFilterExtent(chartId, ...args),
-    "brushClear.component": (...args) => clearFilterExtent(chartId, ...args),
-    "axisLabelChange.component": ({ type, value }) => {
+    "brushClear.component": (...args: any[]) =>
+      clearFilterExtent(chartId, ...args),
+    "axisLabelChange.component": ({ type, value }: any) => {
       if (type === "x") {
         setXAxisLabel(chartId, value)
       } else if (type === "y") {
@@ -92,9 +93,9 @@ const getBindings = (
         setY2AxisLabel(chartId, value)
       }
     },
-    "binChange.component": (...args) => setBinning(chartId, ...args),
-    "autoBinToggle.component": (...args) => setAutoBin(chartId, ...args),
-    "domainChange.component": ({ axis, extent }) => {
+    "binChange.component": (...args: any[]) => setBinning(chartId, ...args),
+    "autoBinToggle.component": (...args: any[]) => setAutoBin(chartId, ...args),
+    "domainChange.component": ({ axis, extent }: any) => {
       if (axis === "x") {
         setXAxisDomain(chartId, extent)
       } else if (axis === "y") {
@@ -103,7 +104,7 @@ const getBindings = (
         setY2AxisDomain(chartId, extent)
       }
     },
-    "domainLockToggle.component": ({ axis, isLocked, extent }) => {
+    "domainLockToggle.component": ({ axis, isLocked, extent }: any) => {
       if (axis === "x") {
         toggleXDomainLockAndRefresh(chartId, isLocked, extent)
       } else if (axis === "y") {
@@ -112,7 +113,7 @@ const getBindings = (
         toggleY2DomainLock(chartId, isLocked, extent)
       }
     },
-    "brushRangeChange.component": (...args) =>
+    "brushRangeChange.component": (...args: any[]) =>
       brushRangeChange(chartId, ...args),
     "tooltipHide.component": hideTooltip,
     "tooltipMove.component": moveTooltip,
@@ -129,7 +130,7 @@ interface Line2FocusChartProps extends Props {
 }
 
 class Line2FocusChart extends PureComponent<Line2FocusChartProps, any> {
-  constructor(props) {
+  constructor(props: any) {
     super(props)
 
     this.toggleChartLegend = this.toggleChartLegend.bind(this)
@@ -145,16 +146,16 @@ class Line2FocusChart extends PureComponent<Line2FocusChartProps, any> {
   static initialState = {
     floatingLegend: {
       show: false,
-      position: null,
-      dataPoint: null,
+      position: null as any,
+      dataPoint: null as any,
       mousePosition: {
-        clientX: null,
-        clientY: null
+        clientX: null as any,
+        clientY: null as any
       }
     }
   }
 
-  bindings = null
+  bindings: any = null
   binTranslations = {
     ...defaultBinTranslations
   }
@@ -164,16 +165,16 @@ class Line2FocusChart extends PureComponent<Line2FocusChartProps, any> {
     return timeBin && !extract
   }
 
-  selectAutoTimeBin = ([currentLowValue, currentHighValue]) =>
-    this.binTranslations[
+  selectAutoTimeBin = ([currentLowValue, currentHighValue]: any) =>
+    (this.binTranslations as any)[
       determineAutoBinInterval(currentLowValue, currentHighValue)
     ]
 
   moveFloatingLegend = (
-    dataPoint,
-    dataPointXPosition,
-    mouseY,
-    panelXPosition
+    dataPoint: any,
+    dataPointXPosition: any,
+    mouseY: any,
+    panelXPosition: any
   ) =>
     this.setState({
       floatingLegend: {
@@ -183,7 +184,7 @@ class Line2FocusChart extends PureComponent<Line2FocusChartProps, any> {
       }
     })
 
-  onMouseMove = (e) =>
+  onMouseMove = (e: any) =>
     this.setState({
       floatingLegend: {
         ...this.state.floatingLegend,
@@ -291,7 +292,7 @@ class Line2FocusChart extends PureComponent<Line2FocusChartProps, any> {
               dataPoint: floatingLegend.dataPoint,
               dimensionFormats,
               measureFormats,
-              binningResolution: this.binTranslations[timeBin],
+              binningResolution: (this.binTranslations as any)[timeBin],
               yAxisPercentageFormat: shouldTransformPercentage ? "auto" : null,
               mousePosition: floatingLegend.mousePosition,
               collisionCoordinates: containerRef.getBoundingClientRect()

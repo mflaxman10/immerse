@@ -24,7 +24,7 @@ export const filterTypesMap = {
 }
 
 type Props = {
-  setFilterType: (selectedFilterType) => void
+  setFilterType: (selectedFilterType: any) => void
 }
 const FilterTypePickerComponent: FC<Props> = ({ setFilterType }) => {
   const [menuIsOpen, setMenuIsOpen] = useState(false)

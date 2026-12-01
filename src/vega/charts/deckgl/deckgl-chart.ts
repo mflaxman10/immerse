@@ -149,7 +149,9 @@ export const mapStateToProps = () => {
     crossfilterTokensSelector,
     (id, ourDataSources, crossfilterTokens) => {
       const dataSources = new Set(
-        crossfilterTokens.filter((r) => r.chartId === id).map((r) => r.table)
+        crossfilterTokens
+          .filter((r: any) => r.chartId === id)
+          .map((r: any) => r.table)
       )
       ourDataSources.forEach((ds) => dataSources.delete(ds))
       return Array.from(dataSources) as string[]
@@ -212,7 +214,7 @@ export const mapStateToProps = () => {
         lastRequest !== prevFetch.lastRequest ||
         lastCrosslink !== prevFetch.lastCrosslink
       const changedSpecs = querySpecs.map(
-        (spec, i) => force || spec !== prevFetch.querySpecs[i]
+        (spec: any, i: any) => force || spec !== prevFetch.querySpecs[i]
       )
       prevFetch.querySpecs.length = querySpecs.length
       prevFetch.lastRequest = lastRequest
@@ -287,7 +289,7 @@ export const mapStateToProps = () => {
     { equal: shallowEqualArrays }
   )
 
-  return (state, props: Props) => {
+  return (state: any, props: Props) => {
     if (initialViewState === null) {
       // this is only set once
       initialViewState = props.chart.deckglViewState || INITIAL_VIEW_STATE
@@ -306,13 +308,13 @@ export const mapStateToProps = () => {
   }
 }
 
-export function mergeProps(stateProps) {
+export function mergeProps(stateProps: any) {
   return stateProps
 }
 
 export const options = {
   pure: true,
-  areStatesEqual: (next, prev) =>
+  areStatesEqual: (next: any, prev: any) =>
     next.omnifilters === prev.omnifilters &&
     next.dashboard.streaming.last_request ===
       prev.dashboard.streaming.last_request

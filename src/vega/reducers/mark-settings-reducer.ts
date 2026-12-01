@@ -8,8 +8,8 @@ import { ComboDataSelection } from "vega/constants/data-selection-types"
 // TODO: abstract the top level chart reducer portion out
 export default {
   [markSettingsConstants.SET_MEASURE_MARK_TYPE](
-    state,
-    { chartId, layerId, measureIndex, markType }
+    state: any,
+    { chartId, layerId, measureIndex, markType }: any
   ) {
     const dataSelections = Array.from(
       state[chartId].dataSelections
@@ -45,8 +45,8 @@ export default {
   },
 
   [markSettingsConstants.SET_MEASURE_LINE_STYLE](
-    state,
-    { chartId, layerId, measureIndex, lineStyle }
+    state: any,
+    { chartId, layerId, measureIndex, lineStyle }: any
   ) {
     const dataSelections = Array.from(
       state[chartId].dataSelections
@@ -82,8 +82,8 @@ export default {
   },
 
   [markSettingsConstants.SET_MEASURE_AXIS](
-    state,
-    { chartId, layerId, measureIndex, axis }
+    state: any,
+    { chartId, layerId, measureIndex, axis }: any
   ) {
     const dataSelections = Array.from(
       state[chartId].dataSelections
@@ -121,8 +121,8 @@ export default {
   // Props below unused for now
 
   [markSettingsConstants.TOGGLE_MEASURE_HIDE_LINE](
-    state,
-    { chartId, layerId, measureIndex, hideLine }
+    state: any,
+    { chartId, layerId, measureIndex, hideLine }: any
   ) {
     const dataSelections = Array.from(
       state[chartId].dataSelections
@@ -162,8 +162,8 @@ export default {
   },
 
   [markSettingsConstants.SET_MEASURE_LINE_THICKNESS](
-    state,
-    { chartId, layerId, measureIndex, lineThickness }
+    state: any,
+    { chartId, layerId, measureIndex, lineThickness }: any
   ) {
     const dataSelections = Array.from(
       state[chartId].dataSelections
@@ -199,8 +199,8 @@ export default {
   },
 
   [markSettingsConstants.SET_MEASURE_LINE_SHADOW](
-    state,
-    { chartId, layerId, measureIndex, lineShadow }
+    state: any,
+    { chartId, layerId, measureIndex, lineShadow }: any
   ) {
     const dataSelections = Array.from(
       state[chartId].dataSelections
@@ -236,8 +236,8 @@ export default {
   },
 
   [markSettingsConstants.SET_MEASURE_MARK_COLOR](
-    state,
-    { chartId, layerId, measureIndex, markColor }
+    state: any,
+    { chartId, layerId, measureIndex, markColor }: any
   ) {
     const dataSelections = Array.from(
       state[chartId].dataSelections

@@ -40,7 +40,7 @@ const mapStateToProps = (state: AppState) => {
       totalMigratableCharts++
       return {
         ...prev,
-        [current]: prev[current] ? prev[current] + 1 : 1
+        [current]: (prev as any)[current] ? (prev as any)[current] + 1 : 1
       }
     }, {})
 

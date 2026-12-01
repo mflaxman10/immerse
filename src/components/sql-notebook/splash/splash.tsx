@@ -33,7 +33,7 @@ export const Splash = () => {
   const dispatch = useDispatch()
   const currentDb = useCurrentDatabase()
   const configuredCards = getFeatureFlag(
-    available_feature_flags.SQL_NOTEBOOK_CARDS
+    (available_feature_flags as any).SQL_NOTEBOOK_CARDS
   )
   const iqEnabled = useIQEnabled()
 

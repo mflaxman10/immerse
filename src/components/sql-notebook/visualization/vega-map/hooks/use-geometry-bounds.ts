@@ -108,7 +108,7 @@ export const useGeometryBounds = (mapConfig: MapSettings) => {
             setDataBounds(boundsResp[0])
             setError(undefined)
           })
-          .catch((e) => {
+          .catch((e: any) => {
             setError(
               e.message || e.error_msg || "Unknown error fetching data bounds"
             )

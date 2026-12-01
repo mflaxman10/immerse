@@ -59,8 +59,8 @@ const joinToSQL = (
     const typeCompatibility = GEO_JOIN_COMPATIBILITY[join.joinCondition]
     // If only the switched version is compatible, switch the parameter order
     if (
-      !typeCompatibility[leftColumnType]?.includes(rightColumnType) &&
-      typeCompatibility[rightColumnType]?.includes(leftColumnType)
+      !(typeCompatibility as any)[leftColumnType]?.includes(rightColumnType) &&
+      (typeCompatibility as any)[rightColumnType]?.includes(leftColumnType)
     ) {
       firstArg = `${rightTableExpr}.${rightKeyExpr}`
       secondArg = `${leftTableExpr}.${leftKeyExpr}`
@@ -133,9 +133,10 @@ export function createJoinDataSourceParam(
       if (chartId) {
         // Vega combo chart has its own actions and components
         if (
-          [CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(
-            getState().charts[chartId].type
-          )
+          [
+            (CHART_TYPES as any).VEGA_COMBO,
+            (CHART_TYPES as any).BOX_PLOT
+          ].includes(getState().charts[chartId].type)
         ) {
           await dispatch(
             selectTable(chartId, layerId, toParameterSyntax(param.name))
@@ -154,7 +155,7 @@ export function createJoinDataSourceParam(
   }
 }
 
-export const updateJoinColumnMetadata = (joinDataSourceId) => async (
+export const updateJoinColumnMetadata = (joinDataSourceId: any) => async (
   dispatch: ThunkDispatch<AppState, {}, AnyAction>
 ) => {
   const cfManager = Services.get("crossfilter")
@@ -203,7 +204,7 @@ export const updateJoinDataSourceParam = (
   }
 }
 
-function showJoinCreateUpdateError(e) {
+function showJoinCreateUpdateError(e: any) {
   return async (dispatch: ThunkDispatch<AppState, {}, AnyAction>) => {
     const backendError = getErrorMessageFromBackendError(e)
     const errorMessage = [
@@ -245,8 +246,8 @@ export function createJoinDataSource({
 }) {
   return async (
     dispatch: ThunkDispatch<AppState, {}, AnyAction>,
-    _getState,
-    services
+    _getState: any,
+    services: any
   ) => {
     const connector = services.get("DbCon")
     const sql = joinDataSourceToSQL({ joins }, leftColumnType, rightColumnType)
@@ -299,7 +300,7 @@ export function updateJoinDataSource({
   return async (
     dispatch: ThunkDispatch<AppState, {}, AnyAction>,
     getState: () => AppState,
-    services
+    services: any
   ) => {
     try {
       const joinDataSource = getState().joinDataSources?.find(

@@ -49,7 +49,7 @@ type SubmitS3ConnectorArg = {
   secretKey: string
   bucket: string
   path: string
-  sourceType: TSourceType
+  sourceType: any
 }
 
 const mapDispatchToProps = (dispatch: Dispatch) => ({
@@ -170,7 +170,7 @@ const ImportS3: FC<ImportS3Props> = ({ submitS3Connector }) => {
     }
 
     setFieldsValid(
-      Object.keys(inputsValid).every((field) => inputsValid[field]) &&
+      Object.keys(inputsValid).every((field) => (inputsValid as any)[field]) &&
         sourceType !== null
     )
     return inputsValid
@@ -371,7 +371,7 @@ const ImportS3: FC<ImportS3Props> = ({ submitS3Connector }) => {
               <MultiSelect
                 placeholder="Select AWS Region*"
                 value={s3Regions.find(
-                  (option) => option.label === formInputs.region
+                  (option: any) => option.label === formInputs.region
                 )}
                 options={s3Regions}
                 onChange={setS3Region}
@@ -479,7 +479,7 @@ const ImportS3: FC<ImportS3Props> = ({ submitS3Connector }) => {
               placeholder="Select AWS Region*"
               value={
                 s3Regions.find(
-                  (option) => option.label === formInputs.region
+                  (option: any) => option.label === formInputs.region
                 ) || null
               }
               options={s3Regions}

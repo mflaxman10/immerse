@@ -48,7 +48,7 @@ import {
   available_feature_flags
 } from "components/control-panel/featureflags"
 
-const { ENABLE_ANNOTATIONS } = available_feature_flags
+const { ENABLE_ANNOTATIONS } = available_feature_flags as any
 const PINNED_LEGEND_WIDTH = 160
 
 import "./styles.scss"
@@ -431,7 +431,7 @@ const VegaChartComponent: FC<Props> = ({
   }, [actions, id])
 
   const onToggleLegendPinning = useCallback(
-    (val) => {
+    (val: any) => {
       actions.toggleLegendPinning(id, val)
     },
     [actions, id]

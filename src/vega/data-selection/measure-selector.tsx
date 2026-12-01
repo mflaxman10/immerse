@@ -70,7 +70,8 @@ const mapStateToProps = (
   const displayName = getDisplayName(measureName)
   const table = dataSelection?.table
 
-  const chartDimensionSettings = CHART_DEFS[chart.type].dimensionSettings
+  const chartDimensionSettings = (CHART_DEFS as any)[chart.type]
+    .dimensionSettings
   const measureSettings = chartDimensionSettings?.measures?.[measureIndex]
 
   const columnsMeta = [
@@ -112,7 +113,7 @@ const mapStateToProps = (
   let options: MeasureOption[] | null = null
   if (columnsMeta) {
     options = [
-      ...(chart.type !== CHART_TYPES.BOX_PLOT ? [countOption] : []),
+      ...(chart.type !== (CHART_TYPES as any).BOX_PLOT ? [countOption] : []),
       ...columnsMeta.filter(
         (column) =>
           isGroupable(column) ||
@@ -175,7 +176,7 @@ const mapDispatchToProps = (
         editCustomSqlMeasure(chartId, layerId, measureName, measureIndex)
       )
     },
-    onEditParameterizedCustomSql(existingCustomSql, customSQLType) {
+    onEditParameterizedCustomSql(existingCustomSql: any, customSQLType: any) {
       dispatch(
         editParameterizedCustomSql(
           chartId,
@@ -202,7 +203,7 @@ const connector = connect<
 
 type Props = ConnectedProps<typeof connector> & OwnProps
 
-const makeSelectedOptionFromMeasure = (measure) => {
+const makeSelectedOptionFromMeasure = (measure: any) => {
   if (!measure) {
     return null
   }

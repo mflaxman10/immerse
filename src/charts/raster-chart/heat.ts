@@ -18,7 +18,7 @@ import Services from "services/immerse"
 import { updateChart } from "actions/update-chart-action-creator"
 import { getDisplayOrParameterName } from "utils/get-display-or-parameter-name"
 
-const colorDomainSetter = (domain) => (state) => ({
+const colorDomainSetter = (domain: any) => (state: any) => ({
   ...state,
   encoding: {
     ...state.encoding,
@@ -32,7 +32,7 @@ const colorDomainSetter = (domain) => (state) => ({
   }
 })
 
-export function* createHeatLayer(layerSpec) {
+export function* createHeatLayer(layerSpec: any): any {
   const dc = Services.get("dc")
   const cfManager = Services.get("crossfilter")
   const cf = yield call(
@@ -126,7 +126,7 @@ export function* handleUpdateGeoHeatSettings({
   layerName = null,
   type = null,
   layerSpec = null
-}): Generator {
+}: any): Generator {
   const { dcFlag, ...chartStateSpec } = yield select(
     rasterUtils.selectChart(chartId)
   )
@@ -136,7 +136,7 @@ export function* handleUpdateGeoHeatSettings({
   if (dcChart) {
     const GeoHeatLayer = dcChart.getLayer(layerName || "geoheat")
     if (GeoHeatLayer) {
-      GeoHeatLayer.setState((state) => ({
+      GeoHeatLayer.setState((state: any) => ({
         mark: chartSpec.mark || DEFAULT_GEOHEAT_MARK,
         encoding: {
           ...state.encoding,
@@ -179,7 +179,7 @@ export function* handleUpdateGeoHeatSettings({
   }
 }
 
-function* getSelectorMetaData(action) {
+function* getSelectorMetaData(action: any): any {
   // We're going to get the min/max of the geo dimensions here to auto zoom.
   // To force autozoom, a minMax property is set on each of the dimensions.
   // Later on, the fitData raster-chart-saga will be called to auto-zoom to these min/max.
@@ -198,7 +198,7 @@ function* getSelectorMetaData(action) {
   yield put(ActionTypes.updateGeoHeatDimension({ ...rest, dimension, domain }))
 }
 
-export function* setGeoHeatDimension(action) {
+export function* setGeoHeatDimension(action: any) {
   try {
     yield* getSelectorMetaData(action)
     yield* handleUpdateGeoHeatSettings({ chartId: action.chartId })

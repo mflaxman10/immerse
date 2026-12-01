@@ -3,7 +3,7 @@
 
 import { DATA_TYPE_CATEGORY } from "components/data-column-selector/constants"
 
-export const getDataTableFilterType = (col) => {
+export const getDataTableFilterType = (col: any) => {
   if (col.parameter) {
     return DATA_TYPE_CATEGORY.COLUMN_PARAMETER
   }

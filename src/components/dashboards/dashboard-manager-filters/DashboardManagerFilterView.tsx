@@ -151,7 +151,7 @@ const DashboardManagerFilterView: FC<Props> = ({
     saveFilterView(copyFilterView)
   }
 
-  const onSelectFilterView = (id) => {
+  const onSelectFilterView = (id: any) => {
     const selectedFilter = filterViews.find((fv) => fv.filterViewName === id)
     selectFilterView(selectedFilter)
     setCurrentViewName(selectedFilter.filterViewName)
@@ -183,7 +183,7 @@ const DashboardManagerFilterView: FC<Props> = ({
     }
   }
 
-  const applyFilterViewNameEdit = (editedName) => {
+  const applyFilterViewNameEdit = (editedName: any) => {
     updateCurrentViewName(editedName)
     setNameEdited(true)
     setNameEditable(false)
@@ -193,7 +193,7 @@ const DashboardManagerFilterView: FC<Props> = ({
     }
   }
 
-  const onKeyboardEnter = (e) => {
+  const onKeyboardEnter = (e: any) => {
     if (e.key === "Enter") {
       e.preventDefault()
       applyFilterViewNameEdit(`${e.currentTarget.value}`)

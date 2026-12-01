@@ -121,7 +121,11 @@ export const RestrictedDimension = {
   Time: "Time"
 }
 
-export function resetRangeFilter(newValues, [min_val, max_val], filters) {
+export function resetRangeFilter(
+  newValues: any,
+  [min_val, max_val]: any,
+  filters: any
+) {
   if (Array.isArray(filters[0])) {
     const min = newValues.currentLowValue || min_val
     const max = newValues.currentHighValue || max_val
@@ -187,7 +191,7 @@ const calculateCustomRange = (
 }
 
 function addCustomColorDomainReducer(
-  charts,
+  charts: any,
   {
     chartId,
     domain,
@@ -251,28 +255,31 @@ function addCustomColorDomainReducer(
   )(charts)
 }
 
-const isQuantitative = (measure) =>
+const isQuantitative = (measure: any) =>
   measure.value !== "*" && Boolean(measure.type in NONCUSTOM_NUMERICAL_TYPES)
 
-const isOrdinal = (measure) =>
+const isOrdinal = (measure: any) =>
   measure.value !== "*" && Boolean(measure.type in TEXT_AND_BOOL_TYPES)
 
-const augmentSelectorsWithMultiSourceIndex = (selectors, multiSourceIndex) =>
-  selectors.map((selector) => ({
+const augmentSelectorsWithMultiSourceIndex = (
+  selectors: any,
+  multiSourceIndex: any
+) =>
+  selectors.map((selector: any) => ({
     ...selector,
     multiSourceIndex
   }))
 
-const removeMultiSourceIndexFromSelectors = (selectors) =>
-  selectors.map((selector) => {
+const removeMultiSourceIndexFromSelectors = (selectors: any) =>
+  selectors.map((selector: any) => {
     const { multiSourceIndex: _, ...newSelector } = selector
     return newSelector
   })
 
 const filterMultiSourceFromMarkTypes = (
-  markTypes,
-  measures,
-  multiSourceIndex
+  markTypes: any,
+  measures: any,
+  multiSourceIndex: any
 ) =>
   // markTypes may be "sparse", ex: ["line",, "line"] - index 1 is a "hole".
   // filter() will skip holes entirely, removing them from the result. The
@@ -284,9 +291,9 @@ const filterMultiSourceFromMarkTypes = (
     : markTypes
 
 const keepOnlyMultiSourceInMarkTypes = (
-  markTypes,
-  measures,
-  multiSourceIndex
+  markTypes: any,
+  measures: any,
+  multiSourceIndex: any
 ) =>
   // markTypes may be "sparse", ex: ["line",, "line"] - index 1 is a "hole".
   // filter() will skip holes entirely, removing them from the result. The
@@ -298,12 +305,12 @@ const keepOnlyMultiSourceInMarkTypes = (
     : markTypes
 
 const setInitDomainReducer = (
-  charts,
-  { chartId, domain, dimensionAxisName }
+  charts: any,
+  { chartId, domain, dimensionAxisName }: any
 ) => {
   const chart = charts[chartId]
   const dimensionIndex = chart.dimensions.findIndex(
-    (d) => d.name === dimensionAxisName
+    (d: any) => d.name === dimensionAxisName
   )
   const dimension = chart.dimensions[dimensionIndex]
   dimension.initDomain = domain
@@ -319,10 +326,10 @@ const setInitDomainReducer = (
 }
 
 const chartReducers = {
-  [ActionTypes.REMOVE_COUNT_CHART](state, { key }) {
+  [ActionTypes.REMOVE_COUNT_CHART](state: any, { key }: any) {
     return dissoc(key, state)
   },
-  [DESTROY_LINE_CHART](state, { chartId }) {
+  [DESTROY_LINE_CHART](state: any, { chartId }: any) {
     if (state[chartId]) {
       return {
         ...state,
@@ -336,7 +343,10 @@ const chartReducers = {
       return state
     }
   },
-  [ActionTypes.CREATE_CHART](state, { chartId, dataSource, defaults }) {
+  [ActionTypes.CREATE_CHART](
+    state: any,
+    { chartId, dataSource, defaults }: any
+  ) {
     return {
       ...state,
       [chartId]: {
@@ -346,7 +356,7 @@ const chartReducers = {
     }
   },
 
-  [ActionTypes.DUPLICATE_CHART](state, { chartId, newChartId }) {
+  [ActionTypes.DUPLICATE_CHART](state: any, { chartId, newChartId }: any) {
     const oldChart = state[chartId]
     const newChart = {
       ...oldChart,
@@ -361,7 +371,7 @@ const chartReducers = {
     }
   },
 
-  [ActionTypes.DELETE_CHART](state, { chartId }) {
+  [ActionTypes.DELETE_CHART](state: any, { chartId }: any) {
     return dissoc(chartId, state)
   },
 
@@ -369,7 +379,7 @@ const chartReducers = {
     return Object.assign({}, initialState)
   },
 
-  [ActionTypes.CLEAR_CHART_FILTERS](state, { id }) {
+  [ActionTypes.CLEAR_CHART_FILTERS](state: any, { id }: any) {
     return state[id]
       ? (compose as any)(
           over(lensProp(id), set(lensProp("filters"), [])),
@@ -379,7 +389,7 @@ const chartReducers = {
       : state
   },
 
-  [ActionTypes.CLEAR_CHART_FILTERS_FOR_ALL_CHARTS](state) {
+  [ActionTypes.CLEAR_CHART_FILTERS_FOR_ALL_CHARTS](state: any) {
     return (compose as any)(
       map(set(lensProp("filters"), [])),
       map(set(lensProp("rangeFilter"), [])),
@@ -387,7 +397,10 @@ const chartReducers = {
     )(state)
   },
 
-  [ActionTypes.SET_SELECTOR_ERROR](state, { chartId, index, selectorType }) {
+  [ActionTypes.SET_SELECTOR_ERROR](
+    state: any,
+    { chartId, index, selectorType }: any
+  ) {
     return over(
       lensProp(chartId),
       over(
@@ -398,7 +411,7 @@ const chartReducers = {
   },
 
   // These are errors set by ConnectorWithQueue's query methods
-  [SET_CHART_DATA_ERROR](state, { chartId, error }) {
+  [SET_CHART_DATA_ERROR](state: any, { chartId, error }: any) {
     if (!state[chartId]) {
       return state
     }
@@ -411,11 +424,11 @@ const chartReducers = {
     }
   },
 
-  [ActionTypes.SET_CHART_HAS_ERROR](state, { chartId, error }) {
+  [ActionTypes.SET_CHART_HAS_ERROR](state: any, { chartId, error }: any) {
     return over(lensProp(chartId), set(lensProp("hasError"), error))(state)
   },
 
-  [ActionTypes.CLEAR_CHART_HAS_ERROR](state, { chartId }) {
+  [ActionTypes.CLEAR_CHART_HAS_ERROR](state: any, { chartId }: any) {
     const { hasError: _, ...chartState } = state[chartId]
     return {
       ...state,
@@ -423,20 +436,20 @@ const chartReducers = {
     }
   },
 
-  [ActionTypes.SET_CHART_DC_FLAG](state, { chartId, dcFlag }) {
+  [ActionTypes.SET_CHART_DC_FLAG](state: any, { chartId, dcFlag }: any) {
     return over(lensProp(chartId), () =>
       Object.assign({}, state[chartId], { dcFlag })
     )(state)
   },
-  [ActionTypes.DISCARD_INACTIVE_SELECTORS](state, { chartId }) {
+  [ActionTypes.DISCARD_INACTIVE_SELECTORS](state: any, { chartId }: any) {
     const chartType = state[chartId].type
     if (chartType === "line2") {
       // Don't discard default dimensions like Color and placeholder measures when turned inactive by multi-measure
-      const dimensionNames = CHARTS[state[chartId].type].dimensions.map(
-        (d) => d.name
-      )
+      const dimensionNames = (CHARTS as any)[
+        state[chartId].type
+      ].dimensions.map((d: any) => d.name)
       const dimensions = state[chartId].dimensions.filter(
-        (selector) =>
+        (selector: any) =>
           !selector.inactive || dimensionNames.indexOf(selector.name) >= 0
       )
 
@@ -449,10 +462,10 @@ const chartReducers = {
       }
     } else {
       const dimensions = state[chartId].dimensions.filter(
-        (selector) => !selector.inactive
+        (selector: any) => !selector.inactive
       )
       const measures = state[chartId].measures.filter(
-        (selector) => !selector.inactive
+        (selector: any) => !selector.inactive
       )
 
       return {
@@ -676,7 +689,7 @@ const chartReducers = {
       state[chartId] = chart
     }
   ),
-  [ActionTypes.TOGGLE_OTHER]: (charts, { chartId }) => {
+  [ActionTypes.TOGGLE_OTHER]: (charts: any, { chartId }: any) => {
     const activeDimensions = [...charts[chartId].dimensions]
     const colorDimensionIndex = getColorDimensionIndex(activeDimensions)
     activeDimensions[colorDimensionIndex] = {
@@ -699,8 +712,8 @@ const chartReducers = {
     }
   },
   [ActionTypes.TOGGLE_OTHER_MULTI_SOURCE](
-    state,
-    { chartId, multiSourceIndex }
+    state: any,
+    { chartId, multiSourceIndex }: any
   ) {
     const chart = state[chartId]
 
@@ -720,7 +733,7 @@ const chartReducers = {
       chart.dimensions
     )
 
-    const ensureDefaultOtherRange = (color) =>
+    const ensureDefaultOtherRange = (color: any) =>
       has("defaultOtherRange", color)
         ? color
         : {
@@ -756,15 +769,18 @@ const chartReducers = {
     }
     chart.rasterShowOther = !chart.rasterShowOther
   }),
-  [ActionTypes.SET_ELASTICX](state, { chartId, value }) {
+  [ActionTypes.SET_ELASTICX](state: any, { chartId, value }: any) {
     return over(lensProp(chartId), set(lensProp("elasticX"), value))(state)
   },
-  [ActionTypes.SET_ELASTICY](state, { chartId, value }) {
+  [ActionTypes.SET_ELASTICY](state: any, { chartId, value }: any) {
     return over(lensProp(chartId), set(lensProp("elasticY"), value))(state)
   },
   [ActionTypes.SET_INIT_X_DOMAIN]: setInitDomainReducer,
   [ActionTypes.SET_INIT_Y_DOMAIN]: setInitDomainReducer,
-  [ActionTypes.UPDATE_MEASURE_DOMAINS](state, { chartId, ...domains }) {
+  [ActionTypes.UPDATE_MEASURE_DOMAINS](
+    state: any,
+    { chartId, ...domains }: any
+  ) {
     const COLOR_MEASURE_INDEX = 3
     const SIZE_MEASURE_INDEX = 2
 
@@ -780,7 +796,7 @@ const chartReducers = {
                 COLOR_MEASURE_INDEX,
                 mergeR({ categories: domain })
               ),
-              (s) =>
+              (s: any) =>
                 addCustomColorDomainReducer(s, {
                   chartId,
                   domain: (domain as unknown) as Domain,
@@ -811,7 +827,10 @@ const chartReducers = {
       }
     }, state)
   },
-  [ActionTypes.TOGGLE_PERCENTAGE_VIEW](state, { chartId, shouldBeOn }) {
+  [ActionTypes.TOGGLE_PERCENTAGE_VIEW](
+    state: any,
+    { chartId, shouldBeOn }: any
+  ) {
     return {
       ...state,
       [chartId]: {
@@ -821,7 +840,7 @@ const chartReducers = {
     }
   },
   [ActionTypes.UPDATE_BIN_PARAMS](
-    state,
+    state: any,
     {
       chartId,
       minMaxValues,
@@ -831,7 +850,7 @@ const chartReducers = {
       chartType,
       elasticX,
       elasticY
-    }
+    }: any
   ) {
     const binParams = getBinParams(
       minMaxValues,
@@ -839,13 +858,13 @@ const chartReducers = {
       chartType,
       dimension.type
     )
-    if (chartType === CHART_TYPES.HEAT && dimension.isBinned) {
+    if (chartType === (CHART_TYPES as any).HEAT && dimension.isBinned) {
       binParams.isBinned = dimension.isBinned
     }
     const numOfBins = getNumOfBins(dimension.type, chartType)
     const setter = (selector: Dimension) => {
       const newSelector =
-        chartType === CHART_TYPES.HEAT && selector.newHeatMapDimension
+        chartType === (CHART_TYPES as any).HEAT && selector.newHeatMapDimension
           ? {
               ...selector,
               ...binParams,
@@ -858,7 +877,7 @@ const chartReducers = {
         ...newSelector,
         ...{
           numOfBins:
-            chartType === CHART_TYPES.HEAT &&
+            chartType === (CHART_TYPES as any).HEAT &&
             selector.timeBin !== "auto" &&
             (selector.numOfBins || selector.numOfBins === 0)
               ? selector.numOfBins
@@ -880,14 +899,14 @@ const chartReducers = {
       elasticY
     })
   },
-  [ActionTypes.SET_BASEMAP](state, { chartId, value }) {
+  [ActionTypes.SET_BASEMAP](state: any, { chartId, value }: any) {
     return over(
       lensProp(chartId),
       set(lensProp("basemap"), value as any)
     )(state)
   },
   [ActionTypes.UPDATE_CHART]: updateChartReducer,
-  [ActionTypes.UPDATE_CHART_COLORS](state, { chartId }) {
+  [ActionTypes.UPDATE_CHART_COLORS](state: any, { chartId }: any) {
     return setChartNextColor(chartId, null)(state)
   },
   [ActionTypes.ADD_DIMENSION]: addDimensionReducer,
@@ -896,7 +915,7 @@ const chartReducers = {
   [ActionTypes.CLEAR_SELECTOR]: clearSelectorReducer,
   [ActionTypes.UPDATE_SELECTOR]: updateSelectorReducer,
   [ActionTypes.UPDATE_CHART_TYPE]: updateChartTypeReducer,
-  [ActionTypes.SET_CHART_STATE](state, { chartId, payload }) {
+  [ActionTypes.SET_CHART_STATE](state: any, { chartId, payload }: any) {
     return {
       ...state,
       [chartId]: {
@@ -905,7 +924,10 @@ const chartReducers = {
     }
   },
   [ActionTypes.SWAP_SELECTORS]: swapSelectorsReducer,
-  [ActionTypes.SET_DIMENSION_EXTENTS_SET]: (state, extentsSet: boolean) => ({
+  [ActionTypes.SET_DIMENSION_EXTENTS_SET]: (
+    state: any,
+    extentsSet: boolean
+  ) => ({
     ...state,
     extentsSet
   }),
@@ -913,7 +935,7 @@ const chartReducers = {
   // during refresh events (when the user clicks the "refresh" button or when
   // the dashboard is set to refresh periodically)
   [ActionTypes.UPDATE_CHART_BIN_EXTENT](
-    state,
+    state: any,
     {
       chartId,
       index,
@@ -921,12 +943,12 @@ const chartReducers = {
       max_val,
       currentLowValue: newCurrentLowValue,
       currentHighValue: newCurrentHighValue
-    }
+    }: any
   ) {
     const chart = state[chartId]
     const dimensions = [...chart.dimensions]
     const dimension = dimensions[index]
-    const { LINE, LINE2, HEAT, HISTOGRAM } = CHART_TYPES
+    const { LINE, LINE2, HEAT, HISTOGRAM } = CHART_TYPES as any
     const isCoordinate = [LINE, HISTOGRAM, LINE2, HEAT].includes(chart.type)
     const {
       currentLowValue: prevCurrentLowValue,
@@ -941,13 +963,15 @@ const chartReducers = {
     // filtered min/max. Set everything else to the min_val/max_val as before.
     // prevCurrent, newCurrent, nextCurrent?
     const nextLowValue =
-      [CHART_TYPES.LINE2, CHART_TYPES.HEAT].includes(chart.type) &&
-      !outOfBounds(min_val, newCurrentLowValue, newCurrentHighValue)
+      [(CHART_TYPES as any).LINE2, (CHART_TYPES as any).HEAT].includes(
+        chart.type
+      ) && !outOfBounds(min_val, newCurrentLowValue, newCurrentHighValue)
         ? newCurrentLowValue
         : min_val
     const nextHighValue =
-      [CHART_TYPES.LINE2, CHART_TYPES.HEAT].includes(chart.type) &&
-      !outOfBounds(max_val, newCurrentLowValue, newCurrentHighValue)
+      [(CHART_TYPES as any).LINE2, (CHART_TYPES as any).HEAT].includes(
+        chart.type
+      ) && !outOfBounds(max_val, newCurrentLowValue, newCurrentHighValue)
         ? newCurrentHighValue
         : max_val
     dimensions[index] = {
@@ -981,7 +1005,7 @@ const chartReducers = {
       }
     }
   },
-  [ActionTypes.ENTER_MULTI_SOURCE_MODE](state, { chartId }) {
+  [ActionTypes.ENTER_MULTI_SOURCE_MODE](state: any, { chartId }: any) {
     const chart = state[chartId] || {}
     const currentSingleDataSource = chart.dataSource || null
     const initialMultiSourceIndex = 0
@@ -991,7 +1015,7 @@ const chartReducers = {
       currentSingleDataSource && !isNil(chart.dimensions[0].type)
         ? computeRestricton(chart.dimensions[0].type)
         : chart[restrictedDimensionTypeKey]
-    const multiSources = {
+    const multiSources: any = {
       [initialMultiSourceIndex]: {
         table: currentSingleDataSource,
         index: initialMultiSourceIndex
@@ -1049,7 +1073,10 @@ const chartReducers = {
       }
     }
   },
-  [ActionTypes.ADD_MULTI_SOURCE](state, { chartId, multiSourceIndex }) {
+  [ActionTypes.ADD_MULTI_SOURCE](
+    state: any,
+    { chartId, multiSourceIndex }: any
+  ) {
     const chart = state[chartId] || {}
     const currentMultiSources = chart.multiSources || {}
 
@@ -1099,7 +1126,10 @@ const chartReducers = {
       }
     }
   },
-  [ActionTypes.DELETE_MULTI_SOURCE](state, { chartId, multiSourceIndex }) {
+  [ActionTypes.DELETE_MULTI_SOURCE](
+    state: any,
+    { chartId, multiSourceIndex }: any
+  ) {
     const chart = state[chartId] || {}
     const multiSources = (dissoc as any)(multiSourceIndex)(
       (chart as any).multiSources
@@ -1109,13 +1139,13 @@ const chartReducers = {
     const dimensions = noMultiSources
       ? [...BASE_LINE2_DIMENSIONS]
       : chart.dimensions.filter(
-          (dimension) => dimension.multiSourceIndex !== multiSourceIndex
+          (dimension: any) => dimension.multiSourceIndex !== multiSourceIndex
         )
 
     const measures = noMultiSources
       ? [...BASE_LINE2_MEASURES]
       : chart.measures.filter(
-          (measure) => measure.multiSourceIndex !== multiSourceIndex
+          (measure: any) => measure.multiSourceIndex !== multiSourceIndex
         )
 
     const color = chart.color
@@ -1170,12 +1200,15 @@ const chartReducers = {
       }
     }
   },
-  [ActionTypes.CLEAR_MULTI_SOURCE](state, { chartId, multiSourceIndex }) {
+  [ActionTypes.CLEAR_MULTI_SOURCE](
+    state: any,
+    { chartId, multiSourceIndex }: any
+  ) {
     const chart = state[chartId] || {}
 
     const dimensions = [
       ...chart.dimensions.filter(
-        (dimension) => dimension.multiSourceIndex !== multiSourceIndex
+        (dimension: any) => dimension.multiSourceIndex !== multiSourceIndex
       ),
       ...augmentSelectorsWithMultiSourceIndex(
         BASE_LINE2_DIMENSIONS,
@@ -1185,7 +1218,7 @@ const chartReducers = {
 
     const measures = [
       ...chart.measures.filter(
-        (measure) => measure.multiSourceIndex !== multiSourceIndex
+        (measure: any) => measure.multiSourceIndex !== multiSourceIndex
       ),
       ...augmentSelectorsWithMultiSourceIndex(
         BASE_LINE2_MEASURES,
@@ -1229,7 +1262,10 @@ const chartReducers = {
       }
     }
   },
-  [ActionTypes.LEAVE_MULTI_SOURCE_MODE](state, { chartId, keepSourceIndex }) {
+  [ActionTypes.LEAVE_MULTI_SOURCE_MODE](
+    state: any,
+    { chartId, keepSourceIndex }: any
+  ) {
     const chart = state[chartId] || {}
     const dataSources: MultiSource[] = Object.values(chart.multiSources)
     const keepDataSource = dataSources.find((s) => s.index === keepSourceIndex)
@@ -1238,13 +1274,13 @@ const chartReducers = {
 
     const dimensions = removeMultiSourceIndexFromSelectors(
       chart.dimensions.filter(
-        (dimension) => dimension.multiSourceIndex === keepSourceIndex
+        (dimension: any) => dimension.multiSourceIndex === keepSourceIndex
       )
     )
 
     const measures = removeMultiSourceIndexFromSelectors(
       chart.measures.filter(
-        (measure) => measure.multiSourceIndex === keepSourceIndex
+        (measure: any) => measure.multiSourceIndex === keepSourceIndex
       )
     )
 
@@ -1285,7 +1321,7 @@ const chartReducers = {
       }
     }
   },
-  [ActionTypes.TOGGLE_CHART_LEGEND](state, { chartId }) {
+  [ActionTypes.TOGGLE_CHART_LEGEND](state: any, { chartId }: any) {
     const chart = state[chartId] || {}
     // chart.legendCollapsed has a good chance of being `undefined`, which will be coerced to
     // `false` here (i.e. default to being uncollapsed), then flipped to collapsed with the `!`.
@@ -1299,29 +1335,29 @@ const chartReducers = {
       }
     }
   },
-  [ActionTypes.HIGHLIGHT_CHARTS](state, { payload: chartIds }) {
+  [ActionTypes.HIGHLIGHT_CHARTS](state: any, { payload: chartIds }: any) {
     const isHighlighted = new Set(chartIds)
     return Object.keys(state).reduce((newState, chartId) => {
       if (isHighlighted.has(chartId)) {
-        newState[chartId] = { ...state[chartId], highlighted: true }
+        ;(newState as any)[chartId] = { ...state[chartId], highlighted: true }
       } else {
-        newState[chartId] = state[chartId]
+        ;(newState as any)[chartId] = state[chartId]
       }
       return newState
     }, {})
   },
-  [ActionTypes.DEHIGHLIGHT_CHARTS](state, { payload: chartIds }) {
+  [ActionTypes.DEHIGHLIGHT_CHARTS](state: any, { payload: chartIds }: any) {
     const isHighlighted = new Set(chartIds)
     return Object.keys(state).reduce((newState, chartId) => {
       if (isHighlighted.has(chartId)) {
-        newState[chartId] = { ...state[chartId], highlighted: false }
+        ;(newState as any)[chartId] = { ...state[chartId], highlighted: false }
       } else {
-        newState[chartId] = state[chartId]
+        ;(newState as any)[chartId] = state[chartId]
       }
       return newState
     }, {})
   },
-  [ActionTypes.TOGGLE_QUICK_FILTERS_EXPANDED](state, { chartId }) {
+  [ActionTypes.TOGGLE_QUICK_FILTERS_EXPANDED](state: any, { chartId }: any) {
     const quickFiltersExpanded =
       typeof state[chartId].quickFiltersExpanded === "boolean"
         ? !state[chartId].quickFiltersExpanded
@@ -1334,7 +1370,10 @@ const chartReducers = {
       }
     }
   },
-  [ActionTypes.UPDATE_HIDE_OTHER](charts, { chartId, value, layerId }) {
+  [ActionTypes.UPDATE_HIDE_OTHER](
+    charts: any,
+    { chartId, value, layerId }: any
+  ) {
     const chart = {
       ...charts[chartId]
     }
@@ -1349,7 +1388,7 @@ const chartReducers = {
         [chartId]: {
           ...chart,
           layers: (adjust as any)(
-            (l) => ({ ...l, color }),
+            (l: any) => ({ ...l, color }),
             layerId,
             chart.layers
           )
@@ -1375,8 +1414,8 @@ const chartReducers = {
     }
   },
   [ActionTypes.CLEAR_SAVED_COLORS_BY_DIMENSION](
-    charts,
-    { chartId, dimension }
+    charts: any,
+    { chartId, dimension }: any
   ) {
     const savedColorKey = `custom_${dimension}`
     const newSavedColors = { ...charts[chartId].savedColors }
@@ -1391,7 +1430,7 @@ const chartReducers = {
     }
   },
 
-  [SET_PARAMETER_VALUE](charts, { payload }) {
+  [SET_PARAMETER_VALUE](charts: any, { payload }: any) {
     const { name } = payload
     const newCharts = { ...charts }
 
@@ -1402,7 +1441,7 @@ const chartReducers = {
       // Binning recalculation happens a bit down the line, so attempt to
       // prevent firing off any bad queries until then.
       if (charts[id].dimensions) {
-        newCharts[id].dimensions = charts[id]?.dimensions?.map((d) => {
+        newCharts[id].dimensions = charts[id]?.dimensions?.map((d: any) => {
           return (d.sharedCustom || d.globalCustom) && d.value === `\${${name}}`
             ? { ...d, isBinnable: false, isBinned: false }
             : d
@@ -1413,7 +1452,10 @@ const chartReducers = {
     return newCharts
   },
 
-  [ActionTypes.INITIALIZE_COLOR_RAMPS](state, { chartId, colorRamps }) {
+  [ActionTypes.INITIALIZE_COLOR_RAMPS](
+    state: any,
+    { chartId, colorRamps }: any
+  ) {
     const chart = state[chartId] || {}
     return {
       ...state,
@@ -1424,7 +1466,10 @@ const chartReducers = {
     }
   },
 
-  [ActionTypes.UPDATE_COLOR_RAMPS](state, { chartId, position, newBounds }) {
+  [ActionTypes.UPDATE_COLOR_RAMPS](
+    state: any,
+    { chartId, position, newBounds }: any
+  ) {
     const chart = state[chartId] || {}
     const newColorRamps = [...chart.colorRamps]
 
@@ -1450,10 +1495,15 @@ const chartReducers = {
       const chart = state[chartId]
 
       if (
-        [CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(chart.type) &&
+        [
+          (CHART_TYPES as any).VEGA_COMBO,
+          (CHART_TYPES as any).BOX_PLOT
+        ].includes(chart.type) &&
         layerId
       ) {
-        const layer = chart.dataSelections.find((ds) => ds.layerId === layerId)
+        const layer = chart.dataSelections.find(
+          (ds: any) => ds.layerId === layerId
+        )
         if (isMeasure) {
           layer.measures.color.paletteMappingId = paletteMapping.id
         } else if (layer.dimensions.color) {
@@ -1496,7 +1546,11 @@ const chartReducers = {
   [SET_LAST_PALETTE_MAPPING_ID]: produce((state, action) => {
     const { chartId, layerId, paletteMappingId, isMeasure } = action
     const chart = state[chartId]
-    if ([CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(chart.type)) {
+    if (
+      [(CHART_TYPES as any).VEGA_COMBO, (CHART_TYPES as any).BOX_PLOT].includes(
+        chart.type
+      )
+    ) {
       const layer = getLayerById(chart.dataSelections, layerId)
       if (!layer) {
         // eslint-disable-next-line no-console
@@ -1521,7 +1575,11 @@ const chartReducers = {
   [CLEAR_LAST_PALETTE_MAPPING_ID]: produce((state, action) => {
     const { chartId, layerId, isMeasure = false } = action
     const chart = state[chartId]
-    if ([CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(chart.type)) {
+    if (
+      [(CHART_TYPES as any).VEGA_COMBO, (CHART_TYPES as any).BOX_PLOT].includes(
+        chart.type
+      )
+    ) {
       const layer = getLayerById(chart.dataSelections, layerId)
       if (!layer) {
         // eslint-disable-next-line no-console
@@ -1536,7 +1594,7 @@ const chartReducers = {
         layer.lastPaletteMappingId = null
       }
     } else {
-      chart.layers?.forEach((layer) => {
+      chart.layers?.forEach((layer: any) => {
         layer.color.lastPaletteMappingId = null
       })
       chart.color.lastPaletteMappingId = null

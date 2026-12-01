@@ -54,7 +54,7 @@ const InputUnitsComboField: FC<Props> = ({
       )}
       <CustomSelector
         currentValue={dropdownValue}
-        onChange={(val) => onDropdownChange(val, "units")}
+        onChange={(val: any) => onDropdownChange(val, "units")}
         options={dropdownOptions}
         className="combo-field-dropdown"
       />

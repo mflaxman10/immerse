@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { MapRef, StaticMap, ViewState } from "react-map-gl"
+import { MapRef, StaticMap } from "react-map-gl"
 import DeckGL, { FlyToInterpolator, WebMercatorViewport } from "deck.gl"
 
 import Services from "services/immerse"
@@ -10,12 +10,7 @@ import { DEFAULT_BASEMAP, INITIAL_VIEW_STATE, LAYER_TYPE } from "../constants"
 import { clampLat, clampLon, getBounds } from "../utils"
 import { debounce } from "lodash"
 import { MapPopup } from "../map-popup/map-popup"
-import {
-  MapSettings,
-  MapViewState,
-  PopupResults,
-  PopupState
-} from "../types"
+import { MapSettings, MapViewState, PopupResults, PopupState } from "../types"
 import { MESSAGE_TYPES, Message } from "components/message/message"
 import { HeavyBitmapLayer } from "../layers/heavy-bitmap-layer"
 import { BASEMAP_OPTIONS } from "constants/charts"
@@ -106,7 +101,7 @@ export const VegaRasterMap = ({
   )
 
   const renderVega = useCallback(
-    (vs) => {
+    (vs: any) => {
       setRenderError(null)
       setLoading(true)
       Services.get("DbCon")

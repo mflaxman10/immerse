@@ -154,7 +154,7 @@ export const migrateSources = (
       continue
     }
     const table =
-      sourceChart.multiSources?.[multiSourceIndex]?.table ||
+      (sourceChart.multiSources as any)?.[multiSourceIndex]?.table ||
       sourceChart.dataSource
     if (table) {
       await dispatch(selectTable(newChartId, mapping.layerId, table))
@@ -202,7 +202,7 @@ export const migrateChartBinningInfo = (
       )
     } else if (timeBin && supportsBinnedTimeScale(newChart)) {
       // Binned time
-      let minmax = [null, null]
+      let minmax: any = [null, null]
 
       if (!isElastic) {
         minmax = sourceChart.dimensions.reduce(
@@ -227,7 +227,7 @@ export const migrateChartBinningInfo = (
     } else if (supportsBinnedNumericScale(newChart)) {
       // Binned numeric
 
-      let minmax = [null, null]
+      let minmax: any = [null, null]
 
       if (!isElastic) {
         minmax = sourceChart.dimensions
@@ -268,9 +268,9 @@ export const migrateParameterizedCustomSqlDimension = (
   layerId: string,
   dimensionName: BarDimensionName,
   dimensionIndex: number | null,
-  dimension,
+  dimension: any,
   additionalMetadata = {}
-) => async (dispatch, getState) => {
+) => async (dispatch: any, getState: any) => {
   const { charts } = getState()
   const chart = charts[chartId]
   const dataSelection = getLayerById(chart.dataSelections, layerId)
@@ -370,14 +370,14 @@ export const sortByFirstDimension = (
   const sortByDimensions = buildSortByDimensions(dimensions)
   const sortByMeasures = buildSortByMeasures(
     measures,
-    CHART_DEFS[chart.type].defaultAggregation
+    (CHART_DEFS as any)[chart.type].defaultAggregation
   )
   const sortByOptions = createSortByOptions(
     sortByDimensions,
     sortByMeasures,
     "dimension"
   )
-  const dimensionSortByOption = sortByOptions.find((option) =>
+  const dimensionSortByOption = sortByOptions.find((option: any) =>
     option.value.startsWith("dimension")
   )
   if (dimensionSortByOption) {
@@ -401,11 +401,11 @@ export const sortByFirstDimension = (
  */
 // Use chart type to detect whether the topN values are static or dynamic selection withing the chart
 export const migrateTopN = (
-  topNselectionType,
-  colorBlock,
-  showAllOthers,
-  newChartId,
-  layerId
+  topNselectionType: any,
+  colorBlock: any,
+  showAllOthers: any,
+  newChartId: any,
+  layerId: any
 ) => async (dispatch: Function) => {
   if (
     colorBlock.column &&
@@ -450,8 +450,8 @@ export const migrateTopN = (
   }
 }
 
-export const getLayerDataSelectionsForChart = (chart, layerId) =>
-  chart.dataSelections.find((ds) => ds.layerId === layerId)
+export const getLayerDataSelectionsForChart = (chart: any, layerId: any) =>
+  chart.dataSelections.find((ds: any) => ds.layerId === layerId)
 
 const migrateParameterizedCustomSqlMeasure = (
   measure: any,
@@ -461,7 +461,7 @@ const migrateParameterizedCustomSqlMeasure = (
   sourceChart: ChartState,
   measureName: BarMeasureName,
   additionalMetadata: Record<string, any> = {}
-) => (dispatch, getState) => {
+) => (dispatch: any, getState: any) => {
   const parameterName = measure.value?.match(varExtractRegex)[1] || null
   if (parameterName) {
     const { columnMetadata } = makeGetParameterValueObject(getState())(
@@ -621,15 +621,15 @@ export const migrateSortColumn = (
       [],
       buildSortByMeasures(
         newMeasures,
-        CHART_DEFS[newChart.type].defaultAggregation
+        (CHART_DEFS as any)[newChart.type].defaultAggregation
       ),
       "measure"
     )
   ]
   const sourceSelectedOption =
     sourceSortByOptions.find(
-      (option) => sourceSortColumn.col.name === option.value
-    ) || sourceSortByOptions.find((option) => option.label === "# Records")
+      (option: any) => sourceSortColumn.col.name === option.value
+    ) || sourceSortByOptions.find((option: any) => option.label === "# Records")
 
   const newSelectedOption = newSortByOptions.find(
     (option) =>
@@ -659,13 +659,13 @@ export const migrateDimensionsExtents = (
     highestDimensionVal =
       dimension.currentHighValue !== null &&
       (highestDimensionVal === null ||
-        dimension.currentHighValue > highestDimensionVal)
+        dimension.currentHighValue > (highestDimensionVal as any))
         ? comparableValue(dimension.currentHighValue)
         : highestDimensionVal
     lowestDimensionVal =
       dimension.currentLowValue !== null &&
       (lowestDimensionVal === null ||
-        dimension.currentLowValue < lowestDimensionVal)
+        dimension.currentLowValue < (lowestDimensionVal as any))
         ? comparableValue(dimension.currentLowValue)
         : lowestDimensionVal
   }

@@ -200,15 +200,15 @@ export function isNonDictString({
   type?: any
   is_dict?: any
 }) {
-  return Boolean(!is_dict && TEXT_TYPES[type])
+  return Boolean(!is_dict && (TEXT_TYPES as any)[type])
 }
 
-export function isArrayColumn({ is_array }) {
+export function isArrayColumn({ is_array }: any) {
   return is_array
 }
 
-export function isDictString({ type, is_dict }) {
-  return Boolean(is_dict && TEXT_TYPES[type])
+export function isDictString({ type, is_dict }: any) {
+  return Boolean(is_dict && (TEXT_TYPES as any)[type])
 }
 
 export const NUM_BINS_FOR_NOT_TIME = 12
@@ -232,8 +232,8 @@ export function iconFromType(type: string, isArray: boolean) {
     cssLabel.push("array")
   }
 
-  if (TYPE_MAP[type]) {
-    cssLabel.push(TYPE_MAP[type])
+  if ((TYPE_MAP as any)[type]) {
+    cssLabel.push((TYPE_MAP as any)[type])
   } else {
     cssLabel.push("number")
   }
@@ -242,34 +242,41 @@ export function iconFromType(type: string, isArray: boolean) {
 }
 
 // [Selector] -> String -> ([Column] -> [Column])
-export function filterOptions(SELECTORS, selectorName) {
+export function filterOptions(SELECTORS: any, selectorName: any) {
   return filter(({ type, is_array }) => {
     const SELECTOR_TYPE = view(
       lensPath([0, "type"]),
-      SELECTORS.filter((SELECTOR) => SELECTOR.name === selectorName)
+      SELECTORS.filter((SELECTOR: any) => SELECTOR.name === selectorName)
     )
     return SELECTOR_TYPE
-      ? SELECTOR_TYPE[type] && !(is_array && (SELECTOR_TYPE as any).noArrays)
+      ? (SELECTOR_TYPE as any)[type] &&
+          !(is_array && (SELECTOR_TYPE as any).noArrays)
       : true
   }) // partially-applied; still wants [Column]
 }
 
-export const isQuantitative = (type) =>
-  Boolean(NONCUSTOM_NUMERICAL_AND_GEO_POINT_TYPES[type])
-export const isOrdinal = (type) => Boolean(TEXT_AND_BOOL_TYPES[type])
-export const isNumerical = (type) => Boolean(NONCUSTOM_NUMERICAL_TYPES[type])
-export const isPointOnlyGeo = (type) => Boolean(GEO_POINT_ONLY_TYPES[type])
-export const isPointOtherGeo = (type) => Boolean(GEO_POINT_OTHER_TYPES[type])
-export const isPolyGeo = (type) => Boolean(POLY_GEO_TYPES[type])
-export const isGeo = (type) => Boolean(GEO_TYPES[type])
-export const isNumericType = (type) => Boolean(ALL_NUMERICAL_TYPES[type])
-export const isTimeType = (type) => Boolean(TIME_UNITS[type])
-export const isDateType = (type) => Boolean(DATE_UNITS[type])
-export const isLineGeo = (type) => Boolean(LINE_GEO_TYPES[type])
-export const isIntegerType = (type) => Boolean(NUMERICAL_INTEGER_TYPES[type])
-export const isStringType = (type) => Boolean(TEXT_TYPES[type])
-export const isBoolType = (type) => Boolean(BOOL_TYPES[type])
+export const isQuantitative = (type: any) =>
+  Boolean((NONCUSTOM_NUMERICAL_AND_GEO_POINT_TYPES as any)[type])
+export const isOrdinal = (type: any) =>
+  Boolean((TEXT_AND_BOOL_TYPES as any)[type])
+export const isNumerical = (type: any) =>
+  Boolean((NONCUSTOM_NUMERICAL_TYPES as any)[type])
+export const isPointOnlyGeo = (type: any) =>
+  Boolean((GEO_POINT_ONLY_TYPES as any)[type])
+export const isPointOtherGeo = (type: any) =>
+  Boolean((GEO_POINT_OTHER_TYPES as any)[type])
+export const isPolyGeo = (type: any) => Boolean((POLY_GEO_TYPES as any)[type])
+export const isGeo = (type: any) => Boolean((GEO_TYPES as any)[type])
+export const isNumericType = (type: any) =>
+  Boolean((ALL_NUMERICAL_TYPES as any)[type])
+export const isTimeType = (type: any) => Boolean((TIME_UNITS as any)[type])
+export const isDateType = (type: any) => Boolean((DATE_UNITS as any)[type])
+export const isLineGeo = (type: any) => Boolean((LINE_GEO_TYPES as any)[type])
+export const isIntegerType = (type: any) =>
+  Boolean((NUMERICAL_INTEGER_TYPES as any)[type])
+export const isStringType = (type: any) => Boolean((TEXT_TYPES as any)[type])
+export const isBoolType = (type: any) => Boolean((BOOL_TYPES as any)[type])
 
 // Right now, backend doesn't support creating a dimension on a bigint type
-export const supportedIntegerTypesForCohort = (type) =>
-  Boolean(NUMERICAL_INTEGER_TYPES[type])
+export const supportedIntegerTypesForCohort = (type: any) =>
+  Boolean((NUMERICAL_INTEGER_TYPES as any)[type])

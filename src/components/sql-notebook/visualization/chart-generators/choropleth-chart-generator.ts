@@ -73,7 +73,7 @@ export const findJoinKeys = (data: any[]): SetResult | null => {
     const sets = setFunction()
 
     for (const jsonField of Object.keys(sets)) {
-      const set = sets[jsonField]
+      const set = (sets as any)[jsonField]
 
       // Find a key with >= 40% match in the data array
       const matchingKey = dataKeys.find((dataKey) => {
@@ -166,7 +166,7 @@ export class ChoroplethGenerator extends ChartGenerator {
 
   // Could/should just be a util
   getResultsOfType(resultType: string, data: any) {
-    return data.map((item) =>
+    return data.map((item: any) =>
       Object.fromEntries(
         Object.entries(item).filter(([_, value]) => typeof value === resultType)
       )

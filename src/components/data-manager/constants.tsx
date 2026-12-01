@@ -1,12 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import {
-  TCopyParams,
-  TTableRefreshInfo,
-  TColumnType,
-  TSourceType
-} from "@heavyai/connector/dist/browser-connector"
+import { TSourceType } from "@heavyai/connector/dist/browser-connector"
 
 export type TablePreviewData = {
   rows: number[]
@@ -110,9 +105,9 @@ type S3ConnectorConfig = {
   bucket: string
   basePath: string
   awsRegion: AwsRegion
-  rowDescriptor: TColumnType[]
-  copyParams: TCopyParams
-  refreshInfo?: TTableRefreshInfo
+  rowDescriptor: any[]
+  copyParams: any
+  refreshInfo?: any
   accessId?: string
   secretKey?: string
   accessType?: S3AccessType
@@ -121,9 +116,9 @@ type S3ConnectorConfig = {
 
 type ServerFileConnectorConfig = {
   path: string
-  rowDescriptor: TColumnType[]
-  copyParams: TCopyParams
-  refreshInfo?: TTableRefreshInfo
+  rowDescriptor: any[]
+  copyParams: any
+  refreshInfo?: any
 }
 
 export enum ODBCDriverName {
@@ -142,8 +137,8 @@ export type ODBCConnectionConfig = {
 }
 
 export type ODBCConnectorConfig = ODBCConnectionConfig & {
-  rowDescriptor: TColumnType[]
-  refreshInfo?: TTableRefreshInfo
+  rowDescriptor: any[]
+  refreshInfo?: any
   username: string
   password: string
   port: number

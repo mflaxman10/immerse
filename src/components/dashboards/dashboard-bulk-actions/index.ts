@@ -12,7 +12,7 @@ import {
 import { initializeDashboardBulkSharingModal as bulkShare } from "actions/dashboard-sharing-action-creators"
 import { isSharingRestricted } from "components/dashboard/dashboard-helpers"
 
-const mapStateToProps = ({ dashboards, connection }) => ({
+const mapStateToProps = ({ dashboards, connection }: any) => ({
   selectedCount: dashboards.selected.size,
   isSharingRestricted: isSharingRestricted(connection)
 })

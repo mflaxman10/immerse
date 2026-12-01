@@ -155,7 +155,7 @@ const PreFilterComponent: FC<Props> = ({
                 }
                 categorySelectorState={categorySelector}
                 openCategorySelectionModal={actions.openCategorySelection}
-                newlyCreated={newlyCreatedFilters[filter.name]}
+                newlyCreated={(newlyCreatedFilters as any)[filter.name]}
                 removeFromNewlyCreated={(name) =>
                   actions.unsetFilterNewlyCreated(name)
                 }
@@ -227,7 +227,7 @@ const getFiltersForLayer = (
   })
 }
 
-const mapStateToProps = (state) => {
+const mapStateToProps = (state: any) => {
   return {
     categorySelector: state.ui.categorySelector,
     newlyCreatedFilters: state.ui.filters.newlyCreated,
@@ -236,7 +236,7 @@ const mapStateToProps = (state) => {
   }
 }
 
-function mapDispatchToProps(dispatch) {
+function mapDispatchToProps(dispatch: any) {
   return {
     actions: bindActionCreators(
       {
@@ -256,7 +256,7 @@ function mapDispatchToProps(dispatch) {
   }
 }
 
-function mergeProps(stateProps, dispatchProps, ownProps) {
+function mergeProps(stateProps: any, dispatchProps: any, ownProps: any) {
   return {
     ...ownProps,
     ...stateProps,

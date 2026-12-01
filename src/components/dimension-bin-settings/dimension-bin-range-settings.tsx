@@ -19,7 +19,7 @@ function shouldDateToNumber(value: any): number {
   return value instanceof Date ? value.getTime() / MS_IN_SECONDS : value
 }
 
-export function calculateBinSize(dimension) {
+export function calculateBinSize(dimension: any) {
   const high = dimension.currentHighValue
   const low = dimension.currentLowValue
   const size =

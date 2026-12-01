@@ -833,7 +833,7 @@ export function scrollingBandScale(): vega.BandScale {
       }
 
       return arrayTicks(0, filterDomain.length, count).map(
-        (i) => filteredDomain[i]
+        (i: any) => filteredDomain[i]
       )
     } else {
       // When not binned the ticks appear in the middle of the bars.
@@ -877,7 +877,7 @@ export function scrollingLinearScale(): vega.LinearScale {
   let scrollPercent = 0
 
   // Type assertion to ensure the returned scale matches vega.LinearScale interface
-  function scale(d) {
+  function scale(d: any) {
     return scrollingScale(linearScale(d))
   }
 
@@ -1010,7 +1010,7 @@ export function customLinear(): vega.LinearScale {
 export function customutc(): vega.TimeScale {
   const scale = vega.scale("utc")()
   const ticks = scale.ticks
-  let maxTicks = null
+  let maxTicks: any = null
 
   scale.maxTicks = function scaleMaxTickGranularity(
     _?: number | null
@@ -1023,7 +1023,7 @@ export function customutc(): vega.TimeScale {
     }
   }
 
-  scale.ticks = function scaleTicks(count) {
+  scale.ticks = function scaleTicks(count: any) {
     let result = ticks(count)
     if (maxTicks && result.length > maxTicks) {
       result = ticks(maxTicks)

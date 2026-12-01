@@ -6,7 +6,6 @@ import {
   LOAD_TABLE_FUNCTIONS_SUCCESS
 } from "constants/action-types"
 import { getTableFunctions } from "../utils/table-functions"
-import { TUserDefinedTableFunction } from "@heavyai/connector/dist/browser-connector"
 import { Dispatch } from "redux"
 
 export function loadTableFunctionsRequest() {
@@ -15,9 +14,7 @@ export function loadTableFunctionsRequest() {
   }
 }
 
-export function loadTableFunctionsSuccess(
-  tableFunctions: TUserDefinedTableFunction[]
-) {
+export function loadTableFunctionsSuccess(tableFunctions: any[]) {
   return {
     type: LOAD_TABLE_FUNCTIONS_SUCCESS,
     tableFunctions
@@ -28,7 +25,7 @@ export function loadTableFunctions() {
   return async function loadTableFunctionsThunk(dispatch: Dispatch) {
     dispatch(loadTableFunctionsRequest())
 
-    const tableFunctions: TUserDefinedTableFunction[] = await getTableFunctions()
+    const tableFunctions: any[] = await getTableFunctions()
     dispatch(loadTableFunctionsSuccess(tableFunctions))
   }
 }

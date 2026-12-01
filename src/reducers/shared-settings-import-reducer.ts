@@ -13,7 +13,7 @@ import {
 
 export const initialState = {
   loading: false,
-  sharedSettings: { mappings: [] },
+  sharedSettings: { mappings: [] as any },
   error: ""
 }
 

@@ -21,7 +21,7 @@ import {
 export const CONTOUR_LINE_LAYER_NAME = "contourLines"
 export const CONTOUR_POLYGON_LAYER_NAME = "contourPolygons"
 
-function getContourDataBlock(layerSpec) {
+function getContourDataBlock(layerSpec: any) {
   const majorInterval = layerSpec?.majorContourSettings?.intervalSize
   const minorInterval =
     majorInterval /
@@ -56,7 +56,7 @@ function getContourDataBlock(layerSpec) {
   ]
 }
 
-const getContourPolygonState = (layerSpec) => {
+const getContourPolygonState = (layerSpec: any) => {
   const colorScale =
     layerSpec.color?.val && layerSpec.color?.reverse
       ? [...layerSpec.color.val].reverse()
@@ -86,7 +86,7 @@ const getContourPolygonState = (layerSpec) => {
   }
 }
 
-const getContourLineState = (layerSpec) => {
+const getContourLineState = (layerSpec: any) => {
   const { majorContourSettings, minorContourSettings } = layerSpec
   const majorMinorContourField = "is_major"
   // TODO: Get rid of defaulting here, try to show error in display settings instead
@@ -141,7 +141,7 @@ const getContourLineState = (layerSpec) => {
 export function* createContourLayer(
   chartId: string,
   layerIdx: number | null | undefined
-) {
+): any {
   const dc = Services.get("dc")
   const cfManager = Services.get("crossfilter")
   const { dcFlag, ...masterLayerSpec } = yield select(
@@ -202,7 +202,7 @@ export function* createContourLayer(
 export function* createContourPolygonLayer(
   chartId: string,
   layerIdx?: number | null
-) {
+): any {
   const dc = Services.get("dc")
   const cfManager = Services.get("crossfilter")
   const { dcFlag, ...masterLayerSpec } = yield select(
@@ -321,7 +321,7 @@ export function* handleUpdateContourSettings({
   }
 }
 
-function* getSelectorMetaData(action) {
+function* getSelectorMetaData(action: any): any {
   // TODO: most of this is irrelevant for now, only hits last condition, but keeping
   // to reference should we need to implement something for crossfilter with contour
   if (isPolyGeo(action.selector.type)) {
@@ -356,7 +356,7 @@ function* getSelectorMetaData(action) {
   }
 }
 
-function* getDimensionSelectorMetaData(action) {
+function* getDimensionSelectorMetaData(action: any): any {
   const { dimensions, dataSource } = yield select(
     rasterUtils.selectChart(action.chartId)
   )
@@ -372,7 +372,7 @@ function* getDimensionSelectorMetaData(action) {
   yield put(ActionTypes.updateGeoHeatDimension({ ...rest, dimension, domain }))
 }
 
-export function* setContourDimension(action) {
+export function* setContourDimension(action: any) {
   try {
     yield* getDimensionSelectorMetaData(action)
     yield* handleUpdateContourSettings({ chartId: action.chartId })
@@ -392,7 +392,7 @@ export function* setContourDimension(action) {
   }
 }
 
-export function* setContourMeasure(action) {
+export function* setContourMeasure(action: any) {
   try {
     yield put(ActionTypes.addMeasure(action))
     yield* getSelectorMetaData(action)
@@ -439,7 +439,7 @@ export function* setContourMeasure(action) {
   }
 }
 
-export function* updateContourMeasure({ chartId, index }) {
+export function* updateContourMeasure({ chartId, index }: any) {
   const { measures } = yield select(rasterUtils.selectChart(chartId))
 
   yield* getSelectorMetaData({

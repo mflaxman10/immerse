@@ -4,4 +4,7 @@
 import { CHART_TYPES } from "constants/chart-types"
 
 export const isCrossSectionType = (type: string) =>
-  [CHART_TYPES.CROSS_SECTION, CHART_TYPES.CROSS_SECTION_TERRAIN].includes(type)
+  [
+    (CHART_TYPES as any).CROSS_SECTION,
+    (CHART_TYPES as any).CROSS_SECTION_TERRAIN
+  ].includes(type)

@@ -53,7 +53,7 @@ const mapDispatchToProps = (dispatch: AppThunkDispatch) => {
       addTab() {
         dispatch(addDashboardTab())
       },
-      setDashboardTabOrder(orderedTabs) {
+      setDashboardTabOrder(orderedTabs: any) {
         dispatch(setDashboardTabOrder(orderedTabs))
       }
     }
@@ -86,7 +86,7 @@ const Tabs: FC<Props & { restrictViewing?: boolean }> = ({
     setScrollPosition(scrollContainerRef.current?.scrollLeft)
 
   const onMoveTab = useCallback(
-    (dragIndex, hoverIndex) => {
+    (dragIndex: any, hoverIndex: any) => {
       const newOrder = Object.keys(tabs).sort((a, b) => {
         return tabs[a].index - tabs[b].index
       })

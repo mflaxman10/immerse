@@ -204,7 +204,7 @@ export const buildDefaultCustomizableTopNOptions = (
   showAllOthersInLegend: defaults?.showAllOthersInLegend ?? true,
   allowNullKeys: defaults?.allowNullKeys ?? true,
   defaultDeterministicColoring: getFeatureFlag(
-    available_feature_flags.VEGA_DETERMINISTIC_COLORING
+    (available_feature_flags as any).VEGA_DETERMINISTIC_COLORING
   ),
   palette: {
     key: DEFAULT_CATEGORICAL_PALETTE,
@@ -341,7 +341,7 @@ export const getSavedColorOrDefault = (
   paletteMapping?: PaletteMapping
 ) => {
   const sharedSettingsEnabled = getFeatureFlag(
-    available_feature_flags.ENABLE_SHARED_COLOR_SETTINGS
+    (available_feature_flags as any).ENABLE_SHARED_COLOR_SETTINGS
   )
   const colorKey = getColorKey(topNOptions, paletteMapping)
   if (paletteMapping && sharedSettingsEnabled) {

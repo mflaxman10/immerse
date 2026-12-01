@@ -138,7 +138,7 @@ describe("useVegaChart", () => {
       expect(colorScale.domain.fields.length).toBe(colorScale.range.length)
 
       // Color data should exist
-      expect(spec.data.find((d) => d.name === "points_stats"))
+      expect(spec.data.find((d: any) => d.name === "points_stats"))
     })
 
     it("should create a spec with string color measure", async () => {
@@ -171,7 +171,7 @@ describe("useVegaChart", () => {
       // Color data should exist
       expect(spec.scales.length).toBe(1)
       const colorScale = spec.scales.find(
-        (d) => d.name === `${LAYER_TYPE.POINT}_fillColor`
+        (d: any) => d.name === `${LAYER_TYPE.POINT}_fillColor`
       )
       // Marks properly reference color scale
       expect(colorScale.name).toBe(mark.properties.fillColor.scale)
@@ -211,10 +211,10 @@ describe("useVegaChart", () => {
 
       expect(spec.scales.length).toBe(2)
       const colorScale = spec.scales.find(
-        (s) => s.name === `${LAYER_TYPE.POINT}_fillColor`
+        (s: any) => s.name === `${LAYER_TYPE.POINT}_fillColor`
       )
       const sizeScale = spec.scales.find(
-        (s) => s.name === `${LAYER_TYPE.POINT}_size`
+        (s: any) => s.name === `${LAYER_TYPE.POINT}_size`
       )
       expect(sizeScale).toBeDefined()
       expect(mark.properties.height.scale).toEqual(sizeScale.name)
@@ -259,10 +259,10 @@ describe("useVegaChart", () => {
       // Marks should use size scale, not defaulted to value
       const mark = spec.marks[0]
       const sizeScale = spec.scales.find(
-        (s) => s.name === `${LAYER_TYPE.POINT}_size`
+        (s: any) => s.name === `${LAYER_TYPE.POINT}_size`
       )
       const colorScale = spec.scales.find(
-        (s) => s.name === `${LAYER_TYPE.POINT}_fillColor`
+        (s: any) => s.name === `${LAYER_TYPE.POINT}_fillColor`
       )
       expect(sizeScale).toBeDefined()
       expect(mark.properties.height.scale).toEqual(sizeScale.name)
@@ -276,8 +276,15 @@ describe("useVegaChart", () => {
 
     it("should update spec when color measure is activated", async () => {
       const { result, rerender } = renderHook(
-        ({ key, ms, vs }: { key: LAYER_TYPE; ms: MapSettings; vs: MapViewState }) =>
-          useVegaChart(key, ms, vs),
+        ({
+          key,
+          ms,
+          vs
+        }: {
+          key: LAYER_TYPE
+          ms: MapSettings
+          vs: MapViewState
+        }) => useVegaChart(key, ms, vs),
         {
           initialProps: {
             key: LAYER_TYPE.POINT,
@@ -329,11 +336,11 @@ describe("useVegaChart", () => {
       // Color data should exist
       expect(spec.scales.length).toBe(1)
       expect(
-        spec.data.find((d) => d.name === `${LAYER_TYPE.POINT}_stats`)
+        spec.data.find((d: any) => d.name === `${LAYER_TYPE.POINT}_stats`)
       ).toBeDefined()
 
       const colorScale = spec.scales.find(
-        (s) => s.name === `${LAYER_TYPE.POINT}_fillColor`
+        (s: any) => s.name === `${LAYER_TYPE.POINT}_fillColor`
       )
       // Marks properly reference color scale
       expect(colorScale.name).toBe(newMark.properties.fillColor.scale)
@@ -397,8 +404,15 @@ describe("useVegaChart", () => {
     it("should have format polys in data block", async () => {
       queryAsyncSpy.mockResolvedValue([1, 100])
       const { result } = renderHook(
-        ({ key, ms, vs }: { key: LAYER_TYPE; ms: MapSettings; vs: MapViewState }) =>
-          useVegaChart(key, ms, vs),
+        ({
+          key,
+          ms,
+          vs
+        }: {
+          key: LAYER_TYPE
+          ms: MapSettings
+          vs: MapViewState
+        }) => useVegaChart(key, ms, vs),
         {
           initialProps: {
             key: LAYER_TYPE.POLYGON,
@@ -418,8 +432,15 @@ describe("useVegaChart", () => {
     it("should set stroke according to border setting", async () => {
       queryAsyncSpy.mockResolvedValue([1, 100])
       const { result, rerender } = renderHook(
-        ({ key, ms, vs }: { key: LAYER_TYPE; ms: MapSettings; vs: MapViewState }) =>
-          useVegaChart(key, ms, vs),
+        ({
+          key,
+          ms,
+          vs
+        }: {
+          key: LAYER_TYPE
+          ms: MapSettings
+          vs: MapViewState
+        }) => useVegaChart(key, ms, vs),
         {
           initialProps: {
             key: LAYER_TYPE.POLYGON,

@@ -112,7 +112,7 @@ const VegaChartFormatSelector: FC<Props> = ({
     )
   }, [baseOptions, format, searchText])
 
-  const onValueChange = (option) => {
+  const onValueChange = (option: any) => {
     const value = option && option.value
     onFormatValueChange(value)
     setMenuIsOpen(false)
@@ -162,7 +162,7 @@ const VegaChartFormatSelector: FC<Props> = ({
     setMenuIsOpen(true)
   }
 
-  const handleInputKeyDown = (e) => {
+  const handleInputKeyDown = (e: any) => {
     if (e.keyCode === KEYCODE.Enter) {
       onValueChange(options[menuIndex])
       e.target.blur()

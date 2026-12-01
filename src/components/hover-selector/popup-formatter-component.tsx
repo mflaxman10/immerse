@@ -29,7 +29,7 @@ const PopupFormatterComponent: FC<Props> = ({
     setMenuIsOpen(false)
   }
 
-  let formatOptions = []
+  let formatOptions: any = []
   if (isNumericType(columnType)) {
     formatOptions = numberFormatOptions
   } else if (isTimeType(columnType)) {

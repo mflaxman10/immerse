@@ -6,15 +6,15 @@ import { TextField } from "../../widgets/text-field/TextField"
 import CustomSelector from "../custom-selector/custom-selector"
 import React from "react"
 
-const RenderBoolean = ({ flag, value, callback, disabled }) => (
+const RenderBoolean = ({ flag, value, callback, disabled }: any) => (
   <Switch
     checked={value}
-    onChange={(e) => callback(flag, e.target.checked)}
+    onChange={(e: any) => callback(flag, e.target.checked)}
     {...{ disabled }}
   />
 )
 
-const RenderNumber = ({ flag, value, callback, disabled }) =>
+const RenderNumber = ({ flag, value, callback, disabled }: any) =>
   disabled ? (
     <span>{value}</span>
   ) : (
@@ -27,7 +27,7 @@ const RenderNumber = ({ flag, value, callback, disabled }) =>
     />
   )
 
-const RenderString = ({ flag, value, callback, disabled }) =>
+const RenderString = ({ flag, value, callback, disabled }: any) =>
   disabled ? (
     <span>{value}</span>
   ) : (
@@ -39,15 +39,16 @@ const RenderString = ({ flag, value, callback, disabled }) =>
     />
   )
 
-const RenderDropDown = ({ flag, value, callback, options, disabled }) => {
+const RenderDropDown = ({ flag, value, callback, options, disabled }: any) => {
   if (disabled) {
-    const label = options.find((opt) => opt.value === value)?.label || value
+    const label =
+      options.find((opt: any) => opt.value === value)?.label || value
     return <span>{label}</span>
   }
   return (
     <CustomSelector
       currentValue={value}
-      onChange={(v) => callback(flag, v)}
+      onChange={(v: any) => callback(flag, v)}
       options={options}
       disabled={disabled}
     />
@@ -66,8 +67,8 @@ export const RenderTypeInput = ({
   values,
   callback,
   disabled = false
-}) => {
-  const RenderComponent = typeDispatch[def.type]
+}: any) => {
+  const RenderComponent = (typeDispatch as any)[def.type]
 
   if (!RenderComponent) {
     return <div>`Invalid flag type : ${def.type}`</div>

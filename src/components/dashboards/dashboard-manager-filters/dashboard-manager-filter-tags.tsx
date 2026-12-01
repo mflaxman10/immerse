@@ -42,7 +42,7 @@ const DashboardManagerFilterTags: FC<Props> = ({
     }
   }, [selectedFilter, filterTags, scrollbarVisible])
 
-  const getOptions = (selected) => {
+  const getOptions = (selected: any) => {
     const optionsSet = new Set()
     const filterType = selected && Object.keys(selected)[0]
 
@@ -53,10 +53,10 @@ const DashboardManagerFilterTags: FC<Props> = ({
         if (dashboardSources) {
           dashboardSources
             .split(", ")
-            .forEach((source) => optionsSet.add(source))
+            .forEach((source: any) => optionsSet.add(source))
         }
       } else {
-        optionsSet.add(l[filterTypesMap[filterType]])
+        optionsSet.add((l as any)[(filterTypesMap as any)[filterType]])
       }
     })
 
@@ -68,20 +68,20 @@ const DashboardManagerFilterTags: FC<Props> = ({
       }))
   }
 
-  const onSetFilterType = ({ value }) => {
+  const onSetFilterType = ({ value }: any) => {
     const existingFilter = filterTags.find(
       (tag) => Object.keys(tag)[0] === value
     )
     if (existingFilter && isValidFilter(existingFilter)) {
       setSelectedFilter(existingFilter)
     } else {
-      const currentFilter = {}
-      currentFilter[value] = null
-      setSelectedFilter(currentFilter)
+      const filter: any = {}
+      ;(filter as any)[value] = null
+      setSelectedFilter(filter)
     }
   }
 
-  const onSetFilter = (filter) => {
+  const onSetFilter = (filter: any) => {
     addFilterTag(filter)
   }
 
@@ -93,7 +93,7 @@ const DashboardManagerFilterTags: FC<Props> = ({
     }
   }
 
-  const removeFilterFromTagsAndSelected = (filterTag) => {
+  const removeFilterFromTagsAndSelected = (filterTag: any) => {
     setSelectedFilter(null)
     removeFilterTag(filterTag)
   }

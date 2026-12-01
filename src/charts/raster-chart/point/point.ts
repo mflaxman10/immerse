@@ -53,7 +53,7 @@ export function* createPointLayer({
   rasterShowOther,
   scaleType,
   fullColorHashing
-}) {
+}: any): any {
   const dc = Services.get("dc")
   const cfManager = Services.get("crossfilter")
   const cf = yield call(cfManager.getCrossfilter, dataSource, chartId)
@@ -95,11 +95,11 @@ export function* createPointLayer({
 
   const tableSize = yield call(yDim.groupAll().valueAsync)
 
-  const groupby = dimensions.filter(isSelectorUsable).map((d) => d.value)
+  const groupby = dimensions.filter(isSelectorUsable).map((d: any) => d.value)
 
   const sizeSpec = yield call(
     getPointmapSize,
-    updatedMeasures.find((m) => m.name === "size"),
+    updatedMeasures.find((m: any) => m.name === "size"),
     sizeRange,
     autoSize,
     sizeDomain,
@@ -116,7 +116,7 @@ export function* createPointLayer({
     // TODO: Re-test the bug that this PR fixed, do we need some kind of updated chart thing here still?
     // https://github.com/heavyai/immerse/pull/7507
     finalColor,
-    updatedMeasures.find((m) => m.name === "color"),
+    updatedMeasures.find((m: any) => m.name === "color"),
     densityAccumulatorEnabled,
     opacity,
     legendOpen,
@@ -133,7 +133,7 @@ export function* createPointLayer({
 
   const orientationSpec = yield call(
     getPointmapOrientation,
-    updatedMeasures.find((m) => m.name === "orientation"),
+    updatedMeasures.find((m: any) => m.name === "orientation"),
     groupby.length
   )
 
@@ -185,7 +185,7 @@ export function* createPointLayer({
     currentLayer,
     postFilters:
       postFilters && postFilters.length
-        ? postFilters.map((postFilter) => {
+        ? postFilters.map((postFilter: any) => {
             if (
               postFilter.aggType === "# Unique" ||
               postFilter.aggType === "Median"
@@ -198,7 +198,7 @@ export function* createPointLayer({
               return postFilter
             }
           })
-        : CHARTS[type].postFilters
+        : (CHARTS as any)[type].postFilters
   })
 
   const [popupColumns, popupAliases] = groupby.length
@@ -223,7 +223,7 @@ export function* createPointLayer({
   PointLayer.popupColumnsMapped(popupAliases)
 
   const dcChart = yield call(Services.get("dc").getChart, updatedChart.dcFlag)
-  if (dcChart && type === CHART_TYPES.BACKEND_SCATTER) {
+  if (dcChart && type === (CHART_TYPES as any).BACKEND_SCATTER) {
     // need to provide domain values used in charting when axes are locked
     yield call(setBackendScatterDomains, dcChart, type, updatedMeasures)
 
@@ -240,12 +240,12 @@ export function* createPointLayer({
       // since d3 uses scienfitic notation as default for log scales, force standard notation
       // by formatting axis used for log scale if formatting has not already been applied
       const yMeasureFormat = measures
-        .filter((m) => m.name === SELECTOR_ASSIGNMENTS.Y)
-        .map((m) => ({
+        .filter((m: any) => m.name === SELECTOR_ASSIGNMENTS.Y)
+        .map((m: any) => ({
           key: m.label,
           format:
-            hoverSelectedColumns.find((h) => h.value === m.value)?.format ??
-            ".2s"
+            hoverSelectedColumns.find((h: any) => h.value === m.value)
+              ?.format ?? ".2s"
         }))
       dcChart.valueFormatter(immerseAutoFormatter(yMeasureFormat))
     }
@@ -259,7 +259,7 @@ export function* handleUpdatePointmapSettings({
   chartId,
   layerName = null,
   layerSpec = null
-}): Generator {
+}: any): Generator {
   const { dcFlag, ...chartStateSpec } = yield select(
     rasterUtils.selectChart(chartId)
   )
@@ -294,7 +294,7 @@ export function* handleUpdatePointmapSettings({
   const finalColor = yield rasterUtils.getChartColor(color)
 
   if (dcChart && !chartSpec.hasError) {
-    const groupby = dimensions.filter(isSelectorUsable).map((d) => d.value)
+    const groupby = dimensions.filter(isSelectorUsable).map((d: any) => d.value)
 
     const xValue = rasterUtils.pointValue(measures, 0)
     const yValue = rasterUtils.pointValue(measures, 1)
@@ -314,13 +314,13 @@ export function* handleUpdatePointmapSettings({
 
     const orientationSpec = yield call(
       getPointmapOrientation,
-      measures.find((m) => m.name === "orientation"),
+      measures.find((m: any) => m.name === "orientation"),
       groupby.length
     )
 
     if (PointLayer) {
       if (
-        type === CHART_TYPES.BACKEND_SCATTER &&
+        type === (CHART_TYPES as any).BACKEND_SCATTER &&
         yBounds.min !== undefined &&
         yBounds.max !== undefined
       ) {
@@ -337,12 +337,12 @@ export function* handleUpdatePointmapSettings({
           // since d3 uses scienfitic notation as default for log scales, force standard notation
           // by formatting axis used for log scale if formatting has not already been applied
           const yMeasureFormat = measures
-            .filter((m) => m.name === SELECTOR_ASSIGNMENTS.Y)
-            .map((m) => ({
+            .filter((m: any) => m.name === SELECTOR_ASSIGNMENTS.Y)
+            .map((m: any) => ({
               key: m.label,
               format:
-                hoverSelectedColumns.find((h) => h.value === m.value)?.format ??
-                ".2s"
+                hoverSelectedColumns.find((h: any) => h.value === m.value)
+                  ?.format ?? ".2s"
             }))
           dcChart.valueFormatter(immerseAutoFormatter(yMeasureFormat))
         } else {
@@ -352,7 +352,7 @@ export function* handleUpdatePointmapSettings({
         yield call(dcChart.yScaleType, scaleType)
       }
 
-      PointLayer.setState((state) => ({
+      PointLayer.setState((state: any) => ({
         ...state,
         transform: {
           ...state.transform,
@@ -411,7 +411,7 @@ export function* handleUpdatePointmapSettings({
           (hoverSelectedColumns.length > 0 || groupby.length > 0) &&
           popupEnabled,
         currentLayer,
-        postFilters: postFilters.map((postFilter) => {
+        postFilters: postFilters.map((postFilter: any) => {
           if (
             postFilter.aggType === "# Unique" ||
             postFilter.aggType === "Median"
@@ -442,12 +442,12 @@ export function* handleUpdatePointmapSettings({
       PointLayer.popupColumnsMapped(popupAliases)
     }
 
-    if (type === CHART_TYPES.POINTMAP && PointLayer) {
+    if (type === (CHART_TYPES as any).POINTMAP && PointLayer) {
       if (finalColor?.prioritizedColor?.length > 0) {
         PointLayer.setZIndexedLayers(dcChart, finalColor.prioritizedColor)
       } else {
         const currentLayerNames = dcChart.getLayerNames(dcChart) || []
-        if (currentLayerNames.every((name) => name.includes("_z"))) {
+        if (currentLayerNames.every((name: any) => name.includes("_z"))) {
           PointLayer.removeZIndexedLayers(dcChart)
         }
       }

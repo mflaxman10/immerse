@@ -34,10 +34,10 @@ export const filterTagValueLabel = (filterTag: FilterTag) => {
     return filterTag[filterTagType] === true ? "Is shared" : "Not shared"
   }
 
-  return filterTag[filterTagType].toString()
+  return (filterTag as any)[filterTagType].toString()
 }
 
-export const selectOptionLabel = (filterType: string, optionValue) => {
+export const selectOptionLabel = (filterType: string, optionValue: any) => {
   if (filterType === "is_shared") {
     return optionValue === true ? "Is shared" : "Not shared"
   }

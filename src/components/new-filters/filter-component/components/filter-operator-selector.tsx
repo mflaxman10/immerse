@@ -120,8 +120,8 @@ export default class FilterOperatorSelector extends PureComponent<
 > {
   static defaultProps = {
     onAutosuggestClick: noop,
-    autosuggestResults: [],
-    autosuggestField: null,
+    autosuggestResults: [] as any,
+    autosuggestField: null as any,
     onFocus: noop
   }
 
@@ -132,7 +132,7 @@ export default class FilterOperatorSelector extends PureComponent<
   }
 
   state = {
-    width: null,
+    width: null as any,
     inputFocused: false
   }
 
@@ -150,7 +150,7 @@ export default class FilterOperatorSelector extends PureComponent<
     }, 500)
   }
 
-  componentDidUpdate(prevProps) {
+  componentDidUpdate(prevProps: any) {
     const { categorySelectorState, name } = this.props
     if (
       categorySelectorState &&
@@ -190,22 +190,22 @@ export default class FilterOperatorSelector extends PureComponent<
   private filterOperatorSelectorRef: React.RefObject<HTMLDivElement>
   private textInput: React.RefObject<HTMLInputElement>
 
-  onFocus = (field) => (e) => {
+  onFocus = (field: any) => (e: any) => {
     this.setState({ inputFocused: true })
     this.props.onFocus(field, e.target.value)
     this.props.onMenuClose()
   }
 
-  onBlur = (field) => (e) => {
+  onBlur = (field: any) => (e: any) => {
     this.setState({ inputFocused: false })
     this.props.onBlur(field, e.target.value)
   }
 
-  onChange = (field) => (e) => {
+  onChange = (field: any) => (e: any) => {
     this.props.onChange(field, e.target.value)
   }
 
-  onKeyUp = () => (e) => {
+  onKeyUp = () => (e: any) => {
     if (e.key === "Enter") {
       e.target.blur()
     }
@@ -214,7 +214,7 @@ export default class FilterOperatorSelector extends PureComponent<
     }
   }
 
-  onMenuSelect = (operatorName) => {
+  onMenuSelect = (operatorName: any) => {
     this.props.onMenuSelect(operatorName)
     if (operatorName === multiSelect.name) {
       this.props.openCategorySelectionModal()
@@ -229,15 +229,15 @@ export default class FilterOperatorSelector extends PureComponent<
     this.props.onMenuOpen()
   }
 
-  onAutosuggestClick = (field, value) => {
+  onAutosuggestClick = (field: any, value: any) => {
     this.props.onAutosuggestClick(field, value)
   }
 
-  onInsertParameter = (field) => (fieldValue) => {
+  onInsertParameter = (field: any) => (fieldValue: any) => {
     this.props.onChange(field, fieldValue, true)
   }
 
-  renderInput(field, defaultValue) {
+  renderInput(field: any, defaultValue: any) {
     const showAutosuggest = Boolean(
       this.props.autosuggestField === field &&
         this.props.autosuggestResults.length
@@ -257,7 +257,7 @@ export default class FilterOperatorSelector extends PureComponent<
     if (displayParameterValue && typeof defaultValue === "string") {
       inputValue = process(defaultValue, {
         useDisplayName: true,
-        onProcessComplete: ({ parametersInUse }) => {
+        onProcessComplete: ({ parametersInUse }: any) => {
           inputValueUsesParameter = Boolean(parametersInUse.size)
         }
       })
@@ -333,7 +333,7 @@ export default class FilterOperatorSelector extends PureComponent<
     )
   }
 
-  renderTextInputs(args) {
+  renderTextInputs(args: any) {
     if (
       !this.props.optionName ||
       this.props.isCohort ||
@@ -349,7 +349,9 @@ export default class FilterOperatorSelector extends PureComponent<
       return this.renderBetweenInputs()
     }
 
-    return args.map((arg) => this.renderInput(arg, this.props[arg]))
+    return args.map((arg: any) =>
+      this.renderInput(arg, (this.props as any)[arg])
+    )
   }
 
   renderMultiSelect() {

@@ -21,10 +21,11 @@ import { isSelectorUsable } from "../../../utils/selector-helpers"
 import { setMeasureMarkColor } from "../../../vega/actions/mark-settings-action-creators"
 import { Selector } from "constants/prop-types"
 
-const histogramMigrator = (sourceChartId, newChartId, multiSourceMap) => async (
-  dispatch,
-  getState
-) => {
+const histogramMigrator = (
+  sourceChartId: any,
+  newChartId: any,
+  multiSourceMap: any
+) => async (dispatch: any, getState: any) => {
   const sourceChart = getState().charts[sourceChartId]
   await dispatch(setOrientation(newChartId, "column"))
   if (sourceChart.rangeChartEnabled) {

@@ -9,7 +9,7 @@ import { handleUpdatePointmapSettings } from "../point"
 import { getSelectorMetaData } from "./get-selector-meta-data"
 import { handleUpdateWindbarbSettings } from "../../windbarb/utils/handle-update-windbarb-settings"
 
-export function* updatePointmapOrWindbarbMeasure({ chartId, index }) {
+export function* updatePointmapOrWindbarbMeasure({ chartId, index }: any) {
   const { measures, type } = yield select(selectChart(chartId))
 
   yield* getSelectorMetaData({

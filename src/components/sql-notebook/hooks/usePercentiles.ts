@@ -39,7 +39,7 @@ export const usePercentiles = (
               // TODO: Can we guarantee order here?
               setPercentiles(Object.values(p))
             })
-            .catch((e) => {
+            .catch((e: any) => {
               setError(
                 e?.message ||
                   e?.error_message ||

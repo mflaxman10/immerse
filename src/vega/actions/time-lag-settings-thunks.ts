@@ -30,10 +30,12 @@ export const createTimeLagMeasureFromBaseMeasure = (
   baseMeasure: ComboSizeMeasureExpression,
   baseMeasureIndex: number,
   newMeasureIndex: number
-) => async (dispatch, getState) => {
+) => async (dispatch: any, getState: any) => {
   const chartType = getState().charts[chartId].type
   const markType =
-    chartType === CHART_TYPES.BOX_PLOT ? VegaMarkTypes.BOX : VegaMarkTypes.BAR
+    chartType === (CHART_TYPES as any).BOX_PLOT
+      ? VegaMarkTypes.BOX
+      : VegaMarkTypes.BAR
   const defaultMarkSettings = createMarkSettings(markType)
   const copy = { ...baseMeasure }
   delete copy.markSettings
@@ -82,7 +84,7 @@ export const toggleBaseMeasureTimeLag = (
   chartId: string,
   layerId: string,
   measureIndex: number
-) => async (dispatch, getState) => {
+) => async (dispatch: any, getState: any) => {
   const chart = getState().charts[chartId] as VegaComboChart
   const layerIndex = getLayerIndex(chart.dataSelections, layerId)
 
@@ -117,7 +119,7 @@ export const toggleBaseMeasureTimeLag = (
 export const setChartTimeLag = (
   chartId: string,
   timeLagSettings: TimeLagSettings
-) => async (dispatch, getState) => {
+) => async (dispatch: any, getState: any) => {
   dispatch(setChartTimeLagDirect(chartId, timeLagSettings))
   const chart = getState().charts[chartId] as VegaComboChart
 
@@ -139,8 +141,8 @@ export const setChartTimeLag = (
 }
 
 export const clearChartTimeLag = (chartId: string) => async (
-  dispatch,
-  getState
+  dispatch: any,
+  getState: any
 ) => {
   dispatch(clearChartTimeLagDirect(chartId))
 

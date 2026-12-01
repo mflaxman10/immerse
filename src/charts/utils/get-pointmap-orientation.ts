@@ -3,7 +3,7 @@
 
 import { toTransformAgg } from "../../utils/selector-helpers"
 
-export function getPointmapOrientation(orientaionMeasure, isAgg = false) {
+export function getPointmapOrientation(orientaionMeasure: any, isAgg = false) {
   if (orientaionMeasure && orientaionMeasure.value) {
     return {
       type: "quantitative",

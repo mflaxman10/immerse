@@ -106,7 +106,7 @@ const Tab: FC<Props> = ({
     }
   }
 
-  const onKeyboardEnter = (e) => {
+  const onKeyboardEnter = (e: any) => {
     if (e.key === "Enter") {
       e.preventDefault()
       actions.renameTab(`${e.currentTarget.textContent}`)

@@ -36,9 +36,9 @@ export function mapStateToProps({
   }
 }
 
-function mapDispatchToProps(dispatch) {
+function mapDispatchToProps(dispatch: any) {
   return {
-    handleConnect: (config) => dispatch(initHeavyDBSession(config)),
+    handleConnect: (config: any) => dispatch(initHeavyDBSession(config)),
     dispatch
   }
 }

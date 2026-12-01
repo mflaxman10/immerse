@@ -5,7 +5,7 @@ import React from "react"
 import { SimpleDialog } from "widgets/dialog/Dialog"
 import { CONFIRMATION_MODAL_TYPES } from "./custom-sql-manager-utils"
 
-const CustomSqlManagerModifyConfirmationModal = (props) => (
+const CustomSqlManagerModifyConfirmationModal = (props: any) => (
   <SimpleDialog
     {...props}
     title="Modify Shared Custom SQL"
@@ -15,7 +15,7 @@ const CustomSqlManagerModifyConfirmationModal = (props) => (
   />
 )
 
-const CustomSqlManagerDeleteSharedConfirmationModal = (props) => {
+const CustomSqlManagerDeleteSharedConfirmationModal = (props: any) => {
   const IN_USE_MESSAGE = `This custom SQL can’t be deleted because other ${props.warningText}s on this dashboard are using it. Edit these ${props.warningText}s to not use it before you can delete it.`
   const NOT_IN_USE_MESSAGE = `This custom SQL can safely be deleted because no other ${props.warningText} is using it. Are you ready to proceed?`
 
@@ -34,7 +34,7 @@ const CustomSqlManagerDeleteSharedConfirmationModal = (props) => {
   )
 }
 
-const CustomSqlManagerDeleteGlobalConfirmationModal = (props) => (
+const CustomSqlManagerDeleteGlobalConfirmationModal = (props: any) => (
   <SimpleDialog
     {...props}
     title="Delete Global Expression"
@@ -45,7 +45,7 @@ const CustomSqlManagerDeleteGlobalConfirmationModal = (props) => (
   />
 )
 
-const CustomSqlManagerConfimationModal = (props) => {
+const CustomSqlManagerConfimationModal = (props: any) => {
   const combinedDialogProps = {
     open,
     type: "warning",

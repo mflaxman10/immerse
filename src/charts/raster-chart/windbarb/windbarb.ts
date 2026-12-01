@@ -34,7 +34,7 @@ export function* createWindbarbLayer({
   postFilters,
   chartId,
   rasterShowOther
-}) {
+}: any): any {
   const dc = Services.get("dc")
   const cfManager = Services.get("crossfilter")
   const cf = yield call(cfManager.getCrossfilter, dataSource, chartId)
@@ -75,7 +75,7 @@ export function* createWindbarbLayer({
 
   const tableSize = yield call(yDim.groupAll().valueAsync)
 
-  const groupby = dimensions.filter(isSelectorUsable).map((d) => d.value)
+  const groupby = dimensions.filter(isSelectorUsable).map((d: any) => d.value)
 
   const speedSpec = getWindbarbSpeedSpec(updatedMeasures)
 
@@ -88,7 +88,7 @@ export function* createWindbarbLayer({
       color?.type === "custom" && !color.hasOwnProperty("hideOther")
         ? updatedChart.color
         : color,
-      updatedMeasures.find((m) => m.name === "color"),
+      updatedMeasures.find((m: any) => m.name === "color"),
       densityAccumulatorEnabled,
       opacity,
       legendOpen,
@@ -105,7 +105,7 @@ export function* createWindbarbLayer({
 
   const directionSpec = getWindbarbDirectionFromPointmapOrientation(
     getPointmapOrientation(
-      updatedMeasures.find((m) => m.name === "orientation"),
+      updatedMeasures.find((m: any) => m.name === "orientation"),
       groupby.length
     )
   )

@@ -41,7 +41,7 @@ export function buildFilterString(
     excludeChartFilters?: Array<string>
   } = {}
 ) {
-  const state = getStore().getState()
+  const state = (getStore() as any).getState()
   const chart = useFakeChart ? undefined : state.charts[chartId]
   const { omnifilters, crossLinks } = state
 

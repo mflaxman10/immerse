@@ -47,56 +47,60 @@ import {
 import { percentageEnabledForPieMeasure } from "charts/pie/pie-chart"
 import { getOrdinalOrSolidPalette } from "vega/charts/color-utils"
 
-export const updateChart = curry((id, key, setter) =>
+export const updateChart = curry((id: any, key: any, setter: any) =>
   over(lensPath([id, key]), setter)
 )
 
-export const setChart = curry((id, key, value) =>
+export const setChart = curry((id: any, key: any, value: any) =>
   set(lensPath([id, key]), value)
 )
 
-export function updateMeasures(id, setter) {
+export function updateMeasures(id: any, setter: any) {
   return updateChart(id, "measures", setter)
 }
 
-export function updateDimensions(id, setter) {
+export function updateDimensions(id: any, setter: any) {
   return updateChart(id, "dimensions", setter)
 }
 
-export function updateMeasure(id, index, setter) {
+export function updateMeasure(id: any, index: any, setter: any) {
   return updateMeasures(id, over(lensIndex(index), setter))
 }
 
-export function updatePostFilters(id, setter) {
+export function updatePostFilters(id: any, setter: any) {
   return updateChart(id, "postFilters", setter)
 }
 
-export function setMeasure(id, index, value) {
+export function setMeasure(id: any, index: any, value: any) {
   return updateMeasures(id, set(lensIndex(index), value))
 }
 
-export function updateDimension(id, index, setter) {
+export function updateDimension(id: any, index: any, setter: any) {
   return updateDimensions(id, over(lensIndex(index), setter))
 }
 
-export function setDimension(id, index, value) {
+export function setDimension(id: any, index: any, value: any) {
   return updateDimensions(id, set(lensIndex(index), value))
 }
 
-export function setChartColor(chartId, value) {
+export function setChartColor(chartId: any, value: any) {
   return setChart(chartId, "color", value)
 }
 
-export function removeColor(id) {
+export function removeColor(id: any) {
   return setChartColor(id, null)
 }
 
-export function resetColorDomain(id) {
+export function resetColorDomain(id: any) {
   return setChart(id, "colorDomain", null)
 }
 
-export function maybeResetColorDomain(chartId, selectorType, index) {
-  return (charts) =>
+export function maybeResetColorDomain(
+  chartId: any,
+  selectorType: any,
+  index: any
+) {
+  return (charts: any) =>
     ifElse(
       () =>
         selectorType === "measures" &&
@@ -106,11 +110,11 @@ export function maybeResetColorDomain(chartId, selectorType, index) {
     )(charts)
 }
 
-export function maybeResetColorByDimension(chartId) {
-  return (charts) => {
+export function maybeResetColorByDimension(chartId: any) {
+  return (charts: any) => {
     const chart = charts[chartId]
     const hasColorMeasure = chart.measures.some(
-      (measure) => measure.name === "color" && measure.value
+      (measure: any) => measure.name === "color" && measure.value
     )
     // If the user selected "color by dimension" (in the color palette)
     // and then they decide to add a color measure, the color measure should
@@ -132,19 +136,19 @@ export function maybeResetColorByDimension(chartId) {
   }
 }
 
-export function addSelector(selector, index) {
+export function addSelector(selector: any, index: any) {
   return (compose as any)(set(lensProp("originIndex"), index), mergeR(selector))
 }
 
 export function maybeOffsetSorting(
-  incOrDec,
-  index,
-  selType,
-  chartId,
-  { type, sortColumn, dimensions }
+  incOrDec: any,
+  index: any,
+  selType: any,
+  chartId: any,
+  { type, sortColumn, dimensions }: any
 ) {
   if (type === "table" && sortColumn) {
-    const updateName = (name) =>
+    const updateName = (name: any) =>
       name.substr(0, name.length - 1) + incOrDec(Number(name[name.length - 1]))
 
     if (selType === "dimensions" && index <= sortColumn.index) {
@@ -170,35 +174,35 @@ export function maybeOffsetSorting(
   return identity
 }
 
-const getLastSelector = (selectors, multiSourceIndex) => {
+const getLastSelector = (selectors: any, multiSourceIndex: any) => {
   if (isNil(multiSourceIndex)) {
     return selectors[selectors.length - 1]
   } else {
     const selectorsForSource = selectors.filter(
-      (selector) => selector.multiSourceIndex === multiSourceIndex
+      (selector: any) => selector.multiSourceIndex === multiSourceIndex
     )
     return selectorsForSource[selectorsForSource.length - 1]
   }
 }
 
 export function maybeAddEmptySelector(
-  selectorType,
-  chartId,
-  chartType,
-  multiSourceIndex
+  selectorType: any,
+  chartId: any,
+  chartType: any,
+  multiSourceIndex: any
 ) {
   const MAX = {
-    dimensions: CHARTS[chartType || "table"].maxDimensions,
-    measures: CHARTS[chartType || "table"].maxMeasures
+    dimensions: (CHARTS as any)[chartType || "table"].maxDimensions,
+    measures: (CHARTS as any)[chartType || "table"].maxMeasures
   }
 
-  const max = MAX[selectorType]
+  const max = (MAX as any)[selectorType]
   const selectorPrototype = {
-    ...CHARTS[chartType || "table"][`${selectorType}_proto`],
+    ...(CHARTS as any)[chartType || "table"][`${selectorType}_proto`],
     ...(!isNil(multiSourceIndex) && { multiSourceIndex })
   }
 
-  return updateChart(chartId, selectorType, (selectors) => {
+  return updateChart(chartId, selectorType, (selectors: any) => {
     const lastSelector = getLastSelector(selectors, multiSourceIndex)
 
     const lastSelectorValue = lastSelector.value
@@ -209,23 +213,23 @@ export function maybeAddEmptySelector(
   })
 }
 
-export function isLineAndColorDimension(chart) {
+export function isLineAndColorDimension(chart: any) {
   return (
     (chart.type === "line" || chart.type === "line2") &&
     Boolean(chart.dimensions[1] && chart.dimensions[1].value)
   )
 }
 
-export function isBarAndColorDimension(chart) {
+export function isBarAndColorDimension(chart: any) {
   return (
     chart.type === "bar" &&
     Boolean(chart.dimensions[1] && chart.dimensions[1].value)
   )
 }
 
-export function getColorType(chart) {
+export function getColorType(chart: any) {
   const colorMeasure = chart.measures.filter(
-    (measure) => measure.name === "color" && measure.value
+    (measure: any) => measure.name === "color" && measure.value
   )[0]
 
   if (isLineAndColorDimension(chart) || isBarAndColorDimension(chart)) {
@@ -243,14 +247,16 @@ export function getColorType(chart) {
   }
 }
 
-function getDefaultColor(chart) {
+function getDefaultColor(chart: any) {
   const colorType = getColorType(chart)
   const colorMeasure = chart.measures.filter(
-    (measure) => measure.name === "color" && measure.value
+    (measure: any) => measure.name === "color" && measure.value
   )[0]
 
   if (
-    [CHART_TYPES.PIE, CHART_TYPES.SCATTER].includes(chart.type) &&
+    [(CHART_TYPES as any).PIE, (CHART_TYPES as any).SCATTER].includes(
+      chart.type
+    ) &&
     colorType === "ordinal"
   ) {
     const key = getColors(CHARTS_DEFAULT_COLORS)[chart.type]?.key
@@ -265,7 +271,7 @@ function getDefaultColor(chart) {
   }
 }
 
-export const colorKeyToHexMapInvert = (keyToHexMap) =>
+export const colorKeyToHexMapInvert = (keyToHexMap: any) =>
   Object.keys(keyToHexMap).reduce(
     (map, k) => ({
       ...map,
@@ -295,11 +301,13 @@ export const getUsedColorSetCountsForChart = (
     ...getColorHexsUsedInChart(chart),
     ...addlUsedHexs
   ]
-  const usedColorKeys = usedColorHexs.map((hex) => colorHexsToKeysMap[hex])
+  const usedColorKeys = usedColorHexs.map(
+    (hex) => (colorHexsToKeysMap as any)[hex]
+  )
   return usedColorHexs.reduce(
     (colorCounts, hex) => {
-      const colorKey = colorHexsToKeysMap[hex]
-      const colorCount = (colorCounts[colorKey] || 0) + 1
+      const colorKey = (colorHexsToKeysMap as any)[hex]
+      const colorCount = ((colorCounts as any)[colorKey] || 0) + 1
       return {
         ...colorCounts,
         [colorKey]: colorCount,
@@ -364,7 +372,7 @@ export const getNextColorObjectForColorSet = (
   }
 }
 
-export const resetCustomColors = (id: string) => (state) => ({
+export const resetCustomColors = (id: string) => (state: any) => ({
   ...state,
   [id]: {
     ...state[id],
@@ -376,7 +384,7 @@ export const resetCustomColors = (id: string) => (state) => ({
   }
 })
 
-export const clearColorByDimension = (id) => (state) => {
+export const clearColorByDimension = (id: any) => (state: any) => {
   const newChartState = { ...state[id] }
   delete newChartState.colorByDimension
   return {
@@ -385,10 +393,10 @@ export const clearColorByDimension = (id) => (state) => {
   }
 }
 
-export function setChartNextColor(id, multiSourceIndex) {
+export function setChartNextColor(id: any, multiSourceIndex: any) {
   const multi = !isNil(multiSourceIndex)
 
-  return (charts) => {
+  return (charts: any) => {
     const chart = charts[id]
     const dimensions = chart.dimensions
     const measures = chart.measures
@@ -455,20 +463,23 @@ export function setChartNextColor(id, multiSourceIndex) {
   }
 }
 
-function selectorColorType(selector) {
+function selectorColorType(selector: any) {
   return selector.categories && selector.colorType !== "quantitative"
     ? `custom_${selector.value}`
     : cond([
-        [(type) => TEXT_AND_BOOL_TYPES[type], () => "ordinal"],
-        [(type) => NONCUSTOM_NUMERICAL_TYPES[type], () => "quantitative"],
-        [(type) => TIME_UNITS[type], () => "quantitative"],
+        [(type) => (TEXT_AND_BOOL_TYPES as any)[type], () => "ordinal"],
+        [
+          (type) => (NONCUSTOM_NUMERICAL_TYPES as any)[type],
+          () => "quantitative"
+        ],
+        [(type) => (TIME_UNITS as any)[type], () => "quantitative"],
         [() => true, () => "solid"]
       ])(selector.type)
 }
 
-export function colorByDimensionActive(colorByDimension, dimensions) {
+export function colorByDimensionActive(colorByDimension: any, dimensions: any) {
   const colorByDimensions = dimensions.filter(
-    (d) => d.value && d.value === colorByDimension
+    (d: any) => d.value && d.value === colorByDimension
   )
   return (
     colorByDimensions.length &&
@@ -476,10 +487,13 @@ export function colorByDimensionActive(colorByDimension, dimensions) {
   )
 }
 
-export const savedColorKey = (color) =>
+export const savedColorKey = (color: any) =>
   color.column ? `custom_${color.column}` : color.type
 
-export const mergeSavedColorWithColorImmer = (chart, multiSourceIndex) => {
+export const mergeSavedColorWithColorImmer = (
+  chart: any,
+  multiSourceIndex: any
+) => {
   const isMulti = !isNil(multiSourceIndex)
   const color = isMulti ? chart.color[multiSourceIndex] : chart.color
   const savedColorK = savedColorKey(color)
@@ -496,7 +510,9 @@ export const mergeSavedColorWithColorImmer = (chart, multiSourceIndex) => {
   }
 }
 
-export const mergeSavedColorWithColor = (multiSourceIndex) => (chart) => {
+export const mergeSavedColorWithColor = (multiSourceIndex: any) => (
+  chart: any
+) => {
   const isMulti = !isNil(multiSourceIndex)
   const newChart = {
     ...chart
@@ -518,17 +534,17 @@ export const mergeSavedColorWithColor = (multiSourceIndex) => (chart) => {
 }
 
 export const setCustomColorDomainAndRange = (
-  value,
-  domain = [],
-  range = [],
-  lineStyles = [],
-  multiSourceIndex?
-) => (chart) => {
+  value: any,
+  domain: any = [],
+  range: any = [],
+  lineStyles: any = [],
+  multiSourceIndex?: any
+) => (chart: any) => {
   const colorRef = isNil(multiSourceIndex)
     ? chart.color
     : chart.color[multiSourceIndex]
 
-  const reconciledLineStyles = domain.map((d, i) =>
+  const reconciledLineStyles = domain.map((d: any, i: any) =>
     colorRef.customDomain && colorRef.customDomain[i] === d && lineStyles[i]
       ? lineStyles[i]
       : "solid"
@@ -556,7 +572,12 @@ export const setCustomColorDomainAndRange = (
   })
 }
 
-export const setCustomColorValue = (value, index, key, color) => ({
+export const setCustomColorValue = (
+  value: any,
+  index: any,
+  key: any,
+  color: any
+) => ({
   [key]: set(
     lensIndex(index),
     value,
@@ -567,13 +588,13 @@ export const setCustomColorValue = (value, index, key, color) => ({
   ),
   // Keep domainIsDirty around if it was already true
   domainIsDirty: color.domainIsDirty || key === "customDomain",
-  paletteMappingId: null
+  paletteMappingId: null as any
 })
 
 export const setCustomColorDefaultOtherDomainAndRange = (
-  defaultOtherDomain,
-  defaultOtherRange,
-  multiSourceIndex
+  defaultOtherDomain: any,
+  defaultOtherRange: any,
+  multiSourceIndex: any
 ) =>
   compose(
     mergeSavedColorWithColor(multiSourceIndex),
@@ -589,17 +610,18 @@ export const setCustomColorDefaultOtherDomainAndRange = (
   )
 
 export const getBinParams = (
-  { min_val, max_val },
-  cardinality,
-  chartType,
-  columnType
+  { min_val, max_val }: any,
+  cardinality: any,
+  chartType: any,
+  columnType: any
 ) => {
   const isBinnable =
-    chartType !== CHART_TYPES.POINTMAP &&
-    chartType !== CHART_TYPES.BACKEND_SCATTER
+    chartType !== (CHART_TYPES as any).POINTMAP &&
+    chartType !== (CHART_TYPES as any).BACKEND_SCATTER
   const autobin = Boolean(
     isBinnable &&
-      (cardinality > DIFF_TO_AUTOBIN || ALWAYS_BINNED_TYPES[columnType])
+      (cardinality > DIFF_TO_AUTOBIN ||
+        (ALWAYS_BINNED_TYPES as any)[columnType])
   )
   return {
     min_val,
@@ -614,10 +636,10 @@ export const getBinParams = (
   }
 }
 
-export function getNumOfBins(dimType, chartType) {
+export function getNumOfBins(dimType: any, chartType: any) {
   let numOfBins = NUM_BINS_FOR_NOT_TIME
   const isTimeUnit = dimType in TIME_UNITS
-  const isHeatMap = chartType === CHART_TYPES.HEAT
+  const isHeatMap = chartType === (CHART_TYPES as any).HEAT
   if (isTimeUnit && isHeatMap) {
     numOfBins = NUM_BINS_FOR_HEATMAP
   } else if (isTimeUnit && !isHeatMap) {
@@ -626,14 +648,18 @@ export function getNumOfBins(dimType, chartType) {
   return numOfBins
 }
 
-export function maybeSetCustomColor(selectorIndex, selectorType, chartId) {
-  return (charts) => {
+export function maybeSetCustomColor(
+  selectorIndex: any,
+  selectorType: any,
+  chartId: any
+) {
+  return (charts: any) => {
     const activeChart = charts[chartId]
     const selector = activeChart[selectorType][selectorIndex]
     const chartIsCustomColorable = !(
       (activeChart.type === "pointmap" ||
         activeChart.type === "backendScatter") &&
-      activeChart.dimensions.filter((d) => d.value).length
+      activeChart.dimensions.filter((d: any) => d.value).length
     )
     const shouldUpdate =
       selectorType === "measures" &&
@@ -669,7 +695,10 @@ export function maybeSetCustomColor(selectorIndex, selectorType, chartId) {
   }
 }
 
-const updateMeasureInactiveState = (firstIndex) => (measure, index) => {
+const updateMeasureInactiveState = (firstIndex: any) => (
+  measure: any,
+  index: any
+) => {
   // The first measure always remains active
   if (index === firstIndex) {
     return {
@@ -686,13 +715,16 @@ const updateMeasureInactiveState = (firstIndex) => (measure, index) => {
   }
 }
 
-export function maybeSetMeasureState(chartId, multiSourceIndex) {
-  return (charts) => {
+export function maybeSetMeasureState(chartId: any, multiSourceIndex: any) {
+  return (charts: any) => {
     const chart = charts[chartId]
     const colorDimension = getColorDimension(chart.dimensions, multiSourceIndex)
     const hasColorDimension = Boolean(colorDimension && colorDimension.value)
 
-    const updateOnlyForSource = (updater) => (measure, index) => {
+    const updateOnlyForSource = (updater: any) => (
+      measure: any,
+      index: any
+    ) => {
       if (measure.multiSourceIndex === Number(multiSourceIndex)) {
         return updater(measure, index)
       } else {
@@ -703,7 +735,8 @@ export function maybeSetMeasureState(chartId, multiSourceIndex) {
     if (chart.type === "line2" && hasColorDimension) {
       if (isChartMultiSource(chart)) {
         const firstMeasureIndexForSource = chart.measures.findIndex(
-          (measure) => measure.multiSourceIndex === Number(multiSourceIndex)
+          (measure: any) =>
+            measure.multiSourceIndex === Number(multiSourceIndex)
         )
 
         return {
@@ -718,7 +751,7 @@ export function maybeSetMeasureState(chartId, multiSourceIndex) {
           }
         }
       } else {
-        const firstMeasureIndex = CHARTS.line2.minMeasures - 1
+        const firstMeasureIndex = (CHARTS as any).line2.minMeasures - 1
 
         return {
           ...charts,
@@ -737,20 +770,20 @@ export function maybeSetMeasureState(chartId, multiSourceIndex) {
 }
 
 export const maybeSetDateFormatForTable = (
-  chartId,
-  chartType,
-  selector,
-  selectorType,
-  selectorIndex
+  chartId: any,
+  chartType: any,
+  selector: any,
+  selectorType: any,
+  selectorIndex: any
 ) => {
-  return (state) => {
+  return (state: any) => {
     if (chartType === "table" && ["DATE", "TIME"].includes(selector.type)) {
       const dateFormat = selector.type === "DATE" ? "%B %d, %Y" : "%H:%M:%S"
       return {
         ...state,
         [chartId]: {
           ...state[chartId],
-          [selectorType]: state[chartId][selectorType].map((s, i) =>
+          [selectorType]: state[chartId][selectorType].map((s: any, i: any) =>
             selectorIndex === i
               ? {
                   ...s,
@@ -771,18 +804,18 @@ export const maybeSetDateFormatForTable = (
 // it has a size measure (index 0) that is not 'summable' - that is, for which
 // a summed total is not meaningful.
 export const setSummableStateForPie = (
-  chartId,
-  chartType,
-  selector,
-  selectorType,
-  selectorIndex
+  chartId: any,
+  chartType: any,
+  selector: any,
+  selectorType: any,
+  selectorIndex: any
 ) => {
   if (
     chartType === "pie" &&
     selectorType === "measures" &&
     selectorIndex === 0
   ) {
-    return (state) => {
+    return (state: any) => {
       if (percentageEnabledForPieMeasure(selector)) {
         return {
           ...state,

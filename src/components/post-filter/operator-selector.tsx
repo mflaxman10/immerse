@@ -87,18 +87,18 @@ export default class OperatorSelector extends PureComponent<
 
   containerRef: HTMLElement | null = null
 
-  handleClickOut = (e) => {
+  handleClickOut = (e: any) => {
     const node = this.containerRef
     if (this.props.menuIsOpen && !(node && node.contains(e.target))) {
       this.props.onMenuClose()
     }
   }
 
-  onBlur = (minOrMax) => (e) => {
+  onBlur = (minOrMax: any) => (e: any) => {
     this.props.onBlur(minOrMax, e.target.value)
   }
 
-  onKeyDown = (minOrMax) => (e) => {
+  onKeyDown = (minOrMax: any) => (e: any) => {
     if (e.key === "Enter") {
       e.target.blur(minOrMax, e.target.value)
     }
@@ -107,7 +107,7 @@ export default class OperatorSelector extends PureComponent<
     }
   }
 
-  onMenuSelect = (operatorName) => () => {
+  onMenuSelect = (operatorName: any) => () => {
     this.props.onMenuSelect(operatorName)
   }
 

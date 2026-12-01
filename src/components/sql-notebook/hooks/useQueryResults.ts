@@ -52,7 +52,9 @@ export const useQuery = (query = "") => {
         if (isVega) {
           result = await connector.renderVegaAsync(1, limitedQuery)
         } else if (
-          getFeatureFlag(available_feature_flags.USE_ARROW_IN_SQL_MANAGER)
+          getFeatureFlag(
+            (available_feature_flags as any).USE_ARROW_IN_SQL_MANAGER
+          )
         ) {
           const data = await connector.queryDFAsync(limitedQuery, {
             returnTiming: true,

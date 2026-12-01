@@ -55,11 +55,11 @@ const getOdbcConnectors = (enabledSources: DataSource[]) =>
     .map(({ sourceSubType }) => {
       const importerKey =
         Object.keys(IMPORTERS).find(
-          (importer) => IMPORTERS[importer].driver === sourceSubType
+          (importer) => (IMPORTERS as any)[importer].driver === sourceSubType
         ) || sourceSubType
 
       return (
-        IMPORTERS[importerKey] || {
+        (IMPORTERS as any)[importerKey] || {
           ...GENERIC_ODBC_IMPORTER,
           driver: sourceSubType
         }

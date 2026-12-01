@@ -18,7 +18,7 @@ import {
   getFeatureFlag
 } from "components/control-panel/featureflags"
 
-const { ENABLE_CROSSLINK_PANEL } = available_feature_flags
+const { ENABLE_CROSSLINK_PANEL } = available_feature_flags as any
 
 /**
  * @param chartId This chart's ID
@@ -33,7 +33,7 @@ export function buildCrossLinkFilters(
   chartId: string,
   tables: string[]
 ): FilterAndCohort[] {
-  const { crossLinks } = store.getState()
+  const { crossLinks } = (store as any).getState()
   return buildCrossLinkFiltersInternal(chartId, tables, crossLinks)
 }
 

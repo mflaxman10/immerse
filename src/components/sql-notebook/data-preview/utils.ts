@@ -169,10 +169,10 @@ export const createCategoricalSummarySpec = (
         disable: true
       },
       view: {
-        stroke: null
+        stroke: null as any
       },
       axisX: {
-        title: null,
+        title: null as any,
         domain: false
       }
     }

@@ -47,7 +47,7 @@ export const initialChart = (defaults?: Partial<ChartState>): ChartState => {
     numberOfGroups: 500,
     violinDistributionPrecision: DEFAULT_VIOLIN_PRECISION,
     outliersEnabled: getFeatureFlag(
-      available_feature_flags.ENABLE_BOX_PLOT_OUTLIERS_DEFAULT
+      (available_feature_flags as any).ENABLE_BOX_PLOT_OUTLIERS_DEFAULT
     ),
 
     // Scales prop is used for color measure and size measure

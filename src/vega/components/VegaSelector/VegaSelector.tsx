@@ -112,11 +112,11 @@ const VegaSelector: FC<Props> = ({
         )
       : options
 
-    const handleSearchChange = (event) => {
+    const handleSearchChange = (event: any) => {
       setSearchText(event.currentTarget.value)
     }
 
-    const handleSelectRow = (row) => {
+    const handleSelectRow = (row: any) => {
       updateValue(row)
       setDropdownOpen(false)
       setSearchText("")
@@ -137,11 +137,11 @@ const VegaSelector: FC<Props> = ({
       setDropdownOpen(true)
     }
 
-    const handleSubmit = (e) => {
+    const handleSubmit = (e: any) => {
       e.preventDefault()
     }
 
-    const handleInputKeyDown = (e) => {
+    const handleInputKeyDown = (e: any) => {
       // This is some black magic to trigger DataTable's keydown when a user
       // keys down in the search input. This is the result of DataTable being
       // separate from the search field.
@@ -158,7 +158,7 @@ const VegaSelector: FC<Props> = ({
       }
     }
 
-    const handleDropdownMousedown = (e) => {
+    const handleDropdownMousedown = (e: any) => {
       if (inputRef.current && document.activeElement === inputRef.current) {
         // This prevents blur on the search field if the user sorts or filters their data
         e.preventDefault()
@@ -215,7 +215,7 @@ const VegaSelector: FC<Props> = ({
                 filterCategoryColumnKey="filterType"
                 getFilterCategory={getTypeCategory}
                 getFilterCategoryLabel={(category) =>
-                  DATA_TYPE_CATEGORY_TEXT[category]
+                  (DATA_TYPE_CATEGORY_TEXT as any)[category]
                 }
                 getFilterCategoryIcon={(category) => (
                   <DataTypeIcon type={category} />

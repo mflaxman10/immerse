@@ -66,7 +66,11 @@ export const BaseDataSourceSelector: FC<Props> = ({
 
   const actionOptions = useMemo(() => {
     const options = []
-    if (getFeatureFlag(available_feature_flags.ENABLE_CUSTOM_SOURCE_MANAGER)) {
+    if (
+      getFeatureFlag(
+        (available_feature_flags as any).ENABLE_CUSTOM_SOURCE_MANAGER
+      )
+    ) {
       options.push({
         value: SourceSelectorOptionKeys.CUSTOM,
         label: SourceSelectorOptionKeys.CUSTOM

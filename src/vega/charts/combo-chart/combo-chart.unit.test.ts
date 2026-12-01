@@ -86,8 +86,8 @@ describe("transformData", () => {
     measure0_1: { disabled: false },
     [buildKey("color", "0")]: { disabled: false }
   } as unknown) as Record<string, MeasureSettings>
-  const dimensionFormatter = (v) => String(v)
-  const dimensionScaler = (v) => v
+  const dimensionFormatter = (v: any) => String(v)
+  const dimensionScaler = (v: any) => v
 
   it("adds a dimension key", () => {
     const result = transformData(

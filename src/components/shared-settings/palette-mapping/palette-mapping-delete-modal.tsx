@@ -35,7 +35,10 @@ export const PaletteMappingDeleteModal = ({
       let hasMappingInTab = false
       Object.values(chartCollection).forEach((chart) => {
         if (
-          [CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(chart.type)
+          [
+            (CHART_TYPES as any).VEGA_COMBO,
+            (CHART_TYPES as any).BOX_PLOT
+          ].includes(chart.type)
         ) {
           for (const ds of chart.dataSelections) {
             if (

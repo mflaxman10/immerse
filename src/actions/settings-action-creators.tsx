@@ -30,7 +30,7 @@ const mockGetUsersMetadata = async () => {
 
   const mockUsersWithMeta = users.map((name: string) => ({
     username: name,
-    roles: []
+    roles: [] as any
   }))
 
   return mockUsersWithMeta

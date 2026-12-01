@@ -125,7 +125,7 @@ const DateInput: FC<DateInputProps> = ({
     setValue(modalSelection.value)
   }
 
-  const clearValue = (e) => {
+  const clearValue = (e: any) => {
     e.stopPropagation()
     setValue(null)
   }

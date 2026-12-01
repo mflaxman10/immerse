@@ -34,7 +34,7 @@ const getPopoverPosition = (
   return { ...popoverPosition, top: popoverTop }
 }
 
-const FilterPanelParameterSelectorInput = (props) => {
+const FilterPanelParameterSelectorInput = (props: any) => {
   // We need to recalculate the popover position if either of these containers are scrolled
   const scroller = document.getElementById("filter-panel-scroller")
   const dashboardScroller = document.getElementById("dashboard-container")

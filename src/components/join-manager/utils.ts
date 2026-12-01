@@ -10,7 +10,7 @@ export const getFullColumnName = (column: Column, columnKey = "label") => {
   if (!column) {
     return ""
   }
-  const defaultValue = column[columnKey] ?? column.label
+  const defaultValue = (column as any)[columnKey] ?? column.label
   // Parameterized column values are stored as fully qualified column names
   return column.is_join && !column.parameter
     ? `${column.table}.${column.label}`
@@ -30,7 +30,7 @@ export const getTablesFromJoinDataSource = (joinDataSource: JoinDataSource) => {
 }
 
 export function getTablesForDataSource(dataSource: string) {
-  const joinDataSources = store.getState().joinDataSources
+  const joinDataSources = (store as any).getState().joinDataSources
   const joinDataSource = findJoinDataSourceForParameter(
     dataSource,
     joinDataSources

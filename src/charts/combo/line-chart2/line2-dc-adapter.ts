@@ -31,7 +31,7 @@ class DataSource {
   chartId: string
   table: string
   multiSourceIndexes: string[]
-  constructor(table, chartId, multiSourceIndex) {
+  constructor(table: any, chartId: any, multiSourceIndex: any) {
     this.dimension = null
     this.events = d3Dispatch("redrawGroup")
     this.dummyChart = dc.baseMixin({})
@@ -40,14 +40,14 @@ class DataSource {
     this.multiSourceIndexes = [multiSourceIndex]
 
     // dataAsync is a potential hook for introducing a loading state for the chart
-    this.dummyChart.dataAsync = (callback) => callback()
+    this.dummyChart.dataAsync = (callback: any) => callback()
     // eslint-disable-next-line no-underscore-dangle
     this.dummyChart._doRender = this.renderRedraw
     // eslint-disable-next-line no-underscore-dangle
     this.dummyChart._doRedraw = this.renderRedraw
     this.dummyChart.dimension({})
     this.dummyChart.group({})
-    this.dummyChart.generatePopup = () => null
+    this.dummyChart.generatePopup = (): any => null
 
     dc.registerChart(this.dummyChart, table)
   }
@@ -65,7 +65,7 @@ class DataSource {
   setDimension(newDimension: DcDimension) {
     this.dimension = newDimension
   }
-  filter(filter, timeBin, isExtract) {
+  filter(filter: any, timeBin: any, isExtract: any) {
     if (filter && filter.length) {
       this.dimension.filter(filter, undefined, undefined, undefined, [
         {
@@ -109,24 +109,24 @@ export class DcAdapter {
   }
   ownFilterString: any
 
-  constructor(chartId) {
+  constructor(chartId: any) {
     this.chartId = chartId
     this.dataSources = {}
   }
-  getEvents = (table) => this.dataSources[table].events
-  forEachDataSource = (callback) =>
+  getEvents = (table: any) => this.dataSources[table].events
+  forEachDataSource = (callback: any) =>
     Object.values(this.dataSources).forEach(callback)
-  setDataSource(index, table) {
+  setDataSource(index: any, table: any) {
     if (typeof this.dataSources[table] === "undefined") {
       this.dataSources[table] = new DataSource(table, this.chartId, index)
     } else {
       this.dataSources[table].addMultiSourceIndex(index)
     }
   }
-  setDimension(table, dimension) {
+  setDimension(table: any, dimension: any) {
     this.dataSources[table].setDimension(dimension)
   }
-  filter(filter, timeBin, isExtract) {
+  filter(filter: any, timeBin: any, isExtract: any) {
     this.forEachDataSource((dataSource: DataSource) => {
       dataSource.filter(filter, timeBin, isExtract)
     })
@@ -152,7 +152,12 @@ export class DcAdapter {
     })
     this.dataSources = {}
   }
-  init(dataSources, baseCrossfilter, querySpec, setFilterString: Function) {
+  init(
+    dataSources: any,
+    baseCrossfilter: any,
+    querySpec: any,
+    setFilterString: Function
+  ) {
     ;(Object.values(dataSources) as { table: any; index: any }[]).forEach(
       ({ table, index }) => {
         const xDimension = getXAxisDimension(querySpec.dimensions, index)
@@ -164,15 +169,18 @@ export class DcAdapter {
 
         this.setDataSource(index, table)
         this.setDimension(table, dimension)
-        this.getEvents(table).on("redrawGroup.component", (filterString) => {
-          if (this.dataSources[table]) {
-            this.dataSources[table].multiSourceIndexes.forEach(
-              (multiSourceIndex: string) => {
-                setFilterString(multiSourceIndex, filterString)
-              }
-            )
+        this.getEvents(table).on(
+          "redrawGroup.component",
+          (filterString: any) => {
+            if (this.dataSources[table]) {
+              this.dataSources[table].multiSourceIndexes.forEach(
+                (multiSourceIndex: string) => {
+                  setFilterString(multiSourceIndex, filterString)
+                }
+              )
+            }
           }
-        })
+        )
       }
     )
     return this

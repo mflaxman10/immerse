@@ -185,11 +185,11 @@ const TimeComparisonComponent: FC<Props> = ({
   )
 }
 
-const mapStateToProps = ({ charts }) => {
+const mapStateToProps = ({ charts }: any) => {
   return { charts }
 }
 
-const mapDispatchToProps = (dispatch, { chartId, layerId }: OwnProps) => ({
+const mapDispatchToProps = (dispatch: any, { chartId, layerId }: OwnProps) => ({
   actions: {
     setChartTimeLag(timeLagSettings: TimeLagSettings) {
       dispatch(setChartTimeLag(chartId, timeLagSettings))
@@ -209,14 +209,14 @@ const mapDispatchToProps = (dispatch, { chartId, layerId }: OwnProps) => ({
   }
 })
 
-const mergeProps = (stateProps, dispatchProps, ownProps) => {
+const mergeProps = (stateProps: any, dispatchProps: any, ownProps: any) => {
   const { binSettings, timeLagSettings, dataSelections } = stateProps.charts[
     ownProps.chartId
   ]
   const {
     measures: { size: sizeMeasures = [] },
     dimensions
-  } = dataSelections.find((ds) => ds.layerId === ownProps.layerId)
+  } = dataSelections.find((ds: any) => ds.layerId === ownProps.layerId)
 
   return {
     ...dispatchProps,

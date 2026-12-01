@@ -44,7 +44,7 @@ export const ResponsiveVirtualizedList: FC<Props> = ({
 }) => {
   const useVirtualized = options.length > maxVisibleRows
 
-  const listItem = (key, style, index) => (
+  const listItem = (key: any, style: any, index: any) => (
     <SimpleListItem
       key={key}
       onClick={() => onSelect(options[index])}

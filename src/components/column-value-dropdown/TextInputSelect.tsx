@@ -129,7 +129,7 @@ const TextInputSelect = ({
     }
   }
 
-  const handleKeyDown = (e) => {
+  const handleKeyDown = (e: any) => {
     if (e.key === "Enter") {
       handleEnter()
     } else if (e.key === "ArrowDown") {

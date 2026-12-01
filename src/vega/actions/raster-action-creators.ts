@@ -9,12 +9,12 @@ import { VegaMapSize, VegaMapBounds } from "vega/charts/raster/types"
 
 import { createQueuedConnector } from "services/ConnectorWithQueue"
 
-export const requestRasterData = (id) => ({
+export const requestRasterData = (id: any) => ({
   type: mapConstants.REQUEST_RASTER_DATA,
   id
 })
 
-export const receiveRasterData = (id, data) => ({
+export const receiveRasterData = (id: any, data: any) => ({
   type: mapConstants.RECEIVE_RASTER_DATA,
   id,
   data
@@ -25,7 +25,7 @@ export const fetchRasterData = (
   querySpec: VegaPointmapQuerySpec,
   size: VegaMapSize,
   bounds: VegaMapBounds
-) => async (dispatch, _getState, services) => {
+) => async (dispatch: any, _getState: any, services: any) => {
   const queuedConnector = createQueuedConnector({
     connector: services.get("DbCon"),
     dashboardId: _getState().dashboard.id,

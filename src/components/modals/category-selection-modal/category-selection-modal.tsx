@@ -27,7 +27,7 @@ import {
   available_feature_flags
 } from "components/control-panel/featureflags"
 
-const { CATEGORY_MODAL_LIMIT } = available_feature_flags
+const { CATEGORY_MODAL_LIMIT } = available_feature_flags as any
 
 interface ColumnData {
   col: string
@@ -100,13 +100,13 @@ export class CategorySelectionModal extends PureComponent<Props, State> {
   componentWillUnmount = () => {
     document.removeEventListener("keypress", this.listenForEnter)
   }
-  listenForEnter = (event) => {
+  listenForEnter = (event: any) => {
     if (event.key === "Enter") {
       event.preventDefault()
       this.done()
     }
   }
-  toggleCategory = (categoryId, isSelected) => {
+  toggleCategory = (categoryId: any, isSelected: any) => {
     if (isSelected) {
       this.setState({
         selectedCategoryValues: [
@@ -234,7 +234,7 @@ export class CategorySelectionModal extends PureComponent<Props, State> {
   }
 }
 
-const mapStateToProps = (state): StateProps => {
+const mapStateToProps = (state: any): StateProps => {
   const { ui, columnValues } = state
   const {
     dataSource,

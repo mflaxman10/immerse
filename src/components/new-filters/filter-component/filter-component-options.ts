@@ -51,7 +51,7 @@ import { getFullColumnName } from "components/join-manager/utils"
 export const noneSelected = {
   name: "NONE",
   label: "Select Operator",
-  args: [],
+  args: [] as any,
   disabled: true
 }
 
@@ -103,14 +103,14 @@ export const notBetween = negateOption(between, "NOTBETWEEN", "Not between")
 export const isNull = {
   name: "ISNULL",
   label: "Is null",
-  args: [],
+  args: [] as any,
   filterType: FILTER_TYPE_ISNULL
 }
 
 export const notNull = {
   name: "ISNOTNULL",
   label: "Not null",
-  args: [],
+  args: [] as any,
   filterType: FILTER_TYPE_ISNOTNULL
 }
 
@@ -164,7 +164,7 @@ export const endsWith = {
 export const multiSelect = {
   name: "MULTI",
   label: "Custom selection",
-  args: [],
+  args: [] as any,
   filterType: FILTER_TYPE_OR,
   childfilterType: FILTER_TYPE_SIMPLE,
   operator: "="
@@ -217,7 +217,7 @@ const after = {
 }
 
 // returns an option for last [x] [minutes/months/years], not truncated
-const lastXToNowOption = (x, datePart, label) => ({
+const lastXToNowOption = (x: any, datePart: any, label: any) => ({
   name: `LAST${x}${datePart}TONOW`,
   label,
   isChildOption: true,
@@ -229,10 +229,10 @@ const lastXToNowOption = (x, datePart, label) => ({
     value: "NOW"
   },
   end: "NOW",
-  args: []
+  args: [] as any
 })
 
-const truncatedLastXToNowOption = (x, datePart, label) => ({
+const truncatedLastXToNowOption = (x: any, datePart: any, label: any) => ({
   name: `TRUNCLAST${x}${datePart}TONOW`,
   label,
   isChildOption: true,
@@ -244,11 +244,11 @@ const truncatedLastXToNowOption = (x, datePart, label) => ({
     value: "NOW"
   },
   end: "NOW",
-  args: []
+  args: [] as any
 })
 
 // returns an option for this month/year/etc.
-const thisOption = (datePart, label) => ({
+const thisOption = (datePart: any, label: any) => ({
   name: `THIS${datePart}`,
   label,
   isChildOption: true,
@@ -259,11 +259,11 @@ const thisOption = (datePart, label) => ({
     value: "NOW"
   },
   end: "NOW",
-  args: []
+  args: [] as any
 })
 
 // returns an option for "last year", etc. (i.e. truncated before now)
-const lastXOption = (datePart, label, adjustment = 1) => ({
+const lastXOption = (datePart: any, label: any, adjustment = 1) => ({
   name: `LAST${adjustment}${datePart}`,
   label,
   isChildOption: true,
@@ -283,7 +283,7 @@ const lastXOption = (datePart, label, adjustment = 1) => ({
     datePart,
     value: "NOW"
   },
-  args: []
+  args: [] as any
 })
 
 // start value is not truncated
@@ -406,7 +406,7 @@ export const options = {
   [TYPE_CATEGORIES.ARRAY]: arrayOptions
 }
 
-function negateOption(option, newName, newLabel) {
+function negateOption(option: any, newName: any, newLabel: any) {
   return {
     ...option,
     filterType: FILTER_TYPE_NOT,
@@ -425,15 +425,15 @@ export const notOptionsByChildOptionName = {
   [arrayContains.name]: arrayNotContains
 }
 
-export const typeCategory = (filter) => {
+export const typeCategory = (filter: any) => {
   const { dataType } = getChildlessFilter(filter)
   if (isNumericType(dataType)) {
     return TYPE_CATEGORIES.NUMERIC
   } else if (isTimeType(dataType)) {
     return TYPE_CATEGORIES.TIME
-  } else if (TEXT_TYPES[dataType]) {
+  } else if ((TEXT_TYPES as any)[dataType]) {
     return TYPE_CATEGORIES.TEXT
-  } else if (BOOL_TYPES[dataType]) {
+  } else if ((BOOL_TYPES as any)[dataType]) {
     return TYPE_CATEGORIES.BOOL
   }
 
@@ -441,7 +441,7 @@ export const typeCategory = (filter) => {
 }
 
 // Returns the option selected by default for a newly-created filter
-export const defaultOption = (filter) => {
+export const defaultOption = (filter: any) => {
   const { dataTypeIsArray } = getChildlessFilter(filter)
   if (dataTypeIsArray) {
     return arrayContains.name
@@ -464,7 +464,10 @@ export const defaultOption = (filter) => {
 
 // This isn't stored on the filter itself, so we need to look it up.
 // We get dataSources for dashboard filters but only columns for prefilters.
-export const filterIsDictEncoded = (filter, { columns, dataSources }) => {
+export const filterIsDictEncoded = (
+  filter: any,
+  { columns, dataSources }: any
+) => {
   const { dataSource, dataExpression } = getChildlessFilter(filter)
 
   if (
@@ -473,7 +476,7 @@ export const filterIsDictEncoded = (filter, { columns, dataSources }) => {
   ) {
     const columnMetadata = columns || dataSources[dataSource]?.columnMetadata
     const matchingColumn = columnMetadata?.find(
-      (column) => getFullColumnName(column) === dataExpression
+      (column: any) => getFullColumnName(column) === dataExpression
     )
     return matchingColumn?.is_dict
   }
@@ -555,8 +558,8 @@ export const aggregateOptions = [
  * @param showNoneOption Return a "None selected" option in addition to real options
  */
 export const optionsForDataType = (
-  filter,
-  metadata,
+  filter: any,
+  metadata: any,
   showNoneOption = false
 ) => {
   const { dataTypeIsArray, dataExpression } = getChildlessFilter(filter)
@@ -586,12 +589,12 @@ export const optionsForDataType = (
   return opts
 }
 
-export const getInfoForOption = (optionName, filter) =>
+export const getInfoForOption = (optionName: any, filter: any) =>
   optionsForDataType(filter, undefined, true).find(
     (op) => op.name === optionName
   )
 
-export const relativeOptionNameFromFilter = ({ start, end }) => {
+export const relativeOptionNameFromFilter = ({ start, end }: any) => {
   // e.g. "last 10 minutes"
   if (start.func === "ADD" && end === "NOW") {
     return `LAST${Math.abs(start.adjustment)}${start.datePart}TONOW`
@@ -612,7 +615,7 @@ export const relativeOptionNameFromFilter = ({ start, end }) => {
 }
 
 // Converts a Filter object to a dropdown option name. Returns null for filters that we have no user-editable interface for.
-export const optionNameFromFilter = (filter) => {
+export const optionNameFromFilter = (filter: any) => {
   if (!shouldRenderEditableInterface(filter)) {
     return null
   }
@@ -660,13 +663,16 @@ export const optionNameFromFilter = (filter) => {
   }
 }
 
-export const optionNameFromCohortFilter = (filterMetaData) =>
+export const optionNameFromCohortFilter = (filterMetaData: any) =>
   filterMetaData.cohortDimension.negated
     ? cohortExclude.name
     : cohortInclude.name
 
 // Returns dropdown option name for relative filters
-export const updatedRelativeFilterFromOption = (optionName, filter) => {
+export const updatedRelativeFilterFromOption = (
+  optionName: any,
+  filter: any
+) => {
   const { dataSource, dataExpression, dataType, table } = getChildlessFilter(
     filter
   )
@@ -682,7 +688,7 @@ export const updatedRelativeFilterFromOption = (optionName, filter) => {
   )
 }
 
-export const aggregateOptionInfoFromFilter = (filter) => {
+export const aggregateOptionInfoFromFilter = (filter: any) => {
   const { dataExpression } = getChildlessFilter(filter)
   const option = aggregateOptions.find(
     (opt) => opt.aggregateFunction === dataExpression.function
@@ -690,7 +696,10 @@ export const aggregateOptionInfoFromFilter = (filter) => {
   return option
 }
 
-export const buildAggregateDataExpression = (aggregateName, dataExpression) => {
+export const buildAggregateDataExpression = (
+  aggregateName: any,
+  dataExpression: any
+) => {
   const { aggregateFunction } = aggregateOptions.find(
     (option) => option.name === aggregateName
   )
@@ -708,9 +717,9 @@ type UpdatedFilterValues = {
   aggregate?: string
 }
 
-export const updatedFilterFromOption = (
-  optionName,
-  filter,
+export const updatedFilterFromOption: any = (
+  optionName: any,
+  filter: any,
   updatedValues: UpdatedFilterValues = {},
   columnMetaData?: any[]
 ) => {
@@ -802,19 +811,23 @@ export const updatedFilterFromOption = (
 }
 
 // Returns a "custom selection" filter
-export const multiSelectFilterFromValues = (filter, values = []) => {
+export const multiSelectFilterFromValues = (filter: any, values: any = []) => {
   const { table, dataSource, dataExpression, dataType } = getChildlessFilter(
     filter
   )
 
-  const filters = values.map((value) =>
+  const filters = values.map((value: any) =>
     simpleFilter(table, dataSource, dataExpression, dataType, "=", value)
   )
 
   return orFilter(filters)
 }
 
-export const shouldShowAutosuggest = (filter, optionName, metadata) => {
+export const shouldShowAutosuggest = (
+  filter: any,
+  optionName: any,
+  metadata: any
+) => {
   const { dataTypeIsArray } = getChildlessFilter(filter)
   if (dataTypeIsArray) {
     return false
@@ -835,7 +848,7 @@ export const shouldShowAutosuggest = (filter, optionName, metadata) => {
  * only have one dataSource/dataExpression. Those properties only exist on childless filters,
  * so just unwrap nested filters until we get to that data.
  */
-export function getChildlessFilter(filter, dataSource?: string) {
+export function getChildlessFilter(filter: any, dataSource?: string) {
   // Given our current options, we can assume that the first filter is representative of the entire array.
   const representativeFilter = Array.isArray(filter) ? filter[0] : filter
   if (filterHasChild(representativeFilter)) {
@@ -880,7 +893,9 @@ function shouldRenderEditableInterface(filter: Filter) {
       return (
         filter.filters &&
         filter.filters.every(
-          (f) => f.filterType === FILTER_TYPE_SIMPLE && TEXT_TYPES[f.dataType]
+          (f) =>
+            f.filterType === FILTER_TYPE_SIMPLE &&
+            (TEXT_TYPES as any)[f.dataType]
         )
       )
     default:
@@ -896,7 +911,7 @@ export function getOrFilterValues(filter: Filter) {
     : []
 }
 
-export const isCountStarAggregateFilter = (filter) => {
+export const isCountStarAggregateFilter = (filter: any) => {
   const { dataExpression } = getChildlessFilter(filter)
   return (
     dataExpression &&
@@ -905,7 +920,7 @@ export const isCountStarAggregateFilter = (filter) => {
   )
 }
 
-function isRangeFilter(filterMetaData) {
+function isRangeFilter(filterMetaData: any) {
   // heavyai charts set an isRangeFilter boolean; vega combo names it differently.
   // this should be refactored and abstracted. Save it for if/when filters are re-tooled again.
   return (
@@ -914,7 +929,11 @@ function isRangeFilter(filterMetaData) {
   )
 }
 
-export function buildDisplayName(filterMetaData, isPlainSql, dataSource) {
+export function buildDisplayName(
+  filterMetaData: any,
+  isPlainSql: any,
+  dataSource: any
+) {
   // cohorts are a special case. If we have one, then we should use the
   // cohort's dimension. Otherwise, we want the dataExpression.
   // oh! And also note that the dataExpression will be handed in as the chart
@@ -957,10 +976,13 @@ export function buildDisplayName(filterMetaData, isPlainSql, dataSource) {
   Nope, we can't trust the dataType on the filter itself, we need to look up the actual column metadata.
   The filter dataType can vary based on which aggregate function is selected--I'm looking at you, timestamps.
 */
-export function allowedAggregateOptions(filterMetaData, columnMetaData) {
+export function allowedAggregateOptions(
+  filterMetaData: any,
+  columnMetaData: any
+) {
   const { dataExpression } = getChildlessFilter(filterMetaData.filter)
   const selectedColumn = columnMetaData.find(
-    (metadata) => getFullColumnName(metadata) === dataExpression.value
+    (metadata: any) => getFullColumnName(metadata) === dataExpression.value
   )
   const { type, is_dict } = selectedColumn ?? {}
 
@@ -980,7 +1002,7 @@ export function allowedAggregateOptions(filterMetaData, columnMetaData) {
 
 // Creates an empty filter with default aggregate function and operator dropdown values,
 // ensuring the default filter we create makes sense for the data type of the selected column
-export function defaultAggregateFilter(columnName, columnMetadata) {
+export function defaultAggregateFilter(columnName: any, columnMetadata: any) {
   // All data types work with the Count option, so use that as the fallback
   let { aggregateFunction, dataType } = count
 

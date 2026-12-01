@@ -78,7 +78,7 @@ export const sharedSettings = produce(
       }
       case DELETE_PALETTE_MAPPING: {
         const { pmId } = action
-        const idx = state.mappings.findIndex((m) => m.id === pmId)
+        const idx = state.mappings.findIndex((m: any) => m.id === pmId)
         if (idx !== -1) {
           state.mappings.splice(idx, 1)
         }

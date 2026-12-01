@@ -20,9 +20,9 @@ const LINE_HEIGHT = 12
 const COL_SAMPLESIZE = 50
 const ROW_SAMPLESIZE = 100
 
-const parseRows = (data) =>
-  data.results.map((row) =>
-    data.fields.map((header) => {
+const parseRows = (data: any) =>
+  data.results.map((row: any) =>
+    data.fields.map((header: any) => {
       const value = row[header.name]
       if (value instanceof Date) {
         return value.toISOString()
@@ -32,10 +32,10 @@ const parseRows = (data) =>
     })
   )
 
-const getHeader = (data, showColumnTypes: boolean) =>
-  data.fields.map((d) => (showColumnTypes ? [d.name, d.type] : d.name))
+const getHeader = (data: any, showColumnTypes: boolean) =>
+  data.fields.map((d: any) => (showColumnTypes ? [d.name, d.type] : d.name))
 
-export const dataToArray = (props) => ({
+export const dataToArray = (props: any) => ({
   rows: [
     getHeader(props.data, props.showColumnTypes),
     ...parseRows(props.data)
@@ -43,12 +43,17 @@ export const dataToArray = (props) => ({
   ...props
 })
 
-const getTrueTableHeight = (elms) => {
+const getTrueTableHeight = (elms: any) => {
   const lastElm = elms[elms.length - 1]
   return lastElm.clientHeight + lastElm.offsetTop + TABLE_PADDING
 }
 
-const adjustColWidth = (index, lastIndex, style, tableWidth) => {
+const adjustColWidth = (
+  index: any,
+  lastIndex: any,
+  style: any,
+  tableWidth: any
+) => {
   if (index === lastIndex && style.left + style.width < tableWidth) {
     return Object.assign({}, style, {
       width: style.width + tableWidth - style.left
@@ -90,7 +95,7 @@ const SqlEditorDataTable = ({
     return rows[0].length === 1 && rows.length === 2
   }
 
-  const cellRenderer = ({ columnIndex, key, rowIndex, style, parent }) => {
+  const cellRenderer = ({ columnIndex, key, rowIndex, style, parent }: any) => {
     const isHeader = rowIndex === 0
     const className = cx("table-cell", {
       "table-data": Boolean(rowIndex),
@@ -146,29 +151,30 @@ const SqlEditorDataTable = ({
     setViewerHeight(trueTableHeight)
   }
 
-  const getColumnWidth = ({ index }) => {
+  const getColumnWidth = ({ index }: any) => {
     const valueMaxWidth =
-      rows.slice(0, COL_SAMPLESIZE).reduce((acc, d) => {
+      rows.slice(0, COL_SAMPLESIZE).reduce((acc: any, d: any) => {
         const col = d[index]
         if (Array.isArray(col)) {
-          return Math.max(...d[index].map((x) => x.length))
+          return Math.max(...d[index].map((x: any) => x.length))
         }
         return acc > d[index].length ? acc : d[index].length
       }, 0) * charWidth
     return Math.min(Math.max(valueMaxWidth, minColWidth), maxColWidth)
   }
 
-  const getRowHeight = ({ index }) => {
+  const getRowHeight = ({ index }: any) => {
     const valueMaxWidth =
       rows[index]
         .slice(0, ROW_SAMPLESIZE)
-        .map((column) =>
+        .map((column: any) =>
           Array.isArray(column)
             ? column.map(trimTextWithEllipsis)
             : trimTextWithEllipsis(column)
         )
         .flat()
-        .reduce((acc, d) => (acc > d.length ? acc : d.length), 0) * charWidth
+        .reduce((acc: any, d: any) => (acc > d.length ? acc : d.length), 0) *
+      charWidth
 
     const approxNumberOfLines = Math.ceil(valueMaxWidth / maxColWidth)
     const rowHeight = Math.max(minRowHeight, approxNumberOfLines * lineHeight)
@@ -205,7 +211,7 @@ const SqlEditorDataTable = ({
   )
 }
 
-const withDataToArray = (Component) => (props) => (
+const withDataToArray = (Component: any) => (props: any) => (
   <Component {...dataToArray(props)} />
 )
 

@@ -3,7 +3,6 @@
 
 import React, { FC, useState, useMemo } from "react"
 import { useSelector } from "react-redux"
-import { TUserDefinedTableFunction } from "@heavyai/connector/dist/browser-connector"
 import { TextField } from "widgets/text-field/TextField"
 import { List, SimpleListItem } from "@rmwc/list"
 import groupBy from "lodash/groupBy"
@@ -25,10 +24,7 @@ const TableFunctionBrowser: FC<TableFunctionBrowserProps> = ({
   const tableFunctions = useSelector(
     (state: any) => state.backendFunctions?.tableFunctions || []
   )
-  const tableFunctionsMap: Record<
-    string,
-    TUserDefinedTableFunction[]
-  > = useMemo(() => {
+  const tableFunctionsMap: Record<string, any[]> = useMemo(() => {
     if (loading) {
       return {}
     }

@@ -291,7 +291,7 @@ export const topnSetColor = (
       dataSelection.paletteMappingId
     if (paletteMappingId) {
       const paletteMapping = state.sharedSettings.mappings.find(
-        (m) => m.id === paletteMappingId
+        (m: any) => m.id === paletteMappingId
       )
       await dispatch({
         type: topnConstants.TOPN_SET_FROM_PALETTE_MAPPING,

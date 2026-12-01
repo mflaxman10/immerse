@@ -29,7 +29,7 @@ const SettingsNavItem = ({
   const settingsPath = useSettingsPath({ settingsSection })
   const dispatch = useDispatch()
 
-  const handleClick = (e) => {
+  const handleClick = (e: any) => {
     if (hasUnsavedChanges) {
       e.preventDefault()
       setShowWarningDialog(true)

@@ -15,7 +15,7 @@ import { getGroupedDomain } from "./get-grouped-domain"
 
 export const COLOR_MEASURE_INDEX = 3
 
-export function* getSelectorMetaData(action) {
+export function* getSelectorMetaData(action: any): any {
   let { dimensions } = yield select(rasterUtils.selectChart(action.chartId))
   dimensions = dimensions.filter(isSelectorUsable)
   let result = null

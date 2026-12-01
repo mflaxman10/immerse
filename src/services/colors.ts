@@ -17,7 +17,7 @@ import {
 } from "components/ui-config-panel/types"
 import { DEFAULT_OTHER_DOMAIN } from "constants/colors"
 
-const { COLOR_BLIND } = available_feature_flags
+const { COLOR_BLIND } = available_feature_flags as any
 
 const COLOR_SERVICE_PREFIX = APP_CONFIG.COLOR_SERVICE_PREFIX || "immerse"
 
@@ -28,7 +28,7 @@ const COLOR_SERVICE_PREFIX = APP_CONFIG.COLOR_SERVICE_PREFIX || "immerse"
  * reference `src/reducers/user-configurable-ui-reducer.ts`
  */
 
-function colorsToVega(colors) {
+function colorsToVega(colors: any) {
   const keys = Object.keys(colors)
   const blueIdx = keys.indexOf("blue")
   if (blueIdx >= 0) {
@@ -214,7 +214,7 @@ export const HEAVYAI_ORDINAL_COLORS = {
 Object.keys(HEAVYAI_ORDINAL_COLORS).forEach((key) => {
   vega.scheme(
     `${COLOR_SERVICE_PREFIX}-${key}-colors`,
-    HEAVYAI_ORDINAL_COLORS[key]
+    (HEAVYAI_ORDINAL_COLORS as any)[key]
   )
 })
 
@@ -521,7 +521,7 @@ export const HEAVYAI_QUANTITATIVE_COLORS = {
 Object.keys(HEAVYAI_QUANTITATIVE_COLORS).forEach((key) => {
   vega.scheme(
     `${COLOR_SERVICE_PREFIX}-${key}-colors`,
-    HEAVYAI_QUANTITATIVE_COLORS[key]
+    (HEAVYAI_QUANTITATIVE_COLORS as any)[key]
   )
 })
 
@@ -578,8 +578,8 @@ export const HEAVYAI_MEASURE_DEFAULT_COLORS = () => {
 
 const chartDefaultColors = {}
 
-export function addChartDefaultColors(chartType, defaultColors) {
-  chartDefaultColors[chartType] = defaultColors
+export function addChartDefaultColors(chartType: any, defaultColors: any) {
+  ;(chartDefaultColors as any)[chartType] = defaultColors
 }
 
 export const HEAVYAI_CHARTS_DEFAULT_COLORS = () => {
@@ -598,8 +598,8 @@ export const HEAVYAI_CHARTS_DEFAULT_COLORS = () => {
       type: "custom",
       isCustom: true,
       customKey: "key0",
-      customDomain: [],
-      customRange: [],
+      customDomain: [] as any,
+      customRange: [] as any,
       customPalette: customColors,
       defaultOtherDomain: DEFAULT_OTHER_DOMAIN,
       defaultOtherRange: HEAVYAI_TOPN_COLORS.allOthers
@@ -624,8 +624,8 @@ const colorMap = {
   [CS_TERRAIN_COLORS]: HEAVY_SOLID_TERRAIN_COLORS
 }
 
-const deepMapArrays = (fn, object) =>
-  map((value) => {
+const deepMapArrays: any = (fn: any, object: any) =>
+  map((value: any) => {
     if (Array.isArray(value)) {
       return fn(value)
     } else if (typeof value === "object") {
@@ -659,20 +659,26 @@ export function getColors(key: OmniColorScheme | string): Record<string, any> {
   switch (getFeatureFlag(COLOR_BLIND)) {
     case "protanopia":
       return deepMapArrays(
-        (colors) =>
-          colors.map((color) => simulateColorBlindness(color, "protanopia")),
+        (colors: any) =>
+          colors.map((color: any) =>
+            simulateColorBlindness(color, "protanopia")
+          ),
         colorObj
       )
     case "deuteranopia":
       return deepMapArrays(
-        (colors) =>
-          colors.map((color) => simulateColorBlindness(color, "deuteranopia")),
+        (colors: any) =>
+          colors.map((color: any) =>
+            simulateColorBlindness(color, "deuteranopia")
+          ),
         colorObj
       )
     case "tritanopia":
       return deepMapArrays(
-        (colors) =>
-          colors.map((color) => simulateColorBlindness(color, "tritanopia")),
+        (colors: any) =>
+          colors.map((color: any) =>
+            simulateColorBlindness(color, "tritanopia")
+          ),
         colorObj
       )
     default:
@@ -724,14 +730,20 @@ export function applyColors(colors: OmniColorSchemes) {
   if (ordinal) {
     setColors(ORDINAL_COLORS, ordinal)
     Object.keys(ordinal).forEach((key) => {
-      vega.scheme(`${COLOR_SERVICE_PREFIX}-${key}-colors`, ordinal[key])
+      vega.scheme(
+        `${COLOR_SERVICE_PREFIX}-${key}-colors`,
+        (ordinal as any)[key]
+      )
     })
   }
 
   if (quantitative) {
     setColors(QUANTITATIVE_COLORS, quantitative)
     Object.keys(quantitative).forEach((key) => {
-      vega.scheme(`${COLOR_SERVICE_PREFIX}-${key}-colors`, quantitative[key])
+      vega.scheme(
+        `${COLOR_SERVICE_PREFIX}-${key}-colors`,
+        (quantitative as any)[key]
+      )
     })
   }
 }

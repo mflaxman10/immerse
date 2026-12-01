@@ -60,8 +60,12 @@ export const PARAMETER_TYPE_PROPERTIES = {
   }
 }
 
-if (getFeatureFlag(available_feature_flags.TABLE_PARAMS_IN_PARAMS_MANAGER)) {
-  PARAMETER_TYPE_PROPERTIES[ParameterTypes.TABLE] = {
+if (
+  getFeatureFlag(
+    (available_feature_flags as any).TABLE_PARAMS_IN_PARAMS_MANAGER
+  )
+) {
+  ;(PARAMETER_TYPE_PROPERTIES as any)[ParameterTypes.TABLE] = {
     label: "Custom Table Source",
     icon: <CodeIcon />
   }

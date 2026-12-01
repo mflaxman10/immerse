@@ -18,7 +18,7 @@ import {
   available_feature_flags
 } from "components/control-panel/featureflags"
 
-const { VEGA_LOG_LEVEL } = available_feature_flags
+const { VEGA_LOG_LEVEL } = available_feature_flags as any
 
 export type DataListenersMap = Record<
   string,

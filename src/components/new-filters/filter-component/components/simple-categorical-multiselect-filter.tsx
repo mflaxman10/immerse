@@ -42,7 +42,7 @@ const CategoricalMultiSelect: FC<CategoricalMultiSelectProps> = ({
   submitMultiSelectFilter,
   excludeFilter
 }) => {
-  const { CATEGORY_MODAL_LIMIT } = available_feature_flags
+  const { CATEGORY_MODAL_LIMIT } = available_feature_flags as any
   const categoriesLimit = getFeatureFlag(CATEGORY_MODAL_LIMIT)
 
   const [categories, setCategories] = useState([])
@@ -82,7 +82,7 @@ const CategoricalMultiSelect: FC<CategoricalMultiSelectProps> = ({
     submitMultiSelectFilter(selectedCategories)
   }, [selectedCategories, submitMultiSelectFilter])
 
-  const onSelectCategory = (e) => {
+  const onSelectCategory = (e: any) => {
     if (e.currentTarget.checked) {
       setSelectedCategories([...selectedCategories, e.currentTarget.value])
     } else {
@@ -106,7 +106,7 @@ const CategoricalMultiSelect: FC<CategoricalMultiSelectProps> = ({
     .concat(categories)
     .filter((v) => v !== null)
 
-  const CategoryListRow = ({ index, key, style }) => (
+  const CategoryListRow = ({ index, key, style }: any) => (
     <div
       className="simple-filter--multiselect__category"
       key={key}
@@ -177,7 +177,10 @@ const CategoricalMultiSelect: FC<CategoricalMultiSelectProps> = ({
   )
 }
 
-const mapStateToProps = ({ columnValues }, { dataSourceName, columnName }) => {
+const mapStateToProps = (
+  { columnValues }: any,
+  { dataSourceName, columnName }: any
+) => {
   const columnData =
     (columnValues[dataSourceName] &&
       columnValues[dataSourceName][columnName]) ||

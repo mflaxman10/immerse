@@ -6,7 +6,6 @@ import { SimpleDialog } from "widgets/dialog/Dialog"
 import SegmentedControl from "components/segmented-control/segmented-control"
 import moment from "moment"
 import {
-  TTableRefreshInfo,
   TTableRefreshIntervalType,
   TTableRefreshTimingType,
   TTableRefreshUpdateType
@@ -19,14 +18,14 @@ import "./styles.scss"
 export type TableRefreshScheduleModalProps = {
   open: boolean
   onClose: () => void
-  onSave: (newRefreshInfo: TTableRefreshInfo) => void
-  refreshInfo?: TTableRefreshInfo
+  onSave: (newRefreshInfo: any) => void
+  refreshInfo?: any
 }
 
 const refreshInfoToIntervalString = ({
   interval_type,
   interval_count
-}: TTableRefreshInfo): string => {
+}: any): string => {
   const type = interval_type === TTableRefreshIntervalType.DAY ? "D" : "H"
   return `${interval_count === -1 ? 1 : interval_count}${type}`
 }

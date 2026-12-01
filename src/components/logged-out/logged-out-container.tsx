@@ -8,7 +8,7 @@ const mapStateToProps = ({
   connection: {
     user: { SAMLurl }
   }
-}) => ({
+}: any) => ({
   SAMLurl: SAMLurl ? `${SAMLurl}?RelayState=/` : null
 })
 

@@ -130,13 +130,13 @@ function buildHostToIdx(basemaps: Basemap[]): Record<string, number[]> {
       if (value.sources) {
         Object.values(value.sources).forEach((source: any) => {
           if (source.tiles) {
-            source.tiles.forEach((tile) => addHost(tile, idx))
+            source.tiles.forEach((tile: any) => addHost(tile, idx))
           } else if (source.url) {
             addHost(source.url, idx)
           } else if (typeof source.data === "string") {
             addHost(source.data, idx)
           } else if (source.urls) {
-            source.urls.forEach((url) => addHost(url, idx))
+            source.urls.forEach((url: any) => addHost(url, idx))
           }
         })
       }
@@ -192,7 +192,7 @@ function combineCustomBasemaps(
   ]
 }
 
-export async function initializeAvailableBasemaps(user) {
+export async function initializeAvailableBasemaps(user: any) {
   if (user.offline) {
     availableBasemaps = OFFLINE_BASEMAP
     defaultBasemap = availableBasemaps[0]

@@ -15,7 +15,7 @@ const chartSwitchMigrator = (
   prevChart: ChartState,
   chartId: string,
   multiSourceMap: any
-) => async (dispatch) => {
+) => async (dispatch: any) => {
   for (const dim of prevChart.dimensions) {
     const isXAxis = String(dim.name).toLowerCase() !== "color"
     await dispatch(

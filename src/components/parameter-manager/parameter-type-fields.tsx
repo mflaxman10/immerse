@@ -42,7 +42,7 @@ const ValidationTooltip = ({
   property,
   propertyError,
   children
-}) => {
+}: any) => {
   return (
     <Tooltip
       showArrow
@@ -66,7 +66,7 @@ const ValidatedTextField = ({
   showErrors,
   disabled,
   ...textFieldProps
-}) => {
+}: any) => {
   const propertyError = getParameterPropertyError(parameter, property)
 
   return (
@@ -105,7 +105,7 @@ const ValidatedTextArea = ({
   showErrors,
   disabled,
   ...textFieldProps
-}) => {
+}: any) => {
   const propertyError = getParameterPropertyError(parameter, property)
 
   return (
@@ -171,7 +171,7 @@ const ValidatedSelect = ({
   // (And prevents the accompanying jarring selection animation when said fetch returns.)
   const selectOptions = options.length ? options : value ? [value] : []
 
-  const formatOptionLabel = (option) => {
+  const formatOptionLabel = (option: any) => {
     return (
       <Tooltip content={getOptionTooltip(option)}>
         <div>{getOptionLabel(option)}</div>
@@ -196,7 +196,7 @@ const ValidatedSelect = ({
               }
             : label
         }
-        onChange={(option) => {
+        onChange={(option: any) => {
           setParameterProperties({ [property]: getOptionValue(option) })
         }}
         formatOptionLabel={formatOptionLabel}
@@ -207,7 +207,7 @@ const ValidatedSelect = ({
   )
 }
 
-const TextParameterFields = (parameterProps) => (
+const TextParameterFields = (parameterProps: any) => (
   <ValidatedTextField
     {...parameterProps}
     property="defaultValue"
@@ -217,7 +217,7 @@ const TextParameterFields = (parameterProps) => (
 )
 
 // this also needs to be updated to insert the custom expression editor.
-const TableParameterFields = (parameterProps) => (
+const TableParameterFields = (parameterProps: any) => (
   <ValidatedTextArea
     {...parameterProps}
     property="defaultValue"
@@ -226,7 +226,7 @@ const TableParameterFields = (parameterProps) => (
   />
 )
 
-const NumberParameterFields = (parameterProps) => (
+const NumberParameterFields = (parameterProps: any) => (
   <>
     <ValidatedTextField
       {...parameterProps}
@@ -279,7 +279,7 @@ const SourceSelect = ({
   return (
     <ValidatedSelect
       {...parameterProps}
-      onChange={(option) =>
+      onChange={(option: any) =>
         parameterProps.setParameterProperties({
           source: option.value,
           column: "",
@@ -335,7 +335,7 @@ const ColumnParameterFields = ({
   )
 }
 
-const CoordinateParameterFields = (parameterProps) => {
+const CoordinateParameterFields = (parameterProps: any) => {
   const tabs = useSelector((state: any) => state.dashboard.tabs)
 
   return (
@@ -395,8 +395,8 @@ const CoordinateParameterFields = (parameterProps) => {
 // TODO: Move this into its own component and cleanup all the autosuggest
 // features in our app
 const mapStateToProps = (
-  { columnValues },
-  { parameter: { source, column } }
+  { columnValues }: any,
+  { parameter: { source, column } }: any
 ) => {
   const columnData = columnValues?.[source]?.[column] || {}
 
@@ -405,7 +405,7 @@ const mapStateToProps = (
   }
 }
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = (dispatch: any) => ({
   getAutosuggestResults: debounce((dataSource, column, searchTerm, limit?) => {
     dispatch(
       getDistinctColumnValues({
@@ -418,7 +418,7 @@ const mapDispatchToProps = (dispatch) => ({
       })
     )
   }, 200),
-  clearAutosuggestResults: (dataSource, column) => {
+  clearAutosuggestResults: (dataSource: any, column: any) => {
     dispatch(clearDistinctColumnValues(dataSource, column))
   }
 })
@@ -438,7 +438,7 @@ const ColumnValuesAutocomplete = connect(
     setParameterProperties
   } = parameterProps
 
-  const sortedResults = autosuggestResults.map((result) => ({
+  const sortedResults = autosuggestResults.map((result: any) => ({
     label: `${result.col}`,
     value: result.col
   }))
@@ -504,7 +504,7 @@ const ColumnValueParameterFields = ({
       <SourceSelect allDataSources={allDataSources} {...parameterProps} />
       <ValidatedSelect
         {...parameterProps}
-        onChange={(option) =>
+        onChange={(option: any) =>
           setParameterProperties({
             column: option.value,
             defaultValue: ""
@@ -524,8 +524,8 @@ const ColumnValueParameterFields = ({
 }
 
 const getColumnDropdownOptions = (
-  savedColumnMetadata,
-  tablePreviewMetadata,
+  savedColumnMetadata: any,
+  tablePreviewMetadata: any,
   source: string
 ) => {
   const savedMetadata = savedColumnMetadata[source]?.columnMetadata
@@ -586,7 +586,7 @@ export const getParameterTypeFields = ({
     )
   }
 
-  return PARAMETER_TYPE_FIELDS[
+  return (PARAMETER_TYPE_FIELDS as any)[
     parameterProps.parameter.type || ParameterTypes.TEXT
   ]
 }

@@ -131,9 +131,9 @@ export default {
         const chart = (state[chartId] || {}) as Chart
 
         if (chart.annotations) {
-          const { [id]: _, ...annotations } = chart.annotations
+          const { [id]: _, ...annotations }: any = chart.annotations
 
-          newState[chartId] = {
+          ;(newState as any)[chartId] = {
             ...chart,
             annotations
           }

@@ -16,13 +16,13 @@ import makeDropAndDraggable from "components/selector-pill/make-drop-and-draggab
 import {getDefaultFormat} from "../../utils/formatter-helper";
 import { isGeo, DataTypes } from "constants/data-types"
 
-const excludes = (excludedList) => (listItem) => excludedList.every((el) => el.value !== listItem.value)
+const excludes = (excludedList: any) => (listItem: any) => excludedList.every((el: any) => el.value !== listItem.value)
 
-const mapStateToProps = (state, { chartId, type }: OwnProps) => {
+const mapStateToProps = (state: any, { chartId, type }: OwnProps) => {
   const chart = state.charts[chartId]
   const source = state.dashboard.dataSources[chart.dataSource]
   const allColumns = source ? source.columnMetadata : []
-  const allColumnsWithoutGeoColumns = allColumns.filter((column) => column.label !== "geom" && !isGeo(column.type))
+  const allColumnsWithoutGeoColumns = allColumns.filter((column: any) => column.label !== "geom" && !isGeo(column.type))
   const selectedColumns = chart.hoverSelectedColumns || []
   const options = allColumnsWithoutGeoColumns.filter(excludes(selectedColumns))
   return {
@@ -56,7 +56,7 @@ const mapDispatchToProps = (dispatch: Dispatch, { chartId }: OwnProps) => ({
           ) as unknown as AnyAction
       )
     },
-    swapPopupColumns: (source, target) => {
+    swapPopupColumns: (source: any, target: any) => {
       if (source !== target) {
         dispatch(
           RasterChartActions.swapPopupColumns(

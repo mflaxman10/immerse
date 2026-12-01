@@ -14,13 +14,13 @@ export const mapStateToProps = ({
     isDemo
   },
   tables
-}) => ({
+}: any) => ({
   canCreateTable: createTable,
   tables,
   isDemo
 })
 
-export const mapDispatchToProps = (dispatch) => ({
+export const mapDispatchToProps = (dispatch: any) => ({
   updateSearchVal: (searchVal: string) => {
     dispatch(setTablePickerSearchVal(searchVal))
   },

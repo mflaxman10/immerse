@@ -24,7 +24,7 @@ import { setBaseDimensionSortOptions } from "./data-selection-action-creators"
 export const setChartBin = (
   chartId: string,
   binSettings: BaseDimensionScaleSettings
-) => async (dispatch, getState) => {
+) => async (dispatch: any, getState: any) => {
   const chart = getState().charts[chartId] as VegaComboChart
 
   // If we're changing to a different type of binSettings, reset the sort column
@@ -46,8 +46,8 @@ export const setChartBin = (
 }
 
 export const clearChartBin = (chartId: string) => async (
-  dispatch,
-  getState
+  dispatch: any,
+  getState: any
 ) => {
   const chart = getState().charts[chartId] as VegaComboChart
 
@@ -71,7 +71,7 @@ export const clearChartBin = (chartId: string) => async (
 export const setTimeBinningWithUnit = (
   chartId: string,
   timeUnit: BinnedTimeUnit
-) => async (dispatch, getState) => {
+) => async (dispatch: any, getState: any) => {
   const { charts } = getState()
   const chart = charts[chartId] as VegaComboChart
 
@@ -85,7 +85,7 @@ export const setTimeBinningWithUnit = (
 export const setExtractBinningWithUnit = (
   chartId: string,
   timeUnit: ExtractTimeUnit
-) => async (dispatch, getState) => {
+) => async (dispatch: any, getState: any) => {
   const { charts } = getState()
   const chart = charts[chartId] as VegaComboChart
 
@@ -97,8 +97,8 @@ export const setExtractBinningWithUnit = (
 }
 
 export const resetChartBinToDefault = (chartId: string) => async (
-  dispatch,
-  getState
+  dispatch: any,
+  getState: any
 ) => {
   const { charts } = getState()
   const chart = charts[chartId] as VegaComboChart

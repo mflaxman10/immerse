@@ -69,11 +69,11 @@ interface Props {
   onValueChange: (option: DateOption) => void
 }
 
-function restoreOnBackspace(option) {
+function restoreOnBackspace(option: any) {
   return option.label.slice(0, -1) // enter edit mode and remove last character on backspace
 }
 
-function renderOption(option) {
+function renderOption(option: any) {
   if (option.newOption) {
     return (
       <div className="simple-option new">
@@ -92,11 +92,11 @@ function renderOption(option) {
   }
 }
 const defaultSelector: any = {}
-function createFromSearch(options, search) {
+function createFromSearch(options: any, search: any) {
   if (
     search.length === 0 ||
     contains(
-      options.map((option) => option.label),
+      options.map((option: any) => option.label),
       search
     )
   ) {

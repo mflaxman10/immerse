@@ -65,7 +65,7 @@ export const makePointmapVegaSpec = (
         clamp: true
       }
     ],
-    projections: [],
+    projections: [] as any,
     marks: [
       {
         type: "symbol",

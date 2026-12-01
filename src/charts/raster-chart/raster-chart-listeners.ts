@@ -37,8 +37,8 @@ import {
   setLineLabelData
 } from "charts/utils/map-transect-draw"
 
-function updateChartBounds(chartId, dcChart, mapZoomCenter) {
-  const chart = store.getState().charts[chartId]
+function updateChartBounds(chartId: any, dcChart: any, mapZoomCenter: any) {
+  const chart = (store as any).getState().charts[chartId]
 
   if (
     !chart ||
@@ -52,7 +52,7 @@ function updateChartBounds(chartId, dcChart, mapZoomCenter) {
     return
   }
 
-  store.dispatch(
+  ;(store as any).dispatch(
     updateChartsBound(chartId, {
       mapZoomCenter
     })
@@ -61,10 +61,10 @@ function updateChartBounds(chartId, dcChart, mapZoomCenter) {
   // Thus, we listen zoom event on Master layer to update the layer visibility - "active" property
   // NOTE: Checking master layer is inside checkLayerVisibility because dcChart.getLayers() returns
   // empty array if all layers are not active
-  store.dispatch(checkLayerVisibility(chartId))
+  ;(store as any).dispatch(checkLayerVisibility(chartId))
 }
 
-const movementCallback = (chartId, dcChart, mapZoomCenter) => {
+const movementCallback = (chartId: any, dcChart: any, mapZoomCenter: any) => {
   if (isMapMoveCrossFilterPaused(chartId)) {
     return
   }
@@ -73,23 +73,23 @@ const movementCallback = (chartId, dcChart, mapZoomCenter) => {
     updateChartBounds(chartId, dcChart, mapZoomCenter)
   }
 }
-const zoomCallback = (chartId) => {
-  store.dispatch(deleteChartsPreviousBound(chartId))
+const zoomCallback = (chartId: any) => {
+  ;(store as any).dispatch(deleteChartsPreviousBound(chartId))
 }
 const updateLinkedChartsZoom = throttle(
   (chartId, mapZoomCenter) => {
     if (chartId) {
-      store.dispatch(updateChartsZoom(chartId, mapZoomCenter))
+      ;(store as any).dispatch(updateChartsZoom(chartId, mapZoomCenter))
     }
   },
   MAP_UPDATE_DEBOUNCE,
   { leading: false, trailing: true }
 )
 
-const setupListeners = ({ chartId, type }, dcChart) => {
-  let lastRefresh = null
-  dcChart.on("vegaSpec", (_chart, spec) => {
-    const refresh = store.getState().dashboard.streaming.last_request
+const setupListeners: any = ({ chartId, type }: any, dcChart: any) => {
+  let lastRefresh: any = null
+  dcChart.on("vegaSpec", (_chart: any, spec: any) => {
+    const refresh = (store as any).getState().dashboard.streaming.last_request
     if (lastRefresh !== refresh) {
       lastRefresh = refresh
       spec.usermeta = spec.usermeta || {}
@@ -97,30 +97,36 @@ const setupListeners = ({ chartId, type }, dcChart) => {
     }
   })
 
-  dcChart.on("setCustomContLegend", (_chart, event) => {
-    store.dispatch(updateColorLegend(chartId, { colorDomain: event.detail }))
+  dcChart.on("setCustomContLegend", (_chart: any, event: any) => {
+    ;(store as any).dispatch(
+      updateColorLegend(chartId, { colorDomain: event.detail })
+    )
     const layer = dcChart.getLayer(type)
     if (layer) {
       layer.setState(colorDomainSetter(event.detail))
     }
   })
 
-  dcChart.legend().on("input.component", ({ domain, index = 0 }) => {
-    store.dispatch(updateColorLegend(chartId, { colorDomain: domain }, index))
+  dcChart.legend().on("input.component", ({ domain, index = 0 }: any) => {
+    ;(store as any).dispatch(
+      updateColorLegend(chartId, { colorDomain: domain }, index)
+    )
     // automatically lock color legend when min/max input changes
-    store.dispatch(updateColorLegend(chartId, { legendLocked: true }, index))
+    ;(store as any).dispatch(
+      updateColorLegend(chartId, { legendLocked: true }, index)
+    )
   })
 
   dcChart.on("clearCustomContLegend", () => {
-    store.dispatch(updateColorLegend(chartId, { colorDomain: null }))
+    ;(store as any).dispatch(updateColorLegend(chartId, { colorDomain: null }))
     const layer = dcChart.getLayer(type)
     if (layer) {
       layer.setState(colorDomainSetter("auto"))
     }
   })
 
-  dcChart.on("dataError", (_chart, error) => {
-    store.dispatch(
+  dcChart.on("dataError", (_chart: any, error: any) => {
+    ;(store as any).dispatch(
       action(CHART_REDRAW_ERROR, {
         error,
         id: chartId
@@ -128,7 +134,7 @@ const setupListeners = ({ chartId, type }, dcChart) => {
     )
 
     // Why both `chartRedrawError` and `setChartHasError`? Read on.
-    store.dispatch(setAppError(CHART_REDRAW_ERROR, error))
+    ;(store as any).dispatch(setAppError(CHART_REDRAW_ERROR, error))
     //
     // `chartRedrawError` sets an `error` and `id` in state.dc.redraw while `setChartHasError`
     // sets `hasError` on a single chart in state.charts[]. `chartRedrawError` has a side effect
@@ -140,30 +146,35 @@ const setupListeners = ({ chartId, type }, dcChart) => {
     //
     // This is the async raster chart version of something similar we're doing in createChartComponent
     // (src/charts/components/create-chart-component)
-    store.dispatch(ChartActions.setChartHasError(chartId, error))
+    ;(store as any).dispatch(ChartActions.setChartHasError(chartId, error))
   })
 
-  dcChart.on("filtered", async (_chart, _filter, areFiltersInverse) => {
-    // Stopgap, lines can be inadventently cleared
-    // by filterAll. Ideally lines shouldn't be affected by filter events at all,
-    // but at least keep the button state in sync with it.
-    toggleLineDrawButtonDisabled(chartId, dcChart.filters())
-    setEndpointLabelsFromLines(dcChart)
+  dcChart.on(
+    "filtered",
+    async (_chart: any, _filter: any, areFiltersInverse: any) => {
+      // Stopgap, lines can be inadventently cleared
+      // by filterAll. Ideally lines shouldn't be affected by filter events at all,
+      // but at least keep the button state in sync with it.
+      toggleLineDrawButtonDisabled(chartId, dcChart.filters())
+      setEndpointLabelsFromLines(dcChart)
 
-    const filters = [
-      ...dcChart.filters().filter((f) => f.type !== "LatLonPolyLine")
-    ]
-    await store.dispatch(setCurrentDataSourceByChartId(chartId))
-    await store.dispatch(updateChart(chartId, { filters, areFiltersInverse }))
-    await store.dispatch(updateDashboardSaveState())
-  })
+      const filters = [
+        ...dcChart.filters().filter((f: any) => f.type !== "LatLonPolyLine")
+      ]
+      await (store as any).dispatch(setCurrentDataSourceByChartId(chartId))
+      await (store as any).dispatch(
+        updateChart(chartId, { filters, areFiltersInverse })
+      )
+      await (store as any).dispatch(updateDashboardSaveState())
+    }
+  )
 
   dcChart.legend().on("open.component", (index = 0) => {
     // layer legend open/collapse event in stacked legend only. It should
     // expect legend index which corresponds to layer index
     const legend = dcChart.getLayers()[index].getState().encoding.color.legend
     if (legend) {
-      store.dispatch(saveLegendOpenState(chartId, index, legend.open))
+      ;(store as any).dispatch(saveLegendOpenState(chartId, index, legend.open))
     }
   })
 
@@ -172,7 +183,9 @@ const setupListeners = ({ chartId, type }, dcChart) => {
     const legend = dcChart.legend()
     if (legend) {
       dcChart.legendOpen(legend.state.open)
-      store.dispatch(saveLegendOpenState(chartId, null, legend.state.open))
+      ;(store as any).dispatch(
+        saveLegendOpenState(chartId, null, legend.state.open)
+      )
     }
   })
 
@@ -181,12 +194,12 @@ const setupListeners = ({ chartId, type }, dcChart) => {
     if (layer) {
       const legend = layer.getState().encoding.color.legend
       if (legend) {
-        store.dispatch(
+        ;(store as any).dispatch(
           updateColorLegend(chartId, { legendLocked: legend.locked }, index)
         )
 
         if (legend.locked === false) {
-          store.dispatch(
+          ;(store as any).dispatch(
             updateColorLegend(chartId, { colorDomain: null }, index)
           )
         }
@@ -212,19 +225,19 @@ const setupListeners = ({ chartId, type }, dcChart) => {
     // bool to avoid race condition between showing & hiding popup
     let dragging = false
     let userHasMousedOut = false
-    const debouncedGetClosestResults = debounce((event) => {
+    const debouncedGetClosestResults = debounce((event: any) => {
       if (dragging) {
         return
       }
 
-      const chart = store.getState().charts[chartId]
+      const chart = (store as any).getState().charts[chartId]
       // sends hit testing request only if popup is enabled
       const enableHitTesting =
         chart && chart.currentLayer && chart.currentLayer === "master"
-          ? chart.layers.some((layer) => layer.popupEnabled)
+          ? chart.layers.some((layer: any) => layer.popupEnabled)
           : chart.popupEnabled
       if (enableHitTesting) {
-        dcChart.getClosestResult(event.point, (...args) => {
+        dcChart.getClosestResult(event.point, (...args: any[]) => {
           if (!userHasMousedOut) {
             dcChart.hidePopup()
             dcChart.displayPopup(...args)
@@ -241,7 +254,7 @@ const setupListeners = ({ chartId, type }, dcChart) => {
       dragging = false
     })
 
-    dcChart.map().on("mousemove", (e) => {
+    dcChart.map().on("mousemove", (e: any) => {
       if (type === "backendScatter" && e.point.x <= 3) {
         userHasMousedOut = true
         dcChart.hidePopup()
@@ -251,7 +264,7 @@ const setupListeners = ({ chartId, type }, dcChart) => {
       }
     })
 
-    dcChart.map().on("mouseout", (e) => {
+    dcChart.map().on("mouseout", (e: any) => {
       if (
         e.originalEvent.relatedTarget &&
         e.originalEvent.relatedTarget.className === "map-popup-box-new"
@@ -270,11 +283,11 @@ const setupListeners = ({ chartId, type }, dcChart) => {
   }
 
   if (type === "backendScatter") {
-    mountAction("xLabel", (_chart, _id, label) =>
-      store.dispatch(createLabelUpdate(chartId, 0, label))
+    mountAction("xLabel", (_chart: any, _id: any, label: any) =>
+      (store as any).dispatch(createLabelUpdate(chartId, 0, label))
     )({ id: chartId }, dcChart)
-    mountAction("yLabel", (_chart, _id, label) =>
-      store.dispatch(createLabelUpdate(chartId, 1, label))
+    mountAction("yLabel", (_chart: any, _id: any, label: any) =>
+      (store as any).dispatch(createLabelUpdate(chartId, 1, label))
     )({ id: chartId }, dcChart)
   } else {
     dcChart.map().on("moveend", () => {
@@ -295,14 +308,13 @@ const setupListeners = ({ chartId, type }, dcChart) => {
     })
   }
   if (dcChart) {
-    dcChart.onDrawEvent(["lasso:shape:create"], (e) => {
+    dcChart.onDrawEvent(["lasso:shape:create"], (e: any) => {
       if (e.shape && e.shape.toJSON().type === "LatLonPolyLine") {
-        store.dispatch(handleLineDraw(chartId, e.shape))
+        ;(store as any).dispatch(handleLineDraw(chartId, e.shape))
 
         const filters = dcChart.filter()
-        toggleLineDrawButtonDisabled(chartId, filters)
-
-        store.dispatch({
+        ;(toggleLineDrawButtonDisabled as any)(chartId, filters)
+        ;(store as any).dispatch({
           type: UPDATE_CHART,
           chartId,
           payload: {
@@ -314,44 +326,45 @@ const setupListeners = ({ chartId, type }, dcChart) => {
       }
     })
 
-    dcChart.onDrawEvent(["lasso:shape:edits:end"], (e) => {
-      const line = e.shapes.find((s) => s.toJSON().type === "LatLonPolyLine")
+    dcChart.onDrawEvent(["lasso:shape:edits:end"], (e: any) => {
+      const line = e.shapes.find(
+        (s: any) => s.toJSON().type === "LatLonPolyLine"
+      )
 
       if (line) {
         const filters = dcChart.filter()
 
-        store.dispatch({
+        ;(store as any).dispatch({
           type: UPDATE_CHART,
           chartId,
           payload: {
             crossSectionLines: [line]
           }
         })
-        toggleLineDrawButtonDisabled(chartId, filters)
+        ;(toggleLineDrawButtonDisabled as any)(chartId, filters)
 
         if (line) {
-          store.dispatch(handleLineDraw(chartId, line))
+          ;(store as any).dispatch(handleLineDraw(chartId, line))
         }
       }
 
       setEndpointLabelsFromLines(dcChart)
     })
 
-    dcChart.onDrawEvent(["lasso:shape:edits:begin"], (e) => {
+    dcChart.onDrawEvent(["lasso:shape:edits:begin"], (e: any) => {
       // Clear out the old labels as soon as a line is being edited, else this can look laggy
-      if (e.shapes.find((s) => s.toJSON().type === "LatLonPolyLine")) {
+      if (e.shapes.find((s: any) => s.toJSON().type === "LatLonPolyLine")) {
         setLineLabelData(dcChart, [])
       }
     })
 
-    dcChart.onDrawEvent(["lasso:shape:destroy"], (e) => {
+    dcChart.onDrawEvent(["lasso:shape:destroy"], (e: any) => {
       if (e.shape && e.shape.toJSON().type === "LatLonPolyLine") {
-        store.dispatch(removeParametersForShape(chartId, e.shape))
+        ;(store as any).dispatch(removeParametersForShape(chartId, e.shape))
 
         const filters = dcChart.filter()
-        toggleLineDrawButtonDisabled(chartId, filters)
-
-        store.dispatch({
+        ;(toggleLineDrawButtonDisabled as any)(chartId, filters)
+        ;(store as any).dispatch({
           type: UPDATE_CHART,
           chartId,
           payload: {

@@ -21,10 +21,10 @@ import { isSelectorUsable } from "utils/selector-helpers"
 import { setMeasureMarkColor } from "vega/actions/mark-settings-action-creators"
 
 const stackedBarMigrator = (
-  sourceChartId,
-  newChartId,
-  multiSourceMap
-) => async (dispatch, getState) => {
+  sourceChartId: any,
+  newChartId: any,
+  multiSourceMap: any
+) => async (dispatch: any, getState: any) => {
   const sourceChart = getState().charts[sourceChartId]
   await dispatch(setOrientation(newChartId, "column"))
 
@@ -63,7 +63,9 @@ const stackedBarMigrator = (
   }
 
   if (
-    isSelectorUsable(sourceChart.dimensions.find((dim) => dim.name === "Color"))
+    isSelectorUsable(
+      sourceChart.dimensions.find((dim: any) => dim.name === "Color")
+    )
   ) {
     // if color dimension is selected, migrate topN values with colors
     await dispatch(

@@ -90,16 +90,16 @@ export const EXTRACT_OPTIONS = [
   { value: "year", label: "Year" }
 ]
 
-export const capitalizeFirstLetter = (s) =>
+export const capitalizeFirstLetter = (s: any) =>
   s.charAt(0).toUpperCase() + s.slice(1)
 
 export const TIME_SPANS = TIME_INTERVALS.map((value) => ({
   value,
   label: TIME_INTERVALS_LABEL[value],
-  numSeconds: TIME_LABEL_TO_SECS[value]
+  numSeconds: (TIME_LABEL_TO_SECS as any)[value]
 }))
 
-export function relativeToMoment({ datepart, number, now }) {
+export function relativeToMoment({ datepart, number, now }: any) {
   if (now) {
     return moment.utc().locale("en")
   } else if (isNaN(number)) {
@@ -114,7 +114,7 @@ export function relativeToMoment({ datepart, number, now }) {
   }
 }
 
-export function filterLabel(filter) {
+export function filterLabel(filter: any) {
   if (filter.isRelative && filter.relativeLabel) {
     const lower = relativeToMoment(filter.operand[0])
     const upper = relativeToMoment(filter.operand[1])

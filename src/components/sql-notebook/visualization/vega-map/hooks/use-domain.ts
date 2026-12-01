@@ -33,7 +33,9 @@ export const useDomain = (
       try {
         domainQuery = asOrdinalDomainQuery(query, limit, field.field)
       } catch (e) {
-        setError(`Error parsing query: ${(e as Error)?.message || "Unknown Error"}`)
+        setError(
+          `Error parsing query: ${(e as Error)?.message || "Unknown Error"}`
+        )
       }
       if (domainQuery) {
         setLoading(true)
@@ -43,7 +45,7 @@ export const useDomain = (
             setError(null)
             setDomain(resp.map((row) => Object.values(row)[0]))
           })
-          .catch((e) => {
+          .catch((e: any) => {
             setError(e.message || e.error_msg || "Query Error")
           })
           .finally(() => {
@@ -54,7 +56,9 @@ export const useDomain = (
       try {
         domainQuery = asContinuousDomainQuery(query, field.field)
       } catch (e) {
-        setError(`Error parsing query: ${(e as Error)?.message || "Unknown Error"}`)
+        setError(
+          `Error parsing query: ${(e as Error)?.message || "Unknown Error"}`
+        )
       }
 
       setLoading(true)
@@ -65,7 +69,7 @@ export const useDomain = (
           setError(null)
           setDomain([minMax?.min ?? 0, minMax?.max ?? 0])
         })
-        .catch((e) => {
+        .catch((e: any) => {
           setError(e.message || e.error_msg || "Query Error")
         })
         .finally(() => {

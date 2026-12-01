@@ -9,10 +9,8 @@ import { parseExtension } from "../../table-importer/table-importer-helpers"
 import { IMPORT_FILE_TYPES } from "../../../constants/import-file-types"
 import Services from "services/immerse"
 
-export const parseFilenameForSourceType = (
-  filename: string
-): TSourceType | null => {
-  switch (IMPORT_FILE_TYPES[parseExtension(filename)]) {
+export const parseFilenameForSourceType = (filename: string): any | null => {
+  switch ((IMPORT_FILE_TYPES as any)[parseExtension(filename)]) {
     case "parquet":
       return TSourceType.PARQUET_FILE
     case "multiFileGeo":
@@ -30,8 +28,8 @@ export const parseFilenameForSourceType = (
 
 export const parseArchiveForSourceType = async (
   filename: string,
-  copyParams?: TCopyParams
-): Promise<TSourceType | null> => {
+  copyParams?: any
+): Promise<any | null> => {
   const connector = Services.get("DbCon")
   try {
     const filenames =
@@ -39,7 +37,7 @@ export const parseArchiveForSourceType = async (
         filename,
         copyParams || new TCopyParams()
       )) || []
-    const checkForSourceType = (sourceType: TSourceType) =>
+    const checkForSourceType = (sourceType: any) =>
       filenames.some(
         (fn: string) => parseFilenameForSourceType(fn) === sourceType
       )
@@ -64,8 +62,8 @@ export const parseArchiveForSourceType = async (
 
 export const filenameToSourceTypeHeuristics = async (
   filename: string,
-  copyParams?: TCopyParams
-): Promise<TSourceType | null> => {
+  copyParams?: any
+): Promise<any | null> => {
   const filenameParseResult = parseFilenameForSourceType(filename)
   if (filenameParseResult === null) {
     const archiveParseResult = await parseArchiveForSourceType(
@@ -84,7 +82,7 @@ export const filenameToSourceTypeHeuristics = async (
 
 export const archiveContainsGeoFile = async (
   filename: string,
-  copyParams?: TCopyParams
+  copyParams?: any
 ): Promise<string | boolean> => {
   const connector = Services.get("DbCon")
   const geoFilePath = await connector.getFirstGeoFileInArchiveAsync(

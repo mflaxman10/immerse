@@ -121,7 +121,7 @@ const getContinuousColorScale = ({
         type: "linear",
         domain: {
           data: colorDataName,
-          fields: domainSteps.map((ds) => ds.as)
+          fields: domainSteps.map((ds: any) => ds.as)
         },
         range: colorRange,
         clamp: true,
@@ -156,7 +156,7 @@ const getOrdinalPaletteScale = ({
       }
     ],
     // TODO: Handle this better elsewhere?
-    data: []
+    data: [] as any
   }
 }
 
@@ -210,7 +210,7 @@ const getColorSpec = (
       // Dot density
       const dotDensityScale = densityScale(chartKey)
       return {
-        data: [],
+        data: [] as any,
         scales: [dotDensityScale]
       }
     } else {
@@ -258,7 +258,11 @@ const getRenderLimit = (layerType: string) => {
   }
 }
 
-const getDataSpec = (chartKey: string, query: string, sampleRatio = null) => {
+const getDataSpec = (
+  chartKey: string,
+  query: string,
+  sampleRatio: any = null
+) => {
   const formatVal = getDataFormat(chartKey)
   const format = formatVal ? { format: formatVal } : {}
 

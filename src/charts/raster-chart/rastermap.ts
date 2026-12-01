@@ -66,7 +66,7 @@ const BAND_FAMILIES = [
  * through untouched. Pure function; the saga supplies column names from
  * the datasource metadata.
  */
-export const synthesizeRgbColorSpec = (spec, columnNames) => {
+export const synthesizeRgbColorSpec = (spec: any, columnNames: any) => {
   if (!spec || !Array.isArray(columnNames)) {
     return spec
   }
@@ -82,19 +82,27 @@ export const synthesizeRgbColorSpec = (spec, columnNames) => {
   columnNames.forEach((name) => {
     const cn = String(name).split(".").pop()
     if (cn) {
-      bare[cn.toLowerCase()] = cn
+      ;(bare as any)[cn.toLowerCase()] = cn
     }
   })
-  if (!bare[PACKED_RGBA_FIELD]) {
+  if (!(bare as any)[PACKED_RGBA_FIELD]) {
     return spec
   }
   let bands = null
   let hasAlpha = false
   for (const family of BAND_FAMILIES) {
-    if (bare[family[0]] && bare[family[1]] && bare[family[2]]) {
-      bands = { r: bare[family[0]], g: bare[family[1]], b: bare[family[2]] }
-      if (bare[family[3]]) {
-        bands.a = bare[family[3]]
+    if (
+      (bare as any)[family[0]] &&
+      (bare as any)[family[1]] &&
+      (bare as any)[family[2]]
+    ) {
+      bands = {
+        r: (bare as any)[family[0]],
+        g: (bare as any)[family[1]],
+        b: (bare as any)[family[2]]
+      }
+      if ((bare as any)[family[3]]) {
+        ;(bands as any).a = (bare as any)[family[3]]
         hasAlpha = true
       }
       break
@@ -115,7 +123,7 @@ export const synthesizeRgbColorSpec = (spec, columnNames) => {
   }
 }
 
-export const getRastermapLayerState = (layerSpec) => {
+export const getRastermapLayerState = (layerSpec: any) => {
   const colorScale =
     layerSpec.color?.val && layerSpec.color?.reverse
       ? [...layerSpec.color.val].reverse()
@@ -215,7 +223,7 @@ export const getRastermapLayerState = (layerSpec) => {
 // Reads the bare column names of a datasource from redux metadata — the
 // synthesis input. Handles both array-shaped ({column|value|label}) and
 // object-keyed columnMetadata, stripping table qualification.
-export const selectDataSourceColumnNames = (state, table) => {
+export const selectDataSourceColumnNames = (state: any, table: any) => {
   const meta = state?.dashboard?.dataSources?.[table]?.columnMetadata
   if (!meta) {
     return []
@@ -228,7 +236,7 @@ export const selectDataSourceColumnNames = (state, table) => {
   return Object.keys(meta)
 }
 
-export function* createRastermapLayer(layerSpec) {
+export function* createRastermapLayer(layerSpec: any): any {
   const dc = Services.get("dc")
   const cfManager = Services.get("crossfilter")
   const cf = yield call(
@@ -312,7 +320,7 @@ export function* handleUpdateRastermapSettings({
   }
 }
 
-export function* setRastermapMeasure(action) {
+export function* setRastermapMeasure(action: any) {
   try {
     yield put(ActionTypes.addMeasure(action))
     yield* getSelectorMetaData(action)
@@ -358,7 +366,7 @@ export function* setRastermapMeasure(action) {
   }
 }
 
-export function* updateRastermapMeasure({ chartId, index }) {
+export function* updateRastermapMeasure({ chartId, index }: any) {
   const { measures } = yield select(rasterUtils.selectChart(chartId))
 
   yield* getSelectorMetaData({

@@ -89,7 +89,7 @@ export const numberFormatOptions = [
   }
 ]
 
-const getFormatName = (format) => {
+const getFormatName = (format: any) => {
   const optionMatched = numberFormatOptions.filter(
     (option) => option.value === format
   )[0]
@@ -99,7 +99,7 @@ const getFormatName = (format) => {
 export default function ChartNumberFormat({
   measures,
   onValueChangeWithFormat
-}) {
+}: any) {
   return (
     <div className="chart-editor-section">
       {Boolean(measures.length) && (
@@ -107,7 +107,7 @@ export default function ChartNumberFormat({
           <div className="chart-editor-label sub-section">
             Measure Number Formatting
           </div>
-          {measures.map((measure, idx) => (
+          {measures.map((measure: any, idx: any) => (
             <div
               className="format-selector-wrapper"
               key={idx}

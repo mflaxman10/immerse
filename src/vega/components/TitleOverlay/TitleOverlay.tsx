@@ -181,11 +181,11 @@ const TitleOverlay: FC<Props> = ({
   )
 }
 
-const mapStateToProps = ({ dashboard: { layout } }) => ({
+const mapStateToProps = ({ dashboard: { layout } }: any) => ({
   layout
 })
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = (dispatch: any) => ({
   markDashboardUnsaved: () => dispatch(updateDashboardSaveState())
 })
 

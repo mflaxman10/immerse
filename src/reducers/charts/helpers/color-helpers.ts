@@ -46,38 +46,41 @@ export const isD3ChartWithCustomDomainRange = (
     (d) => !d.inactive && d.value
   )
   return (
-    [CHART_TYPES.PIE, CHART_TYPES.SCATTER].includes(chart.type) &&
-    activeDimensions.length === 1
+    [(CHART_TYPES as any).PIE, (CHART_TYPES as any).SCATTER].includes(
+      chart.type
+    ) && activeDimensions.length === 1
   )
 }
 
-function getColorSelector({ measures, dimensions }) {
+function getColorSelector({ measures, dimensions }: any) {
   const selectors = measures.concat(dimensions)
-  return selectors.filter(({ name, value }) => name === "color" && value)[0]
+  return selectors.filter(
+    ({ name, value }: any) => name === "color" && value
+  )[0]
 }
 
 // Combo needs to retain custom color series
 // with capitalized name "Color", such as from line
-function getColorSelectorForCombo({ measures, dimensions }) {
+function getColorSelectorForCombo({ measures, dimensions }: any) {
   const selectors = measures.concat(dimensions)
   return selectors.filter(
-    ({ name, value }) => name && name.toLowerCase() === "color" && value
+    ({ name, value }: any) => name && name.toLowerCase() === "color" && value
   )[0]
 }
 
-function customColor(chart) {
+function customColor(chart: any) {
   return {
-    customDomain: [],
+    customDomain: [] as any,
     customKey: "key0",
     customPalette: getColors(CUSTOM_COLORS),
-    customRange: [],
+    customRange: [] as any,
     isCustom: true,
     key: "custom",
     type: "custom",
     val: keys(getColors(CUSTOM_COLORS)).map(
       (key) => getColors(CUSTOM_COLORS)[key][0]
     ),
-    column: chart.measures.filter(({ name }) => name === "color")[0].value,
+    column: chart.measures.filter(({ name }: any) => name === "color")[0].value,
     defaultOtherDomain: DEFAULT_OTHER_DOMAIN,
     defaultOtherRange:
       chart.color.defaultOtherRange ||
@@ -85,8 +88,12 @@ function customColor(chart) {
   }
 }
 
-export const createChartColor = (chart, type, isMultiSource = null) => {
-  const { allowedColorTypes, colorTypesFromColumnType } = CHARTS[type]
+export const createChartColor = (
+  chart: any,
+  type: any,
+  isMultiSource: any = null
+) => {
+  const { allowedColorTypes, colorTypesFromColumnType } = (CHARTS as any)[type]
 
   if (isMultiSource === null) {
     isMultiSource = !chart.dataSource && chart.multiSources
@@ -100,7 +107,8 @@ export const createChartColor = (chart, type, isMultiSource = null) => {
 
   const currentColor = isMultiSource ? {} : chart.color || {}
   const isAccumulationEnabled =
-    chart.densityAccumulatorEnabled && DENSITY_ACCUMULATION_CHARTS[type]
+    chart.densityAccumulatorEnabled &&
+    (DENSITY_ACCUMULATION_CHARTS as any)[type]
 
   let nextColor = null
 
@@ -123,7 +131,7 @@ export const createChartColor = (chart, type, isMultiSource = null) => {
     if (validColorType === currentColor.type) {
       nextColor = { ...currentColor }
     } else if (validColorType === "custom") {
-      chart.measures.filter(({ name }) => name === "color")[0].colorType =
+      chart.measures.filter(({ name }: any) => name === "color")[0].colorType =
         "ordinal"
       nextColor = currentColor.paletteMappingId
         ? { ...currentColor }
@@ -172,7 +180,9 @@ export const createChartColor = (chart, type, isMultiSource = null) => {
     nextColor =
       (chart.savedColors && chart.savedColors[nextColorType]) ||
       getColors(CHARTS_DEFAULT_COLORS)[type]
-    if ([CHART_TYPES.PIE, CHART_TYPES.SCATTER].includes(type)) {
+    if (
+      [(CHART_TYPES as any).PIE, (CHART_TYPES as any).SCATTER].includes(type)
+    ) {
       nextColor.val = getOrdinalOrSolidPalette()
       nextColor.key = getColors(CHARTS_DEFAULT_COLORS)[chart.type]?.key
     }
@@ -246,7 +256,7 @@ export const customOrdinalColor = ({
   type,
   hideOther,
   initMinMax
-}) => {
+}: any) => {
   const firstKeys = compose(
     map((key) => getColors(CUSTOM_COLORS)[key][0]),
     keys
@@ -285,7 +295,7 @@ export const customCategoricalColor = ({
   initMinMax,
   color,
   customRange = undefined
-}) => {
+}: any) => {
   const customDomainCategories = categories || []
   const colorKey =
     color?.color?.key ??
@@ -359,13 +369,17 @@ export const chartHasCategoricalColoring = ({
   colorMeasure?: Measure | MeasureExpression | undefined
   chart?: ChartState | undefined
 }): boolean => {
-  if (chartType === CHART_TYPES.VEGA_COMBO) {
+  if (chartType === (CHART_TYPES as any).VEGA_COMBO) {
     return Boolean(
       colorMeasure &&
         "aggregate" in colorMeasure &&
         colorMeasure.aggregate === "Mode"
     )
-  } else if ([CHART_TYPES.PIE, CHART_TYPES.SCATTER].includes(chart.type)) {
+  } else if (
+    [(CHART_TYPES as any).PIE, (CHART_TYPES as any).SCATTER].includes(
+      chart.type
+    )
+  ) {
     // d3 charts only support custom cat. coloring if they have a single dimension
     // multi-dimension custom coloring not supported for 8.3 release
     return (
@@ -375,7 +389,7 @@ export const chartHasCategoricalColoring = ({
     )
   } else {
     return (
-      chartType !== CHART_TYPES.GAUGE &&
+      chartType !== (CHART_TYPES as any).GAUGE &&
       colorType === COLOR_PALETTE_TYPES.ORDINAL
     )
   }
@@ -465,11 +479,11 @@ const vegaComboCategoricalColor = (
   let allOtherColor = null
   topNData?.forEach((topNDataValue) => {
     // Not sure why sometimes this has the flag set and sometimes it doesn't...
-    if (topNDataValue.isAllOther) {
+    if ((topNDataValue as any).isAllOther) {
       allOtherColor = topNDataValue.color
     } else {
       const dataKey = isMeasure ? "measureColor" : "originalKey"
-      customDomainMapping[topNDataValue[dataKey]] = topNDataValue.color
+      customDomainMapping[(topNDataValue as any)[dataKey]] = topNDataValue.color
     }
   })
 
@@ -527,7 +541,11 @@ export const categoricalColorFromChart = (
   layerId: string,
   isMeasure = false
 ): ColorDefinition => {
-  if ([CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(chart.type)) {
+  if (
+    [(CHART_TYPES as any).VEGA_COMBO, (CHART_TYPES as any).BOX_PLOT].includes(
+      chart.type
+    )
+  ) {
     return vegaComboCategoricalColor(
       chart,
       selectedPaletteMapping,
@@ -586,7 +604,7 @@ export const setD3MappingDomainRange = ({
   if (
     !mapping.hideOther &&
     !ALL_OTHERS_DOMAIN_VALUES.some((o) => mapping.customDomain.includes(o)) &&
-    chart.type !== CHART_TYPES.SCATTER
+    chart.type !== (CHART_TYPES as any).SCATTER
   ) {
     customDomain.push(ALL_OTHERS_LABEL)
     customRange.push(mapping.defaultOtherRange)
@@ -635,4 +653,4 @@ export const resetD3ChartMappingDomainRange = (chart: ChartState): void => {
 }
 
 export const isBaseDimCategoricalColoringChart = (type: string): boolean =>
-  [CHART_TYPES.BOX_PLOT].includes(type)
+  [(CHART_TYPES as any).BOX_PLOT].includes(type)

@@ -28,7 +28,7 @@ import { HEAT_DIMENSION_Y_AXIS_NAME } from "charts/heat/constants"
 export interface MappedProps {
   dimensions: any
 }
-function mapStateToProps({ charts }, { chartId }): MappedProps {
+function mapStateToProps({ charts }: any, { chartId }: any): MappedProps {
   return {
     dimensions: charts[chartId].dimensions
   }
@@ -43,15 +43,15 @@ export interface MappedDispatch {
 }
 
 export function mapDispatchToProps(
-  dispatch,
-  { chartId, chartType, index, dimension, setPropagation }
+  dispatch: any,
+  { chartId, chartType, index, dimension, setPropagation }: any
 ): MappedDispatch {
   const { isBinned, type } = dimension
-  async function updateDimension(updater) {
+  async function updateDimension(updater: any) {
     return dispatch(updateSelector(chartId, "dimensions", index, updater))
   }
 
-  function shouldNumberToDate(value) {
+  function shouldNumberToDate(value: any) {
     return type in TIME_UNITS ? new Date(value * MS_IN_SECONDS) : value
   }
 
@@ -66,8 +66,8 @@ export function mapDispatchToProps(
     },
     async updateBinSlider(value) {
       if (
-        chartType === CHART_TYPES.LINE ||
-        chartType === CHART_TYPES.HISTOGRAM
+        chartType === (CHART_TYPES as any).LINE ||
+        chartType === (CHART_TYPES as any).HISTOGRAM
       ) {
         await dispatch(updateNumBins(chartId, value))
       } else {
@@ -77,7 +77,7 @@ export function mapDispatchToProps(
     },
     async updateBinRangeSlider(value) {
       if (
-        chartType === CHART_TYPES.HEAT &&
+        chartType === (CHART_TYPES as any).HEAT &&
         dimension.name === HEAT_DIMENSION_Y_AXIS_NAME
       ) {
         dispatch(setElasticY(chartId, false))
@@ -85,18 +85,18 @@ export function mapDispatchToProps(
         dispatch(setElasticX(chartId, false))
       }
       if (
-        chartType === CHART_TYPES.LINE ||
-        chartType === CHART_TYPES.HISTOGRAM
+        chartType === (CHART_TYPES as any).LINE ||
+        chartType === (CHART_TYPES as any).HISTOGRAM
       ) {
         await dispatch(
           updateBinExtent(chartId, [
-            shouldNumberToDate(value[0]),
-            shouldNumberToDate(value[1])
+            shouldNumberToDate((value as any)[0]),
+            shouldNumberToDate((value as any)[1])
           ])
         )
       } else {
-        const lowVal = shouldNumberToDate(value[0])
-        const highVal = shouldNumberToDate(value[1])
+        const lowVal = shouldNumberToDate((value as any)[0])
+        const highVal = shouldNumberToDate((value as any)[1])
         await updateDimension(
           mergeR({
             currentLowValue: lowVal,
@@ -105,7 +105,7 @@ export function mapDispatchToProps(
             extentsSet: true
           })
         )
-        if (chartType === CHART_TYPES.HEAT) {
+        if (chartType === (CHART_TYPES as any).HEAT) {
           await dispatch(
             setDcChartAxisDomain(
               chartId,

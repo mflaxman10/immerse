@@ -26,7 +26,7 @@ import {
 } from "components/control-panel/featureflags"
 import { getDisplayOrParameterName } from "utils/get-display-or-parameter-name"
 
-const { HIDE_VEGA_COMBO_CHART_LEGEND_HEADER } = available_feature_flags
+const { HIDE_VEGA_COMBO_CHART_LEGEND_HEADER } = available_feature_flags as any
 
 export type LayersLegendSourceItem = {
   type: "TOPN" | "MEASURE"

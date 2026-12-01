@@ -24,19 +24,19 @@ const DeckGLLinemapSettings: FC = () => {
   const { chart, chartId } = useCurrentEditingChart()
 
   const updateCap = useCallback(
-    (cap) => dispatch(updateChart(chartId, { cap })),
+    (cap: any) => dispatch(updateChart(chartId, { cap })),
     [dispatch, chartId]
   )
 
   const updateOpacity = useCallback(
-    (opacity) =>
+    (opacity: any) =>
       dispatch(updateChart(chartId, { opacity: (opacity / 100).toFixed(2) })),
     [dispatch, chartId]
   )
 
   // I'm not sure why this is always an array, but the raster charts do this?
   const updateSizeRange = useCallback(
-    (range) =>
+    (range: any) =>
       dispatch(
         updateChart(chartId, {
           sizeRange: [range, STROKE_WIDTH_RANGE_DEFAULTS[1]]
@@ -46,7 +46,7 @@ const DeckGLLinemapSettings: FC = () => {
   )
 
   const updatePopupEnabled = useCallback(
-    (evt) =>
+    (evt: any) =>
       dispatch(updateChart(chartId, { popupEnabled: evt.target.checked })),
     [dispatch, chartId]
   )
@@ -60,8 +60,8 @@ const DeckGLLinemapSettings: FC = () => {
         <CustomSlider
           defaultValue={chart.cap}
           testid={"point-number"}
-          max={CHARTS.deckgl.capMax}
-          min={CHARTS.deckgl.capMin}
+          max={(CHARTS as any).deckgl.capMax}
+          min={(CHARTS as any).deckgl.capMin}
           onValueChange={updateCap}
           step={1}
         />

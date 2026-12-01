@@ -13,17 +13,17 @@ import {
 } from "reducers/charts/helpers/color-helpers"
 
 export function getPointmapColor(
-  color,
-  colorMeasure,
-  density,
-  opacity,
-  legendOpen,
+  color: any,
+  colorMeasure: any,
+  density: any,
+  opacity: any,
+  legendOpen: any,
   isAgg = false,
-  colorDomain,
-  legendLocked,
-  rasterShowOther,
-  dataSource,
-  fullColorHashing
+  colorDomain: any,
+  legendLocked: any,
+  rasterShowOther: any,
+  dataSource: any,
+  fullColorHashing: any
 ) {
   opacity =
     typeof opacity === "undefined" ? layerDefaultOpacity("pointmap") : opacity

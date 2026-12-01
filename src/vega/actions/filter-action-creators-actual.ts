@@ -49,7 +49,7 @@ import { updateDashboardSaveState } from "actions/dashboard-save-state-action-cr
  * @param chartId The id of the chart to clear filters for
  */
 export function clearAllChartFilters(chartId: string) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -64,7 +64,7 @@ export function clearAllChartFilters(chartId: string) {
  * Remove all filters.
  */
 export function clearAllFilters() {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -82,10 +82,10 @@ export function clearAllFilters() {
  *   determine it.
  */
 export function clearFilterByName(name: string, chartId?: string) {
-  return (dispatch, getState) => {
+  return (dispatch: any, getState: any) => {
     if (!chartId) {
       const { omnifilters } = getState()
-      const filter = omnifilters.find((f) => f.name === name)
+      const filter = omnifilters.find((f: any) => f.name === name)
       chartId = filter?.chartId
     }
     batch(() => {
@@ -106,7 +106,7 @@ export function clearFilterByName(name: string, chartId?: string) {
  *   remove all chart-level filters for the chart
  */
 export function clearChartFilters(chartId: string, layerId?: string) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -125,7 +125,7 @@ export function clearChartFilters(chartId: string, layerId?: string) {
  *   remove all crossfilters for the chart.
  */
 export function clearCrossFilters(chartId: string, layerId?: string) {
-  return (dispatch, getState) => {
+  return (dispatch: any, getState: any) => {
     const { omnifilters, filterZones } = getState()
     const activeFilterZone = Object.values(filterZones).find(
       (zone: any) => zone.selected
@@ -133,17 +133,17 @@ export function clearCrossFilters(chartId: string, layerId?: string) {
     const filterNames = activeFilterZone?.filters
     const clearedFilterNames = omnifilters
       .filter(
-        (f) =>
+        (f: any) =>
           !isOldFilter(f) &&
           f.appliesTo === "CROSSFILTER" &&
           f.chartId === chartId &&
           f.layerId === layerId &&
           (!filterNames || filterNames.includes(f.name))
       )
-      .map((f) => f.name)
+      .map((f: any) => f.name)
     batch(() => {
       dispatch(updateDashboardSaveState())
-      clearedFilterNames.forEach((name) =>
+      clearedFilterNames.forEach((name: any) =>
         dispatch(clearFilterByName(name, chartId))
       )
     })
@@ -158,7 +158,7 @@ export function clearCrossFilters(chartId: string, layerId?: string) {
  * @param layerId (optional) The layer of the chart to remove dashboard filters
  */
 export function clearDashboardFilters(chartId?: string, layerId?: string) {
-  return (dispatch, getState) => {
+  return (dispatch: any, getState: any) => {
     const { omnifilters, filterZones } = getState()
     const activeFilterZone = Object.values(filterZones).find(
       (zone: any) => zone.selected
@@ -166,17 +166,17 @@ export function clearDashboardFilters(chartId?: string, layerId?: string) {
     const filterNames = activeFilterZone?.filters
     const clearedFilterNames = omnifilters
       .filter(
-        (f) =>
+        (f: any) =>
           !isOldFilter(f) &&
           f.appliesTo === "GLOBAL" &&
           f.chartId === chartId &&
           f.layerId === layerId &&
           (!filterNames || filterNames.includes(f.name))
       )
-      .map((f) => f.name)
+      .map((f: any) => f.name)
     batch(() => {
       dispatch(updateDashboardSaveState())
-      clearedFilterNames.forEach((name) =>
+      clearedFilterNames.forEach((name: any) =>
         dispatch(clearFilterByName(name, chartId))
       )
     })
@@ -192,7 +192,7 @@ export function duplicateOmnifilter(
   oldFilter: FilterMetadata,
   newName?: string
 ) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState(true))
       dispatch({
@@ -223,7 +223,7 @@ export function setChartFilter(
   sharedCustom = false,
   globalCustom = false
 ) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -257,7 +257,7 @@ export function setChartCohort(
   layerId?: string,
   name?: string
 ) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -287,7 +287,7 @@ export function setCrossFilter(
   layerId?: string,
   name?: string
 ) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -322,7 +322,7 @@ export function setDashboardCohort(
   filter: Filter,
   name?: string
 ) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -357,7 +357,7 @@ export function setDashboardFilter(
   sharedCustom = false,
   globalCustom = false
 ) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -381,7 +381,7 @@ export function setDashboardFilter(
  *   not. If this argument is unset, the value will be toggled.
  */
 export function toggleFilterByName(name: string, enabled?: boolean) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -403,7 +403,7 @@ export function toggleFilterSimpleModeByName(
   name: string,
   simpleModeEnabled?: boolean
 ) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -427,7 +427,7 @@ export function toggleChartFilters(
   layerId?: string,
   enabled?: boolean
 ) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -452,7 +452,7 @@ export function toggleCrossfilters(
   layerId?: string,
   enabled?: boolean
 ) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -478,7 +478,7 @@ export function toggleDashboardFilters(
   chartId?: string,
   layerId?: string
 ) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -499,7 +499,7 @@ export function toggleDashboardFilters(
  * @param filter The new filter value
  */
 export function updateFilterByName(name: string, filter: Filter) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -512,7 +512,7 @@ export function updateFilterByName(name: string, filter: Filter) {
 }
 
 export function updateFilterLayerIdByName(name: string, layerId: string) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -528,7 +528,7 @@ export function toggleQuickFilterVisibility(
   name: string,
   quickFilter?: boolean
 ) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -545,7 +545,7 @@ export function setQuickFilterOption(
   value: boolean,
   visible?: boolean
 ) {
-  return (dispatch) => {
+  return (dispatch: any) => {
     batch(() => {
       dispatch(updateDashboardSaveState())
       dispatch({
@@ -567,7 +567,7 @@ export function setQuickFilterOption(
 export const cancelChartFilterChanges = (
   chartId: string,
   savedChartFilters: FilterMetadata[]
-) => (dispatch, getState) => {
+) => (dispatch: any, getState: any) => {
   // Note any filters being wiped so we can clear them from filter sets as well
   const clearedFilterNames = _.difference(
     getState()

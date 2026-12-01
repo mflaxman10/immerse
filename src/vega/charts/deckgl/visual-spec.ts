@@ -55,64 +55,73 @@ function hexColorToRgb(hex: string): [number, number, number] {
   ]
 }
 
-export const buildVisualSpecs = (
+export const buildVisualSpecs: any = (
   chart: ChartState,
   prev: Array<DeckGLLayerVisualSpec | null> = []
 ): Array<DeckGLLayerVisualSpec | null> => {
-  let layers = chart.layers ?? [chart]
+  let layers: any = chart.layers ?? [chart]
   const currentLayer = chart.currentLayer ?? 0
   if (currentLayer !== "master") {
     layers = [...layers]
-    layers[currentLayer] = chart
+    ;(layers as any)[currentLayer] = chart
   }
-  return layers.map((layer, layerIndex): DeckGLLayerVisualSpec | null => {
-    if (currentLayer !== "master" && currentLayer !== layerIndex) {
-      return prev[layerIndex]
-    }
+  return layers.map(
+    (layer: any, layerIndex: any): DeckGLLayerVisualSpec | null => {
+      if (currentLayer !== "master" && currentLayer !== layerIndex) {
+        return prev[layerIndex]
+      }
 
-    const dimensions = layer.dimensions.filter(isSelectorUsable) as Dimension[]
-    const measures = layer.measures.filter(isSelectorUsable) as Measure[]
-    const popupColumns = (layer.hoverSelectedColumns ?? []).filter(
-      isSelectorUsable
-    ) as Measure[]
-    let palette = undefined
-    if (layer.color.val && layer.color.reverse) {
-      palette = [...layer.color.val].reverse().map(hexColorToRgb)
-    } else {
-      palette = layer.color?.val?.map(hexColorToRgb) || [DEFAULT_COLOR]
-    }
-    const base: BaseDeckGLLayerVisualSpec = {
-      opacity:
-        typeof layer.opacity === "undefined"
-          ? layerDefaultOpacity(layer.type)
-          : Number(layer.opacity),
-      hasColor: Boolean(measures.find(({ name }) => name === "color")),
-      palette
-    }
+      const dimensions = layer.dimensions.filter(
+        isSelectorUsable
+      ) as Dimension[]
+      const measures = layer.measures.filter(isSelectorUsable) as Measure[]
+      const popupColumns = (layer.hoverSelectedColumns ?? []).filter(
+        isSelectorUsable
+      ) as Measure[]
+      let palette = undefined
+      if (layer.color.val && layer.color.reverse) {
+        palette = [...layer.color.val].reverse().map(hexColorToRgb)
+      } else {
+        palette = layer.color?.val?.map(hexColorToRgb) || [DEFAULT_COLOR]
+      }
+      const base: BaseDeckGLLayerVisualSpec = {
+        opacity:
+          typeof layer.opacity === "undefined"
+            ? layerDefaultOpacity(layer.type)
+            : Number(layer.opacity),
+        hasColor: Boolean(measures.find(({ name }) => name === "color")),
+        palette
+      }
 
-    const type = layer.type.substr(7) || "pointmap"
-    let spec: DeckGLLayerVisualSpec | null = null
-    if (type === "pointmap") {
-      spec = buildPointmapVisualSpec(
-        layer,
-        dimensions,
-        measures,
-        popupColumns,
-        base
-      )
-    } else if (type === "linemap") {
-      spec = buildLinemapVisualSpec(layer, dimensions, popupColumns, base)
-    } else if (type === "geoheat") {
-      spec = buildGeoheatVisualSpec(base)
-    } else if (type === "choropleth") {
-      spec = buildChoroplethVisualSpec(dimensions, measures, popupColumns, base)
-    }
+      const type = layer.type.substr(7) || "pointmap"
+      let spec: DeckGLLayerVisualSpec | null = null
+      if (type === "pointmap") {
+        spec = buildPointmapVisualSpec(
+          layer,
+          dimensions,
+          measures,
+          popupColumns,
+          base
+        )
+      } else if (type === "linemap") {
+        spec = buildLinemapVisualSpec(layer, dimensions, popupColumns, base)
+      } else if (type === "geoheat") {
+        spec = buildGeoheatVisualSpec(base)
+      } else if (type === "choropleth") {
+        spec = buildChoroplethVisualSpec(
+          dimensions,
+          measures,
+          popupColumns,
+          base
+        )
+      }
 
-    if (deepEquals(spec, prev[layerIndex])) {
-      return prev[layerIndex]
+      if (deepEquals(spec, prev[layerIndex])) {
+        return prev[layerIndex]
+      }
+      return spec
     }
-    return spec
-  })
+  )
 }
 
 function buildPointmapVisualSpec(

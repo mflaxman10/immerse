@@ -16,13 +16,13 @@ import {
 
 import DataSelectionPanelComponent from "./data-selection-panel-component"
 
-export function mapStateToProps(state) {
+export function mapStateToProps(state: any) {
   return {
     columnMetadata: state.dashboard.dataSources
   }
 }
 
-export function mapDispatchToProps(dispatch, { chartId }) {
+export function mapDispatchToProps(dispatch: any, { chartId }: any) {
   return {
     actions: {
       ...bindActionCreators(

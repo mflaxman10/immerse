@@ -504,7 +504,7 @@ const crossfilterReducers = {
 
   [UPDATE_FILTER_LAYER_ID_BY_NAME]: (
     state: FilterMetadata[],
-    { name, layerId }
+    { name, layerId }: any
   ): FilterMetadata[] =>
     state.map((f) =>
       !isOldFilter(f) && f.name === name

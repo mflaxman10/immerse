@@ -40,7 +40,7 @@ export const fillTooltipData = (
           .scale("customlinear")()
           .domain(measureExtents || [0, 1])
           .tickFormat(null, measureFormat)
-      : (d) => (d?.toLocaleString ? d.toLocaleString("en-us") : String(d))
+      : (d: any) => (d?.toLocaleString ? d.toLocaleString("en-us") : String(d))
   }
 
   const stats: TooltipStats = {

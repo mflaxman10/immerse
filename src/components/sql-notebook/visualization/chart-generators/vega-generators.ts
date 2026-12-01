@@ -28,9 +28,9 @@ import {
 const UNBINNED = "Unbinned"
 const getMinMax = (data: any, column: string, stride: number): number[] => {
   const validNumbers = data
-    .map((item) => item[column])
-    .filter((value) => typeof value === "number" && !isNaN(value))
-    .sort((a, b) => a - b)
+    .map((item: any) => item[column])
+    .filter((value: any) => typeof value === "number" && !isNaN(value))
+    .sort((a: any, b: any) => a - b)
 
   if (validNumbers.length === 0) {
     return [null, null]
@@ -41,7 +41,7 @@ const getMinMax = (data: any, column: string, stride: number): number[] => {
 
 const calculateStride = (data: any, dimension: string): number | string => {
   // Step 1: Use a Set to get unique values for the specified dimension
-  const groupedValues = [...new Set(data.map((item) => item[dimension]))]
+  const groupedValues = [...new Set(data.map((item: any) => item[dimension]))]
 
   // Step 2: Sort the grouped values
   const numericValues = groupedValues.map(Number)
@@ -55,7 +55,7 @@ const calculateStride = (data: any, dimension: string): number | string => {
 
   // Step 4: Count occurrences of each difference
   const differenceCounts = differences.reduce((acc, diff) => {
-    acc[diff] = (acc[diff] || 0) + 1
+    ;(acc as any)[diff] = ((acc as any)[diff] || 0) + 1
     return acc
   }, {})
 
@@ -65,12 +65,12 @@ const calculateStride = (data: any, dimension: string): number | string => {
     return UNBINNED
   }
   const mostCommonDifference = differenceKeys.reduce((a, b) =>
-    differenceCounts[a] > differenceCounts[b] ? a : b
+    (differenceCounts as any)[a] > (differenceCounts as any)[b] ? a : b
   )
 
   // Step 6: Check if the most common difference occurs in at least 70% of cases
   const majorityThreshold = 0.1
-  const majorityCount = differenceCounts[mostCommonDifference]
+  const majorityCount = (differenceCounts as any)[mostCommonDifference]
   const isConsistentStride =
     majorityCount / differences.length >= majorityThreshold
 
@@ -1269,7 +1269,7 @@ export const heatmap = (
       ],
       settings: {
         binnableFields: [ChartFieldAssignment.X, ChartFieldAssignment.Y],
-        binned: xBinning && yBinning
+        binned: (xBinning && yBinning) as any
       },
       update: heatmap
     }

@@ -2,13 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { useEffect, useState } from "react"
-import { TSourceType } from "@heavyai/connector/dist/browser-connector"
 import { parseFilenameForSourceType } from "../utils/source-type-heuristics"
 import { SOURCE_TYPE_OPTIONS } from "../constants"
 
 type SourceType = {
   label: string
-  value: TSourceType
+  value: any
 }
 
 export const useSourceType = (path: string) => {

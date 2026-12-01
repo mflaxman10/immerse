@@ -69,7 +69,7 @@ const OrdinalColorPalette: FC<Props> = ({
     }
   }
 
-  const saveCurrentlyEditingColor = (color) => {
+  const saveCurrentlyEditingColor = (color: any) => {
     const newColorPalette = [...selectedColorPalette]
     newColorPalette[currentColorIndex] = color
     const newColorPalettes = [...colorPalettes]

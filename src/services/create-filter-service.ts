@@ -3,7 +3,7 @@
 
 import { createParser } from "@heavyai/data-layer"
 
-export const isValidFilter = (f) =>
+export const isValidFilter = (f: any) =>
   !f.error &&
   !f.loading &&
   Boolean(

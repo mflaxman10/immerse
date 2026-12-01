@@ -27,7 +27,7 @@ type Props = {
   isLoadingDataSources: boolean
 }
 
-const mapStateToProps = (state) => ({
+const mapStateToProps = (state: any) => ({
   dataSources: sortedDataSourcesSelector(
     state.dashboard.dataSources,
     state.tables.list

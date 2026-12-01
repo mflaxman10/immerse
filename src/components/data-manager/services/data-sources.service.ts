@@ -16,10 +16,6 @@ import {
   mapRefreshInfoFields,
   mapRowDescriptorFields
 } from "../utils/thrift-data-type-mappers"
-import {
-  TColumnType,
-  TTableRefreshInfo
-} from "@heavyai/connector/dist/browser-connector"
 
 /**
  * Maps thrift enums from numbers to strings--row descriptors returned from detectColumnTypes
@@ -30,7 +26,7 @@ const getBaseCreateConnectorConfig = (
 ) => ({
   ...remoteConnectorConfig,
   rowDescriptor: mapRowDescriptorFields(
-    remoteConnectorConfig.rowDescriptor as TColumnType[]
+    remoteConnectorConfig.rowDescriptor as any[]
   ),
   ...(remoteConnectorConfig.copyParams && {
     copyParams: mapCopyParamsFields(remoteConnectorConfig.copyParams)
@@ -143,7 +139,7 @@ export const renameConnectedTableColumns = async (
 
 export const updateConnectedTableRefreshSchedule = async (
   tableName: string,
-  refreshInfo: TTableRefreshInfo
+  refreshInfo: any
 ): Promise<Response> =>
   await fetch(
     `${APP_CONFIG.url}/tables/connected/${tableName}/refresh-schedule`,

@@ -24,7 +24,7 @@ interface DateFormattingProps {
   multiSource?: boolean
   formatType?: string
 }
-const defaultArray = []
+const defaultArray: any = []
 const selectorsWithDateFormat = (pipe as any)(
   filter((selector: any) => !selector.extract),
   uniqWith(
@@ -71,7 +71,7 @@ export default class DateFormatting extends React.Component<
         }
       />
     ))
-  onDateValueChange = (option: DateOption, selectorIndex?) => {
+  onDateValueChange = (option: DateOption, selectorIndex?: any) => {
     this.props.onDateFormat(
       option ? option.value : null,
       typeof selectorIndex === "undefined" ? null : selectorIndex,

@@ -7,5 +7,7 @@ import {
 } from "components/control-panel/featureflags"
 
 export const useSharedSettingsEnabled = () => {
-  return getFeatureFlag(available_feature_flags.ENABLE_SHARED_COLOR_SETTINGS)
+  return getFeatureFlag(
+    (available_feature_flags as any).ENABLE_SHARED_COLOR_SETTINGS
+  )
 }

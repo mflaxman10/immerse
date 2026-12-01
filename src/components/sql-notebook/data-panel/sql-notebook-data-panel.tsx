@@ -139,7 +139,11 @@ export const SqlNotebookDataPanel = ({
         disabledTooltip: "Focus on SQL Editor to copy"
       }
     ]
-    if (getFeatureFlag(available_feature_flags.ENABLE_COLUMN_DATA_PREVIEW)) {
+    if (
+      getFeatureFlag(
+        (available_feature_flags as any).ENABLE_COLUMN_DATA_PREVIEW
+      )
+    ) {
       actions.unshift({
         Icon: ({ item }: { item: ColumnMetadata }) => {
           return (

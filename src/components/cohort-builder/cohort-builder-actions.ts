@@ -19,7 +19,10 @@ export const hideCohortBuilderModal = () => ({
   type: HIDE_COHORT_BUILDER_MODAL
 })
 
-export const createCohort = (cohortData) => (dispatch, getState) => {
+export const createCohort = (cohortData: any) => (
+  dispatch: any,
+  getState: any
+) => {
   const store = getState()
   const dataSource = cohortData.dataSource
   const dimension = cohortData.label
@@ -32,7 +35,10 @@ export const createCohort = (cohortData) => (dispatch, getState) => {
   dispatch(hideCohortBuilderModal())
 }
 
-export const editCohort = (cohortData) => (dispatch, getState) => {
+export const editCohort = (cohortData: any) => (
+  dispatch: any,
+  getState: any
+) => {
   const store = getState()
   const dataSource = cohortData.dataSource
   const table = cohortData.table

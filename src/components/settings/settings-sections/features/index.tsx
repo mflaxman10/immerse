@@ -21,7 +21,7 @@ const defaultState = {
   candidates: {}
 }
 
-const searchForFlag = (search, setSearch, setCandidates) => {
+const searchForFlag = (search: any, setSearch: any, setCandidates: any) => {
   const searchRegex = new RegExp(search, "i")
 
   const candidates = getAllFeatureFlagGroups().reduce(
@@ -62,7 +62,7 @@ const FeatureSettings = () => {
 
   // FIXME: This immediately saves changes in local storage; replace when persistence is added
   const updateState = useCallback(
-    (key, value) => {
+    (key: any, value: any) => {
       setFlagValues({
         ...flagValues,
         [key]: value
@@ -77,7 +77,7 @@ const FeatureSettings = () => {
       FEATUREFLAG_DEFINITIONS.filter(
         (def) =>
           !def.hidden &&
-          (search.length === 0 || candidates[def.key]) &&
+          (search.length === 0 || (candidates as any)[def.key]) &&
           checkPermission(def.permission, permission)
       ),
 

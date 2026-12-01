@@ -34,9 +34,9 @@ type Props = {
 }
 
 const handleFileLoad = (
-  reader,
-  setDashboardToImport,
-  setFileLoadError
+  reader: any,
+  setDashboardToImport: any,
+  setFileLoadError: any
 ) => () => {
   try {
     // Include \r in case user modified/saved on Windows
@@ -52,12 +52,15 @@ const handleFileLoad = (
   }
 }
 
-const handleFileError = (setFileLoadError) => () => {
+const handleFileError = (setFileLoadError: any) => () => {
   setFileLoadError(FILE_READ_ERROR)
 }
 
-const dropzoneEventHandlers = (setDashboardToImport, setFileLoadError) => ({
-  addedfile: (file) => {
+const dropzoneEventHandlers = (
+  setDashboardToImport: any,
+  setFileLoadError: any
+) => ({
+  addedfile: (file: any) => {
     const reader = new FileReader()
 
     setDashboardToImport(null)
@@ -84,11 +87,15 @@ const dropzoneEventHandlers = (setDashboardToImport, setFileLoadError) => ({
   }
 })
 
-const handleClose = (hideModal) => () => {
+const handleClose = (hideModal: any) => () => {
   hideModal()
 }
 
-const handleImport = (hideModal, importDashboard, dashboardToImport) => () => {
+const handleImport = (
+  hideModal: any,
+  importDashboard: any,
+  dashboardToImport: any
+) => () => {
   importDashboard(
     dashboardToImport.title,
     dashboardToImport.metadata,

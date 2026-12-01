@@ -90,8 +90,8 @@ const AggregateSubComponent: FC<Props> = ({
             // # Unique for non-numeric. Stubbing these components with null is a way
             // to do this for MultiSelect (react-select)
             ...(!enabled && {
-              DropdownIndicator: () => null,
-              IndicatorSeparator: () => null
+              DropdownIndicator: (): any => null,
+              IndicatorSeparator: (): any => null
             })
           }}
         />

@@ -38,7 +38,7 @@ const mapStateToProps = ({ charts }: AppState, { chartId }: OwnProps) => {
     currentSortOrder: chart.vegaSortColumn.order,
     dimensions,
     measures,
-    defaultAggregation: CHART_DEFS[chart.type].defaultAggregation
+    defaultAggregation: (CHART_DEFS as any)[chart.type].defaultAggregation
   }
 }
 

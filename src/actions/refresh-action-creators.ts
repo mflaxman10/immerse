@@ -44,7 +44,7 @@ export const updateConfigInstanceCache = (configInstanceJSON: string) => {
   lastSettings = cloneDeep(configInstanceJSON)
 }
 
-export const setAndCacheConfigurationInstance = async (payload) => {
+export const setAndCacheConfigurationInstance = async (payload: any) => {
   const settingsResponse = await setConfigurationInstance(payload)
 
   if (settingsResponse.ok) {

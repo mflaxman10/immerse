@@ -128,9 +128,9 @@ export const SqlNotebookAnalysisInputCell = ({
           </TextField>
           <footer>
             <div>
-              {getFeatureFlag(available_feature_flags.ENABLE_TRANSCRIPTION) && (
-                <WhisperRecorder onTranscriptUpdate={setQuery} />
-              )}
+              {getFeatureFlag(
+                (available_feature_flags as any).ENABLE_TRANSCRIPTION
+              ) && <WhisperRecorder onTranscriptUpdate={setQuery} />}
               <div className="cell-type-toggle">
                 <label>SQL Editor</label>
                 <Switch

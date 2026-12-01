@@ -45,7 +45,10 @@ export const SUBMIT_DASHBOARD_FILTER = "SUBMIT_DASHBOARD_FILTER"
 export const SUBMIT_PREFILTER = "SUBMIT_PREFILTER"
 export const SUBMIT_COHORT_AGGREGATE_FILTER = "SUBMIT_COHORT_AGGREGATE_FILTER"
 
-export const shouldTransferOldValues = (activeRowData, existingFilterData) =>
+export const shouldTransferOldValues = (
+  activeRowData: any,
+  existingFilterData: any
+) =>
   typeCategory({ dataType: existingFilterData.dataType }) ===
     typeCategory({ dataType: activeRowData.type }) &&
   !existingFilterData.overwrite &&
@@ -57,7 +60,11 @@ export const shouldTransferOldValues = (activeRowData, existingFilterData) =>
   ) &&
   activeRowData.is_array === existingFilterData.dataTypeIsArray
 
-const submitCohort = async (existingFilterData, activeRowData, dispatch) => {
+const submitCohort = async (
+  existingFilterData: any,
+  activeRowData: any,
+  dispatch: any
+) => {
   const { dimension, filter } = activeRowData.cohortData
   const name = existingFilterData.name || pushid()
   await dispatch(setDashboardCohort(dimension, filter, name))
@@ -66,9 +73,9 @@ const submitCohort = async (existingFilterData, activeRowData, dispatch) => {
 }
 
 const submitDashboardFilterEdit = async (
-  existingFilterData,
-  activeRowData,
-  dispatch
+  existingFilterData: any,
+  activeRowData: any,
+  dispatch: any
 ) => {
   const { value, start, end, optionName, name, dataType } = existingFilterData
   const { table, source, type, is_array } = activeRowData
@@ -100,8 +107,8 @@ const submitDashboardFilterEdit = async (
 
 const submitDashboardFilter = async (
   existingFilterData = {},
-  activeRowData,
-  dispatch
+  activeRowData: any,
+  dispatch: any
 ) => {
   const { source, table, label, type, is_array, is_join } = activeRowData
   const { name } = existingFilterData as any
@@ -150,7 +157,11 @@ const submitDashboardFilter = async (
   }
 }
 
-const submitChartFilterEdit = (existingFilterData, activeRowData, dispatch) => {
+const submitChartFilterEdit = (
+  existingFilterData: any,
+  activeRowData: any,
+  dispatch: any
+) => {
   const { chartId, layerId, optionName, name } = existingFilterData
   const { source, table, label, type, is_join } = activeRowData
 
@@ -164,10 +175,10 @@ const submitChartFilterEdit = (existingFilterData, activeRowData, dispatch) => {
 }
 
 const submitPreFilter = (
-  existingFilterData,
-  activeRowData,
-  shouldEnable,
-  dispatch
+  existingFilterData: any,
+  activeRowData: any,
+  shouldEnable: any,
+  dispatch: any
 ) => {
   const activeRow = activeRowData
   const { chartId, layerId } = existingFilterData
@@ -229,27 +240,27 @@ const submitPreFilter = (
 // (as a filter, not in the cohort builder), and wants to switch out the
 // cohort being used with a different cohort
 const switchSelectedDashboardCohort = (
-  existingFilterData,
-  activeRowData,
-  dispatch
+  existingFilterData: any,
+  activeRowData: any,
+  dispatch: any
 ) => {
   dispatch(clearFilterByName(existingFilterData.name))
   submitCohort(existingFilterData, activeRowData, dispatch)
 }
 
 const switchSelectedChartCohort = (
-  existingFilterData,
-  activeRowData,
-  dispatch
+  existingFilterData: any,
+  activeRowData: any,
+  dispatch: any
 ) => {
   dispatch(clearFilterByName(existingFilterData.name))
   submitCohort(existingFilterData, activeRowData, dispatch)
 }
 
 const submitCohortAggregateFilterEdit = (
-  existingFilterData,
-  activeRowData,
-  dispatch
+  existingFilterData: any,
+  activeRowData: any,
+  dispatch: any
 ) => {
   const {
     value,
@@ -276,9 +287,9 @@ const submitCohortAggregateFilterEdit = (
 }
 
 const submitCohortAggregateFilter = (
-  existingFilterData,
-  activeRowData,
-  dispatch
+  existingFilterData: any,
+  activeRowData: any,
+  dispatch: any
 ) => {
   if (existingFilterData.name) {
     if (existingFilterData.dataExpression.value === activeRowData.value) {
@@ -315,11 +326,11 @@ const submitCohortAggregateFilter = (
 
 // This thunk gets passed the Data Selection Modal props and state
 export const selectFilterColumn = (
-  existingFilterData,
-  activeRowData,
-  columnSelectAction,
-  shouldEnable
-) => (dispatch) => {
+  existingFilterData: any,
+  activeRowData: any,
+  columnSelectAction: any,
+  shouldEnable: any
+) => (dispatch: any) => {
   // These are all the actions that can get called when the user clicks the
   // "apply" button
   switch (columnSelectAction) {

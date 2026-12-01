@@ -58,7 +58,7 @@ import { useImmerseUITheme } from "utils/theme/use-immerse-ui-theme"
 import { ImmerseUITheme } from "utils/theme/types"
 
 export const PIN_GLOBAL_SIDE_NAV_CACHE_KEY = "pinGlobalSideNav"
-const { GLOBAL_SIDE_NAV } = available_feature_flags
+const { GLOBAL_SIDE_NAV } = available_feature_flags as any
 
 const GlobalSideNav = ({
   isDemo,
@@ -80,7 +80,7 @@ const GlobalSideNav = ({
   unsavedDashboard,
   provideNavWarning,
   canEditDashboard
-}) => {
+}: any) => {
   const [isExpanded, setIsExpanded] = useState(false)
   const { setTheme } = useImmerseUITheme()
   useEffect(() => {
@@ -271,19 +271,19 @@ const GlobalSideNav = ({
                       isOpen: userMenuOpen,
                       onToggleOpen: actions.toggleUserMenu,
                       username,
-                      wrapDatabaseChange: (next) =>
+                      wrapDatabaseChange: (next: any) =>
                         unsavedWrapDatabaseChangeHandler({
                           next,
                           actions,
                           unsavedDashboard
                         }),
                       themeTint,
-                      onThemeSelection: (themeName) => {
+                      onThemeSelection: (themeName: any) => {
                         setTheme(themeName as ImmerseUITheme)
                         actions.setCurrentTheme(themeName, charts, user)
                         actions.toggleUserMenu()
                       },
-                      onTintSelection: (color) => {
+                      onTintSelection: (color: any) => {
                         throttledSetThemeTint(color)
                       },
                       onCancelClick: actions.cancelQueries,

@@ -86,8 +86,8 @@ import { CHART_TYPES } from "constants/chart-types"
 import { isBaseDimCategoricalColoringChart } from "reducers/charts/helpers/color-helpers"
 
 export const addDataSelection = (chartId: string) => async (
-  dispatch,
-  getState
+  dispatch: any,
+  getState: any
 ) => {
   await dispatch(addDataSelectionDirect(chartId))
 
@@ -102,8 +102,8 @@ export const addDataSelection = (chartId: string) => async (
 }
 
 export const removeDataSelection = (chartId: string, layerId: string) => (
-  dispatch,
-  getState
+  dispatch: any,
+  getState: any
 ) => {
   const { dataSelections, selectedLayerId } = getState().charts[
     chartId
@@ -147,7 +147,7 @@ export const selectTable = (
   chartId: string,
   layerId: string,
   dataSource: string
-) => async (dispatch, getState, services) => {
+) => async (dispatch: any, getState: any, services: any) => {
   const queuedConnector = createQueuedConnector({
     connector: services.get("DbCon"),
     dashboardId: getState().dashboard.id,
@@ -223,7 +223,7 @@ export const setMeasure = (
   measureName: BarMeasureName,
   measureIndex: number | null,
   measure: MeasureExpression
-) => async (dispatch, getState, services) => {
+) => async (dispatch: any, getState: any, services: any) => {
   const state = getState()
   const chart = state.charts[chartId]
   const layerIndex = getLayerIndex(chart.dataSelections, layerId)
@@ -248,7 +248,7 @@ export const setMeasure = (
     }
 
     const countOfMeasures = chart.dataSelections.reduce(
-      (acc, ds) => acc + ds.measures.size.length,
+      (acc: any, ds: any) => acc + ds.measures.size.length,
       0
     )
     // rotate through theme colors for each measure
@@ -307,13 +307,13 @@ export const setMeasureOption = (
   measureName: BarMeasureName,
   measureIndex: number | null,
   option: MeasureOption
-) => (dispatch, getState) => {
+) => (dispatch: any, getState: any) => {
   const { charts } = getState()
   const chart = charts[chartId]
   const dataSelection = getLayerById(chart.dataSelections, layerId)
   const table = dataSelection?.table?.name
   if (table) {
-    const omitAggregation = chart.type === CHART_TYPES.BOX_PLOT
+    const omitAggregation = chart.type === (CHART_TYPES as any).BOX_PLOT
     const measure = makeMeasureExpressionFromMeasureOption(
       table,
       option,
@@ -322,7 +322,7 @@ export const setMeasureOption = (
     )
     if (measureName === "size") {
       const markType =
-        chart.type === CHART_TYPES.BOX_PLOT
+        chart.type === (CHART_TYPES as any).BOX_PLOT
           ? VegaMarkTypes.BOX
           : VegaMarkTypes.BAR
       const sizeMeasure = {
@@ -347,8 +347,8 @@ export const getMeasureExpressionByLayerId = (
   measureExpressionIndex: number | null,
   measureExpressionName: BarMeasureName
 ) => (
-  dispatch,
-  getState
+  dispatch: any,
+  getState: any
 ): MeasureExpression | ComboSizeMeasureExpression | null => {
   const { charts } = getState()
   const chart = charts[chartId]
@@ -376,7 +376,7 @@ export const setMeasureAggregate = (
   measureName: BarMeasureName,
   measureIndex: number | null,
   aggregate: Aggregate
-) => (dispatch) => {
+) => (dispatch: any) => {
   const measureExpression = dispatch(
     getMeasureExpressionByLayerId(chartId, layerId, measureIndex, measureName)
   )
@@ -396,8 +396,8 @@ export const setMeasureAggregate = (
 }
 
 const buildParameterizedCustomSelectorFromOption = (
-  option,
-  table
+  option: any,
+  table: any
 ): CustomSqlExpression => ({
   type: "custom_sql",
   table,
@@ -413,8 +413,8 @@ export const setParameterizedCustomMeasureFromDropdown = (
   layerId: string,
   measureName: BarMeasureName,
   measureIndex: number | null,
-  option
-) => (dispatch, getState) => {
+  option: any
+) => (dispatch: any, getState: any) => {
   const { charts } = getState()
   const chart = charts[chartId]
   const dataSelection = getLayerById(chart.dataSelections, layerId)
@@ -428,7 +428,7 @@ export const setParameterizedCustomMeasureFromDropdown = (
 
     if (measureName === "size") {
       const markType =
-        chart.type === CHART_TYPES.BOX_PLOT
+        chart.type === (CHART_TYPES as any).BOX_PLOT
           ? VegaMarkTypes.BOX
           : VegaMarkTypes.BAR
       const sizeMeasure = {
@@ -454,7 +454,7 @@ export const editCustomSqlMeasure = (
   layerId: string,
   measureName: BarMeasureName,
   measureIndex: number | null
-) => (dispatch, getState) => {
+) => (dispatch: any, getState: any) => {
   const { charts } = getState()
   const dataSelection = getLayerById(charts[chartId].dataSelections, layerId)
   const table = dataSelection?.table?.name
@@ -510,7 +510,7 @@ export const clearMeasure = (
   layerId: string,
   measureName: BarMeasureName,
   measureIndex: number | null
-) => async (dispatch) => {
+) => async (dispatch: any) => {
   if (measureName === "color") {
     dispatch(clearColorDomain(chartId))
     dispatch(toggleColorMeasurePaletteReversal(chartId, false))
@@ -528,8 +528,8 @@ export const clearMeasure = (
 // Checks the chart's base dimensions and either initializes or clears
 // the base dimension scale settings as required
 const touchBaseDimensionScale = (chartId: string) => async (
-  dispatch,
-  getState
+  dispatch: any,
+  getState: any
 ) => {
   const chart = getState().charts[chartId]
   const { binSettings } = chart as VegaComboChart
@@ -559,7 +559,7 @@ export const setDimension = (
   dimensionName: BarDimensionName,
   dimensionIndex: number | null,
   expression: DimensionExpression
-) => async (dispatch, getState) => {
+) => async (dispatch: any, getState: any) => {
   const state = getState()
   const chart = state.charts[chartId]
   if (dimensionName === "xAxis") {
@@ -611,7 +611,7 @@ export const setDimensionColumn = (
   dimensionName: BarDimensionName,
   dimensionIndex: number | null,
   column: Column
-) => async (dispatch, getState) => {
+) => async (dispatch: any, getState: any) => {
   const { charts } = getState()
   const chart = charts[chartId]
   const dataSelection = getLayerById(chart.dataSelections, layerId)
@@ -643,8 +643,8 @@ export const setParameterizedCustomDimensionFromDropdown = (
   layerId: string,
   dimensionName: BarDimensionName,
   dimensionIndex: number | null,
-  option
-) => (dispatch, getState) => {
+  option: any
+) => (dispatch: any, getState: any) => {
   const { charts } = getState()
   const chart = charts[chartId]
   const dataSelection = getLayerById(chart.dataSelections, layerId)
@@ -668,8 +668,8 @@ export const editParameterizedCustomSql = (
   selectorName: BarMeasureName | BarDimensionName,
   selectorIndex: number | null,
   customSQLType: CustomSQLTypes,
-  existingCustomSql
-) => (dispatch, getState) => {
+  existingCustomSql: any
+) => (dispatch: any, getState: any) => {
   const { charts } = getState()
   const dataSelection = getLayerById(charts[chartId].dataSelections, layerId)
   const table = dataSelection?.table?.name
@@ -694,7 +694,7 @@ export const editCustomSqlDimension = (
   layerId: string,
   dimensionName: BarDimensionName,
   dimensionIndex: number | null
-) => (dispatch, getState) => {
+) => (dispatch: any, getState: any) => {
   const { charts } = getState()
   const dataSelection = getLayerById(charts[chartId].dataSelections, layerId)
   const table = dataSelection?.table?.name
@@ -749,7 +749,7 @@ export const clearDimension = (
   layerId: string,
   dimensionName: BarDimensionName,
   dimensionIndex: number | null
-) => async (dispatch) => {
+) => async (dispatch: any) => {
   await Promise.all([
     dispatch(
       clearDimensionDirect(chartId, layerId, dimensionName, dimensionIndex)
@@ -759,17 +759,18 @@ export const clearDimension = (
   ])
 }
 
-export const clearParameterizedCustomDimensionSelectors = (chartId, value) => (
-  dispatch
-) => {
+export const clearParameterizedCustomDimensionSelectors = (
+  chartId: any,
+  value: any
+) => (dispatch: any) => {
   dispatch(clearCustomDimensionsByValue(chartId, value))
   dispatch(touchBaseDimensionScale(chartId))
   dispatch(clearCrossFilters(chartId))
 }
 
 export const toggleNullDimensionsEnabled = (chartId: string) => async (
-  dispatch,
-  getState
+  dispatch: any,
+  getState: any
 ) => {
   const chart = getState().charts[chartId] as VegaComboChart
 

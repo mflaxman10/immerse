@@ -101,23 +101,24 @@ import { clearParametersData } from "../components/parameters/actions"
 import { getFields } from "services/ImmerseCrossFilter/utils"
 import { setDashboardStyles } from "./user-configurable-ui-action-creators"
 import { getTablesForDataSource } from "components/join-manager/utils"
-const { DASHBOARD_TABS } = available_feature_flags
+const { DASHBOARD_TABS } = available_feature_flags as any
 
-let streamingIntervalId = null
+let streamingIntervalId: any = null
 
-const isNotDashboardFilterError = (dashboardFilter) => !dashboardFilter.error
+const isNotDashboardFilterError = (dashboardFilter: any) =>
+  !dashboardFilter.error
 const removeErrorFilters = over(
   lensProp("filters"),
   filter(isNotDashboardFilterError)
 )
-const addVersionNumberToDashboard = (state) =>
+const addVersionNumberToDashboard = (state: any) =>
   over(
     lensProp("dashboard"),
     assoc("version", view(lensPath(["connection", "version"]), state)),
     state
   )
 
-const normalizeChartBasemap = (chart) => {
+const normalizeChartBasemap = (chart: any) => {
   if (
     chart?.basemap?.label === MINIMALIST_THEME_LABEL &&
     isLegacyMinimalistBasemapValue(chart.basemap.value)
@@ -142,7 +143,7 @@ const normalizeChartsBasemap = (charts = {}) =>
     ])
   )
 
-export const normalizeMinimalistBasemapState = (state) => {
+export const normalizeMinimalistBasemapState = (state: any) => {
   if (!state || typeof state !== "object") {
     return state
   }
@@ -203,7 +204,7 @@ export const pickStateForViewState = (compose as any)(
   addVersionNumberToDashboard
 )
 
-const mapTabState = (state) => {
+const mapTabState = (state: any) => {
   const {
     dashboard: {
       selectedTabId,
@@ -249,9 +250,9 @@ const mapTabState = (state) => {
 }
 
 const dashboardStateWithNewTitle = (
-  tabs,
-  deserializedDashboardState,
-  uniqueTitle
+  tabs: any,
+  deserializedDashboardState: any,
+  uniqueTitle: any
 ) => {
   return tabs
     ? {
@@ -297,8 +298,8 @@ export const mapStateToSerializedViewState = (compose as any)(
   pickStateForViewState
 )
 
-export function setCurrentDataSourceByChartId(chartId) {
-  return (dispatch, getState) => {
+export function setCurrentDataSourceByChartId(chartId: any) {
+  return (dispatch: any, getState: any) => {
     const chart = getState().charts[chartId]
     if (chart) {
       dispatch(setCurrentDataSource(chart.dataSource))
@@ -306,7 +307,7 @@ export function setCurrentDataSourceByChartId(chartId) {
   }
 }
 
-export function setDataSources({ currentDataSource, dataSources }) {
+export function setDataSources({ currentDataSource, dataSources }: any) {
   return {
     type: SET_DATASOURCES,
     currentDataSource,
@@ -314,21 +315,21 @@ export function setDataSources({ currentDataSource, dataSources }) {
   }
 }
 
-export function deleteDataSource(dataSource) {
+export function deleteDataSource(dataSource: any) {
   return {
     type: DELETE_DATASOURCE,
     dataSource
   }
 }
 
-export function setCurrentDataSource(dataSource) {
+export function setCurrentDataSource(dataSource: any) {
   return {
     type: SET_CURRENT_DATASOURCE,
     dataSource
   }
 }
 
-export function updateDashboardName(title) {
+export function updateDashboardName(title: any) {
   return {
     type: UPDATE_DASHBOARD_NAME,
     payload: {
@@ -337,7 +338,7 @@ export function updateDashboardName(title) {
   }
 }
 
-export function updateDashboardNameFormatted(titleFormatted) {
+export function updateDashboardNameFormatted(titleFormatted: any) {
   return {
     type: UPDATE_DASHBOARD_NAME_FORMATTED,
     payload: {
@@ -347,13 +348,13 @@ export function updateDashboardNameFormatted(titleFormatted) {
 }
 
 export function clearDashboard() {
-  return async (dispatch) => {
+  return async (dispatch: any) => {
     await dispatch({ type: CLEAR_DASHBOARD })
     dispatch(clearParametersData())
   }
 }
 
-export function setColumnMetadata(name, columns, size) {
+export function setColumnMetadata(name: any, columns: any, size: any) {
   return {
     type: INITIALIZE_DASHBOARD,
     name,
@@ -362,7 +363,7 @@ export function setColumnMetadata(name, columns, size) {
   }
 }
 
-export function setJoinTableMetadata(name, columns) {
+export function setJoinTableMetadata(name: any, columns: any) {
   return {
     type: INITIALIZE_JOIN_TABLE,
     name,
@@ -377,10 +378,10 @@ export function clearJoinTable() {
 }
 
 export const getDashboard = (
-  id,
-  selectedFilterSetId,
-  selectedTabId,
-  parametersFromQueryString
+  id: any,
+  selectedFilterSetId: any,
+  selectedTabId: any,
+  parametersFromQueryString: any
 ) => ({
   type: GET_VIEW_AND_LOAD,
   id,
@@ -389,13 +390,16 @@ export const getDashboard = (
   parametersFromQueryString
 })
 
-export const setDashboardTab = (tab) => ({
+export const setDashboardTab = (tab: any) => ({
   type: SET_DASHBOARD_TAB,
   tab
 })
 
 // "Soft" save of current dashboard to in-memory tabs state
-export const softSaveDashboardTab = () => async (dispatch, getState) => {
+export const softSaveDashboardTab = () => async (
+  dispatch: any,
+  getState: any
+) => {
   await dispatch(setDashboardStyles())
   const state = getState()
   const {
@@ -417,24 +421,27 @@ export const softSaveDashboardTab = () => async (dispatch, getState) => {
   }
 }
 
-export const loadDashboardTab = (selectedFilterSetId, selectedTabId) => ({
+export const loadDashboardTab = (
+  selectedFilterSetId: any,
+  selectedTabId: any
+) => ({
   type: LOAD_DASHBOARD_TAB,
   selectedFilterSetId,
   selectedTabId
 })
 
-export const copyCommonTabState = (id) => ({
+export const copyCommonTabState = (id: any) => ({
   type: COPY_COMMON_TAB_STATE,
   id
 })
 
-export const loadDashboardLink = (linkId) => ({
+export const loadDashboardLink = (linkId: any) => ({
   type: GET_VIEW_AND_LOAD,
   link: true,
   linkId
 })
 
-export const addDashboardTab = () => async (dispatch, getState) => {
+export const addDashboardTab = () => async (dispatch: any, getState: any) => {
   await dispatch(updateDashboardSaveState(true))
 
   const tabId = pushid()
@@ -449,7 +456,10 @@ export const addDashboardTab = () => async (dispatch, getState) => {
   await dispatch(addParameterSet({ parent: parent.id, tabId } as any))
 }
 
-export const duplicateDashboardTab = (tabId) => async (dispatch, getState) => {
+export const duplicateDashboardTab = (tabId: any) => async (
+  dispatch: any,
+  getState: any
+) => {
   await dispatch(updateDashboardSaveState(true))
   // We duplicate the "soft saved" tab state, so in case we're duplicating the
   // current tab, ensure that the soft saved state is in sync with the current
@@ -468,15 +478,15 @@ export const duplicateDashboardTab = (tabId) => async (dispatch, getState) => {
   await dispatch(duplicateParameterSet(parameterSetId, newTabId))
 }
 
-export const removeDashboardTab = (tabId, newSelectedTabId) => ({
+export const removeDashboardTab = (tabId: any, newSelectedTabId: any) => ({
   type: REMOVE_DASHBOARD_TAB,
   tabId,
   newSelectedTabId
 })
 
-export const deleteDashboardTab = (tabId, dashboardId) => async (
-  dispatch,
-  getState
+export const deleteDashboardTab = (tabId: any, dashboardId: any) => async (
+  dispatch: any,
+  getState: any
 ) => {
   const {
     dashboard: { tabs = {}, selectedTabId }
@@ -516,7 +526,9 @@ export const deleteDashboardTab = (tabId, dashboardId) => async (
   await dispatch(removeParameterSets(getParameterSetForTabId(tabId)))
 }
 
-export const renameDashboardTab = (tabId, tabName) => (dispatch) => {
+export const renameDashboardTab = (tabId: any, tabName: any) => (
+  dispatch: any
+) => {
   dispatch(updateDashboardSaveState(true))
   dispatch({
     type: RENAME_DASHBOARD_TAB,
@@ -525,7 +537,7 @@ export const renameDashboardTab = (tabId, tabName) => (dispatch) => {
   })
 }
 
-export const setDashboardTabOrder = (orderedTabIds) => (dispatch) => {
+export const setDashboardTabOrder = (orderedTabIds: any) => (dispatch: any) => {
   dispatch(updateDashboardSaveState(true))
   dispatch({
     type: SET_DASHBOARD_TAB_ORDER,
@@ -544,7 +556,10 @@ export const setDashboardTabOrder = (orderedTabIds) => (dispatch) => {
 
   Flags typically correspond to the event's metaKey and shiftKey, respectively.
 */
-export const navigateToDashboard = (dashboardId) => (dispatch, getState) => {
+export const navigateToDashboard = (dashboardId: any) => (
+  dispatch: any,
+  getState: any
+) => {
   const { dashboard, router } = getState()
   const id = dashboardId || (dashboard && dashboard.id)
   const filterSetId = (getSelectedFilterSet(getState()) || {}).id
@@ -577,7 +592,10 @@ export const navigateToDashboard = (dashboardId) => (dispatch, getState) => {
   dispatch(push(route))
 }
 
-export const navigateToChartEditor = (chartId) => (dispatch, getState) => {
+export const navigateToChartEditor = (chartId: any) => (
+  dispatch: any,
+  getState: any
+) => {
   const { dashboard = {}, router } = getState()
 
   const pathname = routeToChartEditor(
@@ -597,8 +615,8 @@ export const navigateToChartEditor = (chartId) => (dispatch, getState) => {
   )
 }
 
-export function saveDashboardSuccess(id, serializedState) {
-  return (dispatch) => {
+export function saveDashboardSuccess(id: any, serializedState: any) {
+  return (dispatch: any) => {
     setTimeout(
       () =>
         dispatch({
@@ -613,7 +631,7 @@ export function saveDashboardSuccess(id, serializedState) {
   }
 }
 
-function cleanUpDataSources(state, dispatch) {
+function cleanUpDataSources(state: any, dispatch: any) {
   const currentSources = getActiveDataSources(state)
   Object.keys(state.dashboard.dataSources).forEach((ds) => {
     if (currentSources.indexOf(ds) === -1) {
@@ -623,7 +641,7 @@ function cleanUpDataSources(state, dispatch) {
 }
 
 export function saveDashboard() {
-  return (dispatch, getState, services) => {
+  return (dispatch: any, getState: any, services: any) => {
     const DbCon = services.get("DbCon")
     cleanUpDataSources(getState(), dispatch)
     const state = getState()
@@ -670,7 +688,7 @@ export function saveDashboard() {
         .then(() => {
           dispatch(saveDashboardSuccess(id, serializedState))
         })
-        .catch((error) =>
+        .catch((error: any) =>
           dispatch({
             error,
             type: SAVE_DASHBOARD_ERROR
@@ -683,12 +701,12 @@ export function saveDashboard() {
         null,
         serializedDashboardMetaData
       )
-        .then((result) => {
+        .then((result: any) => {
           const newId = result[0]
           dispatch(push(`/${getDatabase(getState())}/dashboard/${newId}`))
           dispatch(saveDashboardSuccess(newId, serializedState))
         })
-        .catch((error) =>
+        .catch((error: any) =>
           dispatch({
             error,
             type: SAVE_DASHBOARD_ERROR
@@ -701,11 +719,15 @@ export function saveDashboard() {
 export const COPY_TITLE = "Copy"
 const IMPORT_TITLE = "Import"
 
-export const generateUniqueTitle = (label) => (title, list, nameProp) => {
+export const generateUniqueTitle = (label: any) => (
+  title: any,
+  list: any,
+  nameProp: any
+) => {
   const copyTitleBase = `${title} (${label}`
   const copyNumPosition = -2
 
-  const copyNum = list.reduce((n, item: any) => {
+  const copyNum = list.reduce((n: any, item: any) => {
     const name = item[nameProp]
     if (name && name.includes(copyTitleBase)) {
       const copyNumChar = name.slice(copyNumPosition, -1)
@@ -718,11 +740,11 @@ export const generateUniqueTitle = (label) => (title, list, nameProp) => {
   return copyNum ? `${copyTitleBase} ${copyNum})` : `${copyTitleBase})`
 }
 
-const copyDashboard = (title, serializedState, serializedMetadata) => async (
-  dispatch,
-  _getState,
-  services
-) => {
+const copyDashboard = (
+  title: any,
+  serializedState: any,
+  serializedMetadata: any
+) => async (dispatch: any, _getState: any, services: any) => {
   const DbCon = services.get("DbCon")
 
   const result = await DbCon.createDashboardAsync(
@@ -737,10 +759,10 @@ const copyDashboard = (title, serializedState, serializedMetadata) => async (
   return result
 }
 
-export const copyDashboardWithId = (dashboardId) => async (
-  dispatch,
-  _getState,
-  services
+export const copyDashboardWithId = (dashboardId: any) => async (
+  dispatch: any,
+  _getState: any,
+  services: any
 ) => {
   const DbCon = services.get("DbCon")
 
@@ -784,9 +806,9 @@ export const copyDashboardWithId = (dashboardId) => async (
 }
 
 export const copyCurrentDashboard = () => async (
-  dispatch,
-  getState,
-  services
+  dispatch: any,
+  getState: any,
+  services: any
 ) => {
   const state = getState()
   const DbCon = services.get("DbCon")
@@ -841,10 +863,10 @@ export const copyCurrentDashboard = () => async (
   }
 }
 
-export const exportDashboard = (dashboardId) => async (
-  dispatch,
-  getState,
-  services
+export const exportDashboard = (dashboardId: any) => async (
+  dispatch: any,
+  getState: any,
+  services: any
 ) => {
   const {
     connection: { version }
@@ -877,17 +899,17 @@ export const exportDashboard = (dashboardId) => async (
   }
 }
 
-export const importDashboard = (title, metadata, state) => async (
-  dispatch,
-  _getState,
-  services
-) => {
+export const importDashboard = (
+  title: any,
+  metadata: any,
+  state: any
+) => async (dispatch: any, _getState: any, services: any) => {
   const DbCon = services.get("DbCon")
 
   try {
     const dashboards = await DbCon.getDashboardsAsync()
     const titleUsed = dashboards.some(
-      (dashboard) => dashboard.dashboard_name === title
+      (dashboard: any) => dashboard.dashboard_name === title
     )
 
     const uniqueTitle = titleUsed
@@ -918,7 +940,7 @@ export const importDashboard = (title, metadata, state) => async (
   }
 }
 
-export function setLoadLinkId(id) {
+export function setLoadLinkId(id: any) {
   return {
     type: SET_LOADLINK_ID,
     payload: id
@@ -943,8 +965,8 @@ export function confirmCopyDashboardError() {
   }
 }
 
-export function startStreaming(interval) {
-  return (dispatch) => {
+export function startStreaming(interval: any) {
+  return (dispatch: any) => {
     streamingIntervalId = window.setInterval(
       () => dispatch(refreshDashboard()),
       interval * MS_IN_SECONDS
@@ -968,7 +990,7 @@ export function stopStreaming() {
   window.clearInterval(streamingIntervalId)
 }
 
-export function setStreamingInterval(interval) {
+export function setStreamingInterval(interval: any) {
   return {
     type: SET_STREAMING_INTERVAL_REQUEST,
     interval
@@ -987,7 +1009,7 @@ export function refreshDashboardComplete() {
   }
 }
 
-export function setDashboardPrivileges(privileges) {
+export function setDashboardPrivileges(privileges: any) {
   return {
     type: SET_DASHBOARD_PRIVILEGES,
     payload: privileges
@@ -1046,9 +1068,9 @@ export const setTableListData = (dataSource: string, columns: Column[]) => ({
  * @returns
  */
 export const getTableListData = (dataSource: string) => async (
-  dispatch,
-  _getstate,
-  services
+  dispatch: any,
+  _getstate: any,
+  services: any
 ) => {
   const DbCon = services.get("DbCon")
   const tables = getTablesForDataSource(dataSource)
@@ -1067,7 +1089,7 @@ export const deleteDataSourceData = (tableName: string) => ({
   }
 })
 
-export const setConfigPanelWidth = (width) => ({
+export const setConfigPanelWidth = (width: any) => ({
   type: SET_DASHBOARD_CONFIG_PANEL_WIDTH,
   width
 })

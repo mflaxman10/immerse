@@ -64,7 +64,7 @@ const ChartMargin: FC<Props> = ({ chartSettings, setChartSettings }) => {
           onBlur={(e) => {
             setDashboardGridMargin(e.currentTarget.value)
           }}
-          onKeyUp={(e) => {
+          onKeyUp={(e: any) => {
             if (e.keyCode === KEYCODE.Enter) {
               setDashboardGridMargin(e.currentTarget.value)
             }

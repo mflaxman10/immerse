@@ -15,7 +15,7 @@ import { isOrdinal } from "constants/data-types"
 import { useJoinFromParameter } from "components/join-manager/use-join-from-parameter"
 import { useSelector } from "react-redux"
 import { getFullColumnName } from "components/join-manager/utils"
-import { components, OptionProps } from "react-select"
+import { components } from "react-select"
 import { Column } from "vega/constants/data-selection-types"
 
 import "./EditCrossLink.scss"
@@ -33,11 +33,11 @@ type Props = {
   cancelEdit(): void
 }
 
-function cohortFlag(colA, colB): boolean {
+function cohortFlag(colA: any, colB: any): boolean {
   return (colA && isOrdinal(colA.type)) || (colB && isOrdinal(colB.type))
 }
 
-const OptionWithTooltip = (props: OptionProps) => {
+const OptionWithTooltip = (props: any) => {
   return (
     <div title={props.data.value}>
       <components.Option {...props} />
@@ -110,7 +110,7 @@ const EditCrossLink: FC<Props> = ({
                 }
               : "Source A"
           }
-          onChange={(option) => {
+          onChange={(option: any) => {
             setSourceA(option.value)
             // Clear old column selections if source is changed to prevent
             // source column mismatches
@@ -141,7 +141,7 @@ const EditCrossLink: FC<Props> = ({
                 }
               : "Source B"
           }
-          onChange={(option) => {
+          onChange={(option: any) => {
             setSourceB(option.value)
             // Clear old column selections if source is changed to prevent
             // source column mismatches
@@ -178,7 +178,7 @@ const EditCrossLink: FC<Props> = ({
                   }
                 : "Column A"
             }
-            onChange={(option) => {
+            onChange={(option: any) => {
               setColumnLinks((links) => {
                 const newColumnLinks = [...links]
                 newColumnLinks[index] = {
@@ -218,7 +218,7 @@ const EditCrossLink: FC<Props> = ({
                   }
                 : "Column B"
             }
-            onChange={(option) => {
+            onChange={(option: any) => {
               setColumnLinks((links) => {
                 const newColumnLinks = [...links]
                 newColumnLinks[index] = {
@@ -250,7 +250,7 @@ const EditCrossLink: FC<Props> = ({
 
       <footer>
         <SecondaryButton
-          onClick={(e) => {
+          onClick={(e: any) => {
             e.preventDefault()
             cancelEdit()
 
@@ -264,7 +264,7 @@ const EditCrossLink: FC<Props> = ({
         </SecondaryButton>
         <PrimaryButton
           disabled={shouldDisableSave}
-          onClick={(e) => {
+          onClick={(e: any) => {
             e.preventDefault()
             saveCrossLink({
               id: crossLink.id,

@@ -18,7 +18,10 @@ import {
   storeInLocalStorage
 } from "utils/local-storage"
 
-export const defaultView = { filterViewName: "Unsaved view", filterTags: [] }
+export const defaultView = {
+  filterViewName: "Unsaved view",
+  filterTags: [] as any
+}
 
 type OwnProps = {
   list: FrontEndViewShape[]
@@ -69,7 +72,7 @@ function getDMParsedFilterViews(database: string, username: string) {
  * views directly on the database key.
  * @param filtersObj The property stored directly under the database key
  * */
-function isAssignedToUser(filtersObj) {
+function isAssignedToUser(filtersObj: any) {
   return (
     !filtersObj.hasOwnProperty("views") &&
     !filtersObj.hasOwnProperty("currentFilterView")
@@ -137,7 +140,7 @@ function getCurrentFilterView(
  * Saves the entire dashboardsMgnFilterViews object in the localStorage
  * @param databaseFilterViews
  */
-function setDMFilterViews(databaseFilterViews) {
+function setDMFilterViews(databaseFilterViews: any) {
   storeInLocalStorage(
     "dashboardsMgnFilterViews",
     JSON.stringify(databaseFilterViews)
@@ -217,11 +220,11 @@ function updateDMFilterViewName(
 
   if (
     parsedFilters.views &&
-    parsedFilters.views.find((sfv) =>
+    parsedFilters.views.find((sfv: any) =>
       isEqual(sfv, updateFilterView.oldFilterView)
     )
   ) {
-    const removeFilterIndex = parsedFilters.views.findIndex((sv) =>
+    const removeFilterIndex = parsedFilters.views.findIndex((sv: any) =>
       isEqual(sv, updateFilterView.oldFilterView)
     )
 
@@ -257,9 +260,9 @@ function deleteDMFilterView(
       : {}
   if (
     parsedFilters.views &&
-    parsedFilters.views.find((sfv) => isEqual(sfv, filterView))
+    parsedFilters.views.find((sfv: any) => isEqual(sfv, filterView))
   ) {
-    const removeFilterIndex = parsedFilters.views.findIndex((sv) =>
+    const removeFilterIndex = parsedFilters.views.findIndex((sv: any) =>
       isEqual(sv, filterView)
     )
 
@@ -329,7 +332,7 @@ const DashboardManagerFiltersComponent: FC<OwnProps> = ({
     const newFilterTags = (currentView.filterTags || [])
       .slice()
       .filter(
-        (existingTag) =>
+        (existingTag: any) =>
           Object.keys(existingTag)[0] !== Object.keys(filterTag)[0]
       )
 

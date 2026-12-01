@@ -34,7 +34,7 @@ const {
   MAP_EXPORT_LIMIT,
   TABLE_EXPORT_LIMIT,
   SQLLogging
-} = available_feature_flags
+} = available_feature_flags as any
 
 const MAP_EXPORT_LIMIT_VALUE = getFeatureFlag(MAP_EXPORT_LIMIT)
 const TABLE_EXPORT_LIMIT_VALUE = getFeatureFlag(TABLE_EXPORT_LIMIT)
@@ -87,23 +87,25 @@ const ChartExportModal: FC<Props> = ({
   hideModal: onClose
 }) => {
   const configuredExportLimit =
-    chart.type === CHART_TYPES.TABLE
+    chart.type === (CHART_TYPES as any).TABLE
       ? TABLE_EXPORT_LIMIT_VALUE
       : MAP_EXPORT_LIMIT_VALUE
 
   const layers = (chart.layers || [])
-    .map((layer, index) => ({ index, layer }))
-    .filter(({ layer: { type } }) => type !== "geoheat")
+    .map((layer: any, index: any) => ({ index, layer }))
+    .filter(({ layer: { type } }: any) => type !== "geoheat")
 
   const isSafari =
     /Safari/.test(navigator.userAgent) &&
     /Apple Computer/.test(navigator.vendor)
 
   const [filetype, setFiletype] = useState(
-    chart.type === CHART_TYPES.TABLE ? CSV_FILE_TYPE.value : FILETYPES[0].value
+    chart.type === (CHART_TYPES as any).TABLE
+      ? CSV_FILE_TYPE.value
+      : FILETYPES[0].value
   )
   const [extension, setExtension] = useState(
-    chart.type === CHART_TYPES.TABLE
+    chart.type === (CHART_TYPES as any).TABLE
       ? CSV_FILE_TYPE.extension
       : FILETYPES[0].extension
   )
@@ -112,7 +114,7 @@ const ChartExportModal: FC<Props> = ({
   )
 
   const firstVisibleLayer = layers.length
-    ? layers.find((l) => !isLayerHidden(l.layer))
+    ? layers.find((l: any) => !isLayerHidden(l.layer))
     : chart
   const [layerIndex, setLayerIndex] = useState(
     layers.length ? firstVisibleLayer?.index : 0
@@ -136,11 +138,11 @@ const ChartExportModal: FC<Props> = ({
         ? configuredExportLimit
         : customTableExportLimit
 
-    const newSql = (chart.type === CHART_TYPES.TABLE
+    const newSql = (chart.type === (CHART_TYPES as any).TABLE
       ? setLimitOffsetClause(dcChart.getTableQuery(true), limit)
       : buildRasterExportSql(chartId, chart, layerIndex, limit)
     ).replace(/\n/g, " ") // apparently the backend cannot handle newlines
-    if (getFeatureFlag(available_feature_flags.SQLLogging)) {
+    if (getFeatureFlag((available_feature_flags as any).SQLLogging)) {
       console.log("Export SQL => ", newSql) // eslint-disable-line no-console
     }
     setSql(newSql)
@@ -215,7 +217,7 @@ const ChartExportModal: FC<Props> = ({
       return filename
     }
     // Table chart
-    if (chart.type === CHART_TYPES.TABLE) {
+    if (chart.type === (CHART_TYPES as any).TABLE) {
       return `chart${chartId}_table_${fileNameTimeStamp}${extension}`
     }
 
@@ -236,7 +238,7 @@ const ChartExportModal: FC<Props> = ({
     }
 
     // Table chart
-    if (chart.type === CHART_TYPES.TABLE) {
+    if (chart.type === (CHART_TYPES as any).TABLE) {
       return `chart${chartId}_table`
     }
 
@@ -250,7 +252,7 @@ const ChartExportModal: FC<Props> = ({
   }
   const layerNameValue = getLayerNameValue()
 
-  const layerOptions = layers.map(({ index, layer }) => ({
+  const layerOptions = layers.map(({ index, layer }: any) => ({
     label: `Layer ${index + 1}: ${layer.type}`,
     value: String(index),
     isDisabled: isLayerHidden(layer)
@@ -301,7 +303,7 @@ const ChartExportModal: FC<Props> = ({
           value={process(sql, { trackUsage: false })}
         />
         <div className="chart-export-options">
-          {chart.type === CHART_TYPES.TABLE ? (
+          {chart.type === (CHART_TYPES as any).TABLE ? (
             <>
               {TABLE_EXPORT_OPTIONS.map((option, i) => (
                 <Radio
@@ -386,7 +388,7 @@ const ChartExportModal: FC<Props> = ({
                       ? [COMPRESSION_TYPES[0]]
                       : COMPRESSION_TYPES
                   }
-                  onChange={(option) => setCompressionType(option.value)}
+                  onChange={(option: any) => setCompressionType(option.value)}
                 />
               </>
             )}
@@ -397,10 +399,10 @@ const ChartExportModal: FC<Props> = ({
             value={layerOptions[layerIndex]}
             placeholder={"Layer"}
             options={layerOptions}
-            onChange={(option) => updateLayerIndex(option.value)}
+            onChange={(option: any) => updateLayerIndex(option.value)}
           />
         )}
-        {layers.some((l) => isLayerHidden(l.layer)) && (
+        {layers.some((l: any) => isLayerHidden(l.layer)) && (
           <div className="hidden-layer-warning">
             <Icon icon="error" />
             <p>
@@ -433,7 +435,7 @@ const ChartExportModal: FC<Props> = ({
   )
 }
 
-const mapStateToProps = (state, props) => ({
+const mapStateToProps = (state: any, props: any) => ({
   chart: state.charts[props.chartId]
 })
 

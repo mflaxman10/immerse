@@ -708,7 +708,7 @@ export const formatSqlValue = (
 let dataSourcesAndColumns: Record<string, string[]> = {}
 
 // this is called in reducers/dashboard.js when dataSources is updated
-export const setDataSourcesAndColumns = (dataSources) => {
+export const setDataSourcesAndColumns = (dataSources: any) => {
   if (dataSources) {
     dataSourcesAndColumns = Object.fromEntries(
       Object.entries(dataSources).flatMap(([dataSource, metadata]) =>
@@ -716,7 +716,7 @@ export const setDataSourcesAndColumns = (dataSources) => {
           ? [
               [
                 dataSource,
-                (metadata as any).columnMetadata.map(({ value }) => value)
+                (metadata as any).columnMetadata.map(({ value }: any) => value)
               ]
             ]
           : []
@@ -1188,7 +1188,7 @@ export function buildCohortSql(
     )})
     `
   } else if (
-    getFeatureFlag(available_feature_flags.USE_CACHED_COHORTS) &&
+    getFeatureFlag((available_feature_flags as any).USE_CACHED_COHORTS) &&
     filterMetadata?.cohortDimension.cohortName
   ) {
     const table = (window as any).getCohortTableName(
@@ -1221,7 +1221,7 @@ export function buildCohortSql(
   return ""
 }
 
-export const buildFilterLabel = (filterMetaData) => {
+export const buildFilterLabel = (filterMetaData: any) => {
   if (filterMetaData.label !== undefined && filterMetaData.label.length) {
     return filterMetaData.label
   } else if (
@@ -1262,7 +1262,12 @@ export const buildCohortCountSql = (
   }
 }
 
-export function createUnlikelyStmtFromShape(aabox, xAttr, yAttr, useLonLat) {
+export function createUnlikelyStmtFromShape(
+  aabox: any,
+  xAttr: any,
+  yAttr: any,
+  useLonLat: any
+) {
   let xmin = aabox[HeavyAIDraw.AABox2d.MINX]
   let xmax = aabox[HeavyAIDraw.AABox2d.MAXX]
   let ymin = aabox[HeavyAIDraw.AABox2d.MINY]
@@ -1283,7 +1288,10 @@ export function createUnlikelyStmtFromShape(aabox, xAttr, yAttr, useLonLat) {
   }
 }
 
-export function getDataExpressionsForFilter(filter, dataExpressions?) {
+export function getDataExpressionsForFilter(
+  filter: any,
+  dataExpressions?: any
+) {
   if (!dataExpressions) {
     dataExpressions = new Set()
   }

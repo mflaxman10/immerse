@@ -33,18 +33,23 @@ import { restrictedDimensionTypeKey } from "./remove-selector-reducer"
 import { computeRestricton } from "./charts-reducer"
 
 const defaultBinParams = {
-  max_val: null,
-  min_val: null,
-  maxBinSize: null,
-  currentHighValue: null,
-  currentLowValue: null,
+  max_val: null as any,
+  min_val: null as any,
+  maxBinSize: null as any,
+  currentHighValue: null as any,
+  currentLowValue: null as any,
   autobin: false,
-  numOfBins: null,
+  numOfBins: null as any,
   isBinned: false,
   isBinnable: false
 }
 
-const maybeAddMultiSeriesDimension = (chartId, index, dimension, chartType) =>
+const maybeAddMultiSeriesDimension = (
+  chartId: any,
+  index: any,
+  dimension: any,
+  chartType: any
+) =>
   ifElse(
     () => (chartType === "line" || chartType === "histogram") && index === 1,
     (compose as any)(
@@ -57,7 +62,9 @@ const maybeAddMultiSeriesDimension = (chartId, index, dimension, chartType) =>
     identity
   )
 
-const maybeRestrictDimensionType = (chartId, dimension) => (state) => {
+const maybeRestrictDimensionType = (chartId: any, dimension: any) => (
+  state: any
+) => {
   const sources = values(state[chartId].multiSources || {})
   const currentType = state[chartId][restrictedDimensionTypeKey]
   if (sources.length > 0 && !currentType) {
@@ -68,13 +75,13 @@ const maybeRestrictDimensionType = (chartId, dimension) => (state) => {
 }
 
 export default function addDimensionReducer(
-  state,
-  { index, chartId, dimension, multiSourceIndex }
+  state: any,
+  { index, chartId, dimension, multiSourceIndex }: any
 ) {
   const chartType = state[chartId].type
 
-  function createNewDimension(value) {
-    if (BINABLE_TYPES[dimension.type] && chartType !== "geoheat") {
+  function createNewDimension(value: any) {
+    if ((BINABLE_TYPES as any)[dimension.type] && chartType !== "geoheat") {
       let timeBin = dimension.type in TIME_UNITS ? "auto" : null
       if (value.extract && timeBin) {
         timeBin = value.timeBin

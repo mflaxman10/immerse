@@ -23,7 +23,7 @@ const ImportTableHeader = () => {
     }: AppState) => ({ dbName: database, canCreateTable: createTable })
   )
 
-  return !getFeatureFlag(available_feature_flags.GLOBAL_SIDE_NAV) ? (
+  return !getFeatureFlag((available_feature_flags as any).GLOBAL_SIDE_NAV) ? (
     <>
       <Link to={`/${dbName}/data-manager`} className="tables-nav">
         <Icon icon="chevron_left" />

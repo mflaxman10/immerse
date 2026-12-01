@@ -62,7 +62,7 @@ const AxisLabelWidth: FC<Props> = ({ labelSettings, setLabelSettings }) => {
           onBlur={(e) => {
             setLabelTruncationSettings(e.currentTarget.value)
           }}
-          onKeyUp={(e) => {
+          onKeyUp={(e: any) => {
             if (e.keyCode === KEYCODE.Enter) {
               setLabelTruncationSettings(e.currentTarget.value)
             }
