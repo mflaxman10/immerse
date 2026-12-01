@@ -642,7 +642,6 @@ src/components/sql-notebook/hooks/useShouldFastforward.ts|TS2339|Property 'fastf
 src/components/sql-notebook/hooks/useTemporalStats.ts|TS18048|'dbConRef.current' is possibly 'undefined'.
 src/components/sql-notebook/hooks/useTemporalStats.ts|TS2305|Module '"../data-preview/utils"' has no exported member 'Stat'.
 src/components/sql-notebook/hooks/useTemporalStats.ts|TS2339|Property 'error_message' does not exist on type 'Error'.
-src/components/sql-notebook/redux/sql-notebook-action-creators.ts|TS2339|Property 'columns' does not exist on type 'AST'.
 src/components/sql-notebook/redux/sql-notebook-action-creators.ts|TS2339|Property 'results' does not exist on type 'NotebookCell'.
 src/components/sql-notebook/redux/sql-notebook-action-creators.ts|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'string'.
 src/components/sql-notebook/redux/sql-notebook-action-creators.ts|TS2345|Argument of type '{}' is not assignable to parameter of type 'ResultData'.
@@ -746,81 +745,18 @@ src/components/sql-notebook/visualization/sql-notebook-visualization-view.tsx|TS
 src/components/sql-notebook/visualization/utils.ts|TS2322|Type '{ field: string; type: string; }[]' is not assignable to type 'ChartField[]'.
 src/components/sql-notebook/visualization/utils.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'ChartFieldAssignment'.
 src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'as' does not exist on type '{ expr: { type: string; name: string; args: { type: string; value: object[]; }; over: any; }; }'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'columns' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'columns' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'columns' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'columns' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'columns' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'columns' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'columns' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'columns' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'columns' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'from' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'from' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'geomField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'groupby' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'groupby' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'latField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'limit' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'limit' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'limit' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'limit' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'orderby' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'orderby' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'orderby' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'where' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'where' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'where' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'where' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'where' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'where' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'where' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'where' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'where' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'where' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/ast-helpers.ts|TS2339|Property 'with' does not exist on type 'AST'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-domain.ts|TS2339|Property 'message' does not exist on type 'unknown'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-domain.ts|TS2339|Property 'message' does not exist on type 'unknown'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'columns' does not exist on type 'AST'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'error_msg' does not exist on type 'unknown'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'from' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'geomField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'geomField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'geomField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'geomField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'groupby' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'latField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'latField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'latField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'latField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'latField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'latField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'limit' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'lonField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'lonField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'lonField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'lonField' does not exist on type 'MapSettings'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'message' does not exist on type 'unknown'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'orderby' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'where' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2339|Property 'with' does not exist on type 'AST'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2741|Property 'column' is missing in type '{ type: string; name: string; args: { type: string; value: object[]; }; over: any; }' but required in type '{ type: string; column: string; }'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-geometry-bounds.ts|TS2741|Property 'column' is missing in type '{ type: string; name: string; args: { type: string; value: object[]; }; over: any; }' but required in type '{ type: string; column: string; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-result-count.ts|TS2339|Property 'columns' does not exist on type 'AST'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-result-count.ts|TS2339|Property 'limit' does not exist on type 'AST'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2322|Type 'MapSettings' is not assignable to type 'PointMapSettings'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'border' does not exist on type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; } | { border: boolean; renderLimit: number; } | { strokeWidth: number; renderLimit: number; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'columns' does not exist on type 'AST'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'dotDensity' does not exist on type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; } | { border: boolean; renderLimit: number; } | { strokeWidth: number; renderLimit: number; }'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'error_msg' does not exist on type 'unknown'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'latField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'latField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'lonField' does not exist on type 'MapSettings'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'message' does not exist on type 'unknown'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'pointSize' does not exist on type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; } | { border: boolean; renderLimit: number; } | { strokeWidth: number; renderLimit: number; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'sizeField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'sizeField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'sizeField' does not exist on type 'MapSettings'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'sizeRange' does not exist on type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; }'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2339|Property 'strokeWidth' does not exist on type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; } | { border: boolean; renderLimit: number; } | { strokeWidth: number; renderLimit: number; }'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS2345|Argument of type 'ViewState' is not assignable to parameter of type 'WebMercatorViewportProps'.
@@ -828,8 +764,6 @@ src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.ts|TS236
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2322|Type '{ border: false; }' is not assignable to type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; } | { border: boolean; renderLimit: number; } | { strokeWidth: number; renderLimit: number; }'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2322|Type '{ border: true; }' is not assignable to type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; } | { border: boolean; renderLimit: number; } | { strokeWidth: number; renderLimit: number; }'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2322|Type '{ pointSize: number; dotDensity: false; }' is not assignable to type '{ pointSize: number | ChartField; dotDensity: boolean; renderLimit: number; } | { border: boolean; renderLimit: number; } | { strokeWidth: number; renderLimit: number; }'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2339|Property 'sizeField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2339|Property 'sizeField' does not exist on type 'MapSettings'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'LAYER_TYPE'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'LAYER_TYPE'.
 src/components/sql-notebook/visualization/vega-map/hooks/use-vega-chart.unit.test.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'LAYER_TYPE'.
@@ -840,11 +774,7 @@ src/components/sql-notebook/visualization/vega-map/map-legend/map-legend.tsx|TS1
 src/components/sql-notebook/visualization/vega-map/map-legend/map-legend.tsx|TS2362|The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
 src/components/sql-notebook/visualization/vega-map/map-legend/map-legend.tsx|TS2362|The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
 src/components/sql-notebook/visualization/vega-map/vega-map/vega-line-map.tsx|TS2322|Type 'Dispatch<SetStateAction<{ longitude: number; latitude: number; zoom: number; pitch: number; bearing: number; }>>' is not assignable to type '(vs: ViewState) => void'.
-src/components/sql-notebook/visualization/vega-map/vega-map/vega-line-map.tsx|TS2339|Property 'sizeField' does not exist on type 'MapSettings'.
 src/components/sql-notebook/visualization/vega-map/vega-map/vega-point-map.tsx|TS2322|Type 'Dispatch<SetStateAction<{ longitude: number; latitude: number; zoom: number; pitch: number; bearing: number; }>>' is not assignable to type '(vs: ViewState) => void'.
-src/components/sql-notebook/visualization/vega-map/vega-map/vega-point-map.tsx|TS2339|Property 'latField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/vega-map/vega-point-map.tsx|TS2339|Property 'lonField' does not exist on type 'MapSettings'.
-src/components/sql-notebook/visualization/vega-map/vega-map/vega-point-map.tsx|TS2339|Property 'sizeField' does not exist on type 'MapSettings'.
 src/components/sql-notebook/visualization/vega-map/vega-map/vega-polygon-map.tsx|TS2322|Type 'Dispatch<SetStateAction<{ longitude: number; latitude: number; zoom: number; pitch: number; bearing: number; }>>' is not assignable to type '(vs: ViewState) => void'.
 src/components/sql-notebook/visualization/vega-map/vega-map/vega-raster-map.tsx|TS2322|Type '({ bitmap }: { bitmap: any; }) => void' is not assignable to type 'LayerInputHandler<unknown>'.
 src/components/sql-notebook/visualization/vega-map/vega-map/vega-raster-map.tsx|TS2322|Type 'BaseScale[] | ((vegaMetadata: string, vegaSpec: any) => void)' is not assignable to type 'BaseScale[]'.

@@ -14,6 +14,11 @@ type MapChartType =
 type MapSettingsBase = {
   query: string
   type: MapChartType
+  colorField?: ChartField
+  geomField?: ChartField
+  latField?: ChartField
+  lonField?: ChartField
+  sizeField?: ChartField
 }
 
 export type PointMapSettings = MapSettingsBase & {

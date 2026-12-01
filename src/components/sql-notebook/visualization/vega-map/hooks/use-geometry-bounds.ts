@@ -54,7 +54,7 @@ export const useGeometryBounds = (mapConfig: MapSettings) => {
     const queryAST = getAST(query)
 
     const boundsInnerQuery = "boundsInnerQuery"
-    delete queryAST.limit
+    queryAST.limit = null
     // Use our original query as CTE
     queryAST.with = [
       {
@@ -75,9 +75,9 @@ export const useGeometryBounds = (mapConfig: MapSettings) => {
     ]
 
     // None of this needed in the outer query
-    delete queryAST.groupby
-    delete queryAST.orderby
-    delete queryAST.where
+    queryAST.groupby = null
+    queryAST.orderby = null
+    queryAST.where = null
 
     return {
       query: parser.sqlify(queryAST, parserOptions)

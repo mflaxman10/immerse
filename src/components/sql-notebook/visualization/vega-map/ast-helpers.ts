@@ -16,6 +16,28 @@ export const parserOptions = {
   database: "heavydb"
 }
 
+type SelectAstNode = Extract<AST, { type: "select" }>
+export type SelectAST = Omit<
+  SelectAstNode,
+  | "with"
+  | "columns"
+  | "from"
+  | "where"
+  | "groupby"
+  | "having"
+  | "orderby"
+  | "limit"
+> & {
+  with: any
+  columns: any[]
+  from: any
+  where: any
+  groupby: any
+  having: any
+  orderby: any
+  limit: any
+}
+
 const parser = new Parser()
 
 /**
@@ -24,13 +46,13 @@ const parser = new Parser()
  * @param query Query to get AST for
  * @returns AST from node-sql-parser
  */
-export const getAST = (query: string) => {
+export const getAST = (query: string): SelectAST => {
   const queryAST = parser.astify(query, parserOptions)
-  if (Array.isArray(queryAST)) {
-    return queryAST[0]
-  } else {
-    return queryAST
+  const ast = Array.isArray(queryAST) ? queryAST[0] : queryAST
+  if (ast.type !== "select") {
+    throw new Error("Expected a SELECT query AST")
   }
+  return ast as SelectAST
 }
 
 /**
@@ -147,7 +169,7 @@ export const columnsInExpression = (
  * @param fieldName Field name to find
  * @returns A column matching the alias or column name of the fieldName provided
  */
-export const findQueryColumn = (queryAST: AST, fieldName: string) => {
+export const findQueryColumn = (queryAST: SelectAST, fieldName: string) => {
   // field could be an alias, this grabs the actual column from the AST
   // so we can get the non aliased expression
   return queryAST.columns.find((column) => {
@@ -155,7 +177,10 @@ export const findQueryColumn = (queryAST: AST, fieldName: string) => {
   })
 }
 
-export const filterColumns = (queryAST: AST, fieldNames: Array<string>) => {
+export const filterColumns = (
+  queryAST: SelectAST,
+  fieldNames: Array<string>
+) => {
   return queryAST.columns.filter((column) => {
     return intersection(columnsInExpression(column), fieldNames).length === 0
   })
@@ -297,7 +322,7 @@ export const asContinuousDomainQuery = (query: string, field: string) => {
 
   const domainQuery = "continuousDomainQuery"
   // This is aggregating to 4 values, no limit on CTE query
-  delete queryAST.limit
+  queryAST.limit = null
   // Use our original query as CTE
   queryAST.with = [
     {
@@ -312,9 +337,9 @@ export const asContinuousDomainQuery = (query: string, field: string) => {
   ]
 
   // None of this needed in the outer query
-  delete queryAST.groupby
-  delete queryAST.orderby
-  delete queryAST.where
+  queryAST.groupby = null
+  queryAST.orderby = null
+  queryAST.where = null
   queryAST.columns = [
     expression(aggrFuncWithAlias("MIN", columnExpression(field), "min")),
     expression(aggrFuncWithAlias("MAX", columnExpression(field), "max"))
@@ -520,7 +545,7 @@ export const trimQueryFields = (query: string, fields: string[]) => {
   }
 
   // Should not affect the render unless a user limit is specified under 5M
-  delete queryAST.orderby
+  queryAST.orderby = null
   return parser.sqlify(queryAST, parserOptions)
 }
 
