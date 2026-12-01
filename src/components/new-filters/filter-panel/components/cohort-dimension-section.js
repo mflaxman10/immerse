@@ -33,7 +33,8 @@ class CohortDimensionSection extends PureComponent {
     this.getTotal()
     this.getPartOfTotal()
   }
-  componentDidUpdate(prevProps) {
+  /** @param {any} prevProps */
+componentDidUpdate(prevProps) {
     if (
       JSON.stringify(prevProps.dataSourceFilters) !==
         JSON.stringify(this.props.dataSourceFilters) ||
@@ -58,24 +59,24 @@ class CohortDimensionSection extends PureComponent {
     )
     Services.get("DbCon")
       .queryAsync(totalQuery)
-      .then((res) => {
+      .then((/** @param {any} res */ (res) => {
         const data = res && res[0] && res[0].n
         this.setState({
           total: data || null
         })
-      })
-      .catch((error) => {
+      }))
+      .catch((/** @param {any} error */ (error) => {
         // eslint-disable-next-line no-console
         console.error("Unable to fetch cohort count ", error)
         this.setState({
           total: null
         })
-      })
+      }))
   }
   getPartOfTotal() {
     const filtersForDataSource = this.props.dataSourceFilters
-      .filter((metaData) => metaData.enabled)
-      .map((metaData) => metaData.filter)
+      .filter((/** @param {any} metaData */ (metaData) => metaData.enabled))
+      .map((/** @param {any} metaData */ (metaData) => metaData.filter))
 
     let filter = undefined
     if (filtersForDataSource.length === 0) {
@@ -111,19 +112,19 @@ class CohortDimensionSection extends PureComponent {
     )
     Services.get("DbCon")
       .queryAsync(partOfTotalQuery)
-      .then((res) => {
+      .then((/** @param {any} res */ (res) => {
         const data = res && res[0] && res[0].n
         this.setState({
           partOfTotal: data || null
         })
-      })
-      .catch((error) => {
+      }))
+      .catch((/** @param {any} error */ (error) => {
         // eslint-disable-next-line no-console
         console.error("Unable to fetch cohort count ", error)
         this.setState({
           partOfTotal: null
         })
-      })
+      }))
   }
   debouncedGetPartOfTotal = debounce(
     this.getPartOfTotal,
@@ -197,12 +198,13 @@ CohortDimensionSection.propTypes = {
   })
 }
 
-const mapStateToProps = (state, props) => {
+const mapStateToProps = /** @param {any} state @param {any} props */
+(state, props) => {
   if (props.dataSource && props.dimension) {
     const dataSource = state.dashboard.dataSources[props.dataSource]
     const columns = dataSource && dataSource.columnMetadata
     const column =
-      columns && columns.find(({ value }) => value === props.dimension)
+      columns && columns.find((/** @param {any} param0 */ ({ value }) => value === props.dimension))
     if (column) {
       return { dimensionDataType: column.type }
     }

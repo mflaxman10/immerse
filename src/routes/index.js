@@ -145,7 +145,7 @@ const Routes = () => (
     <Route component={LoggedOutContainer} path={ROUTES.ROUTE_LOGGED_OUT} />
     <AuthProtected
       {...{
-        authenticated: store.getState().connection.isConnected
+        authenticated: /** @type {any} */(store).getState().connection.isConnected
       }}
     >
       <ProtectedRoutes />

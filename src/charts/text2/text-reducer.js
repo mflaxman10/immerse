@@ -4,7 +4,8 @@
 import * as ActionTypes from "./text-action-creators"
 
 export default {
-  [ActionTypes.UPDATE_TEXT](state, { id, text }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_TEXT](state, { id, text }) {
     return {
       ...state,
       [id]: {

@@ -51,13 +51,13 @@ describe("Chart Container Header", () => {
     connection: { harwareInfo: [], roles: [] }
   }
 
-  const renderWithProvider = (chartProps) => {
+  const renderWithProvider = (/** @param {any} chartProps */ (chartProps) => {
     return renderWithRedux(
       <ChartContainerHeader {...chartProps} />,
       null,
       state
     )
-  }
+  })
 
   describe("<ChartContainerHeader />", () => {
     it("should show edit button for chart when on dashboard", () => {
@@ -203,8 +203,10 @@ describe("Chart Container Header", () => {
   })
 
   describe("mapDispatchToProps", () => {
-    let dispatch = null
-    let theActions = null
+    /** @type {any} */
+let dispatch = null
+    /** @type {any} */
+let theActions = null
     beforeEach(() => {
       dispatch = jest.fn()
       const id = 1

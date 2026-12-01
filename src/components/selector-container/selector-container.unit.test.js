@@ -27,7 +27,7 @@ jest.mock("components/selector-pill/selector-pill-parent", () => {
 })
 
 jest.mock("components/selector-pill/make-drop-and-draggable", () => {
-  const identity = (Component) => Component
+  const identity = (/** @param {any} Component */ (Component) => Component)
   return {
     __esModule: true,
     default: identity
@@ -35,19 +35,20 @@ jest.mock("components/selector-pill/make-drop-and-draggable", () => {
 })
 
 describe("Selector Container Component", () => {
-  let latestChildProps = null
+  /** @type {any} */
+let latestChildProps = null
 
-  const withCreateNewCustomSQL = (Component) => (props) => (
+  const withCreateNewCustomSQL = (/** @param {any} Component */ (Component) => (/** @param {any} props */ (props) => (
     <Component {...props} createNewCustomSQL={() => {}} />
-  )
+  )))
 
   const StatefulElement = compose(
     withCreateNewCustomSQL,
     withStateContainer
-  )((props) => {
+  )((/** @param {any} props */ (props) => {
     latestChildProps = props
     return <div className="root" />
-  })
+  }))
 
   describe("Selector State", () => {
     beforeEach(() => {
@@ -55,13 +56,15 @@ describe("Selector Container Component", () => {
       render(<StatefulElement />)
     })
     it("should be initiaized correctly", () => {
-      const props = latestChildProps
+      /** @type {any} */
+const props = latestChildProps
       expect(props.editMode).toEqual(false)
       expect(props.isDropdownOpen).toEqual(false)
       expect(props.showCustom).toEqual(false)
     })
     describe("Handlers", () => {
-      function invokeHandler(name, arg) {
+      /** @param {any} name @param {any} arg */
+function invokeHandler(name, arg) {
         act(() => {
           latestChildProps[name](arg)
         })
@@ -152,7 +155,8 @@ describe("Selector Container Component", () => {
     })
   })
   describe("render", () => {
-    function createElement(givenProps) {
+    /** @param {any} givenProps */
+function createElement(givenProps) {
       const props = {
         editMode: false,
         Popover: () => {},
@@ -178,9 +182,9 @@ describe("Selector Container Component", () => {
     }
     describe("when editMode is true", () => {
       it("should render Popover component", () => {
-        const Popover = ({ children }) => (
+        const Popover = (/** @param {any} param0 */ ({ children }) => (
           <div className="react-popover">{children}</div>
-        )
+        ))
         const element = createElement({
           Popover,
           editMode: true
@@ -328,7 +332,8 @@ describe("Selector Container Component", () => {
     })
 
     describe("on dimensions", () => {
-      let props = null
+      /** @type {any} */
+let props = null
       beforeEach(() => {
         props = {
           chartType: "table",
@@ -341,7 +346,8 @@ describe("Selector Container Component", () => {
       describe("on string dimension option", () => {
         it("should call stopEditingSelector and addSelector", () => {
           const option = { value: "", type: "STR" }
-          const handler = onValueChange(props)
+          /** @type {any} */
+const handler = onValueChange(props)
           handler(option)
           expect(props.addSelector).toHaveBeenCalledWith(props.index, {
             ...option,
@@ -353,7 +359,8 @@ describe("Selector Container Component", () => {
       describe("on numerical dimension option", () => {
         it("should call stopEditingSelector and addSelector", () => {
           const option = { value: "", type: "INT" }
-          const handler = onValueChange(props)
+          /** @type {any} */
+const handler = onValueChange(props)
           handler(option)
           expect(props.addSelector).toHaveBeenCalledWith(props.index, {
             ...option,

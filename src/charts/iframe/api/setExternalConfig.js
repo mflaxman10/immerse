@@ -9,13 +9,13 @@ import { postExternalConfigNotification } from "./registerForExternalConfigNotif
 export const setExternalConfig = async ({ payload = {} }) => {
   const { chartId, config = {} } = payload
 
-  const chart = getStore().getState().charts[chartId]
+  const chart = /** @type {any} */(getStore()).getState().charts[chartId]
 
   let response = { message: "Could not set external config" }
 
   if (chart && chart.type === "iframe") {
     const oldConfig = chart.externalConfig || {}
-    await getStore().dispatch(
+    await /** @type {any} */(getStore()).dispatch(
       updateChart(chartId, { externalConfig: { ...oldConfig, ...config } })
     )
 

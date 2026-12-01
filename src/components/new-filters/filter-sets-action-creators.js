@@ -70,8 +70,9 @@ export function getDefaultFilterSet(id = pushid()) {
   }
 }
 
+/** @param {any} name */
 export function addFilterSet(name, id = pushid(), navigate = true) {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const filterSets = getFilterSets(getState())
     dispatch({
       type: ADD_FILTER_SET,
@@ -90,7 +91,7 @@ export function addFilterSet(name, id = pushid(), navigate = true) {
     const boundingBoxes = Object.entries(charts).reduce(
       (bboxes, [chartId, chart]) => {
         if (chart.mapZoomCenter !== undefined) {
-          bboxes[chartId] = chart.mapZoomCenter
+          ;/** @type {any} */(bboxes)[chartId] = chart.mapZoomCenter
         }
         return bboxes
       },
@@ -108,14 +109,15 @@ export function addFilterSet(name, id = pushid(), navigate = true) {
     // - isRasterChart would also catch scatter and blow up.
     for (const chartId of Object.keys(charts)) {
       if (isMultiLayer(charts[chartId].type)) {
-        await dispatch(setChartZoom(chartId, boundingBoxes[chartId]))
+        await dispatch(setChartZoom(chartId, /** @type {any} */(boundingBoxes)[chartId]))
       }
     }
   }
 }
 
+/** @param {any} id */
 export function duplicateFilterSet(id, newId = pushid()) {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const omnifilters = getState().omnifilters
     const filterSet = getFilterSets(getState())[id]
 
@@ -129,13 +131,14 @@ export function duplicateFilterSet(id, newId = pushid()) {
     for (const filterId of filterSet.filters
       // We're not properly removing filters from filter sets right now.
       // Skip any ghost filters that don't exist in omnifilters.
-      .filter((name) => omnifilters.some((f) => f.name === name))
-      .sort((a, b) => a.localeCompare(b))) {
+      .filter((/** @param {any} name */ (name) => omnifilters.some((/** @param {any} f */ (f) => f.name === name))))
+      .sort(/** @param {any} a @param {any} b */
+(a, b) => a.localeCompare(b))) {
       // create a new filter id
       let newFilterName = pushid()
 
       // If the filter is a crossfilter, we use the filter set id in the name
-      const oldFilter = omnifilters.find((f) => f.name === filterId)
+      const oldFilter = omnifilters.find((/** @param {any} f */ (f) => f.name === filterId))
       if (oldFilter.appliesTo === "CROSSFILTER") {
         if (isFocusChartFilterName(oldFilter.name)) {
           newFilterName = focusChartFilterName(oldFilter.chartId, newId)
@@ -168,18 +171,21 @@ export function duplicateFilterSet(id, newId = pushid()) {
   }
 }
 
-export const renameFilterSetAction = (id, newName) => ({
+export const renameFilterSetAction = /** @param {any} id @param {any} newName */
+(id, newName) => ({
   type: RENAME_FILTER_SET,
   payload: { id, newName }
 })
 
-export const renameFilterSet = (id, newName) => (dispatch) => {
+export const renameFilterSet = /** @param {any} id @param {any} newName */
+(id, newName) => (/** @param {any} dispatch */ (dispatch) => {
   dispatch(renameFilterSetAction(id, newName))
   dispatch(updateDashboardSaveState(true))
-}
+})
 
+/** @param {any} id */
 export function deleteFilterSet(id) {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const filterSets = getFilterSets(getState())
     const filterSet = filterSets[id]
     const sortedFilterSets = Object.keys(filterSets).sort()
@@ -210,14 +216,17 @@ export function deleteFilterSet(id) {
   }
 }
 
+/** @param {any} id */
 export function clearCrossFiltersFromFilterSet(id, dataSource = "") {
   return clearFiltersFromFilterSet(id, new Set(["CROSSFILTER"]), dataSource)
 }
 
+/** @param {any} id */
 export function clearDashboardFiltersFromFilterSet(id, dataSource = "") {
   return clearFiltersFromFilterSet(id, new Set(["GLOBAL"]), dataSource)
 }
 
+/** @param {any} id */
 export function clearAllFiltersFromFilterSet(id, dataSource = "") {
   return clearFiltersFromFilterSet(
     id,
@@ -226,23 +235,24 @@ export function clearAllFiltersFromFilterSet(id, dataSource = "") {
   )
 }
 
+/** @param {any} id */
 export function clearFiltersFromFilterSet(
   id,
   types = new Set(),
   dataSource = ""
 ) {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const filterSets = getFilterSets(getState())
     const omnifilters = getState().omnifilters
     const filterSet = filterSets[id]
     // clear all the filters. Easy!
     if (filterSet && filterSet.filters.length) {
-      filterSet.filters.forEach(async (name) => {
+      filterSet.filters.forEach((/** @param {any} name */ async (name) => {
         const filter = omnifilters.find(
-          (f) =>
+          (/** @param {any} f */ (f) =>
             f.name === name &&
             types.has(f.appliesTo) &&
-            (!dataSource || f.dataSources.includes(dataSource))
+            (!dataSource || f.dataSources.includes(dataSource)))
         )
         if (filter) {
           if (isOldFilter(filter)) {
@@ -251,20 +261,21 @@ export function clearFiltersFromFilterSet(
             await dispatch(clearFilterByName(name))
           }
         }
-      })
+      }))
     }
   }
 }
 
 export function clearAllFilterSets(navigate = false) {
-  return (dispatch) => {
+  return (/** @param {any} dispatch */ (dispatch) => {
     batch(() => {
       dispatch({ type: CLEAR_ALL_FILTER_SETS })
       dispatch(addFilterSet("Default Filter Set", pushid(), navigate))
     })
-  }
+  })
 }
 
+/** @param {any} id @param {any} filter */
 export function addFilterToFilterSet(id, filter) {
   return {
     type: ADD_FILTER_TO_FILTER_SET,
@@ -272,6 +283,7 @@ export function addFilterToFilterSet(id, filter) {
   }
 }
 
+/** @param {any} id @param {any} filter */
 export function removeFilterFromFilterSet(id, filter) {
   return {
     type: REMOVE_FILTER_FROM_FILTER_SET,
@@ -279,36 +291,40 @@ export function removeFilterFromFilterSet(id, filter) {
   }
 }
 
+/** @param {any} filter */
 export function setCohortAggregateFilter(filter, name = pushid()) {
-  return (dispatch) => {
+  return (/** @param {any} dispatch */ (dispatch) => {
     dispatch(updateDashboardSaveState(true))
     dispatch({
       type: SET_COHORT_AGGREGATE_FILTER,
       payload: { filter, name }
     })
-  }
+  })
 }
 
+/** @param {any} filterId */
 export function removeCohortAggregateFilter(filterId) {
-  return (dispatch) => {
+  return (/** @param {any} dispatch */ (dispatch) => {
     dispatch(updateDashboardSaveState(true))
     dispatch({
       type: REMOVE_COHORT_AGGREGATE_FILTER,
       payload: { filterId }
     })
-  }
+  })
 }
 
+/** @param {any} filterId @param {any} enabled */
 export function toggleCohortAggregateFilter(filterId, enabled) {
-  return (dispatch) => {
+  return (/** @param {any} dispatch */ (dispatch) => {
     dispatch(updateDashboardSaveState())
     dispatch({
       type: TOGGLE_COHORT_AGGREGATE_FILTER,
       payload: { filterId, enabled }
     })
-  }
+  })
 }
 
+/** @param {any} filterId @param {any} valid */
 export function setCohortAggregateFilterValidity(filterId, valid) {
   return {
     type: SET_COHORT_AGGREGATE_FILTER_VALIDITY,
@@ -316,6 +332,7 @@ export function setCohortAggregateFilterValidity(filterId, valid) {
   }
 }
 
+/** @param {any} id @param {any} dataSource @param {any} table @param {any} dimension */
 export function setFilterSetDimension(id, dataSource, table, dimension) {
   return {
     type: SET_FILTER_SET_DIMENSION,
@@ -323,6 +340,7 @@ export function setFilterSetDimension(id, dataSource, table, dimension) {
   }
 }
 
+/** @param {any} id @param {any} enabledFilters */
 export function setEnabledFilterSetFilters(id, enabledFilters) {
   return {
     type: SET_ENABLED_FILTER_SET_FILTERS,
@@ -330,9 +348,11 @@ export function setEnabledFilterSetFilters(id, enabledFilters) {
   }
 }
 
+/** @param {any} selectedFilterSet @param {any} omnifilters */
 function getFilterSetEnabledFilters(selectedFilterSet, omnifilters) {
-  return ((selectedFilterSet || {}).filters || []).reduce((zef, name) => {
-    const filter = omnifilters.find((f) => f.name === name)
+  return ((selectedFilterSet || {}).filters || []).reduce(/** @param {any} zef @param {any} name */
+(zef, name) => {
+    const filter = omnifilters.find((/** @param {any} f */ (f) => f.name === name))
     if (filter && filter.enabled) {
       zef.push(name)
     }
@@ -340,8 +360,9 @@ function getFilterSetEnabledFilters(selectedFilterSet, omnifilters) {
   }, [])
 }
 
+/** @param {any} id */
 export function selectFilterSet(id, navigate = true) {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const omnifilters = getState().omnifilters
     const filterSets = getFilterSets(getState())
 
@@ -369,20 +390,20 @@ export function selectFilterSet(id, navigate = true) {
         filterSetToSelect.enabledFilters ||
         filterSetToSelect.filters ||
         []
-      ).filter((name) => {
-        const filter = omnifilters.find((f) => f.name === name)
+      ).filter((/** @param {any} name */ (name) => {
+        const filter = omnifilters.find((/** @param {any} f */ (f) => f.name === name))
         return filter !== undefined && filter.appliesTo === "GLOBAL"
-      })
+      }))
 
       // get names of dashboard filters that should be disabled
       const otherFilters = omnifilters
         .filter(
-          (f) =>
+          (/** @param {any} f */ (f) =>
             f.appliesTo === "GLOBAL" &&
             !filterSetFilters.includes(f.name) &&
-            f.enabled === true
+            f.enabled === true)
         )
-        .map((f) => f.name)
+        .map((/** @param {any} f */ (f) => f.name))
 
       if (selectedFilterSet) {
         const filterSetEnabledFilters = getFilterSetEnabledFilters(
@@ -401,10 +422,10 @@ export function selectFilterSet(id, navigate = true) {
       // enable the dashboard filters that should be enabled; disable the dashboard
       // filters that should be disabled
       await batch(() => {
-        filterSetFilters.forEach((name) =>
-          dispatch(toggleFilterByName(name, true))
+        filterSetFilters.forEach((/** @param {any} name */ (name) =>
+          dispatch(toggleFilterByName(name, true)))
         )
-        otherFilters.map((name) => dispatch(toggleFilterByName(name, false)))
+        otherFilters.map((/** @param {any} name */ (name) => dispatch(toggleFilterByName(name, false))))
       })
 
       // XXX TODO - what about chart filters? Do they belong to filter sets? If
@@ -427,15 +448,15 @@ export function selectFilterSet(id, navigate = true) {
       await Promise.all(
         omnifilters
           .filter(
-            (f) =>
+            (/** @param {any} f */ (f) =>
               f.appliesTo === "CROSSFILTER" &&
               !filterSetFilters.includes(f.name) &&
-              f.enabled === true
+              f.enabled === true)
           )
-          .map((f) =>
+          .map((/** @param {any} f */ (f) =>
             isOldFilter(f)
               ? dispatch(toggleFilterX(f.name, false))
-              : dispatch(toggleFilterByName(f.name, false))
+              : dispatch(toggleFilterByName(f.name, false)))
           )
       )
 
@@ -450,19 +471,19 @@ export function selectFilterSet(id, navigate = true) {
       // So here's what we're gonna do - we're gonna loop over the filterSets filters and find the crossfilters.
       // we used to only look at the enabledFilters, but there's a special case down below
       const filterSetCrossfilters = (filterSetToSelect.filters || []).flatMap(
-        (name) => {
+        (/** @param {any} name */ (name) => {
           const filter = omnifilters.find(
-            (f) => f.appliesTo === "CROSSFILTER" && f.name === name
+            (/** @param {any} f */ (f) => f.appliesTo === "CROSSFILTER" && f.name === name)
           )
           return filter ? [filter] : []
-        }
+        })
       )
 
       for (const filter of filterSetCrossfilters) {
         // okay, for each filter, figure out if it's enabled. It'll have an entry in enabledFilters if it does
         const enabled = Boolean(
           (filterSetToSelect.enabledFilters || []).find(
-            (f) => f === filter.name
+            (/** @param {any} f */ (f) => f === filter.name)
           )
         )
         // and then we toggle it, handing in the 3rd argument to recenter it. That way non-bounding box
@@ -485,6 +506,7 @@ export function selectFilterSet(id, navigate = true) {
   }
 }
 
+/** @param {any} dataSource @param {any} dataSourceTables @param {any} name @param {any} createNewFilterSet @param {any} replaceFilterSet @param {any} shouldClearDimension */
 export function makeCohortFromSelectedFilterSet(
   dataSource,
   dataSourceTables,
@@ -493,7 +515,7 @@ export function makeCohortFromSelectedFilterSet(
   replaceFilterSet,
   shouldClearDimension
 ) {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     // okay. There's a lot going on here. First, we get our filters
     const omnifilters = getState().omnifilters
 
@@ -521,17 +543,17 @@ export function makeCohortFromSelectedFilterSet(
         // convert filter names => filter objects and remove the ones that are either
         // not enabled or for a different data source
         const filterSetFilters = selectedFilterSet.filters
-          .map((filterName) =>
-            omnifilters.find((filter) => filter.name === filterName)
+          .map((/** @param {any} filterName */ (filterName) =>
+            omnifilters.find((/** @param {any} filter */ (filter) => filter.name === filterName)))
           )
-          .filter((filter) => {
+          .filter((/** @param {any} filter */ (filter) => {
             const filterTables = getTablesForFilter(filter)
             const allFilterTablesIntersect = Array.from(
               filterTables
             ).every((ft) => dataSourceTables.includes(ft))
             return filter?.enabled && allFilterTablesIntersect
-          })
-          .map((filterMetadata) => {
+          }))
+          .map((/** @param {any} filterMetadata */ (filterMetadata) => {
             if (filterMetadata.cohortDimension) {
               return {
                 filterType: FILTER_TYPE_SQL,
@@ -541,7 +563,7 @@ export function makeCohortFromSelectedFilterSet(
             } else {
               return filterMetadata.filter
             }
-          })
+          }))
         filters.push(...filterSetFilters)
       } // end if filters
 

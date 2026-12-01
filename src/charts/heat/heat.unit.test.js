@@ -135,7 +135,7 @@ const crossfilter = {
     group: () => ({
       reduce: () => ({
         order: noop,
-        allAsync: (callback) => callback(null, [])
+        allAsync: (/** @param {any} callback */ (callback) => callback(null, []))
       }),
       binParams: noop
     }),

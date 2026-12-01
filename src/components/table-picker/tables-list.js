@@ -9,10 +9,11 @@ import { tableShape } from "constants/prop-types"
 import { ParameterTypes } from "components/parameters/parameters-types"
 import IconJoinLeft from "components/svg-icons/icon-join-left"
 
-const tableInSearch = (searchVal) => ({ name }) =>
-  searchVal === "" || name.toLowerCase().includes(searchVal.toLowerCase())
+const tableInSearch = (/** @param {any} searchVal */ (searchVal) => (/** @param {any} param0 */ ({ name }) =>
+  searchVal === "" || name.toLowerCase().includes(searchVal.toLowerCase())))
 
-const sortByName = (a, b) => {
+const sortByName = /** @param {any} a @param {any} b */
+(a, b) => {
   const nameA = a.name.toUpperCase()
   const nameB = b.name.toUpperCase()
   if (nameA < nameB) {
@@ -33,6 +34,7 @@ TablesList.propTypes = {
   canCreateTable: PropTypes.bool.isRequired
 }
 
+/** @param {any} param0 */
 export function TablesList({
   list,
   searchVal,
@@ -48,7 +50,8 @@ export function TablesList({
   if (displayList.length) {
     return (
       <div className="table-list" id="table-list" data-testid="table-list">
-        {displayList.map(({ name, dataSource, type }, index) => (
+        {displayList.map(/** @param {any} param0 @param {any} index */
+({ name, dataSource, type }, index) => (
           <div
             className={cx("table-row", {
               selected: determineIfSelected(name, index)

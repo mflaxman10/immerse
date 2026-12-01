@@ -17,10 +17,10 @@ import { useOnValueChangeWithShowAbsoluteValues } from "charts/utils/shared-char
 
 import "./chart-settings.css"
 
-const formatPercentage = (val, decimals = 2) =>
-  `${(val * 100).toFixed(decimals)}%`
+const formatPercentage = (/** @param {any} val */ (val, decimals = 2) =>
+  `${(val * 100).toFixed(decimals)}%`)
 
-const Segment = ({ val, disabled, updateSegment = () => {} }) => {
+const Segment = (/** @param {any} param0 */ ({ val, disabled, updateSegment = () => {} }) => {
   const [localVal, setLocalVal] = useState()
   const [formattedVal, setFormattedVal] = useState()
   useEffect(() => {
@@ -48,18 +48,18 @@ const Segment = ({ val, disabled, updateSegment = () => {} }) => {
           setLocalVal(e.target.value)
           setFormattedVal(e.target.value)
         }}
-        onKeyDown={(e) => {
+        onKeyDown={(/** @param {any} e */ (e) => {
           if (e.key === "Enter") {
             e.target.blur()
           }
-        }}
+        })}
         onBlur={handleUpdate}
       />
     </div>
   )
-}
+})
 
-const GaugeChartSettings = (props) => {
+const GaugeChartSettings = (/** @param {any} props */ (props) => {
   const onUpdateUnfilteredValues = useChartToggle(props.id, "unfilteredValues")
   const onUpdateTargetOverride = useChartUpdateFromEvent(
     props.id,
@@ -68,7 +68,7 @@ const GaugeChartSettings = (props) => {
 
   const setWedgeFilter = useSetCrossFilter({
     chartId: props.id,
-    columns: props.chart.measures.filter((d) => d.name === "base"),
+    columns: props.chart.measures.filter((/** @param {any} d */ (d) => d.name === "base")),
     name: "wedge"
   })
 
@@ -76,18 +76,18 @@ const GaugeChartSettings = (props) => {
   const updateMaxOverride = useChartUpdateFromEvent(props.id, "maxOverride")
 
   const onUpdateMinOverride = useCallback(
-    (e) => {
+    (/** @param {any} e */ (e) => {
       setWedgeFilter(undefined)
       updateMinOverride(e)
-    },
+    }),
     [setWedgeFilter, updateMinOverride]
   )
 
   const onUpdateMaxOverride = useCallback(
-    (e) => {
+    (/** @param {any} e */ (e) => {
       setWedgeFilter(undefined)
       updateMaxOverride(e)
-    },
+    }),
     [setWedgeFilter, updateMaxOverride]
   )
 
@@ -129,8 +129,8 @@ const GaugeChartSettings = (props) => {
     setWedgeFilter
   ])
 
-  const getSegmentUpdater = (i) => {
-    return (val) => {
+  const getSegmentUpdater = (/** @param {any} i */ (i) => {
+    return (/** @param {any} val */ (val) => {
       const newSegments = [...segments]
       newSegments[i] = { ...segments[i], size: Math.max(val, 0) }
 
@@ -152,8 +152,8 @@ const GaugeChartSettings = (props) => {
       }
       setWedgeFilter(undefined)
       props.updateChart(props.id, { segments: newSegments })
-    }
-  }
+    })
+  })
 
   return (
     <div>
@@ -239,6 +239,6 @@ const GaugeChartSettings = (props) => {
       /> */}
     </div>
   )
-}
+})
 
 export default GaugeChartSettings

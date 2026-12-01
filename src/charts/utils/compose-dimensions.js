@@ -3,6 +3,7 @@
 
 import { mapToValues } from "utils/selector-helpers"
 
+/** @param {any} crossFilter @param {any} chartSpec */
 export default function composeDimensions(crossFilter, chartSpec) {
   const values = mapToValues(chartSpec.dimensions)
   const dimensions = crossFilter.dimension(values)

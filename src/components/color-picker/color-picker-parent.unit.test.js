@@ -87,31 +87,31 @@ describe("ColorPicker Parent Component", () => {
       const chartColor = state.charts[1].color
 
       it("lets solid colors through unchanged", () => {
-        state.charts[1].color.type = "solid"
-        state.charts[1].measures = [{ name: "color", value: true }]
+        ;/** @type {any} */(state.charts[1].color).type = "solid"
+        ;/** @type {any} */(state.charts[1]).measures = [{ name: "color", value: true }]
         const props = mapStateToProps(state, { id: "1" })
         expect(props.color).toEqual(chartColor)
       })
 
       it("detects when user removed quantitative color", () => {
-        state.charts[1].color.type = "quantitative"
-        state.charts[1].measures = []
+        ;/** @type {any} */(state.charts[1].color).type = "quantitative"
+        ;/** @type {any} */(state.charts[1]).measures = []
         const props = mapStateToProps(state, { id: "1" })
         expect(props.color).toStrictEqual(defaultColor)
       })
 
       it("detects when user added quantitative colors", () => {
-        state.charts[1].color.type = "!qualitative"
-        state.charts[1].color.isCustom = false
-        state.charts[1].measures = [{ name: "color", value: true }]
+        ;/** @type {any} */(state.charts[1].color).type = "!qualitative"
+        ;/** @type {any} */(state.charts[1].color).isCustom = false
+        ;/** @type {any} */(state.charts[1]).measures = [{ name: "color", value: true }]
         const props = mapStateToProps(state, { id: "1" })
         expect(props.color).toStrictEqual(quantitativeColor)
       })
 
       it("detects when user switched from custom colored chart to one that's not custom-colorable", () => {
         state.charts[1].type = "table" // not customColorable
-        state.charts[1].color.isCustom = true
-        state.charts[1].measures = [{ name: "color", value: true }]
+        ;/** @type {any} */(state.charts[1].color).isCustom = true
+        ;/** @type {any} */(state.charts[1]).measures = [{ name: "color", value: true }]
         // state.charts[1].measures = [{name: "color", value: true, type: "custom"}]
         const props = mapStateToProps(state, { id: "1" })
         expect(props.color).toStrictEqual(customColor)

@@ -15,7 +15,8 @@ import {
 import useDashboardState from "./useDashboardState"
 import { useSelector } from "react-redux"
 
-const typesMatch = (metadata1, metadata2) => {
+const typesMatch = /** @param {any} metadata1 @param {any} metadata2 */
+(metadata1, metadata2) => {
   const types = [metadata1.type, metadata2.type]
   const isExactMatch = types.every((type) => type === types[0])
   const isGeneralizedMatch =
@@ -30,7 +31,8 @@ const typesMatch = (metadata1, metadata2) => {
   )
 }
 
-const fetchOptions = async (
+const fetchOptions = /** @param {any} source @param {any} columnMetadata @param {any} joinDataSources */
+async (
   source,
   columnMetadata = [],
   joinDataSources,
@@ -81,13 +83,13 @@ const fetchOptions = async (
     .sort((a, b) => a.value.localeCompare(b.value))
 }
 
-export const useColumnOptions = (
+export const useColumnOptions = (/** @param {any} source */ (
   source,
   { resetValue, includeCustom } = {}
 ) => {
   const [options, setOptions] = useState([])
   const { dataSources } = useDashboardState()
-  const joinDataSources = useSelector((state) => state.joinDataSources)
+  const joinDataSources = useSelector((state) => /** @type {any} */(state).joinDataSources)
   const getOptions = useCallback(async () => {
     const columnMetadata = dataSources?.[source]?.columnMetadata
     if (source) {
@@ -105,4 +107,4 @@ export const useColumnOptions = (
   }, [source, dataSources, resetValue, getOptions])
 
   return options
-}
+})

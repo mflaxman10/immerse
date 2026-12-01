@@ -125,10 +125,12 @@ let id = 0
 
 const queues = new Map()
 
+/** @param {any} key */
 export function dequeue(key) {
   queues.delete(key)
 }
 
+/** @param {any} key */
 export function getQueue(key) {
   return queues.get(key)
 }
@@ -153,6 +155,7 @@ export const QUEUE_RESOLUTION = { NOTHING, SHARED, REJECT, UNQUEUED }
   throttle - how long to throttle invocations.
 */
 
+/** @param {any} param0 */
 function createPromise({
   delayedFunc,
   padlock,
@@ -192,6 +195,7 @@ function createPromise({
 
 let queueKey = 0
 
+/** @param {any} func */
 export function enqueue(func, options = {}) {
   const {
     key = queueKey++,
@@ -209,12 +213,14 @@ export function enqueue(func, options = {}) {
     let isActive = false
     let hasDelayed = false
     // this is the actual queue of pending function calls.
-    const personalQueue = []
+    /** @type {any} */
+const personalQueue = []
 
     const delayedFunc = makeDelayed(func)
 
     // fetchNext will return the next value in the queue, or set the queue to inactive if there's nothing.
-    const fetchNext = () => {
+    /** @type {any} */
+const fetchNext = () => {
       if (personalQueue.length) {
         return personalQueue.shift()
       } else {
@@ -226,9 +232,10 @@ export function enqueue(func, options = {}) {
     const tokenized = new Map()
 
     // the tokenizer establishes multiple "subqueues" based upon the token value. This ensures calls with different tokens don't overwrite.
-    const tokenizer = (token) => {
+    const tokenizer = (/** @param {any} token */ (token) => {
       if (tokenized.get(token) === undefined) {
-        const tokenFunc = (...args) => {
+        /** @type {any} */
+const tokenFunc = (...args) => {
           const { padlock, unlock, fail } = getPadlock()
           const promise = createPromise({
             delayedFunc,
@@ -237,9 +244,10 @@ export function enqueue(func, options = {}) {
             delay: delayOnce ? 0 : delay,
             throttle
           })
-          promise.id = id++
+          ;/** @type {any} */(promise).id = id++
 
-          const lastCallIndex = personalQueue.findIndex(
+          /** @type {any} */
+const lastCallIndex = personalQueue.findIndex(
             (call) => call.token === token
           )
 
@@ -255,14 +263,16 @@ export function enqueue(func, options = {}) {
           if (lastOnly && lastCallIndex >= 0) {
             // shared promise? overwrite its original args with our own.
             if (resolution === SHARED) {
-              const lastCall = personalQueue.pop()
+              /** @type {any} */
+const lastCall = personalQueue.pop()
               personalQueue[lastCallIndex].args = lastCall.args
               return personalQueue[lastCallIndex].promise
             } else if (resolution === NOTHING) {
               // just throw away the prior call. It'll never resolve.
               personalQueue.splice(lastCallIndex, 1)
             } else if (resolution === REJECT) {
-              const pendingCall = personalQueue.splice(lastCallIndex, 1)[0]
+              /** @type {any} */
+const pendingCall = personalQueue.splice(lastCallIndex, 1)[0]
               pendingCall.fail("replaced by later invocation")
             }
           }
@@ -279,15 +289,15 @@ export function enqueue(func, options = {}) {
         tokenized.set(token, tokenFunc)
       }
       return tokenized.get(token)
-    }
+    })
 
     // the generalTokenizer is what's actually returned - it is just a tokenizer, but with the function itself used as the token key.
     // that's just to be a reasonably unique value that cannot collide.
     const generalTokenizer = (...args) => tokenizer(func)(...args)
     generalTokenizer.token = tokenizer
 
-    generalTokenizer.copy = (cloneOpts) =>
-      enqueue(func, { ...options, ...cloneOpts })
+    generalTokenizer.copy = (/** @param {any} cloneOpts */ (cloneOpts) =>
+      enqueue(func, { ...options, ...cloneOpts }))
 
     generalTokenizer.queue = personalQueue
 

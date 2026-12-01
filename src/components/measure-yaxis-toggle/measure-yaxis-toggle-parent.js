@@ -14,6 +14,7 @@ const propTypes = {
   toggleYAxisOrientation: PropTypes.func
 }
 
+/** @param {any} param0 @param {any} param1 */
 export function mapStateToProps({ charts }, { chartId, measureIndex }) {
   const measure = charts[chartId].measures[measureIndex]
   return {
@@ -23,12 +24,14 @@ export function mapStateToProps({ charts }, { chartId, measureIndex }) {
   }
 }
 
+/** @param {any} dispatch */
 export function mapDispatchToProps(dispatch) {
   return {
     dispatch
   }
 }
 
+/** @param {any} param0 @param {any} _ @param {any} param2 */
 export function mergeProps(
   { chartType, yAxisOrientation },
   _,
@@ -37,9 +40,9 @@ export function mergeProps(
   return {
     chartType,
     yAxisOrientation,
-    toggleYAxisOrientation: (orientation) => {
+    toggleYAxisOrientation: (/** @param {any} orientation */ (orientation) => {
       toggleYAxisOrientation(measureIndex, orientation)
-    }
+    })
   }
 }
 

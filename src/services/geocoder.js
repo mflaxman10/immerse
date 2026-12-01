@@ -11,10 +11,12 @@ import {
 
 const GOOGLE_GEOCODE_URL = "https://maps.googleapis.com/maps/api/geocode"
 
+/** @param {any} query */
 function createURL(query) {
   return `${GOOGLE_GEOCODE_URL}/json?address=${query}&key=${GOOGLE_API_KEY}`
 }
 
+/** @param {any} query */
 function parseQuery(query) {
   if (/^\(.*\)$/.test(query)) {
     // strip surrounding parentheses
@@ -27,16 +29,17 @@ function parseQuery(query) {
 
   if (queryZoomParam) {
     result.parsedQuery = query.substr(0, queryZoomParam.index)
-    result.zoomLevel = parseInt(queryZoomParam[1], 10)
+    ;/** @type {any} */(result).zoomLevel = parseInt(queryZoomParam[1], 10)
   }
 
   return result
 }
 
+/** @param {any} query */
 function locate(query) {
   const { parsedQuery, zoomLevel } = parseQuery(query)
 
-  if (getFeatureFlag(available_feature_flags.ENABLE_LOCAL_GEOCODER)) {
+  if (getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_LOCAL_GEOCODER)) {
     return fetchJsonPromiseCrossOrigin(
       `${APP_CONFIG.url}/geocoder?location=${parsedQuery}`
     ).then((data) => {
@@ -55,8 +58,8 @@ function locate(query) {
       }
 
       if (zoomLevel !== undefined) {
-        geojson.center = [data.lng, data.lat]
-        geojson.zoom = zoomLevel
+        ;/** @type {any} */(geojson).center = [data.lng, data.lat]
+        ;/** @type {any} */(geojson).zoom = zoomLevel
       }
 
       return geojson
@@ -82,8 +85,8 @@ function locate(query) {
       }
 
       if (zoomLevel !== undefined) {
-        geojson.center = [location.lng, location.lat]
-        geojson.zoom = zoomLevel
+        ;/** @type {any} */(geojson).center = [location.lng, location.lat]
+        ;/** @type {any} */(geojson).zoom = zoomLevel
       }
 
       return geojson

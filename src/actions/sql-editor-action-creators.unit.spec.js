@@ -22,10 +22,12 @@ const queryResult = {
 
 const timestamp = 1584548961577
 
+/** @type {any} */
 let dispatch = null
 
 const DbCon = {
-  queryAsync(string, options, cb) {
+  /** @param {any} string @param {any} options @param {any} cb */
+queryAsync(string, options, cb) {
     return Promise.resolve(queryResult)
   }
 }
@@ -33,6 +35,7 @@ const DbCon = {
 const services = new Map()
 services.set("DbCon", DbCon)
 
+/** @param {any} thunk */
 function run(thunk) {
   return thunk(dispatch, () => { }, services)
 }
@@ -46,7 +49,7 @@ describe("SQLEditorExecute", () => {
     it("should return the correct type of result", () => {
       const query = "SELECT * FROM Test_table LIMIT 1000"
       return run(SQLEditorExecute(query, timestamp)).then(() => {
-        expect(dispatch).to.have.been.calledWith(
+        ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
           SQLEditorExecuteSuccess(false, query, queryResult, timestamp)
         )
       })
@@ -56,7 +59,7 @@ describe("SQLEditorExecute", () => {
       const query = " SELECT * FROM Test_table LIMIT 1000"
       const trimmedQuery = "SELECT * FROM Test_table LIMIT 1000"
       return run(SQLEditorExecute(query, timestamp)).then(() => {
-        expect(dispatch).to.have.been.calledWith(
+        ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
           SQLEditorExecuteSuccess(false, trimmedQuery, queryResult, timestamp)
         )
       })
@@ -69,7 +72,7 @@ describe("SQLEditorExecute", () => {
       const queryLimited = "SELECT * FROM Test_table LIMIT 1000;"
 
       return run(SQLEditorExecute(query, timestamp)).then(() => {
-        expect(dispatch).to.have.been.calledWith(
+        ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
           SQLEditorExecuteSuccess(false, queryLimited, queryResult, timestamp)
         )
       })

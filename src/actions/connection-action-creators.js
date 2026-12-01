@@ -64,7 +64,7 @@ import {
   updateConfigInstanceCache
 } from "./refresh-action-creators"
 
-export const setAppConfig = () => (dispatch) => {
+export const setAppConfig = () => (/** @param {any} dispatch */ (dispatch) => {
   const serversJson = APP_CONFIG
   if (serversJson) {
     // Normalize serversJson structure due to artifact from past attempts
@@ -79,8 +79,9 @@ export const setAppConfig = () => (dispatch) => {
     dispatch(connectionError(error))
     return error
   }
-}
+})
 
+/** @param {any} user */
 export function connectionRequest(user) {
   return {
     type: CONNECTION_REQUEST,
@@ -88,6 +89,7 @@ export function connectionRequest(user) {
   }
 }
 
+/** @param {any} user */
 export function setConnectionInfo(user) {
   createExternalListeners(user.event_origins)
   setDefaultImmerseUIKeys(user.immerse_ui_keys, user.immerse_ui_embed_keys)
@@ -97,11 +99,12 @@ export function setConnectionInfo(user) {
   }
 }
 
-export const setUserData = (user) => ({
+export const setUserData = (/** @param {any} user */ (user) => ({
   user,
   type: SET_USER_DATA
-})
+}))
 
+/** @param {any} error */
 export function connectionError(error) {
   // This console lets us actually see what went wrong in the massive try-catch
   // in initHeavyDBSession() without it just being swallowed.
@@ -113,6 +116,7 @@ export function connectionError(error) {
   }
 }
 
+/** @param {any} sessionId @param {any} sessionInfo @param {any} statuses @param {any} GTM */
 export function connectionSuccess(sessionId, sessionInfo, statuses, GTM) {
   return {
     type: CONNECTION_SUCCESS,
@@ -123,6 +127,7 @@ export function connectionSuccess(sessionId, sessionInfo, statuses, GTM) {
   }
 }
 
+/** @param {any} path */
 export function returnOnLogin(path) {
   return {
     type: RETURN_ON_LOGIN,
@@ -130,6 +135,7 @@ export function returnOnLogin(path) {
   }
 }
 
+/** @param {any} config */
 export function loadGeoJsonConfig(config) {
   return {
     type: LOAD_GEOJSON_CONFIG,
@@ -138,20 +144,21 @@ export function loadGeoJsonConfig(config) {
 }
 
 export function fetchGeoJsonConfig() {
-  return (dispatch) =>
+  return (/** @param {any} dispatch */ (dispatch) =>
     fetchJsonPromiseSameOrigin("/geojson/geoconfig.json").then((config) => {
       dispatch(loadGeoJsonConfig(config))
-    })
+    }))
 }
 
-const handleGetHardwareInfo = (connector) => async (dispatch) => {
+const handleGetHardwareInfo = (/** @param {any} connector */ (connector) => (/** @param {any} dispatch */ async (dispatch) => {
   const { hardware_info } = await connector.getHardwareInfoAsync()
   dispatch({ type: GET_HARDWARE_INFO_SUCCESS, hardware_info })
 
   return hardware_info
-}
+}))
 
-export const handleGetUserRoles = (isSuperuser) => async (
+export const handleGetUserRoles = (/** @param {any} isSuperuser */ (isSuperuser) => /** @param {any} dispatch @param {any} getState */
+async (
   dispatch,
   getState
 ) => {
@@ -173,9 +180,10 @@ export const handleGetUserRoles = (isSuperuser) => async (
   }
 
   dispatch(setUserRoles(isSuperuser, roles))
-}
+})
 
-const handleRouting = (loadDashboard) => (dispatch, getState) => {
+const handleRouting = (/** @param {any} loadDashboard */ (loadDashboard) => /** @param {any} dispatch @param {any} getState */
+(dispatch, getState) => {
   const {
     connection: { loadLink, returnOnLogin: loginReturnPath } = {}
   } = getState()
@@ -191,9 +199,9 @@ const handleRouting = (loadDashboard) => (dispatch, getState) => {
         : loginReturnPath
     dispatch(replace(routedPath))
   }
-}
+})
 
-export const handleCustomStyles = (customStyles = {}) => (dispatch) => {
+export const handleCustomStyles = (customStyles = {}) => (/** @param {any} dispatch */ (dispatch) => {
   // Data coming from servers.json
   const { colors = {}, title = "", metadata = "" } = customStyles
 
@@ -217,9 +225,9 @@ export const handleCustomStyles = (customStyles = {}) => (dispatch) => {
     setCustomTitle(title)
   }
   setCustomMetadata(metadata)
-}
+})
 
-export const loadConfigurationInstance = () => async (dispatch) => {
+export const loadConfigurationInstance = () => (/** @param {any} dispatch */ async (dispatch) => {
   try {
     const resp = await getConfigurationInstance()
     const data = await resp.json()
@@ -246,9 +254,10 @@ export const loadConfigurationInstance = () => async (dispatch) => {
     // eslint-disable-next-line no-console
     console.error("Error fetching configuration instance:", error)
   }
-}
+})
 
-export const initHeavyDBSession = (config) => async (dispatch, getState) => {
+export const initHeavyDBSession = (/** @param {any} config */ (config) => /** @param {any} dispatch @param {any} getState */
+async (dispatch, getState) => {
   const {
     connection: { user: { database } = {}, user } = {},
     session: { valid: sessionValid } = {}
@@ -327,12 +336,13 @@ export const initHeavyDBSession = (config) => async (dispatch, getState) => {
   } catch (e) {
     dispatch(connectionError(e))
   }
-}
+})
 
 export function disconnect() {
   return { type: DROP_CONNECTION }
 }
 
+/** @param {any} database */
 export function setDatabaseName(database) {
   return {
     type: SET_DATABASE_NAME,
@@ -340,6 +350,7 @@ export function setDatabaseName(database) {
   }
 }
 
+/** @param {any} isSuperuser @param {any} roles */
 export function setUserRoles(isSuperuser, roles) {
   return {
     type: SET_USER_ROLES,

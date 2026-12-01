@@ -21,7 +21,8 @@ export const initialState = {
 }
 
 const reducers = {
-  [SET_APP_ERROR]: (state, { errorType, error }) =>
+  [SET_APP_ERROR]: /** @param {any} state @param {any} param1 */
+(state, { errorType, error }) =>
     Object.assign({}, state, {
       error: {
         heading: getErrorHeadingFromErrorType(errorType),
@@ -29,17 +30,19 @@ const reducers = {
       }
     }),
 
-  [RESET_APP_ERROR]: (state) =>
+  [RESET_APP_ERROR]: (/** @param {any} state */ (state) =>
     Object.assign({}, state, {
       error: false
-    }),
+    })),
 
-  [SAVE_LAST_CHART_ACTION]: (state, { action }) =>
+  [SAVE_LAST_CHART_ACTION]: /** @param {any} state @param {any} param1 */
+(state, { action }) =>
     Object.assign({}, state, {
       lastChartUpdateAction: action
     }),
 
-  [SET_USER_AGENT]: (state, { isFirefox }) =>
+  [SET_USER_AGENT]: /** @param {any} state @param {any} param1 */
+(state, { isFirefox }) =>
     Object.assign({}, state, { isFirefox })
 }
 

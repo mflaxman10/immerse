@@ -7,13 +7,15 @@ import { mapBinnedDimensions } from "utils/map-binned-dimensions"
 import { isEmpty } from "ramda"
 
 export default {
-  dimensions(chart, diff) {
+  /** @param {any} chart @param {any} diff */
+dimensions(chart, diff) {
     const allBinParams = mapBinnedDimensions(diff.dimensions)
     chart.binParams(allBinParams)
     chart.expireCache()
   },
 
-  measures(chart, diff, chartSpec) {
+  /** @param {any} chart @param {any} diff @param {any} chartSpec */
+measures(chart, diff, chartSpec) {
     let measures = composeMeasures(
       chart.dimension(),
       diff.measures,
@@ -52,11 +54,13 @@ export default {
     chart.binParams(allBinParams)
   },
 
-  ticks(chart, diff) {
+  /** @param {any} chart @param {any} diff */
+ticks(chart, diff) {
     chart.xAxis().ticks(diff.ticks)
   },
 
-  sortColumn(chart, colInfo, { dimensions, measures }) {
+  /** @param {any} chart @param {any} colInfo @param {any} param2 */
+sortColumn(chart, colInfo, { dimensions, measures }) {
     chart.expireCache()
 
     // Only sort if sortColumn is defined and non-empty
@@ -85,7 +89,8 @@ export default {
     }
   },
 
-  ordering(chart, diff) {
+  /** @param {any} chart @param {any} diff */
+ordering(chart, diff) {
     chart.ordering(diff.sortColumn.order)
   },
 
@@ -93,25 +98,29 @@ export default {
     return
   },
 
-  colorDomain(chart, diff) {
+  /** @param {any} chart @param {any} diff */
+colorDomain(chart, diff) {
     if (diff.colorDomain) {
       chart.colorDomain(diff.colorDomain)
     }
   },
 
-  filters(chart, { filters }) {
+  /** @param {any} chart @param {any} param1 */
+filters(chart, { filters }) {
     if (!filters.length) {
       chart.filterAll()
     }
   },
 
-  rangeFilter(chart, { rangeFilter }) {
+  /** @param {any} chart @param {any} param1 */
+rangeFilter(chart, { rangeFilter }) {
     if (!rangeFilter.length && typeof chart.rangeChart === "function") {
       chart.rangeChart().filterAll()
     }
   },
 
-  renderTableBorders(chart, { renderTableBorders }) {
+  /** @param {any} chart @param {any} param1 */
+renderTableBorders(chart, { renderTableBorders }) {
     chart.borders(renderTableBorders)
   }
 }

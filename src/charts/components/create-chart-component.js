@@ -33,26 +33,30 @@ import { getTablesForDataSource } from "components/join-manager/utils"
 const addBaseEventListeners = addChartEventListeners(listeners)
 const mapValues = map(prop("value"))
 
+/** @param {any} chart @param {any} param1 */
 function applyFilters(chart, { filters, areFiltersInverse }) {
-  filters.forEach((filterValue) => {
+  filters.forEach((/** @param {any} filterValue */ (filterValue) => {
     chart.filter(filterValue, areFiltersInverse)
-  })
+  }))
 }
 
+/** @param {any} dimensions @param {any} nextDimensions */
 function dimensionValuesChanged(dimensions, nextDimensions) {
   const dimensionValues = mapValues(dimensions)
   const nextDimensionValues = mapValues(nextDimensions)
   return !equals(dimensionValues, nextDimensionValues)
 }
 
-const hasChangedParameterValues = (selectors, parameterValuesChanges) =>
+const hasChangedParameterValues = /** @param {any} selectors @param {any} parameterValuesChanges */
+(selectors, parameterValuesChanges) =>
   parameterValuesChanges &&
   Object.keys(parameterValuesChanges).some((parameterName) =>
-    selectors.some((selector) =>
-      valueContainsParameter(selector.value, parameterName)
+    selectors.some((/** @param {any} selector */ (selector) =>
+      valueContainsParameter(selector.value, parameterName))
     )
   )
 
+/** @param {any} changes @param {any} param1 @param {any} nextChart @param {any} parameterValueChanges */
 function shouldDestroyCallRender(
   changes,
   { type, dimensions, measures },
@@ -82,13 +86,15 @@ function shouldDestroyCallRender(
   }
 }
 
+/** @param {any} param0 */
 function isSelectorLoading({ measures, dimensions }) {
   return (
-    (measures && measures.some((measure) => measure.loading)) ||
-    (dimensions && dimensions.some((dimension) => dimension.loading))
+    (measures && measures.some((/** @param {any} measure */ (measure) => measure.loading))) ||
+    (dimensions && dimensions.some((/** @param {any} dimension */ (dimension) => dimension.loading)))
   )
 }
 
+/** @param {any} createChart @param {any} updateChart */
 export default function createChartComponent(
   createChart,
   updateChart,
@@ -104,7 +110,8 @@ export default function createChartComponent(
       id: PropTypes.string.isRequired
     }
 
-    constructor(props) {
+    /** @param {any} props */
+constructor(props) {
       super(props)
       this.dcChart = null
       this.renderEpoch = 0
@@ -119,7 +126,8 @@ export default function createChartComponent(
       }
     }
 
-    UNSAFE_componentWillReceiveProps({ chart: nextChart, parameterValues }) {
+    /** @param {any} param0 */
+UNSAFE_componentWillReceiveProps({ chart: nextChart, parameterValues }) {
       const changes = diff(this.props.chart, nextChart)
       const parameterValueChanges = diff(
         this.props.parameterValues,
@@ -211,7 +219,8 @@ export default function createChartComponent(
         )
       )
 
-    renderChart = (chartSpec, epoch) => (dcChart) => {
+    renderChart = /** @param {any} chartSpec @param {any} epoch */
+(chartSpec, epoch) => (/** @param {any} dcChart */ (dcChart) => {
       if (this.renderEpoch === epoch) {
         const allBinParams = mapBinnedDimensions(chartSpec.dimensions)
         dcChart.binParams(allBinParams)
@@ -245,9 +254,9 @@ export default function createChartComponent(
       } else {
         return Promise.resolve()
       }
-    }
+    })
 
-    createAndRenderChart = (chartSpec) => {
+    createAndRenderChart = (/** @param {any} chartSpec */ (chartSpec) => {
       const epoch = this.renderEpoch + 1
       this.renderEpoch = epoch
       this.props.dispatch(chartRenderRequest(this.props.id))
@@ -259,13 +268,13 @@ export default function createChartComponent(
 
       return this.createChartPromise
         .then(this.renderChart(chartSpec, epoch))
-        .catch((e) => {
+        .catch((/** @param {any} e */ (e) => {
           this.props.dispatch(
             updateChartAction(this.props.id, { loading: false })
           )
 
           // Why both `chartRenderError` and `setChartHasError`? Read on.
-          if (!getFeatureFlag(available_feature_flags.CHART_LEVEL_ERRORS)) {
+          if (!getFeatureFlag(/** @type {any} */(available_feature_flags).CHART_LEVEL_ERRORS)) {
             // If chart level errors are enabled, the error should only be displayed on the chart.
             this.props.dispatch(chartRenderError(e, this.props.id))
           }
@@ -277,12 +286,12 @@ export default function createChartComponent(
           // `setChartHasError` prevent `createAndRenderChart` from being called again if it errors out
           // the first time (see `this.props.hasError` logic in `componentDidMount`)
           this.props.dispatch(setChartHasError(this.props.id, e))
-        })
-    }
+        }))
+    })
 
-    setChartRef = (node) => {
+    setChartRef = (/** @param {any} node */ (node) => {
       this.chartRef = node
-    }
+    })
 
     destroyChart = () => {
       if (this.dcChart) {

@@ -3,6 +3,7 @@
 
 export const DELAY_ACTION_TYPE = "@@DELAY_ACTION"
 
+/** @param {any} delayed @param {any} timeout */
 export function delay(delayed, timeout) {
   return {
     type: DELAY_ACTION_TYPE,
@@ -12,11 +13,11 @@ export function delay(delayed, timeout) {
 }
 
 export function applyDelay() {
-  return () => (next) => (action) => {
+  return () => (/** @param {any} next */ (next) => (/** @param {any} action */ (action) => {
     if (action.type === DELAY_ACTION_TYPE) {
       return window.setTimeout(action.delayed, action.timeout)
     } else {
       return next(action)
     }
-  }
+  }))
 }

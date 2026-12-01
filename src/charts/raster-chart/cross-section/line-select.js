@@ -35,10 +35,12 @@ const DISABLED_MESSAGE_LAT_LNG_REQUIRED =
   "Latitude and Longitude must be set before selecting a boundary section"
 const MEASURE = "measures"
 const TERRAIN_MEASURE = "terrainMeasure"
-const findMeasureIndexByName = (selectorName, chart) =>
-  chart.measures.findIndex((d) => d.name === selectorName)
-const findLayerMeasureIndexByName = (selectorName, chart, layerIndex) =>
-  chart?.layers[layerIndex]?.measures?.findIndex((d) => d.name === selectorName)
+const findMeasureIndexByName = /** @param {any} selectorName @param {any} chart */
+(selectorName, chart) =>
+  chart.measures.findIndex((/** @param {any} d */ (d) => d.name === selectorName))
+const findLayerMeasureIndexByName = /** @param {any} selectorName @param {any} chart @param {any} layerIndex */
+(selectorName, chart, layerIndex) =>
+  chart?.layers[layerIndex]?.measures?.findIndex((/** @param {any} d */ (d) => d.name === selectorName))
 
 const defaultOptionsList = [
   {
@@ -63,6 +65,7 @@ const defaultOptionsList = [
   }
 ]
 
+/** @param {any} options @param {any} parameterDefinitions @param {any} chart */
 function getSelectedOption(options, parameterDefinitions, chart) {
   if (chart?.crossSectionLineSelection) {
     return chart.crossSectionLineSelection
@@ -77,7 +80,7 @@ function getSelectedOption(options, parameterDefinitions, chart) {
   if (startLatSelector.defaultKey || !startLatSelector.value) {
     return (
       options.find(
-        (option) => option.defaultKey === startLatSelector?.defaultKey
+        (/** @param {any} option */ (option) => option.defaultKey === startLatSelector?.defaultKey)
       ) ?? options[0]
     )
   }
@@ -88,11 +91,12 @@ function getSelectedOption(options, parameterDefinitions, chart) {
   )
   return (
     (selectedChartId &&
-      options.find((option) => option.value === selectedChartId)) ||
+      options.find((/** @param {any} option */ (option) => option.value === selectedChartId))) ||
     null
   )
 }
 
+/** @param {any} parameterDefinitions @param {any} startLatSelector */
 function getParentChartIdForSelectedLine(
   parameterDefinitions,
   startLatSelector
@@ -105,31 +109,33 @@ function getParentChartIdForSelectedLine(
   return parameterDefinitions[selectedOptionValue]?.parentChartId
 }
 
+/** @param {any} chart @param {any} coordinateParametersForTab @param {any} chartTitles */
 function makeDropdownOptionsList(
   chart,
   coordinateParametersForTab,
   chartTitles
 ) {
   const chartIdsWithPointParams = coordinateParametersForTab.reduce(
-    (acc, param) => acc.add(param.parentChartId),
+    /** @param {any} acc @param {any} param */
+(acc, param) => acc.add(param.parentChartId),
     new Set()
   )
 
   const titleCopies = {}
 
-  const makeDedupedChartLabel = (chartId) => {
+  const makeDedupedChartLabel = (/** @param {any} chartId */ (chartId) => {
     const chartTitle = chartTitles[chartId]
 
-    const label = titleCopies[chartTitle]
-      ? `${chartTitle} (${titleCopies[chartTitle] + 1})`
+    const label = /** @type {any} */(titleCopies)[chartTitle]
+      ? `${chartTitle} (${/** @type {any} */(titleCopies)[chartTitle] + 1})`
       : chartTitle
 
-    titleCopies[chartTitle] = titleCopies[chartTitle]
-      ? titleCopies[chartTitle] + 1
+    ;/** @type {any} */(titleCopies)[chartTitle] = /** @type {any} */(titleCopies)[chartTitle]
+      ? /** @type {any} */(titleCopies)[chartTitle] + 1
       : 1
 
     return label
-  }
+  })
 
   const disabled = !hasMeasuresSet(chart, ["lat", "lon"])
   const externalChartLines = Array.from(chartIdsWithPointParams).map((id) => ({
@@ -146,7 +152,7 @@ function makeDropdownOptionsList(
   return externalChartLines.concat(defaultLines)
 }
 
-const TooltipOption = (props) => {
+const TooltipOption = (/** @param {any} props */ (props) => {
   const { isDisabled, data, children } = props
   return (
     <TooltipIfContent align="right" content={isDisabled ? data.tooltip : null}>
@@ -157,21 +163,21 @@ const TooltipOption = (props) => {
       </div>
     </TooltipIfContent>
   )
-}
+})
 
-const LineSelect = ({ chartId, multiSourceIndex }) => {
+const LineSelect = (/** @param {any} param0 */ ({ chartId, multiSourceIndex }) => {
   const dispatch = useDispatch()
   const chart = useChart(chartId)
   const currentLayer = chart.currentLayer
   const isSubType =
     chart?.layers?.length > 1 &&
-    chart?.layers[currentLayer]?.type === CHART_TYPES.CROSS_SECTION_TERRAIN
+    chart?.layers[currentLayer]?.type === /** @type {any} */(CHART_TYPES).CROSS_SECTION_TERRAIN
   // with multi-layered CS/terrain, currently terrain must be second layer
   const hasTerrainSubType =
     chart?.layers?.length > 1 &&
-    chart?.layers[1]?.type === CHART_TYPES.CROSS_SECTION_TERRAIN
+    chart?.layers[1]?.type === /** @type {any} */(CHART_TYPES).CROSS_SECTION_TERRAIN
 
-  const currentTab = useSelector((state) => state.dashboard.selectedTabId)
+  const currentTab = useSelector((state) => /** @type {any} */(state).dashboard.selectedTabId)
   const coordinateParametersForTab = useSelector((state) =>
     Object.values(getParameterDefinitions(state)).filter(
       (param) =>
@@ -182,9 +188,10 @@ const LineSelect = ({ chartId, multiSourceIndex }) => {
   const parameterDefinitions = useSelector((state) =>
     getParameterDefinitions(state)
   )
-  const dataSource = useSelector((state) => state.charts[chartId].dataSource)
+  const dataSource = useSelector((state) => /** @type {any} */(state).charts[chartId].dataSource)
 
-  const addEndpointSelector = (
+  const addEndpointSelector = /** @param {any} selectorName @param {any} option @param {any} vertexIndex @param {any} coordIndex @param {any} selectorType */
+(
     selectorName,
     option,
     vertexIndex,
@@ -224,7 +231,8 @@ const LineSelect = ({ chartId, multiSourceIndex }) => {
       )
     )
   }
-  async function addDefaultSelectors(option) {
+  /** @param {any} option */
+async function addDefaultSelectors(option) {
     try {
       // This bombs if we don't have lat/lng yet and an option is selected
       const [lonMinMax, latMinMax] = await dispatch(
@@ -260,7 +268,8 @@ const LineSelect = ({ chartId, multiSourceIndex }) => {
     }
   }
 
-  function handleSelectOption(option) {
+  /** @param {any} option */
+function handleSelectOption(option) {
     dispatch(addCrossSectionLineSelection(chartId, option))
     if (option.defaultKey) {
       addDefaultSelectors(option)
@@ -323,7 +332,7 @@ const LineSelect = ({ chartId, multiSourceIndex }) => {
   )
 
   const selectedOption = getSelectedOption(options, parameterDefinitions, chart)
-  const isDisabled = options.every((option) => option.isDisabled) || isSubType
+  const isDisabled = options.every((option) => /** @type {any} */(option).isDisabled) || isSubType
 
   // if lineSpec from another chart exists on first render, select it
   // disable eslint warning because no need to trigger useEffect on changes to
@@ -351,6 +360,6 @@ const LineSelect = ({ chartId, multiSourceIndex }) => {
       </div>
     </TooltipIfContent>
   )
-}
+})
 
 export default LineSelect

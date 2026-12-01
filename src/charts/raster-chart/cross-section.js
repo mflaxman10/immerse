@@ -19,6 +19,7 @@ import { selectChart } from "./raster-utils"
 import { SINGLE_VALUE_STR_TYPE } from "constants/data-types"
 import { CHART_TYPES } from "constants/chart-types"
 
+/** @param {any} param0 */
 export function* setCrossSectionMeasure({ index, chartId, selector }) {
   // TODO(C): This could cause a bug, as we're shoving terrain here too, but z prob isnt
   // a selector.name for terrain
@@ -43,7 +44,7 @@ export function* setCrossSectionMeasure({ index, chartId, selector }) {
       typeof dcFlag === "number" ? Services.get("dc").getChart(dcFlag) : null
 
     if (dcChart) {
-      if (chart.type === CHART_TYPES.CROSS_SECTION) {
+      if (chart.type === /** @type {any} */(CHART_TYPES).CROSS_SECTION) {
         yield* handleUpdateCrossSectionSettings({ index, chartId, selector })
       } else {
         yield* handleUpdateCrossSectionTerrainSettings({

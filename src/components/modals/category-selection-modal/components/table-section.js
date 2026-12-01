@@ -32,7 +32,8 @@ class TableSection extends React.PureComponent {
     deselectAllCategories: PropTypes.func,
     toggleCategory: PropTypes.func
   }
-  constructor(props) {
+  /** @param {any} props */
+constructor(props) {
     super(props)
     this.state = {
       sortColumn: "count",
@@ -42,7 +43,7 @@ class TableSection extends React.PureComponent {
     this.tableRef = React.createRef()
   }
   componentDidMount = () => {
-    this.tableRef.current.addEventListener("scroll", (e) => {
+    this.tableRef.current.addEventListener("scroll", (/** @param {any} e */ (e) => {
       const element = e.srcElement
       const scrolledToBottom =
         element.scrollHeight - element.scrollTop === element.clientHeight
@@ -52,9 +53,10 @@ class TableSection extends React.PureComponent {
           numRowsToDisplay: this.state.numRowsToDisplay + MAX_INITIAL_ROWS
         })
       }
-    })
+    }))
   }
-  setSort = (sortColumn, sortDir) => {
+  setSort = /** @param {any} sortColumn @param {any} sortDir */
+(sortColumn, sortDir) => {
     this.setState({
       sortColumn,
       sortDir

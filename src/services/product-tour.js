@@ -11,6 +11,6 @@ export function initializeProductTour() {
     const s = document.getElementsByTagName("script")[0]
     s.parentNode.insertBefore(walkme, s)
     // eslint-disable-next-line no-underscore-dangle
-    window._walkmeConfig = { smartLoad: true }
+    ;/** @type {any} */(window)._walkmeConfig = { smartLoad: true }
   }
 }

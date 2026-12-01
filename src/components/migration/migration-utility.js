@@ -31,7 +31,8 @@ import { batch } from "react-redux"
 import { hideDashboardMigrationModal } from "components/modals/dashboard-migration-modal/actions"
 
 // Utility function used both by migrations and chart switching
-const preCopyToOmniChart = async (
+const preCopyToOmniChart = /** @param {any} dispatch @param {any} sourceChart @param {any} newChartId @param {any} newChart */
+async (
   dispatch,
   sourceChart,
   newChartId,
@@ -48,7 +49,8 @@ const preCopyToOmniChart = async (
 }
 
 // Utility function used both by migrations and chart switching
-const postCopyToOmniChart = async (dispatch, sourceChart, newChartId) => {
+const postCopyToOmniChart = /** @param {any} dispatch @param {any} sourceChart @param {any} newChartId */
+async (dispatch, sourceChart, newChartId) => {
   await dispatch(
     setNullDimensionsEnabled(
       newChartId,
@@ -65,7 +67,9 @@ const postCopyToOmniChart = async (dispatch, sourceChart, newChartId) => {
   }
 }
 
-export const chartSwitchToOmniChart = (sourceChart, chartId) => async (
+export const chartSwitchToOmniChart = /** @param {any} sourceChart @param {any} chartId */
+(sourceChart, chartId) => /** @param {any} dispatch @param {any} getState */
+async (
   dispatch,
   getState
 ) => {
@@ -80,10 +84,11 @@ export const chartSwitchToOmniChart = (sourceChart, chartId) => async (
   await postCopyToOmniChart(dispatch, sourceChart, chartId)
 }
 
-export const duplicateAsOmniChart = (
+export const duplicateAsOmniChart = (/** @param {any} sourceChartId */ (
   sourceChartId,
   deleteSourceChart = false
-) => async (dispatch, getState) => {
+) => /** @param {any} dispatch @param {any} getState */
+async (dispatch, getState) => {
   const state = getState()
   const {
     dashboard: { chartContainers }
@@ -110,7 +115,7 @@ export const duplicateAsOmniChart = (
   let exception = null
   try {
     await dispatch(
-      migratorMapping[sourceChart.type]["vega-combo"](
+      /** @type {any} */(migratorMapping)[sourceChart.type]["vega-combo"](
         sourceChartId,
         newChartId,
         multiSourceMap
@@ -133,9 +138,9 @@ export const duplicateAsOmniChart = (
     hasError = true
   }
 
-  if (hasError === true || hasError.length) {
+  if (hasError === true || /** @type {any} */(hasError).length) {
     await dispatch(deleteChart(newChartId))
-    if (hasError.length) {
+    if (/** @type {any} */(hasError).length) {
       // eslint-disable-next-line no-console
       console.error(
         "DataSelections missing dimensions.xAxises or measures.size: ",
@@ -173,7 +178,7 @@ export const duplicateAsOmniChart = (
   }
 
   return newChartId
-}
+})
 
 /**
  * Used keep migrated-in-place charts in the same place and the same size as the
@@ -188,7 +193,8 @@ export const duplicateAsOmniChart = (
  * @param sourceChartId - the chartId of the chart to be migrated
  * @param newChartId - the chartId of the migrated source chart
  */
-const updateLayoutWithMigratedChart = (
+const updateLayoutWithMigratedChart = /** @param {any} oldLayout @param {any} sourceChartId @param {any} newChartId */
+(
   oldLayout,
   sourceChartId,
   newChartId
@@ -196,7 +202,7 @@ const updateLayoutWithMigratedChart = (
   const newLayout = [...oldLayout]
 
   const oldLayoutIndex = oldLayout.findIndex(
-    (layoutObject) => layoutObject.i === sourceChartId
+    (/** @param {any} layoutObject */ (layoutObject) => layoutObject.i === sourceChartId)
   )
 
   return newLayout.map((l, i) => {
@@ -214,7 +220,8 @@ const updateLayoutWithMigratedChart = (
  * Migrates a chart in place. Uses the duplicateAsOmniChart function with the
  * second argument (deleteSourceChart) set to `true`
  */
-export const upgradeToOmniChart = (sourceChartId) => async (
+export const upgradeToOmniChart = (/** @param {any} sourceChartId */ (sourceChartId) => /** @param {any} dispatch @param {any} getState */
+async (
   dispatch,
   getState
 ) => {
@@ -228,19 +235,20 @@ export const upgradeToOmniChart = (sourceChartId) => async (
   // which minimizes thrash
   batch(async () => {
     await dispatch(duplicateAsOmniChart(sourceChartId, true)).then(
-      async (newChartId) => {
+      (/** @param {any} newChartId */ async (newChartId) => {
         const newLayout = updateLayoutWithMigratedChart(
           oldLayout,
           sourceChartId,
           newChartId
         )
         return await dispatch(updateLayout(newLayout))
-      }
+      })
     )
   })
-}
+})
 
-export const bulkMigrateCharts = (selectedChartTypes) => async (
+export const bulkMigrateCharts = (/** @param {any} selectedChartTypes */ (selectedChartTypes) => /** @param {any} dispatch @param {any} getState */
+async (
   dispatch,
   getState
 ) => {
@@ -277,13 +285,13 @@ export const bulkMigrateCharts = (selectedChartTypes) => async (
           // the duplicateAsOmniChart returns with the newly-created chartId. We
           // use that to make modifications to the dashboard layout
           return await dispatch(duplicateAsOmniChart(sourceChartId, true)).then(
-            (newChartId) => {
+            (/** @param {any} newChartId */ (newChartId) => {
               newLayout = updateLayoutWithMigratedChart(
                 newLayout,
                 sourceChartId,
                 newChartId
               )
-            }
+            })
           )
         })
       }, Promise.resolve())
@@ -293,8 +301,9 @@ export const bulkMigrateCharts = (selectedChartTypes) => async (
         dispatch(hideDashboardMigrationModal())
       })
   })
-}
+})
 
+/** @param {any} chartType */
 export function isUpgradableChart(chartType) {
   return Object.keys(migratorMapping).find((t) => chartType === t) ?? false
 }

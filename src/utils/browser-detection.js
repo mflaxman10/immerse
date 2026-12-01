@@ -2,5 +2,5 @@
 // SPDX-License-Identifier: Apache-2.0
 
 export function isIE11() {
-  return !window.ActiveXObject && "ActiveXObject" in window
+  return !/** @type {any} */(window).ActiveXObject && "ActiveXObject" in window
 }

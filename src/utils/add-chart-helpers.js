@@ -5,6 +5,7 @@ import { compose, map, prop } from "ramda"
 
 const mapIdAndConvertToInt = compose(map(Number), map(prop("id")))
 
+/** @param {any} dashboardContainers */
 export function newChartIndex(dashboardContainers) {
   const allDashboardContainerToInt = mapIdAndConvertToInt(dashboardContainers)
   const maxInt = allDashboardContainerToInt.length

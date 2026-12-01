@@ -13,12 +13,13 @@ import { isCrossSectionType } from "charts/raster-chart/cross-section/utils/is-c
 
 const typeMap = { backendChoropleth: "choropleth" }
 
+/** @param {any} param0 */
 export function LayerPill({
   layerIdDisplay,
   toggleLayer,
   isDraggable = true,
-  connectDragSource = (children) => children,
-  connectDropTarget = (children) => children,
+  connectDragSource = (/** @param {any} children */ (children) => children),
+  connectDropTarget = (/** @param {any} children */ (children) => children),
   isDragging,
   isOver,
   spec: { active = true, dataSource, type }
@@ -36,7 +37,7 @@ export function LayerPill({
           })}
           style={{ width: "186px" }}
         >
-          <div className="selector-agg">{typeMap[type] || type}</div>
+          <div className="selector-agg">{/** @type {any} */(typeMap)[type] || type}</div>
           <div className="selector-box button">
             <span className="selector-label-ellipse">
               {getDisplayOrParameterName(dataSource)}
@@ -62,15 +63,17 @@ LayerPillDnD.propTypes = {
   toggleLayer: PropTypes.func.isRequired
 }
 
-const isDraggable = (layerSpec) => {
+const isDraggable = (/** @param {any} layerSpec */ (layerSpec) => {
   // Cross section types are not draggable, everything else is
   return !isCrossSectionType(layerSpec.type)
-}
+})
+/** @param {any} param0 */
 export function LayerSelectors({ layers, toggleLayer, swapSelectors }) {
   return (
     <div className="layer-selectors chart-editor-section">
       <div className="chart-editor-label">{"Layers Order"}</div>
-      {layers.map((layerSpec, i) => {
+      {layers.map(/** @param {any} layerSpec @param {any} i */
+(layerSpec, i) => {
         const layerIsDraggable = isDraggable(layerSpec)
         const LayerPillComponent = layerIsDraggable ? LayerPillDnD : LayerPill
         return (
@@ -101,6 +104,7 @@ LayerSelectors.propTypes = {
   toggleLayer: PropTypes.func.isRequired
 }
 
+/** @param {any} param0 @param {any} param1 */
 function mapStateToProps({ charts }, { id }) {
   const layers = charts[id].layers
   return {
@@ -110,13 +114,15 @@ function mapStateToProps({ charts }, { id }) {
   }
 }
 
+/** @param {any} dispatch @param {any} param1 */
 function mapDispatchToProps(dispatch, { id }) {
   return {
-    toggleLayer: (layerId) => () => {
+    toggleLayer: (/** @param {any} layerId */ (layerId) => () => {
       dispatch(RasterActions.toggleRasterLayer(id, layerId))
       dispatch(RasterActions.combineRasterLayers(id, layerId))
-    },
-    swapSelectors: (source, target) => {
+    }),
+    swapSelectors: /** @param {any} source @param {any} target */
+(source, target) => {
       if (source !== target) {
         dispatch(RasterActions.swapLayers(id, source, target))
       }

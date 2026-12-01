@@ -23,8 +23,9 @@ const skewTDefinition = {
   Component: SkewT,
   iconId: "icon-chart-skewt",
   exportChartData: {
-    getChartData: (chart) => chart.data,
-    getColumnKey: (column, columnIndex, groupType) =>
+    getChartData: (/** @param {any} chart */ (chart) => chart.data),
+    getColumnKey: /** @param {any} column @param {any} columnIndex @param {any} groupType */
+(column, columnIndex, groupType) =>
       defaultGetColumnKey(column, columnIndex, groupType, () => true)
   },
 
@@ -103,7 +104,7 @@ const skewTDefinition = {
     }
   },
   version: 1.0,
-  visible: getFeatureFlag(available_feature_flags.ENABLE_SKEWT_CHART)
+  visible: getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_SKEWT_CHART)
 }
 
 export default skewTDefinition

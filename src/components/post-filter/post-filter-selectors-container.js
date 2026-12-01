@@ -29,26 +29,30 @@ PostFilterSelectorsContainer.propTypes = {
 const OPENING = true
 const CLOSING = false
 
+/** @param {any} props */
 export function PostFilterSelectorsContainer(props) {
-  const operatorMenuHandler = (index, isOpening) => () => {
+  const operatorMenuHandler = /** @param {any} index @param {any} isOpening */
+(index, isOpening) => () => {
     props.operatorMenuHandler(index, isOpening)
   }
 
-  const operatorValueChange = (index) => (operator) => {
+  const operatorValueChange = (/** @param {any} index */ (index) => (/** @param {any} operator */ (operator) => {
     props.operatorValueChange(index, operator)
-  }
+  }))
 
-  const operatorValueSubmit = (index) => (minOrMax, val) => {
+  const operatorValueSubmit = (/** @param {any} index */ (index) => /** @param {any} minOrMax @param {any} val */
+(minOrMax, val) => {
     const value =
       typeof parseFloat(val) === "number" && !isNaN(val) && val !== ""
         ? parseFloat(val)
         : "" // only allow number
     props.operatorMinMaxChange(index, minOrMax, value)
-  }
+  })
 
   return (
     <div className="post-filter-container chart-editor-section">
-      {props.postFilters.map((postFilter, index) => (
+      {props.postFilters.map(/** @param {any} postFilter @param {any} index */
+(postFilter, index) => (
         <div className="post-filter-wrapper" key={index}>
           <SelectorContainer
             addCustomPostFilter={props.addCustomPostFilter}
@@ -88,6 +92,7 @@ export function PostFilterSelectorsContainer(props) {
   )
 }
 
+/** @param {any} state @param {any} props */
 function mapStateToProps(state, props) {
   return {
     chart: state.charts[props.chartId],
@@ -95,10 +100,12 @@ function mapStateToProps(state, props) {
   }
 }
 
+/** @param {any} dispatch @param {any} props */
 function mapDispatchToProps(dispatch, props) {
   const chartId = props.chartId
   return {
-    operatorMenuHandler(index, val) {
+    /** @param {any} index @param {any} val */
+operatorMenuHandler(index, val) {
       dispatch(
         updatePostFilter({
           chartId,
@@ -110,7 +117,8 @@ function mapDispatchToProps(dispatch, props) {
         })
       )
     },
-    operatorValueChange(index, val) {
+    /** @param {any} index @param {any} val */
+operatorValueChange(index, val) {
       dispatch(
         updatePostFilter({
           chartId,
@@ -123,7 +131,8 @@ function mapDispatchToProps(dispatch, props) {
         })
       )
     },
-    operatorMinMaxChange(index, minOrMax, val) {
+    /** @param {any} index @param {any} minOrMax @param {any} val */
+operatorMinMaxChange(index, minOrMax, val) {
       dispatch(
         updatePostFilter({
           chartId,

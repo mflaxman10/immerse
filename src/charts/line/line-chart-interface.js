@@ -24,6 +24,7 @@ import { toAggMode } from "utils/selector-helpers"
 import Services from "services/immerse"
 import { registry } from "./line-chart-registry"
 
+/** @param {any} _focusChart */
 export default function createLineChartInterface(
   _focusChart,
   _rangeChart = null
@@ -57,11 +58,12 @@ export default function createLineChartInterface(
   }
 
   // eslint-disable-next-line no-underscore-dangle
-  registry[focus.__dcFlag__] = chartInterface
+  ;/** @type {any} */(registry)[focus.__dcFlag__] = chartInterface
 
-  function setFilter(rangeFilter) {
+  /** @param {any} rangeFilter */
+function setFilter(rangeFilter) {
     if (range && rangeFilter.length === 0) {
-      range.filter(rangeFilter)
+      ;/** @type {any} */(range).filter(rangeFilter)
     }
 
     focus.filter(rangeFilter)
@@ -80,7 +82,8 @@ export default function createLineChartInterface(
     return focus
   }
 
-  function getRange(chart) {
+  /** @param {any} chart */
+function getRange(chart) {
     if (!arguments.length) {
       return range
     }
@@ -91,27 +94,28 @@ export default function createLineChartInterface(
 
   function renderAsync() {
     return range
-      ? Promise.all([range.renderAsync(), focus.renderAsync()])
+      ? Promise.all([/** @type {any} */(range).renderAsync(), focus.renderAsync()])
       : focus.renderAsync()
   }
 
   function redrawAsync() {
     return range
-      ? Promise.all([range.redrawAsync(), focus.redrawAsync()])
+      ? Promise.all([/** @type {any} */(range).redrawAsync(), focus.redrawAsync()])
       : focus.redrawAsync()
   }
 
-  function resize(width, height) {
+  /** @param {any} width @param {any} height */
+function resize(width, height) {
     if (range) {
       focus.height(height * FOCUS_CHART_HEIGHT_RATIO - FOCUS_MARGIN)
       focus.width(width)
-      range.height(
+      ;/** @type {any} */(range).height(
         Math.min(
           Math.max(height * RANGE_CHART_HEIGHT_RATIO, MIN_RANGE_HEIGHT_IN_PX)
         ),
         MAX_RANGE_HEIGHT_IN_PX
       )
-      range.width(width)
+      ;/** @type {any} */(range).width(width)
     } else {
       focus.height(height)
       focus.width(width)
@@ -120,14 +124,16 @@ export default function createLineChartInterface(
     return renderAsync()
   }
 
-  function setState(state) {
+  /** @param {any} state */
+function setState(state) {
     focus.setState(state)
     if (range) {
-      range.setState(state)
+      ;/** @type {any} */(range).setState(state)
     }
   }
 
-  function updateColorSolidHandler(color) {
+  /** @param {any} color */
+function updateColorSolidHandler(color) {
     updateColor(focus, { color })
     if (range) {
       updateColor(range, { color })
@@ -143,7 +149,8 @@ export default function createLineChartInterface(
     range = null
   }
 
-  function enableRangeChart(spec) {
+  /** @param {any} spec */
+function enableRangeChart(spec) {
     const height = focus.height()
     const rangeChartSpec = {
       ...spec,
@@ -170,8 +177,9 @@ export default function createLineChartInterface(
     range = rangeChart
   }
 
-  function updateBinParams(xField, binParams) {
-    if ((range && !range.filters().length) || !range) {
+  /** @param {any} xField @param {any} binParams */
+function updateBinParams(xField, binParams) {
+    if ((range && !/** @type {any} */(range).filters().length) || !range) {
       focus.binParams(binParams)
       focus.timeBinInputVal(xField.timeBin)
 
@@ -190,11 +198,11 @@ export default function createLineChartInterface(
 
         focus.x(xScale(xField).domain(xDomain(xField)))
 
-        range.binParams(binParams)
-        range.timeBinInputVal(xField.timeBin)
-        range.x(xScale(xField).domain(xDomain(xField)))
-        range.xAxis().scale(range.x()).tickFormat(xAxisTickFormat(xField))
-      } else if (range.group().binParams()[X_ENCODING_INDEX].extract) {
+        ;/** @type {any} */(range).binParams(binParams)
+        ;/** @type {any} */(range).timeBinInputVal(xField.timeBin)
+        ;/** @type {any} */(range).x(xScale(xField).domain(xDomain(xField)))
+        ;/** @type {any} */(range).xAxis().scale(/** @type {any} */(range).x()).tickFormat(xAxisTickFormat(xField))
+      } else if (/** @type {any} */(range).group().binParams()[X_ENCODING_INDEX].extract) {
         focus.binParams({
           timeBin: "auto",
           binBounds: [xField.currentLowValue, xField.currentHighValue],
@@ -205,25 +213,26 @@ export default function createLineChartInterface(
 
         focus.x(xScale(xField).domain(xDomain(xField)))
 
-        range.binParams({
+        ;/** @type {any} */(range).binParams({
           timeBin: "auto",
           binBounds: [xField.currentLowValue, xField.currentHighValue],
           numBins: xField.numOfBins,
           extract: false
         })
-        range.timeBinInputVal(xField.timeBin)
-        range.x(xScale(xField).domain(xDomain(xField)))
-        range.xAxis().scale(range.x()).tickFormat(xAxisTickFormat(xField))
+        ;/** @type {any} */(range).timeBinInputVal(xField.timeBin)
+        ;/** @type {any} */(range).x(xScale(xField).domain(xDomain(xField)))
+        ;/** @type {any} */(range).xAxis().scale(/** @type {any} */(range).x()).tickFormat(xAxisTickFormat(xField))
       }
     }
   }
 
-  function setExtractInterval(xField) {
+  /** @param {any} xField */
+function setExtractInterval(xField) {
     focus.rangeInput(false)
     focus.binInput(false)
     if (range) {
-      range.rangeInput(false)
-      range.binInput(false)
+      ;/** @type {any} */(range).rangeInput(false)
+      ;/** @type {any} */(range).binInput(false)
     }
 
     const binParams = focus.group().binParams()
@@ -232,7 +241,8 @@ export default function createLineChartInterface(
     updateBinParams(xField, binParams)
   }
 
-  function setDateTruncInterval(xField) {
+  /** @param {any} xField */
+function setDateTruncInterval(xField) {
     const binParams = focus.group().binParams()
     binParams[X_ENCODING_INDEX].timeBin = xField.timeBin
     binParams[X_ENCODING_INDEX].extract = false
@@ -240,7 +250,8 @@ export default function createLineChartInterface(
     updateBinParams(xField, binParams)
   }
 
-  function setSeriesDimension(chartId, spec, [focusFilter, rangeFilter]) {
+  /** @param {any} chartId @param {any} spec @param {any} param2 */
+function setSeriesDimension(chartId, spec, [focusFilter, rangeFilter]) {
     setFilter([])
     const crossfilter = Services.get("crossfilter").getCrossfilter(
       spec.dataSource,
@@ -248,7 +259,7 @@ export default function createLineChartInterface(
     )
     const xField = spec.dimensions[X_ENCODING_INDEX]
     const seriesField = spec.dimensions[SERIES_ENCODING_INDEX]
-    const projections = spec.dimensions.map((dimension) => dimension.value)
+    const projections = spec.dimensions.map((/** @param {any} dimension */ (dimension) => dimension.value))
     const dimension = crossfilter.dimension(projections)
     const measure = spec.measures[Y_ENCODING_INDEX]
 
@@ -286,14 +297,14 @@ export default function createLineChartInterface(
     focus.filter(focusFilter || [])
 
     if (range) {
-      const binParams = range.group().binParams()[X_ENCODING_INDEX]
+      const binParams = /** @type {any} */(range).group().binParams()[X_ENCODING_INDEX]
 
-      range.dimension(dimension).group(dimension.group().reduceCount())
+      ;/** @type {any} */(range).dimension(dimension).group(dimension.group().reduceCount())
 
       if (measure.value === "*") {
-        range.group(dimension.group().reduceCount())
+        ;/** @type {any} */(range).group(dimension.group().reduceCount())
       } else {
-        range.group(
+        ;/** @type {any} */(range).group(
           dimension.group().reduce([
             {
               expression: measure.value,
@@ -307,31 +318,32 @@ export default function createLineChartInterface(
       }
 
       if (xField.extract) {
-        range.binParams({
+        ;/** @type {any} */(range).binParams({
           timeBin: xField.timeBin,
           binBounds: [xField.currentLowValue, xField.currentHighValue],
           numBins: xField.numOfBins,
           extract: xField.extract
         })
       } else {
-        range.binParams(binParams)
+        ;/** @type {any} */(range).binParams(binParams)
       }
 
       if (seriesField) {
-        range.dimension().multiDim(false)
-        range.series().selected(null)
+        ;/** @type {any} */(range).dimension().multiDim(false)
+        ;/** @type {any} */(range).series().selected(null)
 
-        range.series().group(crossfilter.dimension(seriesField.value).group())
+        ;/** @type {any} */(range).series().group(crossfilter.dimension(seriesField.value).group())
       }
 
-      range.filter(rangeFilter || [])
+      ;/** @type {any} */(range).filter(rangeFilter || [])
       if (rangeFilter) {
         focus.x().domain([...rangeFilter])
       }
     }
   }
 
-  function updateGroupAggregation(spec) {
+  /** @param {any} spec */
+function updateGroupAggregation(spec) {
     const measure = spec.measures[Y_ENCODING_INDEX]
     const dimension = focus.dimension()
     const xField = spec.dimensions[X_ENCODING_INDEX]
@@ -360,12 +372,12 @@ export default function createLineChartInterface(
     })
 
     if (range) {
-      const binParams = range.group().binParams()[X_ENCODING_INDEX]
+      const binParams = /** @type {any} */(range).group().binParams()[X_ENCODING_INDEX]
 
       if (measure.value === "*") {
-        range.group(dimension.group().reduceCount())
+        ;/** @type {any} */(range).group(dimension.group().reduceCount())
       } else {
-        range.group(
+        ;/** @type {any} */(range).group(
           dimension.group().reduce([
             {
               expression: measure.value,
@@ -379,19 +391,20 @@ export default function createLineChartInterface(
       }
 
       if (xField.extract) {
-        range.binParams({
+        ;/** @type {any} */(range).binParams({
           timeBin: xField.timeBin,
           binBounds: [xField.currentLowValue, xField.currentHighValue],
           numBins: xField.numOfBins,
           extract: xField.extract
         })
       } else {
-        range.binParams(binParams)
+        ;/** @type {any} */(range).binParams(binParams)
       }
     }
   }
 
-  function toggleBinning(spec) {
+  /** @param {any} spec */
+function toggleBinning(spec) {
     const xField = spec.dimensions[X_ENCODING_INDEX]
     if (xField.isBinned) {
       focus.binParams({
@@ -401,7 +414,7 @@ export default function createLineChartInterface(
         extract: xField.extract
       })
       if (range) {
-        range.binParams({
+        ;/** @type {any} */(range).binParams({
           timeBin: xField.timeBin,
           binBounds: [xField.currentLowValue, xField.currentHighValue],
           numBins: xField.numOfBins,
@@ -411,12 +424,13 @@ export default function createLineChartInterface(
     } else {
       focus.binParams(null)
       if (range) {
-        range.binParams(null)
+        ;/** @type {any} */(range).binParams(null)
       }
     }
   }
 
-  function updateBinExtent(spec) {
+  /** @param {any} spec */
+function updateBinExtent(spec) {
     const binParams = [...focus.group().binParams()]
     const xField = spec.dimensions[X_ENCODING_INDEX]
     binParams[X_ENCODING_INDEX] = {
@@ -430,17 +444,18 @@ export default function createLineChartInterface(
 
   function destroyChart() {
     // eslint-disable-next-line no-underscore-dangle
-    delete registry[chartInterface.__dcFlag__]
+    delete /** @type {any} */(registry)[chartInterface.__dcFlag__]
     if (range) {
       disableRangeChart()
     }
     focus.destroyChart()
   }
 
-  function renderArea(area) {
+  /** @param {any} area */
+function renderArea(area) {
     focus.renderArea(area)
     if (range) {
-      range.renderArea(area)
+      ;/** @type {any} */(range).renderArea(area)
     }
   }
 

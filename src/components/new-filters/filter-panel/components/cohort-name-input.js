@@ -11,7 +11,7 @@ import { Tooltip } from "@rmwc/tooltip"
 
 import "./cohort-name-input.scss"
 
-export const CohortNameInput = ({ cohorts, onApplyCohort }) => {
+export const CohortNameInput = (/** @param {any} param0 */ ({ cohorts, onApplyCohort }) => {
   const REPLACE_FILTER_SET = "Save and apply to current filter set"
   const CREATE_FILTER_SET = "Save and apply to new filter set"
   const ERROR_NAME_EMPTY = "Please enter a name for your cohort."
@@ -34,7 +34,7 @@ export const CohortNameInput = ({ cohorts, onApplyCohort }) => {
     return ""
   }
 
-  const onSubmit = (apply) => {
+  const onSubmit = (/** @param {any} apply */ (apply) => {
     const errorText = getError()
     if (errorText) {
       setError(errorText)
@@ -44,13 +44,13 @@ export const CohortNameInput = ({ cohorts, onApplyCohort }) => {
       onApplyCohort(name, false, false)
       setName("")
     }
-  }
+  })
 
-  const onKeyUp = (e) => {
+  const onKeyUp = (/** @param {any} e */ (e) => {
     if (e.key === "Enter") {
       onSubmit(true)
     }
-  }
+  })
 
   return (
     <div className="cohort-name-input-container">
@@ -74,9 +74,9 @@ export const CohortNameInput = ({ cohorts, onApplyCohort }) => {
         <Switch
           label="Apply Cohort to Current Filter Set"
           checked={replace}
-          onChange={(e) => {
+          onChange={(/** @param {any} e */ (e) => {
             setReplace(e.currentTarget.checked)
-          }}
+          })}
           data-testid="cohort-name-modal-checkbox"
         />
         <div className={`warning ${replace ? "visible" : ""}`}>
@@ -104,9 +104,9 @@ export const CohortNameInput = ({ cohorts, onApplyCohort }) => {
       </div>
     </div>
   )
-}
+})
 
-CohortNameInput.propTypes = {
+;/** @type {any} */(CohortNameInput).propTypes = {
   onApplyCohort: PropTypes.func,
   dataSource: PropTypes.string,
   cohorts: PropTypes.object

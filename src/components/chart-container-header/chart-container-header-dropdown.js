@@ -8,7 +8,7 @@ import { MenuSurfaceAnchor, Menu, MenuItem } from "@rmwc/menu"
 
 const CLOSE_TIMEOUT = 200
 
-export const ChartContainerHeaderDropdown = ({ items }) => {
+export const ChartContainerHeaderDropdown = (/** @param {any} param0 */ ({ items }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [closeTimeout, setCloseTimeout] = useState()
 
@@ -51,7 +51,7 @@ export const ChartContainerHeaderDropdown = ({ items }) => {
           onMouseLeave={delayClose}
           focusOnOpen={false}
         >
-          {items.map((item) => (
+          {items.map((/** @param {any} item */ (item) => (
             <MenuItem
               key={item.key}
               className="compact"
@@ -62,15 +62,15 @@ export const ChartContainerHeaderDropdown = ({ items }) => {
               {item.icon}
               <div className="list-item-title">{item.title}</div>
             </MenuItem>
-          ))}
+          )))}
         </Menu>
         <Icon icon="more_vert" />
       </MenuSurfaceAnchor>
     </div>
   )
-}
+})
 
-ChartContainerHeaderDropdown.propTypes = {
+;/** @type {any} */(ChartContainerHeaderDropdown).propTypes = {
   items: PropTypes.arrayOf(
     PropTypes.shape({
       key: PropTypes.string.isRequired,

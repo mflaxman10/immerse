@@ -16,6 +16,7 @@ export const RENAME_COHORT = "RENAME_COHORT"
 export const DELETE_COHORT = "DELETE_COHORT"
 export const DELETE_ALL_COHORTS = "DELETE_ALL_COHORTS"
 
+/** @param {any} param0 */
 export function addCohort({
   id = pushid(),
   dataSource,
@@ -24,7 +25,7 @@ export function addCohort({
   filter,
   name
 }) {
-  return async (dispatch) => {
+  return (/** @param {any} dispatch */ async (dispatch) => {
     await dispatch({
       type: ADD_COHORT,
       payload: {
@@ -36,12 +37,13 @@ export function addCohort({
         name
       }
     })
-    if (getFeatureFlag(available_feature_flags.USE_CACHED_COHORTS)) {
-      await window.refreshCohorts(id)
+    if (getFeatureFlag(/** @type {any} */(available_feature_flags).USE_CACHED_COHORTS)) {
+      await /** @type {any} */(window).refreshCohorts(id)
     }
-  }
+  })
 }
 
+/** @param {any} id @param {any} newName */
 export function renameCohort(id, newName) {
   return {
     type: RENAME_COHORT,
@@ -49,6 +51,7 @@ export function renameCohort(id, newName) {
   }
 }
 
+/** @param {any} id */
 export function deleteCohort(id) {
   return {
     type: DELETE_COHORT,
@@ -62,20 +65,22 @@ export function deleteAllCohorts() {
   }
 }
 
-if (getFeatureFlag(available_feature_flags.USE_CACHED_COHORTS)) {
-  window.getCohortTableName = function getCohortTableName(name) {
-    const dashboardId = getStore().getState().dashboard.id
+if (getFeatureFlag(/** @type {any} */(available_feature_flags).USE_CACHED_COHORTS)) {
+  ;/** @type {any} */(window).getCohortTableName = /** @param {any} name */
+function getCohortTableName(name) {
+    const dashboardId = /** @type {any} */(getStore()).getState().dashboard.id
 
     const cohortName = name.replace(/\W/g, "_")
     const table = `_immerse_internal_cohort_${dashboardId}_${cohortName}`
     return table
   }
 
-  window.refreshCohorts = async function refreshCohorts(
+  ;/** @type {any} */(window).refreshCohorts = /** @param {any} cohortId */
+async function refreshCohorts(
     cohortId,
     rebuild = true
   ) {
-    const cohorts = getStore().getState().cohorts
+    const cohorts = /** @type {any} */(getStore()).getState().cohorts
     for (const id of Object.keys(cohorts)) {
       if (cohortId !== undefined && id !== cohortId) {
         // eslint-disable-next-line
@@ -83,7 +88,7 @@ if (getFeatureFlag(available_feature_flags.USE_CACHED_COHORTS)) {
       }
       const cohort = cohorts[id]
 
-      const table = window.getCohortTableName(cohort.name)
+      const table = /** @type {any} */(window).getCohortTableName(cohort.name)
 
       if (!rebuild) {
         const checkStmt = `select count(*) from ${table}`

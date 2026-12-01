@@ -11,7 +11,8 @@ describe("Compose Measures", () => {
   it("should return the group", () => {
     const group = { binParams: () => {} }
     const dimension = { group: () => group }
-    const measures = []
+    /** @type {any} */
+const measures = []
     const chartSpec = { dimensions: [] }
     expect(composeMeasures(dimension, measures, "line", chartSpec)).toEqual(
       group

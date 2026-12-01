@@ -13,7 +13,8 @@ import {
 const INITIAL = {}
 
 const cohortReducer = {
-  [ADD_COHORT](state, action) {
+  /** @param {any} state @param {any} action */
+[ADD_COHORT](state, action) {
     const { id, dataSource, dimension, filter, name } = action.payload
     return {
       ...state,
@@ -26,7 +27,8 @@ const cohortReducer = {
       }
     }
   },
-  [RENAME_COHORT](state, action) {
+  /** @param {any} state @param {any} action */
+[RENAME_COHORT](state, action) {
     const { id, newName } = action.payload
     const newState = { ...state }
     if (newState[id] !== undefined) {
@@ -35,7 +37,8 @@ const cohortReducer = {
 
     return newState
   },
-  [DELETE_COHORT](state, action) {
+  /** @param {any} state @param {any} action */
+[DELETE_COHORT](state, action) {
     const { id } = action.payload
     const newState = { ...state }
     delete newState[id]

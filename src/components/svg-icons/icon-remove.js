@@ -3,7 +3,7 @@
 
 import React from "react"
 
-const IconRemove = (props) => (
+const IconRemove = (/** @param {any} props */ (props) => (
   <svg
     viewBox="0 0 16 16"
     version={1.1}
@@ -50,6 +50,6 @@ const IconRemove = (props) => (
       </g>
     </g>
   </svg>
-)
+))
 
 export default IconRemove

@@ -6,7 +6,8 @@ import { expect } from "chai"
 import addMeasureReducer from "./add-measure-reducer"
 
 describe("addMeasure Reducer", () => {
-  let initialState
+  /** @type {any} */
+let initialState
   beforeEach(() => {
     initialState = {
       ["1"]: {
@@ -30,7 +31,8 @@ describe("addMeasure Reducer", () => {
       }
     }
 
-    const nextState = addMeasureReducer(initialState, action)
+    /** @type {any} */
+const nextState = addMeasureReducer(initialState, action)
 
     const nextMeasures = [
       {
@@ -57,7 +59,8 @@ describe("addMeasure Reducer", () => {
       }
     }
 
-    const nextState = addMeasureReducer(initialState, action)
+    /** @type {any} */
+const nextState = addMeasureReducer(initialState, action)
 
     const nextMeasures = [
       {
@@ -84,7 +87,8 @@ describe("addMeasure Reducer", () => {
       }
     }
 
-    const nextState = addMeasureReducer(initialState, action)
+    /** @type {any} */
+const nextState = addMeasureReducer(initialState, action)
 
     const nextMeasures = [
       {
@@ -118,7 +122,8 @@ describe("addMeasure Reducer", () => {
       }
     }
 
-    const nextState = addMeasureReducer(initialState, action)
+    /** @type {any} */
+const nextState = addMeasureReducer(initialState, action)
     expect(nextState["1"].measures.length).to.eql(3)
   })
 
@@ -132,7 +137,8 @@ describe("addMeasure Reducer", () => {
         categories: ["Default", "US", "CA", "BR"]
       }
     }
-    const nextState = addMeasureReducer(initialState, action)
+    /** @type {any} */
+const nextState = addMeasureReducer(initialState, action)
     expect(nextState["1"].measures[0]).to.deep.equal({
       aggType: "Avg",
       categories: ["Default", "US", "CA", "BR"],

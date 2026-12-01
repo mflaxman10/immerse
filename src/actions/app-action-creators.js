@@ -10,6 +10,7 @@ import {
 
 const NON_INDEX = -1
 
+/** @param {any} errorType @param {any} error */
 export function setAppError(errorType, error) {
   return {
     type: SET_APP_ERROR,
@@ -24,6 +25,7 @@ export function resetAppError() {
   }
 }
 
+/** @param {any} action */
 export function saveLastChartAction(action) {
   return {
     type: SAVE_LAST_CHART_ACTION,
@@ -31,6 +33,7 @@ export function saveLastChartAction(action) {
   }
 }
 
+/** @param {any} userAgentString */
 export function setUserAgent(userAgentString) {
   return {
     type: SET_USER_AGENT,

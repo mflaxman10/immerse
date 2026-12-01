@@ -11,6 +11,6 @@
  */
 export function hasMeasuresSet(chart, measureNames = []) {
   return measureNames.every((n) => {
-    return Boolean(chart.measures.find((m) => m.name === n)?.value)
+    return Boolean(chart.measures.find((/** @param {any} m */ (m) => m.name === n))?.value)
   })
 }

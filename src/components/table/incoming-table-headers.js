@@ -14,7 +14,7 @@ import React from "react"
 
 // Headers for incoming data; used for creating a new table and appending data to
 // an existing table. When appending data to a table, displays the columns that are being appended.
-export const IncomingHeaders = ({
+export const IncomingHeaders = (/** @param {any} param0 */ ({
   incomingFields,
   editableHeaders,
   hideDataType,
@@ -33,7 +33,8 @@ export const IncomingHeaders = ({
         </span>
       </th>
     )}
-    {incomingFields.map((field, i) => {
+    {incomingFields.map(/** @param {any} field @param {any} i */
+(field, i) => {
       const nameMatchesDest =
         appendTableName &&
         destTableFields[i] &&
@@ -86,9 +87,9 @@ export const IncomingHeaders = ({
       )
     })}
   </tr>
-)
+))
 
-IncomingHeaders.propTypes = {
+;/** @type {any} */(IncomingHeaders).propTypes = {
   editableHeaders: PropTypes.bool,
   editableTypes: PropTypes.bool,
   handleUpdateDataType: PropTypes.func,

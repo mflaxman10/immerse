@@ -10,6 +10,7 @@ Lock.propTypes = {
   onLockedChange: PropTypes.func.isRequired
 }
 
+/** @param {any} param0 */
 export default function Lock({ locked, onLockedChange }) {
   const name = locked ? "lock" : "unlock"
 

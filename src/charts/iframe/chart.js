@@ -8,7 +8,7 @@ import { useChartData } from "charts/utils/hooks"
 import { IMMERSE_CHART_ID } from "./constants"
 import "./chart.css"
 
-const IFrameChart = ({ id, chart }) => {
+const IFrameChart = (/** @param {any} param0 */ ({ id, chart }) => {
   const [urlWithChartId, setUrlWithChartId] = useState()
 
   const { url } = chart
@@ -43,6 +43,6 @@ const IFrameChart = ({ id, chart }) => {
       />
     )
   }
-}
+})
 
 export default IFrameChart

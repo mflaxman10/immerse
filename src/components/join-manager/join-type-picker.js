@@ -26,15 +26,15 @@ const JOIN_PICKER_OPTIONS = [
   }
 ]
 
-const JoinTypePicker = ({ setJoinType, selectedJoinType, error = false }) => {
+const JoinTypePicker = (/** @param {any} param0 */ ({ setJoinType, selectedJoinType, error = false }) => {
   const [pickerOpen, setPickerOpen] = useState(false)
   const pickerRef = useRef()
 
-  const handleClickOutside = (e) => {
-    if (pickerRef.current && !pickerRef.current.contains(e.target)) {
+  const handleClickOutside = (/** @param {any} e */ (e) => {
+    if (pickerRef.current && !/** @type {any} */(pickerRef.current).contains(e.target)) {
       setPickerOpen(false)
     }
-  }
+  })
 
   useEffect(() => setPickerOpen(false), [selectedJoinType])
   useEffect(() => {
@@ -68,9 +68,9 @@ const JoinTypePicker = ({ setJoinType, selectedJoinType, error = false }) => {
       )}
     </div>
   )
-}
+})
 
-const JoinTypePickerItem = ({
+const JoinTypePickerItem = (/** @param {any} param0 */ ({
   value,
   label,
   icon,
@@ -111,6 +111,6 @@ const JoinTypePickerItem = ({
       {icon}
     </div>
   </Tooltip>
-)
+))
 
 export default JoinTypePicker

@@ -9,7 +9,7 @@ import PropTypes from "prop-types"
 
 import ChartFilters from "./chart-filters"
 
-const ChartFiltersPopup = ({ chartId }) => {
+const ChartFiltersPopup = (/** @param {any} param0 */ ({ chartId }) => {
   const [open, setOpen] = useState(false)
 
   return (
@@ -25,9 +25,9 @@ const ChartFiltersPopup = ({ chartId }) => {
       </Tooltip>
     </MenuSurfaceAnchor>
   )
-}
+})
 
-ChartFiltersPopup.propTypes = {
+;/** @type {any} */(ChartFiltersPopup).propTypes = {
   chartId: PropTypes.string.isRequired
 }
 

@@ -9,7 +9,8 @@ import { fireEvent, render, screen } from "@testing-library/react"
 describe("ColorPicker Component", () => {
   const color = { type: "solid", key: "red", val: ["#ea5545"] }
 
-  let props
+  /** @type {any} */
+let props
   beforeEach(() => {
     props = {
       id: "1",
@@ -36,7 +37,8 @@ describe("ColorPicker Component", () => {
     }
   })
 
-  const renderComponent = () => {
+  /** @type {any} */
+const renderComponent = () => {
     return render(<ColorPicker {...props} />)
   }
 

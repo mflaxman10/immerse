@@ -17,7 +17,7 @@ import {
 
 import { getChartAddonOfType } from "./chart-addon-registry"
 
-export const addChartAddon = (type, id = pushid()) => {
+export const addChartAddon = (/** @param {any} type */ (type, id = pushid()) => {
   const addon = getChartAddonOfType(type)
 
   if (!addon.type) {
@@ -26,17 +26,18 @@ export const addChartAddon = (type, id = pushid()) => {
     )
   }
 
-  return async (dispatch) => {
+  return (/** @param {any} dispatch */ async (dispatch) => {
     await dispatch({
       type: ADD_CHART_ADDON,
       payload: { id, type }
     })
     return id
-  }
-}
+  })
+})
 
-export const duplicateChartAddon = (id, chartId) => {
-  return async (dispatch, getState) => {
+export const duplicateChartAddon = /** @param {any} id @param {any} chartId */
+(id, chartId) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const addon = getState().chartAddons[id]
     const addonType = getChartAddonOfType(addon.type)
     const newAddon = addonType.duplicate(addon)
@@ -49,15 +50,17 @@ export const duplicateChartAddon = (id, chartId) => {
   }
 }
 
-export const removeChartAddon = (id) => {
+export const removeChartAddon = (/** @param {any} id */ (id) => {
   return { type: REMOVE_CHART_ADDON, payload: { id } }
-}
+})
 
-export const updateChartAddon = (id, updates) => {
+export const updateChartAddon = /** @param {any} id @param {any} updates */
+(id, updates) => {
   return { type: UPDATE_CHART_ADDON, payload: { id, updates } }
 }
 
-export const addChartAddonToChart = (chartId, type) => {
+export const addChartAddonToChart = /** @param {any} chartId @param {any} type */
+(chartId, type) => {
   const addon = getChartAddonOfType(type)
 
   switch (addon.storage) {
@@ -73,7 +76,7 @@ export const addChartAddonToChart = (chartId, type) => {
       return null
     }
     case CHART_ADDON_STORAGE_STORED: {
-      return async (dispatch, getState) => {
+      return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
         const chart = getState().charts[chartId]
         if (chart.addon) {
           await dispatch(removeChartAddonFromChart(chartId))
@@ -87,8 +90,9 @@ export const addChartAddonToChart = (chartId, type) => {
   }
 }
 
+/** @param {any} chartId */
 export function removeChartAddonFromChart(chartId) {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const chart = getState().charts[chartId]
     if (chart.addon) {
       await dispatch(updateChart(chartId, { addon: undefined }))

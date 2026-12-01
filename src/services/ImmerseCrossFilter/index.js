@@ -69,10 +69,11 @@ function resetCrossFilter() {
   As of right now, only the `orderBy` override is available. We may add more keys in the future
 */
 const crossFilterOverrides = {}
-export const registerCrossFilterOverrides = (chartType, overrides) => {
+export const registerCrossFilterOverrides = /** @param {any} chartType @param {any} overrides */
+(chartType, overrides) => {
   Object.keys(overrides).forEach((override) => {
-    crossFilterOverrides[override] = {
-      ...crossFilterOverrides[override],
+    ;/** @type {any} */(crossFilterOverrides)[override] = {
+      .../** @type {any} */(crossFilterOverrides)[override],
       [chartType]: overrides[override]
     }
   })
@@ -82,7 +83,8 @@ const FakeCrossFilter = {
   replaceRelative,
   unBinResults,
   // Now takes tables AND datasource. One datasource can comprise multiple tables eg. a join data source
-  crossfilter: (connector, tables, dataSource) => {
+  crossfilter: /** @param {any} connector @param {any} tables @param {any} dataSource */
+(connector, tables, dataSource) => {
     if (!Array.isArray(tables) && tables !== undefined) {
       tables = [tables]
     }
@@ -108,6 +110,7 @@ const FakeCrossFilter = {
   }
 }
 
+/** @param {any} connector @param {any} tables @param {any} dataSource */
 function createSharedCrossfilter(connector, tables, dataSource) {
   const sharedCrossFilter = {
     crossFilterOverrides,
@@ -120,8 +123,10 @@ function createSharedCrossfilter(connector, tables, dataSource) {
     globalDimensionIndex: 99999,
     chartDimensionIndex: 99999,
     connector,
-    applyPostProcessors: (value, processors) =>
-      processors.reduce((v, p) => p(v), value),
+    applyPostProcessors: /** @param {any} value @param {any} processors */
+(value, processors) =>
+      processors.reduce(/** @param {any} v @param {any} p */
+(v, p) => p(v), value),
     resetFields: () => {
       sharedCrossFilter.compoundColumnMap = {}
       sharedCrossFilter.columnTypeMap = {}
@@ -134,6 +139,7 @@ function createSharedCrossfilter(connector, tables, dataSource) {
   return sharedCrossFilter
 }
 
+/** @param {any} connector @param {any} tables @param {any} sharedCrossFilter @param {any} dataSource */
 function createNewCrossFilter(
   connector,
   tables,
@@ -155,10 +161,11 @@ function createNewCrossFilter(
 
       A typical use case would be handing in a layer ID.
     */
-    cloneWithChartId: (chartId, keyModifier) => {
+    cloneWithChartId: /** @param {any} chartId @param {any} keyModifier */
+(chartId, keyModifier) => {
       const queuedConnector = createQueuedConnector({
         connector,
-        dashboardId: getStore().getState().dashboard.id,
+        dashboardId: /** @type {any} */(getStore()).getState().dashboard.id,
         chartId,
         keyModifier,
         tableName: dataSource
@@ -168,13 +175,14 @@ function createNewCrossFilter(
         newCrossFilter.getTables(),
         newCrossFilter.getDataSource()
       )
-      nextCrossFilter.queuedConnector = queuedConnector
-      nextCrossFilter.chartId = chartId
+      ;/** @type {any} */(nextCrossFilter).queuedConnector = queuedConnector
+      ;/** @type {any} */(nextCrossFilter).chartId = chartId
       return nextCrossFilter
     },
-    queryAsync: (q, o, token) => {
+    queryAsync: /** @param {any} q @param {any} o @param {any} token */
+(q, o, token) => {
       const myConnector =
-        newCrossFilter.queuedConnector ||
+        /** @type {any} */(newCrossFilter).queuedConnector ||
         newCrossFilter.sharedCrossFilter.connector
       return myConnector.queryAsync(q, o, token)
     },
@@ -198,12 +206,13 @@ function createNewCrossFilter(
     filter: () => ({ filter: () => {} }),
     toggleFilter: () => {},
     filterAll: () => {},
-    dimension: (expression, isGlobal) => {
+    dimension: /** @param {any} expression @param {any} isGlobal */
+(expression, isGlobal) => {
       return getDimension({ expression, isGlobal, newCrossFilter })
     },
     // old crossfilter getFilter would return the filters array of sql strings.
     getFilter: (layerName = "") => {
-      const newRes = buildFilterString(newCrossFilter.chartId, {
+      const newRes = buildFilterString(/** @type {any} */(newCrossFilter).chartId, {
         includeGlobal: true,
         includeCharts: true,
         tables: newCrossFilter.getTables(),
@@ -216,7 +225,7 @@ function createNewCrossFilter(
     // a crossfilter applies to a dashboard, so a crossfilter's global filter
     // is a dashboard-wide filter, and not a app-wide filter (such as a global expression filter)
     getGlobalFilterString: () => {
-      const newGlobalFilterString = buildFilterString(newCrossFilter.chartId, {
+      const newGlobalFilterString = buildFilterString(/** @type {any} */(newCrossFilter).chartId, {
         includeGlobal: true,
         includeCharts: false,
         tables: newCrossFilter.getTables(),
@@ -226,7 +235,7 @@ function createNewCrossFilter(
       return newGlobalFilterString
     },
     getFilterString: (layerName = "") => {
-      const newFilterString = buildFilterString(newCrossFilter.chartId, {
+      const newFilterString = buildFilterString(/** @type {any} */(newCrossFilter).chartId, {
         includeGlobal: false,
         includeCharts: true,
         tables: newCrossFilter.getTables(),
@@ -240,14 +249,14 @@ function createNewCrossFilter(
       // return newFilterString
       return boundingBoxEnabledFilterString({
         newFilterString,
-        chartId: newCrossFilter.chartId,
+        chartId: /** @type {any} */(newCrossFilter).chartId,
         newCrossFilter,
         layerName
       })
     },
     // this is for when you need to grab a chart's filters minus provided exclusions
-    getFilterStringWithExclusions: (excludeChartFilters, layerName = "") => {
-      const newFilterString = buildFilterString(newCrossFilter.chartId, {
+    getFilterStringWithExclusions: (/** @param {any} excludeChartFilters */ (excludeChartFilters, layerName = "") => {
+      const newFilterString = buildFilterString(/** @type {any} */(newCrossFilter).chartId, {
         includeGlobal: false,
         includeCharts: true,
         tables: newCrossFilter.getTables(),
@@ -257,7 +266,7 @@ function createNewCrossFilter(
       })
 
       return newFilterString
-    },
+    }),
     setGlobalFilter: () => {},
     getTableDescriptors: () => sharedCrossFilter.tableDescriptors,
     getColumns: () => sharedCrossFilter.columnTypeMap,
@@ -289,18 +298,19 @@ function createNewCrossFilter(
 
       return sharedCrossFilter.connector
         .queryAsync(process(query, { trackUsage: false }), options, "sizeAsync")
-        .then((res) => res[0].val)
+        .then((/** @param {any} res */ (res) => res[0].val))
     },
     groupAll: () => {
       return getGroupAll({ newCrossFilter })
     },
-    addCountChartGroupAll: (chartDataSource, groupAll) => {
+    addCountChartGroupAll: /** @param {any} chartDataSource @param {any} groupAll */
+(chartDataSource, groupAll) => {
       sharedCrossFilter.countChartLookup[chartDataSource] = groupAll
       return groupAll
     },
-    getCountChartGroupAll: (chartDataSource) => {
+    getCountChartGroupAll: (/** @param {any} chartDataSource */ (chartDataSource) => {
       return sharedCrossFilter.countChartLookup[chartDataSource]
-    }
+    })
   }
   return newCrossFilter
 }

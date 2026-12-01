@@ -5,6 +5,7 @@ import React from "react"
 import PropTypes from "prop-types"
 import FilterDropdownOption from "./filter-dropdown-option"
 
+/** @param {any} param0 */
 export default function FilterDropdownMenu({
   options,
   testId,
@@ -14,7 +15,8 @@ export default function FilterDropdownMenu({
 }) {
   return (
     <div className={classNames} data-testid={`${testId}-open`}>
-      {options.map((option, i) => (
+      {options.map(/** @param {any} option @param {any} i */
+(option, i) => (
         <FilterDropdownOption
           key={i}
           option={option}

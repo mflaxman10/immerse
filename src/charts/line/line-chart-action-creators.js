@@ -31,6 +31,7 @@ export const CLEAR_LINE_CHART_FILTERS = "CLEAR_LINE_CHART_FILTERS"
 export const SYNC_BIN_INTERVAL = "SYNC_BIN_INTERVAL"
 export const TOGGLE_BINNING = "TOGGLE_BINNING"
 
+/** @param {any} id */
 export function toggleBinning(id) {
   return {
     type: TOGGLE_BINNING,
@@ -38,6 +39,7 @@ export function toggleBinning(id) {
   }
 }
 
+/** @param {any} id @param {any} interval */
 export function syncBinInterval(id, interval) {
   return {
     type: SYNC_BIN_INTERVAL,
@@ -46,6 +48,7 @@ export function syncBinInterval(id, interval) {
   }
 }
 
+/** @param {any} id */
 export function clearFilters(id) {
   return {
     type: CLEAR_LINE_CHART_FILTERS,
@@ -53,6 +56,7 @@ export function clearFilters(id) {
   }
 }
 
+/** @param {any} id @param {any} spec */
 export function resetLineChart(id, spec) {
   return {
     type: RESET_LINE_CHART,
@@ -61,6 +65,7 @@ export function resetLineChart(id, spec) {
   }
 }
 
+/** @param {any} id @param {any} numBins */
 export function updateNumBins(id, numBins) {
   return {
     type: UPDATE_NUM_BINS,
@@ -69,6 +74,7 @@ export function updateNumBins(id, numBins) {
   }
 }
 
+/** @param {any} id @param {any} extent */
 export function updateBinExtent(id, extent) {
   return {
     type: UPDATE_BIN_EXTENT,
@@ -77,6 +83,7 @@ export function updateBinExtent(id, extent) {
   }
 }
 
+/** @param {any} dcFlag @param {any} chartId */
 export function destroyLineChart(dcFlag, chartId) {
   return {
     type: DESTROY_LINE_CHART,
@@ -85,6 +92,7 @@ export function destroyLineChart(dcFlag, chartId) {
   }
 }
 
+/** @param {any} id @param {any} interval */
 export function updateDateTruncInterval(id, interval) {
   return {
     type: UPDATE_DATETRUNC_INTERVAL,
@@ -93,6 +101,7 @@ export function updateDateTruncInterval(id, interval) {
   }
 }
 
+/** @param {any} id @param {any} interval */
 export function updateExtractInterval(id, interval) {
   return {
     type: UPDATE_EXTRACT_INTERVAL,
@@ -101,6 +110,7 @@ export function updateExtractInterval(id, interval) {
   }
 }
 
+/** @param {any} id */
 export function toggleRangeChartOn(id) {
   return {
     type: TOGGLE_RANGE_CHART_ON,
@@ -108,6 +118,7 @@ export function toggleRangeChartOn(id) {
   }
 }
 
+/** @param {any} id */
 export function toggleRangeChartOff(id) {
   return {
     type: TOGGLE_RANGE_CHART_OFF,
@@ -115,6 +126,7 @@ export function toggleRangeChartOff(id) {
   }
 }
 
+/** @param {any} id @param {any} updates */
 export function updateLineSolidColor(id, updates) {
   return {
     type: UPDATE_LINE_SOLID_COLOR,
@@ -123,6 +135,7 @@ export function updateLineSolidColor(id, updates) {
   }
 }
 
+/** @param {any} id @param {any} index */
 export function removeLineChartMeasure(id, index) {
   return {
     type: REMOVE_LINE_CHART_MEASURE,
@@ -131,6 +144,7 @@ export function removeLineChartMeasure(id, index) {
   }
 }
 
+/** @param {any} id @param {any} index */
 export function removeLineChartDimension(id, index) {
   return {
     type: REMOVE_LINE_CHART_DIMENSION,
@@ -139,6 +153,7 @@ export function removeLineChartDimension(id, index) {
   }
 }
 
+/** @param {any} id @param {any} chartSpec */
 export function createLineChart(id, chartSpec) {
   return {
     type: CREATE_LINE_CHART,
@@ -147,6 +162,7 @@ export function createLineChart(id, chartSpec) {
   }
 }
 
+/** @param {any} id @param {any} updates */
 export function updateLineChart(id, updates) {
   return {
     type: UPDATE_LINE_CHART,
@@ -155,6 +171,7 @@ export function updateLineChart(id, updates) {
   }
 }
 
+/** @param {any} id @param {any} selector @param {any} index */
 export function setLineChartMeasure(id, selector, index) {
   return {
     type: SET_LINE_CHART_MEASURE,
@@ -164,6 +181,7 @@ export function setLineChartMeasure(id, selector, index) {
   }
 }
 
+/** @param {any} id @param {any} selector @param {any} index */
 export function setLineChartDimension(id, selector, index) {
   return {
     type: SET_LINE_CHART_DIMENSION,
@@ -173,6 +191,7 @@ export function setLineChartDimension(id, selector, index) {
   }
 }
 
+/** @param {any} param0 */
 export function addMeasure({ index, id, selector }) {
   return {
     type: ADD_LINE_CHART_MEASURE,
@@ -184,6 +203,7 @@ export function addMeasure({ index, id, selector }) {
   }
 }
 
+/** @param {any} param0 */
 export function addDimension({ index, id, selector, loading }) {
   return {
     type: ADD_LINE_CHART_DIMENSION,
@@ -195,6 +215,7 @@ export function addDimension({ index, id, selector, loading }) {
   }
 }
 
+/** @param {any} param0 */
 export function updateMeasure({ id, index, setter, ...updates }) {
   return {
     type: UPDATE_LINE_CHART_MEASURE,
@@ -208,6 +229,7 @@ export function updateMeasure({ id, index, setter, ...updates }) {
   }
 }
 
+/** @param {any} param0 */
 export function updateDimension({ id, index, setter, ...updates }) {
   return {
     type: UPDATE_LINE_CHART_DIMENSION,
@@ -221,6 +243,7 @@ export function updateDimension({ id, index, setter, ...updates }) {
   }
 }
 
+/** @param {any} id @param {any} selector */
 export function setLineChartSeriesDimension(id, selector) {
   return {
     type: SET_LINE_CHART_SERIES_DIMENSION,
@@ -230,6 +253,7 @@ export function setLineChartSeriesDimension(id, selector) {
   }
 }
 
+/** @param {any} id @param {any} aggType */
 export function updateLineMeasureAggType(id, aggType) {
   return {
     type: UPDATE_LINE_MEASURE_AGGTYPE,
@@ -238,8 +262,9 @@ export function updateLineMeasureAggType(id, aggType) {
   }
 }
 
+/** @param {any} chartId @param {any} domain */
 export function xAxisDomainDimensionUpdate(chartId, domain) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const chart = getState().charts[chartId]
     const xDim = chart.dimensions[0]
     const extent = domain ? domain : [xDim.min_val, xDim.max_val]

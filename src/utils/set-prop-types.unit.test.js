@@ -10,7 +10,7 @@ describe("setPropTypes", () => {
     const spec = { name: PropTypes.string.isRequired }
     const result = setPropTypes(spec)(Component)
     expect(result).toBe(Component)
-    expect(Component.propTypes).toBe(spec)
+    expect(/** @type {any} */(Component).propTypes).toBe(spec)
   })
 
   it("sits correctly in a compose chain", async () => {

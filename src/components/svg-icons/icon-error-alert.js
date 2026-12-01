@@ -3,7 +3,7 @@
 
 import React from "react"
 
-export const ErrorAlertIcon = (props) => (
+export const ErrorAlertIcon = (/** @param {any} props */ (props) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="19"
@@ -26,4 +26,4 @@ export const ErrorAlertIcon = (props) => (
     />
     <path fill="#D4365A" d="M10.25 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
   </svg>
-)
+))

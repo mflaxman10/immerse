@@ -76,7 +76,7 @@ const createImportableFileTypes = () => {
   const result = {}
   keys(IMPORT_FILE_TYPES_UNFORMATTED).forEach((key) => {
     IMPORT_FILE_TYPES_UNFORMATTED[key].forEach((ext) => {
-      result[ext] = key
+      ;/** @type {any} */(result)[ext] = key
     })
   })
   return result

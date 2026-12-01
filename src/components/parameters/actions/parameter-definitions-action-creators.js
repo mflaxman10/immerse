@@ -15,22 +15,22 @@ export const removeAllParameterDefinitions = () => ({
   type: REMOVE_ALL_PARAMETER_DEFINITIONS
 })
 
-export const resetParameterDefinitionsFromSnapshot = (snapshot) => ({
+export const resetParameterDefinitionsFromSnapshot = (/** @param {any} snapshot */ (snapshot) => ({
   type: RESET_PARAMETER_DEFS_FROM_SNAPSHOT,
   snapshot
-})
+}))
 
-export const addParameterDefinition = (definition) => (dispatch) => {
+export const addParameterDefinition = (/** @param {any} definition */ (definition) => (/** @param {any} dispatch */ (dispatch) => {
   dispatch({ type: ADD_PARAMETER_DEFINITION, payload: definition })
   dispatch(updateDashboardSaveState())
-}
+}))
 
-export const updateParameterDefinition = (definition) => (dispatch) => {
+export const updateParameterDefinition = (/** @param {any} definition */ (definition) => (/** @param {any} dispatch */ (dispatch) => {
   dispatch({ type: UPDATE_PARAMETER_DEFINITION, payload: definition })
   dispatch(updateDashboardSaveState())
-}
+}))
 
-export const removeParameterDefinition = (name) => (dispatch) => {
+export const removeParameterDefinition = (/** @param {any} name */ (name) => (/** @param {any} dispatch */ (dispatch) => {
   dispatch({ type: REMOVE_PARAMETER_DEFINITION, payload: { name } })
   dispatch(updateDashboardSaveState(true))
-}
+}))

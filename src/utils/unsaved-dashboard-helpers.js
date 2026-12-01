@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-export const unsavedWrapDatabaseChangeHandler = ({
+export const unsavedWrapDatabaseChangeHandler = (/** @param {any} param0 */ ({
   next,
   actions,
   unsavedDashboard
@@ -15,9 +15,9 @@ export const unsavedWrapDatabaseChangeHandler = ({
   } else {
     return onDbChange()
   }
-}
+})
 
-export const unsavedLogoutClickHandler = (
+export const unsavedLogoutClickHandler = (/** @param {any} param0 */ (
   { actions, unsavedDashboard, canEditDashboard },
   cb = () => {}
 ) => {
@@ -31,4 +31,4 @@ export const unsavedLogoutClickHandler = (
   } else {
     onLogout()
   }
-}
+})

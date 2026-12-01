@@ -6,6 +6,7 @@ import updateHasError, { missing, noError, hasError } from "./update-has-error"
 
 const CHART_ID = 1
 
+/** @param {any} chartState */
 function createChartsState(chartState) {
   return {
     [CHART_ID]: {

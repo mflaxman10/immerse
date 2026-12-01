@@ -21,7 +21,7 @@ import resetAppState from "actions/reset-app-state-action-creator"
 
 import Dashboards from "./dashboards"
 
-export const mapStateToProps = ({
+export const mapStateToProps = (/** @param {any} param0 */ ({
   connection,
   dashboard,
   dashboards,
@@ -38,7 +38,7 @@ export const mapStateToProps = ({
     dbName: connection.sessionInfo ? connection.sessionInfo.database : null,
     username: connection.sessionInfo?.user
   }
-}
+})
 
 export const mapDispatchToProps = {
   getDashboards,

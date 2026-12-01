@@ -33,13 +33,15 @@ const MAX_32BIT_INT = 0x7fffffff
 // JS setTimeout() will only support up to a 32bit, signed int for timeout
 // durations (~24.8 days). So we're just capping any durations someone might
 // set over that limit.
-const capMaxSetTimeoutValue = (milliseconds) => {
+const capMaxSetTimeoutValue = (/** @param {any} milliseconds */ (milliseconds) => {
   return milliseconds > MAX_32BIT_INT ? MAX_32BIT_INT : milliseconds
-}
+})
 
 const SESSION_TIMEOUT_PADDING = 10000
 
+/** @type {any} */
 let idleSessionTimeoutHandle = null
+/** @type {any} */
 let maxSessionTimeoutHandle = null
 
 export const fetchSessionDurations = async () => {
@@ -51,18 +53,20 @@ export const fetchSessionDurations = async () => {
       )
 }
 
-export const setIdleSessionDuration = (idleSessionDuration) => ({
+export const setIdleSessionDuration = (/** @param {any} idleSessionDuration */ (idleSessionDuration) => ({
   type: SET_IDLE_SESSION_DURATION,
   idleSessionDuration: capMaxSetTimeoutValue(idleSessionDuration)
-})
+}))
 
-export const setMaxSessionDuration = (maxSessionDuration) => ({
+export const setMaxSessionDuration = (/** @param {any} maxSessionDuration */ (maxSessionDuration) => ({
   type: SET_MAX_SESSION_DURATION,
   maxSessionDuration: capMaxSetTimeoutValue(maxSessionDuration)
-})
+}))
 
+/** @type {any} */
 export const clearIdleTimeout = () => clearTimeout(idleSessionTimeoutHandle)
 
+/** @type {any} */
 export const clearMaxTimeout = () => clearTimeout(maxSessionTimeoutHandle)
 
 const getIdleSessionDuration = async () => {
@@ -74,6 +78,7 @@ const getIdleSessionDuration = async () => {
   return responseBody.idleDuration - SESSION_TIMEOUT_PADDING
 }
 
+/** @param {any} destroySessionMethod */
 export function handleErrorLogout(destroySessionMethod) {
   return {
     type: HANDLE_ERROR_LOGOUT,
@@ -81,13 +86,15 @@ export function handleErrorLogout(destroySessionMethod) {
   }
 }
 
-const setSessionTimeout = (duration, destroySessionMethod, dispatch) =>
+const setSessionTimeout = /** @param {any} duration @param {any} destroySessionMethod @param {any} dispatch */
+(duration, destroySessionMethod, dispatch) =>
   setTimeout(() => {
     dispatch(handleErrorLogout(destroySessionMethod))
     dispatch(setAppError(undefined, BACKEND_ERROR_SESSION_NOT_VALID))
   }, duration)
 
-const setIdleSessionTimeout = (duration, destroySessionMethod, dispatch) =>
+const setIdleSessionTimeout = /** @param {any} duration @param {any} destroySessionMethod @param {any} dispatch */
+(duration, destroySessionMethod, dispatch) =>
   setTimeout(async () => {
     const remainingDuration = await getIdleSessionDuration()
     if (remainingDuration > SESSION_TIMEOUT_PADDING * 2) {
@@ -102,7 +109,8 @@ const setIdleSessionTimeout = (duration, destroySessionMethod, dispatch) =>
     }
   }, duration)
 
-export const setIdleTimeout = () => (dispatch, getState) => {
+export const setIdleTimeout = () => /** @param {any} dispatch @param {any} getState */
+(dispatch, getState) => {
   const {
     session: { idleSessionDuration }
   } = getState()
@@ -116,7 +124,8 @@ export const setIdleTimeout = () => (dispatch, getState) => {
   )
 }
 
-export const setMaxTimeout = () => (dispatch, getState) => {
+export const setMaxTimeout = () => /** @param {any} dispatch @param {any} getState */
+(dispatch, getState) => {
   const {
     session: { maxSessionDuration }
   } = getState()
@@ -135,18 +144,19 @@ export const fetchSessionInfoAction = () => {
     return await connector.getSessionInfoAsync()
   }
 }
-export const updateSessionInfoAction = () => async (dispatch) => {
+export const updateSessionInfoAction = () => (/** @param {any} dispatch */ async (dispatch) => {
   const sessionInfo = await dispatch(fetchSessionInfoAction())
   await dispatch({
     type: UPDATE_SESSION_INFO,
     sessionInfo
   })
-}
+})
 
 // eslint-disable-next-line init-declarations
+/** @type {any} */
 let logoutListenerIntervalId
 
-const logoutListener = (dispatch) => () => {
+const logoutListener = (/** @param {any} dispatch */ (dispatch) => () => {
   // Logout message defined in web server: internal/util/auth.go
   const logoutMessage = "logout-initiated"
   const loggedOut = document.cookie.includes(logoutMessage)
@@ -155,11 +165,12 @@ const logoutListener = (dispatch) => () => {
       type: HANDLE_LOGOUT_CLICK
     })
   }
-}
+})
 
-export const initLogoutListener = () => (dispatch) => {
+export const initLogoutListener = () => (/** @param {any} dispatch */ (dispatch) => {
   logoutListenerIntervalId = window.setInterval(logoutListener(dispatch), 1000)
-}
+})
 
+/** @type {any} */
 export const clearLogoutListener = () =>
   window.clearInterval(logoutListenerIntervalId)

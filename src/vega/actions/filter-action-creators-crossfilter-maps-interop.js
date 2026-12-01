@@ -19,6 +19,7 @@ const KM_TO_M = 1000
 
 // given a coordinate and a distance in meters, offset the coordinate by that much.
 // 3rd arg is a flag - 'lat', 'lon', or 'both'
+/** @param {any} coordinate @param {any} meters */
 function offsetByMeters(coordinate, meters, offset = "both") {
   // offset is a flag, you can offset the lat, the lon, or both. Defaults to both.
   // thank you, stackoverflow.
@@ -42,6 +43,7 @@ function offsetByMeters(coordinate, meters, offset = "both") {
 }
 
 // given a circle, figure out its bounding box.
+/** @param {any} coordinate @param {any} meters */
 function circleBoundingBox(coordinate, meters) {
   const upperRight = offsetByMeters(coordinate, meters)
   const lowerLeft = offsetByMeters(coordinate, -meters)
@@ -53,6 +55,7 @@ function circleBoundingBox(coordinate, meters) {
   }
 }
 
+/** @param {any} param0 */
 export function buildRasterPolyFilters({
   lassoFilters,
   chartId,
@@ -60,8 +63,10 @@ export function buildRasterPolyFilters({
   getState,
   chartDimensions
 }) {
-  const chartFilters = []
-  const filterObjs = []
+  /** @type {any} */
+const chartFilters = []
+  /** @type {any} */
+const filterObjs = []
 
   const boundingBox = {
     lonMin: Number.POSITIVE_INFINITY,
@@ -71,7 +76,7 @@ export function buildRasterPolyFilters({
     lassoBoxes: []
   }
 
-  lassoFilters.forEach((f) => {
+  lassoFilters.forEach((/** @param {any} f */ (f) => {
     const layerId = getFilterLayerId(chartId, f, getState)
     const layers = []
     // if we have layers, then it's a map
@@ -121,11 +126,12 @@ export function buildRasterPolyFilters({
         }
       })
     chartFilters.push({ ...f, layerId })
-  })
+  }))
 
   return { chartFilters, filterObjs, boundingBox }
 }
 
+/** @param {any} f @param {any} opts */
 function buildLassoFilter(f, opts) {
   if (f.type === "LatLonPoly" || f.type === "Poly") {
     return buildPolyFilter(f, opts)
@@ -137,6 +143,7 @@ function buildLassoFilter(f, opts) {
   }
 }
 
+/** @param {any} f @param {any} param1 */
 function buildLatLonCircleFilter(
   f,
   { chart, chartDimensions, layer, layerId }
@@ -170,6 +177,7 @@ function buildLatLonCircleFilter(
   }
 }
 
+/** @param {any} f @param {any} param1 */
 function buildPolyFilter(f, { chart, chartDimensions, layer, layerId }) {
   const rasterDim = getRasterDimensions({ chart, chartDimensions, layer })
 
@@ -177,9 +185,9 @@ function buildPolyFilter(f, { chart, chartDimensions, layer, layerId }) {
     return undefined
   }
 
-  const newShape = new HeavyAIDraw.Poly(f)
+  const newShape = new /** @type {any} */(HeavyAIDraw).Poly(f)
   const xform = newShape.globalXform
-  const shapeBoundingBox = HeavyAIDraw.AABox2d.clone(newShape.aabox)
+  const shapeBoundingBox = /** @type {any} */(HeavyAIDraw.AABox2d).clone(newShape.aabox)
   const boundingBox = {
     lonMin: shapeBoundingBox[HeavyAIDraw.AABox2d.MINX],
     lonMax: shapeBoundingBox[HeavyAIDraw.AABox2d.MAXX],
@@ -193,7 +201,7 @@ function buildPolyFilter(f, { chart, chartDimensions, layer, layerId }) {
     boundingBox.latMax = LatLonUtils.conv900913To4326Y(boundingBox.latMax)
   }
 
-  const points = newShape.vertsRef.map((vert) => {
+  const points = newShape.vertsRef.map((/** @param {any} vert */ (vert) => {
     const p0 = HeavyAIDraw.Point2d.create(vert[0], vert[1])
     HeavyAIDraw.Point2d.transformMat2d(p0, p0, xform)
     // backendScatter plots don't need to do mercator conversions, everything else does.
@@ -201,7 +209,7 @@ function buildPolyFilter(f, { chart, chartDimensions, layer, layerId }) {
       LatLonUtils.conv900913To4326(p0, p0)
     }
     return [...p0].map(formatCoordinate)
-  })
+  }))
 
   return {
     ...rasterDim,
@@ -234,13 +242,14 @@ function buildPolyFilter(f, { chart, chartDimensions, layer, layerId }) {
 // associated with layers.
 const cachedChartLassos = new Map()
 
+/** @param {any} chartId @param {any} filter @param {any} getState */
 function getFilterLayerId(chartId, filter, getState) {
   const chart = getState().charts[chartId]
   const chartFilters = (
     getState().omnifilters.find(
-      (f) => f.chartId === chartId && f.appliesTo === "CROSSFILTER"
+      (/** @param {any} f */ (f) => f.chartId === chartId && f.appliesTo === "CROSSFILTER")
     ) || { chartFilters: [] }
-  ).chartFilters.filter((f) => f.layerId !== undefined)
+  ).chartFilters.filter((/** @param {any} f */ (f) => f.layerId !== undefined))
 
   if (!cachedChartLassos.has(chartId)) {
     cachedChartLassos.set(chartId, new Map())
@@ -259,6 +268,7 @@ function getFilterLayerId(chartId, filter, getState) {
   return layerId
 }
 
+/** @param {any} f1 @param {any} f2 */
 function matchingFilters(f1, f2) {
   if (f1.type === "Poly" && f2.type === "Poly" && isEqual(f1.verts, f2.verts)) {
     return true
@@ -280,6 +290,7 @@ function matchingFilters(f1, f2) {
   return false
 }
 
+/** @param {any} filter @param {any} chart @param {any} chartFilters */
 function findFilterLayerId(filter, chart, chartFilters) {
   for (const f of chartFilters) {
     if (f.type === "Poly" && isEqual(f.verts, filter.verts)) {
@@ -298,10 +309,11 @@ function findFilterLayerId(filter, chart, chartFilters) {
   return chart.currentLayer !== undefined ? chart.currentLayer : "master"
 }
 
+/** @param {any} param0 */
 export function getRasterDimensions({ chart, chartDimensions, layer }) {
-  const validSetMeasureCondition = (measureName) => {
-    return (m) => m.name === measureName && m.value !== undefined && !m.isError
-  }
+  const validSetMeasureCondition = (/** @param {any} measureName */ (measureName) => {
+    return (/** @param {any} m */ (m) => m.name === measureName && m.value !== undefined && !m.isError)
+  })
   const chartGeoMeasure = chart?.measures?.find(validSetMeasureCondition("geo"))
   const chartXMeasure = chart?.measures?.find(validSetMeasureCondition("x"))
   const chartYMeasure = chart?.measures?.find(validSetMeasureCondition("y"))
@@ -347,7 +359,7 @@ export function getRasterDimensions({ chart, chartDimensions, layer }) {
   }
 
   const useGeoMeasure =
-    layer?.measures?.find((m) => m.name === "geo") ||
+    layer?.measures?.find((/** @param {any} m */ (m) => m.name === "geo")) ||
     (!layer && chartGeoMeasure)
 
   if (useGeoMeasure) {

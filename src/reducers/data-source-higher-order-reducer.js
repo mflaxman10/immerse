@@ -9,6 +9,7 @@ import {
 } from "utils/currently-active-datasources"
 import { DATA_SOURCE_UPDATED } from "actions/data-source-action-creators"
 
+/** @param {any} state @param {any} param1 */
 function updateChartsState(
   state,
   { chartId: { chartId }, dataSource, multiSourceIndex }
@@ -51,6 +52,7 @@ function updateChartsState(
   }
 }
 
+/** @param {any} state @param {any} action */
 function sources(state, action) {
   if (
     action.dataSource === null ||
@@ -81,6 +83,7 @@ function sources(state, action) {
   }
 }
 
+/** @param {any} state @param {any} action */
 function nextDataSource(state, action) {
   const all = getActiveDataSources(state)
   if (action.previous === null) {
@@ -100,6 +103,7 @@ function nextDataSource(state, action) {
   }
 }
 
+/** @param {any} state @param {any} action */
 function getPrevious(state, action) {
   if (typeof action.chartId.filterIndex === "number") {
     return state.filters[action.chartId.filterIndex]
@@ -112,8 +116,9 @@ function getPrevious(state, action) {
   }
 }
 
+/** @param {any} reducer */
 export default function dataSourceHigherOrderReducer(reducer) {
-  return function dataSourceReducer(state, action) {
+  return /** @param {any} state @param {any} action */ function dataSourceReducer(state, action) {
     switch (action.type) {
       case "SELECT_DATA_SOURCE": {
         const params = {

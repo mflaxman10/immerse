@@ -17,13 +17,13 @@ import withKeyPressListener from "utils/with-key-press-listener"
 import { compose } from "redux"
 import { connect } from "react-redux"
 
-const hideOnEscape = (props) => (event) => {
+const hideOnEscape = (/** @param {any} props */ (props) => (/** @param {any} event */ (event) => {
   if (event.keyCode === ESCAPE_KEY) {
     props.closeDashboardShareModal()
   }
-}
+}))
 
-const mapStateToProps = ({
+const mapStateToProps = (/** @param {any} param0 */ ({
   dashboardSharing: {
     sharedUsersList,
     allUsersAndRoles,
@@ -38,7 +38,7 @@ const mapStateToProps = ({
   suggestions,
   dashboardId: id,
   dashboardOwner: owner
-})
+}))
 
 export default compose(
   connect(mapStateToProps, {

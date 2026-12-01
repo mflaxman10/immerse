@@ -12,7 +12,7 @@ export default class NavDropdown extends Component {
     testid: PropTypes.string.isRequired,
     dropDownLinks: PropTypes.arrayOf(
       PropTypes.shape({
-        id: PropTypes.text,
+        id: /** @type {any} */(PropTypes).text,
         onClick: PropTypes.func,
         text: PropTypes.string
       })
@@ -34,15 +34,15 @@ export default class NavDropdown extends Component {
     }
   }
 
-  setRef = (node) => {
+  setRef = (/** @param {any} node */ (node) => {
     this.ref = node
-  }
+  })
 
-  handleEvent = (e) => {
+  handleEvent = (/** @param {any} e */ (e) => {
     if (this.ref && !this.ref.contains(e.target)) {
       this.props.closeDropdown()
     }
-  }
+  })
 
   render() {
     return (
@@ -58,7 +58,8 @@ export default class NavDropdown extends Component {
         {this.props.isOpen && (
           <ul className={`${this.props.type}-popover`}>
             {this.props.dropDownLinks.map(
-              (link, index) =>
+              /** @param {any} link @param {any} index */
+(link, index) =>
                 (typeof link.condition === "undefined" || link.condition) && (
                   <li key={index}>
                     <div

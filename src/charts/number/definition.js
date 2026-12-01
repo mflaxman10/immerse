@@ -23,10 +23,10 @@ const numberChartDefinition = {
   Component: NumberChart,
   iconId: "icon-chart-number",
   exportChartData: {
-    getChartData: (chart) => {
+    getChartData: (/** @param {any} chart */ (chart) => {
       const data = getICChartData(chart)
       return [{ val: data }]
-    }
+    })
   },
   IconComponent: function NumberIconComponent() {
     return (

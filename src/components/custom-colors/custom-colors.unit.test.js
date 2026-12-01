@@ -16,7 +16,7 @@ jest.mock("actions/charts-action-creators", () => ({
 
 // Mock CustomColorsList to simplify testing
 jest.mock("components/custom-colors/custom-colors-list", () => {
-  return function CustomColorsList(props) {
+  return /** @param {any} props */ function CustomColorsList(props) {
     return (
       <div data-testid="custom-colors-list">
         <button className="remove" onClick={() => props.removeCustomColor(0)}>
@@ -59,7 +59,8 @@ describe("CustomColors Component", () => {
     }
   }
 
-  function createWrapper(props = defaultProps, initialState) {
+  /** @param {any} initialState */
+function createWrapper(props = defaultProps, initialState) {
     const store = createStore(initialState)
     return render(
       <Provider store={store}>

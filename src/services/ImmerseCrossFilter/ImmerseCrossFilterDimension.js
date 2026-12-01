@@ -13,6 +13,7 @@ import { process } from "utils/ImmerseSQLPlusPlus/parser"
 
 // This SHOULD be purely OO, but functions are frequently pulled out of here and called directly w/o an object on them.
 // We may be able to fix that by judicial use of bound functions, but we'll come back to it.
+/** @param {any} param0 */
 export default function getDimension({ expression, isGlobal, newCrossFilter }) {
   if (!Array.isArray(expression)) {
     expression = [expression]
@@ -23,11 +24,13 @@ export default function getDimension({ expression, isGlobal, newCrossFilter }) {
     ? newCrossFilter.sharedCrossFilter.globalDimensionIndex++
     : newCrossFilter.sharedCrossFilter.chartDimensionIndex++
 
-  let samplingRatio = null
-  let projectExpressions = []
+  /** @type {any} */
+let samplingRatio = null
+  /** @type {any} */
+let projectExpressions = []
   // the dimArray is basically just the column with the table name prepended to it.
   // it's not scoped if it's not a column
-  let dimArray = expression.map((field) => {
+  let dimArray = expression.map((/** @param {any} field */ (field) => {
     const columnTypeMap = newCrossFilter.getColumns()
     const column = Object.keys(columnTypeMap).find(
       (col) => col === field || columnTypeMap[col].column === field
@@ -43,60 +46,63 @@ export default function getDimension({ expression, isGlobal, newCrossFilter }) {
         ? `CAST(${scopedField} AS TIMESTAMP(3))`
         : scopedField
     }
-  })
+  }))
 
   const dimensionExpression = dimArray.includes(null)
     ? null
     : dimArray.join(", ")
 
-  let dimOrderExpression = null
+  /** @type {any} */
+let dimOrderExpression = null
   let nullsOrder = ""
 
   let selfFilter = ""
   let isMultiDim = expression.length > 1
 
-  let filterVal = null
+  /** @type {any} */
+let filterVal = null
 
   let eliminateNull = true
   // as in ImmerseCrossFilter, this is largely just functions yanked out of old crossfilter
   // with some retooling to replicate the public interface
-  const newDimension = {
+  /** @type {any} */
+const newDimension = {
     type: "dimension",
     crossfilter: newCrossFilter,
     value: () => dimArray,
-    set: (fn) => {
+    set: (/** @param {any} fn */ (fn) => {
       dimArray = fn(dimArray)
       return newDimension
-    },
-    order: (newOrderExpression) => {
+    }),
+    order: (/** @param {any} newOrderExpression */ (newOrderExpression) => {
       dimOrderExpression = newOrderExpression
       return newDimension
-    },
-    multiDim: (value) => {
+    }),
+    multiDim: (/** @param {any} value */ (value) => {
       if (typeof value === "boolean") {
         isMultiDim = value
         return newDimension
       }
 
       return isMultiDim
-    },
+    }),
     getFilter: () => {
       return Array.isArray(filterVal[0]) ? filterVal : [filterVal]
     },
-    selfFilter: (newSelfFilter) => {
+    selfFilter: (/** @param {any} newSelfFilter */ (newSelfFilter) => {
       if (newSelfFilter !== undefined) {
         selfFilter = newSelfFilter
         return newDimension
       } else {
         return selfFilter
       }
-    },
-    nullsOrder: (newNullsOrder) => {
+    }),
+    nullsOrder: (/** @param {any} newNullsOrder */ (newNullsOrder) => {
       if (newNullsOrder !== undefined) {
         nullsOrder = newNullsOrder
       }
       return nullsOrder
-    },
+    }),
     /* this builds up a dimension query.
       hasRenderSpec is for backend. PLEASE NOTE - if we flip "hasRenderSpec", then we send rowids, which don't work
       in a distributed environment. THis needs to be refactored.
@@ -106,8 +112,10 @@ export default function getDimension({ expression, isGlobal, newCrossFilter }) {
 
       and you'll end up with a query that has dimensions and measures and filters. Lots pulled from old crossfilter.
     */
-    getQuery: (k, offset, hasRenderSpec, sortOrder) => {
-      let projList = projectExpressions.join(",")
+    getQuery: /** @param {any} k @param {any} offset @param {any} hasRenderSpec @param {any} sortOrder */
+(k, offset, hasRenderSpec, sortOrder) => {
+      /** @type {any} */
+let projList = projectExpressions.join(",")
       if (!projList) {
         return ""
       }
@@ -157,7 +165,8 @@ export default function getDimension({ expression, isGlobal, newCrossFilter }) {
         }
       }
 
-      const queryOrderExpression = dimOrderExpression || dimensionExpression
+      /** @type {any} */
+const queryOrderExpression = dimOrderExpression || dimensionExpression
 
       if (queryOrderExpression) {
         queryArray.push(
@@ -176,18 +185,22 @@ export default function getDimension({ expression, isGlobal, newCrossFilter }) {
 
       return isRelative(query) ? replaceRelative(query) : query
     },
-    getTopQuery: (limit, offset, renderSpec) =>
+    getTopQuery: /** @param {any} limit @param {any} offset @param {any} renderSpec */
+(limit, offset, renderSpec) =>
       newDimension.getQuery(limit, offset, renderSpec, "DESC"),
-    getBottomQuery: (limit, offset, renderSpec) =>
+    getBottomQuery: /** @param {any} limit @param {any} offset @param {any} renderSpec */
+(limit, offset, renderSpec) =>
       newDimension.getQuery(limit, offset, renderSpec, "ASC"),
-    getUnbinnedQuery: (query) =>
-      getUnbinnedQuery(query, newCrossFilter, newDimension),
-    topAsync: (
+    getUnbinnedQuery: (/** @param {any} query */ (query) =>
+      getUnbinnedQuery(query, newCrossFilter, newDimension)),
+    topAsync: /** @param {any} k @param {any} offset @param {any} renderSpec */
+(
       k,
       offset,
       renderSpec,
       sortOrder = "DESC",
-      callback = (_, res) => res
+      callback = /** @param {any} _ @param {any} res */
+(_, res) => res
     ) => {
       const query = newDimension.getQuery(k, offset, renderSpec, sortOrder)
       if (!query) {
@@ -206,9 +219,10 @@ export default function getDimension({ expression, isGlobal, newCrossFilter }) {
 
       return newCrossFilter
         .queryAsync(query, options, "topAsync")
-        .then((res) => callback(null, res))
+        .then((/** @param {any} res */ (res) => callback(null, res)))
     },
-    bottomAsync: (k, offset, renderSpec, callback) => {
+    bottomAsync: /** @param {any} k @param {any} offset @param {any} renderSpec @param {any} callback */
+(k, offset, renderSpec, callback) => {
       return newDimension.topAsync(k, offset, renderSpec, "ASC", callback)
     },
     // that's right! Calling groupAll on a dimension is the same as doing it on a crossfilter!
@@ -218,17 +232,17 @@ export default function getDimension({ expression, isGlobal, newCrossFilter }) {
     },
     // we do nothing to dispose atm. That's probably fine, right?
     dispose: () => {},
-    samplingRatio: (ratio) => {
+    samplingRatio: (/** @param {any} ratio */ (ratio) => {
       if (!ratio) {
         samplingRatio = null
       }
       samplingRatio = ratio
       return newDimension
-    },
-    setEliminateNull: (v) => {
+    }),
+    setEliminateNull: (/** @param {any} v */ (v) => {
       eliminateNull = v
       return newDimension
-    },
+    }),
     getEliminateNull: () => eliminateNull,
     eliminateNull: () => eliminateNull,
     getDimensionIndex: () => {
@@ -245,15 +259,16 @@ export default function getDimension({ expression, isGlobal, newCrossFilter }) {
     filterAll: () => {},
     filterST_Min_ST_Max: () => {},
     filterSpatial: () => {},
-    filter: (range) => {
+    filter: (/** @param {any} range */ (range) => {
       if (Array.isArray(range) && !isMultiDim) {
         filterVal = range
       }
-    },
+    }),
     getProjectOn: () => {
       return projectExpressions
     },
-    projectOn(expressions) {
+    /** @param {any} expressions */
+projectOn(expressions) {
       projectExpressions = expressions
       return newDimension
     }

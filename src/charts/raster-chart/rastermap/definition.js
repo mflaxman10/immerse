@@ -32,7 +32,7 @@ const rastermapChartDefinition = {
     key: "mapDScale",
     val: getColors(QUANTITATIVE_COLORS).mapDScale
   },
-  visible: getFeatureFlag(available_feature_flags.ENABLE_RASTERMAP_CHART),
+  visible: getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_RASTERMAP_CHART),
   masterLayerSettings: [OPACITY, ZOOM_VISIBILITY]
 }
 

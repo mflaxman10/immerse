@@ -44,12 +44,13 @@ const propTypes = {
   value: PropTypes.string
 }
 
+/** @param {any} param0 @param {any} param1 */
 export function mapStateToProps(
   { charts },
   { chartId, label, aggType, isBinned, loading, selector }
 ) {
   const numDimensions = charts[chartId].dimensions.filter(
-    (d) => d.value && !d.inactive
+    (/** @param {any} d */ (d) => d.value && !d.inactive)
   ).length
   const chartType = charts[chartId].type
   const isNonGeoJoinedChoroplethColorMeasure = getIsNonGeoJoinedChoroplethColorMeasure(
@@ -77,6 +78,7 @@ export function mapStateToProps(
   }
 }
 
+/** @param {any} dispatch @param {any} param1 */
 export function mapDispatchToProps(
   dispatch,
   { chartId, dataSource, multiSourceIndex, selectorType }
@@ -86,10 +88,12 @@ export function mapDispatchToProps(
     selectorType
   )
   return {
-    swapSelectors(hoverIndex, dragIndex) {
+    /** @param {any} hoverIndex @param {any} dragIndex */
+swapSelectors(hoverIndex, dragIndex) {
       dispatch(swapSelectorsForType(hoverIndex, dragIndex))
     },
-    editParameterizedCustomSQLOption(index, selector) {
+    /** @param {any} index @param {any} selector */
+editParameterizedCustomSQLOption(index, selector) {
       if (selector.sharedCustom || selector.globalCustom) {
         dispatch(
           editParameterizedCustomSQLSelector({
@@ -116,7 +120,7 @@ export function mapDispatchToProps(
               name: selector.label,
               sql: selector.value
             },
-            OLD_SELECTORS_TO_MODAL_TYPE[selectorType],
+            /** @type {any} */(OLD_SELECTORS_TO_MODAL_TYPE)[selectorType],
             true
           )
         )
@@ -128,6 +132,7 @@ export function mapDispatchToProps(
   }
 }
 
+/** @param {any} props */
 export function mergeProps(props) {
   const {
     connectDropTarget,
@@ -142,7 +147,7 @@ export function mergeProps(props) {
     ...restProps,
     binIntervalLabel: getBinIntervalLabel(restProps.timeBin, restProps.extract),
     isBinned: typeof isBinned === "undefined" ? false : isBinned,
-    isTime: TIME_UNITS[props.selector.type],
+    isTime: /** @type {any} */(TIME_UNITS)[props.selector.type],
     alias: getSelectorAlias(chart.type, restProps, numDimensions),
     makeDraggable: enhanceComponentIf(connectDragSource, restProps.label),
     makeDroppable: connectDropTarget,
@@ -171,9 +176,9 @@ export function mergeProps(props) {
   }
 }
 
-const withMergeProps = (Component) => (props) => (
+const withMergeProps = (/** @param {any} Component */ (Component) => (/** @param {any} props */ (props) => (
   <Component {...mergeProps(props)} />
-)
+)))
 
 export default compose(
   setPropTypes(propTypes),

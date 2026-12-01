@@ -4,7 +4,7 @@
 import React from "react"
 
 jest.mock("react-dnd", () => {
-  const identity = (Component) => Component
+  const identity = (/** @param {any} Component */ (Component) => Component)
   return {
     __esModule: true,
     DragSource: () => identity,
@@ -17,12 +17,12 @@ import renderWithRedux from "utils/test-helpers/render-with-redux"
 import mockAppState from "utils/test-helpers/mock-app-state"
 
 jest.mock("components/selector-pill/selector-pill-parent", () => {
-  const MockSelectorPillParent = (props) => (
+  const MockSelectorPillParent = (/** @param {any} props */ (props) => (
     <div
       className="selector-pill-parent-mock"
       data-selector={JSON.stringify(props.selector)}
     />
-  )
+  ))
   return {
     __esModule: true,
     default: MockSelectorPillParent

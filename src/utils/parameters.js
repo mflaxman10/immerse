@@ -3,9 +3,9 @@
 
 import { varExtractRegex } from "./ImmerseSQLPlusPlus/parser-tokens"
 
-export const toParameterSyntax = (paramName) => {
+export const toParameterSyntax = (/** @param {any} paramName */ (paramName) => {
   return `\${${paramName}}`
-}
+})
 
 // returns true if a string has a ${.+} substring. i.e., contains our magic param syntax.
 export const hasParamSyntax = (str = "") =>

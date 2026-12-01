@@ -14,6 +14,7 @@ import { dcAdapterForChartId } from "utils/chart-adapter-mappings"
 import { doRedrawAll } from "vega/actions/filter-action-creators"
 import { getTablesForDataSource } from "components/join-manager/utils"
 
+/** @param {any} layerSpec */
 function layerFilterKey(layerSpec) {
   if (
     layerSpec.dimensions.length &&
@@ -28,8 +29,9 @@ function layerFilterKey(layerSpec) {
 
 // there's only one chart with a range chart - combo.
 // but we can easily set the rangeFilter for it, at least.
+/** @param {any} chartId @param {any} filters */
 export function setRangeChartFilters(chartId, filters = []) {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const chart = getState().charts[chartId]
     // only combo has a range filter
     if (chart.type === "line2") {
@@ -49,6 +51,7 @@ export function setRangeChartFilters(chartId, filters = []) {
 // date objects, but we may want to add magic like this to the omnifilters themselves to ensure that all strings
 // of dates turn back into date objects, but that's a bigger fix than I want to do right before a code freeze.
 
+/** @param {any} val */
 function promoteFiltersToDateObjects(val) {
   if (Array.isArray(val)) {
     return val.map((v) => promoteFiltersToDateObjects(v))
@@ -64,6 +67,7 @@ function promoteFiltersToDateObjects(val) {
 // AND apply them in crossfilter (updating other charts) AND redraw everything AND it'll handle the
 // weird special cases. AND it's yet another baloney cascade of special cases.
 
+/** @param {any} chartId @param {any} filters */
 export function setChartFilters(
   chartId,
   filters = [],
@@ -72,7 +76,7 @@ export function setChartFilters(
   const promotedFilters = promoteFiltersToDateObjects(filters)
   filters = promotedFilters
 
-  return async (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ async (dispatch, getState, services) => {
     const chart = getState().charts[chartId]
 
     if (chart === undefined) {

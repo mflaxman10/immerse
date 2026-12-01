@@ -3,6 +3,7 @@
 
 import { push } from "connected-react-router"
 
+/** @param {any} route */
 export function navigate(route) {
-  return (dispatch) => dispatch(push(route))
+  return (/** @param {any} dispatch */ (dispatch) => dispatch(push(route)))
 }

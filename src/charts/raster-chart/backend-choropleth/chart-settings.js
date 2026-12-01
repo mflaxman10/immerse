@@ -6,13 +6,13 @@ import ChoroplethDisplaySettings from "./choropleth-display-settings"
 
 import dimensionSettings from "./dimension-settings"
 
-const ChoroplethChartSettings = (props) => {
+const ChoroplethChartSettings = (/** @param {any} props */ (props) => {
   if (!props.chart.polyCap) {
     props.updateChart(props.id, {
       polyCap: dimensionSettings.defaultCap
     })
   }
   return <ChoroplethDisplaySettings chartId={props.id} />
-}
+})
 
 export default ChoroplethChartSettings

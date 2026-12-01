@@ -8,14 +8,16 @@ import { CONTROL_PANEL_ADMIN } from "constants/immerse-roles"
 import SettingsNavList from "./settings-nav-list"
 
 describe("<SettingsNavList />", () => {
-  let defaultState
+  /** @type {any} */
+let defaultState
   beforeEach(() => {
     defaultState = {
       connection: { isSuperuser: true, roles: [] }
     }
   })
 
-  const renderWithRouter = () => {
+  /** @type {any} */
+const renderWithRouter = () => {
     return renderWithRedux(
       <MemoryRouter>
         <SettingsNavList />

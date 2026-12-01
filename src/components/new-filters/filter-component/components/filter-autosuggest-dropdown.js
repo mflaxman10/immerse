@@ -4,6 +4,7 @@
 import React from "react"
 import PropTypes from "prop-types"
 
+/** @param {any} param0 */
 export default function FilterAutosuggestDropdown({
   onMouseDown,
   autosuggestResults
@@ -11,7 +12,8 @@ export default function FilterAutosuggestDropdown({
   return (
     <div className={"autosuggest-dropdown"}>
       <ul>
-        {autosuggestResults.map((option, i) => (
+        {autosuggestResults.map(/** @param {any} option @param {any} i */
+(option, i) => (
           <li
             key={i}
             onMouseDown={() => onMouseDown(option.col)}

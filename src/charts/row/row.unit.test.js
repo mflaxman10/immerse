@@ -107,27 +107,27 @@ describe("rowChart", () => {
     const update = updateRowChart(() => {})
 
     beforeEach(() => {
-      chart.measureLabelsOn = jest.fn()
+      ;/** @type {any} */(chart).measureLabelsOn = jest.fn()
     })
 
     it("should handle change of height to 0", () => {
       update(chart, { height: 0 }, defaultValues)
-      expect(chart.measureLabelsOn).toHaveBeenCalledWith(false)
+      expect(/** @type {any} */(chart).measureLabelsOn).toHaveBeenCalledWith(false)
     })
 
     it("should handle change of height greater than 0", () => {
       update(chart, { height: 500 }, defaultValues)
-      expect(chart.measureLabelsOn).toHaveBeenCalledWith(true)
+      expect(/** @type {any} */(chart).measureLabelsOn).toHaveBeenCalledWith(true)
     })
 
     it("should handle change of width to 0", () => {
       update(chart, { width: 0 }, defaultValues)
-      expect(chart.measureLabelsOn).toHaveBeenCalledWith(false)
+      expect(/** @type {any} */(chart).measureLabelsOn).toHaveBeenCalledWith(false)
     })
 
     it("should handle change of width greater than 0", () => {
       update(chart, { width: 500 }, defaultValues)
-      expect(chart.measureLabelsOn).toHaveBeenCalledWith(true)
+      expect(/** @type {any} */(chart).measureLabelsOn).toHaveBeenCalledWith(true)
     })
   })
 })

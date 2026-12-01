@@ -14,6 +14,7 @@ SearchTermHighlight.propTypes = {
   term: PropTypes.string
 }
 
+/** @param {any} param0 */
 export default function SearchTermHighlight({ id, name, term }) {
   if (!term.length) {
     return (
@@ -46,15 +47,18 @@ export default function SearchTermHighlight({ id, name, term }) {
   )
 }
 
+/** @param {any} name @param {any} term */
 export function getSubstrings(name, term) {
-  const substrings = []
+  /** @type {any} */
+const substrings = []
   const highlightedSpanClass = "search-term-highlight"
   const termLowerCase = term.toLowerCase()
   const nameLowerCase = name.toLowerCase()
   let searchIndex = nameLowerCase.indexOf(termLowerCase)
   let substringStartIndex = 0
 
-  function pushSubstring(start, end, spanClass = null, ariaLabel = null) {
+  /** @param {any} start @param {any} end */
+function pushSubstring(start, end, spanClass = null, ariaLabel = null) {
     if (start !== end) {
       const text = name.slice(start, end)
       substrings.push({ text, spanClass, ariaLabel })

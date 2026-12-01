@@ -4,7 +4,7 @@
 import { expect } from "chai"
 import reducer from "./data-source-higher-order-reducer"
 
-const identity = a => a
+const identity = (/** @param {any} a */ a => a)
 
 describe("data-source-higher-order-reducer", () => {
   it("should handle adding datasources to layers", () => {

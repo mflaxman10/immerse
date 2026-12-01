@@ -77,7 +77,7 @@ const {
   }
 })
 
-const getState = type => _ => ({
+const getState = (/** @param {any} type */ type => (/** @param {any} _ */ _ => ({
   dc: {
     initialRender: {
       done: true,
@@ -105,21 +105,32 @@ const getState = type => _ => ({
       hasError: true
     }
   }
-})
+})))
 
 describe("Charts Actions", () => {
   const services = new Map()
-  let connector
-  let crossfilter
-  let dispatch
-  let dc
-  let chart
-  let charts
-  let state
-  let selected
-  let showOther
-  let binParams
-  let rangeChartEnabled
+  /** @type {any} */
+let connector
+  /** @type {any} */
+let crossfilter
+  /** @type {any} */
+let dispatch
+  /** @type {any} */
+let dc
+  /** @type {any} */
+let chart
+  /** @type {any} */
+let charts
+  /** @type {any} */
+let state
+  /** @type {any} */
+let selected
+  /** @type {any} */
+let showOther
+  /** @type {any} */
+let binParams
+  /** @type {any} */
+let rangeChartEnabled
   let filters
 
   function setupChart() {
@@ -146,7 +157,7 @@ describe("Charts Actions", () => {
       series: () => ({
         selected: () => selected
       }),
-      showOther: other => (other ? (showOther = other) : showOther),
+      showOther: (/** @param {any} other */ other => (other ? (showOther = other) : showOther)),
       renderAsync: sinon.spy(() => Promise.resolve()),
       redrawAsync: sinon.spy(() => Promise.resolve()),
       filters: sinon.spy(() => []),
@@ -154,36 +165,40 @@ describe("Charts Actions", () => {
     }
   }
 
-  async function run(thunk) {
-    const middlewareContext = a => {
+  /** @param {any} thunk */
+async function run(thunk) {
+    /** @type {any} */
+const middlewareContext = (/** @param {any} a */ a => {
       if (typeof a === "function") {
         return a(middlewareContext, () => state, services)
       } else {
         return dispatch(a)
       }
-    }
+    })
     services.set("dc", dc)
     services.set("crossfilter", crossfilter)
     services.set("DbCon", connector)
     return await thunk(middlewareContext, () => state, services)
   }
 
-  function chartHasBeenRemoved(id, chartSpec) {
-    expect(dc.getChart).to.have.been.calledWith(state.charts[id].dcFlag)
-    expect(dc.chartRegistry.deregister).to.have.been.calledWith(chartSpec)
-    expect(chart.on).to.have.been.calledWith("filtered", null)
-    expect(chart.filterAll).to.have.been.called
-    expect(chart.resetSvg).to.have.been.called
-    expect(chart.destroyChart).to.have.been.called
+  /** @param {any} id @param {any} chartSpec */
+function chartHasBeenRemoved(id, chartSpec) {
+    ;/** @type {any} */(expect(dc.getChart).to.have.been).calledWith(state.charts[id].dcFlag)
+    ;/** @type {any} */(expect(dc.chartRegistry.deregister).to.have.been).calledWith(chartSpec)
+    ;/** @type {any} */(expect(chart.on).to.have.been).calledWith("filtered", null)
+    ;/** @type {any} */(expect(chart.filterAll).to.have.been).called
+    ;/** @type {any} */(expect(chart.resetSvg).to.have.been).called
+    ;/** @type {any} */(expect(chart.destroyChart).to.have.been).called
   }
 
-  function chartHasNotBeenRemoved(id, chartSpec) {
-    expect(dc.getChart).to.have.not.been.calledWith(state.charts[id].dcFlag)
-    expect(dc.chartRegistry.deregister).to.have.not.been.calledWith(chartSpec)
-    expect(chart.on).to.have.not.been.calledWith("filtered", null)
-    expect(chart.filterAll).to.have.not.been.called
-    expect(chart.resetSvg).to.have.not.been.called
-    expect(chart.destroyChart).to.have.not.been.called
+  /** @param {any} id @param {any} chartSpec */
+function chartHasNotBeenRemoved(id, chartSpec) {
+    ;/** @type {any} */(expect(dc.getChart).to.have.not.been).calledWith(state.charts[id].dcFlag)
+    ;/** @type {any} */(expect(dc.chartRegistry.deregister).to.have.not.been).calledWith(chartSpec)
+    ;/** @type {any} */(expect(chart.on).to.have.not.been).calledWith("filtered", null)
+    ;/** @type {any} */(expect(chart.filterAll).to.have.not.been).called
+    ;/** @type {any} */(expect(chart.resetSvg).to.have.not.been).called
+    ;/** @type {any} */(expect(chart.destroyChart).to.have.not.been).called
   }
 
   beforeEach(() => {
@@ -363,11 +378,11 @@ describe("Charts Actions", () => {
     it("should return action with proper type and payload", async () => {
       await run(deleteChart("1"))
       chartHasBeenRemoved("1", chart)
-      expect(dispatch).to.have.been.calledWith({
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
         type: DELETE_CHART,
         chartId: "1"
       })
-      expect(dispatch).to.have.not.been.calledWith(REDRAW_ALL)
+      ;/** @type {any} */(expect(dispatch).to.have.not.been).calledWith(REDRAW_ALL)
     })
     it("should not destroy chart if no chart exists", async () => {
       state = {
@@ -379,7 +394,7 @@ describe("Charts Actions", () => {
         charts: {}
       }
       await run(deleteChart("1"))
-      expect(dispatch).to.have.not.been.called
+      ;/** @type {any} */(expect(dispatch).to.have.not.been).called
     })
 
     /*
@@ -427,7 +442,7 @@ describe("Charts Actions", () => {
     it("should return an action of the REMOVE_SELECTOR type", async () => {
       const id = "1"
       await run(removeSelector(id, { type: "measures", index: 0 }))
-      expect(dispatch).to.have.been.calledWith({
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
         type: REMOVE_SELECTOR,
         chartId: "1",
         selectorType: "measures",
@@ -438,12 +453,12 @@ describe("Charts Actions", () => {
     it("should remove sorting if chart is sorted by selector", async () => {
       const id = "1"
       await run(removeSelector(id, { type: "measures", index: 1 }))
-      expect(dispatch).to.have.been.calledWith({
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
         type: "UPDATE_CHART",
         chartId: "1",
         payload: { sortColumn: null }
       })
-      expect(dispatch).to.have.been.calledWith({
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
         type: "REMOVE_SELECTOR",
         chartId: "1",
         selectorType: "measures",
@@ -454,7 +469,7 @@ describe("Charts Actions", () => {
     it("should do nothing if chart has no sorting", async () => {
       const id = "2"
       await run(removeSelector(id, { type: "measures", index: 1 }))
-      expect(dispatch).to.have.been.calledWith({
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
         type: "REMOVE_SELECTOR",
         chartId: "2",
         selectorType: "measures",
@@ -472,13 +487,13 @@ describe("Charts Actions", () => {
         order: "asc"
       }
       await run(removeSelector(id, { type: "measures", index: 0 }))
-      expect(dispatch).to.have.been.calledTwice
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledTwice
     })
 
     it("should do nothing to sorting if selector removal causes no offset", async () => {
       const id = "4"
       await run(removeSelector(id, { type: "measures", index: 1 }))
-      expect(dispatch).to.have.been.called
+      ;/** @type {any} */(expect(dispatch).to.have.been).called
     })
 
     it("should tear down chart if selector type is dimensions", async () => {
@@ -490,8 +505,8 @@ describe("Charts Actions", () => {
     it("should remove preRedraw.color handlers if selector removed is color", async () => {
       const id = "1"
       await run(removeSelector(id, { type: "measures", index: 1 }))
-      expect(chart.on).to.have.been.calledWith("preRender.color", null)
-      expect(chart.on).to.have.been.calledWith("preRedraw.color", null)
+      ;/** @type {any} */(expect(chart.on).to.have.been).calledWith("preRender.color", null)
+      ;/** @type {any} */(expect(chart.on).to.have.been).calledWith("preRedraw.color", null)
     })
   })
 
@@ -499,7 +514,7 @@ describe("Charts Actions", () => {
     it("should return an action of the REMOVE_SELECTOR type", async () => {
       const id = "1"
       await run(clearSelector(id, { type: "measures", index: 0 }))
-      expect(dispatch).to.have.been.calledWith({
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
         type: CLEAR_SELECTOR,
         chartId: "1",
         selectorType: "measures",
@@ -517,10 +532,10 @@ describe("Charts Actions", () => {
   describe("updateSelector", () => {
     it("should return an action of the UPDATE_SELECTOR type", () => {
       const id = "1"
-      const setter = a => a
+      const setter = (/** @param {any} a */ a => a)
       const thunk = updateSelector(id, "measures", 0, setter)
       thunk(dispatch, getState())
-      expect(dispatch).to.have.been.calledWith({
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
         type: UPDATE_SELECTOR,
         chartId: "1",
         selectorType: "measures",
@@ -540,8 +555,8 @@ describe("Charts Actions", () => {
     it("should call dispatch twice if selector is measure and chartType is pie", async () => {
       const id = "1"
       state.charts["1"].type = "pie"
-      await run(updateSelector(id, "measures", 1, a => a))
-      expect(dispatch).to.have.been.calledTwice
+      await run(updateSelector(id, "measures", 1, (/** @param {any} a */ a => a)))
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledTwice
     })
   })
 
@@ -612,21 +627,22 @@ describe("Charts Actions", () => {
             services
           )
         }
-        function dispatchAction(action) {
-          expect(
+        /** @param {any} action */
+function dispatchAction(action) {
+          ;/** @type {any} */(expect(
             services
               .get("crossfilter")
               .groupAll()
               .reduce().valuesAsync
-          ).to.have.not.been.called
-          expect(
+          ).to.have.not.been).called
+          ;/** @type {any} */(expect(
             services
               .get("crossfilter")
               .dimension()
               .order()
               .group()
               .reduceCount().topAsync
-          ).to.have.not.been.called
+          ).to.have.not.been).called
           expect(action.measure).to.deep.equal({
             value: "*",
             colorType: "quantitative"
@@ -644,7 +660,8 @@ describe("Charts Actions", () => {
             services
           )
         }
-        function dispatchAction(action) {
+        /** @param {any} action */
+function dispatchAction(action) {
           expect(action.measure.colorType).to.eql("quantitative")
           done()
         }
@@ -659,7 +676,8 @@ describe("Charts Actions", () => {
             services
           )
         }
-        function dispatchAction(action) {
+        /** @param {any} action */
+function dispatchAction(action) {
           expect(action.measure.colorType).to.eql("quantitative")
           done()
         }
@@ -675,7 +693,8 @@ describe("Charts Actions", () => {
             services
           )
         }
-        function dispatchAction(action) {
+        /** @param {any} action */
+function dispatchAction(action) {
           expect(action.measure.colorType).to.eql("quantitative")
           done()
         }
@@ -690,7 +709,8 @@ describe("Charts Actions", () => {
             services
           )
         }
-        function dispatchAction(action) {
+        /** @param {any} action */
+function dispatchAction(action) {
           expect(action.measure.minMax).to.be.undefined
           done()
         }
@@ -705,7 +725,8 @@ describe("Charts Actions", () => {
             services
           )
         }
-        function dispatchAction(action) {
+        /** @param {any} action */
+function dispatchAction(action) {
           expect(action.measure.categories).to.be.undefined
           done()
         }
@@ -721,7 +742,8 @@ describe("Charts Actions", () => {
             services
           )
         }
-        function dispatchAction(action) {
+        /** @param {any} action */
+function dispatchAction(action) {
           expect(action.measure.categories).to.be.undefined
           done()
         }
@@ -754,7 +776,7 @@ describe("Charts Actions", () => {
     describe("updateChartType", () => {
       it("should be called with the correction action", async () => {
         await run(updateChartType("1", "pie"))
-        expect(dispatch).to.have.been.calledWith({
+        ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
           type: UPDATE_CHART_TYPE,
           chartId: "1",
           chartType: "pie"
@@ -789,7 +811,7 @@ describe("Charts Actions", () => {
     describe("removeSelector", () => {
       it("should handle when is multi-series chart", async () => {
         await run(removeCustomColor(5, 2))
-        expect(dispatch).to.have.been.calledWith({
+        ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
           type: "REMOVE_CUSTOM_COLOR",
           chartId: 5,
           index: 2
@@ -798,7 +820,7 @@ describe("Charts Actions", () => {
 
       it("should dispatch REMOVE_CUSTOM_COLOR action", async () => {
         await run(removeCustomColor(4, 2))
-        expect(dispatch).to.have.been.calledWith({
+        ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
           type: "REMOVE_CUSTOM_COLOR",
           chartId: 4,
           index: 2
@@ -902,8 +924,8 @@ describe("Charts Actions", () => {
   describe("toggleOtherMultiSeries", () => {
     it("toggles other in dc chart", async () => {
       await run(toggleOtherMultiSeries(1))
-      expect(dc.getChart).to.have.been.called
-      expect(dispatch).to.have.been.calledWith({
+      ;/** @type {any} */(expect(dc.getChart).to.have.been).called
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
         type: "TOGGLE_OTHER",
         chartId: 1
       })
@@ -927,8 +949,8 @@ describe("Charts Actions", () => {
   describe("resetChartState", () => {
     it("should", async () => {
       await run(resetChartState(1, { dcFlag: 0, filters: [1] }))
-      expect(dc.getChart).to.have.been.called
-      expect(chart.filter).to.have.been.called
+      ;/** @type {any} */(expect(dc.getChart).to.have.been).called
+      ;/** @type {any} */(expect(chart.filter).to.have.been).called
       // expect(dispatch).to.have.been.calledWith(
       //   updateChart(1, { dcFlag: 0, filters: [1] })
       // )
@@ -968,22 +990,22 @@ describe("Charts Actions", () => {
   describe("setElasticX", () => {
     it("should set elasticX on a chart and call redrawAsync", async () => {
       await run(setElasticX("5", true))
-      expect(dc.getChart).to.have.been.calledWith(state.charts["5"].dcFlag)
-      expect(dispatch).to.have.been.calledWith({
+      ;/** @type {any} */(expect(dc.getChart).to.have.been).calledWith(state.charts["5"].dcFlag)
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
         type: "SET_ELASTICX",
         chartId: "5",
         value: true
       })
-      expect(chart.elasticX).to.have.been.calledWith(true)
-      expect(chart.redrawAsync).to.have.been.called
-      expect(dispatch).to.have.been.called
+      ;/** @type {any} */(expect(chart.elasticX).to.have.been).calledWith(true)
+      ;/** @type {any} */(expect(chart.redrawAsync).to.have.been).called
+      ;/** @type {any} */(expect(dispatch).to.have.been).called
     })
     it("should set elasticX on rangeChart if rangeChartEnabled and call redrawAsync", async () => {
       rangeChartEnabled = true
       await run(setElasticX("5", false))
-      expect(chart.rangeChart).to.have.been.called
-      expect(chart.elasticX).to.have.been.calledWith(false)
-      expect(chart.redrawAsync).to.have.been.called
+      ;/** @type {any} */(expect(chart.rangeChart).to.have.been).called
+      ;/** @type {any} */(expect(chart.elasticX).to.have.been).calledWith(false)
+      ;/** @type {any} */(expect(chart.redrawAsync).to.have.been).called
     })
   })
 })

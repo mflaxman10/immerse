@@ -8,7 +8,7 @@ import { useInternalCrossfilterId } from "./useInternalCrossfilterId"
 
 import { simplifyFilter } from "./simplify-filters"
 
-export const useSimpleFilters = ({
+export const useSimpleFilters = (/** @param {any} param0 */ ({
   chartId,
   name = "crossfilter",
   useGeneratedInternalId = true
@@ -20,7 +20,7 @@ export const useSimpleFilters = ({
   })
 
   const filterMeta = useEnabledFilters().find(
-    (f) => f.name === internalID && f.chartId === chartId
+    (/** @param {any} f */ (f) => f.name === internalID && f.chartId === chartId)
   )
 
   const simplifiedFilter = filterMeta
@@ -28,4 +28,4 @@ export const useSimpleFilters = ({
     : undefined
 
   return useStaticValue(simplifiedFilter)
-}
+})

@@ -43,7 +43,8 @@ export default class AggregateFilterComponent extends PureComponent {
     dataSources: PropTypes.object
   }
 
-  constructor(props) {
+  /** @param {any} props */
+constructor(props) {
     super(props)
     const { filterMetaData } = this.props
     const { start, end, value, dataExpression } = getChildlessFilter(
@@ -77,18 +78,18 @@ export default class AggregateFilterComponent extends PureComponent {
     document.removeEventListener("mousedown", this.handleClickOutside)
   }
 
-  setRef = (node) => {
+  setRef = (/** @param {any} node */ (node) => {
     this.filterContainerRef = node
-  }
+  })
 
-  handleClickOutside = (e) => {
+  handleClickOutside = (/** @param {any} e */ (e) => {
     if (
       this.filterContainerRef &&
       !this.filterContainerRef.contains(e.target)
     ) {
       this.closeColumnEditor()
     }
-  }
+  })
 
   closeColumnEditor = () => {
     const { dataExpression } = getChildlessFilter(
@@ -120,8 +121,8 @@ export default class AggregateFilterComponent extends PureComponent {
       return false
     }
 
-    return selectedOptionInfo.args.every((arg) =>
-      this.isValid(arg, this.state[arg])
+    return selectedOptionInfo.args.every((/** @param {any} arg */ (arg) =>
+      this.isValid(arg, /** @type {any} */(this).state[arg]))
     )
   }
 
@@ -157,11 +158,12 @@ export default class AggregateFilterComponent extends PureComponent {
     this.setState({ aggregateMenuIsOpen: false })
   }
 
-  onTextChange = (fieldName, value) => {
+  onTextChange = /** @param {any} fieldName @param {any} value */
+(fieldName, value) => {
     this.setState({ [fieldName]: value })
   }
 
-  onOperatorChange = (option) => {
+  onOperatorChange = (/** @param {any} option */ (option) => {
     const selectedOptionInfo = getInfoForOption(
       option,
       this.props.filterMetaData.filter
@@ -174,9 +176,9 @@ export default class AggregateFilterComponent extends PureComponent {
       },
       this.submitFilterUpdate
     )
-  }
+  })
 
-  onAggregateChange = (optionName) => {
+  onAggregateChange = (/** @param {any} optionName */ (optionName) => {
     const { filterMetaData, updateFilter, columnMetaData } = this.props
 
     const updatedFilter = updatedFilterFromOption(
@@ -198,9 +200,9 @@ export default class AggregateFilterComponent extends PureComponent {
     } else {
       updateFilter(updatedFilter, filterMetaData.name)
     }
-  }
+  })
 
-  clearValues = (callback) => {
+  clearValues = (/** @param {any} callback */ (callback) => {
     this.setState(
       {
         start: "",
@@ -212,9 +214,9 @@ export default class AggregateFilterComponent extends PureComponent {
         callback()
       }
     )
-  }
+  })
 
-  submitTimeFilter = (updatedValues) => {
+  submitTimeFilter = (/** @param {any} updatedValues */ (updatedValues) => {
     this.setState(
       {
         ...updatedValues,
@@ -222,7 +224,7 @@ export default class AggregateFilterComponent extends PureComponent {
       },
       this.submitFilterUpdate
     )
-  }
+  })
 
   onClickTime = () => {
     this.setState({ timeModalIsOpen: true })
@@ -232,7 +234,8 @@ export default class AggregateFilterComponent extends PureComponent {
     this.setState({ timeModalIsOpen: false })
   }
 
-  isValid = (fieldName, val) => {
+  isValid = /** @param {any} fieldName @param {any} val */
+(fieldName, val) => {
     const { filterMetaData } = this.props
     return isFilterValueValid(val, filterMetaData.filter)
   }
@@ -249,9 +252,9 @@ export default class AggregateFilterComponent extends PureComponent {
     this.setState({ editingColumn: true })
   }
 
-  setColumnSearchText = (value) => {
+  setColumnSearchText = (/** @param {any} value */ (value) => {
     this.setState({ columnSearchText: value })
-  }
+  })
 
   renderOperatorSection() {
     const { filterMetaData } = this.props
@@ -265,7 +268,7 @@ export default class AggregateFilterComponent extends PureComponent {
         end={this.state.end}
         value={this.state.value}
         operator={this.state.operator}
-        menuIsOpen={this.state.menuIsOpen}
+        menuIsOpen={/** @type {any} */(this.state).menuIsOpen}
         onMenuOpen={this.onMenuOpen}
         onMenuClose={this.onMenuClose}
         onMenuSelect={this.onOperatorChange}
@@ -310,7 +313,7 @@ export default class AggregateFilterComponent extends PureComponent {
         openMenu={this.onAggregateMenuOpen}
         closeMenu={this.onAggregateMenuClose}
         testId={"cohort-aggregate-filter-function-select"}
-        menuIsOpen={this.state.aggregateMenuIsOpen}
+        menuIsOpen={/** @type {any} */(this.state).aggregateMenuIsOpen}
         menuIsDisabled={false}
       />
     )
@@ -397,7 +400,7 @@ export default class AggregateFilterComponent extends PureComponent {
             ? this.renderColumnEditor()
             : this.renderOperatorSection(selectedOptionInfo)}
         </div>
-        {this.state.timeModalIsOpen && (
+        {/** @type {any} */(this.state).timeModalIsOpen && (
           <FilterTimeModal
             start={this.isValid("start", start) ? start : Date.now()}
             end={this.isValid("end", end) ? end : Date.now()}

@@ -9,9 +9,12 @@ import {
 
 describe("BarLineToggleParent", () => {
   const dispatch = () => {}
-  let state = null
-  let props = null
-  let mergedProps = null
+  /** @type {any} */
+let state = null
+  /** @type {any} */
+let props = null
+  /** @type {any} */
+let mergedProps = null
 
   beforeEach(() => {
     state = {

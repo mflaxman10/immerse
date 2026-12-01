@@ -8,6 +8,7 @@ import {
 
 import mockProxy from "utils/MockProxy"
 
+/** @param {any} arg */
 function getMockMapKey(arg) {
   if (typeof arg === "string") {
     return arg
@@ -21,6 +22,7 @@ function getMockMapKey(arg) {
   }
 }
 
+/** @param {any} args @param {any} res @param {any} map */
 function insertIntoMockMap(args, res, map) {
   const key = getMockMapKey(args.shift())
   if (map[key] === undefined) {
@@ -34,6 +36,7 @@ function insertIntoMockMap(args, res, map) {
   }
 }
 
+/** @param {any} args @param {any} queries */
 function retrieveFromMockMap(args, queries) {
   if (queries === undefined) {
     return undefined
@@ -55,6 +58,7 @@ const methodsToSkip = new Set([
 ])
 
 const methodsToInclude = new Set(["validateQuery"])
+/** @param {any} method */
 function shouldMockMethod(method) {
   return (
     typeof method === "string" &&
@@ -63,14 +67,15 @@ function shouldMockMethod(method) {
   )
 }
 
+/** @param {any} connector */
 export function createMockableConnector(connector) {
   // first things first... if we're not using the mock connector, then do nothing.
-  if (!getFeatureFlag(available_feature_flags.ENABLE_MOCK_CONNECTOR)) {
+  if (!getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_MOCK_CONNECTOR)) {
     return connector
   }
   // we're going to make any Async method mockable.
 
-  window.mockMap = {}
+  ;/** @type {any} */(window).mockMap = {}
 
   let useMocks = false
 
@@ -79,7 +84,7 @@ export function createMockableConnector(connector) {
     shouldMockMethod,
     (c, method) => (...args) => {
       if (useMocks) {
-        const res = retrieveFromMockMap([method, ...args], window.mockedQueries)
+        const res = retrieveFromMockMap([method, ...args], /** @type {any} */(window).mockedQueries)
         if (res) {
           return Promise.resolve(res)
         } else {
@@ -96,26 +101,26 @@ export function createMockableConnector(connector) {
           )
         }
       } else {
-        return c[method](...args).then((res) => {
-          insertIntoMockMap([method, ...args], res, window.mockMap)
+        return c[method](...args).then((/** @param {any} res */ (res) => {
+          insertIntoMockMap([method, ...args], res, /** @type {any} */(window).mockMap)
           return res
-        })
+        }))
       }
     }
   )
 
   proxy.clearMockedQueries = () => {
-    window.mockMap = {}
+    ;/** @type {any} */(window).mockMap = {}
   }
 
   proxy.unmockConnection = () => {
     useMocks = false
   }
 
-  proxy.mockConnection = (cachedQueries) => {
-    window.mockedQueries = cachedQueries
+  proxy.mockConnection = (/** @param {any} cachedQueries */ (cachedQueries) => {
+    ;/** @type {any} */(window).mockedQueries = cachedQueries
     useMocks = true
-  }
+  })
 
   return proxy
 }

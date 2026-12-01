@@ -15,22 +15,23 @@ import GarbageUI from "./GarbageUI"
 
 const immerseUIKeyActions = {}
 
-export const getImmerseUIAction = (action) => immerseUIKeyActions[action]
+export const getImmerseUIAction = (/** @param {any} action */ (action) => /** @type {any} */(immerseUIKeyActions)[action])
 
-const ImmerseUIProvider = ({ children }) => {
+const ImmerseUIProvider = (/** @param {any} param0 */ ({ children }) => {
   const [immerseUIKeys, dispatch] = useReducer(reducer, defaultImmerseUIKeys)
 
-  immerseUIKeyActions.setImmerseUIKey = (key, value) =>
+  ;/** @type {any} */(immerseUIKeyActions).setImmerseUIKey = /** @param {any} key @param {any} value */
+(key, value) =>
     dispatch(setImmerseUIKeyAction(key, value))
-  immerseUIKeyActions.setImmerseUIKeys = (config) =>
-    dispatch(setImmerseUIKeysAction(config))
-  immerseUIKeyActions.toggleImmerseUIKey = (key) =>
-    dispatch(setImmerseUIKeyAction(key, !immerseUIKeys[key]))
-  immerseUIKeyActions.enableAllImmerseUIKeys = () =>
+  ;/** @type {any} */(immerseUIKeyActions).setImmerseUIKeys = (/** @param {any} config */ (config) =>
+    dispatch(setImmerseUIKeysAction(config)))
+  ;/** @type {any} */(immerseUIKeyActions).toggleImmerseUIKey = (/** @param {any} key */ (key) =>
+    dispatch(setImmerseUIKeyAction(key, !immerseUIKeys[key])))
+  ;/** @type {any} */(immerseUIKeyActions).enableAllImmerseUIKeys = () =>
     dispatch(enableAllImmerseUIKeysAction())
-  immerseUIKeyActions.disableAllImmerseUIKeys = () =>
+  ;/** @type {any} */(immerseUIKeyActions).disableAllImmerseUIKeys = () =>
     dispatch(disableAllImmerseUIKeysAction())
-  immerseUIKeyActions.getImmerseUIKeys = () => immerseUIKeys
+  ;/** @type {any} */(immerseUIKeyActions).getImmerseUIKeys = () => immerseUIKeys
 
   return (
     <ImmerseUIContext.Provider
@@ -43,7 +44,7 @@ const ImmerseUIProvider = ({ children }) => {
       {children}
     </ImmerseUIContext.Provider>
   )
-}
+})
 
 // the ImmerseUIProvider -only- pays attention to children, and we get a new list every time because of Reasons.
 // so we just ignore it entirely and never re-render, only triggering when our context changes.

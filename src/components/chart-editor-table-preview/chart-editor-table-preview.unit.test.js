@@ -30,15 +30,15 @@ describe("<ChartEditorTablePreview />", () => {
   }
 
   beforeEach(() => {
-    props.requestTablePreview = jest.fn()
-    props.numberWithCommas = jest.fn()
+    ;/** @type {any} */(props).requestTablePreview = jest.fn()
+    ;/** @type {any} */(props).numberWithCommas = jest.fn()
 
     renderWithRedux(<ChartEditorTablePreview {...props} />)
   })
 
   describe("will mount ", () => {
     it("should call requestTablePreview", () => {
-      expect(props.requestTablePreview).toHaveBeenCalled()
+      expect(/** @type {any} */(props).requestTablePreview).toHaveBeenCalled()
     })
   })
 

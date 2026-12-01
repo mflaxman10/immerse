@@ -12,15 +12,16 @@ const renderSuccessActionType = "CHART_RENDER_REQUEST"
 
 jest.mock("actions/dc-action-creators", () => ({
   redrawAll: () => redrawAllActionType,
-  chartRenderSuccess: (id) => ({
+  chartRenderSuccess: (/** @param {any} id */ (id) => ({
     type: renderSuccessActionType,
     id
-  }),
-  chartRenderRequest: (id) => ({
+  })),
+  chartRenderRequest: (/** @param {any} id */ (id) => ({
     type: "CHART_RENDER_REQUEST_REQUEST",
     id
-  }),
-  chartRenderError: (error, id) => ({
+  })),
+  chartRenderError: /** @param {any} error @param {any} id */
+(error, id) => ({
     type: "CHART_RENDER_ERROR",
     id,
     error
@@ -34,22 +35,35 @@ describe("Chart Component", () => {
   let renderApi = { unmount: () => {}, rerender: () => {} }
 
   // chart methods
-  let updateChart = null
-  let createChart = null
-  let addListeners = null
+  /** @type {any} */
+let updateChart = null
+  /** @type {any} */
+let createChart = null
+  /** @type {any} */
+let addListeners = null
 
   // dc chart api methods
-  let on = null
-  let dcRender = null
-  let dcRenderAsync = null
-  let filters = null
-  let resetSvg = null
-  let filterAll = null
-  let destroyChart = null
+  /** @type {any} */
+let on = null
+  /** @type {any} */
+let dcRender = null
+  /** @type {any} */
+let dcRenderAsync = null
+  /** @type {any} */
+let filters = null
+  /** @type {any} */
+let resetSvg = null
+  /** @type {any} */
+let filterAll = null
+  /** @type {any} */
+let destroyChart = null
   // eslint-disable-next-line no-underscore-dangle
-  let _anchorName = null
-  let anchorName = null
-  let binParams = null
+  /** @type {any} */
+let _anchorName = null
+  /** @type {any} */
+let anchorName = null
+  /** @type {any} */
+let binParams = null
 
   const chart = {
     color: {},
@@ -79,9 +93,9 @@ describe("Chart Component", () => {
   const listener = () => {}
 
   beforeEach(() => {
-    props.dispatch = jest.fn().mockImplementation((actionOrThunk) => {
+    ;/** @type {any} */(props).dispatch = jest.fn().mockImplementation((actionOrThunk) => {
       if (typeof actionOrThunk === "function") {
-        return actionOrThunk(props.dispatch, () => mockAppState)
+        return actionOrThunk(/** @type {any} */(props).dispatch, () => mockAppState)
       } else {
         return actionOrThunk
       }
@@ -118,7 +132,8 @@ describe("Chart Component", () => {
     updateChart = jest.fn()
     addListeners = jest.fn(() => listener)
 
-    const Chart = createChartComponent(
+    /** @type {any} */
+const Chart = createChartComponent(
       () => createChart,
       () => updateChart,
       addListeners
@@ -141,9 +156,9 @@ describe("Chart Component", () => {
     it("should call setCustomDefaultOtherColorValue", async () => {
       chartInstance.syncChartStateWithAppState()
       await waitFor(() => {
-        expect(props.dispatch).toHaveBeenCalled()
+        expect(/** @type {any} */(props).dispatch).toHaveBeenCalled()
       })
-      expect(props.dispatch).toHaveBeenCalledWith({
+      expect(/** @type {any} */(props).dispatch).toHaveBeenCalledWith({
         type: ActionTypes.SET_CUSTOM_DEFAULT_OTHER_COLOR,
         chartId: "1",
         value: "Default",
@@ -155,9 +170,9 @@ describe("Chart Component", () => {
     it("should call setCustomDefaultOtherColorValue (duplicate test)", async () => {
       chartInstance.syncChartStateWithAppState()
       await waitFor(() => {
-        expect(props.dispatch).toHaveBeenCalled()
+        expect(/** @type {any} */(props).dispatch).toHaveBeenCalled()
       })
-      expect(props.dispatch).toHaveBeenCalledWith({
+      expect(/** @type {any} */(props).dispatch).toHaveBeenCalledWith({
         type: ActionTypes.SET_CUSTOM_DEFAULT_OTHER_COLOR,
         chartId: "1",
         value: "Default",
@@ -258,7 +273,7 @@ describe("Chart Component", () => {
     })
 
     it("should call destroyChart hook when number chart has changed measures", () => {
-      chart.type = "number"
+      ;/** @type {any} */(chart).type = "number"
       const newProps = Object.assign({}, props, {
         chart: {
           measures: [{ value: "changed" }]
@@ -310,11 +325,12 @@ describe("Chart Component", () => {
     it("applies filters", () => {
       let filtersCalled = 1
       const tempChart = {
-        filter: (val, isInverse) => {
+        filter: /** @param {any} val @param {any} isInverse */
+(val, isInverse) => {
           filtersCalled = filtersCalled * val * (isInverse ? -1 : 1)
         },
         renderAsync: () => new Promise((res) => res()),
-        binParams: (a) => a
+        binParams: (/** @param {any} a */ (a) => a)
       }
       const chartSpec = {
         filters: [2, 3, 5],
@@ -329,11 +345,12 @@ describe("Chart Component", () => {
     it("applies inverted filters", () => {
       let filtersCalled = 1
       const tempChart = {
-        filter: (val, isInverse) => {
+        filter: /** @param {any} val @param {any} isInverse */
+(val, isInverse) => {
           filtersCalled = filtersCalled * val * (isInverse ? -1 : 1)
         },
         renderAsync: () => new Promise((res) => res()),
-        binParams: (a) => a
+        binParams: (/** @param {any} a */ (a) => a)
       }
       const chartSpec = {
         filters: [2, 3, 5],
@@ -348,11 +365,12 @@ describe("Chart Component", () => {
     it("should dispatch chart render success when charts are not initialized", () => {
       let filtersCalled = 1
       const tempChart = {
-        filter: (val, isInverse) => {
+        filter: /** @param {any} val @param {any} isInverse */
+(val, isInverse) => {
           filtersCalled = filtersCalled * val * (isInverse ? -1 : 1)
         },
         renderAsync: jest.fn(() => new Promise((res) => res())),
-        binParams: (a) => a
+        binParams: (/** @param {any} a */ (a) => a)
       }
       const chartSpec = {
         filters: [2, 3, 5],
@@ -363,7 +381,7 @@ describe("Chart Component", () => {
         allChartsInitialized: false
       })
       chartInstance.renderChart(chartSpec, 1)(tempChart)
-      expect(props.dispatch).toHaveBeenCalledWith({
+      expect(/** @type {any} */(props).dispatch).toHaveBeenCalledWith({
         type: renderSuccessActionType,
         id: "1"
       })
@@ -374,11 +392,12 @@ describe("Chart Component", () => {
     it("should call renderAsync when charts have been initialized", () => {
       let filtersCalled = 1
       const tempChart = {
-        filter: (val, isInverse) => {
+        filter: /** @param {any} val @param {any} isInverse */
+(val, isInverse) => {
           filtersCalled = filtersCalled * val * (isInverse ? -1 : 1)
         },
         renderAsync: jest.fn(() => new Promise((res) => res())),
-        binParams: (a) => a
+        binParams: (/** @param {any} a */ (a) => a)
       }
       const chartSpec = {
         filters: [2, 3, 5],

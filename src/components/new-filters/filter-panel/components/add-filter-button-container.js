@@ -8,7 +8,7 @@ import pushid from "pushid"
 import { SecondaryButton } from "widgets/button/Button"
 import { defaultFilter } from "components/custom-sql-manager/custom-sql-manager-utils"
 
-const AddFilterButtonContainer = ({
+const AddFilterButtonContainer = (/** @param {any} param0 */ ({
   dataSource,
   setDashboardFilter,
   setFilterNewlyCreated
@@ -39,9 +39,9 @@ const AddFilterButtonContainer = ({
       </SecondaryButton>
     </div>
   )
-}
+})
 
-AddFilterButtonContainer.propTypes = {
+;/** @type {any} */(AddFilterButtonContainer).propTypes = {
   dataSource: PropTypes.string
 }
 

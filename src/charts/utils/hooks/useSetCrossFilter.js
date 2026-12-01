@@ -15,7 +15,7 @@ import { useInternalCrossfilterId } from "./useInternalCrossfilterId"
 
 import { useStaticValue } from "hooks"
 
-export const useSetCrossFilter = ({
+export const useSetCrossFilter = (/** @param {any} param0 */ ({
   chartId,
   columns: givenColumns, // could be dimensions or measures. Must all have the same data source.
   layerId,
@@ -34,7 +34,7 @@ export const useSetCrossFilter = ({
   const dispatch = useDispatch()
 
   useEffect(() => {
-    const uniqueDataSources = new Set(columns.map((c) => c.table))
+    const uniqueDataSources = new Set(columns.map((/** @param {any} c */ (c) => c.table)))
     if (uniqueDataSources.size > 1) {
       throw new Error(
         `Cannot useSetCrossFilter with multiple data sources. Given ${uniqueDataSources} in chart ${chartId}`
@@ -48,8 +48,9 @@ export const useSetCrossFilter = ({
       if (!columns.length) {
         return
       }
-      const filters = []
-      columns.forEach((column) => {
+      /** @type {any} */
+const filters = []
+      columns.forEach((/** @param {any} column */ (column) => {
         const filterValue = args.shift()
 
         const builtFilter = buildFiltersForColumn(
@@ -60,9 +61,10 @@ export const useSetCrossFilter = ({
         if (builtFilter) {
           filters.push(builtFilter)
         }
-      })
+      }))
 
-      const filter = filters.length > 1 ? andFilter(filters) : filters[0]
+      /** @type {any} */
+const filter = filters.length > 1 ? andFilter(filters) : filters[0]
       if (filter) {
         dispatch(setCrossFilter(filter, chartId, layerId, internalID))
       } else {
@@ -71,4 +73,4 @@ export const useSetCrossFilter = ({
     },
     [columns, dataSource, dispatch, chartId, layerId, internalID]
   )
-}
+})

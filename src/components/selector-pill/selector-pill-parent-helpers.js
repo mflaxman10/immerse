@@ -6,27 +6,29 @@ import { CHARTS } from "constants/charts"
 import cx from "classnames"
 import { MEASURE_NAME_ALIASES } from "constants/data-aliases"
 
+/** @param {any} type @param {any} dimensionsLength */
 export function getSelectorAlias(type, selector = {}, dimensionsLength) {
-  if (selector.selectorType === "dimensions") {
-    if (selector.value && type === "table") {
-      return `Col ${selector.index + 1}`
+  if (/** @type {any} */(selector).selectorType === "dimensions") {
+    if (/** @type {any} */(selector).value && type === "table") {
+      return `Col ${/** @type {any} */(selector).index + 1}`
     } else if (view(lensPath([type, "minDimensions"]), CHARTS)) {
-      return selector.name
+      return /** @type {any} */(selector).name
     }
-  } else if (selector.selectorType === "measures") {
-    if (selector.value && type === "table") {
-      const index = selector.index + dimensionsLength + 1
+  } else if (/** @type {any} */(selector).selectorType === "measures") {
+    if (/** @type {any} */(selector).value && type === "table") {
+      const index = /** @type {any} */(selector).index + dimensionsLength + 1
       return `Col ${index}`
-    } else if (selector.value && type === "line2") {
-      const index = selector.index + 1
+    } else if (/** @type {any} */(selector).value && type === "line2") {
+      const index = /** @type {any} */(selector).index + 1
       return `y axis ${index}`
-    } else if (selector.name && MEASURE_NAME_ALIASES[type]) {
-      return MEASURE_NAME_ALIASES[type][selector.name]
+    } else if (/** @type {any} */(selector).name && /** @type {any} */(MEASURE_NAME_ALIASES)[type]) {
+      return /** @type {any} */(MEASURE_NAME_ALIASES)[type][/** @type {any} */(selector).name]
     }
   }
   return null
 }
 
+/** @param {any} param0 */
 export function getSelectorPillStyles({
   chartType,
   isError,

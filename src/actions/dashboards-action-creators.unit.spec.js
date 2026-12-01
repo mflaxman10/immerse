@@ -29,8 +29,10 @@ import { MS_IN_HALF_SECONDS } from "constants/magic-variables"
 
 describe("Dashboards Action Creators", () => {
   describe("getDashboards", () => {
-    let dispatch
-    let dispatched = []
+    /** @type {any} */
+let dispatch
+    /** @type {any} */
+let dispatched = []
     const views = [1, 2, 3, 4, 5]
     const services = new Map()
     const resolve = () => new Promise(resolve => resolve(views))
@@ -38,7 +40,7 @@ describe("Dashboards Action Creators", () => {
 
     beforeEach(() => {
       dispatched = []
-      dispatch = sinon.spy(a => dispatched.push(a))
+      dispatch = sinon.spy((/** @param {any} a */ a => dispatched.push(a)))
     })
 
     it("should dispatch request and success on promise success", () => {
@@ -65,15 +67,17 @@ describe("Dashboards Action Creators", () => {
   })
 
   describe("deleteDashboardAsync", () => {
-    let dispatch
-    let dispatched = []
+    /** @type {any} */
+let dispatch
+    /** @type {any} */
+let dispatched = []
     const services = new Map()
     const resolve = () => new Promise(resolve => resolve())
     const reject = () => new Promise((resolve, reject) => reject("ERROR"))
 
     beforeEach(() => {
       dispatched = []
-      dispatch = sinon.spy(a => dispatched.push(a))
+      dispatch = sinon.spy((/** @param {any} a */ a => dispatched.push(a)))
     })
 
     it("should dispatch request and success on promise success", () => {

@@ -56,7 +56,7 @@ describe("Raster SQL", () => {
     })
 
     it("should build query with global filters", () => {
-      store.getState.mockReturnValue({
+      ;/** @type {any} */(store.getState).mockReturnValue({
         charts: {
           [chartKey]: pointMapChart
         },
@@ -74,7 +74,7 @@ describe("Raster SQL", () => {
     })
 
     it("should build query with global and bounding box filters", () => {
-      store.getState.mockReturnValue({
+      ;/** @type {any} */(store.getState).mockReturnValue({
         charts: {
           [chartKey]: pointMapChart
         },
@@ -91,7 +91,7 @@ describe("Raster SQL", () => {
       )
     })
     it("should build export sql for backend scatter chart", () => {
-      store.getState.mockReturnValue({
+      ;/** @type {any} */(store.getState).mockReturnValue({
         charts: {
           [chartKey]: backendScatterChart
         },

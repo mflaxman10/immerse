@@ -9,6 +9,7 @@ import { compose } from "ramda"
 
 export default swapSelectorsReducer
 
+/** @param {any} state @param {any} param1 */
 function swapSelectorsReducer(
   state,
   { chartId, selectorType, hoverIndex, dragIndex }

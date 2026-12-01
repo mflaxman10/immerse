@@ -138,7 +138,8 @@ describe("Helpers", () => {
     ]
     it("should return the measures with the names added", () => {
       const result = addColNames(measures)
-      result.forEach((measure, i) => {
+      result.forEach(/** @param {any} measure @param {any} i */
+(measure, i) => {
         expect(measure.name).to.eql(`col${i}`)
       })
     })
@@ -164,9 +165,9 @@ describe("Helpers", () => {
     ]
     it("should return the measures with the names set to undefined", () => {
       const result = removeColNames(measures)
-      result.forEach(measure => {
+      result.forEach((/** @param {any} measure */ measure => {
         expect(measure.name).to.eql(undefined)
-      })
+      }))
     })
   })
 })

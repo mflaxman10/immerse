@@ -60,7 +60,7 @@ export function ContourDisplaySettings() {
   // This will be calculated from data domain once it exists
   const { chartId, chart } = useCurrentEditingChart()
   const dashboardId = useSelector((state) => {
-    return state.dashboard?.id
+    return /** @type {any} */(state).dashboard?.id
   })
   const [minGridCellSize, setMinGridCellSize] = useState()
   const [maxGridCellSize, setMaxGridCellSize] = useState()
@@ -107,7 +107,7 @@ export function ContourDisplaySettings() {
   )
   // Set valid subdivisions for the dropdown when major contour interval changes
   const onMajorContourIntervalChange = useCallback(
-    (majorContourInterval) => {
+    (/** @param {any} majorContourInterval */ (majorContourInterval) => {
       const recalculatedSubdivisions = calculateValidMinorSubdivisions(
         majorContourInterval
       )
@@ -123,7 +123,7 @@ export function ContourDisplaySettings() {
       }
 
       dispatch(setContourIntervals(chartId, majorContourInterval, subdivisions))
-    },
+    }),
     [chartId, dispatch, minorContourSettings?.intervalSubdivisions]
   )
 
@@ -146,8 +146,8 @@ export function ContourDisplaySettings() {
   // Handles requesting the raster stride if we don't have it
   // Stores retrieved value in local state
   useEffect(() => {
-    const latColumn = dimensions.find((d) => d.name === "Lat")
-    const lonColumn = dimensions.find((d) => d.name === "Lon")
+    const latColumn = dimensions.find((/** @param {any} d */ (d) => d.name === "Lat"))
+    const lonColumn = dimensions.find((/** @param {any} d */ (d) => d.name === "Lon"))
     // Null stride length if we don't have lat/lng dimensions
     if (!latColumn?.value || !lonColumn?.value) {
       setStrideLength(null)
@@ -158,11 +158,11 @@ export function ContourDisplaySettings() {
         lonColumn,
         chartId,
         dashboardId
-      }).then((results) => {
+      }).then((/** @param {any} results */ (results) => {
         const ddStrideLength = results?.avg_x_delta ?? 0
         const meterStrideLength = decimalDegreesToMeters(ddStrideLength)
         setStrideLength(meterStrideLength)
-      })
+      }))
     }
   }, [chartId, dashboardId, dataSource, dimensions])
 
@@ -198,7 +198,8 @@ export function ContourDisplaySettings() {
     minGridCellSize
   ])
 
-  const onMajorContourSettingsChange = (value, field) => {
+  const onMajorContourSettingsChange = /** @param {any} value @param {any} field */
+(value, field) => {
     dispatch(
       setContourMajorIntervalSettings(chartId, {
         [field]: value
@@ -206,7 +207,8 @@ export function ContourDisplaySettings() {
     )
   }
 
-  const onMinorContourSettingsChange = (value, field) => {
+  const onMinorContourSettingsChange = /** @param {any} value @param {any} field */
+(value, field) => {
     dispatch(
       setContourMinorIntervalSettings(chartId, {
         [field]: value
@@ -214,39 +216,40 @@ export function ContourDisplaySettings() {
     )
   }
 
-  const onGriddingCellSettingsChange = (value, field) => {
+  const onGriddingCellSettingsChange = /** @param {any} value @param {any} field */
+(value, field) => {
     dispatch(setContourGriddingCellSettings(chartId, field, value))
   }
 
-  const updateFillEnabled = (value) => {
+  const updateFillEnabled = (/** @param {any} value */ (value) => {
     dispatch(
       updateRasterChart(chartId, {
         fillEnabled: value
       })
     )
-  }
-  const updateFillOpacity = (value) => {
+  })
+  const updateFillOpacity = (/** @param {any} value */ (value) => {
     dispatch(
       updateRasterChart(chartId, {
         fillOpacity: value
       })
     )
-  }
-  const updateSmoothing = (value) => {
+  })
+  const updateSmoothing = (/** @param {any} value */ (value) => {
     dispatch(
       updateRasterChart(chartId, {
         neighborhoodFillRadius: value
       })
     )
-  }
-  const updateAggType = (aggType) => {
+  })
+  const updateAggType = (/** @param {any} aggType */ (aggType) => {
     dispatch(updateSelector(chartId, "measures", 0, setAggType(aggType)))
     dispatch({
       type: "UPDATE_RASTER_CHART_MEASURE_AGG",
       index: 0,
       chartId
     })
-  }
+  })
 
   return (
     <div key={rasterLayerId} className="contour-display-settings">
@@ -266,9 +269,9 @@ export function ContourDisplaySettings() {
               defaultValue={griddingCell?.size}
               max={maxGridCellSize}
               min={minGridCellSize}
-              onValueChange={(val) => {
+              onValueChange={(/** @param {any} val */ (val) => {
                 onGriddingCellSettingsChange(val, "size")
-              }}
+              })}
               step={1}
               disabled={!griddingCell?.size}
               disabledTooltipText="Dimensions must be set before setting gridding cell size"
@@ -298,9 +301,9 @@ export function ContourDisplaySettings() {
                 : aggTypeOptions[0]
             }
             options={aggTypeOptions}
-            onChange={({ value: aggType }) => {
+            onChange={(/** @param {any} param0 */ ({ value: aggType }) => {
               updateAggType(aggType)
-            }}
+            })}
           />
         </div>
       </SettingsPanel>
@@ -311,7 +314,7 @@ export function ContourDisplaySettings() {
             <h3 className="settings-panel-title">Fill</h3>
             <Switch
               checked={chart.fillEnabled ?? false}
-              onChange={(event) => updateFillEnabled(event.target.checked)}
+              onChange={(event) => updateFillEnabled(/** @type {any} */(event.target).checked)}
             />
           </div>
         }
@@ -330,10 +333,10 @@ export function ContourDisplaySettings() {
                 testid="contour-fill-opacity"
                 max={100}
                 min={0}
-                onValueChange={(val) => {
+                onValueChange={(/** @param {any} val */ (val) => {
                   const floatVal = parseFloat((val / 100).toFixed(2))
                   updateFillOpacity(floatVal)
-                }}
+                })}
                 step={1}
               />
             </div>
@@ -372,11 +375,11 @@ export function ContourDisplaySettings() {
               testid="major-contour-interval-slider"
               max={maxContourInterval}
               min={minContourInterval}
-              onValueChange={(val) =>
+              onValueChange={(/** @param {any} val */ (val) =>
                 onMajorContourIntervalChange(
                   clamp(val, minContourInterval, maxContourInterval),
                   "intervalSize"
-                )
+                ))
               }
               step={1}
               disabled={!hasValueMeasure}
@@ -411,8 +414,8 @@ export function ContourDisplaySettings() {
           <div className="interval-settings-container">
             <CustomSelector
               currentValue={minorContourSettings?.intervalSubdivisions}
-              onChange={(val) =>
-                onMinorContourSettingsChange(val, "intervalSubdivisions")
+              onChange={(/** @param {any} val */ (val) =>
+                onMinorContourSettingsChange(val, "intervalSubdivisions"))
               }
               options={validSubdivisions}
               disabled={!hasValueMeasure}

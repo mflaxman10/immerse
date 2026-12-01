@@ -302,7 +302,7 @@ describe("Geoheat Reducers", () => {
           borderWidth: 0,
           borderColor: DEFAULT_POLY_BORDER_COLOR,
           hasBorderColorFromFill: false,
-          postFilters: CHARTS.pointmap.postFilters,
+          postFilters: /** @type {any} */(CHARTS).pointmap.postFilters,
           rasterShowOther: true,
           active: true,
           layers: [

@@ -6,8 +6,9 @@ import * as ui from "reducers/ui-reducer"
 import { CLEAR_DASHBOARD } from "constants/action-types"
 import { initialState as sharedSettingsImportInitialState } from "reducers/shared-settings-import-reducer"
 
+/** @param {any} reducer */
 export default function clearDashboard(reducer) {
-  return (state, action) => {
+  return /** @param {any} state @param {any} action */ (state, action) => {
     switch (action.type) {
       case CLEAR_DASHBOARD:
         return Object.assign(

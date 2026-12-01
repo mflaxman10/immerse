@@ -10,7 +10,8 @@ import { screen } from "@testing-library/react"
 
 describe("<DataSourceHeader />", () => {
   describe("with joins", () => {
-    let defaultProps
+    /** @type {any} */
+let defaultProps
 
     beforeEach(() => {
       defaultProps = {

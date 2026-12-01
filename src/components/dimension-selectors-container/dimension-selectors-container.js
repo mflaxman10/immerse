@@ -31,10 +31,11 @@ export default class DimensionSelectorsContainer extends Component {
                 : "not-available"
             }
           >
-            {this.isNumberChart ? "All Rows" : "None Required"}
+            {/** @type {any} */(this).isNumberChart ? "All Rows" : "None Required"}
           </div>
         )}
-        {this.props.dimensions.map((dimension, index) => {
+        {this.props.dimensions.map(/** @param {any} dimension @param {any} index */
+(dimension, index) => {
           let selectorContainer = null
 
           if (

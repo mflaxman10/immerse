@@ -23,25 +23,29 @@ describe("Join Reducer", () => {
     rightDatabase: "mapd"
   }
   it("should create a new join data source", () => {
-    const state = []
+    /** @type {any} */
+const state = []
     const dataSource = {
       name: `Join 1`,
       joins: []
     }
     const action = joinDataSourceCreated(dataSource)
-    const newState = joinDataSourcesReducer(state, action)
+    /** @type {any} */
+const newState = joinDataSourcesReducer(state, action)
     const newJoinDataSource = newState[0]
     expect(newJoinDataSource.name).toBe(dataSource.name)
     expect(newJoinDataSource.joins).toHaveLength(0)
   })
 
   it("should create ids for joins when created as part of a datasource", () => {
-    const state = []
+    /** @type {any} */
+const state = []
     const action = joinDataSourceCreated({
       name: `Join 1`,
       joins: [testJoin]
     })
-    const newState = joinDataSourcesReducer(state, action)
+    /** @type {any} */
+const newState = joinDataSourcesReducer(state, action)
     const newJoinDataSource = newState[0]
     expect(newJoinDataSource.id).toBeDefined()
     expect(newJoinDataSource.joins).toHaveLength(1)
@@ -49,13 +53,15 @@ describe("Join Reducer", () => {
   })
 
   it("should create a join within a datasource", () => {
-    const state = []
+    /** @type {any} */
+const state = []
     const dataSource = {
       name: `Join 1`,
       joins: []
     }
     const action = joinDataSourceCreated(dataSource)
-    let newState = joinDataSourcesReducer(state, action)
+    /** @type {any} */
+let newState = joinDataSourcesReducer(state, action)
     expect(newState).toHaveLength(1)
     expect(newState[0].name).toBe(dataSource.name)
     expect(newState[0].id).toBeDefined()
@@ -68,12 +74,14 @@ describe("Join Reducer", () => {
   })
 
   it("should update a join data source", () => {
-    const state = []
+    /** @type {any} */
+const state = []
     const action = joinDataSourceCreated({
       name: `Join 1`,
       joins: [testJoin]
     })
-    let newState = joinDataSourcesReducer(state, action)
+    /** @type {any} */
+let newState = joinDataSourcesReducer(state, action)
     const newJoinDataSource = newState[0]
     expect(newJoinDataSource.id).toBeDefined()
     expect(newJoinDataSource.joins).toHaveLength(1)
@@ -88,12 +96,14 @@ describe("Join Reducer", () => {
   })
 
   it("should update a single join", () => {
-    const state = []
+    /** @type {any} */
+const state = []
     const action = joinDataSourceCreated({
       name: `Join 1`,
       joins: [testJoin]
     })
-    let newState = joinDataSourcesReducer(state, action)
+    /** @type {any} */
+let newState = joinDataSourcesReducer(state, action)
     const newJoinDataSource = newState[0]
     expect(newJoinDataSource.id).toBeDefined()
     expect(newJoinDataSource.joins).toHaveLength(1)
@@ -109,13 +119,15 @@ describe("Join Reducer", () => {
   })
 
   it("should delete join data source", () => {
-    const state = []
+    /** @type {any} */
+const state = []
     const dataSource = {
       name: `Join 1`,
       joins: []
     }
     const action = joinDataSourceCreated(dataSource)
-    let newState = joinDataSourcesReducer(state, action)
+    /** @type {any} */
+let newState = joinDataSourcesReducer(state, action)
     expect(newState).toHaveLength(1)
 
     const deleteAction = joinDataSourceDeleted(newState[0].id)
@@ -125,12 +137,14 @@ describe("Join Reducer", () => {
   })
 
   it("should delete a single join", () => {
-    const state = []
+    /** @type {any} */
+const state = []
     const action = joinDataSourceCreated({
       name: `Join 1`,
       joins: [testJoin]
     })
-    let newState = joinDataSourcesReducer(state, action)
+    /** @type {any} */
+let newState = joinDataSourcesReducer(state, action)
     expect(newState).toHaveLength(1)
     expect(newState[0].joins).toHaveLength(1)
 

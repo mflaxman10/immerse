@@ -13,7 +13,8 @@ import { defaultImmerseUIKeys } from "./constants"
 //  the string : "ALL" (case inensitive)
 //  the string : "NONE"  (case inensitive)
 //  an object with ui_on/ui_off keys that follow the same rules as the query string.
-export const setDefaultImmerseUIKeys = (
+export const setDefaultImmerseUIKeys = /** @param {any} defaultKeys @param {any} defaultEmbedKeys */
+(
   defaultKeys,
   defaultEmbedKeys,
   setImmerseUIKey = getImmerseUIAction("setImmerseUIKey")
@@ -52,11 +53,13 @@ export const setDefaultImmerseUIKeys = (
 }
 
 // given a comma delimited list of key candidates, return an object mapping valid candidate -> value
+/** @param {any} value */
 export function extractUIConfigFromQueryString(keyString = "", value) {
   return buildUIKeyMapping(keyString.split(/,/), value)
 }
 
 // given a an array of key candidates, return an object mapping valid candiate -> value
+/** @param {any} keys @param {any} value */
 export function buildUIKeyMapping(keys = [], value) {
   return (
     keys
@@ -72,6 +75,7 @@ export function buildUIKeyMapping(keys = [], value) {
   )
 }
 
+/** @param {any} defaultKeys */
 export function buildDefaultUIKeys(defaultKeys) {
   let parsedKeys = {}
   if (isAllString(defaultKeys)) {
@@ -106,10 +110,12 @@ export function getAllOffKeys() {
   return buildUIKeyMapping(Object.keys(defaultImmerseUIKeys), false)
 }
 
+/** @param {any} string */
 export function isAllString(string) {
   return String(string).toUpperCase() === "ALL"
 }
 
+/** @param {any} string */
 export function isNoneString(string) {
   return String(string).toUpperCase() === "NONE"
 }

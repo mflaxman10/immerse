@@ -16,6 +16,7 @@ import { findJoinDataSourceForParameter } from "components/join-manager/use-join
 
 const ANIMATION_DURATION = 200
 
+/** @param {any} state @param {any} ownProps */
 export function mapStateToProps(state, ownProps) {
   const { chartEditor, charts, dashboard, dc, joinDataSources } = state
   const { location = { pathname: "" } } = ownProps
@@ -63,7 +64,8 @@ export class MultiCount extends React.Component {
     showCountDropDown: false
   }
 
-  UNSAFE_componentWillReceiveProps({
+  /** @param {any} param0 */
+UNSAFE_componentWillReceiveProps({
     currentDataSource,
     inEditor,
     chartEditSource
@@ -82,10 +84,10 @@ export class MultiCount extends React.Component {
     this.setState({ showCountDropDown: !this.state.showCountDropDown })
   }
 
-  selectDataSource = (source) => {
+  selectDataSource = (/** @param {any} source */ (source) => {
     this.props.dispatch(setCurrentDataSource(source))
     this.setState({ showCountDropDown: false })
-  }
+  })
 
   render() {
     const { joinDataSources } = this.props
@@ -103,7 +105,7 @@ export class MultiCount extends React.Component {
             <div className="count-list-container">
               <div className="count-list">
                 {this.props.dataSourcesCurrentlyInFiltersOrCharts.map(
-                  (source) => {
+                  (/** @param {any} source */ (source) => {
                     const sourceDisplayName =
                       findJoinDataSourceForParameter(source, joinDataSources)
                         ?.name ?? source
@@ -144,7 +146,7 @@ export class MultiCount extends React.Component {
                         </div>
                       )
                     )
-                  }
+                  })
                 )}
               </div>
 

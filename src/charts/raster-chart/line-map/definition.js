@@ -46,8 +46,8 @@ const lineMapDefinition = {
     val: getColors(QUANTITATIVE_COLORS).mapDScale
   },
   dimensionSettings: {
-    capMin: getFeatureFlag(available_feature_flags.LINEMAP_MIN_LINES),
-    defaultCap: getFeatureFlag(available_feature_flags.LINEMAP_MAX_LINES),
+    capMin: getFeatureFlag(/** @type {any} */(available_feature_flags).LINEMAP_MIN_LINES),
+    defaultCap: getFeatureFlag(/** @type {any} */(available_feature_flags).LINEMAP_MAX_LINES),
     minDimensions: 0,
     maxDimensions: Infinity,
     dimensions: [{ name: "join", required: false }],

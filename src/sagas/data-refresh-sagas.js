@@ -26,6 +26,7 @@ import { CHART_TYPES } from "../constants/charts"
 const INTERRUPTED_BOUNDS_REFRESH_MESSAGE =
   "Navigated away from dashboard while updating bounds"
 
+/** @param {any} action */
 export function* handleSetStreamingInterval(action) {
   yield call(DashboardActions.stopStreaming)
 
@@ -59,7 +60,7 @@ export function* refreshDashboardData() {
 
     const countCharts = dc.chartRegistry
       .listAll()
-      .filter((chart) => chart.isCountChart())
+      .filter((/** @param {any} chart */ (chart) => chart.isCountChart()))
 
     if (countCharts.length) {
       for (const chart of countCharts) {
@@ -73,6 +74,7 @@ export function* refreshDashboardData() {
   }
 }
 
+/** @param {any} d @param {any} index @param {any} dashboardId @param {any} selectedTab */
 function* getBounds(d, index, dashboardId, selectedTab) {
   const { chartId, dimension } = d
   const charts = yield select((state) => state.charts)
@@ -109,9 +111,9 @@ function* getBounds(d, index, dashboardId, selectedTab) {
       {},
       { token: `${MINMAX_TOKEN}/binning/${index}/${d.multiSourceIndex}` }
     )
-    .then((bounds) => {
+    .then((/** @param {any} bounds */ (bounds) => {
       result.minMaxBounds = bounds
-    })
+    }))
   yield cf
     .getMinMax(
       dimension.value,
@@ -121,13 +123,14 @@ function* getBounds(d, index, dashboardId, selectedTab) {
         ignoreFilters: false
       }
     )
-    .then((bounds) => {
+    .then((/** @param {any} bounds */ (bounds) => {
       result.currentBounds = bounds
-    })
+    }))
 
   return result
 }
 
+/** @param {any} param0 */
 export function* refreshBinnedData({ dashboardId, tabId }) {
   const dc = Services.get("dc")
   const charts = yield select((state) => state.charts)
@@ -141,12 +144,13 @@ export function* refreshBinnedData({ dashboardId, tabId }) {
       (accum, chartId) => [
         ...accum,
         ...charts[chartId].dimensions
-          .map((dimension, index) => ({
+          .map(/** @param {any} dimension @param {any} index */
+(dimension, index) => ({
             chartId,
             index,
             dimension
           }))
-          .filter((d) => d.dimension.isBinned)
+          .filter((/** @param {any} d */ (d) => d.dimension.isBinned))
       ],
       []
     )
@@ -158,7 +162,8 @@ export function* refreshBinnedData({ dashboardId, tabId }) {
 
   try {
     binnableDimensionsWithBounds = yield all(
-      binnableDimensions.map((d, index) =>
+      /** @type {any} */(binnableDimensions).map(/** @param {any} d @param {any} index */
+(d, index) =>
         getBounds(d, index, dashboardId, tabId)
       )
     )
@@ -208,7 +213,7 @@ export function* refreshBinnedData({ dashboardId, tabId }) {
             ? currentHighValue
             : dimension.currentHighValue
       }
-      if (chart.type === CHART_TYPES.HEAT) {
+      if (chart.type === /** @type {any} */(CHART_TYPES).HEAT) {
         updates.currentLowValue = ![undefined, null].includes(
           dimension.currentLowValue
         )
@@ -231,12 +236,12 @@ export function* refreshBinnedData({ dashboardId, tabId }) {
     }
   }
 
-  dc.chartRegistry.listAll().forEach((chart) => {
+  dc.chartRegistry.listAll().forEach((/** @param {any} chart */ (chart) => {
     if (typeof chart.rangeChart === "function" && chart.rangeChart()) {
       const minMax = chart.rangeChart().x().domain().slice()
       chart.xOriginalDomain(minMax)
     }
-  })
+  }))
 }
 
 function* takeRefreshDashboardData() {

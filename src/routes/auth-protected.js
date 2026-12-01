@@ -6,7 +6,7 @@ import { connect } from "react-redux"
 import { Redirect, withRouter } from "react-router-dom"
 import PropTypes from "prop-types"
 
-const AuthProtected = ({ children, location, sessionValid }) => {
+const AuthProtected = (/** @param {any} param0 */ ({ children, location, sessionValid }) => {
   if (sessionValid) {
     return children
   }
@@ -30,15 +30,15 @@ const AuthProtected = ({ children, location, sessionValid }) => {
       }}
     />
   )
-}
+})
 
-AuthProtected.propTypes = {
+;/** @type {any} */(AuthProtected).propTypes = {
   children: PropTypes.object.isRequired,
   location: PropTypes.object.isRequired,
   sessionValid: PropTypes.bool.isRequired,
   returnOnLogin: PropTypes.func
 }
 
-const mapStateToProps = (state) => ({ sessionValid: state.session.valid })
+const mapStateToProps = (/** @param {any} state */ (state) => ({ sessionValid: state.session.valid }))
 
 export default withRouter(connect(mapStateToProps)(AuthProtected))

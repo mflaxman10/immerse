@@ -10,7 +10,7 @@ import {
 import { updateSelectorDefaults } from "actions/selector-default-thunks"
 
 export default function selectorDefaultUpdateMiddleware() {
-  return ({ dispatch }) => (next) => (action) => {
+  return (/** @param {any} param0 */ ({ dispatch }) => (/** @param {any} next */ (next) => (/** @param {any} action */ (action) => {
     if (
       [
         REDRAW_ALL_SUCCESS,
@@ -23,5 +23,5 @@ export default function selectorDefaultUpdateMiddleware() {
     }
 
     return next(action)
-  }
+  })))
 }

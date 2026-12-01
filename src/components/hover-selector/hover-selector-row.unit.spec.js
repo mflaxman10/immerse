@@ -21,7 +21,7 @@ describe("HoverSelectorRow Component", () => {
   }
 
   beforeEach(() => {
-    props.getOptions = sinon.spy()
+    ;/** @type {any} */(props).getOptions = sinon.spy()
     wrapper = mount(<HoverSelectorRow {...props} />)
   })
 })

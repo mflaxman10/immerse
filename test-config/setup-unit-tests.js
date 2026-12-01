@@ -20,9 +20,9 @@ global.document = global.window.document
 global.window.atob = atob
 global.window.btoa = btoa
 global.window.URL = url
-global.window.IMMERSE_PATH_PREFIX = ""
-global.window.TCopyParams = () => {}
-global.window.TDatumType = {
+;/** @type {any} */(global.window).IMMERSE_PATH_PREFIX = ""
+;/** @type {any} */(global.window).TCopyParams = () => {}
+;/** @type {any} */(global.window).TDatumType = {
   SMALLINT: 0,
   INT: 1,
   BIGINT: 2,
@@ -37,7 +37,7 @@ global.window.TDatumType = {
   INTERVAL_DAY_TIME: 11,
   INTERVAL_YEAR_MONTH: 12
 }
-global.window.TEncodingType = {
+;/** @type {any} */(global.window).TEncodingType = {
   NONE: 0,
   FIXED: 1,
   RL: 2,
@@ -47,9 +47,9 @@ global.window.TEncodingType = {
 }
 
 Object.keys(global.window).forEach((property) => {
-  if (typeof global[property] === "undefined") {
+  if (typeof /** @type {any} */(global)[property] === "undefined") {
     exposedProperties.push(property)
-    global[property] = global.window[property]
+    ;/** @type {any} */(global)[property] = global.window[property]
   }
 })
 
@@ -91,11 +91,11 @@ global.requestAnimationFrame = (callback) => {
   setTimeout(callback, 0)
 }
 
-global.window.requestAnimationFrame = (callback) => {
+global.window.requestAnimationFrame = (/** @param {any} callback */ (callback) => {
   // React 16+ depends on requestAnimationFrame (even in test environments)
   // https://reactjs.org/blog/2017/09/26/react-v16.0.html#javascript-environment-requirements
   setTimeout(callback, 0)
-}
+})
 
 // eslint-disable-next-line init-declarations
 let config
@@ -106,4 +106,4 @@ try {
   // eslint-disable-next-line global-require
   config = require("../src/servers")
 }
-global.window.APP_CONFIG = config
+;/** @type {any} */(global.window).APP_CONFIG = config

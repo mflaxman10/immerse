@@ -10,6 +10,7 @@ CustomCheckbox.propTypes = {
   onChange: PropTypes.func.isRequired
 }
 
+/** @param {any} props */
 export default function CustomCheckbox(props) {
   return (
     <button className="button custom-checkbox" onClick={props.onChange}>

@@ -18,7 +18,7 @@ describe("BarLineToggle", () => {
 
   it("should have the class name bar-line-toggle", () => {
     const { container } = render(<BarLineToggle {...props} />)
-    expect(container.firstChild.classList.contains("bar-line-toggle")).toBe(
+    expect(/** @type {any} */(container.firstChild).classList.contains("bar-line-toggle")).toBe(
       true
     )
   })

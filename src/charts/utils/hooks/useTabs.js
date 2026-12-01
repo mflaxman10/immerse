@@ -4,5 +4,5 @@
 import { useSelector } from "react-redux"
 
 export const useTabs = () => {
-  return useSelector((state) => state.dashboard?.tabs)
+  return useSelector((state) => /** @type {any} */(state).dashboard?.tabs)
 }

@@ -26,6 +26,7 @@ CountWidget.propTypes = {
   tabId: PropTypes.string.isRequired
 }
 
+/** @param {any} props */
 export default function CountWidget(props) {
   return (
     <div className="count-widget-wrapper">

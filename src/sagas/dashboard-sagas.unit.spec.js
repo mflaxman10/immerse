@@ -42,16 +42,20 @@ const DASHBOARD_STATE = {
 }
 
 const mockConnector = {
-  getFields(name, callback) {
+  /** @param {any} name @param {any} callback */
+getFields(name, callback) {
     setTimeout(() => callback(null, []), 0)
   },
-  query(stmt, opt, callback) {
+  /** @param {any} stmt @param {any} opt @param {any} callback */
+query(stmt, opt, callback) {
     callback(null, [{}])
   },
-  getDbObjectPrivsAsync(table, type) {
+  /** @param {any} table @param {any} type */
+getDbObjectPrivsAsync(table, type) {
     return Promise.resolve([{ privs: [false, false, true] }])
   },
-  getDashboardAsync(id) {
+  /** @param {any} id */
+getDashboardAsync(id) {
     return Promise.resolve({
       dashboard_state: DASHBOARD_STATE,
       dashboard_id: id,

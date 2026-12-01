@@ -14,7 +14,7 @@ import {
 } from "./constants"
 import ContourDisplaySettings from "./contour-display-settings"
 
-const ContourChartSettings = ({ chart, updateChart, id }) => {
+const ContourChartSettings = (/** @param {any} param0 */ ({ chart, updateChart, id }) => {
   const dispatch = useDispatch()
   const { majorContourSettings, minorContourSettings } = chart
   const {
@@ -59,6 +59,6 @@ const ContourChartSettings = ({ chart, updateChart, id }) => {
   }
 
   return <ContourDisplaySettings chartId={id} />
-}
+})
 
 export default ContourChartSettings

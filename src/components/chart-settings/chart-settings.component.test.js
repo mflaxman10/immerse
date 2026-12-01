@@ -30,7 +30,7 @@ describe("<ChartSettings />", () => {
     onUnlockTopN: jest.fn(),
     updateChart: jest.fn()
   }
-  const renderWithStore = (props) => {
+  const renderWithStore = (/** @param {any} props */ (props) => {
     const mockStore = configureStore(middlewares)({
       ...mockAppState
     })
@@ -38,7 +38,7 @@ describe("<ChartSettings />", () => {
       <ChartSettings {...defaultProps} {...props} />,
       mockStore
     )
-  }
+  })
 
   it("should hide opacity slider if not supported by layer", () => {
     renderWithStore()

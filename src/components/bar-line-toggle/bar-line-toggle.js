@@ -5,7 +5,7 @@ import React from "react"
 import PropTypes from "prop-types"
 import cx from "classnames"
 
-const BarLineToggle = ({ setMarkType, markType }) => {
+const BarLineToggle = (/** @param {any} param0 */ ({ setMarkType, markType }) => {
   const handleLeftClick = () => setMarkType("line")
   const handleRightClick = () => setMarkType("bar")
   return (
@@ -33,9 +33,9 @@ const BarLineToggle = ({ setMarkType, markType }) => {
       </span>
     </div>
   )
-}
+})
 
-BarLineToggle.propTypes = {
+;/** @type {any} */(BarLineToggle).propTypes = {
   markType: PropTypes.string,
   setMarkType: PropTypes.func.isRequired
 }

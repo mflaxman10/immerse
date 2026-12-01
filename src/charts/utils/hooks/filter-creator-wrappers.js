@@ -45,90 +45,90 @@ import {
 // the code is frustratingly recursive, and there are cases where you may end up with
 // a value in an object with a given key. In that case, try to unwrap and pull that value out.
 // if it's ~not~ an object or that key doesn't exist, assume the arg is the value we originally wanted.
-export const unwrap = (arg, ...keys) => {
+export const unwrap = (/** @param {any} arg */ (arg, ...keys) => {
   for (const key of keys) {
     if (typeof arg === "object" && key in arg) {
       return arg[key]
     }
   }
   return arg
-}
+})
 
 // object containing all of the object wrappers that feed into the various vega filter builders
 export const filterDispatch = {
   [FILTER_TYPE_ISNULL]: (args = {}) =>
     nullFilter(
-      args.table,
-      args.dataSource,
-      args.dataExpression,
-      args.dataType,
-      args.options
+      /** @type {any} */(args).table,
+      /** @type {any} */(args).dataSource,
+      /** @type {any} */(args).dataExpression,
+      /** @type {any} */(args).dataType,
+      /** @type {any} */(args).options
     ),
   [FILTER_TYPE_ISNOTNULL]: (args = {}) =>
     notNullFilter(
-      args.table,
-      args.dataSource,
-      args.dataExpression,
-      args.dataType,
-      args.options
+      /** @type {any} */(args).table,
+      /** @type {any} */(args).dataSource,
+      /** @type {any} */(args).dataExpression,
+      /** @type {any} */(args).dataType,
+      /** @type {any} */(args).options
     ),
   [FILTER_TYPE_SIMPLE]: (args = {}) => {
     let value = unwrap(args, "value", FILTER_TYPE_SIMPLE)
     if (typeof value === "object" && !Array.isArray(value)) {
       args = { ...args, ...value }
-      value = args.value
+      value = /** @type {any} */(args).value
     }
 
     return simpleFilter(
-      args.table,
-      args.dataSource,
-      args.dataExpression,
-      args.dataType,
-      args.operator || "=",
+      /** @type {any} */(args).table,
+      /** @type {any} */(args).dataSource,
+      /** @type {any} */(args).dataExpression,
+      /** @type {any} */(args).dataType,
+      /** @type {any} */(args).operator || "=",
       value,
-      args.options
+      /** @type {any} */(args).options
     )
   },
   [FILTER_TYPE_BETWEEN]: (args = {}) => {
-    const [start, end] = args[FILTER_TYPE_BETWEEN] || [args.start, args.end]
+    const [start, end] = /** @type {any} */(args)[FILTER_TYPE_BETWEEN] || [/** @type {any} */(args).start, /** @type {any} */(args).end]
     return betweenFilter(
-      args.table,
-      args.dataSource,
-      args.dataExpression,
-      args.dataType,
+      /** @type {any} */(args).table,
+      /** @type {any} */(args).dataSource,
+      /** @type {any} */(args).dataExpression,
+      /** @type {any} */(args).dataType,
       start,
       end,
-      args.options
+      /** @type {any} */(args).options
     )
   },
   [FILTER_TYPE_IN]: (args = {}) => {
     const values = unwrap(args, FILTER_TYPE_IN, "values")
 
     return inFilter(
-      args.table,
-      args.dataSource,
-      args.dataExpression,
-      args.dataType,
+      /** @type {any} */(args).table,
+      /** @type {any} */(args).dataSource,
+      /** @type {any} */(args).dataExpression,
+      /** @type {any} */(args).dataType,
       values,
-      args.options
+      /** @type {any} */(args).options
     )
   },
   [FILTER_TYPE_NOT_IN]: (args = {}) => {
     const values = unwrap(args, FILTER_TYPE_NOT_IN, "values")
     return notInFilter(
-      args.table,
-      args.dataSource,
-      args.dataExpression,
-      args.dataType,
+      /** @type {any} */(args).table,
+      /** @type {any} */(args).dataSource,
+      /** @type {any} */(args).dataExpression,
+      /** @type {any} */(args).dataType,
       values,
-      args.options
+      /** @type {any} */(args).options
     )
   },
   [FILTER_TYPE_POLYGON]: (args = {}) => {
     const poly = unwrap(args, FILTER_TYPE_POLYGON)
     return polygonFilter(
-      args.table,
-      args.dataSource,
+      /** @type {any} */(args).table,
+      /** @type {any} */(args).dataSource,
       poly.latExpression,
       poly.lonExpression,
       poly.latDataType,
@@ -140,10 +140,10 @@ export const filterDispatch = {
   [FILTER_TYPE_ST_CONTAINS]: (args = {}) => {
     const polygon = unwrap(args, FILTER_TYPE_ST_CONTAINS, "polygon")
     return stPolygonFilter(
-      args.table,
-      args.dataSource,
-      args.dataExpression,
-      args.dataType,
+      /** @type {any} */(args).table,
+      /** @type {any} */(args).dataSource,
+      /** @type {any} */(args).dataExpression,
+      /** @type {any} */(args).dataType,
       FILTER_TYPE_ST_CONTAINS,
       polygon
     )
@@ -151,10 +151,10 @@ export const filterDispatch = {
   [FILTER_TYPE_ST_INTERSECTS]: (args = {}) => {
     const polygon = unwrap(args, FILTER_TYPE_ST_INTERSECTS, "polygon")
     return stPolygonFilter(
-      args.table,
-      args.dataSource,
-      args.dataExpression,
-      args.dataType,
+      /** @type {any} */(args).table,
+      /** @type {any} */(args).dataSource,
+      /** @type {any} */(args).dataExpression,
+      /** @type {any} */(args).dataType,
       FILTER_TYPE_ST_INTERSECTS,
       polygon
     )
@@ -162,8 +162,8 @@ export const filterDispatch = {
   [FILTER_TYPE_DISTANCE]: (args = {}) => {
     const distance = unwrap(args, FILTER_TYPE_DISTANCE)
     return distanceFilter(
-      args.table,
-      args.dataSource,
+      /** @type {any} */(args).table,
+      /** @type {any} */(args).dataSource,
       distance.latExpression,
       distance.lonExpression,
       distance.latDataType,
@@ -175,20 +175,20 @@ export const filterDispatch = {
   [FILTER_TYPE_ST_DISTANCE]: (args = {}) => {
     const distance = unwrap(args, FILTER_TYPE_ST_DISTANCE)
     return stDistanceFilter(
-      args.table,
-      args.dataSource,
-      args.dataExpression,
-      args.dataType,
+      /** @type {any} */(args).table,
+      /** @type {any} */(args).dataSource,
+      /** @type {any} */(args).dataExpression,
+      /** @type {any} */(args).dataType,
       distance.point,
       distance.distanceInKM,
-      args.options
+      /** @type {any} */(args).options
     )
   },
   [FILTER_TYPE_BOUNDING_BOX]: (args = {}) => {
     const bbox = unwrap(args, FILTER_TYPE_BOUNDING_BOX)
     return boundingBoxFilter(
-      args.table,
-      args.dataSource,
+      /** @type {any} */(args).table,
+      /** @type {any} */(args).dataSource,
       bbox.latExpression,
       bbox.lonExpression,
       bbox.latDataType,
@@ -202,19 +202,24 @@ export const filterDispatch = {
   },
   [FILTER_TYPE_SQL]: (args = {}) => {
     const sql = unwrap(args, FILTER_TYPE_SQL, "sql")
-    return sqlFilter(args.table, args.dataSource, sql, args.dataExpression)
+    return sqlFilter(/** @type {any} */(args).table, /** @type {any} */(args).dataSource, sql, /** @type {any} */(args).dataExpression)
   },
 
-  [FILTER_TYPE_NOT]: (args, builder) =>
+  [FILTER_TYPE_NOT]: /** @param {any} args @param {any} builder */
+(args, builder) =>
     notFilter(builder(unwrap(args, FILTER_TYPE_NOT))),
-  [FILTER_TYPE_UNLIKELY]: (args, builder) =>
+  [FILTER_TYPE_UNLIKELY]: /** @param {any} args @param {any} builder */
+(args, builder) =>
     unlikelyFilter(builder(unwrap(args, FILTER_TYPE_UNLIKELY))),
-  [FILTER_TYPE_AND]: (args, builder) =>
-    andFilter(unwrap(args, FILTER_TYPE_AND).map((f) => builder(f))),
-  [FILTER_TYPE_OR]: (args, builder) =>
-    orFilter(unwrap(args, FILTER_TYPE_OR).map((f) => builder(f))),
+  [FILTER_TYPE_AND]: /** @param {any} args @param {any} builder */
+(args, builder) =>
+    andFilter(unwrap(args, FILTER_TYPE_AND).map((/** @param {any} f */ (f) => builder(f)))),
+  [FILTER_TYPE_OR]: /** @param {any} args @param {any} builder */
+(args, builder) =>
+    orFilter(unwrap(args, FILTER_TYPE_OR).map((/** @param {any} f */ (f) => builder(f)))),
 
-  [FILTER_TYPE_MULTISOURCE]: (args, builder) => {
+  [FILTER_TYPE_MULTISOURCE]: /** @param {any} args @param {any} builder */
+(args, builder) => {
     return multiSourceFilter({
       [args.dataSource]: builder(args[FILTER_TYPE_MULTISOURCE])
     })
@@ -224,7 +229,7 @@ export const filterDispatch = {
 // given a dataSource, expression, and type. Wrap up the given filterFunc to
 // always get those args handed into them. Also hands along the filterType
 // that this was called with, in case you need to unwrap wrapped args.
-export const wrapFilterCreator = ({
+export const wrapFilterCreator = (/** @param {any} param0 */ ({
   table,
   dataSource,
   dataExpression,
@@ -232,7 +237,7 @@ export const wrapFilterCreator = ({
   filterType,
   filterFunc
 }) => {
-  return (args = {}, builder) => {
+  return (/** @param {any} builder */ (args = {}, builder) => {
     const wrappedArgs =
       typeof args !== "object" || Array.isArray(args)
         ? { [filterType]: args }
@@ -248,13 +253,13 @@ export const wrapFilterCreator = ({
       },
       builder
     )
-  }
-}
+  })
+})
 
 // given a dataSource/dataExpression/dataType, wrap all of the filter dispatch to automatically
 // provide those values through to the vega builders. This way we don't need to keep handing those
 // args along.
-export const wrapAllFilterCreators = ({
+export const wrapAllFilterCreators = (/** @param {any} param0 */ ({
   table,
   dataSource,
   dataExpression,
@@ -269,12 +274,13 @@ export const wrapAllFilterCreators = ({
         dataExpression,
         dataType,
         filterType,
-        filterFunc: filterDispatch[filterType]
+        filterFunc: /** @type {any} */(filterDispatch)[filterType]
       })
     }),
     {}
-  )
+  ))
 
+/** @param {any} column @param {any} fv @param {any} dataSource */
 export function buildFiltersForColumn(column, fv, dataSource) {
   const {
     table,
@@ -290,18 +296,18 @@ export function buildFiltersForColumn(column, fv, dataSource) {
     dataExpression
   })
 
-  const builderFunc = (filterValue, builder = builderFunc) => {
+  const builderFunc = (/** @param {any} filterValue */ (filterValue, builder = builderFunc) => {
     // if there's no value, we can create no filter
     if (filterValue === undefined) {
       return undefined
     } else if (filterValue === null) {
-      return wrappedDispatch[FILTER_TYPE_ISNULL]({
+      return /** @type {any} */(wrappedDispatch)[FILTER_TYPE_ISNULL]({
         options: { dataTypeIsArray }
       })
     }
     // if we're called with an array, assume we actually wanted an "OR" filter and re-tool it to that.
     else if (Array.isArray(filterValue)) {
-      return wrappedDispatch[FILTER_TYPE_OR](
+      return /** @type {any} */(wrappedDispatch)[FILTER_TYPE_OR](
         { [FILTER_TYPE_OR]: filterValue },
         builder
       )
@@ -317,14 +323,14 @@ export function buildFiltersForColumn(column, fv, dataSource) {
       }
       const key = Object.keys(filterValue)[0]
 
-      return wrappedDispatch[key](
+      return /** @type {any} */(wrappedDispatch)[key](
         { ...filterValue, options: { dataTypeIsArray } },
         builder
       )
     }
     // and if we're given any other values, assume we want to build a simple filter w/them.
     else {
-      return wrappedDispatch[FILTER_TYPE_SIMPLE](
+      return /** @type {any} */(wrappedDispatch)[FILTER_TYPE_SIMPLE](
         {
           value: filterValue,
           options: { dataTypeIsArray }
@@ -332,7 +338,7 @@ export function buildFiltersForColumn(column, fv, dataSource) {
         builder
       )
     }
-  }
+  })
 
   return builderFunc(fv)
 }

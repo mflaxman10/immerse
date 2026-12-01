@@ -5,6 +5,7 @@ import d3 from "services/d3"
 import dc from "services/dc"
 import { TIME_UNITS } from "constants/data-types"
 
+/** @param {any} field */
 export function xDomain(field) {
   if (field.extract) {
     switch (field.timeBin) {
@@ -33,13 +34,14 @@ export function xDomain(field) {
   }
 }
 
-export const getD3Scale = (field) =>
+export const getD3Scale = (/** @param {any} field */ (field) =>
   field.extract || !(field.type in TIME_UNITS)
     ? d3.scale.linear()
-    : d3.time.scale.utc()
+    : d3.time.scale.utc())
 
-export const xScale = (field) => getD3Scale(field)
+export const xScale = (/** @param {any} field */ (field) => getD3Scale(field))
 
+/** @param {any} field */
 export function xAxisTickFormat(field) {
   if (field.extract) {
     return dc.utils.extractTickFormat(field.timeBin)
@@ -53,6 +55,7 @@ export function xAxisTickFormat(field) {
 const formatSi = d3.format(".2s")
 
 // https://github.com/d3/d3-format#locale_formatPrefix
+/** @param {any} value */
 export function formatNumber(value) {
   const abbrValue =
     Math.abs(value) > 100 && Math.abs(value) < 1000
@@ -72,7 +75,8 @@ export function formatNumber(value) {
   }
 }
 
-export const calculateLogScaleMin = (dataMin, dataMax, k = 1) => {
+export const calculateLogScaleMin = /** @param {any} dataMin @param {any} dataMax */
+(dataMin, dataMax, k = 1) => {
   const scaledMin = dataMax / Math.pow(10, k)
   return dataMin <= 0 ? scaledMin : Math.max(dataMin, scaledMin)
 }

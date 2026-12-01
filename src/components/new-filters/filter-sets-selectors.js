@@ -3,7 +3,7 @@
 
 import { createSelector } from "reselect"
 
-export const getFilterSets = (state) => state.filterZones
+export const getFilterSets = (/** @param {any} state */ (state) => state.filterZones)
 
 export const getSelectedFilterSet = createSelector(
   getFilterSets,

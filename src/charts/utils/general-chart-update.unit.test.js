@@ -4,7 +4,8 @@
 import generalChartUpdate from "./general-chart-update"
 
 describe("generalChartUpdate", () => {
-  let chart = null
+  /** @type {any} */
+let chart = null
   beforeEach(() => {
     chart = {
       a: jest.fn(),

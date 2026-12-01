@@ -10,22 +10,25 @@ import {
 import buildFilterString from "./build-filter-string.ts"
 import { process } from "utils/ImmerseSQLPlusPlus/parser"
 
+/** @param {any} param0 */
 export default function getGroupAll({ newCrossFilter }) {
   let reduceExpression = "COUNT(*) AS val"
 
   const newGroupAll = {
     crossfilter: newCrossFilter,
-    reduce: (expressions) => {
+    reduce: (/** @param {any} expressions */ (expressions) => {
       reduceExpression = groupAllReduce(expressions)
       // artifact to actually set the old group order
       return newGroupAll
-    },
-    value: (
+    }),
+    value: /** @param {any} ignoreFilters @param {any} ignoreChartFilters @param {any} ignoreFilterIndex @param {any} layerName */
+(
       ignoreFilters,
       ignoreChartFilters,
       ignoreFilterIndex,
-      callback = (_, res) => res,
-      postProcessors = [(d) => d[0].val],
+      callback = /** @param {any} _ @param {any} res */
+(_, res) => res,
+      postProcessors = [(/** @param {any} d */ (d) => d[0].val)],
       layerName,
       token = "groupAll/value"
     ) => {
@@ -60,21 +63,21 @@ export default function getGroupAll({ newCrossFilter }) {
         queryId: -1,
         layerId: getLayerIdFromName(
           layerName,
-          getStore().getState().charts[newCrossFilter.chartId]
+          /** @type {any} */(getStore()).getState().charts[newCrossFilter.chartId]
         )
       }
 
       return newCrossFilter
         .queryAsync(query, options, `${token}:${layerName}`)
-        .then((res) =>
+        .then((/** @param {any} res */ (res) =>
           newCrossFilter.sharedCrossFilter.applyPostProcessors(
             res,
             postProcessors
-          )
+          ))
         )
-        .then((res) => callback(null, res))
+        .then((/** @param {any} res */ (res) => callback(null, res)))
     },
-    valueAsync: (
+    valueAsync: (/** @param {any} layerName */ (
       ignoreFilters = false,
       ignoreChartFilters = false,
       ignoreFilterIndex = false,
@@ -88,8 +91,9 @@ export default function getGroupAll({ newCrossFilter }) {
         undefined,
         layerName
       )
-    },
-    values: (ignoreFilters, ignoreChartFilters, callback) => {
+    }),
+    values: /** @param {any} ignoreFilters @param {any} ignoreChartFilters @param {any} callback */
+(ignoreFilters, ignoreChartFilters, callback) => {
       return newGroupAll.value(
         ignoreFilters,
         ignoreChartFilters,
@@ -120,7 +124,7 @@ export default function getGroupAll({ newCrossFilter }) {
         ignoreChartFilters,
         ignoreFilterIndex: false,
         callback,
-        postProcessors: [(d) => d[0]],
+        postProcessors: [(/** @param {any} d */ (d) => d[0])],
         token
       })
     },
@@ -145,11 +149,12 @@ export default function getGroupAll({ newCrossFilter }) {
     }
   }
 
-  newGroupAll.reduceMulti = newGroupAll.reduce
+  ;/** @type {any} */(newGroupAll).reduceMulti = newGroupAll.reduce
 
   return newGroupAll
 }
 
+/** @param {any} expressions */
 function groupAllReduce(expressions) {
   // expressions should be an array of {expression, agg_mode (sql_aggregate), name}
   let reduceExpression = ""

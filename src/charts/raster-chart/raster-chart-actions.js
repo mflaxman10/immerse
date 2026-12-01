@@ -139,14 +139,16 @@ export function setDggsResolution(chartId, resolution, layerIndex = null) {
   }
 }
 
-export const setLayerLabel = (chartId, currentLayerIndex, labelText) => ({
+export const setLayerLabel = /** @param {any} chartId @param {any} currentLayerIndex @param {any} labelText */
+(chartId, currentLayerIndex, labelText) => ({
   type: SET_LAYER_LABEL,
   chartId,
   currentLayerIndex,
   labelText
 })
 
-export const setContourIntervals = (
+export const setContourIntervals = /** @param {any} chartId @param {any} intervalSize @param {any} intervalSubdivisions */
+(
   chartId,
   intervalSize,
   intervalSubdivisions
@@ -157,29 +159,34 @@ export const setContourIntervals = (
   intervalSubdivisions
 })
 
-export const setContourMajorIntervalSettings = (chartId, updates) => ({
+export const setContourMajorIntervalSettings = /** @param {any} chartId @param {any} updates */
+(chartId, updates) => ({
   type: CONTOUR_MAJOR_INTERVAL_SETTINGS_CHANGED,
   chartId,
   updates
 })
-export const setContourMinorIntervalSettings = (chartId, updates) => ({
+export const setContourMinorIntervalSettings = /** @param {any} chartId @param {any} updates */
+(chartId, updates) => ({
   type: CONTOUR_MINOR_INTERVAL_SETTINGS_CHANGED,
   chartId,
   updates
 })
-export const setContourGriddingCellSettings = (chartId, field, value) => ({
+export const setContourGriddingCellSettings = /** @param {any} chartId @param {any} field @param {any} value */
+(chartId, field, value) => ({
   type: CONTOUR_GRID_CELL_SETTINGS_CHANGED,
   chartId,
   field,
   value
 })
-export const setRasterLayerId = (chartId, layerIndex, rasterLayerId) => ({
+export const setRasterLayerId = /** @param {any} chartId @param {any} layerIndex @param {any} rasterLayerId */
+(chartId, layerIndex, rasterLayerId) => ({
   type: SET_RASTER_LAYER_ID,
   chartId,
   layerIndex,
   rasterLayerId
 })
 
+/** @param {any} chartId @param {any} layerId */
 export function saveCurrentRasterLayer(chartId, layerId) {
   return {
     type: SAVE_CURRENT_RASTER_LAYER,
@@ -188,6 +195,7 @@ export function saveCurrentRasterLayer(chartId, layerId) {
   }
 }
 
+/** @param {any} chartId @param {any} layerId */
 export function setRasterLayer(chartId, layerId) {
   return {
     type: SET_RASTER_LAYER,
@@ -196,6 +204,7 @@ export function setRasterLayer(chartId, layerId) {
   }
 }
 
+/** @param {any} chartId */
 export function combineRasterLayers(chartId) {
   return {
     type: COMBINE_RASTER_LAYERS,
@@ -203,6 +212,7 @@ export function combineRasterLayers(chartId) {
   }
 }
 
+/** @param {any} chartId */
 export function destroyRasterChart(chartId) {
   return {
     type: DESTROY_RASTER_CHART,
@@ -210,6 +220,7 @@ export function destroyRasterChart(chartId) {
   }
 }
 
+/** @param {any} chartId @param {any} layerId */
 export function toggleRasterLayer(chartId, layerId) {
   return {
     type: TOGGLE_RASTER_LAYER,
@@ -218,6 +229,7 @@ export function toggleRasterLayer(chartId, layerId) {
   }
 }
 
+/** @param {any} chartId @param {any} chartType */
 export function addNewRasterLayer(chartId, chartType) {
   return {
     type: ADD_NEW_RASTER_LAYER,
@@ -226,6 +238,7 @@ export function addNewRasterLayer(chartId, chartType) {
   }
 }
 
+/** @param {any} chartId @param {any} deleteLayerId */
 export function destroyRasterChartLegend(chartId, deleteLayerId) {
   return {
     type: DELETE_RASTER_CHART_LEGEND,
@@ -234,8 +247,9 @@ export function destroyRasterChartLegend(chartId, deleteLayerId) {
   }
 }
 
+/** @param {any} chartId @param {any} deleteLayerId @param {any} prevLayerId */
 export function deleteRasterLayer(chartId, deleteLayerId, prevLayerId) {
-  return (dispatch) => {
+  return (/** @param {any} dispatch */ (dispatch) => {
     dispatch({
       type: DELETE_RASTER_LAYER,
       chartId,
@@ -243,9 +257,10 @@ export function deleteRasterLayer(chartId, deleteLayerId, prevLayerId) {
       prevLayerId
     })
     dispatch(removeChartFromParameterUsage(chartId))
-  }
+  })
 }
 
+/** @param {any} chartId @param {any} index */
 export function removeRasterChartMeasure(chartId, index) {
   return {
     type: REMOVE_RASTER_CHART_MEASURE,
@@ -254,6 +269,7 @@ export function removeRasterChartMeasure(chartId, index) {
   }
 }
 
+/** @param {any} chartId */
 export function setRasterChartDimension(chartId) {
   return {
     type: SET_RASTER_CHART_DIMENSION,
@@ -261,6 +277,7 @@ export function setRasterChartDimension(chartId) {
   }
 }
 
+/** @param {any} chartId @param {any} index */
 export function removeRasterChartDimension(chartId, index) {
   return {
     type: REMOVE_RASTER_CHART_DIMENSION,
@@ -268,6 +285,7 @@ export function removeRasterChartDimension(chartId, index) {
     index
   }
 }
+/** @param {any} chartId @param {any} index */
 export function removeRasterChartPostFilter(chartId, index) {
   return {
     type: REMOVE_RASTER_CHART_POST_FILTER,
@@ -276,6 +294,7 @@ export function removeRasterChartPostFilter(chartId, index) {
   }
 }
 
+/** @param {any} chartId @param {any} chartSpec */
 export function createRasterChart(chartId, chartSpec) {
   return {
     type: CREATE_RASTER_CHART,
@@ -284,6 +303,7 @@ export function createRasterChart(chartId, chartSpec) {
   }
 }
 
+/** @param {any} chartId @param {any} updates */
 export function updateRasterChart(chartId, updates) {
   return {
     type: UPDATE_RASTER_CHART,
@@ -292,6 +312,7 @@ export function updateRasterChart(chartId, updates) {
   }
 }
 
+/** @param {any} chartId @param {any} updates */
 export function updateDensityAccumulator(chartId, updates) {
   return {
     type: UPDATE_DENSITY_ACCUMULATOR,
@@ -300,6 +321,7 @@ export function updateDensityAccumulator(chartId, updates) {
   }
 }
 
+/** @param {any} chartId @param {any} updates @param {any} legendIndex */
 export function updateColorLegend(chartId, updates, legendIndex) {
   return {
     type: UPDATE_COLOR_LEGEND,
@@ -309,6 +331,7 @@ export function updateColorLegend(chartId, updates, legendIndex) {
   }
 }
 
+/** @param {any} chartId @param {any} updates @param {any} layerIndex */
 export function updateChartLayer(chartId, updates, layerIndex) {
   return {
     type: UPDATE_CHART_LAYER,
@@ -318,6 +341,7 @@ export function updateChartLayer(chartId, updates, layerIndex) {
   }
 }
 
+/** @param {any} chartId @param {any} selector @param {any} index */
 export function setRasterChartMeasure(chartId, selector, index) {
   return {
     type: SET_RASTER_CHART_MEASURE,
@@ -327,6 +351,7 @@ export function setRasterChartMeasure(chartId, selector, index) {
   }
 }
 
+/** @param {any} chartId @param {any} layerIndex @param {any} measure @param {any} measureIndex */
 export function setTerrainLinespecMeasure(
   chartId,
   layerIndex,
@@ -342,6 +367,7 @@ export function setTerrainLinespecMeasure(
   }
 }
 
+/** @param {any} chartId @param {any} selector @param {any} index */
 export function setRasterChartPostFilter(chartId, selector, index) {
   return {
     type: SET_RASTER_CHART_POST_FILTER,
@@ -351,6 +377,7 @@ export function setRasterChartPostFilter(chartId, selector, index) {
   }
 }
 
+/** @param {any} param0 */
 export function addMeasure({ index, chartId, selector }) {
   return {
     type: ADD_RASTER_CHART_MEASURE,
@@ -362,6 +389,7 @@ export function addMeasure({ index, chartId, selector }) {
   }
 }
 
+/** @param {any} param0 */
 export function addPostFilter({ index, chartId, selector }) {
   return {
     type: ADD_RASTER_CHART_POST_FILTER,
@@ -371,6 +399,7 @@ export function addPostFilter({ index, chartId, selector }) {
   }
 }
 
+/** @param {any} param0 */
 export function updateGeoHeatDimension({
   chartId,
   dimension,
@@ -391,6 +420,7 @@ export function updateGeoHeatDimension({
   }
 }
 
+/** @param {any} param0 */
 export function updateMeasure({
   chartId,
   selector,
@@ -419,6 +449,7 @@ export function updateMeasure({
   }
 }
 
+/** @param {any} param0 */
 export function updatePostFilter({ chartId, index, setter }) {
   return {
     type: UPDATE_RASTER_CHART_POST_FILTER,
@@ -428,6 +459,7 @@ export function updatePostFilter({ chartId, index, setter }) {
   }
 }
 
+/** @param {any} chartId @param {any} domains */
 export function updateMeasuresDomains(chartId, domains) {
   return {
     type: UPDATE_MEASURES_DOMAINS,
@@ -436,6 +468,7 @@ export function updateMeasuresDomains(chartId, domains) {
   }
 }
 
+/** @param {any} chartId @param {any} redrawChart */
 export function clearRasterChartFilters(chartId, redrawChart) {
   return {
     type: CLEAR_RASTER_CHART_FILTERS,
@@ -444,6 +477,7 @@ export function clearRasterChartFilters(chartId, redrawChart) {
   }
 }
 
+/** @param {any} chartId */
 export function clearRasterMapZoomCenter(chartId) {
   return {
     type: CLEAR_RASTER_MAP_ZOOM_CENTER,
@@ -451,6 +485,7 @@ export function clearRasterMapZoomCenter(chartId) {
   }
 }
 
+/** @param {any} chartId @param {any} column */
 export function updateGeoJoinColumn(chartId, column) {
   return {
     type: UPDATE_GEO_JOIN_COLUMN,
@@ -459,6 +494,7 @@ export function updateGeoJoinColumn(chartId, column) {
   }
 }
 
+/** @param {any} chartId */
 export function removeJoinDataSource(chartId) {
   return {
     type: REMOVE_GEO_JOIN_DATA_SOURCE,
@@ -467,6 +503,7 @@ export function removeJoinDataSource(chartId) {
 }
 
 // getting called from Master Layer view which calls update for all layers in the chart in raster-chart-sagas
+/** @param {any} chartId @param {any} layerId @param {any} opacity */
 export function setLayerOpacity(chartId, layerId, opacity) {
   return {
     type: SET_LAYER_OPACITY,
@@ -477,6 +514,7 @@ export function setLayerOpacity(chartId, layerId, opacity) {
 }
 
 // Updates single layer map chart layer opacity which updates the layer update in raster-chart-sagas
+/** @param {any} chartId @param {any} layerId @param {any} opacity */
 export function setSingleLayerOpacity(chartId, layerId, opacity) {
   return {
     type: SET_SINGLE_LAYER_OPACITY,
@@ -486,6 +524,7 @@ export function setSingleLayerOpacity(chartId, layerId, opacity) {
   }
 }
 
+/** @param {any} chartId @param {any} layerId @param {any} zoomMinThreshold @param {any} zoomMaxThreshold */
 export function setLayerZoomThreshold(
   chartId,
   layerId,
@@ -501,6 +540,7 @@ export function setLayerZoomThreshold(
   }
 }
 
+/** @param {any} chartId @param {any} param */
 export function setLayersVisibility(chartId, param) {
   return {
     type: SET_LAYERS_VISIBILITY,
@@ -511,19 +551,21 @@ export function setLayersVisibility(chartId, param) {
 
 // a thunk method to decide whether or not to update the layer visibility based on the comparison of
 // the current map zoom vs the layer zoom range threshold values
+/** @param {any} chartId @param {any} layerId */
 export function checkLayerVisibility(chartId, layerId) {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const chart = getState().charts[chartId]
     // range slider in Master layer tab calls the method with layerId
     if (layerId) {
-      const layer = chart.layers?.find((l, id) => id === layerId)
+      const layer = chart.layers?.find(/** @param {any} l @param {any} id */
+(l, id) => id === layerId)
       if (layer) {
         const currentActive =
           layer.zoomMinThreshold < chart.mapZoomCenter.zoom &&
           layer.zoomMaxThreshold > chart.mapZoomCenter.zoom
         if (layer.active && layer.activeZoomLevel !== currentActive) {
           const param = {}
-          param[layerId] = currentActive
+          ;/** @type {any} */(param)[layerId] = currentActive
           await dispatch(setLayersVisibility(chartId, param))
         }
       }
@@ -556,7 +598,7 @@ export function checkLayerVisibility(chartId, layerId) {
           chart.layers[id].active &&
           chart.layers[id].activeZoomLevel !== currentActive
         ) {
-          param[id] = currentActive
+          ;/** @type {any} */(param)[id] = currentActive
         }
       }
 
@@ -567,6 +609,7 @@ export function checkLayerVisibility(chartId, layerId) {
   }
 }
 
+/** @param {any} chartId @param {any} source @param {any} target */
 export function swapLayers(chartId, source, target) {
   return {
     type: SWAP_RASTER_LAYER,
@@ -576,17 +619,19 @@ export function swapLayers(chartId, source, target) {
   }
 }
 
+/** @param {any} chartId @param {any} layerId @param {any} filters */
 export function updateLayerFilters(chartId, layerId, filters) {
-  return (dispatch) => {
+  return (/** @param {any} dispatch */ (dispatch) => {
     dispatch({
       type: UPDATE_RASTER_LAYER_FILTERS,
       chartId,
       layerId,
       filters
     })
-  }
+  })
 }
 
+/** @param {any} chartId @param {any} columnMetaData */
 export function maybeAutoPopulateRasterMeasure(chartId, columnMetaData) {
   return {
     type: AUTO_SET_RASTER_GEO_MEASURE,
@@ -595,8 +640,9 @@ export function maybeAutoPopulateRasterMeasure(chartId, columnMetaData) {
   }
 }
 
+/** @param {any} chartId @param {any} index @param {any} label */
 export function createLabelUpdate(chartId, index, label) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const selector = getState().charts[chartId].measures[index]
     const setter = mergeR({ axisLabel: label || selector.label })
     dispatch(updateMeasure({ chartId, selector, index, setter }))
@@ -612,6 +658,7 @@ export function createLabelUpdate(chartId, index, label) {
   }
 }
 
+/** @param {any} chartId @param {any} linkedZoom */
 export function toggleLinkedZoom(chartId, linkedZoom) {
   return {
     type: TOGGLE_LINKED_ZOOM,
@@ -627,11 +674,11 @@ export function toggleLinkedZoom(chartId, linkedZoom) {
  * @returns {Function}
  */
 export function updateChartsBound(chartId, params) {
-  return async (dispatch) => {
+  return (/** @param {any} dispatch */ async (dispatch) => {
     if (params && params.mapZoomCenter) {
       await dispatch(updateChart(chartId, params))
     }
-  }
+  })
 }
 
 /**
@@ -639,21 +686,22 @@ export function updateChartsBound(chartId, params) {
  * @param chartId
  * @returns {Function}
  */
-export const cacheChartsPreviousBound = (chartId) => async (
+export const cacheChartsPreviousBound = (/** @param {any} chartId */ (chartId) => /** @param {any} dispatch @param {any} getState */
+async (
   dispatch,
   getState
 ) => {
   const mapZoomCenter = getState().charts[chartId].mapZoomCenter
   await dispatch(updateChart(chartId, { previousMapZoomCenter: mapZoomCenter }))
-}
-
-export const deleteChartsPreviousBound = (chartId) => ({
-  type: DELETE_CHARTS_PREVIOUS_BOUND,
-  chartId
 })
 
+export const deleteChartsPreviousBound = (/** @param {any} chartId */ (chartId) => ({
+  type: DELETE_CHARTS_PREVIOUS_BOUND,
+  chartId
+}))
+
 // ensure coords coming back from query don't exceed mapbox lat/lon min/max
-const applyMapboxLatLonConstraints = (bounds) => {
+const applyMapboxLatLonConstraints = (/** @param {any} bounds */ (bounds) => {
   for (const b in bounds) {
     if (b === "x_min") {
       bounds[b] = Math.max(MAPBOX_LON_MIN, bounds[b])
@@ -665,9 +713,10 @@ const applyMapboxLatLonConstraints = (bounds) => {
       bounds[b] = Math.min(MAPBOX_LAT_MAX, bounds[b])
     }
   }
-}
+})
 
-export const restoreChartsPreviousBound = (chartId) => async (
+export const restoreChartsPreviousBound = (/** @param {any} chartId */ (chartId) => /** @param {any} dispatch @param {any} getState @param {any} services */
+async (
   dispatch,
   getState,
   services
@@ -689,7 +738,7 @@ export const restoreChartsPreviousBound = (chartId) => async (
       sw: [bounds.x_min, bounds.y_min],
       ne: [bounds.x_max, bounds.y_max]
     },
-    maxZoom: getFeatureFlag(available_feature_flags.MAX_ZOOM_LEVEL),
+    maxZoom: getFeatureFlag(/** @type {any} */(available_feature_flags).MAX_ZOOM_LEVEL),
     padding: {
       top: chart.height * MAPBOX_BBOX_PADDING,
       bottom: chart.height * MAPBOX_BBOX_PADDING,
@@ -713,7 +762,7 @@ export const restoreChartsPreviousBound = (chartId) => async (
     })
   )
   dispatch(deleteChartsPreviousBound(chartId))
-}
+})
 
 /**
  * Called by bbox filter change on the originating chart, this function decides to update the map extent for charts in
@@ -724,14 +773,14 @@ export const restoreChartsPreviousBound = (chartId) => async (
  */
 
 export function updateChartsZoom(chartId, mapZoomCenter) {
-  return async (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ async (dispatch, getState, services) => {
     const { charts } = getState()
 
     // The originating chart has to have the linkedZoomEnabled flag ON
     // in order to propagate it's bbox filter to other synced charts
     if (
       charts?.[chartId]?.linkedZoomEnabled &&
-      getFeatureFlag(available_feature_flags.ENABLE_LINKED_ZOOM)
+      getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_LINKED_ZOOM)
     ) {
       // bbox that is changed for the originating chart, we want to update other charts with this bbox if applicable
       Object.keys(charts).forEach((id) => {
@@ -755,13 +804,15 @@ export function updateChartsZoom(chartId, mapZoomCenter) {
   }
 }
 
-const appliesToCrossfilterAndEnabled = (f) =>
-  f.appliesTo === "CROSSFILTER" && f.enabled
+const appliesToCrossfilterAndEnabled = (/** @param {any} f */ (f) =>
+  f.appliesTo === "CROSSFILTER" && f.enabled)
 
-const isBboxFilterForLayer = (f, layerId) =>
+const isBboxFilterForLayer = /** @param {any} f @param {any} layerId */
+(f, layerId) =>
   f.layerId === layerId && f.filterType === "BOUNDING_BOX"
 
-const getChartFilterStringWithExclusions = (
+const getChartFilterStringWithExclusions = /** @param {any} chartId @param {any} chart @param {any} omnifilters @param {any} crossfilter */
+(
   chartId,
   chart,
   omnifilters,
@@ -771,12 +822,12 @@ const getChartFilterStringWithExclusions = (
   // case, we don't want bbox filters for the current chart
   const excludeFilters = omnifilters
     .filter(
-      (f) =>
+      (/** @param {any} f */ (f) =>
         appliesToCrossfilterAndEnabled(f) &&
         f.chartId === chartId &&
-        f.filter.filterType === "BOUNDING_BOX"
+        f.filter.filterType === "BOUNDING_BOX")
     )
-    .map((f) => f.name)
+    .map((/** @param {any} f */ (f) => f.name))
 
   // now grab the charts filter string
   const filterString = crossfilter
@@ -786,7 +837,8 @@ const getChartFilterStringWithExclusions = (
   return filterString
 }
 
-const getLayerFilterStringWithExclusions = (
+const getLayerFilterStringWithExclusions = /** @param {any} chartId @param {any} layerId @param {any} layer @param {any} omnifilters @param {any} crossfilter */
+(
   chartId,
   layerId,
   layer,
@@ -831,7 +883,8 @@ const getLayerFilterStringWithExclusions = (
   return filterString
 }
 
-const getFilteredBboxQuery = (
+const getFilteredBboxQuery = /** @param {any} source @param {any} chartId @param {any} sourceFilterString @param {any} crossfilter */
+(
   source,
   chartId,
   sourceFilterString,
@@ -845,7 +898,7 @@ const getFilteredBboxQuery = (
   let boundsField = {}
   if (isGeoTypeSupportedRasterChart(source.type)) {
     boundsField = { geomField: source.measures[0].value }
-  } else if ([CHART_TYPES.GEOHEAT, CHART_TYPES.CONTOUR].includes(source.type)) {
+  } else if ([/** @type {any} */(CHART_TYPES).GEOHEAT, /** @type {any} */(CHART_TYPES).CONTOUR].includes(source.type)) {
     boundsField =
       source.dimensions[0].type === "POINT"
         ? { geomField: source.dimensions[0].value }
@@ -873,7 +926,8 @@ const getFilteredBboxQuery = (
   )
 }
 
-const calculateBboxFromFilteredLayers = async (queries, services) => {
+const calculateBboxFromFilteredLayers = /** @param {any} queries @param {any} services */
+async (queries, services) => {
   const chartBbox = {
     x_min: Number.MAX_SAFE_INTEGER,
     x_max: Number.MIN_SAFE_INTEGER,
@@ -882,9 +936,9 @@ const calculateBboxFromFilteredLayers = async (queries, services) => {
   }
 
   try {
-    const queryPromises = queries.map((query) => {
+    const queryPromises = queries.map((/** @param {any} query */ (query) => {
       return services.get("DbCon").queryAsync(processSQLParameters(query))
-    })
+    }))
 
     const queryResults = await Promise.all(queryPromises)
 
@@ -913,7 +967,9 @@ const calculateBboxFromFilteredLayers = async (queries, services) => {
  * @param layerId
  * @returns {null}
  */
-export const updateLayerBoundsFromCurrentFilters = (chartId, layerId) => async (
+export const updateLayerBoundsFromCurrentFilters = /** @param {any} chartId @param {any} layerId */
+(chartId, layerId) => /** @param {any} dispatch @param {any} getState @param {any} services */
+async (
   dispatch,
   getState,
   services
@@ -949,7 +1005,7 @@ export const updateLayerBoundsFromCurrentFilters = (chartId, layerId) => async (
       sw: [results.x_min, results.y_min],
       ne: [results.x_max, results.y_max]
     },
-    maxZoom: getFeatureFlag(available_feature_flags.MAX_ZOOM_LEVEL),
+    maxZoom: getFeatureFlag(/** @type {any} */(available_feature_flags).MAX_ZOOM_LEVEL),
     padding: {
       top: chart.height * MAPBOX_BBOX_PADDING,
       bottom: chart.height * MAPBOX_BBOX_PADDING,
@@ -983,7 +1039,8 @@ export const updateLayerBoundsFromCurrentFilters = (chartId, layerId) => async (
  * @param chartId
  * @returns {null}
  */
-export const updateChartBoundsFromCurrentFilters = (chartId) => async (
+export const updateChartBoundsFromCurrentFilters = (/** @param {any} chartId */ (chartId) => /** @param {any} dispatch @param {any} getState @param {any} services */
+async (
   dispatch,
   getState,
   services
@@ -1046,10 +1103,10 @@ export const updateChartBoundsFromCurrentFilters = (chartId) => async (
   // tell charting to have mapbox zoom to our new data bounds, sending over maxZoom and padding
   await dcChart.zoomToLocation({
     bounds: {
-      sw: [results.x_min, results.y_min],
-      ne: [results.x_max, results.y_max]
+      sw: [/** @type {any} */(results).x_min, /** @type {any} */(results).y_min],
+      ne: [/** @type {any} */(results).x_max, /** @type {any} */(results).y_max]
     },
-    maxZoom: getFeatureFlag(available_feature_flags.MAX_ZOOM_LEVEL),
+    maxZoom: getFeatureFlag(/** @type {any} */(available_feature_flags).MAX_ZOOM_LEVEL),
     padding: {
       top: chart.height * MAPBOX_BBOX_PADDING,
       bottom: chart.height * MAPBOX_BBOX_PADDING,
@@ -1064,16 +1121,17 @@ export const updateChartBoundsFromCurrentFilters = (chartId) => async (
         zoom: dcChart.map().getZoom(),
         center: dcChart.map().getCenter(),
         bounds: {
-          lonMin: results.x_min,
-          lonMax: results.x_max,
-          latMin: results.y_min,
-          latMax: results.y_max
+          lonMin: /** @type {any} */(results).x_min,
+          lonMax: /** @type {any} */(results).x_max,
+          latMin: /** @type {any} */(results).y_min,
+          latMax: /** @type {any} */(results).y_max
         }
       }
     })
   )
-}
+})
 
+/** @param {any} chartId @param {any} selectedColumn @param {any} columnFormat */
 export function updatePopupColumnFormat(chartId, selectedColumn, columnFormat) {
   return {
     type: UPDATE_POPUP_COLUMN_FORMAT,
@@ -1091,19 +1149,19 @@ export function updatePopupColumnFormat(chartId, selectedColumn, columnFormat) {
  * @returns {Function}
  */
 export function setPopupColumnFormat(chartId, selectedColumn, columnFormat) {
-  return (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ (dispatch, getState, services) => {
     dispatch(updatePopupColumnFormat(chartId, selectedColumn, columnFormat))
 
     const { dcFlag, isNotDc, hoverSelectedColumns } = getState().charts[chartId]
     const dcChart = services.get("dc").getChart(dcFlag)
     const popupColumnFormats = hoverSelectedColumns
-      .filter((col) => col.format)
-      .map((col) => ({
+      .filter((/** @param {any} col */ (col) => col.format))
+      .map((/** @param {any} col */ (col) => ({
         key: processSQLParameters(col.label, {
           useDisplayName: true
         }),
         format: col.format
-      }))
+      })))
 
     if (!isNotDc && dcChart) {
       if (dcChart.valueFormatter) {
@@ -1113,8 +1171,9 @@ export function setPopupColumnFormat(chartId, selectedColumn, columnFormat) {
   }
 }
 
+/** @param {any} chartId @param {any} source @param {any} target */
 export function swapPopupColumns(chartId, source, target) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const { hoverSelectedColumns } = getState().charts[chartId]
     const sourceVal = hoverSelectedColumns[source]
     const targetVal = hoverSelectedColumns[target]
@@ -1135,35 +1194,36 @@ export function swapPopupColumns(chartId, source, target) {
  * @returns {Function}
  */
 export function setDimensionPopupColumns(chartId) {
-  return (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ (dispatch, getState, services) => {
     const { measures, dimensions, dcFlag, isNotDc } = getState().charts[chartId]
 
-    const dims = dimensions.filter(isSelectorUsable).map((d) => {
+    const dims = dimensions.filter(isSelectorUsable).map((/** @param {any} d */ (d) => {
       return {
         ...d,
         format: getDefaultFormat(d.type)
       }
-    })
+    }))
     const mes = measures
       .filter(
-        (m) => isSelectorUsable(m) && m.label !== "geom" && !isGeo(m.type)
+        (/** @param {any} m */ (m) => isSelectorUsable(m) && m.label !== "geom" && !isGeo(m.type))
       )
-      .reduce((a, c) => {
+      .reduce(/** @param {any} a @param {any} c */
+(a, c) => {
         // If chart has measures with the same value and the same agg, we choose only one
         const exist = a.find(
-          (m) => m.value === c.value && m.aggType === c.aggType
+          (/** @param {any} m */ (m) => m.value === c.value && m.aggType === c.aggType)
         )
         if (!exist) {
           return a.concat([c])
         }
         return a
       }, [])
-      .map((m) => {
+      .map((/** @param {any} m */ (m) => {
         return {
           ...m,
           format: getDefaultFormat(m.type)
         }
-      })
+      }))
 
     const dimensionPopupColumns = [...dims, ...mes]
 
@@ -1175,13 +1235,13 @@ export function setDimensionPopupColumns(chartId) {
       .hoverSelectedColumns
 
     const popupColumnFormats = updatedHoverSelectedCols
-      .filter((col) => col.format)
-      .map((col) => ({
+      .filter((/** @param {any} col */ (col) => col.format))
+      .map((/** @param {any} col */ (col) => ({
         key: processSQLParameters(col.label, {
           useDisplayName: true
         }),
         format: col.format
-      }))
+      })))
 
     // Applying the new popup columns format to heavyai-charting formatter
     if (!isNotDc && dcChart) {
@@ -1199,7 +1259,7 @@ export function setDimensionPopupColumns(chartId) {
  * @returns {Function}
  */
 export function removeDimensionPopupColumns(chartId, dimension) {
-  return (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ (dispatch, getState, services) => {
     const { measures, dcFlag, isNotDc } = getState().charts[chartId]
 
     // Remove dimension column from popup columns if still exist
@@ -1207,22 +1267,22 @@ export function removeDimensionPopupColumns(chartId, dimension) {
 
     // Remove all measures from popup columns if still exist
     const mes = measures.filter(isSelectorUsable)
-    mes.forEach((m) => {
+    mes.forEach((/** @param {any} m */ (m) => {
       dispatch(removePopupColumn(chartId, m))
-    })
+    }))
 
     const dcChart = services.get("dc").getChart(dcFlag)
     const updatedHoverSelectedCols = getState().charts[chartId]
       .hoverSelectedColumns
 
     const popupColumnFormats = updatedHoverSelectedCols
-      .filter((col) => col.format)
-      .map((col) => ({
+      .filter((/** @param {any} col */ (col) => col.format))
+      .map((/** @param {any} col */ (col) => ({
         key: processSQLParameters(col.label, {
           useDisplayName: true
         }),
         format: col.format
-      }))
+      })))
 
     // Applying the new popup columns format to heavyai-charting formatter
     if (!isNotDc && dcChart) {
@@ -1233,6 +1293,7 @@ export function removeDimensionPopupColumns(chartId, dimension) {
   }
 }
 
+/** @param {any} chartId @param {any} column */
 export function addPopupColumn(chartId, column) {
   return {
     type: ADD_POPUP_COLUMN,
@@ -1241,6 +1302,7 @@ export function addPopupColumn(chartId, column) {
   }
 }
 
+/** @param {any} chartId @param {any} updatedColumn */
 export function updatePopupColumn(chartId, updatedColumn) {
   return {
     type: UPDATE_POPUP_COLUMN,
@@ -1249,6 +1311,7 @@ export function updatePopupColumn(chartId, updatedColumn) {
   }
 }
 
+/** @param {any} chartId @param {any} hoverSelectedColumns */
 export function updatePopupColumns(chartId, hoverSelectedColumns) {
   return {
     type: UPDATE_POPUP_COLUMNS,
@@ -1257,6 +1320,7 @@ export function updatePopupColumns(chartId, hoverSelectedColumns) {
   }
 }
 
+/** @param {any} chartId @param {any} column */
 export function removePopupColumn(chartId, column) {
   return {
     type: REMOVE_POPUP_COLUMN,
@@ -1265,6 +1329,7 @@ export function removePopupColumn(chartId, column) {
   }
 }
 
+/** @param {any} chartId @param {any} option */
 export function setPrioritizedColorCategory(chartId, option) {
   return {
     type: SET_PRIORITIZED_COLOR,
@@ -1274,9 +1339,11 @@ export function setPrioritizedColorCategory(chartId, option) {
 }
 
 // backward compatibility to support dynamically hide/show All Other on existing raster charts
+/** @param {any} chartId @param {any} chart */
 export function setHideOtherForOldChart(chartId, chart) {
-  return (dispatch, getState, services) => {
-    function handleUpdateHideOther(layer, layerId) {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ (dispatch, getState, services) => {
+    /** @param {any} layer @param {any} layerId */
+function handleUpdateHideOther(layer, layerId) {
       const dimension = services
         .get("crossfilter")
         .getCrossfilter(layer.dataSource)
@@ -1286,25 +1353,26 @@ export function setHideOtherForOldChart(chartId, chart) {
       const group = dimension.group().reduceCount()
       group
         .topAsync(NUM_RESULTS, 0, null)
-        .then((results) => {
+        .then((/** @param {any} results */ (results) => {
           if (layer.color.customDomain.length >= results.length) {
             dispatch(updateHideOther(chartId, true, layerId))
           } else {
             dispatch(updateHideOther(chartId, false, layerId))
           }
-        })
+        }))
         .then(() => {
           dimension.dispose()
         })
-        .catch((error) => {
+        .catch((/** @param {any} error */ (error) => {
           // eslint-disable-next-line no-console
           console.log("error", error)
-        })
+        }))
     }
 
     const layers = chart.layers
     if (layers && layers.length > 1) {
-      layers.forEach((l, i) => {
+      layers.forEach(/** @param {any} l @param {any} i */
+(l, i) => {
         if (
           l.color &&
           l.color.type === "custom" &&
@@ -1323,29 +1391,34 @@ export function setHideOtherForOldChart(chartId, chart) {
   }
 }
 
-export const updateColorDomainAllLayers = (chart, chartId, parameterName) => (
+/** @type {any} */
+export const updateColorDomainAllLayers = /** @param {any} chart @param {any} chartId @param {any} parameterName */
+(chart, chartId, parameterName) => /** @param {any} dispatch @param {any} getState @param {any} services */
+(
   dispatch,
   getState,
   services
 ) => {
   const { layers } = chart
-  const measureDomainsNeedUpdate = (measure) =>
+  const measureDomainsNeedUpdate = (/** @param {any} measure */ (measure) =>
     measure.name === "color" &&
-    valueContainsParameter(measure.value, parameterName)
+    valueContainsParameter(measure.value, parameterName))
 
   if (layers && layers.length > 1) {
     // Multilayer raster charts domain legends read from the `layers` property.
     // This waits for each layer to be updated then combines them
-    const layerUpdates = []
+    /** @type {any} */
+const layerUpdates = []
 
-    layers.forEach((layer, layerIndex) => {
+    layers.forEach(/** @param {any} layer @param {any} layerIndex */
+(layer, layerIndex) => {
       if (!isRasterChartButNotGeoheat(layer.type)) {
         return
       }
 
       const { dataSource } = layer
-      const colorMeasure = layer.measures.find((measure) =>
-        measureDomainsNeedUpdate(measure)
+      const colorMeasure = layer.measures.find((/** @param {any} measure */ (measure) =>
+        measureDomainsNeedUpdate(measure))
       )
 
       if (colorMeasure && layer.color.customDomain) {
@@ -1354,7 +1427,7 @@ export const updateColorDomainAllLayers = (chart, chartId, parameterName) => (
             .get("crossfilter")
             .getCrossfilter(dataSource, chartId)
             .getDomain(colorMeasure)
-            .then((results) => {
+            .then((/** @param {any} results */ (results) => {
               // Got topN (top 10) + 1 categories, so if there is 11th category,
               // we would expect Other category since we are defaulting to 10 categories
               const hasOther = results.length && results.length > 10
@@ -1377,7 +1450,7 @@ export const updateColorDomainAllLayers = (chart, chartId, parameterName) => (
                   layerIndex
                 )
               )
-            })
+            }))
         )
       }
     })
@@ -1387,11 +1460,12 @@ export const updateColorDomainAllLayers = (chart, chartId, parameterName) => (
     })
   } else if (isRasterChartButNotGeoheat(chart.type)) {
     // Single layer charts read from the chart-level color property
-    chart.measures.forEach((measure, index) => {
+    chart.measures.forEach(/** @param {any} measure @param {any} index */
+(measure, index) => {
       if (measureDomainsNeedUpdate(measure)) {
         if (
           isRasterPointChart(chart.type) ||
-          chart.type === CHART_TYPES.LINEMAP
+          chart.type === /** @type {any} */(CHART_TYPES).LINEMAP
         ) {
           dispatch({
             type: "UPDATE_RASTER_CHART_MEASURE_AGG",
@@ -1406,6 +1480,7 @@ export const updateColorDomainAllLayers = (chart, chartId, parameterName) => (
   }
 }
 
+/** @param {any} chartId */
 export function refreshRasterChartSettings(chartId) {
   return {
     type: REFRESH_RASTER_CHART_SETTINGS,
@@ -1413,13 +1488,14 @@ export function refreshRasterChartSettings(chartId) {
   }
 }
 
+/** @param {any} chartId @param {any} color */
 export function updateRasterChartColorPalette(chartId, color) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const { charts, sharedSettings } = getState()
     const chart = charts[chartId]
     const chartColor = chart.color.paletteMappingId
       ? sharedSettings.mappings.find(
-          (m) => m.id === chart.color.paletteMappingId
+          (/** @param {any} m */ (m) => m.id === chart.color.paletteMappingId)
         )?.mapping ?? chart.color
       : chart.color
     dispatch({

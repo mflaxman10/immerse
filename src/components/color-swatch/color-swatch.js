@@ -26,9 +26,11 @@ ColorSwatch.propTypes = {
   selected: PropTypes.bool.isRequired
 }
 
-const getColorTitle = (colorMap, colorStr) =>
+const getColorTitle = /** @param {any} colorMap @param {any} colorStr */
+(colorMap, colorStr) =>
   Object.keys(colorMap).find((key) => colorStr === colorMap[key].toString())
 
+/** @param {any} param0 */
 export default function ColorSwatch({
   color,
   selected,
@@ -68,7 +70,8 @@ export default function ColorSwatch({
           }}
         />
       ) : (
-        colorValues?.map((val, index) => (
+        colorValues?.map(/** @param {any} val @param {any} index */
+(val, index) => (
           <div
             className="color-item"
             key={index}

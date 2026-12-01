@@ -14,6 +14,7 @@
 
 export let importableServices = new Map()
 
+/** @param {any} newMapDServices */
 export function populateImportableService(newMapDServices) {
   importableServices = newMapDServices
 }

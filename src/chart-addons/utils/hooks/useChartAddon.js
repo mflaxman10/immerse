@@ -3,6 +3,6 @@
 
 import { useSelector } from "react-redux"
 
-export const useChartAddon = (chartAddonId) => {
-  return useSelector((state) => state.chartAddons?.[chartAddonId])
-}
+export const useChartAddon = (/** @param {any} chartAddonId */ (chartAddonId) => {
+  return useSelector((state) => /** @type {any} */(state).chartAddons?.[chartAddonId])
+})

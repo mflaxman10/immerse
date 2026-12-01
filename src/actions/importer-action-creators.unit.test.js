@@ -107,7 +107,7 @@ describe("Importer Action Creators", () => {
       await store.dispatch(importFiles(tableName, fileNames, copyParams))
 
       expect(
-        store.getActions().filter(({ type }) => type === "IMPORT_TABLE_REQUEST")
+        store.getActions().filter((/** @param {any} param0 */ ({ type }) => type === "IMPORT_TABLE_REQUEST"))
       ).toEqual([
         { type: "IMPORT_TABLE_REQUEST", filename: "file1" },
         { type: "IMPORT_TABLE_REQUEST", filename: "file2" },

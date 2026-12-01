@@ -3,8 +3,9 @@
 
 import { TIME_UNITS } from "constants/data-types"
 
+/** @param {any} dimensions */
 export function mapBinnedDimensions(dimensions) {
-  return dimensions.map((dim) => {
+  return dimensions.map((/** @param {any} dim */ (dim) => {
     if (dim.isBinned && !dim.inactive) {
       const numBins = dim.numOfBins
       const binBounds = [dim.currentLowValue, dim.currentHighValue]
@@ -14,5 +15,5 @@ export function mapBinnedDimensions(dimensions) {
     }
 
     return null
-  })
+  }))
 }

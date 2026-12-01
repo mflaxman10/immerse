@@ -20,17 +20,18 @@ import { updateSelectorAction } from "actions/selector-action-creators"
 import { createLabelUpdate } from "charts/raster-chart/raster-chart-actions"
 export const chartContainerTestId = "chartContainerTestId"
 
+/** @param {any} quickFilterNotchVisible */
 function chartContainerClassname(chartSpec = {}, quickFilterNotchVisible) {
-  const chartSpecClassName = `chart-container chart-type-${chartSpec.type} ${
-    (chartSpec.type === "pointmap" || chartSpec.type === "geoheat") &&
-    chartSpec.basemap
-      ? `basemap-${chartSpec.basemap.label.toLowerCase()}`
+  const chartSpecClassName = `chart-container chart-type-${/** @type {any} */(chartSpec).type} ${
+    (/** @type {any} */(chartSpec).type === "pointmap" || /** @type {any} */(chartSpec).type === "geoheat") &&
+    /** @type {any} */(chartSpec).basemap
+      ? `basemap-${/** @type {any} */(chartSpec).basemap.label.toLowerCase()}`
       : ""
   }`
 
   const beRendered =
-    isBERendered(chartSpec.type) ||
-    chartSpec.type === CHART_TYPES.BACKEND_CHOROPLETH
+    isBERendered(/** @type {any} */(chartSpec).type) ||
+    /** @type {any} */(chartSpec).type === /** @type {any} */(CHART_TYPES).BACKEND_CHOROPLETH
 
   return cx(chartSpecClassName, {
     "quick-filters-visible": quickFilterNotchVisible,
@@ -51,7 +52,7 @@ function chartContainerClassname(chartSpec = {}, quickFilterNotchVisible) {
 // we check the clientHeight and clientWidth of the grid item again. If it changed,
 // we force another React update of this component, resulting in the chart being
 // given the correct, updated size.
-const getSize = (component) => {
+const getSize = (/** @param {any} component */ (component) => {
   const { width, height } = component
 
   setTimeout(() => {
@@ -61,7 +62,7 @@ const getSize = (component) => {
   }, 0)
 
   return { width, height }
-}
+})
 
 export default class ChartContainer extends Component {
   static propTypes = {
@@ -83,16 +84,17 @@ export default class ChartContainer extends Component {
     dataError: PropTypes.oneOfType([PropTypes.bool, PropTypes.string])
   }
 
-  UNSAFE_componentWillReceiveProps(nextProps) {
+  /** @param {any} nextProps */
+UNSAFE_componentWillReceiveProps(nextProps) {
     if (nextProps.errorType === "sort") {
       this.props.updateChart(this.props.cid, { sortColumn: null })
     }
   }
 
-  createGridItemRef = (node) => {
+  createGridItemRef = (/** @param {any} node */ (node) => {
     this.gridItem = node
     this.forceUpdate()
-  }
+  })
 
   get shouldChartBeRendered() {
     return (
@@ -116,15 +118,15 @@ export default class ChartContainer extends Component {
 
   shouldRenderChartAxisOverlay = () => {
     return [
-      CHART_TYPES.SCATTER,
-      CHART_TYPES.BACKEND_SCATTER,
-      CHART_TYPES.HEAT
+      /** @type {any} */(CHART_TYPES).SCATTER,
+      /** @type {any} */(CHART_TYPES).BACKEND_SCATTER,
+      /** @type {any} */(CHART_TYPES).HEAT
     ].includes(this.props.chart.type)
   }
 
   getAxisLabel = () => {
     switch (this.props.chart.type) {
-      case CHART_TYPES.SCATTER:
+      case /** @type {any} */(CHART_TYPES).SCATTER:
         return {
           y:
             this.props.chart.measures[1].axisLabel ||
@@ -133,7 +135,7 @@ export default class ChartContainer extends Component {
             this.props.chart.measures[0].axisLabel ||
             this.props.chart.measures[0].label
         }
-      case CHART_TYPES.BACKEND_SCATTER:
+      case /** @type {any} */(CHART_TYPES).BACKEND_SCATTER:
         return {
           y:
             this.props.chart.measures[1].axisLabel ||
@@ -142,7 +144,7 @@ export default class ChartContainer extends Component {
             this.props.chart.measures[0].axisLabel ||
             this.props.chart.measures[0].label
         }
-      case CHART_TYPES.HEAT:
+      case /** @type {any} */(CHART_TYPES).HEAT:
         return {
           y:
             this.props.chart.dimensions[1].axisLabel ||
@@ -161,9 +163,9 @@ export default class ChartContainer extends Component {
 
   getUpdateAxisLabel = () => {
     switch (this.props.chart.type) {
-      case CHART_TYPES.SCATTER:
+      case /** @type {any} */(CHART_TYPES).SCATTER:
         return {
-          x: (value) =>
+          x: (/** @param {any} value */ (value) =>
             this.props.dispatch(
               updateSelectorAction(
                 this.props.cid,
@@ -171,8 +173,8 @@ export default class ChartContainer extends Component {
                 0,
                 createSetter("axisLabel")(value)
               )
-            ),
-          y: (value) =>
+            )),
+          y: (/** @param {any} value */ (value) =>
             this.props.dispatch(
               updateSelectorAction(
                 this.props.cid,
@@ -180,18 +182,18 @@ export default class ChartContainer extends Component {
                 1,
                 createSetter("axisLabel")(value)
               )
-            )
+            ))
         }
-      case CHART_TYPES.BACKEND_SCATTER:
+      case /** @type {any} */(CHART_TYPES).BACKEND_SCATTER:
         return {
-          y: (value) =>
-            this.props.dispatch(createLabelUpdate(this.props.cid, 1, value)),
-          x: (value) =>
-            this.props.dispatch(createLabelUpdate(this.props.cid, 0, value))
+          y: (/** @param {any} value */ (value) =>
+            this.props.dispatch(createLabelUpdate(this.props.cid, 1, value))),
+          x: (/** @param {any} value */ (value) =>
+            this.props.dispatch(createLabelUpdate(this.props.cid, 0, value)))
         }
-      case CHART_TYPES.HEAT:
+      case /** @type {any} */(CHART_TYPES).HEAT:
         return {
-          x: (value) =>
+          x: (/** @param {any} value */ (value) =>
             this.props.dispatch(
               updateSelectorAction(
                 this.props.cid,
@@ -199,8 +201,8 @@ export default class ChartContainer extends Component {
                 0,
                 createSetter("axisLabel")(value)
               )
-            ),
-          y: (value) =>
+            )),
+          y: (/** @param {any} value */ (value) =>
             this.props.dispatch(
               updateSelectorAction(
                 this.props.cid,
@@ -208,7 +210,7 @@ export default class ChartContainer extends Component {
                 1,
                 createSetter("axisLabel")(value)
               )
-            )
+            ))
         }
       default:
         return {
@@ -243,9 +245,9 @@ export default class ChartContainer extends Component {
               <MapDCChartAxisOverlay
                 chartId={this.props.cid}
                 hasContinuousLegend={this.props.chart.measures.some(
-                  (measure) =>
+                  (/** @param {any} measure */ (measure) =>
                     measure.name === "color" &&
-                    measure.colorType === "quantitative"
+                    measure.colorType === "quantitative")
                 )}
                 yAxisLabel={this.getAxisLabel().y}
                 xAxisLabel={this.getAxisLabel().x}
@@ -256,7 +258,7 @@ export default class ChartContainer extends Component {
 
           {this.props.dataError &&
             !this.props.isEditingChart &&
-            getFeatureFlag(available_feature_flags.CHART_LEVEL_ERRORS) && (
+            getFeatureFlag(/** @type {any} */(available_feature_flags).CHART_LEVEL_ERRORS) && (
               <ChartErrors errorMessage={this.props.dataError} />
             )}
 
@@ -266,7 +268,7 @@ export default class ChartContainer extends Component {
               chart={{
                 ...this.props.chartSpec,
                 shiftToZoom: getFeatureFlag(
-                  available_feature_flags.UI_SHIFT_TO_ZOOM
+                  /** @type {any} */(available_feature_flags).UI_SHIFT_TO_ZOOM
                 ),
                 ...getSize(this)
               }}

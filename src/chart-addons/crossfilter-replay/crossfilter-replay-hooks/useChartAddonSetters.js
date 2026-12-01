@@ -3,12 +3,12 @@
 
 import { useChartAddonSingleUpdate } from "chart-addons/utils/hooks"
 
-const numeric = (val) => {
+const numeric = (/** @param {any} val */ (val) => {
   const parsedVal = parseFloat(val)
   return isNaN(parsedVal) ? undefined : parsedVal
-}
+})
 
-export const useChartAddonSetters = ({ chartAddonId }) => {
+export const useChartAddonSetters = (/** @param {any} param0 */ ({ chartAddonId }) => {
   const setDuration = useChartAddonSingleUpdate(
     chartAddonId,
     "duration",
@@ -52,4 +52,4 @@ export const useChartAddonSetters = ({ chartAddonId }) => {
     setAdvanceBy,
     setAdvanceByUnits
   }
-}
+})

@@ -21,11 +21,13 @@ import { immerseAutoFormatter } from "utils/auto-formatter"
 
 const { ENABLE_BRUSH_FILTER_EDITS } = available_feature_flags
 
+/** @param {any} object @param {any} value */
 function getKeyByValue(object, value) {
   return Object.keys(object).find((key) => object[key] === value)
 }
 
 // TODO: Please Gawd turn this into an ES6 class at some point
+/** @param {any} parentNode */
 export default function lineChart2(parentNode) {
   let cfg = {
     parentNode,
@@ -50,8 +52,8 @@ export default function lineChart2(parentNode) {
     legendTitle: "",
     brushIsEnabled: true,
     // zoom is enabled if we haven't set shift to zoom OR if we have set it and the user is holding the shift key.
-    zoomIsEnabled: (e) =>
-      !getFeatureFlag(available_feature_flags.UI_SHIFT_TO_ZOOM) || e.shiftKey,
+    zoomIsEnabled: (/** @param {any} e */ (e) =>
+      !getFeatureFlag(/** @type {any} */(available_feature_flags).UI_SHIFT_TO_ZOOM) || e.shiftKey),
     binExtent: [],
     rangeBrushExtent: [],
     timeBin: null,
@@ -107,11 +109,13 @@ export default function lineChart2(parentNode) {
     ...BIN_TRANSLATION
   }
 
-  function setConfig(_config) {
+  /** @param {any} _config */
+function setConfig(_config) {
     cfg = Object.assign({}, cfg, _config)
     let height = cfg.height || "auto"
     let width = cfg.width || "auto"
-    const chartExtent = cfg.rangeBrushExtent || cfg.binExtent
+    /** @type {any} */
+const chartExtent = cfg.rangeBrushExtent || cfg.binExtent
 
     if (cfg.width === "auto") {
       width = cfg.parentNode.offsetWidth
@@ -144,10 +148,11 @@ export default function lineChart2(parentNode) {
     const timeBin = cfg.timeBin === "auto" ? "isodow" : cfg.timeBin
     const extractType = cfg.extract ? timeBin : null
 
-    let binningToggles = []
+    /** @type {any} */
+let binningToggles = []
     if (chartExtent[0] instanceof Date) {
       binningToggles = filterTimeBinOption(chartExtent)
-        .map((op) => binTranslation[op])
+        .map((op) => /** @type {any} */(binTranslation)[op])
         .reverse()
     }
 
@@ -160,7 +165,7 @@ export default function lineChart2(parentNode) {
 
     */
 
-    const fullXDomain = getCurrentXAxisDomainForChart(cfg.dimensions)
+    const fullXDomain = getCurrentXAxisDomainForChart(/** @type {any} */(cfg).dimensions)
 
     if (cfg.xDomain === "auto" && !cfg.extract) {
       cfg.xDomain = cfg.binExtent
@@ -217,7 +222,7 @@ export default function lineChart2(parentNode) {
       binningResolution: binTranslation[cfg.timeBin],
       binningIsAuto: cfg.autoBin,
       binningToggles,
-      binningIsEnabled: cfg.binningIsEnabled,
+      binningIsEnabled: /** @type {any} */(cfg).binningIsEnabled,
 
       // domain
       xLock: cfg.xLock,
@@ -231,7 +236,7 @@ export default function lineChart2(parentNode) {
       // brush range
       brushRangeMin: cfg.brushExtent ? cfg.brushExtent[0] : null,
       brushRangeMax: cfg.brushExtent ? cfg.brushExtent[1] : null,
-      brushRangeIsEnabled: cfg.binningIsEnabled,
+      brushRangeIsEnabled: /** @type {any} */(cfg).binningIsEnabled,
       brushRangeLabelIsEditable: getFeatureFlag(ENABLE_BRUSH_FILTER_EDITS),
 
       // zoom range
@@ -268,14 +273,14 @@ export default function lineChart2(parentNode) {
       .onBrush("brushClear", (...args) =>
         events.call("brushClear", this, ...args)
       )
-      .onBinning("change", (d) => {
+      .onBinning("change", (/** @param {any} d */ (d) => {
         if (d.name === "auto") {
           events.call("autoBinToggle", this, { isSelected: d.isSelected })
         } else {
           const bin = getKeyByValue(binTranslation, d.name)
           events.call("binChange", this, bin)
         }
-      })
+      }))
       .onDomainEditor("domainChange", (...args) =>
         events.call("domainChange", this, ...args)
       )
@@ -311,13 +316,15 @@ export default function lineChart2(parentNode) {
     return this
   }
 
-  function selectAutoTimeBin([currentLowValue, currentHighValue]) {
-    return binTranslation[
+  /** @param {any} param0 */
+function selectAutoTimeBin([currentLowValue, currentHighValue]) {
+    return /** @type {any} */(binTranslation)[
       determineAutoBinInterval(currentLowValue, currentHighValue)
     ]
   }
 
-  function setData(_data, configSpec) {
+  /** @param {any} _data @param {any} configSpec */
+function setData(_data, configSpec) {
     cache.data = {
       series: transformDataMulti(
         _data.length ? { 0: _data } : _data,
@@ -329,16 +336,18 @@ export default function lineChart2(parentNode) {
     return this
   }
 
-  function setTransformedData(_transformedData) {
+  /** @param {any} _transformedData */
+function setTransformedData(_transformedData) {
     cache.chart.setData(_transformedData)
 
     if (cache.brush) {
-      cache.brush.update()
+      ;/** @type {any} */(cache.brush).update()
     }
     return this
   }
 
-  function colorDimensionValueMap(dataPoint) {
+  /** @param {any} dataPoint */
+function colorDimensionValueMap(dataPoint) {
     return {
       x: Array.isArray(dataPoint.key0) ? dataPoint.key0[0] : dataPoint.key0,
       y: dataPoint.val,
@@ -348,18 +357,20 @@ export default function lineChart2(parentNode) {
     }
   }
 
-  const createMultiMeasureValueMapper = (valueKey) => (dataPoint) => ({
+  const createMultiMeasureValueMapper = (/** @param {any} valueKey */ (valueKey) => (/** @param {any} dataPoint */ (dataPoint) => ({
     x: Array.isArray(dataPoint.key0) ? dataPoint.key0[0] : dataPoint.key0,
     y: dataPoint[valueKey]
-  })
+  })))
 
-  const colorToSeriesDatum = (
+  const colorToSeriesDatum = /** @param {any} dataByColorKey @param {any} multiSourceIndex @param {any} dimensionNames @param {any} measureName @param {any} yAxisOrientation */
+(
     dataByColorKey,
     multiSourceIndex,
     dimensionNames,
     measureName,
     yAxisOrientation
-  ) => (colorObject, colorIndex) => ({
+  ) => /** @param {any} colorObject @param {any} colorIndex */
+(colorObject, colorIndex) => ({
     group: yAxisOrientation === Y_AXIS_ORIENTATIONS.RIGHT ? 1 : 0,
     id: getSeriesID(multiSourceIndex, colorIndex),
     sourceIndex: multiSourceIndex,
@@ -371,7 +382,9 @@ export default function lineChart2(parentNode) {
       .reverse()
   })
 
-  const measureToSeriesDatum = (multiSourceIndex, dimensionNames, dataSets) => (
+  const measureToSeriesDatum = /** @param {any} multiSourceIndex @param {any} dimensionNames @param {any} dataSets */
+(multiSourceIndex, dimensionNames, dataSets) => /** @param {any} measure @param {any} measureIndex */
+(
     measure,
     measureIndex
   ) => ({
@@ -391,8 +404,10 @@ export default function lineChart2(parentNode) {
       .reverse()
   })
 
-  const groupListByKey = (list, key) =>
-    list.reduce((groups, item) => {
+  const groupListByKey = /** @param {any} list @param {any} key */
+(list, key) =>
+    list.reduce(/** @param {any} groups @param {any} item */
+(groups, item) => {
       groups[item[key]] = groups[item[key]]
         ? [...groups[item[key]], ...[item]]
         : [item]
@@ -401,11 +416,12 @@ export default function lineChart2(parentNode) {
 
   // - Get the data series for each source
   // - If there's a color dimension, split up the data by color group
-  const getDataSeriesForSource = (
+  const getDataSeriesForSource = /** @param {any} dataSets @param {any} configSpec @param {any} dimensionNamesByMDSI */
+(
     dataSets,
     configSpec,
     dimensionNamesByMDSI
-  ) => (measures) => {
+  ) => (/** @param {any} measures */ (measures) => {
     const multiSourceIndex = (measures && measures[0].multiSourceIndex) || 0
 
     const dataForSource = dataSets[multiSourceIndex]
@@ -420,7 +436,8 @@ export default function lineChart2(parentNode) {
         ? percentageTransform(dataForSource)
         : dataForSource
       const dataGroupedByColorKey = transformedData.reduce(
-        (result, d) => ({
+        /** @param {any} result @param {any} d */
+(result, d) => ({
           ...result,
           [d.key1]: result[d.key1] ? [...result[d.key1], ...[d]] : [d]
         }),
@@ -431,7 +448,7 @@ export default function lineChart2(parentNode) {
       const measureName = measures[0].name
       const yAxisOrientation = measures[0].yAxisOrientation
       const colorSet = configSpec.palette
-        .filter((c) => c.multiSourceIndex === multiSourceIndex)
+        .filter((/** @param {any} c */ (c) => c.multiSourceIndex === multiSourceIndex))
         .map(
           colorToSeriesDatum(
             dataGroupedByColorKey,
@@ -447,9 +464,10 @@ export default function lineChart2(parentNode) {
         measureToSeriesDatum(multiSourceIndex, dimensionNamesByMDSI, dataSets)
       )
     }
-  }
+  })
 
-  function transformDataMulti(dataSets, configSpec) {
+  /** @param {any} dataSets @param {any} configSpec */
+function transformDataMulti(dataSets, configSpec) {
     // Index dimensions by multiSourceIndex
     const dimensionsByMDSI = groupListByKey(
       configSpec.dimensions,
@@ -458,7 +476,7 @@ export default function lineChart2(parentNode) {
     // For each multiSourceIndex, get the dimension associated with the X Axis
     // label (non-color dimensions)
     const dimensionNamesByMDSI = dimensionsByMDSI.map(
-      (dimensions) => getXAxisDimension(dimensions).label
+      (/** @param {any} dimensions */ (dimensions) => getXAxisDimension(dimensions).label)
     )
     // Get measures by multiSourceIndex
     const measuresBySource = groupListByKey(
@@ -470,7 +488,8 @@ export default function lineChart2(parentNode) {
       getDataSeriesForSource(dataSets, configSpec, dimensionNamesByMDSI)
     )
     return dataSeriesBySource.reduce(
-      (result, sourceDataSeries) => [...result, ...sourceDataSeries],
+      /** @param {any} result @param {any} sourceDataSeries */
+(result, sourceDataSeries) => [...result, ...sourceDataSeries],
       []
     )
   }

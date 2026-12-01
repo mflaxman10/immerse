@@ -4,14 +4,14 @@
 import { useEnabledFilters } from "./useFilters"
 import { useStaticValue } from "hooks"
 
-export const useLegacyFilters = ({ chartId, layerId }) => {
+export const useLegacyFilters = (/** @param {any} param0 */ ({ chartId, layerId }) => {
   const omnifilters = useEnabledFilters()
 
   return useStaticValue(
     omnifilters?.find(
-      (f) =>
+      (/** @param {any} f */ (f) =>
         f.chartId === chartId &&
-        (f.layerId === layerId || layerId === undefined)
+        (f.layerId === layerId || layerId === undefined))
     )?.chartFilters || []
   )
-}
+})

@@ -23,14 +23,15 @@ export * from "./parameter-sets-action-creators"
 export * from "./parameter-values-action-creators"
 export * from "./parameter-usage-action-creators"
 
-export const clearParametersData = () => async (dispatch) => {
+export const clearParametersData = () => (/** @param {any} dispatch */ async (dispatch) => {
   await dispatch(removeAllParameterSets())
   await dispatch(removeAllParameterDefinitions())
   await dispatch(removeAllParameterValues())
   await dispatch(clearParameterUsage())
-}
+})
 
-export const cleanupUnusedCustomSqlParameterDefinitions = (snapshot) => async (
+export const cleanupUnusedCustomSqlParameterDefinitions = (/** @param {any} snapshot */ (snapshot) => /** @param {any} dispatch @param {any} getState */
+async (
   dispatch,
   getState
 ) => {
@@ -40,7 +41,7 @@ export const cleanupUnusedCustomSqlParameterDefinitions = (snapshot) => async (
   const currentParameterDefinitions = getParameterDefinitions(getState())
   const parametersToRemove = Object.keys(currentParameterDefinitions).filter(
     (parameter) =>
-      isCustomSqlParameter(currentParameterDefinitions[parameter]) &&
+      isCustomSqlParameter(/** @type {any} */(currentParameterDefinitions)[parameter]) &&
       !savedCustomSqlParameters.includes(parameter)
   )
   await Promise.all(
@@ -48,9 +49,10 @@ export const cleanupUnusedCustomSqlParameterDefinitions = (snapshot) => async (
       dispatch(removeParameterDefinition(parameter))
     )
   )
-}
+})
 
-export const initializeParametersData = () => async (dispatch, getState) => {
+export const initializeParametersData = () => /** @param {any} dispatch @param {any} getState */
+async (dispatch, getState) => {
   await dispatch(clearParametersData())
   await dispatch(addDefaultParameterSet())
 
@@ -77,13 +79,14 @@ export const getDefaultParametersData = ({ tabId } = {}) => {
     sets
   }
 }
-const resetParameterFromSnapshot = (name, snapshot) => ({
+const resetParameterFromSnapshot = /** @param {any} name @param {any} snapshot */
+(name, snapshot) => ({
   type: RESET_PARAMETER_FROM_SNAPSHOT,
   name,
   snapshot
 })
 
-export const resetCustomSqlParametersFromSnapshot = (snapshot) => async (
+export const resetCustomSqlParametersFromSnapshot = (/** @param {any} snapshot */ (snapshot) => (/** @param {any} dispatch */ async (
   dispatch
 ) => {
   const parametersToReset = Object.keys(
@@ -95,4 +98,4 @@ export const resetCustomSqlParametersFromSnapshot = (snapshot) => async (
       dispatch(resetParameterFromSnapshot(parameterName, snapshot))
     )
   )
-}
+}))

@@ -9,8 +9,10 @@ import PropTypes from "prop-types"
 // React 18; modernizing provider+consumers to createContext/useContext is a
 // separate step. This replaces recompose getContext/setDisplayName with the
 // equivalent direct implementation.
+/** @param {any} BaseComponent */
 export default function connectToMapDServices(BaseComponent) {
-  function MapDContextInjector(props, legacyContext) {
+  /** @param {any} props @param {any} legacyContext */
+function MapDContextInjector(props, legacyContext) {
     return <BaseComponent {...props} MapD={legacyContext.MapD} />
   }
   MapDContextInjector.contextTypes = { MapD: PropTypes.object }

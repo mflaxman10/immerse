@@ -16,22 +16,23 @@ import { CHART_TYPES } from "constants/chart-types"
 import { convertValue } from "utils/units"
 import { isCrossSectionType } from "./utils/is-cross-section-type"
 
-const getEndpointMeasures = (measures) => {
+const getEndpointMeasures = (/** @param {any} measures */ (measures) => {
   const startLonMeasure = measures.find(
-    (m) => m.name === EndpointSelectorNames.START_LON
+    (/** @param {any} m */ (m) => m.name === EndpointSelectorNames.START_LON)
   )
   const startLatMeasure = measures.find(
-    (m) => m.name === EndpointSelectorNames.START_LAT
+    (/** @param {any} m */ (m) => m.name === EndpointSelectorNames.START_LAT)
   )
   const endLonMeasure = measures.find(
-    (m) => m.name === EndpointSelectorNames.END_LON
+    (/** @param {any} m */ (m) => m.name === EndpointSelectorNames.END_LON)
   )
   const endLatMeasure = measures.find(
-    (m) => m.name === EndpointSelectorNames.END_LAT
+    (/** @param {any} m */ (m) => m.name === EndpointSelectorNames.END_LAT)
   )
   return { startLonMeasure, startLatMeasure, endLonMeasure, endLatMeasure }
-}
+})
 
+/** @param {any} measures @param {any} crossfilter */
 function* makeCrossSectionLineSpec(measures, crossfilter) {
   if (hasValidEndpoints(measures)) {
     const {
@@ -59,6 +60,7 @@ function* makeCrossSectionLineSpec(measures, crossfilter) {
   ]
 }
 
+/** @param {any} measures */
 function hasValidEndpoints(measures) {
   const {
     startLonMeasure,
@@ -86,6 +88,7 @@ function hasValidEndpoints(measures) {
   })
 }
 
+/** @param {any} crossfilter @param {any} measures */
 async function getLatLonMinMax(crossfilter, measures) {
   return Promise.all([
     crossfilter.getMinMax(
@@ -140,12 +143,12 @@ function* getElevationMinMax(chartSpec, chartId, destUnit = UNITS.FEET) {
   if (chartSpec.layers?.length > 1 && chartSpec.currentLayer === "master") {
     // More than one layer, get each layer if it exists from layers
     crossSectionLayer = chartSpec.layers.find(
-      (l) => l.type === CHART_TYPES.CROSS_SECTION
+      (/** @param {any} l */ (l) => l.type === /** @type {any} */(CHART_TYPES).CROSS_SECTION)
     )
     terrainLayer = chartSpec.layers.find(
-      (l) => l.type === CHART_TYPES.CROSS_SECTION_TERRAIN
+      (/** @param {any} l */ (l) => l.type === /** @type {any} */(CHART_TYPES).CROSS_SECTION_TERRAIN)
     )
-  } else if (chartSpec.type === CHART_TYPES.CROSS_SECTION_TERRAIN) {
+  } else if (chartSpec.type === /** @type {any} */(CHART_TYPES).CROSS_SECTION_TERRAIN) {
     // It's a single layer, if its terrain set terrain to the chart
     terrainLayer = chartSpec
   } else {
@@ -155,10 +158,10 @@ function* getElevationMinMax(chartSpec, chartId, destUnit = UNITS.FEET) {
 
   // Find relevant measures
   const terrainMeasure = terrainLayer?.measures?.find(
-    (l) => l.name === terrainMeasureName
+    (/** @param {any} l */ (l) => l.name === terrainMeasureName)
   )
   const crossSectionMeasure = crossSectionLayer?.measures?.find(
-    (l) => l.name === crossSectionMeasureName
+    (/** @param {any} l */ (l) => l.name === crossSectionMeasureName)
   )
 
   // Normalize everything to feet for these arrays
@@ -231,6 +234,7 @@ function* getElevationMinMax(chartSpec, chartId, destUnit = UNITS.FEET) {
   return minMaxNormal.map((v) => convertValue(v, normalUnit, destUnit))
 }
 
+/** @param {any} param0 */
 export function* createCrossSectionLayer({
   measures,
   dataSource,
@@ -304,6 +308,7 @@ export function* createCrossSectionLayer({
   return Mesh2dLayer
 }
 
+/** @param {any} param0 */
 export function* createCrossSectionTerrainLayer({
   measures,
   dataSource,
@@ -374,6 +379,7 @@ export function* createCrossSectionTerrainLayer({
   return TerrainLayer
 }
 
+/** @param {any} param0 */
 export function* handleUpdateCrossSectionSettings({
   chartId,
   layerName = null,
@@ -415,7 +421,7 @@ export function* handleUpdateCrossSectionSettings({
         crossfilter
       )
 
-      Mesh2dLayer.setState((state) => {
+      Mesh2dLayer.setState((/** @param {any} state */ (state) => {
         return {
           ...state,
           transform: [
@@ -451,7 +457,7 @@ export function* handleUpdateCrossSectionSettings({
           },
           currentLayer
         }
-      })
+      }))
 
       try {
         yield call(dcChart.renderAsync)
@@ -462,6 +468,7 @@ export function* handleUpdateCrossSectionSettings({
   }
 }
 
+/** @param {any} param0 */
 export function* handleUpdateCrossSectionTerrainSettings({
   chartId,
   layerName = null,
@@ -497,7 +504,7 @@ export function* handleUpdateCrossSectionTerrainSettings({
 
       const lineSpec = yield call(makeCrossSectionLineSpec, updatedMeasures, cf)
 
-      TerrainLayer.setState((state) => ({
+      TerrainLayer.setState((/** @param {any} state */ (state) => ({
         ...state,
         transform: [
           {
@@ -529,7 +536,7 @@ export function* handleUpdateCrossSectionTerrainSettings({
           }
         },
         currentLayer
-      }))
+      })))
 
       try {
         yield call(dcChart.renderAsync)
@@ -549,8 +556,8 @@ export function* fitCrossSectionsToFilter() {
   const { charts } = yield select((state) => state)
   const byId = Object.entries(charts ?? {})
   for (const [id, chart] of byId) {
-    const hasCrossSectionLayers = chart.layers?.some((l) =>
-      isCrossSectionType(l.type)
+    const hasCrossSectionLayers = chart.layers?.some((/** @param {any} l */ (l) =>
+      isCrossSectionType(l.type))
     )
     if (isCrossSectionType(chart.type) || hasCrossSectionLayers) {
       yield call(handleUpdateCrossSectionFilters, id)

@@ -16,20 +16,23 @@ export const initialState = {
 }
 
 const reducer = {
-  [AUTOSUGGEST_ERROR](state, { error }) {
+  /** @param {any} state @param {any} param1 */
+[AUTOSUGGEST_ERROR](state, { error }) {
     return Object.assign({}, state, {
       error,
       loading: false
     })
   },
 
-  [AUTOSUGGEST_REQUEST](state) {
+  /** @param {any} state */
+[AUTOSUGGEST_REQUEST](state) {
     return Object.assign({}, state, {
       loading: true
     })
   },
 
-  [AUTOSUGGEST_SUCCESS](state, { expression, results }) {
+  /** @param {any} state @param {any} param1 */
+[AUTOSUGGEST_SUCCESS](state, { expression, results }) {
     return Object.assign({}, state, {
       error: false,
       loading: false,

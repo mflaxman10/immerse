@@ -14,14 +14,14 @@ describe("Mapbox Custom Basemap Styles Validation", () => {
   it("It should return an empty array for incorrect mapboxCustomStyles", () => {
     const configs = [{}, {}, {}]
 
-    configs[0].mapboxCustomStyles = [
+    ;/** @type {any} */(configs[0]).mapboxCustomStyles = [
       {
         wrong: "",
         keys: 0
       }
     ]
 
-    configs[1].mapboxCustomStyles = {
+    ;/** @type {any} */(configs[1]).mapboxCustomStyles = {
       label: "some layer",
       value: {}
     }

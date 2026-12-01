@@ -5,7 +5,7 @@ import { SourceSelectorOptionKeys } from "../../vega/components/SourceSelector/B
 import { toParameterSyntax } from "utils/parameters"
 import { ParameterTypes } from "components/parameters/parameters-types"
 
-export const tableToSelectorItem = (table) => {
+export const tableToSelectorItem = (/** @param {any} table */ (table) => {
   return {
     ...table,
     // If dataSource is set, use it instead of the name. name can be table name, a
@@ -14,16 +14,16 @@ export const tableToSelectorItem = (table) => {
     value: table.dataSource || table.name,
     label: table.name
   }
-}
+})
 
-export const joinToSelectorItem = (joinDataSource) => {
+export const joinToSelectorItem = (/** @param {any} joinDataSource */ (joinDataSource) => {
   return {
     value: toParameterSyntax(joinDataSource.parameter),
     type: ParameterTypes.JOIN,
     label: joinDataSource.name,
     parameter: joinDataSource.parameter
   }
-}
+})
 
 /**
  * Combines currently used datasources, tables list, and joins into one list
@@ -39,9 +39,9 @@ export function processTablesListFromDashboardState(
   joinDataSources = []
 ) {
   const currentlyUsedSources = Object.keys(dataSources).map((source) => {
-    const table = tables.find((t) => [t.name, t.dataSource].includes(source))
+    const table = tables.find((/** @param {any} t */ (t) => [t.name, t.dataSource].includes(source)))
     const joinDataSource = joinDataSources.find(
-      (jds) => toParameterSyntax(jds.parameter) === source
+      (/** @param {any} jds */ (jds) => toParameterSyntax(jds.parameter) === source)
     )
 
     if (joinDataSource) {
@@ -60,20 +60,20 @@ export function processTablesListFromDashboardState(
 
   // Add all tables that aren't in the dataSources list
   const filteredTables = tables
-    .filter((a) => !dataSources[a.name] && !dataSources[a.dataSource])
+    .filter((/** @param {any} a */ (a) => !dataSources[a.name] && !dataSources[a.dataSource]))
     .map(tableToSelectorItem)
 
   // Add all joins that aren't in dataSources or tables
   // Joins are still duplicated for some reason
   const filteredJoinDataSources = joinDataSources
-    .filter((jds) => {
+    .filter((/** @param {any} jds */ (jds) => {
       const joinParam = toParameterSyntax(jds.parameter)
       const parameterInDataSources = Boolean(dataSources[joinParam])
       const parameterInTables = Boolean(
-        tables.find((t) => t.dataSource === joinParam)
+        tables.find((/** @param {any} t */ (t) => t.dataSource === joinParam))
       )
       return !(parameterInDataSources || parameterInTables)
-    })
+    }))
     .map(joinToSelectorItem)
 
   // This is all tables below the break, combine with joins and sort

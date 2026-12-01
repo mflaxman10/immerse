@@ -36,7 +36,7 @@ export const hideModal = () => ({
   type: HIDE_MODAL
 })
 
-export const showModal = ({
+export const showModal = (/** @param {any} param0 */ ({
   type: modalType = null,
   className,
   heading,
@@ -55,12 +55,12 @@ export const showModal = ({
   secondaryAction,
   closeOnAction,
   hideCloseIcon
-})
+}))
 
-export const modalLoading = (optionalText) => ({
+export const modalLoading = (/** @param {any} optionalText */ (optionalText) => ({
   type: MODAL_LOADING,
   optionalText
-})
+}))
 
 export const modalDone = () => ({
   type: MODAL_DONE
@@ -74,7 +74,8 @@ export const closeRefreshModal = () => ({
   type: CLOSE_REFRESH_MODAL
 })
 
-export const selectorPillHover = (selector, top) => ({
+export const selectorPillHover = /** @param {any} selector @param {any} top */
+(selector, top) => ({
   type: SELECTOR_PILL_HOVER,
   selector,
   top
@@ -84,14 +85,17 @@ export const selectorPillNotHover = () => ({
   type: SELECTOR_PILL_NOT_HOVER
 })
 
-export const setSelectorPosition = (selectorType, index, position) => ({
+export const setSelectorPosition = /** @param {any} selectorType @param {any} index @param {any} position */
+(selectorType, index, position) => ({
   type: SET_SELECTOR_POSITION,
   selectorType,
   index,
   position
 })
 
-export const setSelectorPillHoverFromIndex = (id, type, index) => (
+export const setSelectorPillHoverFromIndex = /** @param {any} id @param {any} type @param {any} index */
+(id, type, index) => /** @param {any} dispatch @param {any} getState */
+(
   dispatch,
   getState
 ) => {
@@ -108,7 +112,7 @@ export const setSelectorPillHoverFromIndex = (id, type, index) => (
   dispatch(selectorPillHover(payload, top))
 }
 
-export const showDangerModal = ({
+export const showDangerModal = (/** @param {any} param0 */ ({
   className,
   title,
   message,
@@ -121,7 +125,7 @@ export const showDangerModal = ({
   message,
   primaryAction,
   secondaryAction
-})
+}))
 
 export const hideDangerModal = () => ({
   type: HIDE_DANGER_MODAL
@@ -131,7 +135,7 @@ export const showDashboardImportModal = () => ({
   type: SHOW_DASHBOARD_IMPORT_MODAL
 })
 
-export const showInfoModal = ({
+export const showInfoModal = (/** @param {any} param0 */ ({
   hideCloseIcon,
   title,
   message,
@@ -142,13 +146,13 @@ export const showInfoModal = ({
   title,
   message,
   primaryAction
-})
+}))
 
 export const hideInfoModal = () => ({
   type: HIDE_INFO_MODAL
 })
 
-export const showWarningModal = ({
+export const showWarningModal = (/** @param {any} param0 */ ({
   className = "",
   title = "",
   message = "",
@@ -161,12 +165,13 @@ export const showWarningModal = ({
   message,
   primaryAction,
   secondaryAction
-})
+}))
 
 export const hideWarningModal = () => ({
   type: HIDE_WARNING_MODAL
 })
 
+/** @param {any} bannerType */
 export function showBanner(bannerType) {
   return {
     type: SHOW_BANNER,

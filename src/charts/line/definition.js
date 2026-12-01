@@ -25,17 +25,18 @@ const lineChartDefinition = {
   Component: LineChartCreator(),
   iconId: "icon-chart-line",
   exportChartData: {
-    getChartData: (chart) => {
+    getChartData: (/** @param {any} chart */ (chart) => {
       const data = getICChartData(chart)
       const chartInternalData = { ...data }
       return exportSeriesMapper(values(chartInternalData)[0], chart)
-    },
-    getColumnKey: (column, columnIndex, groupType) =>
+    }),
+    getColumnKey: /** @param {any} column @param {any} columnIndex @param {any} groupType */
+(column, columnIndex, groupType) =>
       defaultGetColumnKey(
         column,
         columnIndex,
         groupType,
-        (colName) => colName !== "color"
+        (/** @param {any} colName */ (colName) => colName !== "color")
       )
   },
   IconComponent: function LineIconComponent() {

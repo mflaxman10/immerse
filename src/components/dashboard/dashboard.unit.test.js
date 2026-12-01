@@ -82,7 +82,8 @@ describe("Dashboard Component", () => {
     })
   })
 
-  const createDashboardElement = (props, appState = state, dispatch) =>
+  const createDashboardElement = /** @param {any} props @param {any} dispatch */
+(props, appState = state, dispatch) =>
     withStoreContext(
       <HeavyServicesProvider services={services}>
         <Router history={history}>

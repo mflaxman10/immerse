@@ -9,8 +9,10 @@
 
 export let importableStore = {}
 
+/** @type {any} */
 let savedStore = undefined
 
+/** @param {any} newStore */
 export function populateImportableStore(newStore) {
   importableStore = newStore
 }

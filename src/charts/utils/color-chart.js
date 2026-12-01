@@ -11,6 +11,7 @@ import { importableStore as store } from "store/importableStore"
 const defaultQuantitativeVal = () =>
   getColors(CHARTS_DEFAULT_COLORS).defaultQuantitative.val
 
+/** @param {any} d */
 function basicColorAccessor(d) {
   if ((d || d === 0) && !d.isAllOthers) {
     return d.color || d.color === 0 ? d.color : d.val || d
@@ -19,12 +20,14 @@ function basicColorAccessor(d) {
   return null
 }
 
+/** @param {any} measures @param {any} type */
 export function findMeasureByName(measures, type) {
   const varType =
     type === "choropleth" || type === "backendChoropleth" ? "val" : "color"
-  return measures.filter((measure) => measure.name === varType)[0]
+  return measures.filter((/** @param {any} measure */ (measure) => measure.name === varType))[0]
 }
 
+/** @param {any} defaultOtherDomain @param {any} numDomains @param {any} isMulti */
 export function aliasDefaultOtherDomain(
   defaultOtherDomain,
   numDomains,
@@ -37,24 +40,27 @@ export function aliasDefaultOtherDomain(
   return numDomains ? CHARTS_DEFAULT_OTHER_ALIASES.default : defaultOtherDomain
 }
 
+/** @param {any} key */
 function customColorDimIndex(key) {
   return parseInt(key.replace(/[^0-9.]/g, ""), 10)
 }
 
+/** @param {any} type @param {any} colorValues */
 function existingDataColorAccessor(type, colorValues) {
-  return function colorAccessor(d, i) {
+  return /** @param {any} d @param {any} i */ function colorAccessor(d, i) {
     if (type === "line" || type === "line2" || type === "histogram") {
       return i % colorValues.length
     } else if (Array.isArray(d.key0)) {
-      return d.key0.map((data) => (data.value ? data.value : data))
+      return d.key0.map((/** @param {any} data */ (data) => (data.value ? data.value : data)))
     } else {
       return d.key0
     }
   }
 }
 
+/** @param {any} chart @param {any} color */
 function customColorAccessor(chart, color) {
-  return function colorAccessor(d) {
+  return /** @param {any} d */ function colorAccessor(d) {
     return chart.colorDomain().includes(d[color.customKey])
       ? d[color.customKey]
       : aliasDefaultOtherDomain(
@@ -64,8 +70,9 @@ function customColorAccessor(chart, color) {
   }
 }
 
+/** @param {any} chart @param {any} color */
 function customMultiLineAccessor(chart, color) {
-  return function colorAccessor(d) {
+  return /** @param {any} d */ function colorAccessor(d) {
     return chart.colorDomain().includes(chart.series().keys()[d.layer])
       ? chart.series().keys()[d.layer]
       : aliasDefaultOtherDomain(
@@ -76,6 +83,7 @@ function customMultiLineAccessor(chart, color) {
   }
 }
 
+/** @param {any} chart @param {any} color */
 export function shouldRemoveLegend(chart, color) {
   if (chart.legend().legendType() !== color.type) {
     return true
@@ -86,6 +94,7 @@ export function shouldRemoveLegend(chart, color) {
   }
 }
 
+/** @param {any} chart @param {any} color @param {any} type @param {any} colorMeasure @param {any} data @param {any} colorDomain */
 export function colorChartWithMeasure(
   chart,
   color,
@@ -106,7 +115,7 @@ export function colorChartWithMeasure(
     .range(color.reverse ? colorRange.slice(0).reverse() : colorRange)
 
   if (data) {
-    const sliceData = data.filter((datum) => !datum.isAllOthers)
+    const sliceData = data.filter((/** @param {any} datum */ (datum) => !datum.isAllOthers))
     colorScale.domain(d3.extent(sliceData, basicColorAccessor))
   }
 
@@ -126,6 +135,7 @@ export function colorChartWithMeasure(
   }
 }
 
+/** @param {any} chart @param {any} color @param {any} type */
 function colorChartWithExistingData(chart, color, type) {
   const colorValues = color.reverse ? color.val.slice(0).reverse() : color.val
   if (type === "number") {
@@ -137,6 +147,7 @@ function colorChartWithExistingData(chart, color, type) {
   }
 }
 
+/** @param {any} chart @param {any} color @param {any} dimensions */
 export function colorChartWithCustomColors(chart, color, dimensions) {
   /* eslint complexity: ["error", 25] */ // this function is too complex. Sorry.
   const colorScale = d3.scale
@@ -193,6 +204,7 @@ export function colorChartWithCustomColors(chart, color, dimensions) {
   return colorScale
 }
 
+/** @param {any} chart @param {any} param1 @param {any} callback @param {any} mapping */
 export default function colorChart(
   chart,
   { type, color, measures, dimensions, colorDomain },
@@ -200,10 +212,10 @@ export default function colorChart(
   mapping
 ) {
   const colorMeasure = findMeasureByName(measures, type)
-  const chartState = store.getState().charts[chart.id]
-  const sharedSettings = store.getState().sharedSettings
+  const chartState = /** @type {any} */(store).getState().charts[chart.id]
+  const sharedSettings = /** @type {any} */(store).getState().sharedSettings
   const foundMapping = sharedSettings?.mappings.find(
-    (m) => m.id === chartState?.color?.paletteMappingId
+    (/** @param {any} m */ (m) => m.id === chartState?.color?.paletteMappingId)
   )?.mapping
   const paletteMapping = mapping ?? foundMapping ?? null
 
@@ -214,7 +226,8 @@ export default function colorChart(
   }
 
   if (colorMeasure && type !== "pointmap" && type !== "backendScatter") {
-    return chart.dataAsync((error, data) => {
+    return chart.dataAsync(/** @param {any} error @param {any} data */
+(error, data) => {
       if (error) {
         return callback(error)
       } else {
@@ -230,7 +243,7 @@ export default function colorChart(
         return callback(null, data)
       }
     })
-  } else if (color.isCustom && CHARTS[type].customColorable) {
+  } else if (color.isCustom && /** @type {any} */(CHARTS)[type].customColorable) {
     colorChartWithCustomColors(chart, color, dimensions)
     return callback()
   } else {

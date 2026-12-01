@@ -7,6 +7,7 @@ function now() {
   }
 }
 
+/** @param {any} datepart @param {any} number @param {any} add */
 function dateDiff(datepart, number, add) {
   return {
     operator: "DATEDIFF",
@@ -16,6 +17,7 @@ function dateDiff(datepart, number, add) {
   }
 }
 
+/** @param {any} datepart @param {any} number @param {any} date */
 function dateAdd(datepart, number, date) {
   return {
     datepart,

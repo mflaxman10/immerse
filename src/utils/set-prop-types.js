@@ -9,8 +9,8 @@
  * React-version blocker, just a dependency to shed.
  */
 export default function setPropTypes(propTypes) {
-  return (Component) => {
+  return (/** @param {any} Component */ (Component) => {
     Component.propTypes = propTypes
     return Component
-  }
+  })
 }

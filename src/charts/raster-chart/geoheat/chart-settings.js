@@ -24,27 +24,27 @@ const GeoheatChartSettings = () => {
   const dispatch = useDispatch()
   const { chart, chartId } = useCurrentEditingChart()
   const onValueChangeWithGapSize = useCallback(
-    (value) => {
+    (/** @param {any} value */ (value) => {
       dispatch(GeoHeatActions.setPixelSize(chartId, value))
-    },
+    }),
     [dispatch, chartId]
   )
 
   const onValueChangeWithMarkType = useCallback(
-    (value) => {
+    (/** @param {any} value */ (value) => {
       dispatch(GeoHeatActions.setMarkType(chartId, value))
-    },
+    }),
     [dispatch, chartId]
   )
 
   const onValueChangeWithOpacity = useCallback(
-    (value) => {
+    (/** @param {any} value */ (value) => {
       dispatch(
         RasterChartActions.updateRasterChart(chartId, {
           opacity: (value / 100).toFixed(2)
         })
       )
-    },
+    }),
     [dispatch, chartId]
   )
 

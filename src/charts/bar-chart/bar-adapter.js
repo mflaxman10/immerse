@@ -11,12 +11,15 @@ import { BIN_TRANSLATION } from "utils/time-helpers"
 import { process } from "utils/ImmerseSQLPlusPlus/parser"
 import { immerseAutoFormatter } from "utils/auto-formatter"
 
+/** @param {any} groupName */
 export function dcAdapter(groupName) {
-  let _dimension = null // eslint-disable-line no-underscore-dangle
+  /** @type {any} */
+let _dimension = null // eslint-disable-line no-underscore-dangle
   const _groupName = groupName // eslint-disable-line no-underscore-dangle
   const events = dispatch("redrawGroup")
 
-  function setDimension(dim) {
+  /** @param {any} dim */
+function setDimension(dim) {
     _dimension = dim
   }
 
@@ -34,7 +37,8 @@ export function dcAdapter(groupName) {
     return _dimension.group().writeFilter()
   }
 
-  function filter(_filters) {
+  /** @param {any} _filters */
+function filter(_filters) {
     if (!_filters || !_filters.length) {
       filterAll()
       return
@@ -50,7 +54,7 @@ export function dcAdapter(groupName) {
   // create a chart that will allow us to hook into a dc render & redraw calls.
   let dummyChart = dc.baseMixin({})
   // dataAsync is a potential hook for introducing a loading state for the chart
-  dummyChart.dataAsync = (callback) => callback()
+  dummyChart.dataAsync = (/** @param {any} callback */ (callback) => callback())
   dummyChart._doRender = renderRedraw // eslint-disable-line no-underscore-dangle
   dummyChart._doRedraw = renderRedraw // eslint-disable-line no-underscore-dangle
   dummyChart.dimension({})
@@ -90,10 +94,12 @@ export function dcAdapter(groupName) {
   }
 }
 
+/** @param {any} object @param {any} value */
 function getKeyByValue(object, value) {
   return Object.keys(object).find((key) => object[key] === value)
 }
 
+/** @param {any} parentNode */
 export default function barChart(parentNode) {
   let cfg = {
     parentNode,
@@ -160,7 +166,8 @@ export default function barChart(parentNode) {
     ...BIN_TRANSLATION
   }
 
-  function setConfig(_config) {
+  /** @param {any} _config */
+function setConfig(_config) {
     cfg = Object.assign({}, cfg, _config)
     let height = cfg.height || "auto"
     let width = cfg.width || "auto"
@@ -194,7 +201,7 @@ export default function barChart(parentNode) {
       // common
       margin: {
         top: cfg.margin.top,
-        right: cfg.hasRightAxis ? cfg.margin.right * 2 : cfg.margin.right,
+        right: /** @type {any} */(cfg).hasRightAxis ? cfg.margin.right * 2 : cfg.margin.right,
         bottom: cfg.margin.bottom,
         left: cfg.margin.left
       },
@@ -248,7 +255,7 @@ export default function barChart(parentNode) {
       // binning
       binningResolution: binTranslation[cfg.timeBin],
       binningIsAuto: cfg.autoBin,
-      binningIsEnabled: cfg.binningIsEnabled,
+      binningIsEnabled: /** @type {any} */(cfg).binningIsEnabled,
 
       // bars/data ordering/sorting
       sortBy: cfg.sortBy,
@@ -269,7 +276,7 @@ export default function barChart(parentNode) {
       yLabel: cfg.hasLeftAxis ? cfg.yAxisLabel : "",
 
       // stackedBar specific
-      barSpacingPercent: cfg.barSpacingPercent,
+      barSpacingPercent: /** @type {any} */(cfg).barSpacingPercent,
       selectedKeys: cfg.selectedKeys,
       stackOffset: "stackOffsetDiverging"
     })
@@ -281,14 +288,14 @@ export default function barChart(parentNode) {
     // [SCAFFOLDING]: TO DO: get correct events for bar chart, do we include binning?
     cache.chart
       .getEvents()
-      .onBinning("change", (d) => {
+      .onBinning("change", (/** @param {any} d */ (d) => {
         if (d.name === "auto") {
           events.call("autoBinToggle", this, { isSelected: d.isSelected })
         } else {
           const bin = getKeyByValue(binTranslation, d.name)
           events.call("binChange", this, bin)
         }
-      })
+      }))
       .onDomainEditor("domainChange", (...args) =>
         events.call("domainChange", this, ...args)
       )
@@ -310,23 +317,27 @@ export default function barChart(parentNode) {
     return this
   }
 
-  function setData(_data, configSpec) {
+  /** @param {any} _data @param {any} configSpec */
+function setData(_data, configSpec) {
     cache.data = transformData(_data, configSpec)
     setTransformedData(cache.data)
     return this
   }
 
-  function setTransformedData(_transformedData) {
+  /** @param {any} _transformedData */
+function setTransformedData(_transformedData) {
     cache.chart.setData(_transformedData)
 
     if (cache.brush) {
-      cache.brush.update()
+      ;/** @type {any} */(cache.brush).update()
     }
     return this
   }
 
-  function groupBy(xs, key, groupNulls = false) {
-    return xs.reduce((accum, x) => {
+  /** @param {any} xs @param {any} key */
+function groupBy(xs, key, groupNulls = false) {
+    return xs.reduce(/** @param {any} accum @param {any} x */
+(accum, x) => {
       if (x[key] === null && !groupNulls) {
         return accum
       }
@@ -336,7 +347,8 @@ export default function barChart(parentNode) {
     }, {})
   }
 
-  function mapKey(key) {
+  /** @param {any} key */
+function mapKey(key) {
     if (Array.isArray(key)) {
       return key[0]
     } else if (key === null) {
@@ -345,7 +357,8 @@ export default function barChart(parentNode) {
     return key
   }
 
-  function shouldTransformPercentage(configSpec) {
+  /** @param {any} configSpec */
+function shouldTransformPercentage(configSpec) {
     return Boolean(
       configSpec.percentageViewEnabled &&
         (configSpec.chartType === "stackedBar" ||
@@ -354,13 +367,14 @@ export default function barChart(parentNode) {
   }
 
   // [SCAFFOLDING]: TO DO: verify data transformation for bar chart
-  function transformData(_data, configSpec) {
+  /** @param {any} _data @param {any} configSpec */
+function transformData(_data, configSpec) {
     if (_data[0] && _data[0].key1 && configSpec.topN) {
       const cleanedData = _data.filter(
-        (d) =>
+        (/** @param {any} d */ (d) =>
           typeof d.key1 !== "undefined" &&
           d.key1 !== "undefined" &&
-          d.key1 !== null
+          d.key1 !== null)
       )
 
       const transformedData = shouldTransformPercentage(configSpec)
@@ -370,36 +384,39 @@ export default function barChart(parentNode) {
       const groups = groupBy(transformedData, "key1")
       // to do: validate configSpec.topN with groups and color palette
 
-      const series = configSpec.topN.map((d, i) => ({
+      const series = configSpec.topN.map(/** @param {any} d @param {any} i */
+(d, i) => ({
         group: 0, // will always be zero as there's no 2nd axis with series
         id: i,
         label: process(d, { useDisplayName: true }),
         values: groups[d]
           ? groups[d]
-              .map((dB) => ({
+              .map((/** @param {any} dB */ (dB) => ({
                 x: mapKey(dB.key0),
                 y: dB.val,
                 ...(dB.countval && { countval: dB.countval }),
                 ...(dB.absoluteval && { absoluteval: dB.absoluteval })
-              }))
+              })))
               .reverse()
           : []
       }))
 
       return { series }
     } else {
-      const series = []
-      configSpec.measures.forEach((measure, i) => {
+      /** @type {any} */
+const series = []
+      configSpec.measures.forEach(/** @param {any} measure @param {any} i */
+(measure, i) => {
         series[i] = {
           group: measure.yAxisOrientation === Y_AXIS_ORIENTATIONS.RIGHT ? 1 : 0, // will be non-zero for 2nd axis
           id: i,
           label: process(getLabel(measure), { useDisplayName: true }),
           values: _data
-            .map((d) => ({
+            .map((/** @param {any} d */ (d) => ({
               x: mapKey(d.key0),
               y: d[`val${i ? i : ""}`],
               ...(d.countval && { countval: d.countval })
-            }))
+            })))
             .reverse()
         }
       })

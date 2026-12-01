@@ -12,7 +12,7 @@ import ParameterSelectorInput from "components/parameter-selector-input"
 import "./styles.scss"
 import { PopoverOrientation } from "components/parameter-selector-input/constants"
 
-const ChartTitle = ({
+const ChartTitle = (/** @param {any} param0 */ ({
   chartType,
   id,
   isEditMode,
@@ -45,9 +45,9 @@ const ChartTitle = ({
       processParameters(title, {
         chartId: id,
         token: "chartTitle",
-        onProcessComplete: ({ processedParameterValues }) => {
+        onProcessComplete: (/** @param {any} param0 */ ({ processedParameterValues }) => {
           setParametersInTitle(processedParameterValues)
-        }
+        })
       })
     )
   }, [id, parameterValues, title])
@@ -56,11 +56,11 @@ const ChartTitle = ({
     if (isFocused && inputRef.current) {
       // It might make sense to only select all if the title has
       // never been edited, i.e. it's the default auto-generated title
-      inputRef.current.select()
+      ;/** @type {any} */(inputRef.current).select()
     }
   }, [isFocused])
 
-  const handleBlur = (e) => {
+  const handleBlur = (/** @param {any} e */ (e) => {
     setIsFocused(false)
     setShowTooltip(false)
     setInputValue(e.target.value)
@@ -68,7 +68,7 @@ const ChartTitle = ({
     if (e.target.value !== title) {
       updateChartTitle(e.target.value)
     }
-  }
+  })
 
   const handleClick = () => {
     if (isEditMode) {
@@ -76,9 +76,9 @@ const ChartTitle = ({
     }
   }
 
-  const updateInput = (e) => {
+  const updateInput = (/** @param {any} e */ (e) => {
     setInputValue(e.target.value)
-  }
+  })
 
   const getPlaceHolderText = () => {
     const callToAction = ["table", "text"].includes(chartType)
@@ -178,6 +178,6 @@ const ChartTitle = ({
       )}
     </div>
   )
-}
+})
 
 export default React.memo(ChartTitle)

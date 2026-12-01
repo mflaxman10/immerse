@@ -34,28 +34,30 @@ import {
   isChartMultiSource
 } from "./helpers/multi-source-helpers"
 
+/** @param {any} selectorType @param {any} chartType */
 export function isFiniteSelector(selectorType, chartType) {
   switch (selectorType) {
     case "measures":
-      return CHARTS[chartType].maxMeasures !== Infinity
+      return /** @type {any} */(CHARTS)[chartType].maxMeasures !== Infinity
     case "dimensions":
       return (
-        CHARTS[chartType].maxDimensions !== Infinity &&
-        CHARTS[chartType].maxDimensions !== 0
+        /** @type {any} */(CHARTS)[chartType].maxDimensions !== Infinity &&
+        /** @type {any} */(CHARTS)[chartType].maxDimensions !== 0
       )
     default:
       return false
   }
 }
 
-export const maybeRemoveColorDomainAndRange = (
+export const maybeRemoveColorDomainAndRange = /** @param {any} chartId @param {any} name @param {any} selectorType @param {any} isFinalSelector @param {any} multiSourceIndex @param {any} isMultiSource */
+(
   chartId,
   name,
   selectorType,
   isFinalSelector,
   multiSourceIndex,
   isMultiSource
-) => (charts) => {
+) => (/** @param {any} charts */ (charts) => {
   const newCharts = { ...charts }
   if (
     selectorType === "dimensions" ||
@@ -90,8 +92,9 @@ export const maybeRemoveColorDomainAndRange = (
     }
   }
   return newCharts
-}
+})
 
+/** @param {any} chartId @param {any} chartType @param {any} param2 */
 export function maybeRemoveOrClearSelector(
   chartId,
   chartType,
@@ -111,10 +114,10 @@ export function maybeRemoveOrClearSelector(
 
 export const restrictedDimensionTypeKey = "restrictedDimensionType"
 
-const filterSetDimensions = (dimensions = []) =>
-  dimensions.filter(({ label, name }) => name === "X Axis" && Boolean(label))
+const filterSetDimensions = (/** @param {any} dimensions */ (dimensions = []) =>
+  dimensions.filter(({ label, name }) => name === "X Axis" && Boolean(label)))
 
-const maybeRemoveDimensionRestriction = (chartId) => (charts) => {
+const maybeRemoveDimensionRestriction = (/** @param {any} chartId */ (chartId) => (/** @param {any} charts */ (charts) => {
   // If it's not multisource, always unrestrict
   const chart = charts[chartId]
   if (
@@ -126,9 +129,10 @@ const maybeRemoveDimensionRestriction = (chartId) => (charts) => {
 
   // If it is multisource AND no x-axis dimensions are set, dissoc
   return charts
-}
+}))
 
-const maybeResetSortColumn = (selectorType, chart, chartId, selectorIndex) => (
+const maybeResetSortColumn = /** @param {any} selectorType @param {any} chart @param {any} chartId @param {any} selectorIndex */
+(selectorType, chart, chartId, selectorIndex) => (/** @param {any} state */ (
   state
 ) => {
   const { sortColumn } = chart
@@ -166,16 +170,17 @@ const maybeResetSortColumn = (selectorType, chart, chartId, selectorIndex) => (
   } else {
     return state
   }
-}
+})
 
-const resetCustomKey = (
+const resetCustomKey = /** @param {any} chart @param {any} chartId @param {any} selectorType @param {any} selectorIndex @param {any} value @param {any} multiSourceIndex */
+(
   chart,
   chartId,
   selectorType,
   selectorIndex,
   value,
   multiSourceIndex
-) => (state) => {
+) => (/** @param {any} state */ (state) => {
   if (
     (chart.type === "line" ||
       chart.type === "line2" ||
@@ -219,8 +224,9 @@ const resetCustomKey = (
   } else {
     return state
   }
-}
+})
 
+/** @param {any} charts @param {any} param1 */
 export default function removeSelectorReducer(
   charts,
   { chartId, selectorType, selectorIndex }
@@ -267,10 +273,11 @@ export default function removeSelectorReducer(
 // TODO: multiSource
 // Figure out what use case in UI hits this and if it needs to be fixed
 // for multi-source color hash
+/** @param {any} chartId @param {any} selectorType */
 function maybeRemoveColorByDimension(chartId, selectorType) {
   const colorIsCustomLens = lensPath([chartId, "color", "isCustom"])
   const colorByDimensionLens = lensPath([chartId, "colorByDimension"])
-  return (charts) => {
+  return (/** @param {any} charts */ (charts) => {
     // Clear color by dimension if any dimension is removed
     if (selectorType === "dimensions" && view(colorByDimensionLens, charts)) {
       return compose(
@@ -280,5 +287,5 @@ function maybeRemoveColorByDimension(chartId, selectorType) {
     } else {
       return charts
     }
-  }
+  })
 }

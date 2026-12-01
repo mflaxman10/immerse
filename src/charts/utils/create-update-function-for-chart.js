@@ -20,24 +20,26 @@ const EVENT_UPDATES = [
 
 const RENDER_UPDATES = ["height", "width", "geoJson"]
 
-export const shouldNotUpdate = (chart, changes) =>
+export const shouldNotUpdate = /** @param {any} chart @param {any} changes */
+(chart, changes) =>
   (changes.height === 0 && changes.width === 0) ||
   (chart.height() === changes.height && chart.width() === changes.width)
 
-export const createUpdateArray = (changes) => {
+export const createUpdateArray = (/** @param {any} changes */ (changes) => {
   const isClearingRangeAndFocusChart = changes.rangeFilter && changes.filters
   return isClearingRangeAndFocusChart
     ? ["rangeFilter", "filters"]
     : Object.keys(changes)
-}
+})
 
+/** @param {any} generalUpdate @param {any} updateMethods */
 export default function createUpdateFunctionForChart(
   generalUpdate,
   updateMethods
 ) {
-  return function withDispatch(dispatch) {
+  return /** @param {any} dispatch */ function withDispatch(dispatch) {
     const applyRedrawOrRender = applyRedrawOrRenderWithDispatch(dispatch)
-    return function updateFunctionForChart(chart, changes, nextChartSpec) {
+    return /** @param {any} chart @param {any} changes @param {any} nextChartSpec */ function updateFunctionForChart(chart, changes, nextChartSpec) {
       if (shouldNotUpdate(chart, changes)) {
         return
       } else {
@@ -72,6 +74,7 @@ export default function createUpdateFunctionForChart(
   }
 }
 
+/** @param {any} applyRedrawOrRender @param {any} nextChartSpec @param {any} updateType @param {any} chart @param {any} diff */
 function applyUpdate(
   applyRedrawOrRender,
   nextChartSpec,
@@ -88,6 +91,7 @@ function applyUpdate(
   }
 }
 
+/** @param {any} updateType */
 function shouldApplyAsyncUpdate(updateType) {
   switch (updateType) {
     case "geoJson":
@@ -97,6 +101,7 @@ function shouldApplyAsyncUpdate(updateType) {
   }
 }
 
+/** @param {any} chartType @param {any} updateType */
 function shouldApplyColor(chartType, updateType) {
   switch (updateType) {
     case "measures":
@@ -113,6 +118,7 @@ function shouldApplyColor(chartType, updateType) {
   }
 }
 
+/** @param {any} updateKeys @param {any} diff */
 function renderNeeded(updateKeys, diff) {
   return (
     intersects(
@@ -123,12 +129,13 @@ function renderNeeded(updateKeys, diff) {
   )
 }
 
+/** @param {any} dispatch */
 function applyRedrawOrRenderWithDispatch(dispatch) {
-  return function applyRedrawOrRender(dcChart, diff, chartSpec) {
+  return /** @param {any} dcChart @param {any} diff @param {any} chartSpec */ function applyRedrawOrRender(dcChart, diff, chartSpec) {
     const updateKeys = Object.keys(diff)
     const filterUpdate =
       updateKeys.includes("filters") || updateKeys.includes("rangeFilter")
-    const isHeatChart = chartSpec.type === CHART_TYPES.HEAT
+    const isHeatChart = chartSpec.type === /** @type {any} */(CHART_TYPES).HEAT
     // We have to kick this off for heat so that crossfilter updates count widget
     if (isHeatChart && filterUpdate) {
       dispatch(
@@ -141,7 +148,7 @@ function applyRedrawOrRenderWithDispatch(dispatch) {
     } else if (
       intersects(RENDER_UPDATES, updateKeys) ||
       isHeatChart ||
-      ([CHART_TYPES.LINE, CHART_TYPES.HISTOGRAM].includes(chartSpec.type) &&
+      ([/** @type {any} */(CHART_TYPES).LINE, /** @type {any} */(CHART_TYPES).HISTOGRAM].includes(chartSpec.type) &&
         renderNeeded(updateKeys, diff))
     ) {
       dispatch(renderChart(dcChart, dcChart.id))

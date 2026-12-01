@@ -7,7 +7,7 @@ import { useChart, useChartData, useChartDataQuery } from "charts/utils/hooks"
 
 import "./chart.scss"
 
-const ChartTemplate = ({ id }) => {
+const ChartTemplate = (/** @param {any} param0 */ ({ id }) => {
   const chart = useChart(id)
   const data = useChartData(id, { forceAggregate: true })
   const dataQuery = useChartDataQuery(id, { forceAggregate: true })
@@ -23,6 +23,6 @@ const ChartTemplate = ({ id }) => {
       </div>
     </div>
   )
-}
+})
 
 export default ChartTemplate

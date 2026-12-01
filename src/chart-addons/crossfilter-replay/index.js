@@ -51,7 +51,8 @@ import ChartAddonContainer from "chart-addons/ChartAddonContainer"
 
 import "./crossfilter-replay.scss"
 
-const insertAtIndex = (array, idx, val) => {
+const insertAtIndex = /** @param {any} array @param {any} idx @param {any} val */
+(array, idx, val) => {
   const copy = [...array]
   while (idx >= copy.length) {
     copy[idx] = undefined
@@ -63,6 +64,7 @@ const insertAtIndex = (array, idx, val) => {
 
 // Thank you, Stackoverflow!
 // https://stackoverflow.com/questions/2998784/how-to-output-numbers-with-leading-zeros-in-javascript
+/** @param {any} num @param {any} size */
 function pad(num, size, padder = "0") {
   num = num.toString()
   while (num.length < size) {
@@ -71,9 +73,9 @@ function pad(num, size, padder = "0") {
   return num
 }
 
-const defaultCalculateFrames = ({ frames }) => frames
+const defaultCalculateFrames = (/** @param {any} param0 */ ({ frames }) => frames)
 
-const UnMemoizedCrossFilterReplay = ({
+const UnMemoizedCrossFilterReplay = (/** @param {any} param0 */ ({
   updateFilterAtFrame,
   filter,
   setCrossFilter,
@@ -125,9 +127,9 @@ const UnMemoizedCrossFilterReplay = ({
   } = useChartAddonSetters({ chartAddonId })
 
   if (camera) {
-    updateFilterAtFrame = ({ filter: f, frame }) => {
+    updateFilterAtFrame = (/** @param {any} param0 */ ({ filter: f, frame }) => {
       return f[frame - 1]
-    }
+    })
   }
 
   const recalculatedFrames = calculateFrames({
@@ -234,7 +236,7 @@ const UnMemoizedCrossFilterReplay = ({
             Controlling:
             <CustomSelector
               currentValue={downloadId}
-              onChange={(v) => setDownloadId(v)}
+              onChange={(/** @param {any} v */ (v) => setDownloadId(v))}
               options={chartTitlesArray}
             />
           </div>
@@ -255,7 +257,7 @@ const UnMemoizedCrossFilterReplay = ({
 
           <TimeSelector
             duration={duration / 1000}
-            callback={(v) => setDuration(v * 1000)}
+            callback={(/** @param {any} v */ (v) => setDuration(v * 1000))}
           />
         </div>
         <div className="crossfilter-replay-control">
@@ -275,7 +277,7 @@ const UnMemoizedCrossFilterReplay = ({
                 <Tooltip content="advance by units" enterDelay={500}>
                   <CustomSelector
                     currentValue={advanceByUnits}
-                    onChange={(v) => setAdvanceByUnits(v)}
+                    onChange={(/** @param {any} v */ (v) => setAdvanceByUnits(v))}
                     options={availableAdvanceByUnits}
                   />
                 </Tooltip>
@@ -359,7 +361,7 @@ const UnMemoizedCrossFilterReplay = ({
       </div>
     </ChartAddonContainer>
   )
-}
+})
 
 export const CrossFilterReplay = React.memo(UnMemoizedCrossFilterReplay)
 

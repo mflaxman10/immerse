@@ -24,7 +24,7 @@ import {
   percentageEnabledForPieMeasure
 } from "./pie-chart"
 
-const PieChartSettings = (props) => {
+const PieChartSettings = (/** @param {any} props */ (props) => {
   const allOthersEnabled =
     props.chart.measures[0] &&
     allOthersEnabledForPieMeasure(props.chart.measures[0])
@@ -32,9 +32,9 @@ const PieChartSettings = (props) => {
     props.chart.measures[0] &&
     percentageEnabledForPieMeasure(props.chart.measures[0])
 
-  const onValueChangeWithPieStyle = (value) => {
+  const onValueChangeWithPieStyle = (/** @param {any} value */ (value) => {
     props.updateChart(props.id, { pieStyle: value })
-  }
+  })
 
   const { id, updateChart } = props
   const { showPercentValues, showAllOthers } = props.chart
@@ -54,7 +54,7 @@ const PieChartSettings = (props) => {
   )
 
   const onValueChangeWithNumberOfGroups = useCallback(
-    (groups) => {
+    (/** @param {any} groups */ (groups) => {
       if (
         props.chart?.dcFlag &&
         props.chart.cap !== groups &&
@@ -63,13 +63,13 @@ const PieChartSettings = (props) => {
         resetD3ChartDomainRange(props.chart)
       }
       props.onValueChangeWithCap(groups)
-    },
+    }),
     [props]
   )
 
   const sharedSettings = useSharedSettings()
   const appliedMapping = sharedSettings.mappings?.find(
-    (m) => m.id === props.chart.color?.paletteMappingId
+    (/** @param {any} m */ (m) => m.id === props.chart.color?.paletteMappingId)
   )
   const showPaletteMappings =
     useSharedSettingsEnabled() &&
@@ -176,6 +176,6 @@ const PieChartSettings = (props) => {
       />
     </div>
   )
-}
+})
 
 export default PieChartSettings

@@ -3,8 +3,9 @@
 
 import React from "react"
 
+/** @param {any} listener */
 export default function withKeyPressListener(listener) {
-  return (BaseElement) =>
+  return (/** @param {any} BaseElement */ (BaseElement) =>
     class KeyPressListener extends React.Component {
       componentDidMount() {
         window.addEventListener("keydown", this.handleKeyPress)
@@ -12,11 +13,11 @@ export default function withKeyPressListener(listener) {
       componentWillUnmount() {
         window.removeEventListener("keydown", this.handleKeyPress)
       }
-      handleKeyPress = (e) => {
+      handleKeyPress = (/** @param {any} e */ (e) => {
         listener(this.props)(e)
-      }
+      })
       render() {
         return <BaseElement {...this.props} />
       }
-    }
+    })
 }

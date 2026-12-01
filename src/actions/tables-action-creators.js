@@ -32,12 +32,13 @@ export {
 export const DROP_METHOD_NAME = "DROP"
 export const TRUNCATE_METHOD_NAME = "TRUNCATE"
 
-export const setTablePickerSearchVal = (searchVal) => ({
+export const setTablePickerSearchVal = (/** @param {any} searchVal */ (searchVal) => ({
   type: SET_TABLE_PICKER_SEARCH_VAL,
   payload: searchVal
-})
+}))
 
-export const selectPreviewTable = (name, index) => ({
+export const selectPreviewTable = /** @param {any} name @param {any} index */
+(name, index) => ({
   type: SELECT_PREVIEW_TABLE,
   name,
   index
@@ -47,35 +48,38 @@ export const resetPreviewDataSource = () => ({
   type: RESET_PREVIEW_TABLE
 })
 
-export const addTablesWithMetaSuccess = (tablesWithMeta) => ({
+export const addTablesWithMetaSuccess = (/** @param {any} tablesWithMeta */ (tablesWithMeta) => ({
   type: ADD_TABLES_WITH_META_SUCCESS,
   tablesWithMeta
-})
+}))
 
 export const confirmAddTablesError = () => ({
   type: CONFIRM_TABLES_TRANSACTION_ERROR
 })
 
-export const dropDataSourceSuccess = (tableName) => ({
+export const dropDataSourceSuccess = (/** @param {any} tableName */ (tableName) => ({
   type: DROP_TABLE_SUCCESS,
   tableName
-})
+}))
 
-export const truncTableSuccess = (tableName) => ({
+export const truncTableSuccess = (/** @param {any} tableName */ (tableName) => ({
   type: TRUNC_TABLE_SUCCESS,
   tableName
-})
+}))
 
-export const handleDropDataSourceSuccess = (dataSource, dispatch) => {
+export const handleDropDataSourceSuccess = /** @param {any} dataSource @param {any} dispatch */
+(dataSource, dispatch) => {
   dispatch(dropDataSourceSuccess(dataSource))
   dispatch(resetPreviewDataSource())
 }
 
-export const dropDataSource = (
+export const dropDataSource = /** @param {any} dataSourceName @param {any} isView @param {any} dataSourceDescriptor */
+(
   dataSourceName,
   isView,
   dataSourceDescriptor
-) => (dispatch, getState, services) => {
+) => /** @param {any} dispatch @param {any} getState @param {any} services */
+(dispatch, getState, services) => {
   const method = isView ? "VIEW" : "TABLE"
   dispatch(startDataManagerRequest())
   return dataSourceDescriptor.table_type === TTableType.FOREIGN
@@ -90,7 +94,7 @@ export const dropDataSource = (
         })
     : new Promise((resolve, reject) => {
         const query = `${DROP_METHOD_NAME} ${method} ${dataSourceName}`
-        services.get("DbCon").query(query, {}, (error) => {
+        services.get("DbCon").query(query, {}, (/** @param {any} error */ (error) => {
           if (error) {
             dispatch(dataManagerTransactionError(error))
             reject(error, query)
@@ -98,20 +102,22 @@ export const dropDataSource = (
             handleDropDataSourceSuccess(dataSourceName, dispatch)
             resolve(dataSourceName)
           }
-        })
+        }))
       })
 }
 
-export const handleTruncTableSuccess = (tableName, dispatch) => {
+export const handleTruncTableSuccess = /** @param {any} tableName @param {any} dispatch */
+(tableName, dispatch) => {
   dispatch(truncTableSuccess(tableName))
   dispatch(getDataSourcePreview(tableName))
 }
 
-export const truncTable = (tableName) => (dispatch, getState, services) => {
+export const truncTable = (/** @param {any} tableName */ (tableName) => /** @param {any} dispatch @param {any} getState @param {any} services */
+(dispatch, getState, services) => {
   dispatch(startDataManagerRequest())
   return new Promise((resolve, reject) => {
     const query = `${TRUNCATE_METHOD_NAME} TABLE ${tableName}`
-    services.get("DbCon").query(query, {}, (error) => {
+    services.get("DbCon").query(query, {}, (/** @param {any} error */ (error) => {
       if (error) {
         dispatch(dataManagerTransactionError(error))
         reject(error, query)
@@ -119,19 +125,20 @@ export const truncTable = (tableName) => (dispatch, getState, services) => {
         handleTruncTableSuccess(tableName, dispatch)
         resolve(tableName)
       }
-    })
+    }))
   })
-}
+})
 
-export const getTablesWithMeta = () => (dispatch, getState, services) => {
+export const getTablesWithMeta = () => /** @param {any} dispatch @param {any} getState @param {any} services */
+(dispatch, getState, services) => {
   dispatch(startDataManagerRequest())
   return services
     .get("DbCon")
     .getTablesWithMetaAsync()
-    .then((tablesWithMeta) => {
+    .then((/** @param {any} tablesWithMeta */ (tablesWithMeta) => {
       dispatch(addTablesWithMetaSuccess(tablesWithMeta))
-    })
-    .catch((error) => {
+    }))
+    .catch((/** @param {any} error */ (error) => {
       dispatch(dataManagerTransactionError(error))
-    })
+    }))
 }

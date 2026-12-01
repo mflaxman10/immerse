@@ -12,8 +12,9 @@ import action from "utils/redux/action"
 // Arbitrary constant previously set to 20, increased to 500 after manual perf testing.
 export const NUM_RESULTS = 500
 
+/** @param {any} columnName @param {any} searchString @param {any} dataSource */
 export function populateAutosuggest(columnName, searchString, dataSource) {
-  return (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ (dispatch, getState, services) => {
     const expression = columnName
     dispatch(action(AUTOSUGGEST_REQUEST))
     const dimension = services
@@ -27,11 +28,11 @@ export function populateAutosuggest(columnName, searchString, dataSource) {
     const group = dimension.group().reduceCount()
     return group
       .topAsync(NUM_RESULTS, 0, null)
-      .then((results) =>
+      .then((/** @param {any} results */ (results) =>
         dispatch(
           action(AUTOSUGGEST_SUCCESS, {
             expression,
-            results: results.map((item) => {
+            results: results.map((/** @param {any} item */ (item) => {
               return {
                 value: item.key0,
                 label: String(item.key0),
@@ -39,15 +40,15 @@ export function populateAutosuggest(columnName, searchString, dataSource) {
                 val: item.val,
                 count: item.val
               }
-            })
+            }))
           })
-        )
+        ))
       )
       .then(() => {
         dimension.dispose()
       })
-      .catch((error) => {
+      .catch((/** @param {any} error */ (error) => {
         dispatch(action(AUTOSUGGEST_ERROR, { error }))
-      })
+      }))
   }
 }

@@ -8,7 +8,7 @@ import {
 
 // For use in utilities
 export const isCrossSectionTerrainEnabled = () =>
-  getFeatureFlag(available_feature_flags.ENABLE_CROSS_SECTION_TERRAIN_CHART)
+  getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_CROSS_SECTION_TERRAIN_CHART)
 
 // Same for use in components
 export const useCrossSectionTerrainEnabled = () =>

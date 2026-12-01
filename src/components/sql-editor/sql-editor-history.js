@@ -23,17 +23,17 @@ import {
   useImmerseUITheme
 } from "utils/theme/use-immerse-ui-theme"
 
-const mapStateToProps = ({
+const mapStateToProps = (/** @param {any} param0 */ ({
   sqlEditor: { history, loadingHistory, loadedHistory }
 }) => ({
   history,
   loadingHistory,
   loadedHistory
-})
+}))
 
 const connector = connect(mapStateToProps)
 
-const SqlEditorHistory = ({
+const SqlEditorHistory = (/** @param {any} param0 */ ({
   history,
   insertAtCursor,
   loadingHistory,
@@ -61,7 +61,8 @@ const SqlEditorHistory = ({
             Queries you run will appear here.
           </div>
         )}
-        {history.map((query, index) => (
+        {history.map(/** @param {any} query @param {any} index */
+(query, index) => (
           <SqlEditorHistoryItem
             item={query}
             key={`${query.query}-${index}`}
@@ -81,9 +82,9 @@ const SqlEditorHistory = ({
         )}
     </>
   )
-}
+})
 
-const SelectedQueryInfo = ({ query, closeSelectedQueryPane }) => {
+const SelectedQueryInfo = (/** @param {any} param0 */ ({ query, closeSelectedQueryPane }) => {
   const DATE_FORMAT = "dddd, MMMM Do YYYY, h:mm:ss a"
   const { theme } = useImmerseUITheme()
   return (
@@ -135,9 +136,9 @@ const SelectedQueryInfo = ({ query, closeSelectedQueryPane }) => {
       </div>
     </div>
   )
-}
+})
 
-SqlEditorHistory.propTypes = {
+;/** @type {any} */(SqlEditorHistory).propTypes = {
   insertAtCursor: PropTypes.func,
   history: PropTypes.arrayOf(PropTypes.object)
 }

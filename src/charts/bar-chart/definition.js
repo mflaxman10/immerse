@@ -27,8 +27,9 @@ const barChartDefinition = {
   Component: BarChart,
   iconId: "icon-chart-bar",
   exportChartData: {
-    getChartData: (chart) => chart.data,
-    getColumnKey: (column, columnIndex, groupType) => {
+    getChartData: (/** @param {any} chart */ (chart) => chart.data),
+    getColumnKey: /** @param {any} column @param {any} columnIndex @param {any} groupType */
+(column, columnIndex, groupType) => {
       if (groupType === "measure") {
         return `val${columnIndex === 0 ? "" : columnIndex}`
       } else {
@@ -36,7 +37,7 @@ const barChartDefinition = {
           column,
           columnIndex,
           groupType,
-          (colName) => colName !== "color"
+          (/** @param {any} colName */ (colName) => colName !== "color")
         )
       }
     }

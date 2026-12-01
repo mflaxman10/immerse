@@ -28,13 +28,13 @@ export default class Popover extends Component {
     document.removeEventListener("keydown", this.handleKeyDown)
   }
 
-  handleKeyDown = (e) => {
+  handleKeyDown = (/** @param {any} e */ (e) => {
     if (this.props.onKeyDown) {
       this.props.onKeyDown(e)
     }
-  }
+  })
 
-  handleEvent = (e) => {
+  handleEvent = (/** @param {any} e */ (e) => {
     if (!this.props.isOpened) {
       return
     }
@@ -54,11 +54,11 @@ export default class Popover extends Component {
 
     e.stopPropagation()
     this.props.onClose(e)
-  }
+  })
 
-  setupPopoverRef = (node) => {
+  setupPopoverRef = (/** @param {any} node */ (node) => {
     this.popoverRef = node
-  }
+  })
 
   render() {
     return (
@@ -73,6 +73,7 @@ export default class Popover extends Component {
   }
 }
 
+/** @param {any} param0 */
 function mapTargetToPosition({ target, overflowWidth, ...props }) {
   const bounds = target.getBoundingClientRect()
 
@@ -81,7 +82,8 @@ function mapTargetToPosition({ target, overflowWidth, ...props }) {
     ? target.offsetTop + props.offsetTop
     : target.offsetTop
 
-  function getOffsetLeft(w) {
+  /** @param {any} w */
+function getOffsetLeft(w) {
     const overflow = target.offsetLeft + w - window.innerWidth
     return left - (overflow > 0 ? overflow : 0)
   }
@@ -96,6 +98,6 @@ function mapTargetToPosition({ target, overflowWidth, ...props }) {
   }
 }
 
-export const TargetedPopover = (props) => (
+export const TargetedPopover = (/** @param {any} props */ (props) => (
   <Popover {...mapTargetToPosition(props)} />
-)
+))

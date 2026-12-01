@@ -19,12 +19,14 @@ import {
 import { chartLabelsIcons } from "./chart-editor-error-message-icons"
 import { isCrossSectionType } from "charts/raster-chart/cross-section/utils/is-cross-section-type"
 
+/** @param {any} chartType @param {any} selectorType @param {any} index */
 function requiredDataType(chartType, selectorType, index) {
-  return CHARTS[chartType][selectorType][index]
-    ? CHARTS[chartType][selectorType][index].typeName
+  return /** @type {any} */(CHARTS)[chartType][selectorType][index]
+    ? /** @type {any} */(CHARTS)[chartType][selectorType][index].typeName
     : ""
 }
 
+/** @param {any} chartType @param {any} requiredItem @param {any} isMultiSourceEnabled */
 function errorMessage(chartType, requiredItem, isMultiSourceEnabled) {
   let alias = ""
 
@@ -32,7 +34,7 @@ function errorMessage(chartType, requiredItem, isMultiSourceEnabled) {
     alias =
       requiredItem.type === "dimensions"
         ? requiredItem.name
-        : MEASURE_NAME_ALIASES[chartType][requiredItem.name]
+        : /** @type {any} */(MEASURE_NAME_ALIASES)[chartType][requiredItem.name]
   }
 
   if (requiredItem.status === "error") {
@@ -51,12 +53,14 @@ function errorMessage(chartType, requiredItem, isMultiSourceEnabled) {
     : message
 }
 
+/** @param {any} type @param {any} index */
 function createMessage(type, name = "", index, multiSourceIndex = null) {
-  return (status) => [{ type, index, status, name, multiSourceIndex }]
+  return (/** @param {any} status */ (status) => [{ type, index, status, name, multiSourceIndex }])
 }
 
+/** @param {any} selectorType */
 function maybeMaptoPrompt(selectorType) {
-  return (accum, selector, index) => {
+  return /** @param {any} accum @param {any} selector @param {any} index */ (accum, selector, index) => {
     const withStatus = createMessage(
       selectorType,
       selector.name,
@@ -74,10 +78,10 @@ function maybeMaptoPrompt(selectorType) {
   }
 }
 
-const ChartEditorErrorMessage = ({ chart, isMultiSourceEnabled, id }) => {
+const ChartEditorErrorMessage = (/** @param {any} param0 */ ({ chart, isMultiSourceEnabled, id }) => {
   const dispatch = useDispatch()
   const { dimensions, measures } = chart
-  const selectorFilter = (selector) => !selector.value || selector.isError
+  const selectorFilter = (/** @param {any} selector */ (selector) => !selector.value || selector.isError)
   const errorPrompt = concat(
     dimensions
       .filter(selectorFilter)
@@ -91,13 +95,13 @@ const ChartEditorErrorMessage = ({ chart, isMultiSourceEnabled, id }) => {
     }
   }
 
-  const handleMouseOver = (prompt) => {
+  const handleMouseOver = (/** @param {any} prompt */ (prompt) => {
     if (!isMultiSourceEnabled && !isCrossSectionType(chart.type)) {
       dispatch(setSelectorPillHoverFromIndex(id, prompt.type, prompt.index))
     }
-  }
+  })
 
-  const iconObj = chartLabelsIcons[chart.type]
+  const iconObj = /** @type {any} */(chartLabelsIcons)[chart.type]
 
   const isVega = isVegaChart(chart.type)
   const errorStateMessage = `${iconObj.label}${isVega ? "" : " Requirements"}`
@@ -116,7 +120,8 @@ const ChartEditorErrorMessage = ({ chart, isMultiSourceEnabled, id }) => {
             <ul>
               {chart.type === "table" && <li>1 dimension or 1 measure</li>}
               {!isVega &&
-                errorPrompt.map((prompt, index) => (
+                /** @type {any} */(errorPrompt).map(/** @param {any} prompt @param {any} index */
+(prompt, index) => (
                   <li
                     className={prompt.status}
                     data-testid={`prompt-status-${prompt.status}`}
@@ -132,7 +137,7 @@ const ChartEditorErrorMessage = ({ chart, isMultiSourceEnabled, id }) => {
             </ul>
             {chart.dataError &&
               !isVega &&
-              getFeatureFlag(available_feature_flags.CHART_LEVEL_ERRORS) && (
+              getFeatureFlag(/** @type {any} */(available_feature_flags).CHART_LEVEL_ERRORS) && (
                 <ChartErrors errorMessage={chart.dataError} />
               )}
           </div>
@@ -140,6 +145,6 @@ const ChartEditorErrorMessage = ({ chart, isMultiSourceEnabled, id }) => {
       </div>
     </div>
   )
-}
+})
 
 export default ChartEditorErrorMessage

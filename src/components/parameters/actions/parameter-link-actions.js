@@ -26,10 +26,11 @@ import { redrawChartsUsingParameter } from "components/parameters/actions/parame
  * ensure we don't inherit a stale dashboard value that we failed to clean up on
  * a previous parameter deletion.
  */
-export const linkParameter = (parameter, newValue) => {
-  return async (dispatch, getState) => {
+export const linkParameter = /** @param {any} parameter @param {any} newValue */
+(parameter, newValue) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const parameterSetId = getParameterSetIdForSelectedTab(getState())
-    const { parent } = getParameterSets(getState())[parameterSetId]
+    const { parent } = /** @type {any} */(getParameterSets(getState()))[parameterSetId]
     const hasLinkedSiblings = makeHasLinkedSiblings(getState())(
       parameter,
       parameterSetId
@@ -67,8 +68,9 @@ export const linkParameter = (parameter, newValue) => {
 
 // if we are "unlinking" a parameter, then we want to override the dashboard level parameter set.
 // A new value or default value must be passed to override the inherited value.
-export const unlinkParameter = (parameter, value, defaultValue) => {
-  return async (dispatch, getState) => {
+export const unlinkParameter = /** @param {any} parameter @param {any} value @param {any} defaultValue */
+(parameter, value, defaultValue) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const parameterSetId = getParameterSetIdForSelectedTab(getState())
     const initialParameterValue = makeGetParameterValue(getState())(parameter)
 
@@ -79,7 +81,7 @@ export const unlinkParameter = (parameter, value, defaultValue) => {
       setParameterDefault({ name: parameter, parameterSetId, defaultValue })
     )
 
-    const { parent } = getParameterSets(getState())[parameterSetId]
+    const { parent } = /** @type {any} */(getParameterSets(getState()))[parameterSetId]
     if (
       parent &&
       !makeHasLinkedSiblings(getState())(parameter, parameterSetId)

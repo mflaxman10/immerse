@@ -7,7 +7,8 @@ import { render, fireEvent } from "@testing-library/react"
 import Popover, { TargetedPopover } from "./popover"
 
 describe("Popover Component", () => {
-  function renderPopover(props) {
+  /** @param {any} props */
+function renderPopover(props) {
     return render(
       <div>
         <div className="click-me" />
@@ -18,7 +19,8 @@ describe("Popover Component", () => {
     )
   }
 
-  function renderTargetedPopover(props) {
+  /** @param {any} props */
+function renderTargetedPopover(props) {
     return render(
       <div>
         <div className="click-me" />
@@ -104,9 +106,9 @@ describe("Popover Component", () => {
     })
 
     const popoverDiv = container.querySelector(".react-popover")
-    expect(popoverDiv.style.position).toBe("absolute")
-    expect(popoverDiv.style.marginTop).toBe("10px")
-    expect(popoverDiv.style.left).toBe("20px")
+    expect(/** @type {any} */(popoverDiv).style.position).toBe("absolute")
+    expect(/** @type {any} */(popoverDiv).style.marginTop).toBe("10px")
+    expect(/** @type {any} */(popoverDiv).style.left).toBe("20px")
 
     const { container: container2 } = renderTargetedPopover({
       isOpened: true,
@@ -120,8 +122,8 @@ describe("Popover Component", () => {
     })
 
     const popoverDiv2 = container2.querySelector(".react-popover")
-    expect(popoverDiv2.style.position).toBe("absolute")
-    expect(popoverDiv2.style.marginTop).toBe("15px")
-    expect(popoverDiv2.style.left).toBe("30px")
+    expect(/** @type {any} */(popoverDiv2).style.position).toBe("absolute")
+    expect(/** @type {any} */(popoverDiv2).style.marginTop).toBe("15px")
+    expect(/** @type {any} */(popoverDiv2).style.left).toBe("30px")
   })
 })

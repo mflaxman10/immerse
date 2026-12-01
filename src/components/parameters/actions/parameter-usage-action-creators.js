@@ -11,7 +11,7 @@ import {
 
 import { getSelectedTab } from "../selectors"
 
-export const didUsageChangeForChartId = ({
+export const didUsageChangeForChartId = (/** @param {any} param0 */ ({
   chartId,
   parameters,
   token,
@@ -45,12 +45,13 @@ export const didUsageChangeForChartId = ({
   // but there's a second case - we have no usage information on this parameter at all. If we
   // have a param that is NOT in currentTabUsage, we also update.
 
-  return parameters.reduce((newParam, param) => {
+  return parameters.reduce(/** @param {any} newParam @param {any} param */
+(newParam, param) => {
     return newParam || !Object.keys(currentTabUsage).includes(param)
   }, false)
-}
+})
 
-export const didCrossfilterParamUsageChange = ({
+export const didCrossfilterParamUsageChange = (/** @param {any} param0 */ ({
   tabId,
   chartId,
   token,
@@ -61,8 +62,8 @@ export const didCrossfilterParamUsageChange = ({
   const { parameters: crossfilterTokens } = state
   if (crossfilterTokens && crossfilterTokens[tabId]) {
     const matching = crossfilterTokens[tabId].filter(
-      (r) =>
-        r.chartId === chartId && r.token === token && r.keySuffix === keySuffix
+      (/** @param {any} r */ (r) =>
+        r.chartId === chartId && r.token === token && r.keySuffix === keySuffix)
     )
     if (matching.length !== tables.length) {
       // more or less tables so definitely a change
@@ -70,7 +71,7 @@ export const didCrossfilterParamUsageChange = ({
     }
 
     // see if all the tables are the same
-    const currentTables = new Set(matching.map((r) => r.table))
+    const currentTables = new Set(matching.map((/** @param {any} r */ (r) => r.table)))
     for (const t of tables) {
       if (currentTables.has(t)) {
         currentTables.delete(t)
@@ -84,15 +85,15 @@ export const didCrossfilterParamUsageChange = ({
   // if we made it here, it's only worth recording a change if there are tables
   // to record
   return tables.length > 0
-}
-
-export const resetParametersUsageFromSnapshot = (snapshot) => ({
-  type: RESET_PARAMETERS_USAGE_FROM_SNAPSHOT,
-  snapshot
 })
 
-export const noteParameterUsage = (usage) => {
-  return (dispatch, getState) => {
+export const resetParametersUsageFromSnapshot = (/** @param {any} snapshot */ (snapshot) => ({
+  type: RESET_PARAMETERS_USAGE_FROM_SNAPSHOT,
+  snapshot
+}))
+
+export const noteParameterUsage = (/** @param {any} usage */ (usage) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const tabId = usage.tabId || getSelectedTab(getState())
 
     const needsUpdate = didUsageChangeForChartId({
@@ -109,14 +110,16 @@ export const noteParameterUsage = (usage) => {
       })
     }
   }
-}
+})
 
-export const noteCrossfilterParameterUsage = (
+export const noteCrossfilterParameterUsage = /** @param {any} chartId @param {any} token @param {any} keySuffix @param {any} tables */
+(
   chartId,
   token,
   keySuffix,
   tables
-) => (dispatch, getState) => {
+) => /** @param {any} dispatch @param {any} getState */
+(dispatch, getState) => {
   const state = getState()
   const tabId = getSelectedTab(state)
   if (
@@ -142,8 +145,9 @@ export const noteCrossfilterParameterUsage = (
 
 export const clearParameterUsage = () => ({ type: CLEAR_PARAMETER_USAGE })
 
-export const removeChartFromParameterUsage = (chartId, tabId) => {
-  return (dispatch, getState) => {
+export const removeChartFromParameterUsage = /** @param {any} chartId @param {any} tabId */
+(chartId, tabId) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     dispatch({
       type: REMOVE_CHART_FROM_PARAMETER_USAGE,
       payload: { chartId, tabId: tabId || getSelectedTab(getState()) }

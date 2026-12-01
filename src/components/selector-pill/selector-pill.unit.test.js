@@ -17,7 +17,7 @@ const props = {
   handleAggClick: jest.fn(),
   onRemoveClick: jest.fn(),
   inactive: true,
-  makeDraggable: (a) => a,
+  makeDraggable: (/** @param {any} a */ (a) => a),
   selectorType: "dimensions",
   binIntervalLabel: "",
   extract: false,

@@ -5,6 +5,7 @@ import { connect } from "react-redux"
 import TextComponent from "./text-component"
 import { updateText } from "./text-action-creators"
 
+/** @param {any} param0 @param {any} param1 */
 export function mapStateToProps({ charts, chartEditor }, { id }) {
   const chartState = charts[id]
   return {

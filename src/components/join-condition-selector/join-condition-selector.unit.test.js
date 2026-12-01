@@ -9,7 +9,8 @@ const {
 } = require("./join-condition-selector")
 
 describe("<JoinConditionSelector/>", () => {
-  let defaultProps
+  /** @type {any} */
+let defaultProps
   beforeEach(() => {
     defaultProps = {
       onSelect: jest.fn(),

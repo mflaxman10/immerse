@@ -4,5 +4,5 @@
 import { useSelector } from "react-redux"
 
 export const useCurrentTabId = () => {
-  return useSelector((state) => state.dashboard?.selectedTabId)
+  return useSelector((state) => /** @type {any} */(state).dashboard?.selectedTabId)
 }

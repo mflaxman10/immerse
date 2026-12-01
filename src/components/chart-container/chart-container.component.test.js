@@ -10,7 +10,8 @@ import ChartContainer, {
 import { noop } from "utils/helpers"
 
 describe("ChartContainer Component", () => {
-  let component = null
+  /** @type {any} */
+let component = null
 
   class MockedChartContainer extends ChartContainer {
     UNSAFE_componentWillReceiveProps = noop
@@ -56,7 +57,8 @@ describe("ChartContainer Component", () => {
   }
 
   it("should render the component", () => {
-    const { getByTestId } = renderWithRedux(component, null, initialState)
+    /** @type {any} */
+const { getByTestId } = renderWithRedux(component, null, initialState)
     expect(getByTestId(chartContainerTestId)).toBeTruthy()
     expect(getByTestId(chartContainerTestId).tagName).toBe("DIV")
   })

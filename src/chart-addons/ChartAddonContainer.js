@@ -3,8 +3,8 @@
 
 import React from "react"
 
-const ChartAddonContainer = ({ children }) => (
+const ChartAddonContainer = (/** @param {any} param0 */ ({ children }) => (
   <div className="chart-addon">{children}</div>
-)
+))
 
 export default ChartAddonContainer

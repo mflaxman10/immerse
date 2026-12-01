@@ -83,7 +83,7 @@ describe("Filter creator wrappers", () => {
             dataExpression,
             dataType
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_ISNULL]()
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_ISNULL]()
 
           expect(vegaFilter).toEqual(wrappedFilter)
         })
@@ -95,7 +95,7 @@ describe("Filter creator wrappers", () => {
             dataExpression,
             dataType
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_ISNOTNULL]()
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_ISNOTNULL]()
 
           expect(vegaFilter).toEqual(wrappedFilter)
         })
@@ -109,7 +109,7 @@ describe("Filter creator wrappers", () => {
             "=",
             value
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_SIMPLE]({
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_SIMPLE]({
             value
           })
 
@@ -125,7 +125,7 @@ describe("Filter creator wrappers", () => {
             "=",
             value
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_SIMPLE](value)
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_SIMPLE](value)
 
           expect(vegaFilter).toEqual(wrappedFilter)
         })
@@ -139,7 +139,7 @@ describe("Filter creator wrappers", () => {
             ">=",
             value
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_SIMPLE]({
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_SIMPLE]({
             operator: ">=",
             value
           })
@@ -158,7 +158,7 @@ describe("Filter creator wrappers", () => {
             start,
             end
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_BETWEEN]({
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_BETWEEN]({
             start,
             end
           })
@@ -177,7 +177,7 @@ describe("Filter creator wrappers", () => {
             start,
             end
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_BETWEEN]([
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_BETWEEN]([
             start,
             end
           ])
@@ -194,7 +194,7 @@ describe("Filter creator wrappers", () => {
             dataType,
             values
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_IN]({
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_IN]({
             values
           })
 
@@ -210,7 +210,7 @@ describe("Filter creator wrappers", () => {
             dataType,
             values
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_IN](values)
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_IN](values)
 
           expect(vegaFilter).toEqual(wrappedFilter)
         })
@@ -224,7 +224,7 @@ describe("Filter creator wrappers", () => {
             dataType,
             values
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_NOT_IN]({
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_NOT_IN]({
             values
           })
 
@@ -240,7 +240,7 @@ describe("Filter creator wrappers", () => {
             dataType,
             values
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_NOT_IN](values)
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_NOT_IN](values)
 
           expect(vegaFilter).toEqual(wrappedFilter)
         })
@@ -265,7 +265,7 @@ describe("Filter creator wrappers", () => {
             poly.lonDataType,
             poly.points
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_POLYGON](poly)
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_POLYGON](poly)
 
           expect(vegaFilter).toEqual(wrappedFilter)
         })
@@ -284,7 +284,7 @@ describe("Filter creator wrappers", () => {
             FILTER_TYPE_ST_CONTAINS,
             polygon
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_ST_CONTAINS]({
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_ST_CONTAINS]({
             polygon
           })
 
@@ -305,7 +305,7 @@ describe("Filter creator wrappers", () => {
             FILTER_TYPE_ST_CONTAINS,
             polygon
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_ST_CONTAINS](polygon)
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_ST_CONTAINS](polygon)
 
           expect(vegaFilter).toEqual(wrappedFilter)
         })
@@ -324,7 +324,7 @@ describe("Filter creator wrappers", () => {
             FILTER_TYPE_ST_INTERSECTS,
             polygon
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_ST_INTERSECTS]({
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_ST_INTERSECTS]({
             polygon
           })
 
@@ -345,7 +345,7 @@ describe("Filter creator wrappers", () => {
             FILTER_TYPE_ST_INTERSECTS,
             polygon
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_ST_INTERSECTS](
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_ST_INTERSECTS](
             polygon
           )
 
@@ -372,7 +372,7 @@ describe("Filter creator wrappers", () => {
             dist.point,
             dist.distanceInMeters
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_DISTANCE](dist)
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_DISTANCE](dist)
 
           expect(vegaFilter).toEqual(wrappedFilter)
         })
@@ -389,7 +389,7 @@ describe("Filter creator wrappers", () => {
             point,
             distanceInKM
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_ST_DISTANCE]({
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_ST_DISTANCE]({
             point,
             distanceInKM
           })
@@ -421,7 +421,7 @@ describe("Filter creator wrappers", () => {
             bbox.lonMin,
             bbox.lonMax
           )
-          const wrappedFilter = filterDispatch[FILTER_TYPE_BOUNDING_BOX](bbox)
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_BOUNDING_BOX](bbox)
 
           expect(vegaFilter).toEqual(wrappedFilter)
         })
@@ -438,11 +438,11 @@ describe("Filter creator wrappers", () => {
 
           const notVegaFilter = notFilter(vegaFilter)
 
-          const notWrappedFilter = filterDispatch[FILTER_TYPE_NOT](
+          const notWrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_NOT](
             {
               value
             },
-            filterDispatch[FILTER_TYPE_SIMPLE]
+            /** @type {any} */(filterDispatch)[FILTER_TYPE_SIMPLE]
           )
 
           expect(notVegaFilter).toEqual(notWrappedFilter)
@@ -460,11 +460,11 @@ describe("Filter creator wrappers", () => {
 
           const unlikelyVegaFilter = unlikelyFilter(vegaFilter)
 
-          const unlikelyWrappedFilter = filterDispatch[FILTER_TYPE_UNLIKELY](
+          const unlikelyWrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_UNLIKELY](
             {
               value
             },
-            filterDispatch[FILTER_TYPE_SIMPLE]
+            /** @type {any} */(filterDispatch)[FILTER_TYPE_SIMPLE]
           )
 
           expect(unlikelyVegaFilter).toEqual(unlikelyWrappedFilter)
@@ -474,7 +474,7 @@ describe("Filter creator wrappers", () => {
           const sql = "select foo from bar"
           const vegaFilter = sqlFilter(table, dataSource, sql, dataExpression)
 
-          const wrappedFilter = filterDispatch[FILTER_TYPE_SQL]({
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_SQL]({
             sql
           })
 
@@ -485,7 +485,7 @@ describe("Filter creator wrappers", () => {
           const sql = "select foo from bar"
           const vegaFilter = sqlFilter(table, dataSource, sql, dataExpression)
 
-          const wrappedFilter = filterDispatch[FILTER_TYPE_SQL](sql)
+          const wrappedFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_SQL](sql)
 
           expect(vegaFilter).toEqual(wrappedFilter)
         })
@@ -691,7 +691,7 @@ describe("Filter creator wrappers", () => {
             dataSource
           )
 
-          const validNullFilter = filterDispatch[FILTER_TYPE_ISNULL]({
+          const validNullFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_ISNULL]({
             options: { dataTypeIsArray: false }
           })
 
@@ -699,7 +699,7 @@ describe("Filter creator wrappers", () => {
         })
 
         it("returns a pre-built filter if built", () => {
-          const simpleValueFilter = filterDispatch[FILTER_TYPE_SIMPLE](value)
+          const simpleValueFilter = /** @type {any} */(filterDispatch)[FILTER_TYPE_SIMPLE](value)
           const wrappedFilter = buildFiltersForColumn(
             {
               table,

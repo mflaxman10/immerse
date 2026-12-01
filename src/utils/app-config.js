@@ -6,6 +6,7 @@ import { cloneDeep } from "lodash"
 
 // This parses the URL using the standard URL library, then converts the parsed components into the
 // properties found in servers.json (i.e. separating `auth` into `username` & `password`, etc.)
+/** @param {any} urlString */
 function normalizeUrl(urlString) {
   if (typeof urlString === "object") {
     return urlString
@@ -27,21 +28,21 @@ function normalizeUrl(urlString) {
 
   const normalized = {}
 
-  if (url.protocol) {
-    normalized.protocol = url.protocol ? url.protocol.replace(":", "") : "http"
+  if (/** @type {any} */(url).protocol) {
+    normalized.protocol = /** @type {any} */(url).protocol ? /** @type {any} */(url).protocol.replace(":", "") : "http"
   }
 
-  if (url.hostname) {
-    normalized.host = url.hostname
+  if (/** @type {any} */(url).hostname) {
+    normalized.host = /** @type {any} */(url).hostname
   }
 
-  if (url.port) {
-    const numericalPort = Number(url.port)
+  if (/** @type {any} */(url).port) {
+    const numericalPort = Number(/** @type {any} */(url).port)
     normalized.port = numericalPort
   }
 
-  if (typeof url.path === "string") {
-    const database = url.path.replace("/", "")
+  if (typeof /** @type {any} */(url).path === "string") {
+    const database = /** @type {any} */(url).path.replace("/", "")
     if (database) {
       normalized.database = database
     }
@@ -53,7 +54,7 @@ function normalizeUrl(urlString) {
 // Since we can specify the backend URL in multiple ways, this creates a single URL object from
 // the data in servers.json. The explicit address parts take precedence (host, port, protocol),
 // then the `url` field. If both are specified, the inidividual parts overwrite the `url` string.
-export const normalizeAppConfig = (serversJson) => {
+export const normalizeAppConfig = (/** @param {any} serversJson */ (serversJson) => {
   const serverConfig = Array.isArray(serversJson)
     ? cloneDeep(serversJson[0])
     : cloneDeep(serversJson || {})
@@ -102,7 +103,7 @@ export const normalizeAppConfig = (serversJson) => {
   }
 
   return combinedUrl
-}
+})
 
-export const hasCredentials = (appConfig) =>
-  appConfig.username && appConfig.password && appConfig.database
+export const hasCredentials = (/** @param {any} appConfig */ (appConfig) =>
+  appConfig.username && appConfig.password && appConfig.database)

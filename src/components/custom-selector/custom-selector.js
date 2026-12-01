@@ -78,7 +78,8 @@ export default class CustomSelector extends Component {
     })
   }
 
-  onOptionHover = (index, item) => {
+  onOptionHover = /** @param {any} index @param {any} item */
+(index, item) => {
     if (this.props.onOptionHover) {
       this.props.onOptionHover(index, item)
     }
@@ -87,7 +88,8 @@ export default class CustomSelector extends Component {
     })
   }
 
-  onOptionClick = (value, option) => {
+  onOptionClick = /** @param {any} value @param {any} option */
+(value, option) => {
     this.props.onChange(value, option)
     this.hideOptions()
   }
@@ -111,7 +113,7 @@ export default class CustomSelector extends Component {
     })
   }
 
-  handleKeyDown = (e) => {
+  handleKeyDown = (/** @param {any} e */ (e) => {
     if (this.state.mouseOver) {
       const optionsLength = this.props.options.length
       if (e.which === ENTER_KEY_NUM) {
@@ -136,7 +138,7 @@ export default class CustomSelector extends Component {
         })
       }
     }
-  }
+  })
 
   get currentOption() {
     const { options } = this.props
@@ -146,8 +148,8 @@ export default class CustomSelector extends Component {
       this.props.currentValue.col
         ? this.props.currentValue.col.name
         : this.props.currentValue
-    const filterIsCurrent = filter(({ value }) =>
-      isPlainObject(value) ? isEqual(value, filterVal) : value === filterVal
+    const filterIsCurrent = filter((/** @param {any} param0 */ ({ value }) =>
+      isPlainObject(value) ? isEqual(value, filterVal) : value === filterVal)
     )
     const currentOption = filterIsCurrent(options)
 
@@ -169,7 +171,8 @@ export default class CustomSelector extends Component {
   }
 
   render() {
-    const getCustomSelectorItem = (item, index) => (
+    const getCustomSelectorItem = /** @param {any} item @param {any} index */
+(item, index) => (
       <CustomSelectorItem
         active={
           typeof item.value !== "undefined" &&
@@ -227,7 +230,8 @@ export default class CustomSelector extends Component {
                 bottom: this.props.bottom
               })}
             >
-              {this.props.options.map((item, index) =>
+              {this.props.options.map(/** @param {any} item @param {any} index */
+(item, index) =>
                 item.inactive ? (
                   <Tooltip // tooltip for Pointmap chart's disabled Mark type when we have orientation measure selected
                     content={

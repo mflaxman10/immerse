@@ -18,9 +18,10 @@ const parameterUsageReducers = {
   [CLEAR_PARAMETER_USAGE]() {
     return INITIAL
   },
-  [RESET_PARAMETERS_USAGE_FROM_SNAPSHOT]: (state, { snapshot = INITIAL }) =>
-    snapshot,
-  [NOTE_PARAMETER_USAGE](state, action) {
+  [RESET_PARAMETERS_USAGE_FROM_SNAPSHOT]: (/** @param {any} state */ (state, { snapshot = INITIAL }) =>
+    snapshot),
+  /** @param {any} state @param {any} action */
+[NOTE_PARAMETER_USAGE](state, action) {
     const {
       token,
       tabId,
@@ -37,9 +38,9 @@ const parameterUsageReducers = {
 
     const newTabState = Object.keys(tabState).reduce((bucket, parameter) => {
       // we need to iterate over each parameter. If the parameter/token combo exists, we add/delete the parameter as necessary
-      bucket[parameter] = Object.keys(tabState[parameter]).reduce(
+      ;/** @type {any} */(bucket)[parameter] = Object.keys(tabState[parameter]).reduce(
         (paramBucket, paramToken) => {
-          paramBucket[paramToken] = tabState[parameter][paramToken]
+          ;/** @type {any} */(paramBucket)[paramToken] = tabState[parameter][paramToken]
 
           // if this is not the token we're updating usage on, just keep what's existing.
           if (paramToken !== token) {
@@ -49,20 +50,20 @@ const parameterUsageReducers = {
           // if the existing usage for parameter/token HAS this chartId, but the param is NOT usage we're noting,
           // then we delete it.
           if (
-            paramBucket[paramToken].some(
-              (existingId) =>
-                existingId === chartId && !parameters.has(parameter)
+            /** @type {any} */(paramBucket)[paramToken].some(
+              (/** @param {any} existingId */ (existingId) =>
+                existingId === chartId && !parameters.has(parameter))
             )
           ) {
             hasMods = true
-            paramBucket[paramToken] = paramBucket[paramToken].filter(
-              (existingId) => existingId !== chartId
+            ;/** @type {any} */(paramBucket)[paramToken] = /** @type {any} */(paramBucket)[paramToken].filter(
+              (/** @param {any} existingId */ (existingId) => existingId !== chartId)
             )
           }
 
-          if (paramBucket[paramToken].length === 0) {
+          if (/** @type {any} */(paramBucket)[paramToken].length === 0) {
             hasMods = true
-            delete paramBucket[paramToken]
+            delete /** @type {any} */(paramBucket)[paramToken]
           }
 
           // now we've got a paramBucket.
@@ -71,9 +72,9 @@ const parameterUsageReducers = {
         {}
       )
 
-      if (Object.keys(bucket[parameter]).length === 0) {
+      if (Object.keys(/** @type {any} */(bucket)[parameter]).length === 0) {
         hasMods = true
-        delete bucket[parameter]
+        delete /** @type {any} */(bucket)[parameter]
       }
 
       return bucket
@@ -82,12 +83,12 @@ const parameterUsageReducers = {
     // tediously, we now have to iterate through the list of params and add any new associates.
     parameters.forEach((param) => {
       // yank out the list of chartIds associated with this parameter/token combo.
-      const chartIds = (newTabState[param] || [])[token] || []
+      const chartIds = (/** @type {any} */(newTabState)[param] || [])[token] || []
       // if we haven't already noted usage of this param/token/chart, add it to the list.
-      if (!chartIds.some((existingId) => existingId === chartId)) {
+      if (!chartIds.some((/** @param {any} existingId */ (existingId) => existingId === chartId))) {
         hasMods = true
-        newTabState[param] = {
-          ...newTabState[param],
+        ;/** @type {any} */(newTabState)[param] = {
+          .../** @type {any} */(newTabState)[param],
           [token]: [...chartIds, chartId]
         }
       }
@@ -101,7 +102,8 @@ const parameterUsageReducers = {
     // if nothing was modified, we can safely return the original state. Otherwise, return the updated one.
     return hasMods ? newState : state
   },
-  [REMOVE_CHART_FROM_PARAMETER_USAGE](state, action) {
+  /** @param {any} state @param {any} action */
+[REMOVE_CHART_FROM_PARAMETER_USAGE](state, action) {
     // if a chart is deleted, we need to clean up its usage.
     const { chartId, tabId } = action.payload
 
@@ -110,25 +112,25 @@ const parameterUsageReducers = {
     const tabState = state[tabId] || {}
 
     const newTabState = Object.keys(tabState).reduce((bucket, parameter) => {
-      bucket[parameter] = Object.keys(tabState[parameter]).reduce(
+      ;/** @type {any} */(bucket)[parameter] = Object.keys(tabState[parameter]).reduce(
         (paramBucket, token) => {
-          paramBucket[token] = tabState[parameter][token]
+          ;/** @type {any} */(paramBucket)[token] = tabState[parameter][token]
 
           // if this param/token is associated with the chartId, we know we have a mod.
           // Note it and return a filtered list of chart IDs
           // not including the one we just deleted.
 
           if (
-            paramBucket[token].some((existingId) =>
-              chartIdMatchesUsageId(chartId, existingId)
+            /** @type {any} */(paramBucket)[token].some((/** @param {any} existingId */ (existingId) =>
+              chartIdMatchesUsageId(chartId, existingId))
             )
           ) {
             hasMods = true
-            paramBucket[token] = paramBucket[token].filter(
-              (existingId) => !chartIdMatchesUsageId(chartId, existingId)
+            ;/** @type {any} */(paramBucket)[token] = /** @type {any} */(paramBucket)[token].filter(
+              (/** @param {any} existingId */ (existingId) => !chartIdMatchesUsageId(chartId, existingId))
             )
-            if (paramBucket[token].length === 0) {
-              delete paramBucket[token]
+            if (/** @type {any} */(paramBucket)[token].length === 0) {
+              delete /** @type {any} */(paramBucket)[token]
             }
           }
 
@@ -147,7 +149,8 @@ const parameterUsageReducers = {
     // if nothing was modified, we can safely return the original state. Otherwise, return the updated one.
     return hasMods ? newState : state
   },
-  [REMOVE_DASHBOARD_TAB](state, action) {
+  /** @param {any} state @param {any} action */
+[REMOVE_DASHBOARD_TAB](state, action) {
     const { tabId } = action
     if (state[tabId]) {
       const newState = { ...state }

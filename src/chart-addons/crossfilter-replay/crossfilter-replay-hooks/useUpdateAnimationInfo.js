@@ -6,7 +6,7 @@ import { useEffect } from "react"
 import { useDashboardDcRedrawAll } from "hooks"
 import { useHasPendingVegaComboRequest } from "hooks/useVegaRequestState"
 
-export const useUpdateAnimationInfo = ({ animationInfo, playing, looping }) => {
+export const useUpdateAnimationInfo = (/** @param {any} param0 */ ({ animationInfo, playing, looping }) => {
   const {
     done: redrawDone,
     error: redrawError,
@@ -33,4 +33,4 @@ export const useUpdateAnimationInfo = ({ animationInfo, playing, looping }) => {
     looping,
     vegaComboPending
   ])
-}
+})

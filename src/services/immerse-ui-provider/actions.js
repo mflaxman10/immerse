@@ -8,15 +8,16 @@ import {
   DISABLE_ALL_IMMERSE_UI_KEYS
 } from "./constants"
 
-export const setImmerseUIKey = (key, value) => ({
+export const setImmerseUIKey = /** @param {any} key @param {any} value */
+(key, value) => ({
   type: SET_IMMERSE_UI_KEY,
   payload: { key, value }
 })
 
-export const setImmerseUIKeys = (config) => ({
+export const setImmerseUIKeys = (/** @param {any} config */ (config) => ({
   type: SET_IMMERSE_UI_KEYS,
   payload: config
-})
+}))
 
 export const enableAllImmerseUIKeys = () => ({
   type: ENABLE_ALL_IMMERSE_UI_KEYS

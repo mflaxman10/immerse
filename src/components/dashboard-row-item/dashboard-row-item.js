@@ -36,31 +36,32 @@ DashboardRowItem.propTypes = {
   sharingEnabled: PropTypes.bool
 }
 
-const handleMouseEnter = (setMenuVisible) => () => {
+const handleMouseEnter = (/** @param {any} setMenuVisible */ (setMenuVisible) => () => {
   setMenuVisible(true)
-}
+})
 
-const handleMouseLeave = (setMenuVisible) => () => {
+const handleMouseLeave = (/** @param {any} setMenuVisible */ (setMenuVisible) => () => {
   setMenuVisible(false)
-}
+})
 
-const preventDefault = (evt) => {
+const preventDefault = (/** @param {any} evt */ (evt) => {
   evt.preventDefault()
   evt.stopPropagation()
-}
+})
 
-const formatDataSources = (dataSources) => {
+const formatDataSources = (/** @param {any} dataSources */ (dataSources) => {
   return dataSources
-    .map((table) => {
+    .map((/** @param {any} table */ (table) => {
       if (hasParamSyntax(table)) {
         return "Custom Source"
       } else {
         return table
       }
-    })
+    }))
     .join(" . ")
-}
+})
 
+/** @param {any} param0 */
 export default function DashboardRowItem({
   copyDashboard,
   exportDashboard,

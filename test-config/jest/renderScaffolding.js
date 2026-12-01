@@ -13,6 +13,7 @@ import { renderHook } from "@testing-library/react-hooks"
 
 const history = createBrowserHistory()
 
+/** @param {any} ui @param {any} store */
 export function renderWithRedux(ui, store, initialState = {}) {
   const middlewares = [thunk, routerMiddleware(history)]
   const simpleStore =
@@ -31,6 +32,7 @@ export function renderWithRedux(ui, store, initialState = {}) {
   }
 }
 
+/** @param {any} hook @param {any} param1 */
 export function renderHookWithStore(hook, { store, initialState = {} }) {
   const middlewares = [thunk, routerMiddleware(history)]
   const simpleStore =
@@ -52,6 +54,7 @@ export function renderHookWithStore(hook, { store, initialState = {} }) {
   }
 }
 
+/** @param {any} ui */
 export function renderWithRouter(ui, routerHistory = history) {
   return {
     ...render(<ConnectedRouter history={routerHistory}>{ui}</ConnectedRouter>),

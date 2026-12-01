@@ -34,7 +34,7 @@ const contourChartDefinition = {
     key: "mapDScale",
     val: getColors(QUANTITATIVE_COLORS).mapDScale
   },
-  visible: getFeatureFlag(available_feature_flags.ENABLE_CONTOUR_CHART),
+  visible: getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_CONTOUR_CHART),
   masterLayerSettings: [ZOOM_VISIBILITY]
 }
 

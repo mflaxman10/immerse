@@ -20,6 +20,7 @@ const propTypes = {
   sortColumn: PropTypes.object.isRequired
 }
 
+/** @param {any} param0 @param {any} param1 */
 export function mapStateToProps({ charts }, { chartId }) {
   return {
     error: charts[chartId].hasError === "sort",
@@ -28,13 +29,16 @@ export function mapStateToProps({ charts }, { chartId }) {
   }
 }
 
+/** @param {any} dispatch @param {any} param1 */
 export function mapDispatchToProps(dispatch, { chartId, sortColumn }) {
   return {
-    updateOrderingValue(updatedSortColumn) {
+    /** @param {any} updatedSortColumn */
+updateOrderingValue(updatedSortColumn) {
       return () =>
         dispatch(updateChart(chartId, { sortColumn: updatedSortColumn }))
     },
-    updateSortByValue(sortColName, option) {
+    /** @param {any} sortColName @param {any} option */
+updateSortByValue(sortColName, option) {
       const order = option.type === "A-Z" ? "asc" : "desc"
       const withOrder = set(lensProp("order"), order, sortColumn)
       const updatedSortColumn = set(
@@ -48,6 +52,7 @@ export function mapDispatchToProps(dispatch, { chartId, sortColumn }) {
   }
 }
 
+/** @param {any} currentProps @param {any} updateProps @param {any} param2 */
 export function mergeProps(
   currentProps,
   updateProps,

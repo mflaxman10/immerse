@@ -18,20 +18,20 @@ import {
 } from "../components/control-panel/featureflags"
 import { thriftInterrupt } from "../services/thrift/interrupt"
 
-export const toggleUserMenu = (status) => ({
+export const toggleUserMenu = (/** @param {any} status */ (status) => ({
   type: ActionTypes.TOGGLE_USER_MENU,
   status
-})
+}))
 
-export const toggleDocsMenu = (status) => ({
+export const toggleDocsMenu = (/** @param {any} status */ (status) => ({
   type: ActionTypes.TOGGLE_DOCS_MENU,
   status
-})
+}))
 
-export const showUnsavedChangesDialog = (visible) => ({
+export const showUnsavedChangesDialog = (/** @param {any} visible */ (visible) => ({
   type: ActionTypes.SHOW_UNSAVED_CHANGES_DIALOG,
   visible
-})
+}))
 
 export function routeToHomeOverride() {
   return {
@@ -57,11 +57,11 @@ export function routeToTutorials() {
   }
 }
 
-export const executeLogout = () => (dispatch) => {
-  getFeatureFlag(available_feature_flags.INTERRUPT_SESSION_QUERIES) &&
+export const executeLogout = () => (/** @param {any} dispatch */ (dispatch) => {
+  getFeatureFlag(/** @type {any} */(available_feature_flags).INTERRUPT_SESSION_QUERIES) &&
     thriftInterrupt()
   dispatch(handleLogoutClick())
-}
+})
 
 export function handleLogoutClick() {
   return {
@@ -70,7 +70,7 @@ export function handleLogoutClick() {
   }
 }
 
-export const cancelQueries = () => async (dispatch) => {
+export const cancelQueries = () => (/** @param {any} dispatch */ async (dispatch) => {
   const result = await thriftInterruptAsync()
 
   if (!result.ok) {
@@ -87,7 +87,7 @@ export const cancelQueries = () => async (dispatch) => {
       })
     )
   }
-}
+})
 
 export function handleHomeClick() {
   return {
@@ -95,6 +95,7 @@ export function handleHomeClick() {
   }
 }
 
+/** @param {any} specs */
 export function handleAboutClick(specs) {
   return {
     type: ActionTypes.HANDLE_ABOUT_CLICK,
@@ -102,7 +103,8 @@ export function handleAboutClick(specs) {
   }
 }
 
-export const navigateToDashboardsList = () => (dispatch, getState) => {
+export const navigateToDashboardsList = () => /** @param {any} dispatch @param {any} getState */
+(dispatch, getState) => {
   const route = routeToDashboardsList(getDatabase(getState()))
 
   dispatch(push(route))

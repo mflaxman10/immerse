@@ -6,24 +6,26 @@ import { setFilterX } from "vega/actions/filter-action-creators-crossfilter-inte
 export const ADD_BAR_CHART_FILTER = "ADD_BAR_CHART_FILTER"
 export const REMOVE_BAR_CHART_FILTER = "REMOVE_BAR_CHART_FILTER"
 
+/** @param {any} chartId @param {any} value */
 export function addBarChartFilter(chartId, value) {
-  return async (dispatch) => {
+  return (/** @param {any} dispatch */ async (dispatch) => {
     await dispatch({
       type: ADD_BAR_CHART_FILTER,
       id: chartId,
       value
     })
     await dispatch(setFilterX(chartId))
-  }
+  })
 }
 
+/** @param {any} chartId @param {any} value */
 export function removeBarChartFilter(chartId, value) {
-  return async (dispatch) => {
+  return (/** @param {any} dispatch */ async (dispatch) => {
     await dispatch({
       type: REMOVE_BAR_CHART_FILTER,
       id: chartId,
       value
     })
     await dispatch(setFilterX(chartId))
-  }
+  })
 }

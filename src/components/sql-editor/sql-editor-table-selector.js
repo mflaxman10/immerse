@@ -9,7 +9,7 @@ import { AutoSizer, List } from "react-virtualized"
 import { SQL_EDITOR_TEST_ID_TABLE_BROWSER_SEARCH } from "./constants"
 import "./sql-editor-table-selector.scss"
 
-const SqlEditorTableSelector = ({ onSelectRow, tableData, exportRowValue }) => {
+const SqlEditorTableSelector = (/** @param {any} param0 */ ({ onSelectRow, tableData, exportRowValue }) => {
   const [filterText, setFilterText] = useState("")
 
   // Ensure we default to a string if the search field is cleared and returns nothing
@@ -17,7 +17,7 @@ const SqlEditorTableSelector = ({ onSelectRow, tableData, exportRowValue }) => {
     setFilterText(text)
   }
 
-  const TableRow = ({ row, style }) => (
+  const TableRow = (/** @param {any} param0 */ ({ row, style }) => (
     <div
       className="insert-action-row"
       onClick={() => onSelectRow(row)}
@@ -43,10 +43,10 @@ const SqlEditorTableSelector = ({ onSelectRow, tableData, exportRowValue }) => {
 
       <span className="insert-action-row__value">{row.value}</span>
     </div>
-  )
+  ))
 
-  const tableDataFiltered = tableData.filter((row) =>
-    String(row.value).toLowerCase().includes(filterText.toLowerCase())
+  const tableDataFiltered = tableData.filter((/** @param {any} row */ (row) =>
+    String(row.value).toLowerCase().includes(filterText.toLowerCase()))
   )
 
   return (
@@ -92,6 +92,6 @@ const SqlEditorTableSelector = ({ onSelectRow, tableData, exportRowValue }) => {
       </div>
     </>
   )
-}
+})
 
 export default memo(SqlEditorTableSelector)

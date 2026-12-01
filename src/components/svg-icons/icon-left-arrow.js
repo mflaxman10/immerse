@@ -3,7 +3,7 @@
 
 import React from "react"
 
-const IconLeftArrow = (props) => (
+const IconLeftArrow = (/** @param {any} props */ (props) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     xmlnsXlink="http://www.w3.org/1999/xlink"
@@ -18,6 +18,6 @@ const IconLeftArrow = (props) => (
     </defs>
     <use fillRule="evenodd" xlinkHref="#leftarrow-a" />
   </svg>
-)
+))
 
 export default IconLeftArrow

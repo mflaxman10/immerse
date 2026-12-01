@@ -8,6 +8,7 @@ import mockAppState from "utils/test-helpers/mock-app-state"
 
 import LayerSelector, { LayerPill } from "./layer-selector"
 
+/** @param {any} Component @param {any} props */
 function renderWithStore(Component, props) {
   return render(
     withStoreContext(<Component {...props} />, {

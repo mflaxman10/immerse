@@ -21,6 +21,7 @@ SqlEditorDataViewer.propTypes = {
   maxRowHeight: PropTypes.number
 }
 
+/** @param {any} props */
 export default function SqlEditorDataViewer(props) {
   // TODO: Git blame me and revert me to restore download CSV.
   // TODO: Also Git blame me (removing all other download CSV cruft)

@@ -3,7 +3,7 @@
 
 import React from "react"
 
-const IconReplayPrefs = (props) => (
+const IconReplayPrefs = (/** @param {any} props */ (props) => (
   <svg
     width="18"
     height="18"
@@ -17,6 +17,6 @@ const IconReplayPrefs = (props) => (
       fill="#AAAAAA"
     />
   </svg>
-)
+))
 
 export default IconReplayPrefs

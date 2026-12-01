@@ -3,6 +3,7 @@
 
 export const typeAliases = {}
 
-export const addTypeAlias = (chartType, alias) => {
-  typeAliases[chartType] = alias
+export const addTypeAlias = /** @param {any} chartType @param {any} alias */
+(chartType, alias) => {
+  ;/** @type {any} */(typeAliases)[chartType] = alias
 }

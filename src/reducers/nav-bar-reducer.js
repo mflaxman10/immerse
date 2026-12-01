@@ -15,6 +15,7 @@ export const initialState = {
   showUnsavedChangesDialog: false
 }
 
+/** @param {any} action */
 export default function NavBarReducer(state = initialState, action) {
   switch (action.type) {
     case TOGGLE_HELP_MENU:

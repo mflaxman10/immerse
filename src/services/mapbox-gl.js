@@ -7,7 +7,7 @@ if (process.env.NODE_ENV !== "test") {
   // eslint-disable-next-line global-require
   mapboxglModule = require("mapbox-gl")
   try {
-    mapboxglModule.setRTLTextPlugin(
+    ;/** @type {any} */(mapboxglModule).setRTLTextPlugin(
       "https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-rtl-text/v0.2.0/mapbox-gl-rtl-text.js"
     )
   } catch (e) {

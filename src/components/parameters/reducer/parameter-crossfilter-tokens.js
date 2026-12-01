@@ -15,24 +15,25 @@ const parameterUsageReducers = {
   [CLEAR_PARAMETER_USAGE]() {
     return INITIAL
   },
-  [NOTE_CROSSFILTER_PARAMETER_USAGE](state, action) {
+  /** @param {any} state @param {any} action */
+[NOTE_CROSSFILTER_PARAMETER_USAGE](state, action) {
     const { token, tabId, chartId, keySuffix, tables } = action
 
     const tabState = state[tabId] || []
     const newTabState = tabState
       .filter(
-        (r) =>
+        (/** @param {any} r */ (r) =>
           r.token !== token ||
           r.chartId !== chartId ||
-          r.keySuffix !== keySuffix
+          r.keySuffix !== keySuffix)
       )
       .concat(
-        tables.map((table) => ({
+        tables.map((/** @param {any} table */ (table) => ({
           token,
           chartId,
           keySuffix,
           table
-        }))
+        })))
       )
 
     const newState = { ...state, [tabId]: newTabState }
@@ -41,7 +42,8 @@ const parameterUsageReducers = {
     }
     return newState
   },
-  [REMOVE_DASHBOARD_TAB](state, action) {
+  /** @param {any} state @param {any} action */
+[REMOVE_DASHBOARD_TAB](state, action) {
     const { tabId } = action
     if (state[tabId]) {
       const newState = { ...state }

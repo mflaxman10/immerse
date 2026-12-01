@@ -4,5 +4,5 @@
 import { useSelector } from "react-redux"
 
 export const useDashboardId = () => {
-  return useSelector((state) => state.dashboard.id)
+  return useSelector((state) => /** @type {any} */(state).dashboard.id)
 }

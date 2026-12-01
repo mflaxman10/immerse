@@ -16,6 +16,7 @@ import InfoIcon from "components/svg-icons/info"
 
 import PercentageBar from "../../filter-panel/components/percentage-bar"
 
+/** @param {any} param0 */
 function FilterCohortDisplay({
   filterMetaData,
   onClickCohortName,
@@ -38,14 +39,14 @@ function FilterCohortDisplay({
     )
     Services.get("DbCon")
       .queryAsync(partOfTotalQuery)
-      .then((res) => {
+      .then((/** @param {any} res */ (res) => {
         setCount(res && res[0] && res[0].n)
-      })
-      .catch((error) => {
+      }))
+      .catch((/** @param {any} error */ (error) => {
         // eslint-disable-next-line no-console
         console.error("Unable to fetch cohort count ", error)
         setCount(null)
-      })
+      }))
   }, [dataSource, name, dimensionDataType, filter, filterMetaData])
 
   useEffect(() => {
@@ -55,15 +56,15 @@ function FilterCohortDisplay({
     )
     Services.get("DbCon")
       .queryAsync(totalQuery)
-      .then((res) => {
+      .then((/** @param {any} res */ (res) => {
         const data = res && res[0] && res[0].n
         setTotalCount(data || null)
-      })
-      .catch((error) => {
+      }))
+      .catch((/** @param {any} error */ (error) => {
         // eslint-disable-next-line no-console
         console.error("Unable to fetch cohort count ", error)
         setTotalCount(null)
-      })
+      }))
   }, [dataSource, name, dimensionDataType, filter])
 
   // using a custom popover so that sql is selectable
@@ -97,14 +98,15 @@ FilterCohortDisplay.propTypes = {
   onClickCohortName: PropTypes.func
 }
 
-const mapStateToProps = (state, props) => {
+const mapStateToProps = /** @param {any} state @param {any} props */
+(state, props) => {
   const {
     cohortDimension: { dataSource, name: dimension }
   } = props.filterMetaData
   if (dataSource && dimension) {
     const dataSourceMeta = state.dashboard.dataSources[dataSource]
     const columns = dataSourceMeta && dataSourceMeta.columnMetadata
-    const column = columns && columns.find(({ value }) => value === dimension)
+    const column = columns && columns.find((/** @param {any} param0 */ ({ value }) => value === dimension))
     if (column) {
       return { dimensionDataType: column.type }
     }

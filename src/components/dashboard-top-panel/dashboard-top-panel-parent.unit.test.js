@@ -37,6 +37,7 @@ jest.mock("actions/dashboard-action-creators", () => ({
   saveDashboard: () => MOCK_SAVE_DASHBOARD_ACTION_TYPE
 }))
 
+/** @param {any} dispatchImpl */
 function createStore(state = mockState, dispatchImpl) {
   const dispatch = dispatchImpl || jest.fn()
   return {
@@ -46,6 +47,7 @@ function createStore(state = mockState, dispatchImpl) {
   }
 }
 
+/** @param {any} ui */
 function renderWithProviders(ui, { state = mockState, dispatch } = {}) {
   const store = createStore(state, dispatch)
   const history = createMemoryHistory({ initialEntries: ["/dashboard/1"] })
@@ -63,6 +65,7 @@ function renderWithProviders(ui, { state = mockState, dispatch } = {}) {
   }
 }
 
+/** @param {any} dispatch */
 function setup(state = mockState, dispatch) {
   return renderWithProviders(
     <DashboardTopPanelParent

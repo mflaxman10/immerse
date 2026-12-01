@@ -46,7 +46,7 @@ jest.mock("components/control-panel/featureflags", () => ({
 
 // Mock ImmerseUIProvider to render children without restrictions
 jest.mock("services/immerse-ui-provider", () => ({
-  ImmerseUIRequired: ({ children }) => <>{children}</>,
+  ImmerseUIRequired: (/** @param {any} param0 */ ({ children }) => <>{children}</>),
   IMMERSE_UI_HEADERBAR: "IMMERSE_UI_HEADERBAR",
   IMMERSE_UI_FILTER_SETS: "IMMERSE_UI_FILTER_SETS",
   IMMERSE_UI_ANNOTATION: "IMMERSE_UI_ANNOTATION",

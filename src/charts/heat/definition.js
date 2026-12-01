@@ -28,12 +28,13 @@ const heatChartDefinition = {
   Component: HeatChart,
   iconId: "icon-chart-heat",
   exportChartData: {
-    getColumnKey: (column, columnIndex, groupType) =>
+    getColumnKey: /** @param {any} column @param {any} columnIndex @param {any} groupType */
+(column, columnIndex, groupType) =>
       defaultGetColumnKey(
         column,
         columnIndex,
         groupType,
-        (colName) => colName !== "color"
+        (/** @param {any} colName */ (colName) => colName !== "color")
       )
   },
   IconComponent: function HeatIconComponent() {

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 const urlConfigKeys = ["url", "protocol", "host", "port"]
-const getUrlFreeConfig = (config) =>
+const getUrlFreeConfig = (/** @param {any} config */ (config) =>
   Object.keys(config).reduce(
     (result, key) =>
       !urlConfigKeys.includes(key)
@@ -12,7 +12,7 @@ const getUrlFreeConfig = (config) =>
           }
         : { ...result },
     {}
-  )
+  ))
 
 // eslint-disable-next-line init-declarations
 let config
@@ -52,4 +52,4 @@ try {
   }
 }
 
-window.APP_CONFIG = config
+;/** @type {any} */(window).APP_CONFIG = config

@@ -11,11 +11,12 @@ UserRoleListItem.propTypes = {
   removeUser: PropTypes.func
 }
 
+/** @param {any} param0 */
 function UserRoleListItem({ user, removeUser }) {
-  const handleClick = (e) => {
+  const handleClick = (/** @param {any} e */ (e) => {
     e.preventDefault()
     removeUser(user)
-  }
+  })
 
   return (
     <div className="dashboard-share-modal--user-role-list-item">

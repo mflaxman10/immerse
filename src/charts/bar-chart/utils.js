@@ -8,6 +8,7 @@ import {
   BAR_SPACING_PERCENT
 } from "./bar-constants"
 
+/** @param {any} d */
 export function getLabel(d) {
   const nameTokens = []
 
@@ -29,10 +30,12 @@ export function getLabel(d) {
 }
 
 // helper fns for reducing multi-measure domains by axis
+/** @param {any} _measures */
 export function getLockedDomain(_measures) {
-  const hasSetDomain = _measures.filter((d) => d.minMax).length
+  const hasSetDomain = _measures.filter((/** @param {any} d */ (d) => d.minMax)).length
   const minMax = _measures.reduce(
-    (accum, d) => {
+    /** @param {any} accum @param {any} d */
+(accum, d) => {
       if (d.minMax) {
         return [
           Math.min(d.minMax[0], accum[0]),
@@ -50,10 +53,11 @@ export function getLockedDomain(_measures) {
 // This is a very rough formula. There are other ways to translate between
 // characters and pixels but this is what we have been using up until now for
 // non-Vega axis label calculations and it'll do.
-export const getCharWidthForFontSize = (fontSize) => fontSize / 2
+export const getCharWidthForFontSize = (/** @param {any} fontSize */ (fontSize) => fontSize / 2)
 
 // Same comment as above
-export const getMaxCharsForAxisLength = (axisLength, axisFontSize) =>
+export const getMaxCharsForAxisLength = /** @param {any} axisLength @param {any} axisFontSize */
+(axisLength, axisFontSize) =>
   // The awkward `- 1` is to account for the `...` that gets added to the end of
   // the labels. Without it, non-vega axis labels are always longer than vega ones
   axisLength / getCharWidthForFontSize(axisFontSize) - 1
@@ -61,6 +65,7 @@ export const getMaxCharsForAxisLength = (axisLength, axisFontSize) =>
 // given a data array, margins, width, and number of groups
 // determine if the chart's x axis tick labels should be rotated
 // and how tall the chart's bottom margin should be
+/** @param {any} _data @param {any} _margin @param {any} _width @param {any} _numberGroups @param {any} axisLength @param {any} axisFontSize */
 export function autoSetMarginBottom(
   _data,
   _margin,
@@ -84,10 +89,11 @@ export function autoSetMarginBottom(
     chartWidth / _numberGroups -
     (chartWidth / _numberGroups) * barSpacingPercent
 
-  const handleNullKey = (key) => (key === null ? "null" : key)
+  const handleNullKey = (/** @param {any} key */ (key) => (key === null ? "null" : key))
 
   const maxLabelLength =
-    _data.reduce((max, d) => {
+    _data.reduce(/** @param {any} max @param {any} d */
+(max, d) => {
       const key = handleNullKey(d.key0)
       const length = key ? key.length : 0
       return max > length ? max : length
@@ -95,7 +101,8 @@ export function autoSetMarginBottom(
       getCharWidthForFontSize(axisFontSize) +
     spacingBetweenLabels
 
-  const totalLabelsWidth = _data.reduce((total, d, i) => {
+  const totalLabelsWidth = _data.reduce(/** @param {any} total @param {any} d @param {any} i */
+(total, d, i) => {
     const key = handleNullKey(d.key0)
     let length = key ? key.length : 0
     length =

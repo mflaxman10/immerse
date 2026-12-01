@@ -7,7 +7,7 @@ import cx from "classnames"
 import { FILTER_PANEL_VIEWS } from "components/new-filters/filter-panel/constants"
 import "./filter-panel-mode-toggle.scss"
 
-const FilterPanelModeToggle = (props) => (
+const FilterPanelModeToggle = (/** @param {any} props */ (props) => (
   <div className="filter-panel-mode-toggle-container">
     <div className="filter-panel-mode-toggle">
       {props.showAdvancedFilterControls ? (
@@ -39,9 +39,9 @@ const FilterPanelModeToggle = (props) => (
       )}
     </div>
   </div>
-)
+))
 
-FilterPanelModeToggle.propTypes = {
+;/** @type {any} */(FilterPanelModeToggle).propTypes = {
   viewMode: PropTypes.string,
   changeViewMode: PropTypes.func
 }

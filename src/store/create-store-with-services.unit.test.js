@@ -13,20 +13,22 @@ describe("store", () => {
   })
 
   it("should wrap dispatch in the services middleware", () => {
-    store.dispatch(() => (dispatch, getState, services) => {
+    store.dispatch(() => /** @param {any} dispatch @param {any} getState @param {any} services */
+(dispatch, getState, services) => {
       services.set("setter", true)
       expect(services.get("setter")).toEqual(true)
     })
   })
 
   it("should wrap dispatch in the thunk middleware", () => {
-    store.dispatch(() => (dispatch) => {
+    store.dispatch(() => (/** @param {any} dispatch */ (dispatch) => {
       expect(typeof dispatch).toEqual("function")
-    })
+    }))
   })
 
   it("should enable services middleware in thunk actions", () => {
-    store.dispatch(() => (dispatch, getState, services) => {
+    store.dispatch(() => /** @param {any} dispatch @param {any} getState @param {any} services */
+(dispatch, getState, services) => {
       services.set("setter", true)
       expect(services.get("setter")).toEqual(true)
     })

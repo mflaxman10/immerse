@@ -12,6 +12,7 @@ MeasureAggTypeSelector.propTypes = {
   updateAggType: PropTypes.func.isRequired
 }
 
+/** @param {any} param0 */
 export default function MeasureAggTypeSelector({
   measure,
   updateAggType,
@@ -19,7 +20,8 @@ export default function MeasureAggTypeSelector({
 }) {
   return (
     <div className={"agg-type-group"}>
-      {aggTypes.map((type, index) => (
+      {aggTypes.map(/** @param {any} type @param {any} index */
+(type, index) => (
         <span
           className={"agg-type-wrapper"}
           key={index}

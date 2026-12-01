@@ -31,7 +31,7 @@ describe("ColorsPopup Component", () => {
   // colors within that group exist in the popup
   const checkSwatchExists = (swatchType = "ordinal") => {
     const swatches = buildSwatch(swatchType)
-    swatches.forEach((swatch) => {
+    swatches.forEach((/** @param {any} swatch */ (swatch) => {
       const group = screen.getByTestId(`swatch-group-${swatch.type}`)
       Object.keys(swatch.colors).forEach((colorName) => {
         // Each swatch has > 1 color, make sure at least one is there
@@ -39,7 +39,7 @@ describe("ColorsPopup Component", () => {
           within(group).getAllByTestId(`color-item-${colorName}`).length
         ).toBeGreaterThan(0)
       })
-    })
+    }))
   }
 
   it("should get the correct swatches based on the chart type", () => {
@@ -75,8 +75,9 @@ describe("ColorsPopup Component", () => {
     renderComponent()
     const swatches = buildSwatch("ordinal")
     const expectedNumColors = swatches
-      .map((swatch) => Object.keys(swatch.colors).length)
-      .reduce((sum, num) => sum + num)
+      .map((/** @param {any} swatch */ (swatch) => Object.keys(swatch.colors).length))
+      .reduce(/** @param {any} sum @param {any} num */
+(sum, num) => sum + num)
     expect(screen.getAllByTestId("color-swatch")).toHaveLength(
       expectedNumColors
     )

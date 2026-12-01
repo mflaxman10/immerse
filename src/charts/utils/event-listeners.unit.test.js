@@ -16,8 +16,10 @@ import { setElasticY } from "actions/charts-action-creators"
 import { updateColorLegend } from "../raster-chart/raster-chart-actions"
 
 describe("Chart Event Listeners", () => {
-  let dispatch = null
-  let dcChart = null
+  /** @type {any} */
+let dispatch = null
+  /** @type {any} */
+let dcChart = null
   const id = 0
   describe("Filtered Event Listener", () => {
     /*
@@ -56,7 +58,8 @@ describe("Chart Event Listeners", () => {
     beforeEach(() => {
       dispatch = jest.fn()
       dcChart = {
-        on: (event, action) => {
+        on: /** @param {any} event @param {any} action */
+(event, action) => {
           action(null, timeBinInputVal)
         }
       }
@@ -92,7 +95,8 @@ describe("Chart Event Listeners", () => {
     beforeEach(() => {
       dispatch = jest.fn()
       dcChart = {
-        on: (event, action) => {
+        on: /** @param {any} event @param {any} action */
+(event, action) => {
           action(null, eventData)
         }
       }
@@ -109,7 +113,8 @@ describe("Chart Event Listeners", () => {
     beforeEach(() => {
       dispatch = jest.fn()
       dcChart = {
-        on: (event, action) => {
+        on: /** @param {any} event @param {any} action */
+(event, action) => {
           action()
         }
       }
@@ -198,7 +203,8 @@ describe("Chart Event Listeners", () => {
   })
   */
   describe("updateBinBounds Event Listener", () => {
-    let action = null
+    /** @type {any} */
+let action = null
     const bounds = [0, 10]
     beforeEach(() => {
       dispatch = jest.fn((x) => {
@@ -209,7 +215,8 @@ describe("Chart Event Listeners", () => {
       updateBinBoundsListener(
         { id, dispatch },
         {
-          on(name, listener) {
+          /** @param {any} name @param {any} listener */
+on(name, listener) {
             listener({}, bounds)
           }
         }
@@ -219,7 +226,8 @@ describe("Chart Event Listeners", () => {
     })
   })
   describe("elasticX Event Listener", () => {
-    let thunk = null
+    /** @type {any} */
+let thunk = null
     beforeEach(() => {
       dispatch = jest.fn((x) => {
         thunk = x
@@ -229,7 +237,8 @@ describe("Chart Event Listeners", () => {
       elasticXListener(
         { id, dispatch },
         {
-          on(name, listener) {
+          /** @param {any} name @param {any} listener */
+on(name, listener) {
             listener({ elasticX: () => false })
           }
         }
@@ -245,17 +254,20 @@ describe("Chart Event Listeners", () => {
       elasticYListener(
         { id, dispatch },
         {
-          on(name, listener) {
+          /** @param {any} name @param {any} listener */
+on(name, listener) {
             listener({ elasticY: () => false })
           }
         }
       )
-      const call = dispatch.getCall(0)
-      expect(call.args[0].toString()).toEqual(setElasticY(id, false).toString())
+      /** @type {any} */
+const call = dispatch.getCall(0)
+      expect(call.args[0].toString()).toEqual(/** @type {any} */(setElasticY(id, false)).toString())
     })
   })
   describe("createAxisDomainUpdateFunction", () => {
-    let action = null
+    /** @type {any} */
+let action = null
     const domain = [0, 10]
     beforeEach(() => {
       dispatch = jest.fn((x) => {
@@ -273,7 +285,8 @@ describe("Chart Event Listeners", () => {
       updateListener(
         { id, dispatch },
         {
-          on(name, listener) {
+          /** @param {any} name @param {any} listener */
+on(name, listener) {
             listener({}, domain)
           }
         }
@@ -284,7 +297,8 @@ describe("Chart Event Listeners", () => {
     })
   })
   describe("createLabelUpdateFunction", () => {
-    let action = null
+    /** @type {any} */
+let action = null
     const label = "foo"
     beforeEach(() => {
       dispatch = jest.fn((x) => {
@@ -302,7 +316,8 @@ describe("Chart Event Listeners", () => {
       updateListener(
         { id, dispatch },
         {
-          on(name, listener) {
+          /** @param {any} name @param {any} listener */
+on(name, listener) {
             listener({}, label)
           }
         }

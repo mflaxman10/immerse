@@ -7,7 +7,8 @@ describe("Ramda Helper Functions", () => {
   describe("filterIdx", () => {
     it("should filter over collection and apply a condition with value and index arguments", () => {
       const collection = ["a", "b", "c"]
-      const setIndex = (v, i) => i
+      const setIndex = /** @param {any} v @param {any} i */
+(v, i) => i
       expect(mapIdx(setIndex, collection)).toStrictEqual([0, 1, 2])
     })
   })
@@ -15,7 +16,8 @@ describe("Ramda Helper Functions", () => {
   describe("mapIdx", () => {
     it("should map over collection and apply an iterator with value and index arguments", () => {
       const collection = ["a", "b", "c"]
-      const onlySecond = (v, i) => i === 1
+      const onlySecond = /** @param {any} v @param {any} i */
+(v, i) => i === 1
       expect(filterIdx(onlySecond, collection)).toStrictEqual(["b"])
     })
   })

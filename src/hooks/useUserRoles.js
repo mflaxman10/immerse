@@ -4,5 +4,5 @@
 import { useSelector } from "react-redux"
 
 export function useUserRoles() {
-  return useSelector((state) => state.connection?.roles)
+  return useSelector((state) => /** @type {any} */(state).connection?.roles)
 }

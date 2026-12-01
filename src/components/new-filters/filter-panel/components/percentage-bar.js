@@ -5,6 +5,7 @@ import React from "react"
 import PropTypes from "prop-types"
 import "./percentage-bar.scss"
 
+/** @param {any} param0 */
 export default function PercentageBar({ total, partOfTotal }) {
   const progressBarStyle = () => {
     const ONE_HUNDRED = 100

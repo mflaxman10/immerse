@@ -3,7 +3,7 @@
 
 import { useCallback } from "react"
 
-export const useUpdateCurrentFrame = ({
+export const useUpdateCurrentFrame = (/** @param {any} param0 */ ({
   setCurrentFrame,
   internalSetCrossFilter,
   duration,
@@ -11,7 +11,7 @@ export const useUpdateCurrentFrame = ({
   internalCrossFilter
 }) =>
   useCallback(
-    (e) => {
+    (/** @param {any} e */ (e) => {
       const newFrame = e.target.value
       if (newFrame >= 1 && newFrame <= frames) {
         setCurrentFrame(newFrame)
@@ -22,7 +22,7 @@ export const useUpdateCurrentFrame = ({
           duration
         })
       }
-    },
+    }),
     [
       setCurrentFrame,
       internalSetCrossFilter,
@@ -30,4 +30,4 @@ export const useUpdateCurrentFrame = ({
       frames,
       internalCrossFilter
     ]
-  )
+  ))

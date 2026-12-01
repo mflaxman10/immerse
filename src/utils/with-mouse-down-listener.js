@@ -3,8 +3,9 @@
 
 import React from "react"
 
+/** @param {any} callback */
 export default function withMouseDownListener(callback) {
-  return (BaseComponent) =>
+  return (/** @param {any} BaseComponent */ (BaseComponent) =>
     class MouseDownListener extends React.Component {
       componentDidMount() {
         document.addEventListener("mousedown", this.handleEvent)
@@ -14,7 +15,7 @@ export default function withMouseDownListener(callback) {
         document.removeEventListener("mousedown", this.handleEvent)
       }
 
-      handleEvent = (e) => {
+      handleEvent = (/** @param {any} e */ (e) => {
         const node = this.componentRef
         if ((node && node.contains(e.target)) || e.button !== 0) {
           return false
@@ -22,11 +23,11 @@ export default function withMouseDownListener(callback) {
 
         e.stopPropagation()
         return callback(this.props)(e)
-      }
+      })
 
-      setupComponentRef = (node) => {
+      setupComponentRef = (/** @param {any} node */ (node) => {
         this.componentRef = node
-      }
+      })
 
       render() {
         return (
@@ -35,5 +36,5 @@ export default function withMouseDownListener(callback) {
           </div>
         )
       }
-    }
+    })
 }

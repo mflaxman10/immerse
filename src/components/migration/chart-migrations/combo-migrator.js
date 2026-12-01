@@ -21,7 +21,9 @@ import {
   setMeasureMarkType
 } from "../../../vega/actions/mark-settings-action-creators"
 
-const comboMigrator = (sourceChartId, newChartId, multiSourceMap) => async (
+const comboMigrator = /** @param {any} sourceChartId @param {any} newChartId @param {any} multiSourceMap */
+(sourceChartId, newChartId, multiSourceMap) => /** @param {any} dispatch @param {any} getState */
+async (
   dispatch,
   getState
 ) => {

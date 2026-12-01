@@ -11,6 +11,7 @@ import appErrorMiddleware from "./app-error-middleware"
 
 chai.use(spies)
 
+/** @param {any} action */
 function applyMiddlewareAndReturnSpies(action) {
   const next = sinon.spy()
   const dispatch = sinon.spy()
@@ -26,8 +27,8 @@ describe("appErrorMiddleware", () => {
     const error = "ERROR"
     const action = { type: ActionTypes.CHART_RENDER_ERROR, error }
     const { dispatch, next } = applyMiddlewareAndReturnSpies(action)
-    expect(next).to.have.been.calledWith(action)
-    expect(dispatch).to.have.been.calledWith(
+    ;/** @type {any} */(expect(next).to.have.been).calledWith(action)
+    ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
       setAppError(action.type, action.error)
     )
   })
@@ -35,8 +36,8 @@ describe("appErrorMiddleware", () => {
     const error = "ERROR"
     const action = { type: ActionTypes.CHART_REDRAW_ERROR, error }
     const { dispatch, next } = applyMiddlewareAndReturnSpies(action)
-    expect(next).to.have.been.calledWith(action)
-    expect(dispatch).to.have.been.calledWith(
+    ;/** @type {any} */(expect(next).to.have.been).calledWith(action)
+    ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
       setAppError(action.type, action.error)
     )
   })

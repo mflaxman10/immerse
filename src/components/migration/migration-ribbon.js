@@ -18,7 +18,7 @@ import * as actions from "./snapshots-action-creators"
 
 import "./migration-ribbon.scss"
 
-const MigrationRibbon = ({
+const MigrationRibbon = (/** @param {any} param0 */ ({
   id,
   hasSnapshots,
   loadSnapshot,
@@ -60,9 +60,10 @@ const MigrationRibbon = ({
       />
     </>
   )
-}
+})
 
-const mapStateToProps = ({ snapshots }, { id }) => ({
+const mapStateToProps = /** @param {any} param0 @param {any} param1 */
+({ snapshots }, { id }) => ({
   hasSnapshots: Boolean(snapshots.chart[id] && snapshots.chart[id].length)
 })
 

@@ -116,13 +116,13 @@ describe("ChartEditorParent Component", () => {
       })
     )
     chartEditorParentSaveChart(component.props)
-    expect(dispatch).to.have.been.calledWith(
+    ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
       RasterActions.saveCurrentRasterLayer("1", 0)
     )
-    expect(dispatch).to.have.been.calledWith(
+    ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
       RasterActions.saveCurrentRasterLayer("1", 0)
     )
-    expect(dispatch).to.have.been.calledWith(
+    ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
       RasterActions.combineRasterLayers("1")
     )
   })
@@ -133,7 +133,7 @@ describe("ChartEditorParent Component", () => {
       const wrapper = createWrapper(dispatch)
       const rendered = renderWithRedux(wrapper, mockStore, defaultState)
       rendered.unmount()
-      expect(dispatch).to.have.been.calledWith(setChartEditorToInitialState())
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(setChartEditorToInitialState())
     })
   })
 
@@ -144,10 +144,10 @@ describe("ChartEditorParent Component", () => {
         const wrapper = createWrapper(dispatch)
 
         wrapper.props.showMaster("1", "0")
-        expect(dispatch).to.have.been.calledWith(
+        ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
           RasterActions.saveCurrentRasterLayer("1", "0")
         )
-        expect(dispatch).to.have.been.calledWith(
+        ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
           RasterActions.combineRasterLayers("1")
         )
       })
@@ -158,10 +158,10 @@ describe("ChartEditorParent Component", () => {
         const dispatch = sinon.spy()
         const wrapper = createWrapper(dispatch)
         wrapper.props.switchLayer("1", "0", "1")
-        expect(dispatch).to.have.been.calledWith(
+        ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
           RasterActions.saveCurrentRasterLayer("1", "1")
         )
-        expect(dispatch).to.have.been.calledWith(
+        ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
           RasterActions.setRasterLayer("1", "0")
         )
       })
@@ -172,7 +172,7 @@ describe("ChartEditorParent Component", () => {
         const dispatch = sinon.spy()
         const wrapper = createWrapper(dispatch)
         wrapper.props.saveCurrentLayer("1", "0")
-        expect(dispatch).to.have.been.calledWith(
+        ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
           RasterActions.saveCurrentRasterLayer("1", "0")
         )
       })
@@ -183,10 +183,10 @@ describe("ChartEditorParent Component", () => {
         const dispatch = sinon.spy()
         const wrapper = createWrapper(dispatch)
         wrapper.props.addLayer("1", "0")
-        expect(dispatch).to.have.been.calledWith(
+        ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
           RasterActions.saveCurrentRasterLayer("1", "0")
         )
-        expect(dispatch).to.have.been.calledWith(
+        ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
           RasterActions.addNewRasterLayer("1")
         )
       })

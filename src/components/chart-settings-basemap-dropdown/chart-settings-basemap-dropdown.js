@@ -19,7 +19,8 @@ ChartSettingsBasemapDropdown.propTypes = {
   updateBasemap: PropTypes.func.isRequired
 }
 
-const basemapPreview = (chartId, label) => {
+const basemapPreview = /** @param {any} chartId @param {any} label */
+(chartId, label) => {
   const availableBasemaps = getAvailableBasemapsForChart(chartId)
   if (label === OFFLINE_BASEMAP[0].label) {
     return currentTheme() === DARK_THEME
@@ -35,6 +36,7 @@ const basemapPreview = (chartId, label) => {
   return "custom"
 }
 
+/** @param {any} props */
 export default function ChartSettingsBasemapDropdown(props) {
   return (
     <div className="chart-settings-row">

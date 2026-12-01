@@ -17,16 +17,19 @@ import FiltersReducer, {
   setSuccessState
 } from "./filters-reducer"
 
+/** @param {any} state @param {any} actionType */
 function testRequestAction(state, actionType) {
   const nextState = FiltersReducer(state, actionType)
   expect(nextState).toEqual(setRequestState(state, actionType))
 }
 
+/** @param {any} state @param {any} actionType */
 function testErrorAction(state, actionType) {
   const nextState = FiltersReducer(state, actionType)
   expect(nextState).toEqual(setErrorState(state, actionType))
 }
 
+/** @param {any} state @param {any} actionType */
 function testSuccessAction(state, actionType) {
   const nextState = FiltersReducer(state, actionType)
   expect(nextState).toEqual(setSuccessState(state, actionType))
@@ -117,9 +120,11 @@ describe("Filters Reducer", () => {
   })
 
   describe("SET_FILTER reducer", () => {
-    const state = []
+    /** @type {any} */
+const state = []
 
-    const nextState = FiltersReducer(state, {
+    /** @type {any} */
+const nextState = FiltersReducer(state, {
       type: SET_FILTER,
       index: 0,
       attributes: {
@@ -132,7 +137,8 @@ describe("Filters Reducer", () => {
     })
 
     it("should set update atttributes", () => {
-      const nextNextState = FiltersReducer(state, {
+      /** @type {any} */
+const nextNextState = FiltersReducer(state, {
         type: SET_FILTER,
         index: 0,
         attributes: {

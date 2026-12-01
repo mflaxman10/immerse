@@ -9,8 +9,8 @@ import { process } from "utils/ImmerseSQLPlusPlus/parser"
 import { buildFilterSql } from "vega/constants/filter-types"
 import { getStore } from "./utils"
 
-const buildJoinFilter = ({ filterMetadata, filterDataSource, tables }) => {
-  const { joinDataSources } = getStore().getState()
+const buildJoinFilter = (/** @param {any} param0 */ ({ filterMetadata, filterDataSource, tables }) => {
+  const { joinDataSources } = /** @type {any} */(getStore()).getState()
   // The crossfilter for this chart intersects with us
   const jds = findJoinDataSourceForParameter(filterDataSource, joinDataSources)
   const joinDataSourceTables = getTablesFromJoinDataSource(jds)
@@ -67,7 +67,7 @@ const buildJoinFilter = ({ filterMetadata, filterDataSource, tables }) => {
     return `${outerKey} IN (${selectUniqueKeyFromJoin})`
   }
   return null
-}
+})
 
 /**
  * Looks at all _other_ omni/global filters that are applied to joins, and creates
@@ -82,7 +82,7 @@ const buildJoinFilter = ({ filterMetadata, filterDataSource, tables }) => {
 export function getJoinFilters({ tables, chartId }) {
   // this could be a join datasource itself... so for each of the tables in here
   // we need to grab filters from all of the other crossfilters
-  const { omnifilters, ui: { filters } = {} } = getStore().getState()
+  const { omnifilters, ui: { filters } = {} } = /** @type {any} */(getStore()).getState()
 
   const filterTypes = ["GLOBAL", "CROSSFILTER"]
 
@@ -93,23 +93,23 @@ export function getJoinFilters({ tables, chartId }) {
   }
 
   const externalCrossFilters = omnifilters
-    .filter((f) => {
+    .filter((/** @param {any} f */ (f) => {
       // not newly created
       return !Object.keys(filters?.newlyCreated ?? {}).includes(f.name)
-    })
+    }))
     // Only look at filters from other charts, that are global/crossfilters
-    .filter((f) => f.chartId !== chartId && filterTypes.includes(f.appliesTo))
+    .filter((/** @param {any} f */ (f) => f.chartId !== chartId && filterTypes.includes(f.appliesTo)))
 
   const joinFilters = externalCrossFilters
-    .map((f) => {
+    .map((/** @param {any} f */ (f) => {
       if (f.filter?.filterType === "MULTISOURCE") {
         return (
-          f.dataSources?.map?.((dataSource) =>
+          f.dataSources?.map?.((/** @param {any} dataSource */ (dataSource) =>
             buildJoinFilter({
               tables,
               filterMetadata: f,
               filterDataSource: dataSource
-            })
+            }))
           ) ?? []
         )
       } else {
@@ -120,7 +120,7 @@ export function getJoinFilters({ tables, chartId }) {
           filterDataSource: f.dataSources[0]
         })
       }
-    })
+    }))
     .flat(2)
     .filter(Boolean)
     .map(process)

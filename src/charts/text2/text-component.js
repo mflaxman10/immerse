@@ -9,13 +9,14 @@ import SunEditor from "suneditor-react"
 import "suneditor/dist/css/suneditor.min.css"
 import "./styles.scss"
 
+/** @param {any} param0 */
 export default function Text2Component({ id, isEditable, updateText, text }) {
   const chart = useChart(id)
   const colors = chart.color.val
 
-  const handleEditorChange = (content) => {
+  const handleEditorChange = (/** @param {any} content */ (content) => {
     updateText(content, id)
-  }
+  })
 
   return (
     <div className="sun-editor-wrapper">

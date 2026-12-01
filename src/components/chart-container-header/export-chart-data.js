@@ -15,18 +15,20 @@ import { getFeatureFlag } from "components/control-panel/featureflags"
 
 export const CHART_EXPORTERS = {}
 
+/** @param {any} chartType @param {any} exporter */
 export function addChartDataExporter(chartType, exporter) {
-  CHART_EXPORTERS[chartType] = exporter
+  ;/** @type {any} */(CHART_EXPORTERS)[chartType] = exporter
 }
 
+/** @param {any} chartType */
 export function getChartDataExporter(chartType) {
-  return CHART_EXPORTERS[chartType] ?? {}
+  return /** @type {any} */(CHART_EXPORTERS)[chartType] ?? {}
 }
 
-export const getICChartData = (chart) => dc.getChart(chart.dcFlag).data()
-export const getICChartDataSource = (chart) => chart.dataSource
-export const getICChartDimensions = (chart) => chart.dimensions
-export const getICChartMeasures = (chart) => chart.measures
+export const getICChartData = (/** @param {any} chart */ (chart) => dc.getChart(chart.dcFlag).data())
+export const getICChartDataSource = (/** @param {any} chart */ (chart) => chart.dataSource)
+export const getICChartDimensions = (/** @param {any} chart */ (chart) => chart.dimensions)
+export const getICChartMeasures = (/** @param {any} chart */ (chart) => chart.measures)
 
 /*
   first. call getChartData. This one is straightforward and ported.
@@ -34,10 +36,11 @@ export const getICChartMeasures = (chart) => chart.measures
   for the charts.
 */
 
+/** @param {any} chartId */
 export default function exportChartData(chartId) {
   // get the data out of the chart instance
   // inside of our dimensional crossfilter object, dc
-  const state = store.getState().charts
+  const state = /** @type {any} */(store).getState().charts
   const chartMetadata = state[chartId]
 
   // do the export
@@ -49,6 +52,7 @@ export default function exportChartData(chartId) {
   localExportChartData(chartMetadata, doExport)
 }
 
+/** @param {any} chart @param {any} localDoExport */
 export function exportICChartData(chart, localDoExport) {
   const {
     getChartData = getICChartData,
@@ -73,34 +77,37 @@ export function exportICChartData(chart, localDoExport) {
   localDoExport(filename, blob)
 }
 
-export const exportSeriesMapper = (series, chart) => {
+export const exportSeriesMapper = /** @param {any} series @param {any} chart */
+(series, chart) => {
   const colorDomain = chart.color.customDomain
   // when color dimension
   if (colorDomain) {
     const dcChart = dc.getChart(chart.dcFlag)
     const colorDomainValue = dcChart.series().keys()[series.layer]
 
-    return series.values.map((value) => {
+    return series.values.map((/** @param {any} value */ (value) => {
       const seriesData = value.data
       return {
         key0: seriesData.key0,
         key1: colorDomainValue,
         col0: seriesData[series.layer]
       }
-    })
+    }))
   } else {
-    return series.values.map((value) => {
+    return series.values.map((/** @param {any} value */ (value) => {
       const seriesData = value.data
       return {
         key0: seriesData.key0,
         col0: seriesData.val
       }
-    })
+    }))
   }
 }
 
+/** @param {any} columnGroup @param {any} groupType @param {any} chartType */
 function buildColumnAliasHash(columnGroup, groupType, chartType) {
-  return columnGroup.reduce((accumulator, d, i) => {
+  return columnGroup.reduce(/** @param {any} accumulator @param {any} d @param {any} i */
+(accumulator, d, i) => {
     const parsedColumn = parseColumn(d, i, groupType, chartType)
     if (typeof parsedColumn !== "undefined") {
       const { columnKey, columnAlias } = parsedColumn
@@ -113,6 +120,7 @@ function buildColumnAliasHash(columnGroup, groupType, chartType) {
 // the column key is the name. UNLESS the name is "color"
 // AND it's one of the magic chart types.
 // AND THEN line2 has extra logic.
+/** @param {any} column @param {any} columnIndex @param {any} groupType */
 export function defaultGetColumnKey(
   column,
   columnIndex,
@@ -127,6 +135,7 @@ export function defaultGetColumnKey(
   return `${columnKeyStem}${columnIndex}`
 }
 
+/** @param {any} column */
 function getColumnAlias(column) {
   let columnAlias = column.label
   if (column.aggType) {
@@ -135,6 +144,7 @@ function getColumnAlias(column) {
   return process(columnAlias, { trackUsage: false, useDisplayName: true })
 }
 
+/** @param {any} column @param {any} columnIndex @param {any} groupType @param {any} chartType */
 function parseColumn(column, columnIndex, groupType, chartType) {
   // if there's no label, there's nothing to parse
   if (column.label === undefined) {
@@ -150,6 +160,7 @@ function parseColumn(column, columnIndex, groupType, chartType) {
   return { columnKey, columnAlias }
 }
 
+/** @param {any} dimensions @param {any} measures @param {any} chartType */
 export function getAliases(dimensions, measures, chartType) {
   // get the column name metadata out of the dcChart
   const dimensionsAliases = buildColumnAliasHash(
@@ -164,6 +175,7 @@ export function getAliases(dimensions, measures, chartType) {
   }
 }
 
+/** @param {any} param0 */
 function defaultGetChartBlob({
   dataSource,
   chartType,
@@ -177,10 +189,11 @@ function defaultGetChartBlob({
   return { filename, blob }
 }
 
+/** @param {any} dataSource @param {any} columnAliasesByKey @param {any} data @param {any} chartType */
 export function prepareBlob(dataSource, columnAliasesByKey, data, chartType) {
   const timeStamp = new Date(Date.now()).toISOString().replace(/[-:.]/gi, "")
   const dateFormat = getFeatureFlag(
-    available_feature_flags.VEGA_COMBO_DATE_EXPORT_FORMAT
+    /** @type {any} */(available_feature_flags).VEGA_COMBO_DATE_EXPORT_FORMAT
   )
 
   // create the output data
@@ -193,14 +206,14 @@ export function prepareBlob(dataSource, columnAliasesByKey, data, chartType) {
   if (typeof data === "number") {
     const rowObject = {}
     const label = columnAliasesByKey.col0
-    rowObject[label] = data
+    ;/** @type {any} */(rowObject)[label] = data
     outputData.push(rowObject)
   } else if (typeof data === "string") {
     outputData.push(data)
   } else if (is(Array, data)) {
     // data is something else
     // probably an array of objects
-    data.forEach((d) => {
+    data.forEach((/** @param {any} d */ (d) => {
       // using an object data structure for the row's output data
       // ensures that if a column is encoded in multiple dimensions or measures
       // it only appears once in the downloaded data
@@ -226,10 +239,10 @@ export function prepareBlob(dataSource, columnAliasesByKey, data, chartType) {
             }
           }
         }
-        rowObject[label] = val
+        ;/** @type {any} */(rowObject)[label] = val
       })
       outputData.push(rowObject)
-    })
+    }))
   } else {
     // eslint-disable-next-line no-console
     console.error(
@@ -238,7 +251,8 @@ export function prepareBlob(dataSource, columnAliasesByKey, data, chartType) {
   }
 
   // a list of fields to use as column headers for the csv file
-  let fields = []
+  /** @type {any} */
+let fields = []
   if (is(Object, outputData[0])) {
     fields = Object.keys(outputData[0])
   }
@@ -254,6 +268,7 @@ export function prepareBlob(dataSource, columnAliasesByKey, data, chartType) {
   })
 }
 
+/** @param {any} filename @param {any} blob */
 function doExport(filename, blob) {
   if (fileSaver && typeof fileSaver.saveAs === "function") {
     fileSaver.saveAs(blob, filename)

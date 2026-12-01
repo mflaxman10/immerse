@@ -7,14 +7,15 @@ import {
 } from "actions/session-action-creators"
 import { destroySession } from "../services/session"
 
-const connectorErrorEventHandler = (dispatch, connector) => (e) => {
+const connectorErrorEventHandler = /** @param {any} dispatch @param {any} connector */
+(dispatch, connector) => (/** @param {any} e */ (e) => {
   if (connector.isTimeoutError(e)) {
     dispatch(handleErrorLogout(destroySession))
   }
-}
+})
 
 export function initConnectorErrorListener() {
-  return (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ (dispatch, getState, services) => {
     const connector = services.get("DbCon")
     connector.events.on(
       connector.EVENT_NAMES.ERROR,
@@ -23,7 +24,8 @@ export function initConnectorErrorListener() {
   }
 }
 
-export const initConnectorMethodCalledListener = () => (
+export const initConnectorMethodCalledListener = () => /** @param {any} dispatch @param {any} getState @param {any} services */
+(
   dispatch,
   getState,
   services

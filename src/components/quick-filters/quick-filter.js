@@ -18,7 +18,8 @@ import { simpleFilter } from "vega/constants/filter-types"
 import { QuickFilterNotch } from "components/quick-filters/quick-filter-notch"
 import { isRasterChart } from "charts/raster-chart/raster-utils"
 
-const mapStateToProps = (
+const mapStateToProps = /** @param {any} param0 @param {any} param1 */
+(
   { charts, columnValues, dashboard: { dataSources } },
   { chartId }
 ) => {
@@ -35,17 +36,19 @@ const mapStateToProps = (
   }
 }
 
-const mapDispatchToProps = (dispatch) => ({
-  toggleFilterByName: (name, enabled) =>
+const mapDispatchToProps = (/** @param {any} dispatch */ (dispatch) => ({
+  toggleFilterByName: /** @param {any} name @param {any} enabled */
+(name, enabled) =>
     dispatch(toggleFilterByName(name, enabled)),
   // Ok. This sets the visibility of the top level enabled filter.
-  toggleQuickFilterVisibility: (name) => {
+  toggleQuickFilterVisibility: (/** @param {any} name */ (name) => {
     dispatch(toggleQuickFilterVisibility(name))
-  },
-  batchToggleQuickFilterVisibility: (names, visible) => {
+  }),
+  batchToggleQuickFilterVisibility: /** @param {any} names @param {any} visible */
+(names, visible) => {
     batch(() =>
-      names.forEach((name) =>
-        dispatch(toggleQuickFilterVisibility(name, visible))
+      names.forEach((/** @param {any} name */ (name) =>
+        dispatch(toggleQuickFilterVisibility(name, visible)))
       )
     )
   },
@@ -59,7 +62,8 @@ const mapDispatchToProps = (dispatch) => ({
       })
     )
   }, 100),
-  updateFilterValue: async (
+  updateFilterValue: /** @param {any} param0 @param {any} newValue */
+async (
     { name, filter: { table, dataSource, dataExpression, dataType } },
     newValue
   ) => {
@@ -74,17 +78,20 @@ const mapDispatchToProps = (dispatch) => ({
     await dispatch(updateFilterByName(name, newFilter))
     await dispatch(toggleFilterByName(name, true))
   },
-  setQuickFilterOption: (name, value) =>
+  setQuickFilterOption: /** @param {any} name @param {any} value */
+(name, value) =>
     dispatch(setQuickFilterOption(name, value)),
-  clearDistinctColumnValues: (dataSource, column) => {
+  clearDistinctColumnValues: /** @param {any} dataSource @param {any} column */
+(dataSource, column) => {
     dispatch(clearDistinctColumnValues(dataSource, column))
   },
-  toggleQuickFiltersExpanded: (chartId) => () => {
+  toggleQuickFiltersExpanded: (/** @param {any} chartId */ (chartId) => () => {
     dispatch(toggleQuickFiltersExpanded(chartId))
-  }
-})
+  })
+}))
 
-const mergeProps = (stateProps, dispatchProps, ownProps) => ({
+const mergeProps = /** @param {any} stateProps @param {any} dispatchProps @param {any} ownProps */
+(stateProps, dispatchProps, ownProps) => ({
   ...ownProps,
   ...stateProps,
   ...dispatchProps,

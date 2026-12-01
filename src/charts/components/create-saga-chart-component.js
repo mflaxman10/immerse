@@ -4,14 +4,16 @@
 import React, { Component } from "react"
 import PropTypes from "prop-types"
 import { chartSpecShape } from "constants/prop-types"
+/** @param {any} param0 */
 function isSelectorLoading({ measures, dimensions }) {
   return (
-    measures.some((measure) => measure.loading) ||
-    dimensions.some((dimension) => dimension.loading)
+    measures.some((/** @param {any} measure */ (measure) => measure.loading)) ||
+    dimensions.some((/** @param {any} dimension */ (dimension) => dimension.loading))
   )
 }
 
-const createSagaChart = (createChart, updateChart) =>
+const createSagaChart = /** @param {any} createChart @param {any} updateChart */
+(createChart, updateChart) =>
   class SagaChartComponent extends Component {
     static propTypes = {
       chart: chartSpecShape.isRequired,
@@ -26,7 +28,8 @@ const createSagaChart = (createChart, updateChart) =>
       }
     }
 
-    UNSAFE_componentWillReceiveProps(nextProps) {
+    /** @param {any} nextProps */
+UNSAFE_componentWillReceiveProps(nextProps) {
       if (
         this.props.chart.width !== nextProps.chart.width ||
         this.props.chart.height !== nextProps.chart.height

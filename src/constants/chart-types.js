@@ -33,16 +33,22 @@ export const CHART_DIMENSION_SETTINGS = {}
 
 export const CHART_TYPES = {}
 
+/** @type {any} */
 export const CHARTS_ORDER = []
 
 const INCLUDED_CHART_TYPES = new Set([BACKEND_RENDERED, NOT_BE_RENDERED, OTHER])
 
+/** @type {any} */
 export const BACKEND_CHARTS = []
+/** @type {any} */
 export const VEGA_CHARTS = []
+/** @type {any} */
 export const DECKGL_CHARTS = []
+/** @type {any} */
 export const EXPERIMENTAL_CHARTS = []
 export const CHART_DEFS = {}
 
+/** @param {any} param0 */
 export function addChartType({
   chartType,
   chartTypeConstant,
@@ -51,16 +57,16 @@ export function addChartType({
   visible,
   chartDef
 }) {
-  chartTypeCategories.forEach((typeCategory) => {
+  chartTypeCategories.forEach((/** @param {any} typeCategory */ (typeCategory) => {
     if (typeCategory === DENSITY_ACCUMULATION || typeCategory === GEO_MEASURE) {
-      CATEGORIZED_CHART_TYPES[typeCategory][chartType] = true
+      ;/** @type {any} */(CATEGORIZED_CHART_TYPES)[typeCategory][chartType] = true
     } else if (typeCategory === MULTISOURCE || typeCategory === LAYER) {
-      CATEGORIZED_CHART_TYPES[typeCategory].push(chartType)
+      ;/** @type {any} */(CATEGORIZED_CHART_TYPES)[typeCategory].push(chartType)
     } else {
-      CATEGORIZED_CHART_TYPES[typeCategory][chartTypeConstant] = chartType
+      ;/** @type {any} */(CATEGORIZED_CHART_TYPES)[typeCategory][chartTypeConstant] = chartType
     }
     if (INCLUDED_CHART_TYPES.has(typeCategory)) {
-      CHART_TYPES[chartTypeConstant] = chartType
+      ;/** @type {any} */(CHART_TYPES)[chartTypeConstant] = chartType
     }
     if (typeCategory === BACKEND_RENDERED) {
       BACKEND_CHARTS.push(chartType)
@@ -74,12 +80,12 @@ export function addChartType({
     if (typeCategory === EXPERIMENTAL) {
       EXPERIMENTAL_CHARTS.push(chartType)
     }
-  })
+  }))
 
-  CHART_DIMENSION_SETTINGS[chartType] = dimensionSettings
+  ;/** @type {any} */(CHART_DIMENSION_SETTINGS)[chartType] = dimensionSettings
   if (visible) {
     CHARTS_ORDER.push(chartType)
   }
 
-  CHART_DEFS[chartType] = chartDef
+  ;/** @type {any} */(CHART_DEFS)[chartType] = chartDef
 }

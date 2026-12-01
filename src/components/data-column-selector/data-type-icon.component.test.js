@@ -13,7 +13,7 @@ describe("<DataTypeIcon /> component", () => {
       <DataTypeIcon type={DATA_TYPE_CATEGORY.DATE_TIME} />
     )
     expect(container.firstChild).not.toBeEmpty()
-    expect(container.firstChild.tagName).toBe("svg")
+    expect(/** @type {any} */(container.firstChild).tagName).toBe("svg")
   })
   it("should throw an error if there is no type passed in", () => {
     const renderFn = () => render(<DataTypeIcon />)

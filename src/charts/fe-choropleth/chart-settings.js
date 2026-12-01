@@ -8,7 +8,7 @@ import ChartSettingsBasemapDropdownParent from "components/chart-settings-basema
 import ColorPickerParent from "components/color-picker/color-picker-parent"
 import ChartFormatting from "components/chart-settings/chart-formatting"
 
-const ChoroplethChartSettings = (props) => {
+const ChoroplethChartSettings = (/** @param {any} props */ (props) => {
   return (
     <div>
       <div className="chart-editor-section map-themes">
@@ -35,6 +35,6 @@ const ChoroplethChartSettings = (props) => {
       />
     </div>
   )
-}
+})
 
 export default ChoroplethChartSettings

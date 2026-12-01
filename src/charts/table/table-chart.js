@@ -31,16 +31,18 @@ import { findJoinDataSourceForParameter } from "components/join-manager/use-join
 import { process } from "utils/ImmerseSQLPlusPlus/parser"
 import { getTablesForDataSource } from "components/join-manager/utils"
 
-const processSelectorParameters = (chartId, selectors) =>
-  selectors.map((selector) => ({
+const processSelectorParameters = /** @param {any} chartId @param {any} selectors */
+(chartId, selectors) =>
+  selectors.map((/** @param {any} selector */ (selector) => ({
     ...selector,
     column: process(selector.column, { useDisplayName: true, chartId }),
     label: process(selector.label, { useDisplayName: true, chartId }),
     value: process(selector.value, { useDisplayName: true, chartId })
-  }))
+  })))
 
+/** @param {any} crossFilter */
 export function createTableChart(crossFilter) {
-  return (chartSpec, node, callback) => {
+  return /** @param {any} chartSpec @param {any} node @param {any} callback */ (chartSpec, node, callback) => {
     try {
       const tables = getTablesForDataSource(chartSpec.dataSource)
       const TableChart = dc.heavyaiTable(node, tables)
@@ -83,8 +85,8 @@ export function createTableChart(crossFilter) {
 
       TableChart.sampling(true)
       TableChart.colAliases(
-        getColAliases(chartSpec.dimensions, chartSpec.measures).map((alias) =>
-          process(alias, { useDisplayName: true })
+        getColAliases(chartSpec.dimensions, chartSpec.measures).map((/** @param {any} alias */ (alias) =>
+          process(alias, { useDisplayName: true }))
         )
       )
 
@@ -93,7 +95,7 @@ export function createTableChart(crossFilter) {
       if (chartSpec.sortColumn || chartSpec.columnAlignments) {
         const columns = chartSpec.dimensions
           .concat(chartSpec.measures)
-          .filter((d) => d.value)
+          .filter((/** @param {any} d */ (d) => d.value))
         if (
           chartSpec.sortColumn &&
           chartSpec.sortColumn.index < columns.length
@@ -120,7 +122,8 @@ export function createTableChart(crossFilter) {
         const filters = Array.isArray(chartSpec.filters[0])
           ? chartSpec.filters[0]
           : chartSpec.filters
-        filters.forEach((filter, index) => {
+        filters.forEach(/** @param {any} filter @param {any} index */
+(filter, index) => {
           if (filter !== null) {
             TableChart.addFilteredColumn(chartSpec.measures[index].value)
           }
@@ -142,11 +145,11 @@ export function createTableChart(crossFilter) {
       // to add a filter, you can just return some arbitrary string, such as "UNKNOWN"
       // BUT ALSO NOTE - if you try to apply a filter on a column that's not in the table, it'll blow up later
       // anyway, so I don't recommend it.
-      TableChart.setCustomRetrieveFilterColType(({ expr, table, columns }) => {
+      TableChart.setCustomRetrieveFilterColType((/** @param {any} param0 */ ({ expr, table, columns }) => {
         const processedExpr = process(expr, { useDisplayName: true })
         let key = `${table}.${processedExpr}`
 
-        const joinDataSources = getStore().getState().joinDataSources
+        const joinDataSources = /** @type {any} */(getStore()).getState().joinDataSources
         if (
           findJoinDataSourceForParameter(chartSpec.dataSource, joinDataSources)
         ) {
@@ -154,7 +157,7 @@ export function createTableChart(crossFilter) {
           key = processedExpr
         }
         return columns[key] ? columns[key].type : undefined
-      })
+      }))
 
       return callback(null, TableChart)
     } catch (e) {
@@ -166,7 +169,8 @@ export function createTableChart(crossFilter) {
 export const createTableChartAsync = promisifyChartCreation(createTableChart)
 
 const tableUpdateMethods = {
-  dimensions(chart, updates, chartSpec) {
+  /** @param {any} chart @param {any} updates @param {any} chartSpec */
+dimensions(chart, updates, chartSpec) {
     const allBinParams = mapBinnedDimensions(updates.dimensions)
     chart.binParams(allBinParams)
     chart.expireCache()
@@ -177,7 +181,8 @@ const tableUpdateMethods = {
       )
     )
   },
-  measures(chart, updates, chartSpec) {
+  /** @param {any} chart @param {any} updates @param {any} chartSpec */
+measures(chart, updates, chartSpec) {
     setValueFormatter(chart, updates.measures, chartSpec.type)
     let measures = composeMeasures(
       chart.dimension(),

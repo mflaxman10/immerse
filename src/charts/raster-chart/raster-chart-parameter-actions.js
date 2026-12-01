@@ -16,7 +16,8 @@ import * as LatLonUtils from "vega/charts/raster/utils-latlon"
 import { isGeoChart } from "./raster-utils"
 import { ADD_CROSS_SECTION_LINE_SELECTION } from "charts/raster-chart/raster-chart-actions"
 
-const convertMercatorVertToLatLon = (vert, shape) => {
+const convertMercatorVertToLatLon = /** @param {any} vert @param {any} shape */
+(vert, shape) => {
   const copy = Point2d.clone(vert)
   Point2d.transformMat2d(copy, copy, shape.globalXform)
   LatLonUtils.conv900913To4326(copy, copy)
@@ -24,7 +25,8 @@ const convertMercatorVertToLatLon = (vert, shape) => {
   return [...copy]
 }
 
-export const makeLineVertexParamName = (
+export const makeLineVertexParamName = /** @param {any} chartId @param {any} tabId @param {any} vertexIndex @param {any} coordIndex */
+(
   chartId,
   tabId,
   vertexIndex,
@@ -32,14 +34,16 @@ export const makeLineVertexParamName = (
 ) =>
   `CHART-${chartId}_LINE-POINT-${vertexIndex}_COORD-${coordIndex}_TAB-${tabId}`
 
-const addOrUpdateCoordinateParameter = (
+const addOrUpdateCoordinateParameter = /** @param {any} point @param {any} chartId @param {any} tabId @param {any} shape @param {any} vertexIndex @param {any} coordIndex */
+(
   point,
   chartId,
   tabId,
   shape,
   vertexIndex,
   coordIndex
-) => (dispatch, getState) => {
+) => /** @param {any} dispatch @param {any} getState */
+(dispatch, getState) => {
   const name = makeLineVertexParamName(chartId, tabId, vertexIndex, coordIndex)
   const parameterDefinitions = getState().parameters.definitions
 
@@ -60,13 +64,16 @@ const addOrUpdateCoordinateParameter = (
   dispatch(simpleSetParameterValue(name, point[coordIndex].toString()))
 }
 
-export const updateParametersFromShape = (chartId, shape, tabId) => (
+export const updateParametersFromShape = /** @param {any} chartId @param {any} shape @param {any} tabId */
+(chartId, shape, tabId) => /** @param {any} dispatch @param {any} getState */
+(
   dispatch,
   getState
 ) => {
   const parentChartTabId = tabId || getState().dashboard.selectedTabId
 
-  shape.vertsRef.forEach((vert, i) => {
+  shape.vertsRef.forEach(/** @param {any} vert @param {any} i */
+(vert, i) => {
     const point = convertMercatorVertToLatLon(vert, shape)
 
     dispatch(
@@ -93,7 +100,9 @@ export const updateParametersFromShape = (chartId, shape, tabId) => (
   })
 }
 
-export const removeParametersForShape = (chartId, shape, tabId) => (
+export const removeParametersForShape = /** @param {any} chartId @param {any} shape @param {any} tabId */
+(chartId, shape, tabId) => /** @param {any} dispatch @param {any} getState */
+(
   dispatch,
   getState
 ) => {
@@ -112,7 +121,9 @@ export const removeParametersForShape = (chartId, shape, tabId) => (
     })
 }
 
-export const handleLineDraw = (chartId, shape) => (dispatch, getState) => {
+export const handleLineDraw = /** @param {any} chartId @param {any} shape */
+(chartId, shape) => /** @param {any} dispatch @param {any} getState */
+(dispatch, getState) => {
   if (!isGeoChart(getState().charts[chartId]?.type)) {
     return
   }
@@ -122,7 +133,8 @@ export const handleLineDraw = (chartId, shape) => (dispatch, getState) => {
   }
 }
 
-export const addCrossSectionLineSelection = (chartId, lineSelection) => ({
+export const addCrossSectionLineSelection = /** @param {any} chartId @param {any} lineSelection */
+(chartId, lineSelection) => ({
   type: ADD_CROSS_SECTION_LINE_SELECTION,
   chartId,
   lineSelection

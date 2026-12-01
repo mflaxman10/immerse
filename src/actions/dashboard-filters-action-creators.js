@@ -17,6 +17,7 @@ export const SELECT_FILTER_DATA_SOURCE_REQUEST =
 export const REMOVE_ALL_FILTERS_FOR_SOURCE = "REMOVE_ALL_FILTERS_FOR_SOURCE"
 export const INVALID_DASHBOARD_FILTER = "INVALID_DASHBOARD_FILTER"
 
+/** @param {any} index @param {any} dataSource */
 export function setFilterDataSourceRequest(index, dataSource) {
   return {
     type: SELECT_FILTER_DATA_SOURCE_REQUEST,
@@ -25,6 +26,7 @@ export function setFilterDataSourceRequest(index, dataSource) {
   }
 }
 
+/** @param {any} index @param {any} dataSource */
 export function setFilterDataSource(index, dataSource) {
   return {
     type: SELECT_FILTER_DATA_SOURCE,
@@ -33,6 +35,7 @@ export function setFilterDataSource(index, dataSource) {
   }
 }
 
+/** @param {any} index @param {any} attributes */
 export function setFilter(index, attributes) {
   return {
     type: SET_FILTER,
@@ -41,6 +44,7 @@ export function setFilter(index, attributes) {
   }
 }
 
+/** @param {any} dataSource */
 export function removeAllFiltersForSource(dataSource) {
   return {
     type: REMOVE_ALL_FILTERS_FOR_SOURCE,
@@ -48,8 +52,9 @@ export function removeAllFiltersForSource(dataSource) {
   }
 }
 
+/** @param {any} index */
 export function removeFilter(index) {
-  return function removeFilterAsync(dispatch, getState) {
+  return /** @param {any} dispatch @param {any} getState */ function removeFilterAsync(dispatch, getState) {
     const filter = getState().filters[index]
     if (typeof filter === "object") {
       dispatch({
@@ -69,6 +74,7 @@ export function clearAllInputFilters() {
   }
 }
 
+/** @param {any} index @param {any} value @param {any} filter */
 export function getFilterMinMax(index, value, filter) {
   return {
     type: GET_FILTER_MIN_MAX,
@@ -78,6 +84,7 @@ export function getFilterMinMax(index, value, filter) {
   }
 }
 
+/** @param {any} index */
 export function getFilterSize(index) {
   return {
     type: GET_FILTER_SIZE_REQUEST,
@@ -85,6 +92,7 @@ export function getFilterSize(index) {
   }
 }
 
+/** @param {any} index */
 export function invalidDashboardFilter(index) {
   return {
     type: INVALID_DASHBOARD_FILTER,

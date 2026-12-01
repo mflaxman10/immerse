@@ -8,7 +8,8 @@ import TestRenderer from "react-test-renderer"
 const { act } = TestRenderer
 
 describe("useUserRoles()", () => {
-  let mockState
+  /** @type {any} */
+let mockState
 
   beforeEach(() => {
     mockState = {
@@ -26,7 +27,8 @@ describe("useUserRoles()", () => {
   })
 
   it("should update with new roles from state", async () => {
-    const { result, rerender, store } = renderHookWithStore(
+    /** @type {any} */
+const { result, rerender, store } = renderHookWithStore(
       () => useUserRoles(),
       {
         initialState: mockState

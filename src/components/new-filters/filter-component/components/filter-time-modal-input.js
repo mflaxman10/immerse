@@ -21,7 +21,7 @@ export default class FilterTimeModalInput extends Component {
     field: PropTypes.string
   }
 
-  onCalendarChange = (value) => {
+  onCalendarChange = (/** @param {any} value */ (value) => {
     const time = this.props.localTime
       ? moment(value).local()
       : moment.utc(value)
@@ -31,14 +31,14 @@ export default class FilterTimeModalInput extends Component {
     }
 
     this.props.updateCalendarAndInput(this.props.field, newValues)
-  }
+  })
 
   // cannot parse with moment onchange; will throw invalid date mid-edit
-  onInputChange = (e) => {
+  onInputChange = (/** @param {any} e */ (e) => {
     this.props.updateInput(this.props.field, e.target.value)
-  }
+  })
 
-  onInputBlur = (e) => {
+  onInputBlur = (/** @param {any} e */ (e) => {
     // Handle date strings in the format the calendar populates the input with
     let dateFormat = this.props.momentFormat
 
@@ -57,13 +57,13 @@ export default class FilterTimeModalInput extends Component {
     }
 
     this.props.updateCalendarAndInput(this.props.field, newValues)
-  }
+  })
 
-  onKeyUp = (e) => {
+  onKeyUp = (/** @param {any} e */ (e) => {
     if (e.key === "Enter") {
       e.target.blur()
     }
-  }
+  })
 
   render() {
     const time = this.props.localTime

@@ -27,7 +27,7 @@ import {
   BUBBLE_RELATIVE_SIZE_MAXIMUM
 } from "./scatter-chart"
 
-const ScatterChartSettings = (props) => {
+const ScatterChartSettings = (/** @param {any} props */ (props) => {
   const sizeMeasureSet = hasSizeMeasure(props.chart)
   const sizedBubbleRelativeSizeRange =
     props.chart.sizedBubbleRelativeSizeRange || []
@@ -41,27 +41,27 @@ const ScatterChartSettings = (props) => {
   // will be the same size)
   const { id, updateChart } = props
   const onBubbleSizeChange = useCallback(
-    (unsizedBubbleRadius) => {
+    (/** @param {any} unsizedBubbleRadius */ (unsizedBubbleRadius) => {
       updateChart(id, {
         unsizedBubbleRadius
       })
-    },
+    }),
     [id, updateChart]
   )
 
   // This method gets called when there is a size measure specified on a
   // bubble chart. It updates the range of bubble sizes.
   const onBubbleRelativeSizeChange = useCallback(
-    (newSizedBubbleRelativeSizeRange) => {
+    (/** @param {any} newSizedBubbleRelativeSizeRange */ (newSizedBubbleRelativeSizeRange) => {
       updateChart(id, {
         sizedBubbleRelativeSizeRange: newSizedBubbleRelativeSizeRange
       })
-    },
+    }),
     [id, updateChart]
   )
 
   const onValueChangeWithNumberOfGroups = useCallback(
-    (groups) => {
+    (/** @param {any} groups */ (groups) => {
       if (
         props.chart?.dcFlag &&
         props.chart.cap !== groups &&
@@ -70,14 +70,14 @@ const ScatterChartSettings = (props) => {
         resetD3ChartDomainRange(props.chart)
       }
       props.onValueChangeWithCap(groups)
-    },
+    }),
     [props]
   )
 
   const sharedSettings = useSharedSettings()
 
   const appliedMapping = sharedSettings.mappings?.find(
-    (m) => m.id === props.chart.color?.paletteMappingId
+    (/** @param {any} m */ (m) => m.id === props.chart.color?.paletteMappingId)
   )
   const showPaletteMappings =
     useSharedSettingsEnabled() &&
@@ -152,6 +152,6 @@ const ScatterChartSettings = (props) => {
       </div>
     </div>
   )
-}
+})
 
 export default ScatterChartSettings

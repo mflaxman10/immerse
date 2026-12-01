@@ -8,6 +8,7 @@ import moment from "moment"
 import FilterTimeDisplayItem from "./filter-time-display-item"
 import { noneSelected } from "../filter-component-options"
 
+/** @param {any} param0 */
 export default function FilterTimeDisplay({
   selectedOption,
   start,
@@ -21,7 +22,7 @@ export default function FilterTimeDisplay({
 
   let timeInputs = <div className="time-empty">Select time...</div>
 
-  const isValidTime = (time) => time && moment(time, moment.ISO_8601).isValid()
+  const isValidTime = (/** @param {any} time */ (time) => time && moment(time, moment.ISO_8601).isValid())
 
   if (selectedOption.args.includes("value")) {
     if (isValidTime(value)) {

@@ -28,7 +28,7 @@ import { DATA_TABLE_COMPONENT, DATA_TABLE_ROW_TEST_ID } from "./consts"
 
 import "./data-table.scss"
 
-export const RowIconCell = ({ row, rowIconOptions }) => {
+export const RowIconCell = (/** @param {any} param0 */ ({ row, rowIconOptions }) => {
   const disableIcon = rowIconOptions.isDisabled
     ? rowIconOptions.isDisabled(row)
     : false
@@ -72,10 +72,10 @@ export const RowIconCell = ({ row, rowIconOptions }) => {
       )}
     </RMWCDataTableCell>
   )
-}
+})
 
 // Documentation in Front End wiki
-const DataTable = ({
+const DataTable = (/** @param {any} param0 */ ({
   loading,
   data,
   dataTableRef,
@@ -94,9 +94,9 @@ const DataTable = ({
   // Options for filtering by category
   hideFilterCategoryOptions,
   filterCategoryColumnKey = "",
-  getFilterCategory = (columnValue) => columnValue,
-  getFilterCategoryLabel = (category) => category,
-  getFilterCategoryIcon = (category) => category,
+  getFilterCategory = (/** @param {any} columnValue */ (columnValue) => columnValue),
+  getFilterCategoryLabel = (/** @param {any} category */ (category) => category),
+  getFilterCategoryIcon = (/** @param {any} category */ (category) => category),
   filterCategoriesLabel = "Data Type Filters:",
   useDefaultSort = true,
   isSortable = true,
@@ -139,13 +139,13 @@ const DataTable = ({
   useEffect(() => {
     if (activeRowRef.current) {
       const parentClientRect = tableRef.current.getBoundingClientRect()
-      const selectionClientRect = activeRowRef.current.getBoundingClientRect()
+      const selectionClientRect = /** @type {any} */(activeRowRef.current).getBoundingClientRect()
 
       if (
         selectionClientRect.top - 25 < parentClientRect.top ||
         selectionClientRect.bottom > parentClientRect.bottom
       ) {
-        activeRowRef.current.scrollIntoView(false)
+        ;/** @type {any} */(activeRowRef.current).scrollIntoView(false)
       }
     }
   }, [
@@ -163,18 +163,20 @@ const DataTable = ({
   }
 
   // Adds or removes a type from the currently active data types
-  const toggleFilterActive = (type) => {
+  const toggleFilterActive = (/** @param {any} type */ (type) => {
     if (activeFilters.includes(type)) {
       const index = activeFilters.indexOf(type)
-      const types = [...activeFilters]
+      /** @type {any} */
+const types = [...activeFilters]
       types.splice(index, 1)
       setActiveFilters(types)
     } else {
       setActiveFilters([...activeFilters, type])
     }
-  }
+  })
 
-  const sortRows = (rowA, rowB) => {
+  const sortRows = /** @param {any} rowA @param {any} rowB */
+(rowA, rowB) => {
     let rowAValue = rowA[sortKey]
     let rowBValue = rowB[sortKey]
 
@@ -193,33 +195,34 @@ const DataTable = ({
     return 0
   }
 
-  const sortData = (key, direction) => {
+  const sortData = /** @param {any} key @param {any} direction */
+(key, direction) => {
     setSortKey(key)
     setSortDirection(direction)
   }
 
   const filterCategoryList = filterCategoryColumnKey
     ? uniq(
-        data.map((column) => getFilterCategory(column[filterCategoryColumnKey]))
+        data.map((/** @param {any} column */ (column) => getFilterCategory(column[filterCategoryColumnKey])))
       )
     : []
 
   // Filter table data by either passed in filter text or value in search field
-  displayedTableData = data.filter((column) =>
+  displayedTableData = data.filter((/** @param {any} column */ (column) =>
     String(column[filterTextColumnKey])
       .toLowerCase()
-      .includes((filterText || searchFieldValue).toLowerCase())
+      .includes((filterText || searchFieldValue).toLowerCase()))
   )
 
   // Filter table data by active filters
   if (filterCategoryColumnKey) {
     displayedTableData = displayedTableData.filter(
-      (column) =>
+      (/** @param {any} column */ (column) =>
         activeFilters.includes(
           getFilterCategory(column[filterCategoryColumnKey])
         ) ||
         // No activeFilters indicates that columns are not filtered by type
-        !activeFilters.length
+        !activeFilters.length)
     )
   }
 
@@ -238,7 +241,7 @@ const DataTable = ({
     setActiveRowIndex(0)
   }
 
-  const handleKeyDown = (e) => {
+  const handleKeyDown = (/** @param {any} e */ (e) => {
     if (e.keyCode === KEYCODE.ArrowUp && activeRowIndex > 0) {
       setActiveRowIndex(activeRowIndex - 1)
     } else if (
@@ -251,7 +254,7 @@ const DataTable = ({
         onSelectRow(displayedTableData[activeRowIndex])
       }
     }
-  }
+  })
 
   // We use the info in dataHeaders to determine which data columns to show
   // and what header text to display.
@@ -344,7 +347,7 @@ const DataTable = ({
     </div>
   )
 
-  const mapLayoutItemToComponent = (componentKey) => {
+  const mapLayoutItemToComponent = (/** @param {any} componentKey */ (componentKey) => {
     switch (componentKey) {
       case DATA_TABLE_COMPONENT.SEARCH_FIELD:
         return searchField
@@ -353,15 +356,17 @@ const DataTable = ({
       default:
         return null
     }
-  }
+  })
 
-  const getDisplayValue = (row, column) => {
+  const getDisplayValue = /** @param {any} row @param {any} column */
+(row, column) => {
     return typeof row[column.columnKey] === "boolean"
       ? row[column.columnKey].toString()
       : row[column.columnKey]
   }
 
-  const getColumnTooltip = (row, column) => {
+  const getColumnTooltip = /** @param {any} row @param {any} column */
+(row, column) => {
     const displayValue = getDisplayValue(row, column)
     if (column.columnKey === filterCategoryColumnKey) {
       return getFilterCategoryLabel(getFilterCategory(displayValue))
@@ -372,7 +377,8 @@ const DataTable = ({
     }
   }
 
-  const renderRow = (row, rowIndex) => {
+  const renderRow = /** @param {any} row @param {any} rowIndex */
+(row, rowIndex) => {
     const isRowDisabled = shouldDisableRowSelection(row)
 
     return (
@@ -479,9 +485,9 @@ const DataTable = ({
       )}
     </div>
   )
-}
+})
 
-DataTable.propTypes = {
+;/** @type {any} */(DataTable).propTypes = {
   loading: PropTypes.bool,
   data: PropTypes.arrayOf(PropTypes.object),
   dataTableRef: PropTypes.object,

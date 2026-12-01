@@ -18,19 +18,21 @@ export const initialState = {
 }
 
 const reducers = {
-  [SET_SESSION_VALID]: (state) => ({
+  [SET_SESSION_VALID]: (/** @param {any} state */ (state) => ({
     ...state,
     valid: true
-  }),
-  [SET_SESSION_INVALID]: (state) => ({
+  })),
+  [SET_SESSION_INVALID]: (/** @param {any} state */ (state) => ({
     ...state,
     valid: false
-  }),
-  [SET_IDLE_SESSION_DURATION]: (state, { idleSessionDuration }) => ({
+  })),
+  [SET_IDLE_SESSION_DURATION]: /** @param {any} state @param {any} param1 */
+(state, { idleSessionDuration }) => ({
     ...state,
     idleSessionDuration
   }),
-  [SET_MAX_SESSION_DURATION]: (state, { maxSessionDuration }) => ({
+  [SET_MAX_SESSION_DURATION]: /** @param {any} state @param {any} param1 */
+(state, { maxSessionDuration }) => ({
     ...state,
     maxSessionDuration
   })

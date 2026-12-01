@@ -1,4 +1,4 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-export const isServiceError = (result) => result?.constructor === Error
+export const isServiceError = (/** @param {any} result */ (result) => result?.constructor === Error)

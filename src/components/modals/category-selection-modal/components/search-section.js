@@ -7,7 +7,7 @@ import { CircularProgress } from "@rmwc/circular-progress"
 import "@rmwc/circular-progress/circular-progress.css"
 import PropTypes from "prop-types"
 
-const SearchSection = (props) => {
+const SearchSection = (/** @param {any} props */ (props) => {
   let trailingIcon = props.filterText.length
     ? {
         icon: "close",
@@ -31,9 +31,9 @@ const SearchSection = (props) => {
       />
     </div>
   )
-}
+})
 
-SearchSection.propTypes = {
+;/** @type {any} */(SearchSection).propTypes = {
   setFilter: PropTypes.func,
   filterText: PropTypes.string,
   loading: PropTypes.bool

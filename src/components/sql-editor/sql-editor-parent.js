@@ -10,7 +10,7 @@ import { navigateToDashboard } from "actions/dashboard-action-creators"
 import { connect } from "react-redux"
 import SqlEditor from "components/sql-editor/sql-editor"
 
-export const mapStateToProps = ({
+export const mapStateToProps = (/** @param {any} param0 */ ({
   sqlEditor: { loading, results, history, value },
   dashboard: { table },
   connection: {
@@ -24,13 +24,15 @@ export const mapStateToProps = ({
   inputValue: value,
   hasSQLEditorPrivilege: viewSqlEditor,
   privilegesFetched: fetchComplete
-})
+}))
 
-export const mapDispatchToProps = (dispatch) => ({
-  executeSQLStatement(query) {
+export const mapDispatchToProps = (/** @param {any} dispatch */ (dispatch) => ({
+  /** @param {any} query */
+executeSQLStatement(query) {
     dispatch(SQLEditorExecute(query))
   },
-  storeInputValue(value) {
+  /** @param {any} value */
+storeInputValue(value) {
     dispatch(SQLEditorStoreInput(value))
   },
   backToDashboard() {
@@ -43,6 +45,6 @@ export const mapDispatchToProps = (dispatch) => ({
       )
     )
   }
-})
+}))
 
 export default connect(mapStateToProps, mapDispatchToProps)(SqlEditor)

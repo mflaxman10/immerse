@@ -57,7 +57,7 @@ describe("parameter selectors test suite", () => {
   })
   it("can makeGetParameterSetIdsForTabId", () => {
     expect(makeGetParameterSetIdsForTabId(paramState)(selectedTabId)).toEqual([
-      paramState.parameters.sets[selectedParameterSetId].id
+      /** @type {any} */(paramState).parameters.sets[selectedParameterSetId].id
     ])
   })
   it("can getParameterSetIdForSelectedTab", () => {
@@ -88,17 +88,17 @@ describe("parameter selectors test suite", () => {
   })
   it("can getParameterSetForDashboard", () => {
     expect(getParameterSetForDashboard(paramState)).toEqual(
-      paramState.parameters.sets[sampleDashboardParameterSetId]
+      /** @type {any} */(paramState).parameters.sets[sampleDashboardParameterSetId]
     )
   })
   it("can getParameterSetsForTabId", () => {
     expect(getParameterSetsForTabId(paramState)(selectedTabId)).toEqual([
-      paramState.parameters.sets[selectedParameterSetId]
+      /** @type {any} */(paramState).parameters.sets[selectedParameterSetId]
     ])
   })
   it("can getSharedParameterSets", () => {
     expect(getSharedParameterSets(paramState)).toEqual([
-      paramState.parameters.sets[sampleDashboardParameterSetId]
+      /** @type {any} */(paramState).parameters.sets[sampleDashboardParameterSetId]
     ])
   })
   it("can makeGetParameterValue", () => {

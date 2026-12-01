@@ -6,8 +6,9 @@ import IconX from "./icon-x"
 
 const registeredIcons = {}
 
-export const addIcon = (icon, IconComponent) => {
-  registeredIcons[icon] = IconComponent
+export const addIcon = /** @param {any} icon @param {any} IconComponent */
+(icon, IconComponent) => {
+  ;/** @type {any} */(registeredIcons)[icon] = IconComponent
 }
 
 const SvgIcon = () => (

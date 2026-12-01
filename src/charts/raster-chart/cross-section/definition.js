@@ -165,7 +165,7 @@ const crossSectionChartDefinition = {
     }
   }),
   disableAddons: [CHART_ADDON_EXPORT_AS_IMAGE],
-  visible: getFeatureFlag(available_feature_flags.ENABLE_CROSS_SECTION_CHART),
+  visible: getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_CROSS_SECTION_CHART),
   DataSelectionPanel: CrossSectionDataSelectionPanel
 }
 

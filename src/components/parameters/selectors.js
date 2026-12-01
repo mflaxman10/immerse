@@ -37,15 +37,15 @@ export const getSelectedTab = ({
 
 export const makeGetParameterSetIdsForTabId = createSelector(
   [getParameterSets],
-  (parameterSets) => (tabId) =>
+  (parameterSets) => (/** @param {any} tabId */ (tabId) =>
     Object.values(parameterSets)
       .filter((set) => set.tabId === tabId)
-      .map((set) => set.id)
+      .map((set) => set.id))
 )
 
 export const getParamSetById = createSelector(
   [getParameterSets],
-  (paramSets) => (paramId) => paramSets[paramId]
+  (paramSets) => (/** @param {any} paramId */ (paramId) => /** @type {any} */(paramSets)[paramId])
 )
 
 export const getParameterSetIdForSelectedTab = createSelector(
@@ -55,8 +55,9 @@ export const getParameterSetIdForSelectedTab = createSelector(
 
 export const isParameterDefinedInSet = createSelector(
   [getParameterValues],
-  (parameterValues) => (parameter, parameterSetId) => {
-    const paramValuesForName = parameterValues && parameterValues[parameter]
+  (parameterValues) => /** @param {any} parameter @param {any} parameterSetId */
+(parameter, parameterSetId) => {
+    const paramValuesForName = parameterValues && /** @type {any} */(parameterValues)[parameter]
     const values = paramValuesForName && paramValuesForName[parameterSetId]
     if (!values) {
       return false
@@ -80,13 +81,13 @@ export const getParameterSetForDashboard = createSelector(
 
 export const getParameterSetsForTabId = createSelector(
   [getParameterSets],
-  (parameterSets) => (tabId) =>
-    Object.values(parameterSets).filter((set) => set.tabId === tabId)
+  (parameterSets) => (/** @param {any} tabId */ (tabId) =>
+    Object.values(parameterSets).filter((set) => set.tabId === tabId))
 )
 
-export const getSharedParameterSets = (state) => {
+export const getSharedParameterSets = (/** @param {any} state */ (state) => {
   return getParameterSetsForTabId(state)(undefined)
-}
+})
 export const makeGetParameterValueObject = createSelector(
   [
     getParameterDefinitions,
@@ -94,11 +95,12 @@ export const makeGetParameterValueObject = createSelector(
     getParameterValues,
     getParameterSetIdForSelectedTab
   ],
-  (parameterDefs, parameterSets, parameterValues, defaultParameterSetId) => (
+  (parameterDefs, parameterSets, parameterValues, defaultParameterSetId) => /** @param {any} parameter @param {any} parameterSetId */
+(
     parameter,
     parameterSetId
   ) => {
-    if (!parameterDefs[parameter]) {
+    if (!/** @type {any} */(parameterDefs)[parameter]) {
       throw new Error(`Cannot get value of undefined parameter: ${parameter}`)
     }
 
@@ -106,7 +108,7 @@ export const makeGetParameterValueObject = createSelector(
       parameterSetId = defaultParameterSetId
     }
 
-    if (!parameterSets[parameterSetId]) {
+    if (!/** @type {any} */(parameterSets)[parameterSetId]) {
       throw new Error(
         `Cannot get values in undefined parameter set ${parameterSetId}`
       )
@@ -117,7 +119,7 @@ export const makeGetParameterValueObject = createSelector(
     // and finally, we return the definition's default.
     do {
       const parameterSetValue =
-        parameterValues[parameter]?.[parameterSetId] || {}
+        /** @type {any} */(parameterValues)[parameter]?.[parameterSetId] || {}
       const val = parameterSetValue.value || parameterSetValue.defaultValue
       let columnMetadata = parameterSetValue.columnMetadata
       if (!parameterSetValue.value) {
@@ -127,7 +129,7 @@ export const makeGetParameterValueObject = createSelector(
         // https://www.youtube.com/watch?v=9cQgQIMlwWw
         // we need to fix the syntax -somewhere-, so this does it upon read. If the user typed in a
         // SELECT statement, but didn't wrap it in parens...wrap it in parens.
-        if (parameterDefs[parameter].type === ParameterTypes.TABLE) {
+        if (/** @type {any} */(parameterDefs)[parameter].type === ParameterTypes.TABLE) {
           if (parameterValueRequiresParens(val)) {
             return { value: `(${val})` }
           }
@@ -135,30 +137,32 @@ export const makeGetParameterValueObject = createSelector(
 
         return { value: val, columnMetadata }
       }
-      parameterSetId = parameterSets[parameterSetId].parent
+      parameterSetId = /** @type {any} */(parameterSets)[parameterSetId].parent
     } while (parameterSetId)
 
     // didn't find anything anywhere? Return the parameter definition's default.
     return {
-      value: parameterDefs[parameter].defaultValue,
-      columnMetadata: parameterDefs[parameter].defaultColumnMetadata
+      value: /** @type {any} */(parameterDefs)[parameter].defaultValue,
+      columnMetadata: /** @type {any} */(parameterDefs)[parameter].defaultColumnMetadata
     }
   }
 )
 
 export const makeGetParameterValueColumnMetadata = createSelector(
   [makeGetParameterValueObject],
-  (getValueObject) => (parameter, parameterSetId) => {
+  (getValueObject) => /** @param {any} parameter @param {any} parameterSetId */
+(parameter, parameterSetId) => {
     return getValueObject(parameter, parameterSetId).columnMetadata
   }
 )
 
-export const makeGetParameterValueCombiner = (parameterValueObject) => (
+export const makeGetParameterValueCombiner = (/** @param {any} parameterValueObject */ (parameterValueObject) => /** @param {any} parameter @param {any} parameterSetId */
+(
   parameter,
   parameterSetId
 ) => {
   return parameterValueObject(parameter, parameterSetId).value
-}
+})
 
 export const makeGetParameterValue = createSelector(
   [makeGetParameterValueObject],
@@ -173,25 +177,25 @@ export const makeGetParameterHide = createSelector(
     getParameterSetIdForSelectedTab
   ],
   (parameterDefs, parameterSets, parameterValues, defaultParameterSetId) => {
-    return (parameter, parameterSetId) => {
-      if (!parameterDefs[parameter]) {
+    return /** @param {any} parameter @param {any} parameterSetId */ (parameter, parameterSetId) => {
+      if (!/** @type {any} */(parameterDefs)[parameter]) {
         throw new Error(`Cannot get hide of undefined parameter: ${parameter}`)
       }
 
       parameterSetId = parameterSetId || defaultParameterSetId
 
-      if (!parameterSets[parameterSetId]) {
+      if (!/** @type {any} */(parameterSets)[parameterSetId]) {
         throw new Error(
           `Cannot get hide in undefined parameter set ${parameterSetId}`
         )
       }
 
       do {
-        const parameterSet = parameterValues[parameter]?.[parameterSetId] || {}
+        const parameterSet = /** @type {any} */(parameterValues)[parameter]?.[parameterSetId] || {}
         if (parameterSet.hasOwnProperty("hide")) {
           return parameterSet.hide
         }
-        parameterSetId = parameterSets[parameterSetId].parent
+        parameterSetId = /** @type {any} */(parameterSets)[parameterSetId].parent
       } while (parameterSetId)
       return false
     }
@@ -204,7 +208,7 @@ export const makeGetParametersInSet = createSelector(
     parameterSetId = selectedParameterSetId
   ) => {
     return Object.keys(parameterValues).reduce((bucket, parameter) => {
-      if (parameterValues[parameter][parameterSetId]) {
+      if (/** @type {any} */(parameterValues)[parameter][parameterSetId]) {
         bucket.add(parameter)
       }
       return bucket
@@ -214,12 +218,13 @@ export const makeGetParametersInSet = createSelector(
 
 export const makeGetParameterUsage = createSelector(
   [getParameterUsage],
-  (usage) => (parameter, tabId) =>
+  (usage) => /** @param {any} parameter @param {any} tabId */
+(parameter, tabId) =>
     new Set(
       Object.keys(usage)
         .filter((usageTabId) => tabId === undefined || usageTabId === tabId)
         .map((usageTabId) =>
-          Object.values((usage[usageTabId] || {})[parameter] || {})
+          Object.values((/** @type {any} */(usage)[usageTabId] || {})[parameter] || {})
         )
         .flat(2)
         .map((usageChartId) => getChartIdFromUsageId(usageChartId))
@@ -228,7 +233,8 @@ export const makeGetParameterUsage = createSelector(
 
 export const makeIsParameterInUse = createSelector(
   [makeGetParameterUsage],
-  (getUsage) => (parameter, tabId) => getUsage(parameter, tabId).size > 0
+  (getUsage) => /** @param {any} parameter @param {any} tabId */
+(parameter, tabId) => getUsage(parameter, tabId).size > 0
 )
 
 /**
@@ -239,7 +245,8 @@ export const makeIsParameterInUse = createSelector(
  */
 export const makeHasLinkedSiblings = createSelector(
   [getParameterValues, getParameterSets, isParameterDefinedInSet],
-  (parameterValues, parameterSets, parameterDefinedInSet) => (
+  (parameterValues, parameterSets, parameterDefinedInSet) => /** @param {any} parameterName @param {any} parameterSetId */
+(
     parameterName,
     parameterSetId
   ) => {
@@ -254,19 +261,20 @@ export const makeHasLinkedSiblings = createSelector(
   }
 )
 
-export const makeGetParameterValuesForChartCombiner = (
+export const makeGetParameterValuesForChartCombiner = /** @param {any} getParameterValue @param {any} usages @param {any} tabId @param {any} parameterDefinitions */
+(
   getParameterValue,
   usages,
   tabId,
   parameterDefinitions
-) => (chartId) => {
+) => (/** @param {any} chartId */ (chartId) => {
   const parameterNames = Object.keys(usages[tabId] || {}).filter((name) => {
     const usagesForParameter = Object.values(usages[tabId][name])
     return (
       parameterDefinitions[name] &&
       usagesForParameter.some((usageChartIds) =>
-        usageChartIds.some((usageChartId) =>
-          chartIdMatchesUsageId(chartId, usageChartId)
+        usageChartIds.some((/** @param {any} usageChartId */ (usageChartId) =>
+          chartIdMatchesUsageId(chartId, usageChartId))
         )
       )
     )
@@ -279,7 +287,7 @@ export const makeGetParameterValuesForChartCombiner = (
     }),
     {}
   )
-}
+})
 
 export const makeGetParameterValuesForChart = createDeepEqualSelector(
   [
@@ -294,33 +302,33 @@ export const makeGetParameterValuesForChart = createDeepEqualSelector(
 export const makeGetParameterColumnsForTable = createSelector(
   [getParameterDefinitions, makeGetParameterValue],
   (definitions, getParameterValue) => {
-    return (table) =>
+    return (/** @param {any} table */ (table) =>
       Object.keys(definitions)
         .filter(
           (def) =>
-            definitions[def].type === ParameterTypes.COLUMN &&
-            definitions[def].source === table
+            /** @type {any} */(definitions)[def].type === ParameterTypes.COLUMN &&
+            /** @type {any} */(definitions)[def].source === table
         )
         .reduce((bucket, param) => {
-          bucket[param] = getParameterValue(param)
+          ;/** @type {any} */(bucket)[param] = getParameterValue(param)
           return bucket
-        }, {})
+        }, {}))
   }
 )
 
 export const makeGetNamedSelectorParametersForTable = createSelector(
   [getParameterDefinitions, makeGetParameterValue],
   (definitions, getParameterValue) => {
-    return (table, parameterType) =>
+    return /** @param {any} table @param {any} parameterType */ (table, parameterType) =>
       Object.keys(definitions)
         .filter(
           (def) =>
-            definitions[def].type === parameterType &&
-            definitions[def].source === table
+            /** @type {any} */(definitions)[def].type === parameterType &&
+            /** @type {any} */(definitions)[def].source === table
         )
         .reduce((bucket, param) => {
-          const { dataType, displayName, source } = definitions[param]
-          bucket[param] = {
+          const { dataType, displayName, source } = /** @type {any} */(definitions)[param]
+          ;/** @type {any} */(bucket)[param] = {
             value: getParameterValue(param),
             dataType,
             name: param,
@@ -335,8 +343,8 @@ export const makeGetNamedSelectorParametersForTable = createSelector(
 export const makeGetParametersOfType = createSelector(
   [getParameterDefinitions],
   (definitions) => {
-    return (type) =>
-      Object.keys(definitions).filter((def) => definitions[def].type === type)
+    return (/** @param {any} type */ (type) =>
+      Object.keys(definitions).filter((def) => /** @type {any} */(definitions)[def].type === type))
   }
 )
 
@@ -345,8 +353,8 @@ export const getUserFacingParameterDefinitions = createSelector(
   (parameterDefinitions) => {
     const userFacingParameters = {}
     Object.keys(parameterDefinitions).forEach((name) => {
-      if (isUserFacingParameter(parameterDefinitions[name])) {
-        userFacingParameters[name] = parameterDefinitions[name]
+      if (isUserFacingParameter(/** @type {any} */(parameterDefinitions)[name])) {
+        ;/** @type {any} */(userFacingParameters)[name] = /** @type {any} */(parameterDefinitions)[name]
       }
     })
     return userFacingParameters
@@ -359,24 +367,24 @@ export const makeParameterIsVisibleInPanel = createSelector(
     getParameterSetIdForSelectedTab,
     getParameterDefinitions
   ],
-  (parameterValues, parameterSetIdForSelectedTab, parameterDefinitions) => (
+  (parameterValues, parameterSetIdForSelectedTab, parameterDefinitions) => (/** @param {any} parameterName */ (
     parameterName
   ) => {
     return (
-      isUserFacingParameter(parameterDefinitions[parameterName]) &&
-      parameterValues[parameterName]?.[parameterSetIdForSelectedTab]
+      isUserFacingParameter(/** @type {any} */(parameterDefinitions)[parameterName]) &&
+      /** @type {any} */(parameterValues)[parameterName]?.[parameterSetIdForSelectedTab]
         ?.displayInPanel !== false
     )
-  }
+  })
 )
 
 export const makeIsAllowedDisplayName = createSelector(
   [getParameterDefinitions],
-  (definitions) => (currentParameterName) => (displayName) =>
+  (definitions) => (/** @param {any} currentParameterName */ (currentParameterName) => (/** @param {any} displayName */ (displayName) =>
     Object.values(definitions).every(
       (def) =>
         isUserFacingParameter(def) ||
         def.displayName !== displayName ||
         def.name === currentParameterName
-    )
+    )))
 )

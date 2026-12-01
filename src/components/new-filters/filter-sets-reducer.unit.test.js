@@ -109,7 +109,7 @@ describe("filter sets reducer", () => {
     const duplicated_filter_set_id = "duplicated_filter_set"
 
     const newStore = { ...defaultStore }
-    newStore[duplicated_filter_set_id] = {
+    ;/** @type {any} */(newStore)[duplicated_filter_set_id] = {
       ...cloneDeep(newStore[test_filter_set_id]),
       enabledFilters: defaultStore[test_filter_set_id].filters,
       name: `${defaultStore[test_filter_set_id].name} (Copy)`,

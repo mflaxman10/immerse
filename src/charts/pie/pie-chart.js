@@ -34,18 +34,19 @@ const { UNRESTRICTED_PIE_PERCENTAGE } = available_feature_flags
 
 // Normally, only # Records / Count is supported for 'summable' pie features -
 // stuff like the percentage labels and the All Others value.
-export const allOthersEnabledForPieMeasure = (measure) =>
-  measure.aggType === "Count" || measure.aggType === "Sum"
+export const allOthersEnabledForPieMeasure = (/** @param {any} measure */ (measure) =>
+  measure.aggType === "Count" || measure.aggType === "Sum")
 
 // But allow percentage labels to be available always, if this feature flag's on.
-export const percentageEnabledForPieMeasure = (measure) =>
+export const percentageEnabledForPieMeasure = (/** @param {any} measure */ (measure) =>
   getFeatureFlag(UNRESTRICTED_PIE_PERCENTAGE) ||
   measure.aggType === "Count" ||
-  measure.aggType === "Sum"
+  measure.aggType === "Sum")
 
+/** @param {any} crossFilter */
 export function createPieChart(crossFilter) {
   // eslint-disable-next-line consistent-return
-  return (chartSpec, node, callback) => {
+  return /** @param {any} chartSpec @param {any} node @param {any} callback */ (chartSpec, node, callback) => {
     try {
       const innerRadius =
         Math.min(chartSpec.width, chartSpec.height) *
@@ -63,10 +64,10 @@ export function createPieChart(crossFilter) {
         .ordering(chartSpec.sortColumn.order)
         .measureLabelsOn(true)
 
-      const mapping = store
+      const mapping = /** @type {any} */(store)
         .getState()
         .sharedSettings.mappings.find(
-          (m) => m.id === chartSpec.color?.paletteMappingId
+          (/** @param {any} m */ (m) => m.id === chartSpec.color?.paletteMappingId)
         )?.mapping
       if (
         (mapping ||

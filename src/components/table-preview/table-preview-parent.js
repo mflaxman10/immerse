@@ -22,7 +22,7 @@ import {
 } from "actions/ui-action-creators"
 import { numberWithCommas } from "utils/helpers"
 
-export const mapStateToProps = (
+export const mapStateToProps = (/** @param {any} param0 */ (
   {
     tablePreview: {
       loading,
@@ -65,9 +65,10 @@ export const mapStateToProps = (
     showTableActions,
     sampleRows
   }
-}
+})
 
-export const primaryAction = (
+export const primaryAction = /** @param {any} dispatch @param {any} dataSourceName @param {any} isView @param {any} action */
+(
   dispatch,
   dataSourceName,
   isView,
@@ -77,18 +78,22 @@ export const primaryAction = (
   dispatch(action(dataSourceName, isView))
 }
 
-export const mapDispatchToProps = (dispatch) => ({
-  requestTablePreview(name) {
+export const mapDispatchToProps = (/** @param {any} dispatch */ (dispatch) => ({
+  /** @param {any} name */
+requestTablePreview(name) {
     dispatch(getDataSourcePreview(name))
     dispatch(getDataSourcePrivs(name))
   },
-  trackS3Import(columnCount, rowCount) {
+  /** @param {any} columnCount @param {any} rowCount */
+trackS3Import(columnCount, rowCount) {
     dispatch(trackS3Import(columnCount, rowCount))
   },
-  trackSourceImport(columnCount, rowCount) {
+  /** @param {any} columnCount @param {any} rowCount */
+trackSourceImport(columnCount, rowCount) {
     dispatch(trackSourceImport(columnCount, rowCount))
   },
-  dropDataSource: (dataSourceName, isView) => (e) => {
+  dropDataSource: /** @param {any} dataSourceName @param {any} isView */
+(dataSourceName, isView) => (/** @param {any} e */ (e) => {
     const tableOrView = isView ? "View" : "Table"
     const labelText = `Delete ${tableOrView}`
     e.preventDefault()
@@ -117,8 +122,8 @@ export const mapDispatchToProps = (dispatch) => ({
         }
       })
     )
-  },
-  truncTable: (tableName) => (e) => {
+  }),
+  truncTable: (/** @param {any} tableName */ (tableName) => (/** @param {any} e */ (e) => {
     e.preventDefault()
     dispatch(
       showDangerModal({
@@ -139,8 +144,8 @@ export const mapDispatchToProps = (dispatch) => ({
         }
       })
     )
-  },
-  goToAppendData: (appendTableName) => (e) => {
+  })),
+  goToAppendData: (/** @param {any} appendTableName */ (appendTableName) => (/** @param {any} e */ (e) => {
     e.preventDefault()
     dispatch(
       push({
@@ -151,7 +156,7 @@ export const mapDispatchToProps = (dispatch) => ({
         }
       })
     )
-  }
-})
+  }))
+}))
 
 export default connect(mapStateToProps, mapDispatchToProps)(TablePreview)

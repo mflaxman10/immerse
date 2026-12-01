@@ -15,6 +15,7 @@
 /** @type {(...args: any[]) => any} */
 export let importableProcess = () => {}
 
+/** @param {any} newImportableProcess */
 export function populateImportableProcess(newImportableProcess) {
   importableProcess = newImportableProcess
 }

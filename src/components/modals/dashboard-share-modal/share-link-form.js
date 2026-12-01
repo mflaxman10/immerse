@@ -19,9 +19,9 @@ class ShareLinkForm extends Component {
     this.inputbox.select()
   }
 
-  setupInputRef = (node) => {
+  setupInputRef = (/** @param {any} node */ (node) => {
     this.inputbox = node
-  }
+  })
 
   render() {
     return (

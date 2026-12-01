@@ -7,10 +7,12 @@ import {
 } from "import-shims/heavyai-d3-combo-chart"
 import { immerseAutoFormatter } from "utils/auto-formatter"
 
-const getFormatForDataPoint = (dataPoint, measureFormats) =>
-  measureFormats.find((format) => format.key === dataPoint.label)
+const getFormatForDataPoint = /** @param {any} dataPoint @param {any} measureFormats */
+(dataPoint, measureFormats) =>
+  measureFormats.find((/** @param {any} format */ (format) => format.key === dataPoint.label))
 
-export const formatDataPointXValue = (
+export const formatDataPointXValue = /** @param {any} dataPointX @param {any} dimensionFormats @param {any} dateFormat @param {any} binningResolution */
+(
   dataPointX,
   dimensionFormats,
   dateFormat,
@@ -23,7 +25,8 @@ export const formatDataPointXValue = (
     binningResolution
   )
 
-export const getFormattedDataSourcesValues = (
+export const getFormattedDataSourcesValues = /** @param {any} dataSources @param {any} dataPoints @param {any} measureFormats @param {any} yAxisPercentageFormat */
+(
   dataSources,
   dataPoints,
   measureFormats,
@@ -31,11 +34,11 @@ export const getFormattedDataSourcesValues = (
 ) =>
   Object.keys(dataSources).reduce((dataSourcesValues, mdsiKey) => {
     const mdsi = dataSources[mdsiKey].index
-    const valuesForMDSI = dataPoints.filter((d) => d.sourceIndex === mdsi)
+    const valuesForMDSI = dataPoints.filter((/** @param {any} d */ (d) => d.sourceIndex === mdsi))
     return valuesForMDSI.length
       ? {
           ...dataSourcesValues,
-          [mdsiKey]: valuesForMDSI.map((d) => {
+          [mdsiKey]: valuesForMDSI.map((/** @param {any} d */ (d) => {
             const format = getFormatForDataPoint(d, measureFormats)
             const measureFormatter = format
               ? immerseAutoFormatter([format]) || "auto"
@@ -50,7 +53,7 @@ export const getFormattedDataSourcesValues = (
                 measureFormatter
               )
             }
-          })
+          }))
         }
       : { ...dataSourcesValues }
   }, {})

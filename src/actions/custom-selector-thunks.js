@@ -26,6 +26,7 @@ import {
 } from "components/data-manager/utils/global-custom-sql"
 import { CHART_TYPES } from "constants/chart-types"
 
+/** @param {any} chartId @param {any} chartType @param {any} index @param {any} customSelector @param {any} multiSourceIndex @param {any} isShared @param {any} isGlobal */
 export function customDimension(
   chartId,
   chartType,
@@ -35,12 +36,12 @@ export function customDimension(
   isShared,
   isGlobal
 ) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const chart = getState().charts[chartId]
     const dataSource = getDataSource(chart, multiSourceIndex)
     const selector = { ...customSelector }
     return getCustomColumnMetadata(customSelector.value, dataSource, getState())
-      .then((col) => {
+      .then((/** @param {any} col */ (col) => {
         selector.type = col.type
 
         if (isShared) {
@@ -108,7 +109,7 @@ export function customDimension(
         }
 
         return Promise.resolve()
-      })
+      }))
       .then(() =>
         dispatch(
           addSelector("dimensions")(
@@ -120,7 +121,7 @@ export function customDimension(
           )
         )
       )
-      .catch((error) => {
+      .catch((/** @param {any} error */ (error) => {
         dispatch(setAppError(ActionTypes.CHART_RENDER_ERROR, error))
         dispatch({
           type: ActionTypes.ADD_DIMENSION,
@@ -142,10 +143,11 @@ export function customDimension(
           )
         )
         dispatch(setSelectorError(chartId, { index, type: "dimensions" }))
-      })
+      }))
   }
 }
 
+/** @param {any} chartId @param {any} chartType @param {any} index @param {any} customSelector @param {any} multiSourceIndex @param {any} isShared @param {any} isGlobal */
 export function customMeasure(
   chartId,
   chartType,
@@ -155,14 +157,14 @@ export function customMeasure(
   isShared,
   isGlobal
 ) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const chart = getState().charts[chartId]
     const dataSource = getDataSource(chart, multiSourceIndex)
 
     let promise = Promise.resolve()
     const isGeoJoinable = [
-      CHART_TYPES.BACKEND_CHOROPLETH,
-      CHART_TYPES.LINEMAP
+      /** @type {any} */(CHART_TYPES).BACKEND_CHOROPLETH,
+      /** @type {any} */(CHART_TYPES).LINEMAP
     ].includes(chart.type)
     if (isGeoJoinable && !isEmpty(chart.geoJoin)) {
       // Old style geo join
@@ -192,7 +194,7 @@ export function customMeasure(
     const selector = { ...customSelector }
     return promise
       .then((col) => {
-        selector.type = col.type
+        selector.type = /** @type {any} */(col).type
 
         if (isShared) {
           const paramId = `CUSTOM_MEASURE_${dataSource.replace(
@@ -292,6 +294,7 @@ export function customMeasure(
   }
 }
 
+/** @param {any} chartId @param {any} chartType @param {any} index @param {any} customSelector @param {any} isShared */
 export function customPostFilter(
   chartId,
   chartType,
@@ -299,13 +302,13 @@ export function customPostFilter(
   customSelector,
   isShared
 ) {
-  return (dispatch, getState) =>
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) =>
     getCustomColumnMetadata(
       customSelector.value,
       getState().charts[chartId].dataSource,
       getState()
     )
-      .then((col) => {
+      .then((/** @param {any} col */ (col) => {
         const selector = {
           ...customSelector,
           type: col.type
@@ -339,8 +342,8 @@ export function customPostFilter(
         dispatch(
           addSelector("postFilters")(chartId, chartType, index, selector)
         )
-      })
-      .catch((error) => {
+      }))
+      .catch((/** @param {any} error */ (error) => {
         dispatch(setAppError(ActionTypes.CHART_RENDER_ERROR, error))
         dispatch({
           type: ADD_RASTER_CHART_POST_FILTER,
@@ -357,5 +360,5 @@ export function customPostFilter(
           )
         )
         dispatch(setSelectorError(chartId, { index, type: "postFilters" }))
-      })
+      }))
 }

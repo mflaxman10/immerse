@@ -345,7 +345,7 @@ describe("parameter-values reducer test suite", () => {
       payload: { name: sampleName }
     })
     const modifiedState = { ...initialState }
-    delete modifiedState[sampleName]
+    delete /** @type {any} */(modifiedState)[sampleName]
     expect(newState).toEqual(modifiedState)
   })
   it("can REMOVE_PARAMETER_SETS", () => {
@@ -355,9 +355,9 @@ describe("parameter-values reducer test suite", () => {
     })
     const modifiedState = {
       ...initialState,
-      [sampleName]: { ...initialState[sampleName] }
+      [sampleName]: { .../** @type {any} */(initialState)[sampleName] }
     }
-    delete modifiedState[sampleName][sampleParameterSetId]
+    delete /** @type {any} */(modifiedState)[sampleName][sampleParameterSetId]
 
     expect(newState).toEqual(modifiedState)
   })

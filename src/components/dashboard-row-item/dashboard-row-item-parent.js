@@ -13,6 +13,7 @@ import { getDatabase } from "selectors"
 
 import DashboardRowItem from "./dashboard-row-item"
 
+/** @param {any} dispatch @param {any} id */
 export function primaryAction(dispatch, id) {
   return function hideModalAndDeleteDashboard() {
     dispatch(hideModal())
@@ -20,6 +21,7 @@ export function primaryAction(dispatch, id) {
   }
 }
 
+/** @param {any} state @param {any} param1 */
 export function mapStateToProps(state, { dashboard_id }) {
   return {
     isPendingDelete:
@@ -30,6 +32,7 @@ export function mapStateToProps(state, { dashboard_id }) {
   }
 }
 
+/** @param {any} dispatch @param {any} param1 */
 export function mapDispatchToProps(dispatch, { dashboard_id, dashboard_name }) {
   return {
     copyDashboard() {

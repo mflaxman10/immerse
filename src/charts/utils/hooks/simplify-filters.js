@@ -27,23 +27,23 @@ export const simplifyFilterDispatch = {
   [FILTER_TYPE_ISNOTNULL]: () => ({
     [FILTER_TYPE_ISNOTNULL]: FILTER_TYPE_ISNOTNULL
   }),
-  [FILTER_TYPE_SIMPLE]: (f) => {
+  [FILTER_TYPE_SIMPLE]: (/** @param {any} f */ (f) => {
     if (f.operator === "=") {
       return f.value
     } else {
       return { [FILTER_TYPE_SIMPLE]: { operator: f.operator, value: f.value } }
     }
-  },
-  [FILTER_TYPE_BETWEEN]: (f) => ({
+  }),
+  [FILTER_TYPE_BETWEEN]: (/** @param {any} f */ (f) => ({
     [FILTER_TYPE_BETWEEN]: [f.start, f.end]
-  }),
-  [FILTER_TYPE_IN]: (f) => ({
+  })),
+  [FILTER_TYPE_IN]: (/** @param {any} f */ (f) => ({
     [FILTER_TYPE_IN]: f.values
-  }),
-  [FILTER_TYPE_NOT_IN]: (f) => ({
+  })),
+  [FILTER_TYPE_NOT_IN]: (/** @param {any} f */ (f) => ({
     [FILTER_TYPE_NOT_IN]: f.values
-  }),
-  [FILTER_TYPE_POLYGON]: (f) => {
+  })),
+  [FILTER_TYPE_POLYGON]: (/** @param {any} f */ (f) => {
     const {
       latExpression,
       lonExpression,
@@ -62,14 +62,14 @@ export const simplifyFilterDispatch = {
         polygon
       }
     }
-  },
-  [FILTER_TYPE_ST_CONTAINS]: (f) => ({
+  }),
+  [FILTER_TYPE_ST_CONTAINS]: (/** @param {any} f */ (f) => ({
     [FILTER_TYPE_ST_CONTAINS]: f.polygon
-  }),
-  [FILTER_TYPE_ST_INTERSECTS]: (f) => ({
+  })),
+  [FILTER_TYPE_ST_INTERSECTS]: (/** @param {any} f */ (f) => ({
     [FILTER_TYPE_ST_INTERSECTS]: f.polygon
-  }),
-  [FILTER_TYPE_DISTANCE]: (f) => {
+  })),
+  [FILTER_TYPE_DISTANCE]: (/** @param {any} f */ (f) => {
     const {
       latExpression,
       lonExpression,
@@ -88,8 +88,8 @@ export const simplifyFilterDispatch = {
         distanceInMeters
       }
     }
-  },
-  [FILTER_TYPE_ST_DISTANCE]: (f) => {
+  }),
+  [FILTER_TYPE_ST_DISTANCE]: (/** @param {any} f */ (f) => {
     const { point, distanceInKM } = f
     return {
       [FILTER_TYPE_ST_DISTANCE]: {
@@ -97,8 +97,8 @@ export const simplifyFilterDispatch = {
         distanceInKM
       }
     }
-  },
-  [FILTER_TYPE_BOUNDING_BOX]: (f) => {
+  }),
+  [FILTER_TYPE_BOUNDING_BOX]: (/** @param {any} f */ (f) => {
     const {
       latExpression,
       lonExpression,
@@ -121,29 +121,30 @@ export const simplifyFilterDispatch = {
         lonMax
       }
     }
-  },
-  [FILTER_TYPE_NOT]: (f) => ({
+  }),
+  [FILTER_TYPE_NOT]: (/** @param {any} f */ (f) => ({
     [FILTER_TYPE_NOT]: simplifyFilter(f.filter)
-  }),
-  [FILTER_TYPE_UNLIKELY]: (f) => ({
+  })),
+  [FILTER_TYPE_UNLIKELY]: (/** @param {any} f */ (f) => ({
     [FILTER_TYPE_UNLIKELY]: simplifyFilter(f.filter)
-  }),
-  [FILTER_TYPE_AND]: (f) => ({
-    [FILTER_TYPE_AND]: f.filters.map((subFilter) => simplifyFilter(subFilter))
-  }),
-  [FILTER_TYPE_OR]: (f) =>
-    f.filters.map((subFilter) => simplifyFilter(subFilter)),
-  [FILTER_TYPE_SQL]: (f) => ({ [FILTER_TYPE_SQL]: f.sql }),
+  })),
+  [FILTER_TYPE_AND]: (/** @param {any} f */ (f) => ({
+    [FILTER_TYPE_AND]: f.filters.map((/** @param {any} subFilter */ (subFilter) => simplifyFilter(subFilter)))
+  })),
+  [FILTER_TYPE_OR]: (/** @param {any} f */ (f) =>
+    f.filters.map((/** @param {any} subFilter */ (subFilter) => simplifyFilter(subFilter)))),
+  [FILTER_TYPE_SQL]: (/** @param {any} f */ (f) => ({ [FILTER_TYPE_SQL]: f.sql })),
   // PLEASE NOTE. This -still- only allows you to do a single source filter, whether it's stored as multisource or not.
-  [FILTER_TYPE_MULTISOURCE]: (f) => {
+  [FILTER_TYPE_MULTISOURCE]: (/** @param {any} f */ (f) => {
     return {
       [FILTER_TYPE_MULTISOURCE]: simplifyFilter(
         Object.values(f.filtersByDataSource)?.[0]
       )
     }
-  }
+  })
 }
 
+/** @param {any} f */
 export function simplifyFilter(f) {
-  return simplifyFilterDispatch[f.filterType](f)
+  return /** @type {any} */(simplifyFilterDispatch)[f.filterType](f)
 }

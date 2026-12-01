@@ -8,6 +8,7 @@ import React from "react"
 
 const mockServices = new Map()
 
+/** @param {any} wrapper */
 export default function withStoreContext(
   wrapper,
   state = mockAppState,

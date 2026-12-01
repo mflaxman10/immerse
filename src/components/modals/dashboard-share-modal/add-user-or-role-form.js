@@ -20,6 +20,7 @@ AddUserOrRoleForm.propTypes = {
 }
 
 // enables a user of Immerse to search for and select users or roles
+/** @param {any} param0 */
 function AddUserOrRoleForm({
   allUsersAndRoles,
   sharedUsersList,
@@ -30,7 +31,7 @@ function AddUserOrRoleForm({
   updateDashboardShareSuggestions
 }) {
   // how user or role properties are rendered in a suggestion list item
-  const renderSuggestion = (suggestion) => (
+  const renderSuggestion = (/** @param {any} suggestion */ (suggestion) => (
     <span
       className={cx({
         "suggested-role": suggestion.type === "ROLE",
@@ -39,21 +40,22 @@ function AddUserOrRoleForm({
     >
       {suggestion.id}
     </span>
-  )
+  ))
 
   // how sub-headings are rendered in the dropdown
-  const renderSectionTitle = (section) => <span>{section.title}</span>
+  const renderSectionTitle = (/** @param {any} section */ (section) => <span>{section.title}</span>)
 
   // capture input element ref so we can manually blur it on select
-  let inputRef = null
-  const captureRef = (ref) => {
+  /** @type {any} */
+let inputRef = null
+  const captureRef = (/** @param {any} ref */ (ref) => {
     if (ref) {
       inputRef = ref
     }
-  }
+  })
 
   // how the AutoSuggest input is rendered
-  const renderInputComponent = (inputProps) => (
+  const renderInputComponent = (/** @param {any} inputProps */ (inputProps) => (
     <div className="react-autosuggest__inputContainer">
       <input
         {...inputProps}
@@ -63,10 +65,12 @@ function AddUserOrRoleForm({
       />
       <IconSearch className="icon-search" />
     </div>
-  )
+  ))
 
   // fired when a user selects a list item via keyboard enter or mouse click
-  const onSuggestionSelected = (event, { suggestion }) => {
+  /** @type {any} */
+const onSuggestionSelected = /** @param {any} event @param {any} param1 */
+(event, { suggestion }) => {
     addDashboardSharedUser(suggestion)
     updateDashboardAutosuggestValue("")
     updateDashboardShareSuggestions([])
@@ -76,7 +80,7 @@ function AddUserOrRoleForm({
   }
 
   // what property to match on for suggestions
-  const getSuggestionValue = (suggestion) => suggestion.id
+  const getSuggestionValue = (/** @param {any} suggestion */ (suggestion) => suggestion.id)
 
   // data shape needed by react-autosuggest to show sub-headings for suggestions in the dropdown
   const suggestionsShape = [
@@ -91,7 +95,8 @@ function AddUserOrRoleForm({
   ]
 
   // how to group users and roles into suggestion shape
-  function group(acc, cur) {
+  /** @param {any} acc @param {any} cur */
+function group(acc, cur) {
     const type = cur.type
     if (type === "ROLE") {
       acc[0].suggestions.push(cur)
@@ -111,30 +116,30 @@ function AddUserOrRoleForm({
   )
 
   // https://developer.mozilla.org/en/docs/Web/JavaScript/Guide/Regular_Expressions#Using_Special_Characters
-  const escapeRegexCharacters = (str) =>
-    str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  const escapeRegexCharacters = (/** @param {any} str */ (str) =>
+    str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
 
   // how to match what the user enters with available users and roles
-  const getSuggestions = (value) => {
+  const getSuggestions = (/** @param {any} value */ (value) => {
     const escapedValue = escapeRegexCharacters(value.trim())
     const regex = new RegExp(`^${escapedValue}`, "i")
     return options
-      .map((section) => ({
+      .map((/** @param {any} section */ (section) => ({
         title: section.title,
-        suggestions: section.suggestions.filter((suggestion) =>
-          regex.test(suggestion.id)
+        suggestions: section.suggestions.filter((/** @param {any} suggestion */ (suggestion) =>
+          regex.test(suggestion.id))
         )
-      }))
-      .filter((section) => section.suggestions.length > 0)
-  }
+      })))
+      .filter((/** @param {any} section */ (section) => section.suggestions.length > 0))
+  })
 
   // how autosugguest accesses suggestion list for each section in suggestionsShape
-  const getSectionSuggestions = (section) => section.suggestions
+  const getSectionSuggestions = (/** @param {any} section */ (section) => section.suggestions)
 
   // handles updating the suggestions list in the dropdown
-  const onSuggestionsFetchRequested = ({ value }) => {
+  const onSuggestionsFetchRequested = (/** @param {any} param0 */ ({ value }) => {
     updateDashboardShareSuggestions(getSuggestions(value))
-  }
+  })
 
   // clears the suggestions list in the dropdown
   const onSuggestionsClearRequested = () => {
@@ -142,7 +147,8 @@ function AddUserOrRoleForm({
   }
 
   // pass the autosuggest's input value to redux
-  const onChange = (event, { newValue }) => {
+  const onChange = /** @param {any} event @param {any} param1 */
+(event, { newValue }) => {
     updateDashboardAutosuggestValue(newValue)
   }
 

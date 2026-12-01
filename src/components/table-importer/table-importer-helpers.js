@@ -10,25 +10,25 @@ import { checkForNameValidity } from "reducers/importer-reducer"
 import { any, keys } from "ramda"
 import { TDatumType } from "@heavyai/connector/dist/browser-connector"
 
-export const areAnyColumnsNotValid = (headers) =>
-  headers.some((header) => header.is_not_valid)
-const removeNameFromEndOfString = (func) => (filename = "") =>
-  filename.substr(0, filename.length - (func(filename) || filename).length - 1)
+export const areAnyColumnsNotValid = (/** @param {any} headers */ (headers) =>
+  headers.some((/** @param {any} header */ (header) => header.is_not_valid)))
+const removeNameFromEndOfString = (/** @param {any} func */ (func) => (filename = "") =>
+  filename.substr(0, filename.length - (func(filename) || filename).length - 1))
 
-const parseExtensionStrategy1 = (filename) =>
+const parseExtensionStrategy1 = (/** @param {any} filename */ (filename) =>
   keys(IMPORT_FILE_TYPES).filter(
-    (type) => filename.lastIndexOf(type) === filename.length - type.length
-  )[0]
+    (type) => filename.lastIndexOf(type) === filename.length - /** @type {any} */(type).length
+  )[0])
 const parseFileNameStrategy1 = removeNameFromEndOfString(
   parseExtensionStrategy1
 )
 
-const parseFileNameStrategy2 = (filename) =>
-  filename.substr(0, filename.lastIndexOf("."))
-const parseExtensionStrategy2 = (filename) =>
-  filename.substr(filename.lastIndexOf(".") + 1)
+const parseFileNameStrategy2 = (/** @param {any} filename */ (filename) =>
+  filename.substr(0, filename.lastIndexOf(".")))
+const parseExtensionStrategy2 = (/** @param {any} filename */ (filename) =>
+  filename.substr(filename.lastIndexOf(".") + 1))
 
-export const parseExtension = (filename) => {
+export const parseExtension = (/** @param {any} filename */ (filename) => {
   if (!filename || filename.indexOf(".") === -1) {
     return null
   }
@@ -36,28 +36,29 @@ export const parseExtension = (filename) => {
   const extension =
     parseExtensionStrategy1(filename) || parseExtensionStrategy2(filename)
 
-  return extension.toLowerCase()
-}
+  return /** @type {any} */(extension).toLowerCase()
+})
 
-export const parseFileName = (filename) => {
+export const parseFileName = (/** @param {any} filename */ (filename) => {
   if (!filename || filename.indexOf(".") === -1) {
     return null
   }
 
   return parseFileNameStrategy1(filename) || parseFileNameStrategy2(filename)
-}
+})
 
-export const doesTableNameAlreadyExists = (tableName, listOfTables) =>
-  listOfTables.some((table) => table.name === tableName)
+export const doesTableNameAlreadyExists = /** @param {any} tableName @param {any} listOfTables */
+(tableName, listOfTables) =>
+  listOfTables.some((/** @param {any} table */ (table) => table.name === tableName))
 
-const areThereMandatoryFilesMissing = (filesToUpload) => {
+const areThereMandatoryFilesMissing = (/** @param {any} filesToUpload */ (filesToUpload) => {
   const shapeFileRequirements = Object.assign({}, SHAPE_FILE_REQUIREMENTS)
-  filesToUpload.forEach((file) => {
+  filesToUpload.forEach((/** @param {any} file */ (file) => {
     const fileExtension = parseExtension(file)
-    if (shapeFileRequirements[fileExtension]) {
-      shapeFileRequirements[fileExtension] = false
+    if (/** @type {any} */(shapeFileRequirements)[fileExtension]) {
+      ;/** @type {any} */(shapeFileRequirements)[fileExtension] = false
     }
-  })
+  }))
   const missingRequiredShapeFiles = keys(shapeFileRequirements).filter(
     (reqExtension) => shapeFileRequirements[reqExtension]
   )
@@ -67,24 +68,24 @@ const areThereMandatoryFilesMissing = (filesToUpload) => {
         ", "
       )}`
     : false
-}
+})
 
-const findDuplicates = (arr) => {
+const findDuplicates = (/** @param {any} arr */ (arr) => {
   const cache = {}
   const results = []
   for (let i = 0; i < arr.length; i += 1) {
-    if (cache[arr[i]] === true) {
+    if (/** @type {any} */(cache)[arr[i]] === true) {
       results.push(arr[i])
     } else {
-      cache[arr[i]] = true
+      ;/** @type {any} */(cache)[arr[i]] = true
     }
   }
   return results
-}
+})
 
-const areThereDifferentNamesAcrossFiles = (filesToUpload) => {
-  const namesWithoutExtensions = filesToUpload.map((file) =>
-    parseFileName(file)
+const areThereDifferentNamesAcrossFiles = (/** @param {any} filesToUpload */ (filesToUpload) => {
+  const namesWithoutExtensions = filesToUpload.map((/** @param {any} file */ (file) =>
+    parseFileName(file))
   )
   const uniqueNames = [...new Set(namesWithoutExtensions)]
   return uniqueNames.length > 1
@@ -92,19 +93,19 @@ const areThereDifferentNamesAcrossFiles = (filesToUpload) => {
         " & "
       )}`
     : false
-}
+})
 
-const areThereDuplicateExtensions = (filesToUpload) => {
-  const extensions = filesToUpload.map((file) => parseExtension(file))
+const areThereDuplicateExtensions = (/** @param {any} filesToUpload */ (filesToUpload) => {
+  const extensions = filesToUpload.map((/** @param {any} file */ (file) => parseExtension(file)))
   const duplicates = findDuplicates(extensions)
   return duplicates.length
     ? `You have more than one file with the follow extension(s): ${duplicates.join(
         ", "
       )}`
     : false
-}
+})
 
-export const doesShapeHaveError = (filesToUpload) => {
+export const doesShapeHaveError = (/** @param {any} filesToUpload */ (filesToUpload) => {
   const errorCheckFunctions = [
     areThereMandatoryFilesMissing,
     areThereDifferentNamesAcrossFiles,
@@ -122,9 +123,10 @@ export const doesShapeHaveError = (filesToUpload) => {
     }
     return false
   }, false)
-}
+})
 
-export const checkForValidTableName = (tableName, listOfTables) => {
+export const checkForValidTableName = /** @param {any} tableName @param {any} listOfTables */
+(tableName, listOfTables) => {
   const nameInvalidMsg = checkForNameValidity(tableName)
   if (nameInvalidMsg) {
     return nameInvalidMsg
@@ -135,7 +137,8 @@ export const checkForValidTableName = (tableName, listOfTables) => {
   }
 }
 
-export const createImportTitle = (
+export const createImportTitle = /** @param {any} param0 @param {any} param1 */
+(
   { dataCatalogShowing, tablePreviewShowing, importProgressShowing },
   { importComplete }
 ) => {
@@ -152,9 +155,9 @@ export const createImportTitle = (
   }
 }
 
-export const isGeoImport = (typeOfImport) => IMPORT_GEO_TYPES[typeOfImport]
+export const isGeoImport = (/** @param {any} typeOfImport */ (typeOfImport) => /** @type {any} */(IMPORT_GEO_TYPES)[typeOfImport])
 
-export const isGeoColumn = ({ col_type: { type } }) =>
+export const isGeoColumn = (/** @param {any} param0 */ ({ col_type: { type } }) =>
   [
     // TODO: Maybe reconcile these w/ https://github.com/heavyai/immerse/blob/46f552d8b1582aea9820d0f1905b86eb5ad85c96/src/vega/constants/data-selection-types.ts#L180-L186
     //  and https://github.com/heavyai/immerse/blob/3b9ce8e43bd786cf4afbd280d5748f55e74f7a99/src/reducers/importer-reducer.ts#L461-L466
@@ -164,15 +167,16 @@ export const isGeoColumn = ({ col_type: { type } }) =>
     TDatumType.MULTILINESTRING,
     TDatumType.POLYGON,
     TDatumType.MULTIPOLYGON
-  ].includes(type)
+  ].includes(type))
 
-export const hasGeoColumns = (importerData) =>
+export const hasGeoColumns = (/** @param {any} importerData */ (importerData) =>
   importerData &&
   importerData.row_set &&
   importerData.row_set.row_desc &&
-  any(isGeoColumn, importerData.row_set.row_desc)
+  any(isGeoColumn, importerData.row_set.row_desc))
 
-export const pickPreviewFileBasedOnTypeOfImport = (
+export const pickPreviewFileBasedOnTypeOfImport = /** @param {any} filesToUpload @param {any} typeOfImport */
+(
   filesToUpload,
   typeOfImport
 ) =>
@@ -180,7 +184,8 @@ export const pickPreviewFileBasedOnTypeOfImport = (
     ? `${parseFileName(filesToUpload[0])}.shp`
     : filesToUpload[0]
 
-export const uploadFilesBasedOnTypeOfImport = (filesToUpload, typeOfImport) =>
+export const uploadFilesBasedOnTypeOfImport = /** @param {any} filesToUpload @param {any} typeOfImport */
+(filesToUpload, typeOfImport) =>
   typeOfImport === "multiFileGeo"
     ? [`${parseFileName(filesToUpload[0])}.shp`]
     : filesToUpload

@@ -21,7 +21,7 @@ jest.mock("@heavyai/charting/src/core/core-async", () => ({
 
 import "../src/startup"
 
-window.APP_CONFIG = [
+;/** @type {any} */(window).APP_CONFIG = [
   {
     host: "localhost",
     url: "http://localhost:8002"

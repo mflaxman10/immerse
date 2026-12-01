@@ -3,14 +3,14 @@
 
 import { useCallback } from "react"
 
-export const useSetReplayCrossFilter = ({
+export const useSetReplayCrossFilter = (/** @param {any} param0 */ ({
   setCrossFilter,
   updateFilterAtFrame
 }) =>
   useCallback(
-    (filterArgs) => {
+    (/** @param {any} filterArgs */ (filterArgs) => {
       const newFilter = updateFilterAtFrame(filterArgs)
       setCrossFilter(newFilter)
-    },
+    }),
     [setCrossFilter, updateFilterAtFrame]
-  )
+  ))

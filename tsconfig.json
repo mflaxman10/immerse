@@ -30,7 +30,7 @@
       "ES2020",
       "DOM"
     ],
-    "checkJs": false
+    "checkJs": true
   },
   "include": [
     "./package.json",

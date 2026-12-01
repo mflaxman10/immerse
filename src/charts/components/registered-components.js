@@ -3,10 +3,12 @@
 
 export const chartTypes = {}
 
+/** @param {any} chartType @param {any} component */
 export function addChartComponent(chartType, component) {
-  chartTypes[chartType] = component
+  ;/** @type {any} */(chartTypes)[chartType] = component
 }
 
+/** @param {any} type */
 export function selectChartComponent(type) {
-  return chartTypes[type] || null
+  return /** @type {any} */(chartTypes)[type] || null
 }

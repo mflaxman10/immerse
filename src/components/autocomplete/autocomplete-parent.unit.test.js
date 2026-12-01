@@ -30,6 +30,7 @@ function renderParent(props = {}) {
   return { input, ...utils }
 }
 
+/** @param {any} container */
 function dropdownItems(container) {
   return container.querySelectorAll('[data-testid="autocomplete-dropdown-item"]')
 }
@@ -37,7 +38,7 @@ function dropdownItems(container) {
 describe("AutocompleteParent integration", () => {
   it("initializes input value from selectedOption", () => {
     const { input } = renderParent({ selectedOption: { value: "beta" } })
-    expect(input.value).toBe("beta")
+    expect(/** @type {any} */(input).value).toBe("beta")
   })
 
   it("typing filters the dropdown options", () => {
@@ -64,7 +65,7 @@ describe("AutocompleteParent integration", () => {
     fireEvent.keyDown(input, { keyCode: KEYCODE.Enter })
     expect(updateValue).toHaveBeenCalled()
     expect(updateValue.mock.calls[0][0].value).toBe("beta")
-    expect(input.value).toBe("beta")
+    expect(/** @type {any} */(input).value).toBe("beta")
     // dropdown closed after selection
     expect(dropdownItems(container).length).toBe(0)
   })
@@ -87,7 +88,7 @@ describe("AutocompleteParent integration", () => {
     const items = dropdownItems(container)
     fireEvent.click(items[2])
     expect(updateValue.mock.calls[0][0].value).toBe("gamma")
-    expect(input.value).toBe("gamma")
+    expect(/** @type {any} */(input).value).toBe("gamma")
   })
 
   it("re-filters when options prop changes with updateOptionsOnPropsChange", () => {

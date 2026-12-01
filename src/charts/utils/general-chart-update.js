@@ -4,6 +4,7 @@
 // Parent --> utils/update-factory
 import dc from "services/dc"
 
+/** @param {any} chart @param {any} diff */
 export default function generalChartUpdate(chart, diff) {
   const shouldDisableTransition = {
     height: true,
@@ -14,13 +15,13 @@ export default function generalChartUpdate(chart, diff) {
     const update = diff[value]
     const dcValue = chart[value]
     if (dcValue) {
-      if (shouldDisableTransition[value]) {
+      if (/** @type {any} */(shouldDisableTransition)[value]) {
         dc.disableTransitions(true)
       }
 
       dcValue(update)
 
-      if (shouldDisableTransition[value]) {
+      if (/** @type {any} */(shouldDisableTransition)[value]) {
         dc.disableTransitions(false)
       }
     }

@@ -54,11 +54,11 @@ describe("DC Action Creators", () => {
         const dispatch = sinon.spy()
         const thunk = chartRenderSuccess(1, 1, "1")
         thunk(dispatch, () => state, services)
-        expect(dispatch).to.have.been.calledWith(
+        ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
           action(CHART_RENDER_SUCCESS, { id: 1, dashboardId: 1, tabId: "1" })
         )
-        expect(dispatch).to.have.not.been.calledWith(action(RENDER_ALL_SUCCESS))
-        expect(dispatch).to.have.not.been.calledWith(
+        ;/** @type {any} */(expect(dispatch).to.have.not.been).calledWith(action(RENDER_ALL_SUCCESS))
+        ;/** @type {any} */(expect(dispatch).to.have.not.been).calledWith(
           action(INITIAL_RENDER_DONE)
         )
       })
@@ -96,13 +96,13 @@ describe("DC Action Creators", () => {
     it("should call removeMapListeners on all pointmaps that are not being edited", () => {
       const thunk = removePointMapEventListeners("1")
       thunk(null, () => state, services)
-      expect(removeMapListeners).to.have.been.calledOnce
+      ;/** @type {any} */(expect(removeMapListeners).to.have.been).calledOnce
     })
 
     it("should call addMapListeners on all pointmaps that are not being edited", () => {
       const thunk = addPointMapEventListeners("1")
       thunk(null, () => state, services)
-      expect(addMapListeners).to.have.been.calledOnce
+      ;/** @type {any} */(expect(addMapListeners).to.have.been).calledOnce
     })
   })
 

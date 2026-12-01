@@ -3,7 +3,7 @@
 
 import { useRef, useState } from "react"
 
-export const useDebugProps = (props, id = window.performance.now()) => {
+export const useDebugProps = (/** @param {any} props */ (props, id = window.performance.now()) => {
   const oldProps = useRef(null)
   const [identity] = useState(id)
 
@@ -26,4 +26,4 @@ export const useDebugProps = (props, id = window.performance.now()) => {
   }
 
   oldProps.current = props
-}
+})

@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-const getPieChartData = (chart, data = {}) => {
-  const wedges = data.topAsync
-  return wedges.map((wedge) => {
+const getPieChartData = (/** @param {any} chart */ (chart, data = {}) => {
+  const wedges = /** @type {any} */(data).topAsync
+  return wedges.map((/** @param {any} wedge */ (wedge) => {
     const newWedge = {
       ...wedge,
       valLabel: chart.measures[0].label
@@ -15,7 +15,7 @@ const getPieChartData = (chart, data = {}) => {
         newWedge[`${dim}Label`] = chart.dimensions[dimIdx].label
       })
     return newWedge
-  })
-}
+  }))
+})
 
 export default getPieChartData

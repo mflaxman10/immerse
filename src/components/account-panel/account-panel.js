@@ -32,7 +32,7 @@ const {
   ENABLE_KEY_MANAGER
 } = available_feature_flags
 
-const AccountPanel = ({
+const AccountPanel = (/** @param {any} param0 */ ({
   isOpen,
   onToggleOpen = noop,
   username,
@@ -83,7 +83,7 @@ const AccountPanel = ({
               label: `${name}`,
               value: name
             }))}
-            onChange={(option) => onThemeSelection(option.value)}
+            onChange={(/** @param {any} option */ (option) => onThemeSelection(option.value))}
           />
           {getFeatureFlag(ENABLE_CONTROL_PANEL_2) && isControlPanelAdmin && (
             <Link to={routeToSettings(database)}>
@@ -141,6 +141,6 @@ const AccountPanel = ({
       </MenuSurfaceAnchor>
     </div>
   )
-}
+})
 
 export default AccountPanel

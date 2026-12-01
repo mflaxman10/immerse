@@ -46,8 +46,10 @@ describe("Tables Action Creators", () => {
   })
 
   describe("getDataSourcesList", () => {
-    let dispatch
-    let dispatched = []
+    /** @type {any} */
+let dispatch
+    /** @type {any} */
+let dispatched = []
     const tables = [{ name: "flights" }, { name: "tweets" }]
     const services = new Map()
     const resolve = () => new Promise(resolve => resolve(tables))
@@ -56,7 +58,7 @@ describe("Tables Action Creators", () => {
 
     beforeEach(() => {
       dispatched = []
-      dispatch = sinon.spy(a => dispatched.push(a))
+      dispatch = sinon.spy((/** @param {any} a */ a => dispatched.push(a)))
     })
 
     it("should dispatch request and success on promise success", () => {
@@ -83,8 +85,10 @@ describe("Tables Action Creators", () => {
   })
 
   describe("getTablesWithMeta", () => {
-    let dispatch
-    let dispatched = []
+    /** @type {any} */
+let dispatch
+    /** @type {any} */
+let dispatched = []
     const tables = [1, 2, 3, 4, 5]
     const services = new Map()
     const resolve = () => new Promise(resolve => resolve(tables))
@@ -92,7 +96,7 @@ describe("Tables Action Creators", () => {
 
     beforeEach(() => {
       dispatched = []
-      dispatch = sinon.spy(a => dispatched.push(a))
+      dispatch = sinon.spy((/** @param {any} a */ a => dispatched.push(a)))
     })
 
     it("should dispatch request and success on promise success", () => {

@@ -3,9 +3,10 @@
 
 import { navigateToChartEditor } from "actions/dashboard-action-creators"
 
+/** @param {any} maxContainerInt */
 export function createNewChartAfterMax(maxContainerInt) {
-  return (dispatch) => {
+  return (/** @param {any} dispatch */ (dispatch) => {
     const newChartId = maxContainerInt || 1
     dispatch(navigateToChartEditor(newChartId))
-  }
+  })
 }

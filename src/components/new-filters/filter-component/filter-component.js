@@ -124,7 +124,8 @@ export class FilterComponent extends PureComponent {
   }
 
   // This is only needed to reflect changes made to crossfilters from charts
-  static getDerivedStateFromProps(props, state) {
+  /** @param {any} props @param {any} state */
+static getDerivedStateFromProps(props, state) {
     if (props.newlyCreated) {
       // Blanking the text field for newly created filters is a state-only fix right now since incomplete filters aren't
       // supported in omnifilters, so don't sync state to props in this case.
@@ -166,7 +167,8 @@ export class FilterComponent extends PureComponent {
     }
   }
 
-  constructor(props) {
+  /** @param {any} props */
+constructor(props) {
     super(props)
     const { newlyCreated, filterMetaData } = this.props
     const { start, end, value, dataExpression } = getChildlessFilter(
@@ -201,7 +203,8 @@ export class FilterComponent extends PureComponent {
     document.addEventListener("mousedown", this.handleClickOutside)
   }
 
-  componentDidUpdate(prevProps, prevState) {
+  /** @param {any} prevProps @param {any} prevState */
+componentDidUpdate(prevProps, prevState) {
     const { optionName } = this.state
     const { filterMetaData } = this.props
 
@@ -259,7 +262,8 @@ export class FilterComponent extends PureComponent {
     this.updateFilter(updatedFilter)
   }
 
-  updateFilter(updatedFilter) {
+  /** @param {any} updatedFilter */
+updateFilter(updatedFilter) {
     const { filterMetaData } = this.props
     const wasComplete =
       this.isComplete(filterMetaData.filter) &&
@@ -291,7 +295,7 @@ export class FilterComponent extends PureComponent {
 
   // Time modal does not update FilterComponent state on change, but
   // submitFilterUpdate pulls from state to submit, so set state before submit
-  submitTimeFilter = (updatedValues) => {
+  submitTimeFilter = (/** @param {any} updatedValues */ (updatedValues) => {
     this.setState(
       {
         ...updatedValues,
@@ -299,9 +303,9 @@ export class FilterComponent extends PureComponent {
       },
       this.submitFilterUpdate
     )
-  }
+  })
 
-  submitMultiSelectFilter = (values = []) => {
+  submitMultiSelectFilter = (/** @param {any} values */ (values = []) => {
     const { filterMetaData } = this.props
 
     // first thing we do is rip out any nulls that may be in there. This ensures we don't do something like
@@ -316,17 +320,18 @@ export class FilterComponent extends PureComponent {
     this.updateFilter(
       multiSelectFilterFromValues(filterMetaData.filter, values)
     )
-  }
+  })
 
-  removeMultiSelectValue = (value) => {
+  removeMultiSelectValue = (/** @param {any} value */ (value) => {
     const newValues = getOrFilterValues(
       this.props.filterMetaData.filter
     ).filter((selection) => selection !== value)
 
     this.submitMultiSelectFilter(newValues)
-  }
+  })
 
-  isComplete(filter) {
+  /** @param {any} filter */
+isComplete(filter) {
     const { filterMetaData } = this.props
     const { filterType } = getChildlessFilter(filter, this.props.dataSource)
 
@@ -345,7 +350,7 @@ export class FilterComponent extends PureComponent {
     }
   }
 
-  allFieldsValid = (filter) => {
+  allFieldsValid = (/** @param {any} filter */ (filter) => {
     const selectedOptionInfo = getInfoForOption(this.state.optionName, filter)
     if (!selectedOptionInfo) {
       return true
@@ -357,8 +362,8 @@ export class FilterComponent extends PureComponent {
       return true // no way to enter invalid values currently
     }
 
-    return args.every((arg) => this.isValid(undefined, this.state[arg]))
-  }
+    return args.every((/** @param {any} arg */ (arg) => this.isValid(undefined, /** @type {any} */(this).state[arg])))
+  })
 
   onMenuOpen = () => {
     this.setState({ menuIsOpen: true })
@@ -368,13 +373,15 @@ export class FilterComponent extends PureComponent {
     this.setState({ menuIsOpen: false })
   }
 
-  onFocus = (fieldName, val) => {
+  onFocus = /** @param {any} fieldName @param {any} val */
+(fieldName, val) => {
     this.setState({ focusedField: fieldName })
     this.updateAutosuggest(val)
   }
 
   // only update local state on text change
-  onChange = (fieldName, rawVal, shouldSubmit = false) => {
+  onChange = /** @param {any} fieldName @param {any} rawVal */
+(fieldName, rawVal, shouldSubmit = false) => {
     const value = rawVal && rawVal.length ? rawVal : null
     this.updateAutosuggest(value)
     this.setState({ [fieldName]: value }, shouldSubmit ? this.onBlur : noop)
@@ -385,9 +392,9 @@ export class FilterComponent extends PureComponent {
     this.submitFilterUpdate()
   }
 
-  setRef = (node) => {
+  setRef = (/** @param {any} node */ (node) => {
     this.filterContainerRef = node
-  }
+  })
 
   closeColumnEditor = () => {
     const { dataExpression } = getChildlessFilter(
@@ -402,14 +409,14 @@ export class FilterComponent extends PureComponent {
     }
   }
 
-  handleClickOutside = (e) => {
+  handleClickOutside = (/** @param {any} e */ (e) => {
     if (
       this.filterContainerRef &&
       !this.filterContainerRef.contains(e.target)
     ) {
       this.closeColumnEditor()
     }
-  }
+  })
 
   updateAutosuggest = (val = this.state.value) => {
     const {
@@ -438,7 +445,7 @@ export class FilterComponent extends PureComponent {
     }
   }
 
-  onOptionChange = (option) => {
+  onOptionChange = (/** @param {any} option */ (option) => {
     const selectedOptionInfo = getInfoForOption(
       option,
       this.props.filterMetaData.filter
@@ -448,10 +455,11 @@ export class FilterComponent extends PureComponent {
       operator: selectedOptionInfo.operator,
       menuIsOpen: false
     })
-  }
+  })
 
   // keeping fieldName around for future per-field validation indicator that we punted on
-  isValid = (fieldName, val) => {
+  isValid = /** @param {any} fieldName @param {any} val */
+(fieldName, val) => {
     let filter = this.props.filterMetaData.filter
     if (filter.filterType === FILTER_TYPE_MULTISOURCE) {
       filter = filter.filtersByDataSource[this.props.dataSource]
@@ -459,7 +467,8 @@ export class FilterComponent extends PureComponent {
     return isFilterValueValid(val, filter)
   }
 
-  onAutosuggestClick = (fieldName, value) => {
+  onAutosuggestClick = /** @param {any} fieldName @param {any} value */
+(fieldName, value) => {
     this.onChange(fieldName, String(value), true)
   }
 
@@ -542,9 +551,9 @@ export class FilterComponent extends PureComponent {
     this.setState({ editingColumn: true })
   }
 
-  setColumnSearchText = (value) => {
+  setColumnSearchText = (/** @param {any} value */ (value) => {
     this.setState({ columnSearchText: value })
-  }
+  })
 
   onClickDataExpression = () => {
     // Don't allow editing the column on filters from charts
@@ -579,13 +588,13 @@ export class FilterComponent extends PureComponent {
     }
   }
 
-  onCohortOptionChange = (option) => {
+  onCohortOptionChange = (/** @param {any} option */ (option) => {
     const { filter, cohortDimension, name } = this.props.filterMetaData
     const negated = option === cohortExclude.name
 
     this.props.updateCohort({ ...cohortDimension, negated }, filter, name)
     this.setState({ menuIsOpen: false })
-  }
+  })
 
   openCategorySelectionModal = () => {
     const { dataSource, dataExpression } = getChildlessFilter(
@@ -614,7 +623,8 @@ export class FilterComponent extends PureComponent {
     return filter.extract || isMultiSourceFilterWithExtractTypes
   }
 
-  renderOperatorSection(selectedOptionInfo) {
+  /** @param {any} selectedOptionInfo */
+renderOperatorSection(selectedOptionInfo) {
     const {
       filterMetaData,
       columns,
@@ -725,7 +735,8 @@ export class FilterComponent extends PureComponent {
 
   // Gather info needed when editing an existing filter through an outside
   // interface (custom SQL or the column editor)
-  getExistingFilterData(creatingSqlFilter) {
+  /** @param {any} creatingSqlFilter */
+getExistingFilterData(creatingSqlFilter) {
     const {
       dataType,
       dataSource,
@@ -867,7 +878,7 @@ export class FilterComponent extends PureComponent {
               enabled={filterMetaData.enabled}
               incomplete={
                 !checkFilterForCompleteness(filterMetaData.filter) ||
-                this.state.incomplete
+                /** @type {any} */(this.state).incomplete
               }
               onClickToggle={this.manuallyToggleFilter}
               onClickSimpleModeIcon={this.toggleFilterSimpleMode}
@@ -895,7 +906,7 @@ export class FilterComponent extends PureComponent {
     if (useSimpleFilter) {
       filterComponent = (
         <SimpleFilter
-          isFilterIncomplete={this.state.incomplete}
+          isFilterIncomplete={/** @type {any} */(this.state).incomplete}
           filterMetaData={filterMetaData}
           filterDisplayName={filterDisplayName}
           filterType={filterType}
@@ -949,7 +960,8 @@ export class FilterComponent extends PureComponent {
   }
 }
 
-const mapStateToProps = ({ columnValues }, { dataSource, filterMetaData }) => {
+const mapStateToProps = /** @param {any} param0 @param {any} param1 */
+({ columnValues }, { dataSource, filterMetaData }) => {
   const { dataExpression } = getChildlessFilter(filterMetaData.filter)
 
   const columnData =
@@ -963,8 +975,8 @@ const mapStateToProps = ({ columnValues }, { dataSource, filterMetaData }) => {
   }
 }
 
-const mapDispatchToProps = (dispatch) => ({
-  getAutosuggestResults: ({
+const mapDispatchToProps = (/** @param {any} dispatch */ (dispatch) => ({
+  getAutosuggestResults: (/** @param {any} param0 */ ({
     dataSource,
     column,
     searchTerm,
@@ -981,13 +993,15 @@ const mapDispatchToProps = (dispatch) => ({
         ignoredDashboardFilters: [excludeFilter]
       })
     )
-  },
-  clearAutosuggestResults: (dataSource, column) => {
+  }),
+  clearAutosuggestResults: /** @param {any} dataSource @param {any} column */
+(dataSource, column) => {
     dispatch(clearDistinctColumnValues(dataSource, column))
   }
-})
+}))
 
-const mergeProps = (stateProps, dispatchProps, ownProps) => ({
+const mergeProps = /** @param {any} stateProps @param {any} dispatchProps @param {any} ownProps */
+(stateProps, dispatchProps, ownProps) => ({
   ...stateProps,
   ...dispatchProps,
   ...ownProps,

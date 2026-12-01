@@ -19,9 +19,10 @@ import {
 import { makeGetParameterValuesForChart } from "components/parameters/selectors"
 import { getChartAddonOfType } from "chart-addons/chart-addon-registry"
 
-const isSelectorUsable = (selector) =>
-  selector.value && !selector.isError && !selector.inactive && !selector.loading
+const isSelectorUsable = (/** @param {any} selector */ (selector) =>
+  selector.value && !selector.isError && !selector.inactive && !selector.loading)
 
+/** @param {any} chart */
 function selectChartStateForDCChart(chart) {
   return Object.assign({}, chart, {
     measures: filter(isSelectorUsable, chart.measures),
@@ -36,22 +37,25 @@ const removeStateFromDCChart = compose(
   dissoc("dcFlag")
 )
 
-const areSelectorsLoading = (chart) =>
-  chart.dimensions.concat(chart.measures).some((selector) => selector.loading)
+const areSelectorsLoading = (/** @param {any} chart */ (chart) =>
+  chart.dimensions.concat(chart.measures).some((/** @param {any} selector */ (selector) => selector.loading)))
 
+/** @param {any} geoJsonConfig */
 function addGeoMetaIfChoropleth(geoJsonConfig) {
-  return (chart) =>
+  return (/** @param {any} chart */ (chart) =>
     chart.type === "choropleth"
       ? Object.assign({}, chart, { geoJsonConfig })
-      : chart
+      : chart)
 }
 
+/** @param {any} cid @param {any} param1 */
 function hasDCError(cid, { render, redraw }) {
   return (
     (redraw.error && redraw.id === cid) || (render.error && render.id === cid)
   )
 }
 
+/** @param {any} chartSpec */
 function requiredAttributes(chartSpec) {
   switch (chartSpec.type) {
     case "choropleth":
@@ -63,15 +67,18 @@ function requiredAttributes(chartSpec) {
   }
 }
 
+/** @param {any} dispatch */
 export function mapDispatchToProps(dispatch) {
   return {
     dispatch,
-    updateChart(id, update) {
+    /** @param {any} id @param {any} update */
+updateChart(id, update) {
       dispatch(updateSagaChart(id, update))
     }
   }
 }
 
+/** @param {any} state @param {any} props */
 export function mapStateToProps(state, props) {
   const {
     chartEditor,

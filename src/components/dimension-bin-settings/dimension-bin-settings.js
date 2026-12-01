@@ -17,12 +17,14 @@ DimensionBinSettings.propTypes = {
   updateIsBinned: PropTypes.func.isRequired,
   chartType: PropTypes.string.isRequired
 }
-const disableUnbinning = (dimension, chartType) =>
+const disableUnbinning = /** @param {any} dimension @param {any} chartType */
+(dimension, chartType) =>
   dimension.cardinality > COLUMN_CARDINALITY_THRESHOLD &&
   (chartType === "histogram" ||
     chartType === "line" ||
     chartType === "line2" ||
     chartType === "heat")
+/** @param {any} param0 */
 export default function DimensionBinSettings({
   dimension,
   updateIsBinned,

@@ -11,26 +11,27 @@ import {
 } from "vega/actions/filter-action-creators"
 import { sqlFilter } from "vega/constants/filter-types"
 
-export const setFilterNewlyCreated = (name) => ({
+export const setFilterNewlyCreated = (/** @param {any} name */ (name) => ({
   type: "SET_FILTER_NEWLY_CREATED",
   name
-})
+}))
 
-export const unsetFilterNewlyCreated = (name) => ({
+export const unsetFilterNewlyCreated = (/** @param {any} name */ (name) => ({
   type: "UNSET_FILTER_NEWLY_CREATED",
   name
-})
+}))
 
-export const setCustomSqlFilterError = (error) => ({
+export const setCustomSqlFilterError = (/** @param {any} error */ (error) => ({
   type: SET_CUSTOM_SQL_FILTER_VALIDATION_ERROR,
   error
-})
+}))
 
-export const selectParameterizedCustomFilterFromDropdown = (
+export const selectParameterizedCustomFilterFromDropdown = /** @param {any} row @param {any} existingFilter @param {any} shouldAutoEnable */
+(
   row,
   existingFilter,
   shouldAutoEnable
-) => (dispatch) => {
+) => (/** @param {any} dispatch */ (dispatch) => {
   const filter = sqlFilter(
     existingFilter.dataSource,
     existingFilter.dataSource,
@@ -62,9 +63,9 @@ export const selectParameterizedCustomFilterFromDropdown = (
       )
     )
   }
-}
+})
 
-export const setFilterPanelViewMode = (viewMode) => ({
+export const setFilterPanelViewMode = (/** @param {any} viewMode */ (viewMode) => ({
   type: SET_FILTER_PANEL_VIEW_MODE,
   viewMode
-})
+}))

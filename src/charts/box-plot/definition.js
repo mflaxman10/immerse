@@ -81,7 +81,8 @@ const BoxPlotChartDefinition = {
     }
   },
   ChartSettingsComponent: VegaComboChartSettings,
-  DataSelectionPanel: function VegaDataSelectionPanelWrapper({
+  DataSelectionPanel: /** @param {any} param0 */
+function VegaDataSelectionPanelWrapper({
     id,
     chart,
     tablePreview
@@ -141,7 +142,7 @@ const BoxPlotChartDefinition = {
     ),
     aliases: { measures: { val: "size" } }
   },
-  visible: getFeatureFlag(available_feature_flags.ENABLE_BOX_AND_WHISKER_CHART)
+  visible: getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_BOX_AND_WHISKER_CHART)
 }
 
 export default BoxPlotChartDefinition

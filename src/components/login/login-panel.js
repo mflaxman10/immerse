@@ -44,7 +44,8 @@ export default class LoginPanel extends Component {
     }
   }
 
-  UNSAFE_componentWillReceiveProps({
+  /** @param {any} param0 */
+UNSAFE_componentWillReceiveProps({
     user: {
       database = "",
       host = "",
@@ -77,7 +78,7 @@ export default class LoginPanel extends Component {
     })
   }
 
-  handleConnect = (e) => {
+  handleConnect = (/** @param {any} e */ (e) => {
     e.preventDefault()
     this.setState({ submitted: true })
     this.props.handleConnect({
@@ -86,9 +87,10 @@ export default class LoginPanel extends Component {
       GTM: this.state.GTM,
       database: this.state.userInputs.database
     })
-  }
+  })
 
-  updateStateValue = (inputType, value) => {
+  updateStateValue = /** @param {any} inputType @param {any} value */
+(inputType, value) => {
     this.setState({
       submitted: false,
       userInputs: {
@@ -101,7 +103,7 @@ export default class LoginPanel extends Component {
   // Map raw connector/thrift errors onto messages that say what actually
   // happened; fall through to the raw text when nothing matches so detail
   // is never hidden.
-  friendlyError = (error) => {
+  friendlyError = (/** @param {any} error */ (error) => {
     if (typeof error !== "string") {
       return error
     }
@@ -134,19 +136,19 @@ export default class LoginPanel extends Component {
       return "The server did not respond in time. It may be overloaded or down."
     }
     return error
-  }
+  })
 
-  handleInputChange = (inputType) => (event) => {
+  handleInputChange = (/** @param {any} inputType */ (inputType) => (/** @param {any} event */ (event) => {
     this.updateStateValue(inputType, event.target.value)
-  }
+  }))
 
-  setProtocolValue = (value) => {
+  setProtocolValue = (/** @param {any} value */ (value) => {
     this.updateStateValue("protocol", value)
-  }
+  })
 
-  shouldShowError = (error) =>
+  shouldShowError = (/** @param {any} error */ (error) =>
     Boolean(error) &&
-    (this.state.submitted || error !== "Please enter a username.")
+    (this.state.submitted || error !== "Please enter a username."))
 
   render() {
     const renderAdvancedSettings = false
@@ -193,17 +195,17 @@ export default class LoginPanel extends Component {
                   id="db-switcher"
                   className="db-switcher"
                   isDisabled={this.props.shouldDisableDatabase}
-                  options={this.props.login_panel_databases.map((name) => ({
+                  options={this.props.login_panel_databases.map((/** @param {any} name */ (name) => ({
                     label: name,
                     value: name
-                  }))}
+                  })))}
                   value={{
                     label: this.state.userInputs.database,
                     value: this.state.userInputs.database
                   }}
                   placeholder={""}
-                  onChange={(selected) =>
-                    this.updateStateValue("database", selected.value)
+                  onChange={(/** @param {any} selected */ (selected) =>
+                    this.updateStateValue("database", selected.value))
                   }
                 />
               ) : (

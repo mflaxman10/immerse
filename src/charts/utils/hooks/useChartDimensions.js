@@ -3,6 +3,6 @@
 
 import { useSelector } from "react-redux"
 
-export const useChartDimensions = (chartId) => {
-  return useSelector((state) => state.charts[chartId]?.dimensions)
-}
+export const useChartDimensions = (/** @param {any} chartId */ (chartId) => {
+  return useSelector((state) => /** @type {any} */(state).charts[chartId]?.dimensions)
+})

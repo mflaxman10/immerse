@@ -5,17 +5,20 @@ import { mapDispatchToProps } from "./dimension-bin-settings-parent"
 
 import mockAppState from "utils/test-helpers/mock-app-state"
 
-const getState = (measures) => (_) => ({
+const getState = (/** @param {any} measures */ (measures) => (/** @param {any} _ */ (_) => ({
   ...mockAppState,
   charts: { 1: { measures: measures || [], dimensions: [] } }
-})
+})))
 
 describe("DimensionBinSettings Parent Component", () => {
   const services = new Map()
   let setter = () => {}
-  let dispatch = null
-  let dispatchWrapper = null
-  let dispatchProps = null
+  /** @type {any} */
+let dispatch = null
+  /** @type {any} */
+let dispatchWrapper = null
+  /** @type {any} */
+let dispatchProps = null
 
   const props = {
     chartId: "1",
@@ -40,7 +43,7 @@ describe("DimensionBinSettings Parent Component", () => {
         setter = a.setter
       }
     })
-    dispatchWrapper = (thunk) => thunk(dispatch, getState(), services)
+    dispatchWrapper = (/** @param {any} thunk */ (thunk) => thunk(dispatch, getState(), services))
     dispatchProps = mapDispatchToProps(dispatchWrapper, props)
   })
 

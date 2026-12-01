@@ -26,7 +26,7 @@ import { MASTER_LAYER_SETTINGS } from "charts/raster-chart/raster-chart-consts"
 const { ZOOM_VISIBILITY } = MASTER_LAYER_SETTINGS
 const { WINDBARB_DEFAULT_POINTS, WINDBARB_MAX_POINTS } = available_feature_flags
 
-const WindbarbSettingsWrapper = ({ id: chartId, updateChart }) => {
+const WindbarbSettingsWrapper = (/** @param {any} param0 */ ({ id: chartId, updateChart }) => {
   return (
     <WindbarbDisplaySettings
       {...{
@@ -35,7 +35,7 @@ const WindbarbSettingsWrapper = ({ id: chartId, updateChart }) => {
       }}
     />
   )
-}
+})
 
 const WindbarbDefinition = {
   type: CHART_TYPE_WINDBARB,
@@ -115,7 +115,7 @@ const WindbarbDefinition = {
       }
     }
   }),
-  visible: getFeatureFlag(available_feature_flags.ENABLE_WINDBARB_CHART),
+  visible: getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_WINDBARB_CHART),
   masterLayerSettings: [ZOOM_VISIBILITY]
 }
 

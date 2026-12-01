@@ -5,7 +5,8 @@ import { getTypeCategory } from "components/data-column-selector/utils"
 import { DATA_TYPE_CATEGORY } from "components/data-column-selector/constants"
 
 // Returns true if the filter component supports given data type
-export const isSupportedTypeForFilterComponent = (type, isArray) => {
+export const isSupportedTypeForFilterComponent = /** @param {any} type @param {any} isArray */
+(type, isArray) => {
   const typeCategory = getTypeCategory(type)
   return (
     !(isArray && typeCategory === DATA_TYPE_CATEGORY.DATE_TIME) &&
@@ -14,7 +15,7 @@ export const isSupportedTypeForFilterComponent = (type, isArray) => {
   )
 }
 
-export const isSupportedTypeForDashboardFilter = (type) => {
+export const isSupportedTypeForDashboardFilter = (/** @param {any} type */ (type) => {
   const ALLOWED_FILTER_TYPE_CATEGORIES = [
     DATA_TYPE_CATEGORY.NUMBER,
     DATA_TYPE_CATEGORY.ENUM,
@@ -24,13 +25,13 @@ export const isSupportedTypeForDashboardFilter = (type) => {
   ]
 
   return ALLOWED_FILTER_TYPE_CATEGORIES.includes(getTypeCategory(type))
-}
+})
 
-export const isSupportedTypeForCohortFilter = (type) => {
+export const isSupportedTypeForCohortFilter = (/** @param {any} type */ (type) => {
   return getTypeCategory(type) === DATA_TYPE_CATEGORY.COHORT
-}
+})
 
-export const isSupportedTypeForPrefilter = (type) => {
+export const isSupportedTypeForPrefilter = (/** @param {any} type */ (type) => {
   const ALLOWED_PREFILTER_TYPE_CATEGORIES = [
     DATA_TYPE_CATEGORY.NUMBER,
     DATA_TYPE_CATEGORY.ENUM,
@@ -39,9 +40,9 @@ export const isSupportedTypeForPrefilter = (type) => {
   ]
 
   return ALLOWED_PREFILTER_TYPE_CATEGORIES.includes(getTypeCategory(type))
-}
+})
 
-export const isSupportedTypeForAggregateFilter = (type) => {
+export const isSupportedTypeForAggregateFilter = (/** @param {any} type */ (type) => {
   const ALLOWED_AGGREGATE_TYPE_CATEGORIES = [
     DATA_TYPE_CATEGORY.NUMBER,
     DATA_TYPE_CATEGORY.ENUM,
@@ -49,4 +50,4 @@ export const isSupportedTypeForAggregateFilter = (type) => {
   ]
 
   return ALLOWED_AGGREGATE_TYPE_CATEGORIES.includes(getTypeCategory(type))
-}
+})

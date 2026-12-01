@@ -59,23 +59,23 @@ const {
 
 const SIXTY_SECONDS = 60
 
-const exportDashboard = (dashboardId) => {
+const exportDashboard = (/** @param {any} dashboardId */ (dashboardId) => {
   exportAsImage(
     "dashboard-grid-container",
     () => document.getElementsByClassName("dashboard-grid-container")[0],
     `dashboard-${dashboardId}`
   )
-}
+})
 
-export const formatInterval = (interval) => {
+export const formatInterval = (/** @param {any} interval */ (interval) => {
   if (interval > SIXTY_SECONDS) {
     return `${interval / SIXTY_SECONDS}m`
   } else {
     return `${interval}s`
   }
-}
+})
 
-export const LeftWrapper = (props) => {
+export const LeftWrapper = (/** @param {any} props */ (props) => {
   const {
     clearFilterSetCrossFilters,
     toggleFilterByName,
@@ -97,8 +97,8 @@ export const LeftWrapper = (props) => {
     // If there are any active filters, we want to toggle to false.
     const newValue = numActiveFiltersForSelectedFilterSet === 0
 
-    filters.forEach((name) => {
-      const filter = omnifilters.find((f) => f.name === name)
+    filters.forEach((/** @param {any} name */ (name) => {
+      const filter = omnifilters.find((/** @param {any} f */ (f) => f.name === name))
       if (filter) {
         // if the filter isn't validated, don't do anything. Just ignore it.
         if (filterValidator(filter) === false) {
@@ -110,12 +110,13 @@ export const LeftWrapper = (props) => {
           toggleFilterByName(name, newValue)
         }
       }
-    })
+    }))
   }
 
   const numValidFiltersForFilterSet =
     selectedFilterSet &&
-    selectedFilterSet.filters.reduce((num, filterName) => {
+    selectedFilterSet.filters.reduce(/** @param {any} num @param {any} filterName */
+(num, filterName) => {
       if (filterValidator({ name: filterName }) === true) {
         num += 1
       }
@@ -149,9 +150,9 @@ export const LeftWrapper = (props) => {
       )}
     </div>
   )
-}
+})
 
-LeftWrapper.propTypes = {
+;/** @type {any} */(LeftWrapper).propTypes = {
   showAdvancedFilterControls: PropTypes.bool.isRequired,
   toggleFilterByName: PropTypes.func.isRequired,
   toggleFilterX: PropTypes.func.isRequired,
@@ -160,7 +161,7 @@ LeftWrapper.propTypes = {
   numActiveFiltersForSelectedFilterSet: PropTypes.number
 }
 
-export const CenterWrapper = ({
+export const CenterWrapper = (/** @param {any} param0 */ ({
   dashboardTitle,
   dashboardTitleFormatted,
   handleUpdateDashboardName,
@@ -187,16 +188,16 @@ export const CenterWrapper = ({
       <MultiCount />
     )}
   </div>
-)
+))
 
-CenterWrapper.propTypes = {
+;/** @type {any} */(CenterWrapper).propTypes = {
   dashboardTitle: PropTypes.string.isRequired,
   saveState: dashboardSaveStateShape.isRequired,
   parameters: PropTypes.object,
   handleUpdateDashboardName: PropTypes.func
 }
 
-export const RightWrapper = ({
+export const RightWrapper = (/** @param {any} param0 */ ({
   dashboardTitle,
   isDemo,
   streamingInterval,
@@ -214,14 +215,14 @@ export const RightWrapper = ({
   setDashboardTitleValid,
   roles
 }) => {
-  const validateAndSaveDashboard = (e) => {
+  const validateAndSaveDashboard = (/** @param {any} e */ (e) => {
     if (!dashboardTitle || !dashboardTitle.length) {
       setDashboardTitleValid(false)
       return
     }
     setDashboardTitleValid(true)
     saveDashboard(e)
-  }
+  })
   const chartsCount = useChartsCount()
   const chartsLimit = getFeatureFlag(LIMIT_CHARTS_PER_DASHBOARD)
 
@@ -299,11 +300,11 @@ export const RightWrapper = ({
                         ]).sort((a, b) => a.value - b.value)
                       : AUTO_REFRESH_VALUES
                   }
-                  renderOption={({ label }) => (
+                  renderOption={(/** @param {any} param0 */ ({ label }) => (
                     <div>
                       <span>{label}</span>
                     </div>
-                  )}
+                  ))}
                 />
               </div>
             )}
@@ -387,9 +388,9 @@ export const RightWrapper = ({
       )}
     </div>
   )
-}
+})
 
-RightWrapper.propTypes = {
+;/** @type {any} */(RightWrapper).propTypes = {
   addNewChart: PropTypes.func.isRequired,
   dashboardId: PropTypes.number,
   isDemo: PropTypes.bool.isRequired,
@@ -415,7 +416,7 @@ RightWrapper.propTypes = {
   roles: PropTypes.arrayOf(PropTypes.string)
 }
 
-const DashboardTopPanel = (props) => {
+const DashboardTopPanel = (/** @param {any} props */ (props) => {
   const [dashboardTitleValid, setDashboardTitleValid] = useState(true)
   return (
     <ImmerseUIRequired uiKey={IMMERSE_UI_HEADERBAR} type={REMOVE_BY_NO_DISPLAY}>
@@ -462,16 +463,16 @@ const DashboardTopPanel = (props) => {
       </div>
     </ImmerseUIRequired>
   )
-}
+})
 
-DashboardTopPanel.defaultProps = {
+;/** @type {any} */(DashboardTopPanel).defaultProps = {
   isDemo: false
 }
 
-DashboardTopPanel.propTypes = {
-  ...LeftWrapper.propTypes,
-  ...CenterWrapper.propTypes,
-  ...RightWrapper.propTypes
+;/** @type {any} */(DashboardTopPanel).propTypes = {
+  .../** @type {any} */(LeftWrapper).propTypes,
+  .../** @type {any} */(CenterWrapper).propTypes,
+  .../** @type {any} */(RightWrapper).propTypes
 }
 
 export default DashboardTopPanel

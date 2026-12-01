@@ -11,7 +11,7 @@ import { isQuickFilterVisibleOnDashboard } from "components/quick-filters/quick-
 
 import "./styles.scss"
 
-export const QuickFilterNotch = ({
+export const QuickFilterNotch = (/** @param {any} param0 */ ({
   enabledFilters,
   editMode,
   toggleQuickFilterVisibility,
@@ -40,7 +40,7 @@ export const QuickFilterNotch = ({
   // If any filters are visible, toggles all off.
   const toggleDisplayedFilterVisibility = () => {
     batchToggleQuickFilterVisibility(
-      enabledFilters.map((f) => f.name),
+      enabledFilters.map((/** @param {any} f */ (f) => f.name)),
       !enabledFilters.some(isQuickFilterVisibleOnDashboard)
     )
   }
@@ -48,10 +48,11 @@ export const QuickFilterNotch = ({
   const filtersContent = quickFiltersExpanded ? (
     <div className="filters-wrapper">
       {enabledFilters
-        .sort((a, b) =>
+        .sort(/** @param {any} a @param {any} b */
+(a, b) =>
           a.filter.dataExpression.localeCompare(b.filter.dataExpression)
         )
-        .map((filter) => {
+        .map((/** @param {any} filter */ (filter) => {
           const {
             filter: { dataSource, dataExpression }
           } = filter
@@ -62,7 +63,7 @@ export const QuickFilterNotch = ({
             {}
 
           const distinctValues = (columnValues.distinctValues || []).map(
-            (data) => data.col
+            (/** @param {any} data */ (data) => data.col)
           )
 
           return (
@@ -82,7 +83,7 @@ export const QuickFilterNotch = ({
               toggleFilterByName={toggleFilterByName}
             />
           )
-        })}
+        }))}
       {editMode && (
         <VisibilityToggle
           classNames={toggleAllVisibilityClass}
@@ -111,9 +112,9 @@ export const QuickFilterNotch = ({
       </div>
     </div>
   )
-}
+})
 
-QuickFilterNotch.propTypes = {
+;/** @type {any} */(QuickFilterNotch).propTypes = {
   distinctValues: PropTypes.arrayOf(PropTypes.string),
   toggleFilterByName: PropTypes.func,
   editMode: PropTypes.bool,

@@ -3,6 +3,7 @@
 
 export const MEASURE_NAME_ALIASES = {}
 
+/** @param {any} chartType @param {any} dataAlias */
 export function addDataAlias(chartType, dataAlias) {
-  MEASURE_NAME_ALIASES[chartType] = dataAlias
+  ;/** @type {any} */(MEASURE_NAME_ALIASES)[chartType] = dataAlias
 }

@@ -10,8 +10,9 @@ import { process } from "utils/ImmerseSQLPlusPlus/parser"
 
 import "./chart.scss"
 
-const SkewTChart = ({ id }) => {
-  const data = useChartData(id, { forceAggregate: true }) || []
+const SkewTChart = (/** @param {any} param0 */ ({ id }) => {
+  /** @type {any} */
+const data = useChartData(id, { forceAggregate: true }) || []
 
   // there's gotta be a way to automatically alias this in the def, right?
   const mappedSkewData = data
@@ -47,6 +48,6 @@ const SkewTChart = ({ id }) => {
       chartId={id}
     />
   )
-}
+})
 
 export default SkewTChart

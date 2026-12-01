@@ -14,7 +14,9 @@ describe("promisifyChartCreation", () => {
 
   it("resolves chart creation promise to the chart", (done) => {
     const chart = {}
-    const create = (crossFilter, dispatch) => (chartSpec, node, cb) =>
+    const create = /** @param {any} crossFilter @param {any} dispatch */
+(crossFilter, dispatch) => /** @param {any} chartSpec @param {any} node @param {any} cb */
+(chartSpec, node, cb) =>
       cb(null, chart)
     promisifyChartCreation(create)(crossFilter, dispatch)(chartSpec, node).then(
       (createdChart) => {
@@ -25,7 +27,9 @@ describe("promisifyChartCreation", () => {
   })
 
   it("rejects chart creation promise with the error", (done) => {
-    const create = (crossFilter, dispatch) => (chartSpec, node, cb) =>
+    const create = /** @param {any} crossFilter @param {any} dispatch */
+(crossFilter, dispatch) => /** @param {any} chartSpec @param {any} node @param {any} cb */
+(chartSpec, node, cb) =>
       cb("badness")
     promisifyChartCreation(create)(crossFilter, dispatch)(
       chartSpec,

@@ -3,18 +3,22 @@
 
 const CHART_CLEANUP_DATA = {}
 
+/** @param {any} type @param {any} cleanupData */
 export function addCleanupChartData(type, cleanupData) {
-  CHART_CLEANUP_DATA[type] = cleanupData
+  ;/** @type {any} */(CHART_CLEANUP_DATA)[type] = cleanupData
 }
 
+/** @param {any} type */
 export function getCleanupChartData(type) {
-  return CHART_CLEANUP_DATA[type] || []
+  return /** @type {any} */(CHART_CLEANUP_DATA)[type] || []
 }
 
+/** @param {any} type @param {any} chart */
 export function cleanupChartData(type, chart) {
   const cleanupData = getCleanupChartData(type)
 
-  return cleanupData.reduce((newChart, cleanupKey) => {
+  return cleanupData.reduce(/** @param {any} newChart @param {any} cleanupKey */
+(newChart, cleanupKey) => {
     if (cleanupKey in newChart) {
       const copy = { ...newChart }
       delete copy[cleanupKey]

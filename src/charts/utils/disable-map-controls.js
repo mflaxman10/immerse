@@ -7,13 +7,13 @@ import {
 } from "components/control-panel/featureflags"
 
 export const circleFeatureIsDisabled = () => {
-  return getFeatureFlag(available_feature_flags.DISABLE_CIRCLE)
+  return getFeatureFlag(/** @type {any} */(available_feature_flags).DISABLE_CIRCLE)
 }
 
 export const lassoFeatureIsDisabled = () => {
-  return getFeatureFlag(available_feature_flags.DISABLE_LASSO)
+  return getFeatureFlag(/** @type {any} */(available_feature_flags).DISABLE_LASSO)
 }
 
 export const polylineFeatureIsDisabled = () => {
-  return getFeatureFlag(available_feature_flags.DISABLE_POLYLINE)
+  return getFeatureFlag(/** @type {any} */(available_feature_flags).DISABLE_POLYLINE)
 }

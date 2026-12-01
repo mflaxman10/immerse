@@ -16,7 +16,7 @@ Services.set("vega", vega)
 
 if (process.env.NODE_ENV === "development") {
   // eslint-disable-next-line no-underscore-dangle
-  window.__IMMERSE__ = Services
+  ;/** @type {any} */(window).__IMMERSE__ = Services
 }
 
 populateImportableService(Services)

@@ -61,7 +61,7 @@ describe("<JoinManagerModal />", () => {
     expect(
       screen.getByTestId("join-manager-modal-primary-action")
     ).toHaveTextContent("Update Join")
-    expect(screen.getByTestId("join-manager-name-input").value).toEqual(
+    expect(/** @type {any} */(screen.getByTestId("join-manager-name-input")).value).toEqual(
       joinManagerProps.joinDefinition.name
     )
   })

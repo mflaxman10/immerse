@@ -62,10 +62,11 @@ describe("Dashboards Component", () => {
   }
 
   props.getDashboards = jest.fn()
-  props.loadDashboardLink = jest.fn()
-  props.showModal = jest.fn()
+  ;/** @type {any} */(props).loadDashboardLink = jest.fn()
+  ;/** @type {any} */(props).showModal = jest.fn()
 
-  function renderDashboards(nextProps) {
+  /** @param {any} nextProps */
+function renderDashboards(nextProps) {
     return render(
       withStoreContext(<Dashboards {...props} {...nextProps} />, state)
     )
@@ -78,6 +79,6 @@ describe("Dashboards Component", () => {
 
   it("should be initialized with loadDashboardLink", () => {
     renderDashboards({ loadLinkId: "asdfas" })
-    expect(props.loadDashboardLink).toHaveBeenCalled()
+    expect(/** @type {any} */(props).loadDashboardLink).toHaveBeenCalled()
   })
 })

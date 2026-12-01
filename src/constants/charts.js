@@ -115,7 +115,7 @@ export const OFFLINE_BASEMAP = [
 // in apply_maplibre.sh; the JSONs live in dev-assets/styles/ and are served
 // by the dev-server middleware. Production and test builds keep the pristine
 // literals (the server patch needs them, tests assert on them).
-export const devRewriteBasemapUri = (value) => {
+export const devRewriteBasemapUri = (/** @param {any} value */ (value) => {
   if (process.env.NODE_ENV !== "development" || typeof value !== "string") {
     return value
   }
@@ -134,9 +134,9 @@ export const devRewriteBasemapUri = (value) => {
     return "/styles/light.json"
   }
   return "/styles/streets.json"
-}
+})
 
-const rewriteDevBasemap = (opt) => ({ ...opt, value: devRewriteBasemapUri(opt.value) })
+const rewriteDevBasemap = (/** @param {any} opt */ (opt) => ({ ...opt, value: devRewriteBasemapUri(opt.value) }))
 
 // default basemap options from mapbox
 // custom basemap styles may be added via servers.json
@@ -180,7 +180,7 @@ export const BASEMAPS_BY_LABEL = BASEMAP_OPTIONS.reduce((bucket, opt) => {
 }, {})
 
 export const BASEMAPS_BY_LABEL_3D = BASEMAP_OPTIONS_3D.reduce((bucket, opt) => {
-  bucket[opt.label] = opt
+  ;/** @type {any} */(bucket)[opt.label] = opt
   return bucket
 }, {})
 
@@ -220,7 +220,9 @@ export const NOT_BE_RENDERED_CHART_TYPES =
 export const BACKEND_RENDERED_CHART_TYPES =
   CATEGORIZED_CHART_TYPES[BACKEND_RENDERED]
 export const DEPRECATED_CHART_TYPES = CATEGORIZED_CHART_TYPES[DEPRECATED]
+/** @type {any} */
 export const LAYER_CHART_TYPES = CATEGORIZED_CHART_TYPES[LAYER]
+/** @type {any} */
 export const MULTISOURCE_CHART_TYPES = CATEGORIZED_CHART_TYPES[MULTISOURCE]
 export const GEO_MEASURE_CHARTS = CATEGORIZED_CHART_TYPES[GEO_MEASURE]
 export const DENSITY_ACCUMULATION_CHARTS =
@@ -242,22 +244,25 @@ export const CHARTS_DEFAULT_OTHER_ALIASES = {
   other: "All Others"
 }
 
-export const isVegaChart = (chartType) => VEGA_CHARTS.includes(chartType)
+export const isVegaChart = (/** @param {any} chartType */ (chartType) => VEGA_CHARTS.includes(chartType))
 
-export const isDeckGLChart = (chartType) => DECKGL_CHARTS.includes(chartType)
+export const isDeckGLChart = (/** @param {any} chartType */ (chartType) => DECKGL_CHARTS.includes(chartType))
 
-export const isNewChart = (chartType) =>
-  isVegaChart(chartType) || isDeckGLChart(chartType)
+export const isNewChart = (/** @param {any} chartType */ (chartType) =>
+  isVegaChart(chartType) || isDeckGLChart(chartType))
 
+/** @param {any} chartType */
 export function namedMeasures(chartType) {
   return view(lensPath([chartType, "measures"]), CHART_DIMENSION_SETTINGS) || []
 }
 
+/** @param {any} chartType */
 export function dimensionsRequired(chartType) {
-  const maxDimensions = CHART_DIMENSION_SETTINGS[chartType].maxDimensions
+  const maxDimensions = /** @type {any} */(CHART_DIMENSION_SETTINGS)[chartType].maxDimensions
   return maxDimensions !== 0
 }
 
+/** @param {any} chartType */
 export function canChooseAggType(chartType) {
   return chartType !== "pointmap" && chartType !== "backendScatter"
 }

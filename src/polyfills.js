@@ -32,7 +32,7 @@ if (!("structuredClone" in g)) {
 
 // Polyfill for ES2022 Object.hasOwn used by Vega utils in older Chromium
 if (!("hasOwn" in Object)) {
-  Object.defineProperty(Object, "hasOwn", {
+  ;/** @type {any} */(Object).defineProperty(Object, "hasOwn", {
     /**
      * @param {any} object
      * @param {PropertyKey} property

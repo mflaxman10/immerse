@@ -36,7 +36,8 @@ export const addParameterSet = ({
   parent,
   tabId,
   id = pushid()
-} = {}) => async (dispatch, getState) => {
+} = {}) => /** @param {any} dispatch @param {any} getState */
+async (dispatch, getState) => {
   if (tabId && !parent) {
     const parentSet = getParameterSetForDashboard(getState())
     if (parentSet) {
@@ -68,24 +69,26 @@ export const getDefaultParameterSet = () => {
 export const addDefaultParameterSet = () =>
   addParameterSet(getDefaultParameterSet())
 
-export const setHideHiddenParameterSet = (id, hideHidden) => ({
+export const setHideHiddenParameterSet = /** @param {any} id @param {any} hideHidden */
+(id, hideHidden) => ({
   type: SET_HIDE_HIDDEN_PARAMETER_SET,
   id,
   hideHidden
 })
 
-export const renameParameterSet = (id, name) => ({
+export const renameParameterSet = /** @param {any} id @param {any} name */
+(id, name) => ({
   type: RENAME_PARAMETER_SET,
   payload: { id, name }
 })
 
-export const addParameterToParameterSet = ({
+export const addParameterToParameterSet = (/** @param {any} param0 */ ({
   parameterSetId,
   name,
   value,
   defaultValue
 }) => {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     if (parameterSetId === undefined) {
       parameterSetId = getParameterSetIdForSelectedTab(getState())
     }
@@ -93,10 +96,11 @@ export const addParameterToParameterSet = ({
     await dispatch(setParameterValue({ name, parameterSetId, value }))
     await dispatch(setParameterDefault({ name, parameterSetId, defaultValue }))
   }
-}
+})
 
-export const removeParameterFromParameterSet = (name, parameterSetId) => {
-  return async (dispatch, getState) => {
+export const removeParameterFromParameterSet = /** @param {any} name @param {any} parameterSetId */
+(name, parameterSetId) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     if (parameterSetId === undefined) {
       parameterSetId = getParameterSetIdForSelectedTab(getState())
     }
@@ -106,22 +110,23 @@ export const removeParameterFromParameterSet = (name, parameterSetId) => {
   }
 }
 
-export const resetParameterSetsFromSnapShot = (snapshot) => ({
+export const resetParameterSetsFromSnapShot = (/** @param {any} snapshot */ (snapshot) => ({
   type: RESET_PARAMETER_SETS_FROM_SNAPSHOT,
   snapshot
-})
+}))
 
-export const removeParameterSet = (id) => ({
+export const removeParameterSet = (/** @param {any} id */ (id) => ({
   type: REMOVE_PARAMETER_SETS,
   payload: { sets: [id] }
-})
+}))
 
-export const removeParameterSets = (sets) => ({
+export const removeParameterSets = (/** @param {any} sets */ (sets) => ({
   type: REMOVE_PARAMETER_SETS,
   payload: { sets }
-})
+}))
 
-export const duplicateParameterSet = (id, tabId) => {
+export const duplicateParameterSet = /** @param {any} id @param {any} tabId */
+(id, tabId) => {
   const newId = pushid()
 
   return {

@@ -6,7 +6,8 @@ import Autocomplete from "components/autocomplete/autocomplete"
 import { KEYCODE } from "constants/keycode"
 import { process } from "utils/ImmerseSQLPlusPlus/parser"
 
-const searchFilter = (value = "", alias, options = []) => {
+const searchFilter = /** @param {any} alias @param {any} options */
+(value = "", alias, options = []) => {
   if (value === "") {
     return options
   } else {
@@ -18,7 +19,8 @@ const searchFilter = (value = "", alias, options = []) => {
   }
 }
 
-const getProcessedOptionValue = (option, props) => {
+const getProcessedOptionValue = /** @param {any} option @param {any} props */
+(option, props) => {
   const valueKey = props.valueAlias || "value"
   return option
     ? option.sharedCustom || option.globalCustom
@@ -29,16 +31,16 @@ const getProcessedOptionValue = (option, props) => {
     : ""
 }
 
-const autocompleteMethods = (props) => {
-  const changeOpenState = (open) => {
+const autocompleteMethods = (/** @param {any} props */ (props) => {
+  const changeOpenState = (/** @param {any} open */ (open) => {
     props.setOpenState(() => open)
     props.setHighlightIndex(null)
     if (props.onOpenChange) {
       props.onOpenChange(open)
     }
-  }
+  })
 
-  const submitValue = (option) => {
+  const submitValue = (/** @param {any} option */ (option) => {
     changeOpenState(false)
     props.setInputState(() => "blur")
     if (
@@ -56,7 +58,7 @@ const autocompleteMethods = (props) => {
     if (props.onExit) {
       props.onExit()
     }
-  }
+  })
 
   const closeAutocomplete = () => {
     changeOpenState(false)
@@ -106,7 +108,7 @@ const autocompleteMethods = (props) => {
       return props.matchingOptions[props.highlightIndex]
     } else {
       const matchingIndex = props.matchingOptions
-        .map((option) => option.value)
+        .map((/** @param {any} option */ (option) => option.value))
         .indexOf(props.inputValue)
       return props.forceComplete || matchingIndex >= 0
         ? props.matchingOptions[Math.max(matchingIndex, 0)]
@@ -119,10 +121,10 @@ const autocompleteMethods = (props) => {
     {
       submitValue,
       closeAutocomplete,
-      searchOptions: (str) =>
+      searchOptions: (/** @param {any} str */ (str) =>
         props.setMatchingOptions(() =>
           searchFilter(str, props.valueAlias, getInitialOptions(props))
-        ),
+        )),
       resetOptions: () =>
         props.setMatchingOptions(() => getInitialOptions(props)),
       enterKey: () => submitValue(getValidOption()),
@@ -136,10 +138,10 @@ const autocompleteMethods = (props) => {
     },
     props
   )
-}
+})
 
 const autocompleteEventHandlers = {
-  onClickOutside: (props) => (e) => {
+  onClickOutside: (/** @param {any} props */ (props) => (/** @param {any} e */ (e) => {
     if (props.parentClickOutside) {
       const shouldClose = props.parentClickOutside(e)
       if (shouldClose) {
@@ -148,8 +150,8 @@ const autocompleteEventHandlers = {
     } else {
       props.closeAutocomplete()
     }
-  },
-  onKeyDown: (props) => (e) => {
+  })),
+  onKeyDown: (/** @param {any} props */ (props) => (/** @param {any} e */ (e) => {
     switch (e.keyCode) {
       case KEYCODE.Enter:
         if (props.isFocus) {
@@ -190,11 +192,11 @@ const autocompleteEventHandlers = {
       default:
         return
     }
-  },
-  mouseMove: (props) => () => {
+  })),
+  mouseMove: (/** @param {any} props */ (props) => () => {
     props.setDidMouseMove(true)
-  },
-  optionEnter: (props) => (index) => {
+  }),
+  optionEnter: (/** @param {any} props */ (props) => (/** @param {any} index */ (index) => {
     if (props.didMouseMove) {
       props.setHighlightIndex(index)
       props.setForceIntoViewIndex(null)
@@ -202,8 +204,8 @@ const autocompleteEventHandlers = {
         props.onEnter(props.matchingOptions[index])
       }
     }
-  },
-  optionLeave: (props) => (index) => {
+  })),
+  optionLeave: (/** @param {any} props */ (props) => (/** @param {any} index */ (index) => {
     if (index === props.highlightIndex) {
       props.setForceIntoViewIndex(null)
       props.setHighlightIndex(null)
@@ -212,11 +214,11 @@ const autocompleteEventHandlers = {
         props.onLeave()
       }
     }
-  },
-  optionClick: (props) => (option) => {
+  })),
+  optionClick: (/** @param {any} props */ (props) => (/** @param {any} option */ (option) => {
     props.submitValue(option)
-  },
-  inputOnChange: (props) => (e) => {
+  })),
+  inputOnChange: (/** @param {any} props */ (props) => (/** @param {any} e */ (e) => {
     const value = e.target.value
     if (props.updateInputValue) {
       props.updateInputValue(value)
@@ -224,8 +226,8 @@ const autocompleteEventHandlers = {
     props.searchOptions(value)
     props.setInputValue(() => value)
     props.changeOpenState(true)
-  },
-  inputOnClick: (props) => () => {
+  })),
+  inputOnClick: (/** @param {any} props */ (props) => () => {
     if (props.inputOnClick) {
       props.inputOnClick()
       return
@@ -233,26 +235,27 @@ const autocompleteEventHandlers = {
     props.changeOpenState(true)
     props.setInputState(() => "select")
     props.resetOptions()
-  },
-  inputOnClear: (props) => () => {
+  }),
+  inputOnClear: (/** @param {any} props */ (props) => () => {
     props.changeOpenState(true)
     props.setInputValue(() => "")
     props.setInputState(() => "focus")
     props.resetOptions()
-  },
-  inputOnFocus: (props) => () => {
+  }),
+  inputOnFocus: (/** @param {any} props */ (props) => () => {
     props.setFocus(() => true)
-  },
-  inputOnBlur: (props) => () => {
+  }),
+  inputOnBlur: (/** @param {any} props */ (props) => () => {
     props.setFocus(() => false)
-  }
+  })
 }
 
+/** @param {any} props */
 function getInitialOptions(props) {
   return props.options || []
 }
 
-const withAutocompleteState = (Component) => (props) => {
+const withAutocompleteState = (/** @param {any} Component */ (Component) => (/** @param {any} props */ (props) => {
   const [didMouseMove, setDidMouseMove] = useState(false)
   const [forceIntoViewIndex, setForceIntoViewIndex] = useState(null)
   const [highlightIndex, setHighlightIndex] = useState(null)
@@ -321,11 +324,11 @@ const withAutocompleteState = (Component) => (props) => {
   const merged = autocompleteMethods(base)
   // withHandlers(autocompleteEventHandlers): instantiate each curried handler
   const handlers = Object.keys(autocompleteEventHandlers).reduce(
-    (acc, key) => ({ ...acc, [key]: autocompleteEventHandlers[key](merged) }),
+    (acc, key) => ({ ...acc, [key]: /** @type {any} */(autocompleteEventHandlers)[key](merged) }),
     {}
   )
 
   return <Component {...merged} {...handlers} />
-}
+}))
 
 export default withAutocompleteState(Autocomplete)

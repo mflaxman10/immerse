@@ -9,13 +9,13 @@ import {
 
 const INITIAL = {}
 
-const reducer = (state = INITIAL, action) => {
+const reducer = (/** @param {any} action */ (state = INITIAL, action) => {
   switch (action.type) {
     case INITIALIZE_CHART_DATA:
       return INITIAL
     case SAVE_CHART_DATA: {
       const { chartId, token, data } = action.payload
-      const existingChartData = state[chartId] || {}
+      const existingChartData = /** @type {any} */(state)[chartId] || {}
       return {
         ...state,
         [chartId]: {
@@ -27,12 +27,12 @@ const reducer = (state = INITIAL, action) => {
     case DELETE_CHART_DATA: {
       const { chartId } = action.payload
       const newState = { ...state }
-      delete newState[chartId]
+      delete /** @type {any} */(newState)[chartId]
       return newState
     }
     default:
       return state
   }
-}
+})
 
 export default reducer

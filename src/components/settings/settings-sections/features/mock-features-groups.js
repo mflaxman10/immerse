@@ -65,10 +65,10 @@ export const getGroupedFlags = () => {
   const ungroupedFlags = mockFeaturesDefinitions
   const sortedFlags = {}
   ungroupedFlags.forEach((flag) => {
-    if (sortedFlags[flag.userFacingGroup]) {
-      sortedFlags[flag.userFacingGroup].push(flag)
+    if (/** @type {any} */(sortedFlags)[flag.userFacingGroup]) {
+      ;/** @type {any} */(sortedFlags)[flag.userFacingGroup].push(flag)
     } else {
-      sortedFlags[flag.userFacingGroup] = [flag]
+      ;/** @type {any} */(sortedFlags)[flag.userFacingGroup] = [flag]
     }
   })
 

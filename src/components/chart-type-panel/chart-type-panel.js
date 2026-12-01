@@ -35,6 +35,7 @@ const {
   DISABLE_BE_RENDERING
 } = available_feature_flags
 
+/** @param {any} selectedChart @param {any} buttonType */
 export function shouldDisable(selectedChart, buttonType) {
   const currentLayer = selectedChart.currentLayer
   const isLayeredChart = selectedChart.layers && selectedChart.layers.length > 1
@@ -44,8 +45,8 @@ export function shouldDisable(selectedChart, buttonType) {
       Object.keys(selectedChart.multiSources || {}).length > 1)
   const comboChartTypes = ["line2", "vega-combo"]
 
-  const selectedChartDef = CHART_DEFS[selectedChart.type]
-  const buttonChartDef = CHART_DEFS[buttonType]
+  const selectedChartDef = /** @type {any} */(CHART_DEFS)[selectedChart.type]
+  const buttonChartDef = /** @type {any} */(CHART_DEFS)[buttonType]
 
   // If the button type we're rendering doesn't support the selected
   // chart type, disable it
@@ -76,24 +77,28 @@ export function shouldDisable(selectedChart, buttonType) {
   )
 }
 
-export const createReqString = (min, max) => {
+export const createReqString = /** @param {any} min @param {any} max */
+(min, max) => {
   const infiniteOrClosedRange = max === Infinity ? `${min}+` : `${min}-${max}`
   return min === max ? `${min}` : infiniteOrClosedRange
 }
 
-export const orderChartTypes = (a, b) =>
+export const orderChartTypes = /** @param {any} a @param {any} b */
+(a, b) =>
   CHARTS_ORDER.indexOf(a.type) - CHARTS_ORDER.indexOf(b.type)
 
-export const countNumberOfValidSelections = (dimOrMeasureArray) =>
-  dimOrMeasureArray.filter((s) => s.value).length
+export const countNumberOfValidSelections = (/** @param {any} dimOrMeasureArray */ (dimOrMeasureArray) =>
+  dimOrMeasureArray.filter((/** @param {any} s */ (s) => s.value)).length)
 
+/** @param {any} selectors @param {any} min @param {any} max */
 export function selectorHasCorrectCount(selectors, min, max) {
   const numSelectors = countNumberOfValidSelections(selectors)
   return min <= numSelectors && numSelectors <= max
 }
 
+/** @param {any} dReqs @param {any} mReqs @param {any} type */
 export function formatMessage(dReqs, mReqs, type) {
-  const specialMessage = type === CHART_TYPES.DECKGL ? DECKGL_MESSAGE : null
+  const specialMessage = type === /** @type {any} */(CHART_TYPES).DECKGL ? DECKGL_MESSAGE : null
   return (
     <div>
       <div className="tooltip-section-title">Require:</div>
@@ -113,8 +118,10 @@ export function formatMessage(dReqs, mReqs, type) {
   )
 }
 
-export const selectorsAreCorrectType = (SELECTORS, selectors) =>
-  SELECTORS.reduce((allValid, SELECTOR, index) => {
+export const selectorsAreCorrectType = /** @param {any} SELECTORS @param {any} selectors */
+(SELECTORS, selectors) =>
+  SELECTORS.reduce(/** @param {any} allValid @param {any} SELECTOR @param {any} index */
+(allValid, SELECTOR, index) => {
     const selector = selectors[index]
     if (SELECTOR.type && selector && selector.type) {
       return allValid && Boolean(SELECTOR.type[selector.type])
@@ -122,22 +129,26 @@ export const selectorsAreCorrectType = (SELECTORS, selectors) =>
     return allValid
   }, true)
 
-export const dimensionsAreValid = (CHART, dimensions) =>
+export const dimensionsAreValid = /** @param {any} CHART @param {any} dimensions */
+(CHART, dimensions) =>
   selectorHasCorrectCount(
     dimensions,
     CHART.minDimensions,
     CHART.maxDimensions
   ) && selectorsAreCorrectType(CHART.dimensions, dimensions)
 
-export const measuresAreValid = (CHART, measures) =>
+export const measuresAreValid = /** @param {any} CHART @param {any} measures */
+(CHART, measures) =>
   selectorHasCorrectCount(measures, CHART.minMeasures, CHART.maxMeasures) &&
   selectorsAreCorrectType(CHART.measures, measures)
 
-export const isEnabled = (type, { dimensions, measures }) =>
-  dimensionsAreValid(CHARTS[type], dimensions) &&
-  measuresAreValid(CHARTS[type], measures)
+export const isEnabled = /** @param {any} type @param {any} param1 */
+(type, { dimensions, measures }) =>
+  dimensionsAreValid(/** @type {any} */(CHARTS)[type], dimensions) &&
+  measuresAreValid(/** @type {any} */(CHARTS)[type], measures)
 
-export const filterChartTypes = (
+export const filterChartTypes = /** @param {any} isPolyRasterEnabled @param {any} isRenderingEnabled @param {any} distributed */
+(
   isPolyRasterEnabled,
   isRenderingEnabled,
   distributed
@@ -146,7 +157,7 @@ export const filterChartTypes = (
     !distributed && (!isRenderingEnabled || getFeatureFlag(ENABLE_DECKGL_CHART))
 
   const hiddenNonBEChartTypes = [
-    NOT_BE_RENDERED_CHART_TYPES.LINE,
+    /** @type {any} */(NOT_BE_RENDERED_CHART_TYPES).LINE,
     ...(getFeatureFlag(ENABLE_NEW_COMBO_CHART) ? [] : vegaCharts),
     ...(enableDeckGLCharts ? [] : deckglCharts),
     ...(getFeatureFlag(ENABLE_EXPERIMENTAL_CHARTS) ? [] : experimentalCharts)
@@ -174,9 +185,9 @@ export const filterChartTypes = (
       // choropleth is a special case. because OF COURSE it's a special case.
       // so for the choropleth chart, we only only include it if BE rendering is off
       // OR poly raster is not enabled.
-      if (type === CHART_TYPES.CHOROPLETH) {
+      if (type === /** @type {any} */(CHART_TYPES).CHOROPLETH) {
         return !isRenderingEnabledAndNotOverridden || !isPolyRasterEnabled
-      } else if (type === CHART_TYPES.BACKEND_CHOROPLETH) {
+      } else if (type === /** @type {any} */(CHART_TYPES).BACKEND_CHOROPLETH) {
         // but we keep be choropleth if they're both on.
         return isRenderingEnabledAndNotOverridden && isPolyRasterEnabled
       } else {
@@ -186,25 +197,25 @@ export const filterChartTypes = (
     })
 }
 
-export const calculateChartTypeButtons = ({ chartTypes, chart }) =>
-  chartTypes.map((type) => ({
+export const calculateChartTypeButtons = (/** @param {any} param0 */ ({ chartTypes, chart }) =>
+  chartTypes.map((/** @param {any} type */ (type) => ({
     type,
     reqs: [
-      createReqString(CHARTS[type].minDimensions, CHARTS[type].maxDimensions),
-      createReqString(CHARTS[type].minMeasures, CHARTS[type].maxMeasures)
+      createReqString(/** @type {any} */(CHARTS)[type].minDimensions, /** @type {any} */(CHARTS)[type].maxDimensions),
+      createReqString(/** @type {any} */(CHARTS)[type].minMeasures, /** @type {any} */(CHARTS)[type].maxMeasures)
     ],
     disabled: shouldDisable(chart, type)
-  }))
+  }))))
 
-export const mapStateToProps = ({
+export const mapStateToProps = (/** @param {any} param0 */ ({
   connection: { isPolyRasterEnabled, isRenderingEnabled, hardwareInfo }
 }) => ({
   isPolyRasterEnabled,
   isRenderingEnabled,
   distributed: hardwareInfo && hardwareInfo.length > 1
-})
+}))
 
-export const ChartTypePanel = (props) => {
+export const ChartTypePanel = (/** @param {any} props */ (props) => {
   const wrapperRef = useRef(null)
   const { isPolyRasterEnabled, isRenderingEnabled, chart, distributed } = props
 
@@ -226,9 +237,10 @@ export const ChartTypePanel = (props) => {
     <div className={classes} data-testid="chart-type-wrapper" ref={wrapperRef}>
       <div className="chart-type-wrapper-overflow">
         {chartTypeButtons
-          .filter((c) => CHARTS_ORDER.some((type) => type === c.type))
+          .filter((/** @param {any} c */ (c) => CHARTS_ORDER.some((type) => type === c.type)))
           .sort(orderChartTypes)
-          .map(({ type, reqs, disabled }, index) => (
+          .map(/** @param {any} param0 @param {any} index */
+({ type, reqs, disabled }, index) => (
             <ChartTypeButton
               {...{
                 chartType: type,
@@ -247,9 +259,9 @@ export const ChartTypePanel = (props) => {
       </div>
     </div>
   )
-}
+})
 
-ChartTypePanel.propTypes = {
+;/** @type {any} */(ChartTypePanel).propTypes = {
   chart: chartShape.isRequired,
   ChartTypeButtons: PropTypes.arrayOf(
     PropTypes.shape({

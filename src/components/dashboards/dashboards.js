@@ -71,7 +71,8 @@ export default class Dashboards extends Component {
     }
   }
 
-  componentDidUpdate(prevProps) {
+  /** @param {any} prevProps */
+componentDidUpdate(prevProps) {
     if (
       atDashboardsList(this.props.pathname) &&
       prevProps.pathname !== this.props.pathname
@@ -80,21 +81,21 @@ export default class Dashboards extends Component {
     }
   }
 
-  updateSearchVal = (val) => {
+  updateSearchVal = (/** @param {any} val */ (val) => {
     this.setState({ searchVal: val })
-  }
+  })
 
-  updateFilters = (values) => {
+  updateFilters = (/** @param {any} values */ (values) => {
     this.setState({ dm_filters: values })
-  }
+  })
 
-  updateFilteredListCount = (count) => {
+  updateFilteredListCount = (/** @param {any} count */ (count) => {
     this.setState({ dm_filteredCount: count })
-  }
+  })
 
-  toggleFilter = (toggleState) => {
+  toggleFilter = (/** @param {any} toggleState */ (toggleState) => {
     this.setState({ dm_filterEnabled: toggleState })
-  }
+  })
 
   render() {
     const {

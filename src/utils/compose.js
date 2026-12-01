@@ -11,7 +11,7 @@
  */
 export default function compose(...funcs) {
   if (funcs.length === 0) {
-    return (arg) => arg
+    return (/** @param {any} arg */ (arg) => arg)
   }
   if (funcs.length === 1) {
     return funcs[0]

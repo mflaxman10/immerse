@@ -10,7 +10,7 @@ import {
 } from "actions/tables-action-creators"
 import TablePicker from "components/table-picker/table-picker"
 
-export const mapStateToProps = ({
+export const mapStateToProps = (/** @param {any} param0 */ ({
   connection: {
     privileges: { createTable },
     isDemo
@@ -20,17 +20,18 @@ export const mapStateToProps = ({
   canCreateTable: createTable,
   tables,
   isDemo
-})
+}))
 
-export const mapDispatchToProps = (dispatch) => ({
-  updateSearchVal: (searchVal) => {
+export const mapDispatchToProps = (/** @param {any} dispatch */ (dispatch) => ({
+  updateSearchVal: (/** @param {any} searchVal */ (searchVal) => {
     dispatch(setTablePickerSearchVal(searchVal))
-  },
-  selectPreviewTable: (index, name) => {
+  }),
+  selectPreviewTable: /** @param {any} index @param {any} name */
+(index, name) => {
     dispatch(selectPreviewTable(index, name))
   },
   resetPreviewTable: () => dispatch(resetPreviewDataSource()),
   getDataSourcesList: () => dispatch(getDataSourcesList())
-})
+}))
 
 export default connect(mapStateToProps, mapDispatchToProps)(TablePicker)

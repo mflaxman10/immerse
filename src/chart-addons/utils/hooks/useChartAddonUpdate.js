@@ -5,25 +5,26 @@ import { useCallback } from "react"
 import { useDispatch } from "react-redux"
 import { updateChartAddon } from "chart-addons/chart-addon-action-creators"
 
-export const useChartAddonUpdate = (chartAddonId) => {
+export const useChartAddonUpdate = (/** @param {any} chartAddonId */ (chartAddonId) => {
   const dispatch = useDispatch()
 
   return useCallback(
-    (updates) => dispatch(updateChartAddon(chartAddonId, updates)),
+    (/** @param {any} updates */ (updates) => dispatch(updateChartAddon(chartAddonId, updates))),
     [chartAddonId, dispatch]
   )
-}
+})
 
-const defaultProcessor = (v) => v
+const defaultProcessor = (/** @param {any} v */ (v) => v)
 
-export const useChartAddonSingleUpdate = (
+export const useChartAddonSingleUpdate = /** @param {any} chartAddonId @param {any} field */
+(
   chartAddonId,
   field,
   processor = defaultProcessor
 ) => {
   const update = useChartAddonUpdate(chartAddonId)
 
-  return useCallback((newVal) => update({ [field]: processor(newVal) }), [
+  return useCallback((/** @param {any} newVal */ (newVal) => update({ [field]: processor(newVal) })), [
     update,
     field,
     processor

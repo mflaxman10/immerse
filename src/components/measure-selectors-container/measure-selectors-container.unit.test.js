@@ -6,13 +6,13 @@ import React from "react"
 import MeasureSelectorsContainer from "./measure-selectors-container"
 
 jest.mock("components/selector-container/selector-container", () => {
-  const MockSelectorContainer = (props) => (
+  const MockSelectorContainer = (/** @param {any} props */ (props) => (
     <div
       className="mock-selector-container"
       data-index={props.index}
       data-selector={JSON.stringify(props.selector)}
     />
-  )
+  ))
   return {
     __esModule: true,
     default: MockSelectorContainer
@@ -52,8 +52,9 @@ describe("MeasureSelectorsContainer", () => {
       ? element.props.children
       : [element.props.children]
 
-    const children = []
-    rawChildren.forEach((child) => {
+    /** @type {any} */
+const children = []
+    rawChildren.forEach((/** @param {any} child */ (child) => {
       if (!child) {
         return
       }
@@ -62,7 +63,7 @@ describe("MeasureSelectorsContainer", () => {
       } else {
         children.push(child)
       }
-    })
+    }))
 
     expect(children).toHaveLength(3)
     expect(children[0].props.selector).toStrictEqual(measures[0])
@@ -76,8 +77,9 @@ describe("MeasureSelectorsContainer", () => {
       ? element.props.children
       : [element.props.children]
 
-    const children = []
-    rawChildren.forEach((child) => {
+    /** @type {any} */
+const children = []
+    rawChildren.forEach((/** @param {any} child */ (child) => {
       if (!child) {
         return
       }
@@ -86,10 +88,11 @@ describe("MeasureSelectorsContainer", () => {
       } else {
         children.push(child)
       }
-    })
+    }))
 
     expect(children).toHaveLength(1)
-    const info = children[0]
+    /** @type {any} */
+const info = children[0]
     expect(info.props.className).toBe("available-without-select")
     expect(info.props.children).toBe("None Required")
   })

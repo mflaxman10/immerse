@@ -59,7 +59,7 @@ export default class ChartSettingsGeoJsonDropdown extends Component {
       isPolyRasterEnabled &&
       (chartType === "backendChoropleth" || chartType === "linemap")
     ) {
-      const valid_cols = options.filter((option) => !isGeo(option.type))
+      const valid_cols = options.filter((/** @param {any} option */ (option) => !isGeo(option.type)))
       return (
         <div className="geo-join-source-selector">
           <ChartSourceSelector

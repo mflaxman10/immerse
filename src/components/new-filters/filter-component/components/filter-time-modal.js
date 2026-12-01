@@ -9,9 +9,9 @@ import cx from "classnames"
 import FilterTimeModalInput from "./filter-time-modal-input"
 import "./filter-time-modal.scss"
 
-const valueToMoment = (value, localTime = false) => {
+const valueToMoment = (/** @param {any} value */ (value, localTime = false) => {
   return localTime ? moment(value).local() : moment.utc(value)
-}
+})
 
 export const END_BEFORE_START_ERROR = "End date is prior to start date"
 export default class FilterTimeModal extends PureComponent {
@@ -28,7 +28,8 @@ export default class FilterTimeModal extends PureComponent {
     hideTimePicker: PropTypes.bool
   }
 
-  constructor(props) {
+  /** @param {any} props */
+constructor(props) {
     super(props)
 
     // moment will throw a warning if we pass the calendar a custom formatted object;
@@ -56,14 +57,16 @@ export default class FilterTimeModal extends PureComponent {
 
   // cannot parse with moment on change; moment will return "invalid date" mid-edit
   // only convert to a moment object and sync calendar on blur
-  updateInput = (field, value) => {
+  updateInput = /** @param {any} field @param {any} value */
+(field, value) => {
     const inputUpdateField = `${field}Input`
     this.setState({
       [inputUpdateField]: value
     })
   }
 
-  updateCalendarAndInput = (field, values) => {
+  updateCalendarAndInput = /** @param {any} field @param {any} values */
+(field, values) => {
     const calendarUpdateField = `${field}Calendar`
     const inputUpdateField = `${field}Input`
 
@@ -110,12 +113,12 @@ export default class FilterTimeModal extends PureComponent {
     return false
   }
 
-  onClickOutside = (e) => {
+  onClickOutside = (/** @param {any} e */ (e) => {
     e.preventDefault()
     if (e.target === e.currentTarget) {
       this.props.onCancel()
     }
-  }
+  })
 
   render() {
     return (
@@ -125,7 +128,8 @@ export default class FilterTimeModal extends PureComponent {
       >
         <div className="filter-time-modal-centered">
           <div className="filter-time-modal-top">
-            {this.props.selectedOptionArgs.map((field, i) => (
+            {this.props.selectedOptionArgs.map(/** @param {any} field @param {any} i */
+(field, i) => (
               <FilterTimeModalInput
                 key={`date-input-${i}`}
                 field={field}

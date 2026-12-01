@@ -12,6 +12,7 @@ import middleware, {
 
 chai.use(spies)
 
+/** @param {any} state @param {any} action */
 function applyMiddlewareAndReturnSpies(state, action) {
   const next = sinon.spy()
   const dispatch = sinon.spy()
@@ -32,8 +33,8 @@ describe("chartEditorErrorHandlingMiddleware", () => {
       app: {}
     }
     const { dispatch, next } = applyMiddlewareAndReturnSpies(state, action)
-    expect(next).to.have.been.calledWith(action)
-    expect(dispatch).to.have.not.been.called
+    ;/** @type {any} */(expect(next).to.have.been).calledWith(action)
+    ;/** @type {any} */(expect(dispatch).to.have.not.been).called
   })
   it("should call dispatch if there is an error action type, action id matches edit id, and there is a setErrorAction", () => {
     const action = { type: ActionTypes.CHART_RENDER_ERROR, id: "1" }
@@ -49,8 +50,8 @@ describe("chartEditorErrorHandlingMiddleware", () => {
       }
     }
     const { dispatch, next } = applyMiddlewareAndReturnSpies(state, action)
-    expect(next).to.have.been.calledWith(action)
-    expect(dispatch).to.have.been.calledWith(
+    ;/** @type {any} */(expect(next).to.have.been).calledWith(action)
+    ;/** @type {any} */(expect(dispatch).to.have.been).calledWith(
       getSetErrorAction(action.id, state.app.lastChartUpdateAction)
     )
   })

@@ -8,6 +8,7 @@ import {
 
 import { getParameterValues } from "./getParameterValues"
 import { filterHandlers } from "../utils"
+/** @type {any} */
 let parameterNotifications = []
 
 let shouldSendParameterNotifications = true
@@ -19,6 +20,7 @@ export function disableParameterNotifications() {
   shouldSendParameterNotifications = false
 }
 
+/** @type {any} */
 export const postParameterNotification = async () => {
   if (!shouldSendParameterNotifications) {
     return
@@ -29,7 +31,9 @@ export const postParameterNotification = async () => {
   }
 }
 
-export const registerForParameterNotifications = (data, responseHandler) => {
+/** @type {any} */
+export const registerForParameterNotifications = /** @param {any} data @param {any} responseHandler */
+(data, responseHandler) => {
   const responseKey = data?.responseKey
   const handler = { responseKey, responseHandler }
   parameterNotifications = filterHandlers(parameterNotifications, handler)
@@ -42,7 +46,9 @@ export const registerForParameterNotifications = (data, responseHandler) => {
   }
 }
 
-export const unregisterForParameterNotifications = (data, responseHandler) => {
+/** @type {any} */
+export const unregisterForParameterNotifications = /** @param {any} data @param {any} responseHandler */
+(data, responseHandler) => {
   const responseKey = data?.responseKey
   const handler = { responseKey, responseHandler }
 

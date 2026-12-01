@@ -28,15 +28,16 @@ const DEFAULT_NUM_OF_TIME_BINS = 1000
 
 const DEFAULT_NULL_TIME_RANGE = "day"
 
-const formatTime = (value) =>
+const formatTime = (/** @param {any} value */ (value) =>
   value
     // ISO string format: 'YYYY-MM-DDTHH:MM:SS.fffZ'
     .toISOString()
     // Slice off the Z at the end
     .slice(0, -1)
     // Replace the T in the middle
-    .replace("T", " ")
+    .replace("T", " "))
 
+/** @param {any} binExtent */
 export function filterTimeBinOption(
   binExtent,
   numBins = DEFAULT_NUM_OF_TIME_BINS
@@ -48,14 +49,15 @@ export function filterTimeBinOption(
   return TIME_INTERVALS.filter(
     (interval) =>
       !(
-        (TIME_LABEL_TO_SECS[interval] &&
-          rangeInSeconds / TIME_LABEL_TO_SECS[interval] > numBins) ||
-        (TIME_LABEL_TO_SECS[interval] &&
-          rangeInSeconds / TIME_LABEL_TO_SECS[interval] < 2)
+        (/** @type {any} */(TIME_LABEL_TO_SECS)[interval] &&
+          rangeInSeconds / /** @type {any} */(TIME_LABEL_TO_SECS)[interval] > numBins) ||
+        (/** @type {any} */(TIME_LABEL_TO_SECS)[interval] &&
+          rangeInSeconds / /** @type {any} */(TIME_LABEL_TO_SECS)[interval] < 2)
       )
   )
 }
 
+/** @param {any} currentLowValue @param {any} currentHighValue */
 export function determineAutoBinInterval(
   currentLowValue,
   currentHighValue,
@@ -71,6 +73,7 @@ export function determineAutoBinInterval(
   return interval ? interval.value : "century"
 }
 
+/** @param {any} type @param {any} field */
 function toAggExpression(type, field) {
   switch (type) {
     case "Custom":
@@ -101,6 +104,7 @@ function toAggExpression(type, field) {
   }
 }
 
+/** @param {any} param0 @param {any} extent */
 function getDimensionGroupBy(
   { type, value, isBinned, timeBin, extract, numOfBins },
   extent
@@ -158,6 +162,7 @@ function getDimensionGroupBy(
 
 export const DEFAULT_LIMIT = 5
 
+/** @param {any} param0 */
 export function genTopKSQL({
   dimensions,
   measures,
@@ -190,15 +195,16 @@ export function genTopKSQL({
       {
         type: "aggregate",
         fields: measures
-          .filter((m) => m.value)
+          .filter((/** @param {any} m */ (m) => m.value))
           .map(() =>
-            parser.parseExpression({
+            /** @type {any} */(parser).parseExpression({
               type: "count",
               field: "*"
             })
           ),
-        ops: measures.filter((m) => m.value).map(() => null),
-        as: measures.filter((m) => m.value).map((m, i) => `val${i ? i : ""}`),
+        ops: measures.filter((/** @param {any} m */ (m) => m.value)).map(() => null),
+        as: measures.filter((/** @param {any} m */ (m) => m.value)).map(/** @param {any} m @param {any} i */
+(m, i) => `val${i ? i : ""}`),
         groupby: {
           type: "project",
           expr: dimensions[1].value,
@@ -218,6 +224,7 @@ export function genTopKSQL({
   })
 }
 
+/** @param {any} param0 */
 export function genMinMaxSQL({
   dimension,
   dataSource,
@@ -265,6 +272,7 @@ export function genMinMaxSQL({
   })
 }
 
+/** @param {any} param0 */
 export default function genSQL({
   dimensions,
   measures,
@@ -357,14 +365,15 @@ export default function genSQL({
       {
         type: "aggregate",
         fields: measures
-          .filter((m) => m.value)
-          .map((measure) =>
-            parser.parseExpression(
+          .filter((/** @param {any} m */ (m) => m.value))
+          .map((/** @param {any} measure */ (measure) =>
+            /** @type {any} */(parser).parseExpression(
               toAggExpression(measure.aggType, measure.value)
-            )
+            ))
           ),
-        ops: measures.filter((m) => m.value).map(() => null),
-        as: measures.filter((m) => m.value).map((m, i) => `val${i ? i : ""}`),
+        ops: measures.filter((/** @param {any} m */ (m) => m.value)).map(() => null),
+        as: measures.filter((/** @param {any} m */ (m) => m.value)).map(/** @param {any} m @param {any} i */
+(m, i) => `val${i ? i : ""}`),
         groupby: groupby || getDimensionGroupBy(xAxisDimension, extent)
       },
       {

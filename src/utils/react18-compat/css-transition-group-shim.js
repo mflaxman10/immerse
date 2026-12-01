@@ -19,6 +19,7 @@ import React from "react"
 import PropTypes from "prop-types"
 import { TransitionGroup, CSSTransition } from "react-transition-group"
 
+/** @param {any} props */
 export default function CSSTransitionGroupShim(props) {
   const {
     transitionName,
@@ -33,7 +34,7 @@ export default function CSSTransitionGroupShim(props) {
     <TransitionGroup {...rest}>
       {React.Children.toArray(children).map((child, index) => (
         <CSSTransition
-          key={child.key != null ? child.key : index}
+          key={/** @type {any} */(child).key != null ? /** @type {any} */(child).key : index}
           timeout={{
             enter: transitionEnterTimeout,
             exit: transitionLeaveTimeout

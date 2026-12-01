@@ -12,11 +12,11 @@ import APP_CONFIG from "constants/app-config"
 const { SQLLogging, USE_BINARY_THRIFT } = available_feature_flags
 
 // heavyai-charting requires this
-window.TPixel = TPixel
+;/** @type {any} */(window).TPixel = TPixel
 
 const Connector = new DbCon()
 
-export const spoofDbConnector = (config) => {
+export const spoofDbConnector = (/** @param {any} config */ (config) => {
   // Spoof connector into thinking we called .connectAsync() so that it'll
   // just merrily make calls to thrift endpoints through OWS proxy where
   // authentication now takes place for Immerse
@@ -39,7 +39,7 @@ export const spoofDbConnector = (config) => {
   // eslint-disable-next-line no-underscore-dangle
   Connector._sessionId = ["IMMERSE_FAKE_SESSION_ID"]
   Connector.invertDatumTypes()
-}
+})
 
 spoofDbConnector(APP_CONFIG)
 

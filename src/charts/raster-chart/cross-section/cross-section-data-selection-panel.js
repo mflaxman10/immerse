@@ -20,57 +20,57 @@ import { CHART_DEFS, CHART_TYPES } from "constants/chart-types"
 import { TooltipIfContent } from "components/tooltip-if-content/tooltip-if-content"
 import "./styles.scss"
 
-const getTypeAlias = (type) => typeAliases[type] ?? type
+const getTypeAlias = (/** @param {any} type */ (type) => /** @type {any} */(typeAliases)[type] ?? type)
 
-const CrossSectionDataSelectionPanel = ({ id, chart }) => {
+const CrossSectionDataSelectionPanel = (/** @param {any} param0 */ ({ id, chart }) => {
   const dispatch = useDispatch()
   const terrainEnabled = useCrossSectionTerrainEnabled()
   const layers = chart.layers
 
-  const subTypes = CHART_DEFS[chart.type].subTypes
+  const subTypes = /** @type {any} */(CHART_DEFS)[chart.type].subTypes
 
-  const subTypeEnabled = (type) => {
+  const subTypeEnabled = (/** @param {any} type */ (type) => {
     // Only enable cross section terrain if we have an existing layer that is
     // a cross section layer
-    if (type === CHART_TYPES.CROSS_SECTION_TERRAIN) {
+    if (type === /** @type {any} */(CHART_TYPES).CROSS_SECTION_TERRAIN) {
       const firstLayerIsCrossSection =
-        layers?.[0].type === CHART_TYPES.CROSS_SECTION &&
+        layers?.[0].type === /** @type {any} */(CHART_TYPES).CROSS_SECTION &&
         chart.currentLayer === 1
       const onlyOneLayer = layers?.length === 1
       return firstLayerIsCrossSection || onlyOneLayer
-    } else if (type === CHART_TYPES.CROSS_SECTION) {
+    } else if (type === /** @type {any} */(CHART_TYPES).CROSS_SECTION) {
       // Only available on the first tab, or if there are no layers established yet
       return chart?.currentLayer === 0 || !chart.hasOwnProperty("currentLayer")
     } else {
       return true
     }
-  }
+  })
 
-  const getTooltipForSubType = (subtype) => {
+  const getTooltipForSubType = (/** @param {any} subtype */ (subtype) => {
     if (
       // Currently creating a terrain chart, rendering the cross section button
-      chart.type === CHART_TYPES.CROSS_SECTION_TERRAIN &&
-      subtype === CHART_TYPES.CROSS_SECTION &&
+      chart.type === /** @type {any} */(CHART_TYPES).CROSS_SECTION_TERRAIN &&
+      subtype === /** @type {any} */(CHART_TYPES).CROSS_SECTION &&
       chart.layers?.length > 1
     ) {
       return "More than one cross section layer is not supported"
     } else if (
       // Currently creating a cross section chart, rendering the terrain button
-      chart.type === CHART_TYPES.CROSS_SECTION &&
-      subtype === CHART_TYPES.CROSS_SECTION_TERRAIN &&
+      chart.type === /** @type {any} */(CHART_TYPES).CROSS_SECTION &&
+      subtype === /** @type {any} */(CHART_TYPES).CROSS_SECTION_TERRAIN &&
       chart.layers?.length > 1
     ) {
       return "More than one terrain layer is not supported"
     }
     return null
-  }
+  })
 
   return (
     <div className="cross-section-data-selection-panel">
       <div className="data-selector-container">
         {terrainEnabled && (
           <div className="subtype-btns">
-            {subTypes.map((subtype) => (
+            {subTypes.map((/** @param {any} subtype */ (subtype) => (
               <TooltipIfContent
                 content={getTooltipForSubType(subtype)}
                 key={subtype}
@@ -93,7 +93,7 @@ const CrossSectionDataSelectionPanel = ({ id, chart }) => {
                   </div>
                 </div>
               </TooltipIfContent>
-            ))}
+            )))}
           </div>
         )}
         <div>
@@ -114,7 +114,7 @@ const CrossSectionDataSelectionPanel = ({ id, chart }) => {
             chartId={id}
             dataSource={chart.dataSource}
             selectors={chart.measures.filter(
-              (d) => !Object.values(EndpointSelectorNames).includes(d.name)
+              (/** @param {any} d */ (d) => !Object.values(EndpointSelectorNames).includes(d.name))
             )}
             type="measures"
           />
@@ -129,6 +129,6 @@ const CrossSectionDataSelectionPanel = ({ id, chart }) => {
       </div>
     </div>
   )
-}
+})
 
 export default CrossSectionDataSelectionPanel

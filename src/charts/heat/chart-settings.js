@@ -7,7 +7,7 @@ import NullToggle from "charts/components/null-toggle"
 import ColorPickerParent from "components/color-picker/color-picker-parent"
 import ChartFormatting from "components/chart-settings/chart-formatting"
 
-const HeatChartSettings = (props) => {
+const HeatChartSettings = (/** @param {any} props */ (props) => {
   return (
     <div>
       <NullToggle
@@ -29,6 +29,6 @@ const HeatChartSettings = (props) => {
       />
     </div>
   )
-}
+})
 
 export default HeatChartSettings

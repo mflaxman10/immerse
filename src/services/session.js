@@ -15,10 +15,11 @@ import {
 } from "components/control-panel/featureflags"
 
 const NUMBER_OF_MS_TO_ATTEMPT_SESSION_CREATE = getFeatureFlag(
-  available_feature_flags.NUMBER_OF_MS_TO_ATTEMPT_SESSION_CREATE
+  /** @type {any} */(available_feature_flags).NUMBER_OF_MS_TO_ATTEMPT_SESSION_CREATE
 )
 
-export const createSession = async (username, password, dbName) =>
+export const createSession = /** @param {any} username @param {any} password @param {any} dbName */
+async (username, password, dbName) =>
   await fetch(`${APP_CONFIG.url}/session/create`, {
     ...BASE_FETCH_CONFIG,
     ...{
@@ -57,7 +58,8 @@ export const getSessionDurations = async () =>
 export const getSessionDurationsCurrent = async () =>
   await fetch(`${APP_CONFIG.url}/session/durations/current`, BASE_FETCH_CONFIG)
 
-export const modifySessionDurations = (
+export const modifySessionDurations = /** @param {any} param0 @param {any} connectTimeDelta */
+(
   { idleSessionDuration, maxSessionDuration },
   connectTimeDelta
 ) => ({
@@ -65,7 +67,7 @@ export const modifySessionDurations = (
   maxSessionDuration: maxSessionDuration - connectTimeDelta
 })
 
-export const createSessionWithTimeout = ({ username, password, database }) =>
+export const createSessionWithTimeout = (/** @param {any} param0 */ ({ username, password, database }) =>
   Promise.race([
     timeoutPromise(
       "Error: Unable to connect to Hostname or Port",
@@ -80,12 +82,12 @@ export const createSessionWithTimeout = ({ username, password, database }) =>
           .then((message) => Promise.reject(message || "Invalid credentials"))
       }
     })
-  ])
+  ]))
 
 export const getDBAccessList = async () =>
   await fetch(`${APP_CONFIG.url}/session/db-access-list`, BASE_FETCH_CONFIG)
 
-export const exchangeSession = async (dbName) =>
+export const exchangeSession = (/** @param {any} dbName */ async (dbName) =>
   await fetch(`${APP_CONFIG.url}/session/exchange`, {
     ...BASE_FETCH_CONFIG,
     ...{
@@ -95,24 +97,24 @@ export const exchangeSession = async (dbName) =>
         dbName
       })
     }
-  })
+  }))
 
-export const getPrivileges = async (dbName) =>
+export const getPrivileges = (/** @param {any} dbName */ async (dbName) =>
   await fetch(
     `${APP_CONFIG.url}/session/privileges${
       dbName ? `/${encodeURIComponent(dbName)}` : ""
     }`,
     BASE_FETCH_CONFIG
-  )
+  ))
 
-export const getAllRolesForUser = async (username) =>
+export const getAllRolesForUser = (/** @param {any} username */ async (username) =>
   await fetch(
     `${APP_CONFIG.url}/session/roles/${encodeURIComponent(username)}`,
     BASE_FETCH_CONFIG
-  )
+  ))
 
-export const getTablePrivileges = async (table) =>
+export const getTablePrivileges = (/** @param {any} table */ async (table) =>
   await fetch(
     `${APP_CONFIG.url}/session/privileges/table/${encodeURIComponent(table)}`,
     BASE_FETCH_CONFIG
-  )
+  ))

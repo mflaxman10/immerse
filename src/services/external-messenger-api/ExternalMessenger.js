@@ -17,21 +17,22 @@ const api = {}
 
 export function registerAPIMessages(endpoints = {}) {
   Object.entries(endpoints).forEach(([type, func]) => {
-    if (api[type] !== undefined) {
+    if (/** @type {any} */(api)[type] !== undefined) {
       throw new Error(`Cannot re-register API endpoint : ${type}`)
     }
-    api[type] = func
+    ;/** @type {any} */(api)[type] = func
   })
 }
 
 export const exposedAPISchema = {}
 
+/** @param {any} type */
 export function registerExposedAPISchema(type, { input = {}, output = {} }) {
-  if (exposedAPISchema[type] !== undefined) {
+  if (/** @type {any} */(exposedAPISchema)[type] !== undefined) {
     throw new Error(`Cannot re-register API endpoint : ${type}`)
   }
 
-  exposedAPISchema[type] = { input, output }
+  ;/** @type {any} */(exposedAPISchema)[type] = { input, output }
 }
 
 // the postMessage handler is given the event that generated the API call, as well
@@ -42,22 +43,23 @@ export function registerExposedAPISchema(type, { input = {}, output = {} }) {
 // json blob as much as it wants. Otherwise, the API can just return the JSON blob and the
 // responseHandler will be automatically invoked.
 
-const getResponseHandler = (e) => {
-  return (response) => {
+const getResponseHandler = (/** @param {any} e */ (e) => {
+  return (/** @param {any} response */ (response) => {
     if (response) {
       Promise.resolve(response).then((r) => {
         const messageResponse = { ...r, responseKey: e.data.responseKey }
-        if (getFeatureFlag(available_feature_flags.EMBEDDED_API_LOGGING)) {
+        if (getFeatureFlag(/** @type {any} */(available_feature_flags).EMBEDDED_API_LOGGING)) {
           // eslint-disable-next-line
           console.log("OUTGOING IMMERSE IFRAME MESSAGE", messageResponse)
         }
         return e?.source?.postMessage(messageResponse, e.origin)
       })
     }
-  }
-}
+  })
+})
 
-const postMessageHandler = (e, handler) => {
+const postMessageHandler = /** @param {any} e @param {any} handler */
+(e, handler) => {
   const responseHandler = getResponseHandler(e)
   const res = handler(e.data, responseHandler)
   responseHandler(res)
@@ -76,30 +78,31 @@ const postMessageHandler = (e, handler) => {
 // The listener confirms that the posted message is from a valid origin, and then hands it of to the API call.
 // That's it. See the examples in the api folder for more specifics.
 
+/** @param {any} origins */
 export function createExternalListeners(origins = []) {
   // if we're running in YOLO mode, accept any api hits from anywhere.
   // DO NOT RUN IN YOLO MODE.
   setValidOrigins(origins)
 
   if (
-    !getFeatureFlag(available_feature_flags.EMBEDDED_API_SECURITY) ||
+    !getFeatureFlag(/** @type {any} */(available_feature_flags).EMBEDDED_API_SECURITY) ||
     origins.length
   ) {
     setUsingExternalListeners(true)
 
     const validEventOrigin = !getFeatureFlag(
-      available_feature_flags.EMBEDDED_API_SECURITY
+      /** @type {any} */(available_feature_flags).EMBEDDED_API_SECURITY
     )
       ? () => true
       : isValidOrigin
 
     window.addEventListener("message", (e) => {
-      if (validEventOrigin(e.origin) && api[e.data.type]) {
-        if (getFeatureFlag(available_feature_flags.EMBEDDED_API_LOGGING)) {
+      if (validEventOrigin(e.origin) && /** @type {any} */(api)[e.data.type]) {
+        if (getFeatureFlag(/** @type {any} */(available_feature_flags).EMBEDDED_API_LOGGING)) {
           // eslint-disable-next-line
           console.log("OUTGOING IMMERSE IFRAME MESSAGE", e.data)
         }
-        postMessageHandler(e, api[e.data.type])
+        postMessageHandler(e, /** @type {any} */(api)[e.data.type])
       }
     })
   }

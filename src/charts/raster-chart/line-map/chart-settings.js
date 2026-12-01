@@ -4,8 +4,8 @@
 import React from "react"
 import LinemapDisplaySettings from "./linemap-display-settings"
 
-const LinemapChartSettings = (props) => (
+const LinemapChartSettings = (/** @param {any} props */ (props) => (
   <LinemapDisplaySettings chartId={props.id} updateChart={props.updateChart} />
-)
+))
 
 export default LinemapChartSettings

@@ -8,32 +8,38 @@ import {
   CHART_TYPES
 } from "constants/charts"
 
+/** @param {any} selector */
 function activeWithValue(selector) {
   return selector.value && !selector.inactive
 }
 
+/** @param {any} accum @param {any} selector */
 function includeIfValue(accum, selector) {
   return accum.concat(activeWithValue(selector) ? [selector.value] : [])
 }
 
+/** @param {any} selectors */
 export function isEmpty(selectors) {
   return selectors.reduce(
-    (truthiness, selector) => truthiness && !activeWithValue(selector),
+    /** @param {any} truthiness @param {any} selector */
+(truthiness, selector) => truthiness && !activeWithValue(selector),
     true
   )
 }
 
+/** @param {any} selectors */
 export function mapToValues(selectors) {
   return selectors.reduce(includeIfValue, [])
 }
 
-export const isSelectorUsable = (selector) =>
+export const isSelectorUsable = (/** @param {any} selector */ (selector) =>
   selector &&
   selector.value &&
   !selector.isError &&
   !selector.inactive &&
-  !selector.loading
+  !selector.loading)
 
+/** @param {any} measure */
 export function toSQLAgg(measure) {
   switch (measure.aggType) {
     case "# Unique":
@@ -47,6 +53,7 @@ export function toSQLAgg(measure) {
   }
 }
 
+/** @param {any} agg */
 export function toTransformAgg(agg) {
   switch (agg) {
     case "Avg":
@@ -62,6 +69,7 @@ export function toTransformAgg(agg) {
   }
 }
 
+/** @param {any} agg */
 export function toAggMode(agg) {
   switch (agg) {
     case "# Unique":
@@ -73,11 +81,13 @@ export function toAggMode(agg) {
   }
 }
 
+/** @param {any} agg */
 export function toPostFilterAgg(agg) {
   return toAggMode(agg).toUpperCase()
 }
 
-export const shouldShowAggType = (
+export const shouldShowAggType = /** @param {any} chartType @param {any} selector @param {any} numDimensions @param {any} label @param {any} aggType @param {any} isNonGeoJoinedChoroplethColorMeasure */
+(
   chartType,
   selector,
   numDimensions,
@@ -89,13 +99,13 @@ export const shouldShowAggType = (
     selector.name === "geo" ||
     isNonGeoJoinedChoroplethColorMeasure ||
     isCrossSectionType(chartType) ||
-    chartType === CHART_TYPES.CONTOUR ||
-    chartType === CHART_TYPES.RASTERMAP
+    chartType === /** @type {any} */(CHART_TYPES).CONTOUR ||
+    chartType === /** @type {any} */(CHART_TYPES).RASTERMAP
   ) {
     return false
   }
   const isAutoAggregated =
-    [CHART_TYPES.BACKEND_CHOROPLETH, CHART_TYPES.LINEMAP].includes(chartType) &&
+    [/** @type {any} */(CHART_TYPES).BACKEND_CHOROPLETH, /** @type {any} */(CHART_TYPES).LINEMAP].includes(chartType) &&
     selector.is_join
   return (
     ((numDimensions > 0 ||

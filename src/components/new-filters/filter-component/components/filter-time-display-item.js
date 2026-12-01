@@ -5,6 +5,7 @@ import React from "react"
 import PropTypes from "prop-types"
 import moment from "moment"
 
+/** @param {any} param0 */
 export default function FilterTimeDisplayItem({ value }) {
   return (
     <div className="time-display">

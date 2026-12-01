@@ -15,15 +15,16 @@ import { destroyChart } from "./charts-action-creators"
 import { removeChartFromParameterUsage } from "components/parameters/actions"
 import { CHART_TYPES } from "constants/chart-types"
 
-const isDimensionBinnableAndUsable = (dimension) =>
+const isDimensionBinnableAndUsable = (/** @param {any} dimension */ (dimension) =>
   dimension.value &&
   !dimension.isError &&
   !dimension.inactive &&
   !dimension.loading &&
-  dimension.isBinnable
+  dimension.isBinnable)
 
+/** @param {any} chartId @param {any} chartType @param {any} validRasterChart */
 export function updateChartType(chartId, chartType, validRasterChart) {
-  return async function updateChartTypeThunk(dispatch, getState, services) {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ async function updateChartTypeThunk(dispatch, getState, services) {
     const prevState = getState().charts[chartId]
     dispatch(destroyChart(chartId, prevState, validRasterChart))
 
@@ -31,7 +32,7 @@ export function updateChartType(chartId, chartType, validRasterChart) {
       // Defaults, take everything from combo previous state, otherwise
       // nuke everything except datasource like combo does
       let carryOverState = {}
-      if (prevState.type === CHART_TYPES.BOX_PLOT) {
+      if (prevState.type === /** @type {any} */(CHART_TYPES).BOX_PLOT) {
         carryOverState = prevState
       }
       // If we're switching to vega combo, nuke the chart state but copy over
@@ -46,11 +47,11 @@ export function updateChartType(chartId, chartType, validRasterChart) {
         }
       })
       dispatch(chartSwitchToOmniChart(prevState, chartId))
-    } else if (chartType === CHART_TYPES.BOX_PLOT) {
+    } else if (chartType === /** @type {any} */(CHART_TYPES).BOX_PLOT) {
       // Defaults, take everything from combo previous state, otherwise
       // nuke everything except datasource like combo does
       let carryOverState = {}
-      if (prevState.type === CHART_TYPES.VEGA_COMBO) {
+      if (prevState.type === /** @type {any} */(CHART_TYPES).VEGA_COMBO) {
         carryOverState = prevState
       }
       await dispatch({
@@ -58,11 +59,11 @@ export function updateChartType(chartId, chartType, validRasterChart) {
         chartId,
         payload: {
           ...initialChart({
-            type: CHART_TYPES.BOX_PLOT,
+            type: /** @type {any} */(CHART_TYPES).BOX_PLOT,
             ...carryOverState
           }),
           isNotDc: true,
-          type: CHART_TYPES.BOX_PLOT
+          type: /** @type {any} */(CHART_TYPES).BOX_PLOT
         }
       })
       dispatch(chartSwitchToOmniChart(prevState, chartId))
@@ -70,7 +71,7 @@ export function updateChartType(chartId, chartType, validRasterChart) {
       if (prevState.type === "vega-combo") {
         // move vega state into old state
         const chartFilters = getState().omnifilters.filter(
-          (filter) => filter.appliesTo === "CHART" && filter.chartId === chartId
+          (/** @param {any} filter */ (filter) => filter.appliesTo === "CHART" && filter.chartId === chartId)
         )
         await dispatch(
           chartSwitchFromOmniChart(chartId, chartType, prevState, chartFilters)
@@ -78,9 +79,12 @@ export function updateChartType(chartId, chartType, validRasterChart) {
         return
       }
 
-      const previousStateDimensions = []
-      const dimensionIndices = []
-      prevState.dimensions.forEach((dim, index) => {
+      /** @type {any} */
+const previousStateDimensions = []
+      /** @type {any} */
+const dimensionIndices = []
+      prevState.dimensions.forEach(/** @param {any} dim @param {any} index */
+(dim, index) => {
         if (isDimensionBinnableAndUsable(dim)) {
           previousStateDimensions.push(dim)
           dimensionIndices.push(index)

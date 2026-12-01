@@ -23,13 +23,13 @@ const state = {
   }
 }
 
-const wrapDispatch = (dispatch) => (action) => {
+const wrapDispatch = (/** @param {any} dispatch */ (dispatch) => (/** @param {any} action */ (action) => {
   if (typeof action === "function") {
     action(dispatch, () => state)
   } else {
     dispatch(action)
   }
-}
+}))
 
 describe("Selector Pill Wrapper Component", () => {
   const props = {

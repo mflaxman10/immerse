@@ -10,6 +10,6 @@ export const available_feature_flags = {}
 
 FEATUREFLAG_DEFINITIONS.forEach((flag) => {
   if (flag.constant) {
-    available_feature_flags[flag.constant] = flag.key
+    ;/** @type {any} */(available_feature_flags)[flag.constant] = flag.key
   }
 })

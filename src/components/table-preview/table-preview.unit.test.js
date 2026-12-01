@@ -31,9 +31,9 @@ describe("TablePreview Component", () => {
   }
 
   it("should call requestTablePreview on mount", () => {
-    props.requestTablePreview = jest.fn()
+    ;/** @type {any} */(props).requestTablePreview = jest.fn()
     render(<TablePreview {...props} />)
-    expect(props.requestTablePreview).toHaveBeenCalled()
+    expect(/** @type {any} */(props).requestTablePreview).toHaveBeenCalled()
   })
 
   it("should render correct number of rows", () => {

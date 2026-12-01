@@ -4,5 +4,5 @@
 import { useSelector } from "react-redux"
 
 export const useCharts = () => {
-  return useSelector((state) => state.charts)
+  return useSelector((state) => /** @type {any} */(state).charts)
 }

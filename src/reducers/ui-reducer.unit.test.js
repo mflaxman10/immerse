@@ -35,7 +35,7 @@ describe("UI Reducer", () => {
   it("should handle the SHOW_MODAL action action type", () => {
     const heading = "TEST"
     const content = "EXAMPLE"
-    const primaryAction = (dispatch) => dispatch("TEST")
+    const primaryAction = (/** @param {any} dispatch */ (dispatch) => dispatch("TEST"))
     const action = showModal({
       heading,
       content,

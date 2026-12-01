@@ -90,6 +90,7 @@ import {
 } from "actions/charts-color-action-creators"
 import { immerseAutoFormatter } from "utils/auto-formatter"
 
+/** @param {any} chartId @param {any} dataSource @param {any} defaults */
 export function createChart(chartId, dataSource, defaults) {
   return {
     type: ActionTypes.CREATE_CHART,
@@ -99,29 +100,30 @@ export function createChart(chartId, dataSource, defaults) {
   }
 }
 
+/** @param {any} chartId @param {any} savedChartState */
 export function resetChartState(
   chartId,
   savedChartState,
   currentChartState = {}
 ) {
-  return async function resetChartStateThunk(dispatch, getState, services) {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ async function resetChartStateThunk(dispatch, getState, services) {
     const { filters, areFiltersInverse, type } = savedChartState
     const dcFlag =
-      currentChartState.dcFlag !== savedChartState.dcFlag &&
+      /** @type {any} */(currentChartState).dcFlag !== savedChartState.dcFlag &&
       savedChartState.dcFlag
         ? savedChartState.dcFlag
-        : currentChartState.dcFlag
+        : /** @type {any} */(currentChartState).dcFlag
     const dcChart = services.get("dc").getChart(dcFlag)
 
-    if ([CHART_TYPES.LINE, CHART_TYPES.HISTOGRAM].includes(type)) {
+    if ([/** @type {any} */(CHART_TYPES).LINE, /** @type {any} */(CHART_TYPES).HISTOGRAM].includes(type)) {
       dispatch(LineChartActions.resetLineChart(chartId, savedChartState))
       return
-    } else if (type === CHART_TYPES.HEAT && dcChart) {
+    } else if (type === /** @type {any} */(CHART_TYPES).HEAT && dcChart) {
       const xDim = savedChartState.dimensions.find(
-        (d) => d.name === HEAT_DIMENSION_X_AXIS_NAME
+        (/** @param {any} d */ (d) => d.name === HEAT_DIMENSION_X_AXIS_NAME)
       )
       const yDim = savedChartState.dimensions.find(
-        (d) => d.name === HEAT_DIMENSION_Y_AXIS_NAME
+        (/** @param {any} d */ (d) => d.name === HEAT_DIMENSION_Y_AXIS_NAME)
       )
       dcChart.x().domain([xDim.currentLowValue, xDim.currentHighValue])
       dcChart.y().domain([yDim.currentLowValue, yDim.currentHighValue])
@@ -156,22 +158,22 @@ export function resetChartState(
        */
       const filtersToRemove = dcChart
         .filters()
-        .filter((f) => !filters.some((savedFilter) => isEqual(f, savedFilter)))
+        .filter((/** @param {any} f */ (f) => !filters.some((/** @param {any} savedFilter */ (savedFilter) => isEqual(f, savedFilter)))))
       const filtersToAdd = filters.filter(
-        (f) =>
-          !dcChart.filters().some((appliedFilter) => isEqual(f, appliedFilter))
+        (/** @param {any} f */ (f) =>
+          !dcChart.filters().some((/** @param {any} appliedFilter */ (appliedFilter) => isEqual(f, appliedFilter))))
       )
       const currentFiltersInverse = dcChart.filtersInverse()
 
       // Yes, both add and remove do the same thing, but order matters for the
       // sake of the above comment.
-      filtersToAdd.forEach((filterValue) => {
+      filtersToAdd.forEach((/** @param {any} filterValue */ (filterValue) => {
         dcChart.filter(filterValue, currentFiltersInverse)
-      })
+      }))
 
-      filtersToRemove.forEach((filterValue) => {
+      filtersToRemove.forEach((/** @param {any} filterValue */ (filterValue) => {
         dcChart.filter(filterValue, currentFiltersInverse)
-      })
+      }))
 
       dcChart.filtersInverse(areFiltersInverse)
 
@@ -182,7 +184,7 @@ export function resetChartState(
         const paletteMappingId = savedChartState.color?.paletteMappingId
         if (paletteMappingId) {
           const mapping = getState().sharedSettings.mappings.find(
-            (m) => m.id === paletteMappingId
+            (/** @param {any} m */ (m) => m.id === paletteMappingId)
           )
           dcChart.customDomain(mapping.mapping.customDomain)
           dcChart.customRange(mapping.mapping.customRange)
@@ -200,8 +202,9 @@ export function resetChartState(
   }
 }
 
+/** @param {any} id @param {any} update */
 export function updateSagaChart(id, update) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     switch (getState().charts[id].type) {
       case "line":
       case "histogram":
@@ -218,6 +221,7 @@ export function clearCharts() {
   }
 }
 
+/** @param {any} key */
 export function removeCountChart(key) {
   return {
     type: ActionTypes.REMOVE_COUNT_CHART,
@@ -225,6 +229,7 @@ export function removeCountChart(key) {
   }
 }
 
+/** @param {any} chartId @param {any} error */
 export function setChartHasError(chartId, error) {
   return {
     type: ActionTypes.SET_CHART_HAS_ERROR,
@@ -234,8 +239,9 @@ export function setChartHasError(chartId, error) {
 }
 
 // this is a not-quite-working POC. Do NOT use this function yet.
+/** @param {any} chartId @param {any} newState */
 export function toggleChartFilters(chartId, newState) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const chart = getState().charts[chartId]
     if (newState === undefined) {
       newState = !chart.enabled
@@ -261,11 +267,12 @@ export function toggleChartFilters(chartId, newState) {
   }
 }
 
+/** @param {any} id */
 export function clearChartFilters(id) {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const state = getState()
 
-    const chartFilters = state.omnifilters.filter((f) => f.chartId === id) || []
+    const chartFilters = state.omnifilters.filter((/** @param {any} f */ (f) => f.chartId === id)) || []
     const filterSets = state.filterZones || []
 
     for (const filter of chartFilters) {
@@ -283,21 +290,21 @@ export function clearChartFilters(id) {
 }
 
 export function clearChartFiltersForAllCharts() {
-  return (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ (dispatch, getState, services) => {
     services
       .get("dc")
       .chartRegistry.listAll()
-      .forEach((chart) => {
+      .forEach((/** @param {any} chart */ (chart) => {
         if (typeof chart.rangeChart === "function" && chart.rangeChart()) {
           chart.rangeChart().filterAll()
         }
         chart.filterAll()
-      })
+      }))
     Object.keys(getState().charts).forEach((chartId) => {
       const chart = getState().charts[chartId]
       // Backend scatter and backend choropleth have additional filter options that need to be reset.
       if (
-        [CHART_TYPES.BACKEND_SCATTER, CHART_TYPES.BACKEND_CHOROPLETH].includes(
+        [/** @type {any} */(CHART_TYPES).BACKEND_SCATTER, /** @type {any} */(CHART_TYPES).BACKEND_CHOROPLETH].includes(
           chart.type
         )
       ) {
@@ -311,6 +318,7 @@ export function clearChartFiltersForAllCharts() {
   }
 }
 
+/** @param {any} chartId @param {any} dcFlag */
 export function setChartDCFlag(chartId, dcFlag) {
   return {
     type: ActionTypes.SET_CHART_DC_FLAG,
@@ -319,8 +327,9 @@ export function setChartDCFlag(chartId, dcFlag) {
   }
 }
 
+/** @param {any} chartId */
 export function duplicateChart(chartId) {
-  return function duplicateChartThunk(dispatch, getState) {
+  return /** @param {any} dispatch @param {any} getState */ function duplicateChartThunk(dispatch, getState) {
     const {
       dashboard: { chartContainers },
       omnifilters,
@@ -331,8 +340,8 @@ export function duplicateChart(chartId) {
     const chart = charts[chartId]
 
     const newChartFilters = omnifilters
-      .filter((f) => f.chartId === chartId && filterTypes.includes(f.appliesTo))
-      .map((f) => {
+      .filter((/** @param {any} f */ (f) => f.chartId === chartId && filterTypes.includes(f.appliesTo)))
+      .map((/** @param {any} f */ (f) => {
         let name = pushid()
         if (f.appliesTo === "CROSSFILTER") {
           // vega combo filters must have a specific name
@@ -348,7 +357,7 @@ export function duplicateChart(chartId) {
           name,
           chartId: newChartId
         }
-      })
+      }))
 
     batch(async () => {
       await dispatch({
@@ -367,9 +376,9 @@ export function duplicateChart(chartId) {
       await dispatch(setFilterX(`${newChartId}`))
       // Duplicate all other chart level and crossfilters
       newChartFilters
-        .filter((f) => !isOldFilter(f))
+        .filter((/** @param {any} f */ (f) => !isOldFilter(f)))
         .forEach(
-          async ({
+          (/** @param {any} param0 */ async ({
             filter,
             layerId,
             name,
@@ -396,7 +405,7 @@ export function duplicateChart(chartId) {
                 setCrossFilter(filter, `${newChartId}`, layerId, name)
               )
             }
-          }
+          })
         )
       await dispatch(copyAnnotations(chartId, newChartId))
 
@@ -413,18 +422,19 @@ export function duplicateChart(chartId) {
     // One last exception for crossfilters on old charts. setFilterX only deals
     // with the new chart, so the original chart needs a redraw.
     const dataSourcesForOldFilters = new Set()
-    newChartFilters.forEach((f) => {
+    newChartFilters.forEach((/** @param {any} f */ (f) => {
       if (isOldFilter(f)) {
         getDataSourcesForFilter(f).forEach((ds) => {
           dataSourcesForOldFilters.add(ds)
         })
       }
-    })
+    }))
 
     doRedrawAll(dispatch, getState, dataSourcesForOldFilters)
   }
 }
 
+/** @param {any} chart */
 function destroy(chart) {
   chart.on("filtered", null)
   chart.filterAll()
@@ -432,19 +442,20 @@ function destroy(chart) {
   chart.destroyChart()
 }
 
+/** @param {any} id @param {any} param1 */
 export function destroyChart(
   id,
   { dcFlag, dataSource, filters, rangeFilter = [], type, layers },
   validRasterChart = true
 ) {
-  return async function destroyChartThunk(dispatch, getState, services) {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ async function destroyChartThunk(dispatch, getState, services) {
     const dc = services.get("dc")
     const chart = dc.getChart(dcFlag)
 
     // TODO[C]: may need to look back at this when doing layered contours
     // not sure why geoheat is treated differently than the rest of the rasters
     // seems like we should keep traditional layer code for contour
-    if (type === CHART_TYPES.GEOHEAT) {
+    if (type === /** @type {any} */(CHART_TYPES).GEOHEAT) {
       dispatch({ type: GeoHeatActions.DESTROY_GEOHEAT, chartId: id })
       return
     }
@@ -452,9 +463,9 @@ export function destroyChart(
       destroy(chart)
       if (layers && layers.length > 1) {
         // multilayer charts, remove all layers' datasources
-        layers.forEach((layer) => {
+        layers.forEach((/** @param {any} layer */ (layer) => {
           dc.chartRegistry.deregister(chart, layer.dataSource)
-        })
+        }))
       } else {
         dc.chartRegistry.deregister(chart, dataSource)
       }
@@ -472,8 +483,9 @@ export function destroyChart(
   }
 }
 
+/** @param {any} chartId */
 export function deleteChart(chartId) {
-  return async function deleteChartThunk(dispatch, getState) {
+  return /** @param {any} dispatch @param {any} getState */ async function deleteChartThunk(dispatch, getState) {
     const currentChart = getState().charts[chartId]
     const notRendering = !getState().dc.renderAll.pending
     const currentTab = getState().dashboard.selectedTabId
@@ -489,6 +501,7 @@ export function deleteChart(chartId) {
   }
 }
 
+/** @param {any} chart @param {any} selector */
 export function shouldDestroyWhenRemoving(chart, selector) {
   if (
     selector.type === "dimensions" &&
@@ -496,12 +509,13 @@ export function shouldDestroyWhenRemoving(chart, selector) {
   ) {
     return true
   } else if (selector.type === "measures") {
-    return selector.index + 1 <= CHARTS[chart.type].minMeasures
+    return selector.index + 1 <= /** @type {any} */(CHARTS)[chart.type].minMeasures
   }
 
   return false
 }
 
+/** @param {any} chart @param {any} param1 */
 function shouldRemoveColorLegendRedrawHook(chart, { type, index }) {
   if (type === "measures" && chart.measures[index].name === "color") {
     return true
@@ -510,6 +524,7 @@ function shouldRemoveColorLegendRedrawHook(chart, { type, index }) {
   }
 }
 
+/** @param {any} type @param {any} rootName */
 export function isSortedSelectorSameTypeAsRemovedSelector(type, rootName) {
   return (
     (type === "measures" && rootName === "col") ||
@@ -518,7 +533,7 @@ export function isSortedSelectorSameTypeAsRemovedSelector(type, rootName) {
 }
 
 export function resetDCErrorState() {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const { render, redraw } = getState().dc
     if (render.error) {
       dispatch(resetSpecificDCState("render"))
@@ -528,7 +543,8 @@ export function resetDCErrorState() {
   }
 }
 
-const removeSelectorFromTable = (
+const removeSelectorFromTable = /** @param {any} dispatch @param {any} chart @param {any} chartId @param {any} dcChart @param {any} selector */
+(
   dispatch,
   chart,
   chartId,
@@ -575,12 +591,13 @@ const removeSelectorFromTable = (
 // remaining afterwards will be one active measure and the +Add button measure
 const MIN_MEASURES = 3
 
+/** @param {any} chartId @param {any} selector */
 export function removeSelector(chartId, selector) {
-  return function removeSelectorThunk(dispatch, getState, services) {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ function removeSelectorThunk(dispatch, getState, services) {
     /* eslint complexity: ["error", 36] */ // this function is too complex. Sorry.
     const chart = getState().charts[chartId]
 
-    if (chart.type === CHART_TYPES.LINE2) {
+    if (chart.type === /** @type {any} */(CHART_TYPES).LINE2) {
       const measures = chart.measures
       const selectorState = chart[selector.type][selector.index]
       const chartIsMultiSource = isChartMultiSource(chart)
@@ -621,7 +638,7 @@ export function removeSelector(chartId, selector) {
 
     if (
       isRasterChartButNotGeoheat(chart.type) &&
-      chart.type !== CHART_TYPES.CONTOUR
+      chart.type !== /** @type {any} */(CHART_TYPES).CONTOUR
     ) {
       const selectorState = chart[selector.type][selector.index]
       if (selector.type === "dimensions") {
@@ -690,7 +707,7 @@ export function removeSelector(chartId, selector) {
       dispatch(
         RasterChartActions.removeDimensionPopupColumns(chartId, selectorState)
       )
-    } else if ([CHART_TYPES.LINE, CHART_TYPES.HISTOGRAM].includes(chart.type)) {
+    } else if ([/** @type {any} */(CHART_TYPES).LINE, /** @type {any} */(CHART_TYPES).HISTOGRAM].includes(chart.type)) {
       if (selector.type === "dimensions") {
         dispatch(
           LineChartActions.removeLineChartDimension(chartId, selector.index)
@@ -710,7 +727,7 @@ export function removeSelector(chartId, selector) {
       removeSelectorFromTable(dispatch, chart, chartId, dcChart, selector)
     }
 
-    if ([CHART_TYPES.GEOHEAT, CHART_TYPES.CONTOUR].includes(chart.type)) {
+    if ([/** @type {any} */(CHART_TYPES).GEOHEAT, /** @type {any} */(CHART_TYPES).CONTOUR].includes(chart.type)) {
       dispatch({ type: GeoHeatActions.DESTROY_GEOHEAT, chartId })
     } else if (shouldDestroyWhenRemoving(chart, selector)) {
       dispatch(removeChartFromParameterUsage(chartId))
@@ -742,8 +759,9 @@ export function removeSelector(chartId, selector) {
   }
 }
 
+/** @param {any} chartId @param {any} selector */
 export function clearSelector(chartId, selector) {
-  return function clearSelectorThunk(dispatch, getState) {
+  return /** @param {any} dispatch @param {any} getState */ function clearSelectorThunk(dispatch, getState) {
     const chart = getState().charts[chartId]
     if (shouldDestroyWhenRemoving(chart, selector)) {
       dispatch(destroyChart(chartId, chart))
@@ -758,23 +776,25 @@ export function clearSelector(chartId, selector) {
   }
 }
 
-export const setDcChartAxisDomain = (chartId, axisType, minMax) => (dispatch) =>
+export const setDcChartAxisDomain = /** @param {any} chartId @param {any} axisType @param {any} minMax */
+(chartId, axisType, minMax) => (/** @param {any} dispatch */ (dispatch) =>
   dispatch({
     type: ActionTypes.SET_DC_CHART_AXIS_DOMAIN,
     chartId,
     axisType,
     minMax
-  })
+  }))
 
+/** @param {any} chartId @param {any} selectorType @param {any} selectorIndex @param {any} setter */
 export function updateSelector(chartId, selectorType, selectorIndex, setter) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     if (selectorType === "dimensions") {
       dispatch(clearChartFilters(chartId))
     }
 
     const chart = getState().charts[chartId]
 
-    if ([CHART_TYPES.LINE, CHART_TYPES.HISTOGRAM].includes(chart.type)) {
+    if ([/** @type {any} */(CHART_TYPES).LINE, /** @type {any} */(CHART_TYPES).HISTOGRAM].includes(chart.type)) {
       if (selectorType === "dimensions") {
         dispatch(
           LineChartActions.updateDimension({
@@ -809,6 +829,7 @@ export function updateSelector(chartId, selectorType, selectorIndex, setter) {
   }
 }
 
+/** @param {any} chartType @param {any} selectorType */
 function shouldDestroyWhenAdding(chartType, selectorType) {
   if (selectorType === "dimensions") {
     return !isRasterChart(chartType)
@@ -817,8 +838,10 @@ function shouldDestroyWhenAdding(chartType, selectorType) {
   }
 }
 
+/** @param {any} type */
 export function addSelector(type) {
-  return (chartId, chartType, index, selector, multiSourceIndex) => (
+  return /** @param {any} chartId @param {any} chartType @param {any} index @param {any} selector @param {any} multiSourceIndex */ (chartId, chartType, index, selector, multiSourceIndex) => /** @param {any} dispatch @param {any} getState @param {any} services */
+(
     dispatch,
     getState,
     services
@@ -832,14 +855,14 @@ export function addSelector(type) {
         .get("crossfilter")
         .getCrossfilter(selector.table)
         .getMinMax(selector.value)
-        .then((minMax) => {
+        .then((/** @param {any} minMax */ (minMax) => {
           dispatch(
             addMeasure(chartId, index, {
               ...selector,
               minMax
             })
           )
-        })
+        }))
       return
     }
 
@@ -881,7 +904,7 @@ export function addSelector(type) {
     //   dispatch(Line2ChartActions.changeDimensionFormat(chartId, index, null))
     // }
 
-    if ([CHART_TYPES.LINE, CHART_TYPES.HISTOGRAM].includes(chartType)) {
+    if ([/** @type {any} */(CHART_TYPES).LINE, /** @type {any} */(CHART_TYPES).HISTOGRAM].includes(chartType)) {
       if (type === "measures") {
         dispatch(LineChartActions.setLineChartMeasure(chartId, selector, index))
         return
@@ -905,7 +928,7 @@ export function addSelector(type) {
 
     if (type === "dimensions") {
       // need to wait all chained logic in addDimension to complete such as min_val/max_val to set in dimension
-      if (chartType === CHART_TYPES.HEAT) {
+      if (chartType === /** @type {any} */(CHART_TYPES).HEAT) {
         selector = {
           ...selector,
           newHeatMapDimension: true
@@ -918,9 +941,9 @@ export function addSelector(type) {
         .then(() => {
           // Post ADD_DIMENSION actions
           const newlyAddedDimension = chart.dimensions[index]
-          if ([CHART_TYPES.GEOHEAT, CHART_TYPES.CONTOUR].includes(chartType)) {
+          if ([/** @type {any} */(CHART_TYPES).GEOHEAT, /** @type {any} */(CHART_TYPES).CONTOUR].includes(chartType)) {
             const actionType =
-              chartType === CHART_TYPES.GEOHEAT
+              chartType === /** @type {any} */(CHART_TYPES).GEOHEAT
                 ? "SET_GEOHEAT_DIMENSION"
                 : "SET_CONTOUR_DIMENSION"
             dispatch({
@@ -949,7 +972,7 @@ export function addSelector(type) {
             }
           } else if (
             isRasterChartButNotGeoheat(chart.type) &&
-            chart.type !== CHART_TYPES.CONTOUR
+            chart.type !== /** @type {any} */(CHART_TYPES).CONTOUR
           ) {
             dispatch(RasterChartActions.setRasterChartDimension(chartId))
 
@@ -961,7 +984,7 @@ export function addSelector(type) {
             // hoverSelectedColumns with dimensions and measures
             dispatch(RasterChartActions.setDimensionPopupColumns(chartId))
           } else if (
-            chartType === CHART_TYPES.LINE2 &&
+            chartType === /** @type {any} */(CHART_TYPES).LINE2 &&
             !isColorDimension(newlyAddedDimension)
           ) {
             // reset x-domain locks for all sources when we're modifying a non-color dimension
@@ -970,7 +993,7 @@ export function addSelector(type) {
         })
     } else {
       // Measure
-      if (chartType === CHART_TYPES.LINE2) {
+      if (chartType === /** @type {any} */(CHART_TYPES).LINE2) {
         dispatch(
           addMeasure(chartId, index, {
             ...selector,
@@ -1023,7 +1046,7 @@ export function addSelector(type) {
       }
 
       // Post ADD_MEASURE actions
-      if (chartType === CHART_TYPES.GEOHEAT) {
+      if (chartType === /** @type {any} */(CHART_TYPES).GEOHEAT) {
         dispatch({
           type: "SET_GEOHEAT_MEASURE",
           index,
@@ -1069,9 +1092,10 @@ export function addSelector(type) {
   }
 }
 
-export const getChartBinningConfig = (chart) =>
+export const getChartBinningConfig = (/** @param {any} chart */ (chart) =>
   chart.dimensions.reduce(
-    (config, d) => ({
+    /** @param {any} config @param {any} d */
+(config, d) => ({
       extract: Boolean(config.extract || d.extract),
       timeBin: d.timeBin || config.timeBin
     }),
@@ -1079,9 +1103,10 @@ export const getChartBinningConfig = (chart) =>
       extract: false,
       timeBin: "auto"
     }
-  )
+  ))
 
-export const updateDimensionsBinningOrExtractStates = (
+export const updateDimensionsBinningOrExtractStates = /** @param {any} chart @param {any} chartId @param {any} dispatch */
+(
   chart,
   chartId,
   dispatch
@@ -1094,6 +1119,7 @@ export const updateDimensionsBinningOrExtractStates = (
   }
 }
 
+/** @param {any} chartId @param {any} chartType @param {any} index @param {any} dimension @param {any} multiSourceIndex */
 export function getDimensionBinning(
   chartId,
   chartType,
@@ -1101,8 +1127,8 @@ export function getDimensionBinning(
   dimension,
   multiSourceIndex
 ) {
-  return (dispatch, getState, services) => {
-    if (BINABLE_TYPES[dimension.type]) {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ (dispatch, getState, services) => {
+    if (/** @type {any} */(BINABLE_TYPES)[dimension.type]) {
       const chart = getState().charts[chartId]
       const table = getDataSource(chart, multiSourceIndex)
 
@@ -1164,6 +1190,7 @@ export function getDimensionBinning(
   }
 }
 
+/** @param {any} chartId @param {any} chartType @param {any} index @param {any} dimension @param {any} multiSourceIndex */
 export function addDimension(
   chartId,
   chartType,
@@ -1171,9 +1198,9 @@ export function addDimension(
   dimension,
   multiSourceIndex
 ) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const chart = getState().charts[chartId]
-    if ([CHART_TYPES.GEOHEAT, CHART_TYPES.CONTOUR].includes(chartType)) {
+    if ([/** @type {any} */(CHART_TYPES).GEOHEAT, /** @type {any} */(CHART_TYPES).CONTOUR].includes(chartType)) {
       return Promise.resolve(
         dispatch({
           type: ActionTypes.ADD_DIMENSION,
@@ -1196,7 +1223,7 @@ export function addDimension(
         multiSourceIndex
       })
 
-      if (chartType === CHART_TYPES.LINE2 && dimension.type === "TIMESTAMP") {
+      if (chartType === /** @type {any} */(CHART_TYPES).LINE2 && dimension.type === "TIMESTAMP") {
         updateDimensionsBinningOrExtractStates(chart, chartId, dispatch)
       }
 
@@ -1213,24 +1240,25 @@ export function addDimension(
   }
 }
 
+/** @param {any} chartId @param {any} index @param {any} timeBinInputVal */
 export function updateTimeBinInputVal(chartId, index, timeBinInputVal) {
-  return function updateTimeBinInputValThunk(dispatch, getState, services) {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ function updateTimeBinInputValThunk(dispatch, getState, services) {
     const prevChartSpec = getState().charts[chartId]
 
-    if (prevChartSpec.type === CHART_TYPES.LINE2) {
+    if (prevChartSpec.type === /** @type {any} */(CHART_TYPES).LINE2) {
       dispatch(Line2ChartActions.setBinning(chartId, timeBinInputVal))
       return
     }
 
-    const updateTimeBinFunc = (a) =>
+    const updateTimeBinFunc = (/** @param {any} a */ (a) =>
       Object.assign({}, a, {
         timeBin: timeBinInputVal,
         extract: false,
         auto: false
-      })
+      }))
 
     if (
-      [CHART_TYPES.LINE, CHART_TYPES.HISTOGRAM].includes(prevChartSpec.type)
+      [/** @type {any} */(CHART_TYPES).LINE, /** @type {any} */(CHART_TYPES).HISTOGRAM].includes(prevChartSpec.type)
     ) {
       dispatch(
         LineChartActions.updateDateTruncInterval(chartId, timeBinInputVal)
@@ -1253,6 +1281,7 @@ export function updateTimeBinInputVal(chartId, index, timeBinInputVal) {
   }
 }
 
+/** @param {any} chartId @param {any} index @param {any} bounds */
 export function updateBinBoundsVal(chartId, index, bounds) {
   const updateBoundsFunc = mergeR({
     currentHighValue: bounds[1],
@@ -1261,17 +1290,18 @@ export function updateBinBoundsVal(chartId, index, bounds) {
   return updateSelectorAction(chartId, "dimensions", index, updateBoundsFunc)
 }
 
+/** @param {any} chartId @param {any} index @param {any} timeBinInputVal */
 export function updateExtractInterval(chartId, index, timeBinInputVal) {
-  return function updateExtractIntervalThunk(dispatch, getState) {
+  return /** @param {any} dispatch @param {any} getState */ function updateExtractIntervalThunk(dispatch, getState) {
     const prevChartSpec = getState().charts[chartId]
 
-    if (prevChartSpec.type === CHART_TYPES.LINE2) {
+    if (prevChartSpec.type === /** @type {any} */(CHART_TYPES).LINE2) {
       dispatch(Line2ChartActions.setExtract(chartId, timeBinInputVal))
       return
     }
     if (
-      prevChartSpec.type === CHART_TYPES.LINE ||
-      prevChartSpec.type === CHART_TYPES.HISTOGRAM
+      prevChartSpec.type === /** @type {any} */(CHART_TYPES).LINE ||
+      prevChartSpec.type === /** @type {any} */(CHART_TYPES).HISTOGRAM
     ) {
       dispatch(LineChartActions.updateExtractInterval(chartId, timeBinInputVal))
     } else {
@@ -1287,11 +1317,12 @@ export function updateExtractInterval(chartId, index, timeBinInputVal) {
   }
 }
 
+/** @param {any} chartId @param {any} value */
 export function addCustomColor(chartId, value) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const chart = getState().charts[chartId]
     const savedPaletteMapping = getState().sharedSettings.mappings.find(
-      (m) => m.id === chart.color.paletteMappingId
+      (/** @param {any} m */ (m) => m.id === chart.color.paletteMappingId)
     )
 
     dispatch({
@@ -1303,11 +1334,12 @@ export function addCustomColor(chartId, value) {
   }
 }
 
+/** @param {any} chartId @param {any} value @param {any} multiSourceIndex */
 export function addCustomColorMultiSource(chartId, value, multiSourceIndex) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const chart = getState().charts[chartId]
     const savedPaletteMapping = getState().sharedSettings.mappings.find(
-      (m) => m.id === chart.color[multiSourceIndex].paletteMappingId
+      (/** @param {any} m */ (m) => m.id === chart.color[multiSourceIndex].paletteMappingId)
     )
     dispatch({
       type: ActionTypes.ADD_CUSTOM_COLOR_MULTI_SOURCE,
@@ -1319,13 +1351,14 @@ export function addCustomColorMultiSource(chartId, value, multiSourceIndex) {
   }
 }
 
+/** @param {any} chartId @param {any} index */
 export function removeCustomColor(chartId, index) {
-  return (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ (dispatch, getState, services) => {
     const { color, dcFlag, isNotDc, showOther, ...chart } = getState().charts[
       chartId
     ]
     const savedPaletteMapping = getState().sharedSettings.mappings.find(
-      (m) => m.id === color.paletteMappingId
+      (/** @param {any} m */ (m) => m.id === color.paletteMappingId)
     )
     dispatch({
       type: ActionTypes.REMOVE_CUSTOM_COLOR,
@@ -1357,14 +1390,15 @@ export function removeCustomColor(chartId, index) {
   }
 }
 
+/** @param {any} chartId @param {any} index @param {any} multiSourceIndex */
 export function removeCustomColorMultiSource(chartId, index, multiSourceIndex) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const state = getState()
     const activeChart = state.charts[chartId]
     const { color, dimensions } = activeChart
     const sourceColorDefinition = color[multiSourceIndex]
     const savedPaletteMapping = getState().sharedSettings.mappings.find(
-      (m) => m.id === sourceColorDefinition.paletteMappingId
+      (/** @param {any} m */ (m) => m.id === sourceColorDefinition.paletteMappingId)
     )
     dispatch({
       type: ActionTypes.REMOVE_CUSTOM_COLOR_MULTI_SOURCE,
@@ -1394,11 +1428,12 @@ export function removeCustomColorMultiSource(chartId, index, multiSourceIndex) {
   }
 }
 
+/** @param {any} chartId @param {any} index @param {any} value @param {any} key @param {any} multiSourceIndex */
 export function setCustomColor(chartId, index, value, key, multiSourceIndex) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const chart = getState().charts[chartId]
     const savedPaletteMapping = getState().sharedSettings.mappings.find(
-      (m) => m.id === chart.color.paletteMappingId
+      (/** @param {any} m */ (m) => m.id === chart.color.paletteMappingId)
     )
     dispatch({
       type: ActionTypes.SET_CUSTOM_COLOR,
@@ -1412,16 +1447,17 @@ export function setCustomColor(chartId, index, value, key, multiSourceIndex) {
   }
 }
 
+/** @param {any} chartId @param {any} value @param {any} key */
 export function setCustomDefaultOtherColorValue(
   chartId,
   value,
   key,
   noSave = false
 ) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const chart = getState().charts[chartId]
     const savedPaletteMapping = getState().sharedSettings?.mappings?.find(
-      (m) => m.id === chart.color.paletteMappingId
+      (/** @param {any} m */ (m) => m.id === chart.color.paletteMappingId)
     )
     dispatch({
       type: ActionTypes.SET_CUSTOM_DEFAULT_OTHER_COLOR,
@@ -1434,6 +1470,7 @@ export function setCustomDefaultOtherColorValue(
   }
 }
 
+/** @param {any} chartId @param {any} value @param {any} key @param {any} multiSourceIndex */
 export function setCustomDefaultOtherColorValueMultiSource(
   chartId,
   value,
@@ -1449,8 +1486,9 @@ export function setCustomDefaultOtherColorValueMultiSource(
   }
 }
 
+/** @param {any} chartId */
 export function toggleOtherMultiSeries(chartId) {
-  return (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ (dispatch, getState, services) => {
     const chart = getState().charts[chartId]
     const { dcFlag, isNotDc } = chart
     const dcChart = services.get("dc").getChart(dcFlag)
@@ -1474,16 +1512,18 @@ export function toggleOtherMultiSeries(chartId) {
   }
 }
 
+/** @param {any} chartId @param {any} multiSourceIndex */
 export function toggleOtherMultiSeriesMultiSource(chartId, multiSourceIndex) {
-  return (dispatch) => {
+  return (/** @param {any} dispatch */ (dispatch) => {
     dispatch({
       type: ActionTypes.TOGGLE_OTHER_MULTI_SOURCE,
       chartId,
       multiSourceIndex
     })
-  }
+  })
 }
 
+/** @param {any} chartId @param {any} domains */
 export function updateMeasureDomains(chartId, domains) {
   return {
     type: ActionTypes.UPDATE_MEASURE_DOMAINS,
@@ -1492,6 +1532,7 @@ export function updateMeasureDomains(chartId, domains) {
   }
 }
 
+/** @param {any} chartId @param {any} shouldBeOn */
 export function togglePercentageView(chartId, shouldBeOn) {
   return {
     type: ActionTypes.TOGGLE_PERCENTAGE_VIEW,
@@ -1500,8 +1541,9 @@ export function togglePercentageView(chartId, shouldBeOn) {
   }
 }
 
+/** @param {any} chartId @param {any} val */
 export function setElasticX(chartId, val) {
-  return (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ (dispatch, getState, services) => {
     dispatch({
       type: ActionTypes.SET_ELASTICX,
       chartId,
@@ -1511,12 +1553,12 @@ export function setElasticX(chartId, val) {
     const dcChart = services.get("dc").getChart(dcFlag)
     if (
       [
-        CHART_TYPES.HISTOGRAM,
-        CHART_TYPES.LINE,
-        CHART_TYPES.BACKEND_SCATTER,
-        CHART_TYPES.HEAT,
-        CHART_TYPES.CROSS_SECTION,
-        CHART_TYPES.CROSS_SECTION_TERRAIN
+        /** @type {any} */(CHART_TYPES).HISTOGRAM,
+        /** @type {any} */(CHART_TYPES).LINE,
+        /** @type {any} */(CHART_TYPES).BACKEND_SCATTER,
+        /** @type {any} */(CHART_TYPES).HEAT,
+        /** @type {any} */(CHART_TYPES).CROSS_SECTION,
+        /** @type {any} */(CHART_TYPES).CROSS_SECTION_TERRAIN
       ].includes(type) &&
       dcChart
     ) {
@@ -1530,8 +1572,9 @@ export function setElasticX(chartId, val) {
   }
 }
 
+/** @param {any} chartId @param {any} val */
 export function setElasticY(chartId, val) {
-  return (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ (dispatch, getState, services) => {
     dispatch({
       type: ActionTypes.SET_ELASTICY,
       chartId,
@@ -1541,12 +1584,12 @@ export function setElasticY(chartId, val) {
     const dcChart = services.get("dc").getChart(dcFlag)
     if (
       [
-        CHART_TYPES.HISTOGRAM,
-        CHART_TYPES.LINE,
-        CHART_TYPES.BACKEND_SCATTER,
-        CHART_TYPES.HEAT,
-        CHART_TYPES.CROSS_SECTION,
-        CHART_TYPES.CROSS_SECTION_TERRAIN
+        /** @type {any} */(CHART_TYPES).HISTOGRAM,
+        /** @type {any} */(CHART_TYPES).LINE,
+        /** @type {any} */(CHART_TYPES).BACKEND_SCATTER,
+        /** @type {any} */(CHART_TYPES).HEAT,
+        /** @type {any} */(CHART_TYPES).CROSS_SECTION,
+        /** @type {any} */(CHART_TYPES).CROSS_SECTION_TERRAIN
       ].includes(type) &&
       dcChart
     ) {
@@ -1556,14 +1599,15 @@ export function setElasticY(chartId, val) {
   }
 }
 
+/** @param {any} dcChart @param {any} measures @param {any} type */
 export function setValueFormatter(dcChart, measures, type) {
   if (!dcChart) {
     return
   }
 
   const measureFormats = measures
-    .filter((d) => d.numberFormat)
-    .map((d) => ({ key: d.label, format: d.numberFormat }))
+    .filter((/** @param {any} d */ (d) => d.numberFormat))
+    .map((/** @param {any} d */ (d) => ({ key: d.label, format: d.numberFormat })))
 
   // Raster chart popup format is on hoverSelectedColumns, not on measures
   if (dcChart.valueFormatter && !isRasterChartButNotGeoheat(type)) {
@@ -1571,14 +1615,14 @@ export function setValueFormatter(dcChart, measures, type) {
   }
 
   if (
-    [CHART_TYPES.LINE, CHART_TYPES.HISTOGRAM, CHART_TYPES.PIE].includes(type)
+    [/** @type {any} */(CHART_TYPES).LINE, /** @type {any} */(CHART_TYPES).HISTOGRAM, /** @type {any} */(CHART_TYPES).PIE].includes(type)
   ) {
     dcChart.redrawAsync()
   } else if (
     [
-      CHART_TYPES.BACKEND_SCATTER,
-      CHART_TYPES.CROSS_SECTION,
-      CHART_TYPES.CROSS_SECTION_TERRAIN
+      /** @type {any} */(CHART_TYPES).BACKEND_SCATTER,
+      /** @type {any} */(CHART_TYPES).CROSS_SECTION,
+      /** @type {any} */(CHART_TYPES).CROSS_SECTION_TERRAIN
     ].includes(type)
   ) {
     if (dcChart.rescale) {
@@ -1590,8 +1634,9 @@ export function setValueFormatter(dcChart, measures, type) {
   }
 }
 
+/** @param {any} chartId */
 export function changeMeasureFormat(chartId) {
-  return function changeMeasureFormatThunk(dispatch, getState, services) {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ function changeMeasureFormatThunk(dispatch, getState, services) {
     const { dcFlag, type, measures, isNotDc } = getState().charts[chartId]
     const dcChart = services.get("dc").getChart(dcFlag)
     if (!isNotDc) {
@@ -1600,13 +1645,14 @@ export function changeMeasureFormat(chartId) {
   }
 }
 
+/** @param {any} dcChart @param {any} dimensions @param {any} type */
 export function setDateFormatter(dcChart, dimensions, type) {
   if (!dcChart) {
     return
   }
   const dimensionFormats = dimensions
-    .filter((d) => d.dateFormat)
-    .map((d) => ({ key: d.label, format: d.dateFormat }))
+    .filter((/** @param {any} d */ (d) => d.dateFormat))
+    .map((/** @param {any} d */ (d) => ({ key: d.label, format: d.dateFormat })))
 
   if (dcChart.dateFormatter) {
     dcChart.dateFormatter(autoFormatter(dimensionFormats))
@@ -1614,11 +1660,11 @@ export function setDateFormatter(dcChart, dimensions, type) {
 
   if (
     [
-      CHART_TYPES.LINE,
-      CHART_TYPES.HISTOGRAM,
-      CHART_TYPES.PIE,
-      CHART_TYPES.BACKEND_SCATTER,
-      CHART_TYPES.HEAT
+      /** @type {any} */(CHART_TYPES).LINE,
+      /** @type {any} */(CHART_TYPES).HISTOGRAM,
+      /** @type {any} */(CHART_TYPES).PIE,
+      /** @type {any} */(CHART_TYPES).BACKEND_SCATTER,
+      /** @type {any} */(CHART_TYPES).HEAT
     ].includes(type)
   ) {
     if (dcChart.redrawAsync) {
@@ -1627,8 +1673,9 @@ export function setDateFormatter(dcChart, dimensions, type) {
   }
 }
 
+/** @param {any} chartId */
 export function changeDimensionFormat(chartId) {
-  return function changeDimensionFormatThunk(dispatch, getState, services) {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ function changeDimensionFormatThunk(dispatch, getState, services) {
     const { dcFlag, type, dimensions, isNotDc } = getState().charts[chartId]
     const dcChart = services.get("dc").getChart(dcFlag)
     if (!isNotDc) {
@@ -1637,6 +1684,7 @@ export function changeDimensionFormat(chartId) {
   }
 }
 
+/** @param {any} chartId */
 export function toggleChartLegend(chartId) {
   return {
     type: ActionTypes.TOGGLE_CHART_LEGEND,
@@ -1644,6 +1692,7 @@ export function toggleChartLegend(chartId) {
   }
 }
 
+/** @param {any} chartIds */
 export function highlightCharts(chartIds) {
   return {
     type: ActionTypes.HIGHLIGHT_CHARTS,
@@ -1651,6 +1700,7 @@ export function highlightCharts(chartIds) {
   }
 }
 
+/** @param {any} chartIds */
 export function dehighlightCharts(chartIds) {
   return {
     type: ActionTypes.DEHIGHLIGHT_CHARTS,
@@ -1658,6 +1708,7 @@ export function dehighlightCharts(chartIds) {
   }
 }
 
+/** @param {any} chartId */
 export function toggleQuickFiltersExpanded(chartId) {
   return {
     type: ActionTypes.TOGGLE_QUICK_FILTERS_EXPANDED,
@@ -1665,14 +1716,16 @@ export function toggleQuickFiltersExpanded(chartId) {
   }
 }
 
-export const initializeColorRamps = (chartId, colorRamps) => ({
+export const initializeColorRamps = /** @param {any} chartId @param {any} colorRamps */
+(chartId, colorRamps) => ({
   type: ActionTypes.INITIALIZE_COLOR_RAMPS,
   chartId,
   colorRamps
 })
 
-export const updateColorRamps = (chartId, position, newBounds) => {
-  return (dispatch, getState) => {
+export const updateColorRamps = /** @param {any} chartId @param {any} position @param {any} newBounds */
+(chartId, position, newBounds) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     dispatch({
       type: ActionTypes.UPDATE_COLOR_RAMPS,
       chartId,

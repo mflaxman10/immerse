@@ -39,6 +39,7 @@ const dcState = {
   }
 }
 
+/** @param {any} chart */
 function createChartState(chart) {
   return {
     [CHART_ID]: {
@@ -47,6 +48,7 @@ function createChartState(chart) {
   }
 }
 
+/** @param {any} state */
 function getState(state) {
   return {
     connection: connectionState,

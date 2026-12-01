@@ -32,7 +32,7 @@ const timeSelectorOptions = [
   }
 ]
 
-export const TimeSelector = ({ duration, callback }) => {
+export const TimeSelector = (/** @param {any} param0 */ ({ duration, callback }) => {
   const [custom, setCustom] = useState(false)
   const [customDuration, setCustomDuration] = useState("")
   // properly set the custom value if we're loading it up.
@@ -73,18 +73,18 @@ export const TimeSelector = ({ duration, callback }) => {
         ) : (
           <CustomSelector
             currentValue={duration}
-            onChange={(v) => {
+            onChange={(/** @param {any} v */ (v) => {
               if (v === "custom") {
                 setCustom(true)
                 setCustomDuration(duration)
               } else {
                 callback(v) // eslint-disable-line
               }
-            }}
+            })}
             options={timeSelectorOptions}
           />
         )}
       </Tooltip>
     </>
   )
-}
+})

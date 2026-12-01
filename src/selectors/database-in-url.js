@@ -3,7 +3,7 @@
 
 import { createSelector } from "reselect"
 
-export const getConnection = (state) => state.connection
+export const getConnection = (/** @param {any} state */ (state) => state.connection)
 
 export const getSessionInfo = createSelector(
   [getConnection],

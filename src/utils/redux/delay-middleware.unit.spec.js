@@ -10,7 +10,8 @@ chai.use(spies)
 import { applyDelay, delay, DELAY_ACTION_TYPE } from "./delay-middleware"
 
 describe("Delay Middleware", () => {
-  let timeout
+  /** @type {any} */
+let timeout
   const middleware = applyDelay()()
 
   before(() => {
@@ -26,7 +27,7 @@ describe("Delay Middleware", () => {
     const next = sinon.spy()
     const action = {}
     middleware(next)(action)
-    expect(next).to.have.been.calledWith(action)
+    ;/** @type {any} */(expect(next).to.have.been).calledWith(action)
   })
 
   it("should pass the delay action to setTimeout if action type is DELAY_ACTION_TYPE", () => {
@@ -36,8 +37,8 @@ describe("Delay Middleware", () => {
     const action = delay(delayed, time)
     middleware(next)(action)
 
-    expect(window.setTimeout).to.have.been.calledWith(delayed, time)
-    expect(next).to.have.not.been.called
+    ;/** @type {any} */(expect(window.setTimeout).to.have.been).calledWith(delayed, time)
+    ;/** @type {any} */(expect(next).to.have.not.been).called
   })
 
   describe("delay action creator", () => {

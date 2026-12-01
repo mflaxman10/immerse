@@ -35,7 +35,8 @@ export default class TextComponent extends Component {
     this.setUpEditor()
   }
 
-  UNSAFE_componentWillUpdate(nextProps) {
+  /** @param {any} nextProps */
+UNSAFE_componentWillUpdate(nextProps) {
     let text = sanitizeHtml(nextProps.text, sanitizeOpts)
     if (nextProps.isEditable !== this.props.isEditable) {
       this.toggleToolbarVisibility(nextProps.isEditable)
@@ -62,9 +63,10 @@ export default class TextComponent extends Component {
     // link (http:// or https:// or mailto:)
     // https://quilljs.com/docs/modules/toolbar/
     class MyLink extends Link {
-      static create(value) {
+      /** @param {any} value */
+static create(value) {
         const node = super.create(value)
-        value = this.sanitize(value)
+        value = /** @type {any} */(this).sanitize(value)
         const hasHref =
           value.includes("http://") ||
           value.includes("https://") ||
@@ -132,7 +134,7 @@ export default class TextComponent extends Component {
       Quill.register({
         "modules/htmlEditButton": htmlEditButton
       })
-      options.modules.htmlEditButton = {
+      ;/** @type {any} */(options.modules).htmlEditButton = {
         msg: "Edit HTML source"
       }
     }
@@ -145,15 +147,15 @@ export default class TextComponent extends Component {
     this.toggleToolbarVisibility(this.props.isEditable)
   }
 
-  setHtml = (html) => {
+  setHtml = (/** @param {any} html */ (html) => {
     this.getEditorNode().innerHTML = sanitizeHtml(html, sanitizeOpts)
-  }
+  })
 
   cacheHtml = () => {
     this.setState({ html: this.getHtml() })
   }
 
-  toggleToolbarVisibility = (shouldBeVisible) => {
+  toggleToolbarVisibility = (/** @param {any} shouldBeVisible */ (shouldBeVisible) => {
     const classList = this.textEditor.getModule("toolbar").container.classList
     if (shouldBeVisible) {
       classList.remove("hidden")
@@ -166,16 +168,16 @@ export default class TextComponent extends Component {
     if (shouldBeVisible) {
       this.textEditor.focus()
     }
-  }
+  })
 
   destroyEditor = () => {
     this.textEditor = null
     this.textEditorRef.innerHTML = null
   }
 
-  setupTextEditorRef = (node) => {
+  setupTextEditorRef = (/** @param {any} node */ (node) => {
     this.textEditorRef = node
-  }
+  })
 
   getEditorNode = () => this.textEditor.container.querySelector(".ql-editor")
 

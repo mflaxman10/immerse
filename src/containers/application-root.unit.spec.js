@@ -56,13 +56,13 @@ const initialState = {
 
 const store = createStore(reducers, initialState)
 
-store.dispatch = action => next => {
+store.dispatch = (/** @param {any} action */ action => (/** @param {any} next */ next => {
   if (typeof action === "function") {
     action(...store)
   } else {
     next(action)
   }
-}
+}))
 
 describe("Root Component", () => {
   describe("UNSAFE_componentWillMount", () => {

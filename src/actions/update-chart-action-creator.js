@@ -7,8 +7,9 @@ import {
 } from "vega/actions/filter-action-creators-crossfilter-interop"
 import * as ActionTypes from "constants/action-types"
 
+/** @param {any} chartId @param {any} params */
 export function updateChart(chartId, params) {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const { charts } = getState()
 
     if (charts[chartId]) {
@@ -16,7 +17,7 @@ export function updateChart(chartId, params) {
       const chart = charts[chartId]
       if (
         charts[chartId].type === "table" &&
-        !chart.dimensions.some((d) => d.value !== undefined) &&
+        !chart.dimensions.some((/** @param {any} d */ (d) => d.value !== undefined)) &&
         params.filters &&
         params.filters.length
       ) {

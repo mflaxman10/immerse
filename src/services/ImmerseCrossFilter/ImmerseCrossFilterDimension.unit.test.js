@@ -36,7 +36,7 @@ describe("ImmerseCrossFilterDimension test suite", () => {
     setStore(store)
     const dim = await getTestDimension(col)
     expect(dim.value()).toEqual(["test_table.colA"])
-    dim.set((a) => a.map((c) => `MAPPED-${c}`))
+    dim.set((/** @param {any} a */ (a) => a.map((/** @param {any} c */ (c) => `MAPPED-${c}`))))
     expect(dim.value()).toEqual(["MAPPED-test_table.colA"])
   })
   it("checks the dimension order", async () => {

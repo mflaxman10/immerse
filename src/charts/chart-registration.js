@@ -31,7 +31,7 @@ const { CHART_ADDON_EXPORT_AS_IMAGE } = getChartAddonTypes()
 
 const defaultAddons = [CHART_ADDON_EXPORT_AS_IMAGE]
 
-export const registerChart = (chartDef) => {
+export const registerChart = (/** @param {any} chartDef */ (chartDef) => {
   if (chartDef.labelsIcons) {
     addChartLabelsIcons(chartDef.type, chartDef.labelsIcons)
   }
@@ -126,4 +126,4 @@ export const registerChart = (chartDef) => {
     visible: chartDef.visible && !isHiddenChartType,
     chartDef
   })
-}
+})

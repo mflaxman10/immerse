@@ -26,9 +26,9 @@ export default class AutocompleteInput extends Component {
     this.setInputState()
   }
 
-  setupInputRef = (node) => {
+  setupInputRef = (/** @param {any} node */ (node) => {
     this.inputRef = node
-  }
+  })
 
   setInputState = () => {
     if (this.props.inputState) {

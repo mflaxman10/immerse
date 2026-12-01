@@ -58,8 +58,9 @@ import { isCrossSectionTerrainEnabled } from "charts/raster-chart/cross-section/
 import { isCrossSectionType } from "charts/raster-chart/cross-section/utils/is-cross-section-type"
 
 const CHART_EDITOR_DATA_SELECTION_PANELS = {}
-export const addChartDataSelectionPanel = (chartType, DataSelectionPanel) => {
-  CHART_EDITOR_DATA_SELECTION_PANELS[chartType] = DataSelectionPanel
+export const addChartDataSelectionPanel = /** @param {any} chartType @param {any} DataSelectionPanel */
+(chartType, DataSelectionPanel) => {
+  ;/** @type {any} */(CHART_EDITOR_DATA_SELECTION_PANELS)[chartType] = DataSelectionPanel
 }
 
 ChartEditor.propTypes = {
@@ -79,7 +80,8 @@ ChartEditor.propTypes = {
   tablePreview: PropTypes.string
 }
 
-export const isMultiLayer = (chart, isPolyRasterEnabled) => {
+export const isMultiLayer = /** @param {any} chart @param {any} isPolyRasterEnabled */
+(chart, isPolyRasterEnabled) => {
   const isPolyRasterAndEnabled =
     isPolyRasterEnabled && chart.type === "backendChoropleth"
 
@@ -95,13 +97,14 @@ export const isMultiLayer = (chart, isPolyRasterEnabled) => {
     "deckgl-linemap",
     "deckgl-geoheat",
     "deckgl-choropleth",
-    CHART_TYPES.CONTOUR,
-    CHART_TYPES.RASTERMAP,
+    /** @type {any} */(CHART_TYPES).CONTOUR,
+    /** @type {any} */(CHART_TYPES).RASTERMAP,
     CHART_TYPE_WINDBARB
   ].includes(chart.type)
   return isMultiLayerType || isPolyRasterAndEnabled || isCrossSectionAndEnabled
 }
 
+/** @param {any} props */
 function ChartEditorLeftPanel(props) {
   if (
     isMultiLayer(props.chart, props.isPolyRasterEnabled) &&
@@ -110,12 +113,13 @@ function ChartEditorLeftPanel(props) {
     return <LayerSelector id={props.id} />
   } else {
     const DataSelectionPanel =
-      CHART_EDITOR_DATA_SELECTION_PANELS[props.chart.type] ??
+      /** @type {any} */(CHART_EDITOR_DATA_SELECTION_PANELS)[props.chart.type] ??
       LegacyChartingDataSelectionPanel
     return <DataSelectionPanel {...props} isMultiLayer={isMultiLayer} />
   }
 }
 
+/** @param {any} param0 */
 export function ChartEditor({
   id,
   isMultiSourceEnabled,
@@ -170,9 +174,9 @@ export function ChartEditor({
     ? convertPositionalIndexMultiSourceIndex(chart, selectedMultiSourcePanel)
     : "0"
 
-  const isLineChart = chart.type === NOT_BE_RENDERED_CHART_TYPES.LINE
+  const isLineChart = chart.type === /** @type {any} */(NOT_BE_RENDERED_CHART_TYPES).LINE
   const lineChartUpdate = () =>
-    actions.updateChartType(id, NOT_BE_RENDERED_CHART_TYPES.LINE2)
+    actions.updateChartType(id, /** @type {any} */(NOT_BE_RENDERED_CHART_TYPES).LINE2)
 
   return (
     <div

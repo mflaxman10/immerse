@@ -3,11 +3,11 @@
 
 import html2canvas from "html2canvas"
 
-export const getChartImageUrl = async (
+export const getChartImageUrl = (/** @param {any} id */ async (
   id,
-  selector = (elementId) => document.getElementById(elementId)
+  selector = (/** @param {any} elementId */ (elementId) => document.getElementById(elementId))
 ) => {
   const canvas = await html2canvas(selector(id))
 
   return canvas.toDataURL("image/png", 1.0)
-}
+})

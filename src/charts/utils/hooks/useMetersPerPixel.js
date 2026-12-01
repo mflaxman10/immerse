@@ -7,7 +7,7 @@ import { useChart } from "./useChart"
 import { useDispatch } from "react-redux"
 import { setSelectorError } from "actions/selector-action-creators"
 
-export const useMetersPerPixel = (chartId) => {
+export const useMetersPerPixel = (/** @param {any} chartId */ (chartId) => {
   const chart = useChart(chartId)
   const dispatch = useDispatch()
   const { mapZoomCenter = {} } = chart
@@ -20,8 +20,8 @@ export const useMetersPerPixel = (chartId) => {
     // Otherwise take a "best guess" using the chart container dimensions + data dimensions
     const chartSelector = `.chart-container.chart-type-${chart.type}`
     const node = document.querySelector(chartSelector)
-    const lonDim = chart?.dimensions?.find((d) => d.name === "Lon")
-    const latDim = chart?.dimensions?.find((d) => d.name === "Lat")
+    const lonDim = chart?.dimensions?.find((/** @param {any} d */ (d) => d.name === "Lon"))
+    const latDim = chart?.dimensions?.find((/** @param {any} d */ (d) => d.name === "Lat"))
     const [minLon, maxLon] = lonDim?.minMax ?? []
     const [minLat, maxLat] = latDim?.minMax ?? []
     const nodeValid = node?.clientWidth >= 0 && node?.clientHeight >= 0
@@ -30,7 +30,7 @@ export const useMetersPerPixel = (chartId) => {
       maxLat &&
       minLon &&
       maxLon &&
-      chart?.dimensions?.every((d) => !d.isError)
+      chart?.dimensions?.every((/** @param {any} d */ (d) => !d.isError))
 
     if (!dimsValid || !nodeValid) {
       return null
@@ -44,11 +44,11 @@ export const useMetersPerPixel = (chartId) => {
     let end = null
     try {
       // If lat/lng are not valid values this will throw
-      start = new mapboxgl.LngLat(minLon, minLat)
+      start = new /** @type {any} */(mapboxgl).LngLat(minLon, minLat)
       // Choose which corner of the box to measure to (horizontal or vertical)
       end = useLat
-        ? new mapboxgl.LngLat(minLon, maxLat)
-        : new mapboxgl.LngLat(maxLon, minLat)
+        ? new /** @type {any} */(mapboxgl).LngLat(minLon, maxLat)
+        : new /** @type {any} */(mapboxgl).LngLat(maxLon, minLat)
     } catch (e) {
       const index = e.message?.includes("latitude") ? 1 : 0
       dispatch(setSelectorError(chartId, { index, type: "dimensions" }))
@@ -59,4 +59,4 @@ export const useMetersPerPixel = (chartId) => {
     const metersPerPixel = Math.round(metersRange / divisor)
     return metersPerPixel
   }
-}
+})

@@ -15,6 +15,7 @@
 /** @type {(options: { connector: any; dashboardId?: any; chartId?: any; keyModifier?: any; tableName?: string }) => any} */
 export let importableCreateQueuedConnector = () => {}
 
+/** @param {any} newImportableCreateQueuedConnector */
 export function populateImportableCreateQueuedConnector(
   newImportableCreateQueuedConnector
 ) {

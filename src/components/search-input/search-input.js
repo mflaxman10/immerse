@@ -11,10 +11,11 @@ SearchInput.propTypes = {
   searchVal: PropTypes.string.isRequired
 }
 
+/** @param {any} param0 */
 export function SearchInput({ updateSearchVal, searchVal, placeholder }) {
-  const onSearch = (e) => {
+  const onSearch = (/** @param {any} e */ (e) => {
     updateSearchVal(e.target.value)
-  }
+  })
   const clearSearch = () => {
     updateSearchVal("")
   }

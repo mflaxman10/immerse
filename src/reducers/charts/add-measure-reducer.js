@@ -16,6 +16,7 @@ import {
 import { compose, inc } from "ramda"
 import { createNewMeasure } from "./helpers/measure-object-helpers"
 
+/** @param {any} state @param {any} param1 */
 export default function addMeasureReducer(state, { chartId, index, measure }) {
   const chart = state[chartId]
   const chartType = chart.type

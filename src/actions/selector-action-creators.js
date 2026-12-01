@@ -21,8 +21,9 @@ import {
 } from "utils/ImmerseSQLPlusPlus/trackable-tokens"
 import { getWindowFunctions } from "utils/windowfuncs"
 
+/** @param {any} chartId @param {any} selectorType */
 export function swapSelectors(chartId, selectorType) {
-  return (hoverIndex, dragIndex) => ({
+  return /** @param {any} hoverIndex @param {any} dragIndex */ (hoverIndex, dragIndex) => ({
     type: ActionTypes.SWAP_SELECTORS,
     chartId,
     selectorType,
@@ -31,6 +32,7 @@ export function swapSelectors(chartId, selectorType) {
   })
 }
 
+/** @param {any} chartId @param {any} selectorType @param {any} selectorIndex @param {any} setter */
 export function updateSelectorAction(
   chartId,
   selectorType,
@@ -46,6 +48,7 @@ export function updateSelectorAction(
   }
 }
 
+/** @param {any} id @param {any} param1 */
 export function setSelectorError(id, { index, type }) {
   return {
     type: ActionTypes.SET_SELECTOR_ERROR,
@@ -55,13 +58,15 @@ export function setSelectorError(id, { index, type }) {
   }
 }
 
+/** @param {any} chartId @param {any} index @param {any} measure */
 export function addMeasure(chartId, index, measure) {
-  return function addMeasureThunk(dispatch) {
+  return /** @param {any} dispatch */ function addMeasureThunk(dispatch) {
     measure.colorType = "quantitative" // because doing count unique category.
     dispatch({ type: ActionTypes.ADD_MEASURE, index, chartId, measure })
   }
 }
 
+/** @param {any} chartId @param {any} chartType @param {any} index @param {any} dimension @param {any} bounds @param {any} cardinality @param {any} elasticX @param {any} elasticY */
 export function setDimensionBinning(
   chartId,
   chartType,
@@ -88,9 +93,10 @@ export function setDimensionBinning(
   }
 }
 
+/** @param {any} tableName */
 function getQueuedConnector(tableName, currentState = {}) {
-  const dashboardId = (currentState.dashboard || {}).id
-  const chartId = (currentState.chartEditor || {}).editId
+  const dashboardId = (/** @type {any} */(currentState).dashboard || {}).id
+  const chartId = (/** @type {any} */(currentState).chartEditor || {}).editId
   return createQueuedConnector({
     connector: Services.get("DbCon"),
     dashboardId,
@@ -99,12 +105,14 @@ function getQueuedConnector(tableName, currentState = {}) {
   })
 }
 
+/** @param {any} column @param {any} table @param {any} currentState */
 export function getColumnType(column, table, currentState) {
   return getQueuedConnector(table, currentState)
     .validateQuery(`SELECT ${column} FROM ${table}`)
-    .then((cols) => cols[0].type)
+    .then((/** @param {any} cols */ (cols) => cols[0].type))
 }
 
+/** @param {any} column @param {any} table @param {any} currentState */
 export function getCustomColumnMetadata(column, table, currentState) {
   // NOTE: this function is called when creating/editing custom SQL, both from
   // within the chart editor, and from the dashboard. Because it is called from
@@ -113,7 +121,7 @@ export function getCustomColumnMetadata(column, table, currentState) {
   const connector = getQueuedConnector(table, currentState)
   return connector
     .validateQuery(`SELECT ${column} FROM ${table}`)
-    .catch((err) => {
+    .catch((/** @param {any} err */ (err) => {
       if (typeof column === "string") {
         const windowfuncs = getWindowFunctions(column)
         if (windowfuncs.length > 0) {
@@ -154,13 +162,14 @@ export function getCustomColumnMetadata(column, table, currentState) {
 
       // if there's no window function, just rethrow the error
       throw err
-    })
-    .then((cols) => {
+    }))
+    .then((/** @param {any} cols */ (cols) => {
       delete cols[0].name
       return cols[0]
-    })
+    }))
 }
 
+/** @param {any} column @param {any} table @param {any} dimension @param {any} geoJoin @param {any} chartType @param {any} currentState */
 export function getCustomColumnMetadataGeoJoin(
   column,
   table, // datasource
@@ -177,7 +186,7 @@ export function getCustomColumnMetadataGeoJoin(
       .validateQuery(
         `SELECT ${column} FROM ${table}, ${geoJoin.table} WHERE ${table}.${dimColumn} = ${geoJoin.table}.${geoJoin.column}`
       )
-      .then((cols) => cols[0])
+      .then((/** @param {any} cols */ (cols) => cols[0]))
   } else {
     const processedColumn = processSQLParameters(column, { trackUsage: false })
     const { factProjections, factAliases, expression } = Services.get(
@@ -185,7 +194,8 @@ export function getCustomColumnMetadataGeoJoin(
     ).parseFactsFromCustomSQL(table, "color", processedColumn)
 
     const projections = factProjections
-      .map((projection, i) => `, ${projection} AS ${factAliases[i]}`)
+      .map(/** @param {any} projection @param {any} i */
+(projection, i) => `, ${projection} AS ${factAliases[i]}`)
       .join("")
 
     return getQueuedConnector(table, currentState)
@@ -199,7 +209,7 @@ export function getCustomColumnMetadataGeoJoin(
       FROM ${geoJoin.table},color
       WHERE color.key = ${geoJoin.table}.${geoJoin.column}`
       )
-      .then((cols) => cols[0])
+      .then((/** @param {any} cols */ (cols) => cols[0]))
   }
 }
 
@@ -221,9 +231,10 @@ export function getCustomColumnMetadataJoinDataSource(
   const query = `SELECT ${processedColumn} AS color0 from ${dataSource}`
   return getQueuedConnector(dataSource, currentState)
     .validateQuery(query)
-    .then((cols) => cols[0])
+    .then((/** @param {any} cols */ (cols) => cols[0]))
 }
 
+/** @param {any} column @param {any} table @param {any} currentState */
 export function getCardinality(
   column,
   table,
@@ -236,22 +247,24 @@ export function getCardinality(
       {},
       token
     )
-    .then(([{ card }]) => card)
+    .then((/** @param {any} param0 */ ([{ card }]) => card))
 }
 
-export const getHeatDimensionBinningAsync = (
+export const getHeatDimensionBinningAsync = /** @param {any} chartId @param {any} chartType @param {any} index @param {any} dimension @param {any} dcChart */
+(
   chartId,
   chartType,
   index,
   dimension,
   dcChart
-) => async (dispatch, getState, services) => {
+) => /** @param {any} dispatch @param {any} getState @param {any} services */
+async (dispatch, getState, services) => {
   const chart = getState().charts[chartId]
   const table = getDataSource(chart)
   const { dimensions } = chart
   const [xDimension, yDimension] = dimensions
 
-  const xPs = BINABLE_TYPES[xDimension.type]
+  const xPs = /** @type {any} */(BINABLE_TYPES)[xDimension.type]
     ? [
         services
           .get("crossfilter")
@@ -270,7 +283,7 @@ export const getHeatDimensionBinningAsync = (
       ]
     : [Promise.resolve(), Promise.resolve()]
 
-  const yPs = BINABLE_TYPES[yDimension.type]
+  const yPs = /** @type {any} */(BINABLE_TYPES)[yDimension.type]
     ? [
         services
           .get("crossfilter")
@@ -307,7 +320,7 @@ export const getHeatDimensionBinningAsync = (
       dcChart.y().domain(yBounds)
     }
   }
-  if (BINABLE_TYPES[dimension.type]) {
+  if (/** @type {any} */(BINABLE_TYPES)[dimension.type]) {
     dispatch(
       setDimensionBinning(
         chartId,
@@ -323,6 +336,7 @@ export const getHeatDimensionBinningAsync = (
   }
 }
 
+/** @param {any} chartId */
 export function discardInactiveSelectors(chartId) {
   return {
     type: ActionTypes.DISCARD_INACTIVE_SELECTORS,
@@ -330,6 +344,7 @@ export function discardInactiveSelectors(chartId) {
   }
 }
 
+/** @param {any} param0 */
 export function getRasterStride({
   latColumn,
   lonColumn,
@@ -366,5 +381,5 @@ export function getRasterStride({
     chartId,
     tableName: table
   })
-  return queuedConnector.queryAsync(query, {}, token).then((cols) => cols[0])
+  return queuedConnector.queryAsync(query, {}, token).then((/** @param {any} cols */ (cols) => cols[0]))
 }

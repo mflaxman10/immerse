@@ -3,7 +3,7 @@
 
 import React from "react"
 
-const IconReplayPause = (props) => (
+const IconReplayPause = (/** @param {any} props */ (props) => (
   <svg
     width="32"
     height="32"
@@ -57,6 +57,6 @@ const IconReplayPause = (props) => (
       </filter>
     </defs>
   </svg>
-)
+))
 
 export default IconReplayPause

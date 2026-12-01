@@ -8,13 +8,15 @@ import TextComponent from "./text-component"
 
 describe("Text widget", () => {
   window.document.getSelection = jest.fn()
-  let fixture = null
+  /** @type {any} */
+let fixture = null
   beforeEach(() => {
     document.querySelector("body").innerHTML = '<div id="chart"></div>'
     fixture = document.querySelector("#chart")
   })
 
-  function mountComponent(givenProps) {
+  /** @param {any} givenProps */
+function mountComponent(givenProps) {
     const props = {
       id: "0",
       updateText: () => {},
@@ -31,8 +33,10 @@ describe("Text widget", () => {
   it("should work without props, default to showing blank editor", () => {
     mountComponent({ isEditable: false })
 
-    const editor = fixture.querySelector(".ql-editor")
-    const toolbar = fixture.querySelector(".ql-toolbar")
+    /** @type {any} */
+const editor = fixture.querySelector(".ql-editor")
+    /** @type {any} */
+const toolbar = fixture.querySelector(".ql-toolbar")
     expect(editor).toBeTruthy()
     expect(toolbar.classList.contains("hidden")).toBeTruthy()
     expect(editor.innerHTML).toEqual("test-text")
@@ -41,7 +45,8 @@ describe("Text widget", () => {
   it("switches to edit mode", () => {
     mountComponent({ isEditable: true })
 
-    const toolbar = fixture.querySelector(".ql-toolbar")
+    /** @type {any} */
+const toolbar = fixture.querySelector(".ql-toolbar")
     expect(toolbar).toBeTruthy()
     expect(toolbar.classList.contains("hidden")).toBeFalsy()
   })
@@ -49,7 +54,8 @@ describe("Text widget", () => {
   it("shows data passed as html", () => {
     mountComponent({ text: "<p>foo</p>" })
 
-    const editor = fixture.querySelector(".ql-editor")
+    /** @type {any} */
+const editor = fixture.querySelector(".ql-editor")
     expect(editor.innerHTML).toEqual("<p>foo</p>")
   })
 
@@ -58,7 +64,8 @@ describe("Text widget", () => {
       isEditable: true,
       id: "1",
       text: "<p>foo</p>",
-      updateText: (html, id) => {
+      updateText: /** @param {any} html @param {any} id */
+(html, id) => {
         expect(html).toEqual("<p>foo</p>")
         expect(id).toEqual("1")
         done()

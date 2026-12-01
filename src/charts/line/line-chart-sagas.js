@@ -20,10 +20,12 @@ import { SET_DC_CHART_AXIS_DOMAIN } from "constants/action-types"
 import { updateChart } from "actions/update-chart-action-creator"
 import { addCustomColorDomain } from "actions/charts-color-action-creators"
 
+/** @param {any} param0 */
 function isSelectorUsable({ value, isError, inactive, loading }) {
   return value && !isError && !inactive && !loading
 }
 
+/** @param {any} chart */
 function selectChartStateForDCChart(chart) {
   return Object.assign({}, chart, {
     measures: filter(isSelectorUsable, chart.measures),
@@ -31,10 +33,11 @@ function selectChartStateForDCChart(chart) {
   })
 }
 
-const selectChart = (id) => ({ charts }) => charts[id]
+const selectChart = (/** @param {any} id */ (id) => (/** @param {any} param0 */ ({ charts }) => charts[id]))
 
+/** @param {any} param0 */
 export function getDimensionBinning({ id, dimension, dataSource }) {
-  if (BINABLE_TYPES[dimension.type]) {
+  if (/** @type {any} */(BINABLE_TYPES)[dimension.type]) {
     return Promise.all([
       Services.get("crossfilter")
         .getCrossfilter(dataSource, id)
@@ -46,6 +49,7 @@ export function getDimensionBinning({ id, dimension, dataSource }) {
   }
 }
 
+/** @param {any} chart @param {any} id @param {any} dcChart */
 export function* updateChartColors(chart, id, dcChart) {
   if (chart.dimensions[1]) {
     yield put(
@@ -73,6 +77,7 @@ export function* updateChartColors(chart, id, dcChart) {
   }
 }
 
+/** @param {any} param0 */
 export function* createAndRenderLineChart({ id, chartSpec }) {
   const node = yield call([document, "getElementById"], `chart${id}`)
   const rangeNode = yield call([document, "getElementById"], `chart${id}-range`)
@@ -96,7 +101,7 @@ export function* createAndRenderLineChart({ id, chartSpec }) {
     const chart = { ...chartSpec, color, measures, dimensions }
     const dcChart = yield call(createLineChartAsync, id, chart, node, rangeNode)
     // eslint-disable-next-line no-underscore-dangle
-    const focus = registry[dcChart.__dcFlag__]
+    const focus = /** @type {any} */(registry)[dcChart.__dcFlag__]
 
     yield call(addLineChartEventListeners, { id }, focus)
 
@@ -116,11 +121,12 @@ export function* createAndRenderLineChart({ id, chartSpec }) {
   }
 }
 
+/** @param {any} action */
 export function* updateLineChart(action) {
   const { dcFlag } = yield select(selectChart(action.id))
   const dcChart = Services.get("dc").getChart(dcFlag)
   if (dcChart) {
-    const focus = registry[dcFlag]
+    const focus = /** @type {any} */(registry)[dcFlag]
     if (action.updates.height) {
       yield call(focus.resize, action.updates.width, action.updates.height)
     } else if (action.updates.renderArea) {
@@ -130,6 +136,7 @@ export function* updateLineChart(action) {
   }
 }
 
+/** @param {any} action */
 export function* updateLineChartWithRange(action) {
   const { dcFlag, ...chart } = yield select(selectChart(action.id))
   const dcChart = Services.get("dc").getChart(dcFlag)
@@ -143,11 +150,13 @@ export function* updateLineChartWithRange(action) {
   }
 }
 
+/** @param {any} param0 */
 export function* removeLineChartMeasure({ id }) {
   const { dcFlag } = yield select(selectChart(id))
   yield* handleDestroyLine({ dcFlag })
 }
 
+/** @param {any} param0 */
 export function* removeLineChartDimension({ id, index }) {
   const { dcFlag, ...chart } = yield select(selectChart(id))
   const dcChart =
@@ -163,6 +172,7 @@ export function* removeLineChartDimension({ id, index }) {
   }
 }
 
+/** @param {any} action */
 export function* setLineChartMeasure(action) {
   try {
     yield put(ActionTypes.addMeasure(action))
@@ -174,7 +184,7 @@ export function* setLineChartMeasure(action) {
       typeof dcFlag === "number" ? Services.get("dc").getChart(dcFlag) : null
 
     if (dcChart) {
-      const focus = registry[dcFlag]
+      const focus = /** @type {any} */(registry)[dcFlag]
       const chartState = selectChartStateForDCChart(chart)
       yield call(focus.updateGroupAggregation, chartState)
       yield call(focus.redrawAsync)
@@ -193,6 +203,7 @@ export function* setLineChartMeasure(action) {
   }
 }
 
+/** @param {any} action */
 export function* handleMeasureAggType(action) {
   try {
     const { dcFlag, ...chart } = yield select(selectChart(action.id))
@@ -200,7 +211,7 @@ export function* handleMeasureAggType(action) {
       typeof dcFlag === "number" ? Services.get("dc").getChart(dcFlag) : null
 
     if (dcChart) {
-      const focus = registry[dcFlag]
+      const focus = /** @type {any} */(registry)[dcFlag]
       const chartState = selectChartStateForDCChart(chart)
       yield call(focus.updateGroupAggregation, chartState)
       yield call(focus.redrawAsync)
@@ -219,6 +230,7 @@ export function* handleMeasureAggType(action) {
   }
 }
 
+/** @param {any} action */
 export function* setLineChartDimension(action) {
   try {
     const { dcFlag, dataSource } = yield select(selectChart(action.id))
@@ -261,10 +273,11 @@ export function* setLineChartDimension(action) {
   }
 }
 
+/** @param {any} action */
 export function* customColorHandler(action) {
   const { dcFlag, type, ...chart } = yield select(selectChart(action.chartId))
   if (type === "line" || type === "histogram") {
-    const dcChart = registry[dcFlag]
+    const dcChart = /** @type {any} */(registry)[dcFlag]
     if (dcChart) {
       const chartState = selectChartStateForDCChart(chart)
       yield call(dcChart.setState, { ...chartState })
@@ -272,10 +285,11 @@ export function* customColorHandler(action) {
   }
 }
 
+/** @param {any} action */
 export function* updateLineChartSolidColor(action) {
   try {
     const { dcFlag } = yield select(selectChart(action.id))
-    const focusChart = registry[dcFlag]
+    const focusChart = /** @type {any} */(registry)[dcFlag]
     focusChart.updateColorSolid(action.updates.color)
     yield call(focusChart.redrawAsync)
   } catch (e) {
@@ -284,10 +298,11 @@ export function* updateLineChartSolidColor(action) {
   }
 }
 
+/** @param {any} param0 */
 function* handleRangeChartToggleOn({ id }) {
   try {
     const { dcFlag, ...chart } = yield select(selectChart(id))
-    const focusChart = registry[dcFlag]
+    const focusChart = /** @type {any} */(registry)[dcFlag]
     focusChart.enableRangeChart({ ...chart, id })
     yield call(focusChart.renderAsync)
   } catch (e) {
@@ -296,10 +311,11 @@ function* handleRangeChartToggleOn({ id }) {
   }
 }
 
+/** @param {any} param0 */
 function* handleRangeChartToggleOff({ id }) {
   try {
     const { dcFlag } = yield select(selectChart(id))
-    const focusChart = registry[dcFlag]
+    const focusChart = /** @type {any} */(registry)[dcFlag]
     if (focusChart) {
       focusChart.disableRangeChart()
     }
@@ -310,10 +326,11 @@ function* handleRangeChartToggleOff({ id }) {
   }
 }
 
+/** @param {any} param0 */
 function* handleExtractUpdate({ id }) {
   try {
     const { dcFlag, ...chart } = yield select(selectChart(id))
-    const focusChart = registry[dcFlag]
+    const focusChart = /** @type {any} */(registry)[dcFlag]
     if (focusChart) {
       focusChart.setExtractInterval(chart.dimensions[0])
       yield call(focusChart.renderAsync)
@@ -324,10 +341,11 @@ function* handleExtractUpdate({ id }) {
   }
 }
 
+/** @param {any} param0 */
 function* handleDateTruncUpdate({ id }) {
   try {
     const { dcFlag, ...chart } = yield select(selectChart(id))
-    const focusChart = registry[dcFlag]
+    const focusChart = /** @type {any} */(registry)[dcFlag]
     if (focusChart) {
       focusChart.setDateTruncInterval(chart.dimensions[0])
       yield call(focusChart.renderAsync)
@@ -338,6 +356,7 @@ function* handleDateTruncUpdate({ id }) {
   }
 }
 
+/** @param {any} action */
 function* handleSeriesDimension(action) {
   try {
     const { dcFlag } = yield select(selectChart(action.id))
@@ -346,7 +365,7 @@ function* handleSeriesDimension(action) {
     yield put(ActionTypes.addDimension({ ...action, loading: false }))
     if (dcChart) {
       const chart = yield select(selectChart(action.id))
-      const focusChart = registry[dcFlag]
+      const focusChart = /** @type {any} */(registry)[dcFlag]
       focusChart.setSeriesDimension(action.id, chart, [
         last(chart.filters),
         last(chart.rangeFilter)
@@ -380,13 +399,15 @@ function* handleSeriesDimension(action) {
   }
 }
 
+/** @param {any} param0 */
 function* handleDestroyLine({ dcFlag }) {
-  const focusChart = registry[dcFlag]
+  const focusChart = /** @type {any} */(registry)[dcFlag]
   if (focusChart) {
     yield call(focusChart.destroyChart)
   }
 }
 
+/** @param {any} param0 */
 function* setDcChartAxisdomain({ chartId, axisType, minMax }) {
   const { dcFlag } = yield select(selectChart(chartId))
   const dcChart =
@@ -397,36 +418,40 @@ function* setDcChartAxisdomain({ chartId, axisType, minMax }) {
   }
 }
 
+/** @param {any} action */
 function* handleBinExtentUpdate(action) {
   const { dcFlag, ...chart } = yield select(selectChart(action.id))
   const dcChart =
     typeof dcFlag === "number" ? Services.get("dc").getChart(dcFlag) : null
   if (dcChart) {
-    const focusChart = registry[dcFlag]
+    const focusChart = /** @type {any} */(registry)[dcFlag]
     yield call(focusChart.updateBinExtent, chart)
     yield call(focusChart.redrawAsync)
   }
 }
 
+/** @param {any} param0 */
 function* handleLineChartReset({ id, spec }) {
   const { dcFlag } = yield select(selectChart(id))
   yield* handleDestroyLine({ dcFlag })
   yield* createAndRenderLineChart({ id, chartSpec: spec })
 }
 
+/** @param {any} param0 */
 function* handleClearFilters({ id }) {
   const { dcFlag } = yield select(selectChart(id))
   const dcChart = Services.get("dc").getChart(dcFlag)
   if (dcChart) {
-    const focus = registry[dcFlag]
+    const focus = /** @type {any} */(registry)[dcFlag]
     yield call(focus.filter, [])
     yield call(focus.redrawAsync)
   }
 }
 
+/** @param {any} param0 */
 function* handleToggleBinning({ id }) {
   const { dcFlag, ...chart } = yield select(selectChart(id))
-  const focusChart = registry[dcFlag]
+  const focusChart = /** @type {any} */(registry)[dcFlag]
   if (focusChart) {
     yield call(focusChart.toggleBinning, chart)
     yield call(focusChart.redrawAsync)

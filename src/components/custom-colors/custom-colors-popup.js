@@ -14,10 +14,10 @@ import { colorShape } from "constants/prop-types"
 
 import "./custom-colors-popup.scss"
 
-const SwatchGroup = ({ colorObjects, onSelect, selectedColor }) => {
+const SwatchGroup = (/** @param {any} param0 */ ({ colorObjects, onSelect, selectedColor }) => {
   return (
     <div className="swatch-group solid">
-      {colorObjects.map((colorObject) => {
+      {colorObjects.map((/** @param {any} colorObject */ (colorObject) => {
         const { key, val } = colorObject
         return (
           <ColorSwatch
@@ -27,17 +27,18 @@ const SwatchGroup = ({ colorObjects, onSelect, selectedColor }) => {
             selected={selectedColor === val[0]}
           />
         )
-      })}
+      }))}
     </div>
   )
-}
+})
 
 export default class CustomColorsPopup extends Component {
   getColorObjects() {
     const { palette } = this.props
 
     if (palette) {
-      return palette.val.map((hex, i) => {
+      return palette.val.map(/** @param {any} hex @param {any} i */
+(hex, i) => {
         return { val: [hex], key: `${hex}${i}` }
       })
     } else {
@@ -50,7 +51,8 @@ export default class CustomColorsPopup extends Component {
   }
 
   getAdditionalColorsObjects() {
-    return this.props.additionalColors.map((hex, i) => {
+    return this.props.additionalColors.map(/** @param {any} hex @param {any} i */
+(hex, i) => {
       return { val: [hex], key: `${hex}${i}` }
     })
   }

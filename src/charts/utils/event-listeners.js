@@ -28,12 +28,14 @@ import {
 
 // ------------------ D3 Event Listeners -----------------------
 
+/** @param {any} param0 @param {any} dcChart @param {any} eventEmitterName */
 export function filteredListener(
-  { id, dispatch = store.dispatch },
+  { id, dispatch = /** @type {any} */(store).dispatch },
   dcChart,
   eventEmitterName
 ) {
-  dcChart.on(eventEmitterName, (chart, filter, areFiltersInverse) => {
+  dcChart.on(eventEmitterName, /** @param {any} chart @param {any} filter @param {any} areFiltersInverse */
+(chart, filter, areFiltersInverse) => {
     let action = null
     const filters = dcChart.filters().slice(0)
     if (dcChart.range && dcChart.range()) {
@@ -57,87 +59,103 @@ export function filteredListener(
   })
 }
 
+/** @param {any} param0 @param {any} dcChart @param {any} eventEmitterName */
 export function binEventListenerForLine(
-  { id, dispatch = store.dispatch },
+  { id, dispatch = /** @type {any} */(store).dispatch },
   dcChart,
   eventEmitterName
 ) {
-  dcChart.on(eventEmitterName, (chart, timeBinInputVal) => {
+  dcChart.on(eventEmitterName, /** @param {any} chart @param {any} timeBinInputVal */
+(chart, timeBinInputVal) => {
     dispatch(syncBinInterval(id, timeBinInputVal))
   })
 }
 
+/** @param {any} param0 @param {any} dcChart @param {any} eventEmitterName */
 export function binEventListener(
-  { id, dispatch = store.dispatch },
+  { id, dispatch = /** @type {any} */(store).dispatch },
   dcChart,
   eventEmitterName
 ) {
-  dcChart.on(eventEmitterName, (chart, timeBinInputVal) => {
+  dcChart.on(eventEmitterName, /** @param {any} chart @param {any} timeBinInputVal */
+(chart, timeBinInputVal) => {
     const action = updateTimeBinInputVal(id, 0, timeBinInputVal)
     dispatch(action)
   })
 }
 
+/** @param {any} param0 @param {any} dcChart @param {any} eventEmitterName */
 export function sortEventListener(
-  { id, dispatch = store.dispatch },
+  { id, dispatch = /** @type {any} */(store).dispatch },
   dcChart,
   eventEmitterName
 ) {
-  dcChart.on(eventEmitterName, (chart, sortColumn) => {
+  dcChart.on(eventEmitterName, /** @param {any} chart @param {any} sortColumn */
+(chart, sortColumn) => {
     const action = updateChart(id, { sortColumn })
     dispatch(action)
   })
 }
 
+/** @param {any} param0 @param {any} dcChart @param {any} eventEmitterName */
 export function alignEventListener(
-  { id, dispatch = store.dispatch },
+  { id, dispatch = /** @type {any} */(store).dispatch },
   dcChart,
   eventEmitterName
 ) {
-  dcChart.on(eventEmitterName, (chart, columnAlignments) => {
+  dcChart.on(eventEmitterName, /** @param {any} chart @param {any} columnAlignments */
+(chart, columnAlignments) => {
     const action = updateChart(id, { columnAlignments })
     dispatch(action)
   })
 }
 
-export function dataFetchListener({ id, dispatch = store.dispatch }, dcChart) {
+/** @param {any} param0 @param {any} dcChart */
+export function dataFetchListener({ id, dispatch = /** @type {any} */(store).dispatch }, dcChart) {
   dcChart.on("dataFetch", () => {
     dispatch(updateChart(id, { loading: true }))
   })
 }
 
-export function dataErrorListener({ id, dispatch = store.dispatch }, dcChart) {
+/** @param {any} param0 @param {any} dcChart */
+export function dataErrorListener({ id, dispatch = /** @type {any} */(store).dispatch }, dcChart) {
   dcChart.on("dataError", () => {
     dispatch(updateChart(id, { loading: false }))
   })
 }
 
-export function postRedrawListener({ id, dispatch = store.dispatch }, dcChart) {
+/** @param {any} param0 @param {any} dcChart */
+export function postRedrawListener({ id, dispatch = /** @type {any} */(store).dispatch }, dcChart) {
   dcChart.on("postRedraw", () => {
     dispatch(updateChart(id, { loading: false }))
   })
 }
 
+/** @param {any} param0 @param {any} dcChart */
 export function setCustomContLegendListener(
-  { id, dispatch = store.dispatch },
+  { id, dispatch = /** @type {any} */(store).dispatch },
   dcChart
 ) {
-  dcChart.on("setCustomContLegend", (chart, event) => {
+  dcChart.on("setCustomContLegend", /** @param {any} chart @param {any} event */
+(chart, event) => {
     dispatch(updateColorLegend(id, { colorDomain: event.detail }))
   })
 }
 
+/** @param {any} param0 @param {any} dcChart */
 export function updateBinBoundsListener(
-  { id, dispatch = store.dispatch },
+  { id, dispatch = /** @type {any} */(store).dispatch },
   dcChart
 ) {
-  dcChart.on("updateBinBounds", (chart, bounds) => {
+  dcChart.on("updateBinBounds", /** @param {any} chart @param {any} bounds */
+(chart, bounds) => {
     dispatch(updateBinBoundsVal(id, 0, bounds))
   })
 }
 
+/** @param {any} param0 @param {any} dcChart */
 export function clearCustomContLegendListener(
-  { id, dispatch = store.dispatch },
+  { id, dispatch = /** @type {any} */(store).dispatch },
   dcChart
 ) {
   dcChart.on("clearCustomContLegend", () => {
@@ -145,43 +163,50 @@ export function clearCustomContLegendListener(
   })
 }
 
-export function preDataListener({ id, dispatch = store.dispatch }, dcChart) {
-  dcChart.on("preData", (chart, domains) => {
+/** @param {any} param0 @param {any} dcChart */
+export function preDataListener({ id, dispatch = /** @type {any} */(store).dispatch }, dcChart) {
+  dcChart.on("preData", /** @param {any} chart @param {any} domains */
+(chart, domains) => {
     dispatch(updateMeasureDomains(id, domains))
   })
 }
 
+/** @param {any} labelEvent @param {any} selectorType @param {any} index @param {any} setValue */
 export function createLabelUpdateFunction(
   labelEvent,
   selectorType,
   index,
   setValue
 ) {
-  return ({ id, dispatch = store.dispatch }, dcChart) => {
-    dcChart.on(labelEvent, (chart, label) => {
+  return /** @param {any} param0 @param {any} dcChart */ ({ id, dispatch = /** @type {any} */(store).dispatch }, dcChart) => {
+    dcChart.on(labelEvent, /** @param {any} chart @param {any} label */
+(chart, label) => {
       dispatch(updateSelectorAction(id, selectorType, index, setValue(label)))
     })
   }
 }
 
-export function elasticYListener({ id, dispatch = store.dispatch }, dcChart) {
-  dcChart.on("elasticY", (chart) => {
+/** @param {any} param0 @param {any} dcChart */
+export function elasticYListener({ id, dispatch = /** @type {any} */(store).dispatch }, dcChart) {
+  dcChart.on("elasticY", (/** @param {any} chart */ (chart) => {
     dispatch(setElasticY(id, chart.elasticY()))
-  })
+  }))
 }
 
-export function elasticXListener({ id, dispatch = store.dispatch }, dcChart) {
-  dcChart.on("elasticX", (chart) => {
+/** @param {any} param0 @param {any} dcChart */
+export function elasticXListener({ id, dispatch = /** @type {any} */(store).dispatch }, dcChart) {
+  dcChart.on("elasticX", (/** @param {any} chart */ (chart) => {
     dispatch(setElasticX(id, chart.elasticX()))
-  })
+  }))
 }
 
-export const heatElasticXListener = (
-  { id, dispatch = store.dispatch },
+export const heatElasticXListener = /** @param {any} param0 @param {any} dcChart */
+(
+  { id, dispatch = /** @type {any} */(store).dispatch },
   dcChart
 ) => {
-  dcChart.on("elasticX", (chart) => {
-    const { charts } = store.getState()
+  dcChart.on("elasticX", (/** @param {any} chart */ (chart) => {
+    const { charts } = /** @type {any} */(store).getState()
     const { type: chartType, dimensions, elasticX } = charts[id]
     if (!elasticX) {
       dispatch(
@@ -192,15 +217,16 @@ export const heatElasticXListener = (
     } else {
       dispatch(setElasticX(id, chart.elasticX()))
     }
-  })
+  }))
 }
 
-export const heatElasticYListener = (
-  { id, dispatch = store.dispatch },
+export const heatElasticYListener = /** @param {any} param0 @param {any} dcChart */
+(
+  { id, dispatch = /** @type {any} */(store).dispatch },
   dcChart
 ) => {
-  dcChart.on("elasticY", (chart) => {
-    const { charts } = store.getState()
+  dcChart.on("elasticY", (/** @param {any} chart */ (chart) => {
+    const { charts } = /** @type {any} */(store).getState()
     const { type: chartType, dimensions, elasticY } = charts[id]
     if (!elasticY) {
       dispatch(
@@ -211,17 +237,19 @@ export const heatElasticYListener = (
     } else {
       dispatch(setElasticY(id, chart.elasticY()))
     }
-  })
+  }))
 }
 
+/** @param {any} axisDomain @param {any} selectorType @param {any} selectorIndex @param {any} createSetter */
 export function createAxisDomainUpdateFunction(
   axisDomain,
   selectorType,
   selectorIndex,
   createSetter
 ) {
-  return ({ id, dispatch = store.dispatch }, dcChart) => {
-    dcChart.on(axisDomain, (chart, domain) => {
+  return /** @param {any} param0 @param {any} dcChart */ ({ id, dispatch = /** @type {any} */(store).dispatch }, dcChart) => {
+    dcChart.on(axisDomain, /** @param {any} chart @param {any} domain */
+(chart, domain) => {
       dispatch({
         type: "UPDATE_SELECTOR",
         chartId: id,
@@ -233,28 +261,32 @@ export function createAxisDomainUpdateFunction(
   }
 }
 
+/** @param {any} param0 @param {any} dcChart */
 export function xAxisDomainListener(
-  { id, dispatch = store.dispatch },
+  { id, dispatch = /** @type {any} */(store).dispatch },
   dcChart
 ) {
-  dcChart.on("xDomain", (chart, domain) => {
+  dcChart.on("xDomain", /** @param {any} chart @param {any} domain */
+(chart, domain) => {
     dispatch(xAxisDomainDimensionUpdate(id, domain))
   })
 }
 
+/** @param {any} event @param {any} action */
 export function mountAction(event, action) {
-  return ({ id }, dcChart) => {
-    dcChart.on(event, (chart, ...data) => {
+  return /** @param {any} param0 @param {any} dcChart */ ({ id }, dcChart) => {
+    dcChart.on(event, (/** @param {any} chart */ (chart, ...data) => {
       action(chart, id, ...data)
-    })
+    }))
   }
 }
 
+/** @param {any} events */
 export function createD3CustomDomainRangeUpdateListener(events) {
-  return ({ id, dispatch = store.dispatch }, dcChart) => {
+  return /** @param {any} param0 @param {any} dcChart */ ({ id, dispatch = /** @type {any} */(store).dispatch }, dcChart) => {
     for (const event of events) {
       dcChart.on(event, () => {
-        const state = store.getState()
+        const state = /** @type {any} */(store).getState()
         const chart = state.charts[id]
         const dimension = chart?.dimensions[0]
 
@@ -284,8 +316,9 @@ export function createD3CustomDomainRangeUpdateListener(events) {
 }
 // ------------------- MapBox Listeners ------------------------
 
+/** @param {any} param0 @param {any} dcChart @param {any} eventEmitterName */
 export function savePositionAndZoomOfMap(
-  { id, dispatch = store.dispatch },
+  { id, dispatch = /** @type {any} */(store).dispatch },
   dcChart,
   eventEmitterName
 ) {

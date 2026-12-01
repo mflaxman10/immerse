@@ -6,7 +6,7 @@ import {
   removeChartAddonFromChart
 } from "chart-addons/chart-addon-action-creators"
 
-export const defaultChartAddonAction = ({
+export const defaultChartAddonAction = (/** @param {any} param0 */ ({
   chartId,
   chartAddonType,
   currentChartAddon,
@@ -18,4 +18,4 @@ export const defaultChartAddonAction = ({
     dispatch(removeChartAddonFromChart(chartId))
     dispatch(addChartAddonToChart(chartId, chartAddonType))
   }
-}
+})

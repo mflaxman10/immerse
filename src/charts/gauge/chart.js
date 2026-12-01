@@ -17,7 +17,8 @@ import "./gauge.scss"
 
 const NUM_DECIMALS = 2
 
-const getColor = (colors, idx, reverse) => {
+const getColor = /** @param {any} colors @param {any} idx @param {any} reverse */
+(colors, idx, reverse) => {
   if (!reverse) {
     return colors[idx]
   } else {
@@ -25,12 +26,13 @@ const getColor = (colors, idx, reverse) => {
   }
 }
 
-const numeric = (v) => {
+const numeric = (/** @param {any} v */ (v) => {
   const num = parseFloat(v, 10)
   return isNaN(num) ? undefined : num
-}
+})
 
-const getRunningStart = (segments, i) => {
+const getRunningStart = /** @param {any} segments @param {any} i */
+(segments, i) => {
   let size = 0
   for (let j = 0; j < i; j++) {
     size += segments[j].size
@@ -38,19 +40,19 @@ const getRunningStart = (segments, i) => {
   return size
 }
 
-const ImmerseGaugeChart = ({ id, chart }) => {
+const ImmerseGaugeChart = (/** @param {any} param0 */ ({ id, chart }) => {
   const data = useChartData(id, { forceAggregate: true })?.[0]
 
   const setBaseFilter = useSetCrossFilter({
     chartId: id,
-    columns: chart.measures.filter((d) => d.name === "base"),
+    columns: chart.measures.filter((/** @param {any} d */ (d) => d.name === "base")),
     name: "base"
   })
   const baseFilter = useSimpleFilters({ chartId: id, name: "base" })
 
   const setWedgeFilter = useSetCrossFilter({
     chartId: id,
-    columns: chart.measures.filter((d) => d.name === "base"),
+    columns: chart.measures.filter((/** @param {any} d */ (d) => d.name === "base")),
     name: "wedge"
   })
   const wedgeFilter = useSimpleFilters({ chartId: id, name: "wedge" })
@@ -79,23 +81,24 @@ const ImmerseGaugeChart = ({ id, chart }) => {
   */
 
   const target =
-    numeric(chart.targetOverride) ?? unfilteredData?.target ?? data?.target
+    numeric(chart.targetOverride) ?? /** @type {any} */(unfilteredData)?.target ?? /** @type {any} */(data)?.target
   const min =
     numeric(chart.minOverride) ??
-    unfilteredData?.minMeter ??
-    data?.minMeter ??
-    (data?.base < 0 ? data?.base * 2 : 0)
-  const val = baseFilter ?? data?.base ?? min
+    /** @type {any} */(unfilteredData)?.minMeter ??
+    /** @type {any} */(data)?.minMeter ??
+    (/** @type {any} */(data)?.base < 0 ? /** @type {any} */(data)?.base * 2 : 0)
+  const val = baseFilter ?? /** @type {any} */(data)?.base ?? min
   const interimMax =
     numeric(chart.maxOverride) ??
-    unfilteredData?.maxMeter ??
-    data?.maxMeter ??
+    /** @type {any} */(unfilteredData)?.maxMeter ??
+    /** @type {any} */(data)?.maxMeter ??
     (val > 0 ? val * 2 : 0)
   const max = interimMax <= min ? min + 1 : interimMax
 
   let runningSize = min
 
-  const createWedgeLabel = (segment, i, showAbsoluteValues = false) => {
+  const createWedgeLabel = /** @param {any} segment @param {any} i */
+(segment, i, showAbsoluteValues = false) => {
     const mySize = runningSize
     runningSize += segment.size * (max - min)
 
@@ -114,7 +117,8 @@ const ImmerseGaugeChart = ({ id, chart }) => {
     numeric(chart.minOverride) !== undefined &&
     numeric(chart.maxOverride) !== undefined
 
-  const wedges = chart.segments.map((segment, i) => ({
+  const wedges = chart.segments.map(/** @param {any} segment @param {any} i */
+(segment, i) => ({
     size: segment.size,
     color:
       !selections.size || selections.has(i)
@@ -125,9 +129,10 @@ const ImmerseGaugeChart = ({ id, chart }) => {
 
   const gaugeVal = typeof val !== "number" ? 0 : val
 
-  const wedgeCallback =
+  /** @type {any} */
+const wedgeCallback =
     canFilterWedges &&
-    ((i) => {
+    ((/** @param {any} i */ (i) => {
       // okay, we're not gonna try to filter on wedges AT ALL unless we've overridden them.
       // there's extra logic we need to resize things appropriately otherwise.
       if (canFilterWedges) {
@@ -139,7 +144,8 @@ const ImmerseGaugeChart = ({ id, chart }) => {
         const selectionsArray = Array.from(selections)
         setSelections(selectionsArray)
 
-        const filters = []
+        /** @type {any} */
+const filters = []
 
         selectionsArray.forEach((selection) => {
           const start = getRunningStart(wedges, selection)
@@ -155,7 +161,7 @@ const ImmerseGaugeChart = ({ id, chart }) => {
 
         setWedgeFilter(filters.length ? filters : undefined)
       }
-    })
+    }))
 
   return (
     <div className="gauge-component" id={`chart${id}`}>
@@ -195,6 +201,6 @@ const ImmerseGaugeChart = ({ id, chart }) => {
       />
     </div>
   )
-}
+})
 
 export default ImmerseGaugeChart

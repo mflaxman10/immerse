@@ -19,7 +19,7 @@ import {
 
 import "@rmwc/icon/icon.css"
 
-const FilterSetsCrossFilter = (props) => {
+const FilterSetsCrossFilter = (/** @param {any} props */ (props) => {
   const { clearFilterSetCrossFilters, omnifilters, selectedFilterSet } = props
   const [paused, setPaused] = useState(isCrossFilterPaused())
 
@@ -27,19 +27,19 @@ const FilterSetsCrossFilter = (props) => {
     selectedFilterSet &&
     Boolean(
       omnifilters.find(
-        (f) => f.appliesTo === "CROSSFILTER" && f.enabled === true
+        (/** @param {any} f */ (f) => f.appliesTo === "CROSSFILTER" && f.enabled === true)
       )
     )
 
-  const clearCrossFilters = (selectedFilterSetId) => {
+  const clearCrossFilters = (/** @param {any} selectedFilterSetId */ (selectedFilterSetId) => {
     if (hasCrossFilters) {
       clearFilterSetCrossFilters(selectedFilterSetId)
     }
-  }
+  })
 
   return (
     <>
-      {!getFeatureFlag(available_feature_flags.KIOSK_MODE) && (
+      {!getFeatureFlag(/** @type {any} */(available_feature_flags).KIOSK_MODE) && (
         <Tooltip content={"Clear crossfilters"} enterDelay={500} align="right">
           <div
             className={cx("clear-cross-filters", {
@@ -52,7 +52,7 @@ const FilterSetsCrossFilter = (props) => {
           </div>
         </Tooltip>
       )}
-      {getFeatureFlag(available_feature_flags.CROSSFILTER_PAUSE_BUTTON) && (
+      {getFeatureFlag(/** @type {any} */(available_feature_flags).CROSSFILTER_PAUSE_BUTTON) && (
         <>
           <Tooltip
             content={paused ? "Run crossfilter" : "Pause crossfilter"}
@@ -78,13 +78,13 @@ const FilterSetsCrossFilter = (props) => {
               />
             </div>
           </Tooltip>
-          {getFeatureFlag(available_feature_flags.REFRESH_COHORTS_BUTTON) && (
+          {getFeatureFlag(/** @type {any} */(available_feature_flags).REFRESH_COHORTS_BUTTON) && (
             <Tooltip content="Refresh cohorts" enterDelay={500} align="right">
               <div
                 className={"clear-cross-filters"}
                 style={{ width: "24px", height: "36px" }}
                 onClick={() => {
-                  window.refreshCohorts()
+                  ;/** @type {any} */(window).refreshCohorts()
                 }}
               >
                 <RMWCIcon
@@ -99,9 +99,9 @@ const FilterSetsCrossFilter = (props) => {
       )}
     </>
   )
-}
+})
 
-FilterSetsCrossFilter.proptypes = {
+;/** @type {any} */(FilterSetsCrossFilter).proptypes = {
   clearFilterSetCrossFilters: PropTypes.func.isRequired,
   omnifilters: PropTypes.arrayOf(PropTypes.object),
   selectedFilterSet: PropTypes.object

@@ -78,7 +78,7 @@ describe("Chart Editor Action Creators", () => {
     it("should not call dispatch if chart is saving", () => {
       hasSaved = true
       maybeRevertChartToOldState(id, hasSaved, savedChart, chart, [])(dispatch, () => ({charts:{}}))
-      expect(dispatch).to.have.not.been.called
+      ;/** @type {any} */(expect(dispatch).to.have.not.been).called
     })
 
     it("should resetChartState when chart hasn not saved", () => {
@@ -93,7 +93,7 @@ describe("Chart Editor Action Creators", () => {
         false,
         savedFilters
       )(dispatch, () => ({charts:{}}))
-      expect(dispatch).to.have.been.calledWith("resetChartState")
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledWith("resetChartState")
       dc.chartRegistry.list().pop()
     })
 
@@ -110,7 +110,7 @@ describe("Chart Editor Action Creators", () => {
         false,
         savedFilters
       )(dispatch, () => ({charts:{}}))
-      expect(dispatch).to.have.been.calledWith("resetChartState")
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledWith("resetChartState")
       dc.chartRegistry.list().pop()
     })
 
@@ -124,7 +124,7 @@ describe("Chart Editor Action Creators", () => {
         chart,
         savedFilters
       )(dispatch, () => ({charts:{}}))
-      expect(dispatch).to.have.been.calledWith("deleteChart")
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledWith("deleteChart")
       dc.chartRegistry.list().pop()
     })
 
@@ -141,7 +141,7 @@ describe("Chart Editor Action Creators", () => {
         false,
         savedFilters
       )(dispatch, () => ({charts:{}}))
-      expect(dispatch).to.have.been.calledWith("removeCountChart")
+      ;/** @type {any} */(expect(dispatch).to.have.been).calledWith("removeCountChart")
       dc.chartRegistry.list().pop()
     })
   })
@@ -150,11 +150,11 @@ describe("Chart Editor Action Creators", () => {
     const chartId = 1
 
     it("should be able to add sources with index > 10", () => {
-      const dispatchHook = (action) => {
+      const dispatchHook = (/** @param {any} action */ (action) => {
         if (action.type === "ADD_MULTI_SOURCE") {
           expect(action.multiSourceIndex).to.eql(11)
         }
-      }
+      })
 
       const getState = () => ({
         charts: {
@@ -179,7 +179,7 @@ describe("Chart Editor Action Creators", () => {
     })
 
     it("should throw an error with invalid indexes", () => {
-      const dispatchHook = (action) => {}
+      const dispatchHook = (/** @param {any} action */ (action) => {})
 
       const getState = () => ({
         charts: {

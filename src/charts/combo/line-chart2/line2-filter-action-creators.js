@@ -3,12 +3,14 @@
 
 import { updateChart } from "actions/update-chart-action-creator"
 
+/** @param {any} chartId @param {any} extent */
 export function setComboChartFilterExtent(chartId, extent) {
-  return (dispatch) => dispatch(updateChart(chartId, { filters: [extent] }))
+  return (/** @param {any} dispatch */ (dispatch) => dispatch(updateChart(chartId, { filters: [extent] })))
 }
 
+/** @param {any} chartId */
 export function clearComboChartFilterExtent(chartId) {
-  return (dispatch) => {
+  return (/** @param {any} dispatch */ (dispatch) => {
     dispatch(updateChart(chartId, { filters: [] }))
-  }
+  })
 }

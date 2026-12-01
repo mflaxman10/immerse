@@ -8,7 +8,7 @@ import AutocompleteInput from "components/autocomplete/autocomplete-input"
 import cx from "classnames"
 import Popover from "components/popover/popover"
 
-const Autocomplete = (props) => (
+const Autocomplete = (/** @param {any} props */ (props) => (
   <div
     className={cx(`autocomplete popout-style ${props.className}`, {
       open: props.isOpen
@@ -50,9 +50,9 @@ const Autocomplete = (props) => (
       </div>
     </Popover>
   </div>
-)
+))
 
-Autocomplete.propTypes = {
+;/** @type {any} */(Autocomplete).propTypes = {
   className: PropTypes.string,
   highlightIndex: PropTypes.number,
   inputOnBlur: PropTypes.func.isRequired,

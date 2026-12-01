@@ -4,5 +4,5 @@
 import { useSelector } from "react-redux"
 
 export const useCachedChartData = ({ chartId, token } = {}) => {
-  return useSelector((state) => state.chartData?.[chartId]?.[token])
+  return useSelector((state) => /** @type {any} */(state).chartData?.[chartId]?.[token])
 }

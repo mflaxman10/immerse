@@ -8,7 +8,8 @@ import { useChart } from "./useChart"
 
 import { updateChart } from "actions/update-chart-action-creator"
 
-export const useChartToggle = (chartId, field) => {
+export const useChartToggle = /** @param {any} chartId @param {any} field */
+(chartId, field) => {
   const dispatch = useDispatch()
   const chart = useChart(chartId)
   return useCallback(() => {

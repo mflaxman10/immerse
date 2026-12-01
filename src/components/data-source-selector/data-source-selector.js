@@ -16,14 +16,14 @@ import { BaseDataSourceSelector } from "./base-data-source-selector"
 import { openJoinManager } from "components/join-manager/join-manager-actions"
 import { useJoinFromParameter } from "components/join-manager/use-join-from-parameter"
 
-export const DataSourceSelector = (props) => {
+export const DataSourceSelector = (/** @param {any} props */ (props) => {
   const dispatch = useDispatch()
-  const tablesList = useSelector((state) => state.tables.list)
-  const loadingTables = useSelector((state) => state.tables.loading)
-  const loadedTables = useSelector((state) => state.tables.loaded)
-  const dataSources = useSelector((state) => state.dashboard.dataSources)
-  const charts = useSelector((state) => state.charts)
-  const joinDataSources = useSelector((state) => state.joinDataSources)
+  const tablesList = useSelector((state) => /** @type {any} */(state).tables.list)
+  const loadingTables = useSelector((state) => /** @type {any} */(state).tables.loading)
+  const loadedTables = useSelector((state) => /** @type {any} */(state).tables.loaded)
+  const dataSources = useSelector((state) => /** @type {any} */(state).dashboard.dataSources)
+  const charts = useSelector((state) => /** @type {any} */(state).charts)
+  const joinDataSources = useSelector((state) => /** @type {any} */(state).joinDataSources)
   const { tables } = useMemo(() => {
     return processTablesListFromDashboardState(
       dataSources,
@@ -34,15 +34,16 @@ export const DataSourceSelector = (props) => {
 
   const clearTablePreview = () => dispatch(initChartEditorTablePreview(null))
 
-  const onHoverPreview = (option) => {
+  const onHoverPreview = (/** @param {any} option */ (option) => {
     if (!Object.values(SourceSelectorOptionKeys).includes(option.value)) {
       dispatch(initChartEditorTablePreview(option.value))
     } else {
       clearTablePreview()
     }
-  }
+  })
 
-  const onSelectDataSource = async (option, multiSourceIndex) => {
+  const onSelectDataSource = /** @param {any} option @param {any} multiSourceIndex */
+async (option, multiSourceIndex) => {
     if (option.value === SourceSelectorOptionKeys.CUSTOM) {
       await dispatch(
         openCustomSourceManager({
@@ -72,8 +73,8 @@ export const DataSourceSelector = (props) => {
     clearTablePreview()
   }
 
-  const isClickOutsideTableInfo = (e) =>
-    e.target.className !== "table-column-body"
+  const isClickOutsideTableInfo = (/** @param {any} e */ (e) =>
+    e.target.className !== "table-column-body")
 
   const joinDataSource = useJoinFromParameter(props.dataSource)
   const parsedDataSource = joinDataSource?.name ?? props.dataSource
@@ -92,6 +93,6 @@ export const DataSourceSelector = (props) => {
       loadedTables={loadedTables}
     />
   )
-}
+})
 
 export default DataSourceSelector

@@ -20,38 +20,45 @@ import {
 } from "components/control-panel/featureflags"
 
 export const getMinRowHeight = () =>
-  getFeatureFlag(available_feature_flags.MINIMIZE_CHART_SIZE) ? 12 : 32
+  getFeatureFlag(/** @type {any} */(available_feature_flags).MINIMIZE_CHART_SIZE) ? 12 : 32
 const MIN_SCREEN_WIDTH = 1024
 const DEFAULT_DASHBOARD_ITEM_HEIGHT_GRID_UNITS = 10
 
+/** @param {any} widget */
 export function _bottom(widget) {
   return widget.y + widget.h
 }
 
+/** @param {any} widget */
 export function _right(widget) {
   return widget.x + widget.w
 }
 
+/** @param {any} cols @param {any} chartColumns */
 export function _calculateW(cols, chartColumns) {
   return cols / chartColumns
 }
 
+/** @param {any} layout @param {any} cols */
 export function _calculateGridDimensions(layout, cols) {
   const w = _calculateW(cols, NUM_DASHBOARD_COLUMNS)
   return [
     cols,
-    layout.reduce((h, el) => (_bottom(el) > h ? _bottom(el) : h), 0) + w
+    layout.reduce(/** @param {any} h @param {any} el */
+(h, el) => (_bottom(el) > h ? _bottom(el) : h), 0) + w
   ]
 }
 
+/** @param {any} dimensions */
 export function _generateEmptyGrid(dimensions) {
   const cols = dimensions[0]
   const rows = dimensions[1]
   return range(0, rows).map(() => range(0, cols).map(() => 0))
 }
 
+/** @param {any} populated */
 function generatePopulatedGrid(populated) {
-  return (el) => {
+  return (/** @param {any} el */ (el) => {
     const topCoord = el.y
     const leftCoord = el.x
     range(0, _bottom(el))
@@ -63,7 +70,7 @@ function generatePopulatedGrid(populated) {
             populated[i][j] = 1
           })
       })
-  }
+  })
 }
 
 export const _populateGrid = curry((layout, emptyGrid) => {
@@ -73,15 +80,18 @@ export const _populateGrid = curry((layout, emptyGrid) => {
 })
 
 // HELPERS
-export const pxToGridUnits = (px, gridSize) => Math.ceil(px / gridSize)
+export const pxToGridUnits = /** @param {any} px @param {any} gridSize */
+(px, gridSize) => Math.ceil(px / gridSize)
 
-export const getChartMinHeight = (chartType, rowHeight) => {
-  const minHeightInPx = CHARTS[chartType]?.minHeight || getMinHeight()
+export const getChartMinHeight = /** @param {any} chartType @param {any} rowHeight */
+(chartType, rowHeight) => {
+  const minHeightInPx = /** @type {any} */(CHARTS)[chartType]?.minHeight || getMinHeight()
   return Math.ceil(minHeightInPx / rowHeight)
 }
 
-export const getChartMinWidth = (chartType, colWidth) => {
-  const minWidthInPx = CHARTS[chartType]?.minWidth || getMinWidth()
+export const getChartMinWidth = /** @param {any} chartType @param {any} colWidth */
+(chartType, colWidth) => {
+  const minWidthInPx = /** @type {any} */(CHARTS)[chartType]?.minWidth || getMinWidth()
   return Math.ceil(minWidthInPx / colWidth)
 }
 
@@ -147,6 +157,7 @@ export function findInsertionSpot(
   return spot
 }
 
+/** @param {any} innerHeight @param {any} innerWidth @param {any} cols @param {any} offset @param {any} numVisibleRows */
 export function calculateGridStates(
   innerHeight,
   innerWidth,
@@ -165,6 +176,6 @@ export function calculateGridStates(
   }
 }
 
-export const isSharingRestricted = ({ isSuperuser, roles, user }) =>
+export const isSharingRestricted = (/** @param {any} param0 */ ({ isSuperuser, roles, user }) =>
   !isSuperuser &&
-  roles.includes(user.restrictedSharingRole || RESTRICTED_SHARING_ROLE)
+  roles.includes(user.restrictedSharingRole || RESTRICTED_SHARING_ROLE))

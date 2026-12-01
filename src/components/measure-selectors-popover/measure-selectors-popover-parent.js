@@ -42,9 +42,10 @@ import { getTablesForDataSource } from "components/join-manager/utils"
 
 export const numValues = compose(
   length,
-  filter((d) => d.value)
+  filter((d) => /** @type {any} */(d).value)
 )
 
+/** @param {any} param0 */
 function notTime({ type }) {
   return type !== "TIMESTAMP" && type !== "DATE"
 }
@@ -57,7 +58,7 @@ const addAllRows = concat([
   }
 ])
 
-const addCustomOptions = (dataSource) =>
+const addCustomOptions = (/** @param {any} dataSource */ (dataSource) =>
   concat([
     {
       label: "Custom SQL Measure",
@@ -74,8 +75,9 @@ const addCustomOptions = (dataSource) =>
       ParameterTypes.GLOBAL_MEASURE,
       parameterDefinitionToOldSelectorMetadata
     )
-  ])
+  ]))
 
+/** @param {any} chartType @param {any} dimensions @param {any} measures @param {any} selectorName @param {any} isNonGeoJoinedChoroplethColorMeasure */
 function maybeAddAllRows(
   chartType,
   dimensions,
@@ -95,8 +97,8 @@ function maybeAddAllRows(
       // These charts + a join datasource get auto grouped, so should
       // allow the # Records option
       const isAutoGroupedType = [
-        CHART_TYPES.BACKEND_CHOROPLETH,
-        CHART_TYPES.LINEMAP
+        /** @type {any} */(CHART_TYPES).BACKEND_CHOROPLETH,
+        /** @type {any} */(CHART_TYPES).LINEMAP
       ].includes(chartType)
       const isGeoSelector = selectorName === "geo"
       if (isAutoGroupedType && measures[0]?.is_join && !isGeoSelector) {
@@ -115,7 +117,7 @@ function maybeAddAllRows(
               chartType.startsWith("deckgl"))) ||
           chartType === "linemap" ||
           isCrossSectionType(chartType) ||
-          chartType === CHART_TYPES.CONTOUR ||
+          chartType === /** @type {any} */(CHART_TYPES).CONTOUR ||
           chartType === CHART_TYPE_WINDBARB
         )
       }
@@ -125,6 +127,7 @@ function maybeAddAllRows(
   )
 }
 
+/** @param {any} chartType @param {any} selectorName @param {any} dataSource */
 function maybeAddCustomOptions(chartType, selectorName, dataSource) {
   return ifElse(
     () => {
@@ -140,11 +143,12 @@ function maybeAddCustomOptions(chartType, selectorName, dataSource) {
   )
 }
 
-const filterNonDictString = (measure) => !isNonDictString(measure)
-const filterisArrayColumn = (measure) => !isArrayColumn(measure)
-const filterDefaultTypes = (measure) => DEFAULT_SELECTOR_TYPES[measure.type]
-const filterNonNumericalTypes = (measure) => ALL_NUMERICAL_TYPES[measure.type]
+const filterNonDictString = (/** @param {any} measure */ (measure) => !isNonDictString(measure))
+const filterisArrayColumn = (/** @param {any} measure */ (measure) => !isArrayColumn(measure))
+const filterDefaultTypes = (/** @param {any} measure */ (measure) => /** @type {any} */(DEFAULT_SELECTOR_TYPES)[measure.type])
+const filterNonNumericalTypes = (/** @param {any} measure */ (measure) => /** @type {any} */(ALL_NUMERICAL_TYPES)[measure.type])
 
+/** @param {any} chartType @param {any} dimensions @param {any} selectorName @param {any} isNonGeoJoinedChoroplethColorMeasure */
 export function maybeFilterMeasures(
   chartType,
   dimensions,
@@ -153,8 +157,8 @@ export function maybeFilterMeasures(
 ) {
   const currentMeasure =
     selectorName === "postFilter"
-      ? CHARTS[chartType].postFilters
-      : CHARTS[chartType].measures
+      ? /** @type {any} */(CHARTS)[chartType].postFilters
+      : /** @type {any} */(CHARTS)[chartType].measures
   const selector = find(
     (measure) => measure.name === selectorName,
     currentMeasure
@@ -180,6 +184,7 @@ export function maybeFilterMeasures(
   )
 }
 
+/** @param {any} chartType @param {any} dimensions @param {any} selectorName */
 export function finalFilter(chartType, dimensions, selectorName) {
   const shouldRemoveAllRows =
     !isEmpty(dimensions) &&
@@ -188,6 +193,7 @@ export function finalFilter(chartType, dimensions, selectorName) {
   return filter(shouldRemoveAllRows ? isNotStar : T)
 }
 
+/** @param {any} chartType @param {any} dimensions @param {any} measures @param {any} selectorName @param {any} isNonGeoJoinedChoroplethColorMeasure @param {any} dataSource */
 function selectOptions(
   chartType,
   dimensions,
@@ -216,14 +222,17 @@ function selectOptions(
   )
 }
 
+/** @param {any} selector */
 function isNotStar(selector) {
   return Boolean(selector.value) && selector.value !== "*"
 }
 
+/** @param {any} dimensions */
 function hasValues(dimensions) {
-  return dimensions.some((dim) => Boolean(dim.value) && !dim.inactive)
+  return dimensions.some((/** @param {any} dim */ (dim) => Boolean(dim.value) && !dim.inactive))
 }
 
+/** @param {any} chart @param {any} selectorName */
 function includeGeoJoinSources(chart, selectorName) {
   // TODO(adb): Specify the join dimension in the chart spec rather than hardcoding the first dimension as the join dimension here
   if (!chart.geoJoin || !chart.geoJoin.column) {
@@ -232,14 +241,15 @@ function includeGeoJoinSources(chart, selectorName) {
   if (!path(["dimensions", 0, "value"], chart)) {
     return false
   }
-  const MEASURES = CHARTS[chart.type].measures
+  const MEASURES = /** @type {any} */(CHARTS)[chart.type].measures
   const maybeIncludeJoinDataSources = view(
     lensPath([0, "includeJoinDataSources"]),
-    MEASURES.filter((MEASURE) => MEASURE.name === selectorName)
+    MEASURES.filter((/** @param {any} MEASURE */ (MEASURE) => MEASURE.name === selectorName))
   )
   return maybeIncludeJoinDataSources === true
 }
 
+/** @param {any} selector @param {any} dimensions @param {any} chartType @param {any} isNonGeoJoinedChoroplethColorMeasure */
 export function usesAggType(
   selector,
   dimensions,
@@ -255,7 +265,7 @@ export function usesAggType(
     CONTOUR,
     LINEMAP
   } = CHART_TYPES
-  const invalidSelectorType = TEXT_AND_BOOL_TYPES[selector.type]
+  const invalidSelectorType = /** @type {any} */(TEXT_AND_BOOL_TYPES)[selector.type]
   const hasDimsOrExemptType =
     hasValues(dimensions) ||
     [IFRAME, GAUGE, NUMBER, CHOROPLETH, BACKEND_CHOROPLETH, LINEMAP].includes(
@@ -278,12 +288,14 @@ export function usesAggType(
 //    2. The choropleth is not currently geojoined
 // * Exception: When the datasource is already a join (will replace current geo join functionality)
 //    we need to aggregate the color measure
-export const getIsNonGeoJoinedChoroplethColorMeasure = (chart, selector) =>
+export const getIsNonGeoJoinedChoroplethColorMeasure = /** @param {any} chart @param {any} selector */
+(chart, selector) =>
   (chart.type === "backendChoropleth" || chart.type === "choropleth") &&
   selector.name === "color" &&
   !chart.geoJoin &&
   !selector.is_join
 
+/** @param {any} param0 @param {any} param1 */
 export function mapStateToProps(
   { charts, dashboard: { dataSources, joinTable } },
   {

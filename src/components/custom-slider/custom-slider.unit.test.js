@@ -61,7 +61,7 @@ describe("Custom Slider Component", () => {
 
     fireEvent.focus(input)
     fireEvent.change(input, { target: { value: "8" } })
-    expect(input.value).toEqual("8")
+    expect(/** @type {any} */(input).value).toEqual("8")
 
     fireEvent.blur(input)
     expect(onValueChange).toHaveBeenCalledWith(8)
@@ -78,7 +78,7 @@ describe("Custom Slider Component", () => {
     )
     const form = container.querySelector(".input-wrap.end form")
     const input = getByTestId("slider-input")
-    input.value = "5"
+    ;/** @type {any} */(input).value = "5"
 
     fireEvent.submit(form)
     expect(onValueChange).toHaveBeenCalledWith(5)
@@ -108,7 +108,7 @@ describe("Custom Slider Component", () => {
 
     const form = container.querySelector(".input-wrap.end form")
     const input = getByTestId("slider-input")
-    input.value = "asdfasdfadsf"
+    ;/** @type {any} */(input).value = "asdfasdfadsf"
 
     fireEvent.submit(form)
 
@@ -139,7 +139,7 @@ describe("Custom Slider Component", () => {
 
     const form = container.querySelector(".input-wrap.start form")
     const startInput = container.querySelector(".start-input")
-    startInput.value = "5"
+    ;/** @type {any} */(startInput).value = "5"
 
     fireEvent.submit(form)
 
@@ -170,7 +170,7 @@ describe("Custom Slider Component", () => {
 
     const form = container.querySelector(".input-wrap.start form")
     const startInput = container.querySelector(".start-input")
-    startInput.value = "100"
+    ;/** @type {any} */(startInput).value = "100"
 
     fireEvent.submit(form)
 

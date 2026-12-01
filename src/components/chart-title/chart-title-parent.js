@@ -7,6 +7,7 @@ import { createAutoTitle } from "./chart-title-helpers"
 import { updateChart } from "actions/update-chart-action-creator"
 import { makeGetParameterValuesForChart } from "components/parameters/selectors"
 
+/** @param {any} state @param {any} param1 */
 export function mapStateToProps(state, { id }) {
   const {
     currentLayer,
@@ -39,9 +40,10 @@ export function mapStateToProps(state, { id }) {
   }
 }
 
+/** @param {any} dispatch @param {any} param1 */
 export function mapDispatchToProps(dispatch, { id }) {
   return {
-    updateChartTitle: (title) =>
+    updateChartTitle: (/** @param {any} title */ (title) =>
       dispatch(
         updateChart(id, {
           title,
@@ -49,7 +51,7 @@ export function mapDispatchToProps(dispatch, { id }) {
           // from auto-pending
           copyNumber: 0
         })
-      )
+      ))
   }
 }
 

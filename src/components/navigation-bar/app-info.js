@@ -14,6 +14,7 @@ AppInfo.propTypes = {
   isRenderingEnabled: PropTypes.bool
 }
 
+/** @param {any} props */
 export default function AppInfo(props) {
   return (
     <div className="app-info-content" data-testid={appInfoContentTestId}>

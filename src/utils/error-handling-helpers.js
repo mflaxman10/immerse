@@ -35,7 +35,7 @@ export const BACKEND_ERROR_SESSION_NOT_VALID = "Session not valid"
 // NOTE: It would be lovely to move this into heavyai-connector and not have to call
 // this helper function all over Immerse. But that might break other apps using heavyai-connector
 // that are relying on the check for `.error_msg` or `.message`
-export const getErrorMessageFromBackendError = (
+export const getErrorMessageFromBackendError = (/** @param {any} error */ (
   error,
   // Various areas of the code like to define their own default strings. This lets them
   // do that, or fallback to a generic default.
@@ -52,7 +52,7 @@ export const getErrorMessageFromBackendError = (
   }
 
   return message || customDefault || DEFAULT_ERROR_MESSAGE
-}
+})
 
 const ERROR_TYPE_TO_HEADING_MAP = {
   [CONNECTION_TIMEOUT_ERROR]: allErrorMsgs.CONNECTION_TIMEOUT_ERROR_HEADING,
@@ -80,5 +80,5 @@ const ERROR_TYPE_TO_HEADING_MAP = {
 
 // TODO: We might want to consider adding logging here if an unexpected errorType is passed;
 // ideally we never show this generic default
-export const getErrorHeadingFromErrorType = (errorType) =>
-  ERROR_TYPE_TO_HEADING_MAP[errorType] || "An Error Occurred"
+export const getErrorHeadingFromErrorType = (/** @param {any} errorType */ (errorType) =>
+  /** @type {any} */(ERROR_TYPE_TO_HEADING_MAP)[errorType] || "An Error Occurred")

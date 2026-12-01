@@ -12,7 +12,7 @@ import {
   useOnValueChangeWithChartStyle
 } from "charts/utils/shared-chart-settings-handlers"
 
-const LineChartSettings = (props) => {
+const LineChartSettings = (/** @param {any} props */ (props) => {
   const onValueChangeWithRangeChart = useOnValueChangeWithRangeChart(
     props.id,
     props.dispatch,
@@ -70,6 +70,6 @@ const LineChartSettings = (props) => {
       />
     </div>
   )
-}
+})
 
 export default LineChartSettings

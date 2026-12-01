@@ -22,27 +22,31 @@ describe("App Info", () => {
       }
     }
 
-    let component = null
+    /** @type {any} */
+let component = null
 
     beforeEach(() => {
       component = <AppInfo {...props} />
     })
 
     it("should render the component", () => {
-      const { getByTestId } = renderWithRedux(component, null, state)
+      /** @type {any} */
+const { getByTestId } = renderWithRedux(component, null, state)
       expect(getByTestId(appInfoContentTestId)).toBeTruthy()
       expect(getByTestId(appInfoContentTestId).tagName).toBe("DIV")
     })
 
     it("should render three list elements with full props", () => {
-      const { getByTestId } = renderWithRedux(component, null, state)
+      /** @type {any} */
+const { getByTestId } = renderWithRedux(component, null, state)
       expect(
         getByTestId(appInfoSpecsTestId).querySelectorAll("li").length
       ).toBe(3)
     })
 
     it("should show backend rendering enabled", () => {
-      const { getByText } = renderWithRedux(component, null, state)
+      /** @type {any} */
+const { getByText } = renderWithRedux(component, null, state)
       expect(getByText("Backend Rendering Enabled")).toBeInTheDocument()
     })
 
@@ -75,20 +79,23 @@ describe("App Info", () => {
       }
     }
 
-    let component = null
+    /** @type {any} */
+let component = null
 
     beforeEach(() => {
       component = <AppInfo {...nullProps} />
     })
 
     it("should render the component", () => {
-      const { getByTestId } = renderWithRedux(component, null, state)
+      /** @type {any} */
+const { getByTestId } = renderWithRedux(component, null, state)
       expect(getByTestId(appInfoContentTestId)).toBeTruthy()
       expect(getByTestId(appInfoContentTestId).tagName).toBe("DIV")
     })
 
     it("should render no list elements with undefined props", () => {
-      const { getByTestId } = renderWithRedux(component, null, state)
+      /** @type {any} */
+const { getByTestId } = renderWithRedux(component, null, state)
       expect(
         getByTestId(appInfoSpecsTestId).querySelectorAll("li").length
       ).toBe(0)

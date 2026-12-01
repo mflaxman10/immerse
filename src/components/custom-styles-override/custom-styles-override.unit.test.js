@@ -42,7 +42,7 @@ describe("CustomStylesOverride", () => {
 
     const styleEl = container.querySelector("#servers-json-styles")
     expect(styleEl.textContent).toContain(
-      state.connection.user.customStyles.buttonPrimaryColor
+      /** @type {any} */(state.connection.user.customStyles).buttonPrimaryColor
     )
   })
 })

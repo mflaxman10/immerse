@@ -8,9 +8,10 @@ import SqlEditorDataViewer from "components/sql-editor/sql-editor-data-viewer"
 
 const DEFAULT_HEIGHT = 320
 
-const generateURL = ({ protocol, host, port }) => `${protocol}//${host}:${port}`
+const generateURL = (/** @param {any} param0 */ ({ protocol, host, port }) => `${protocol}//${host}:${port}`)
 
-export const mapStateToProps = (
+export const mapStateToProps = /** @param {any} param0 @param {any} ownProps */
+(
   { connection: { sessionId, user, isCluster } },
   ownProps
 ) => ({
@@ -23,12 +24,12 @@ export const mapStateToProps = (
   isCluster
 })
 
-const eventHandlers = ({ query, queryId, sessionId, url, ...rest }) => ({
+const eventHandlers = (/** @param {any} param0 */ ({ query, queryId, sessionId, url, ...rest }) => ({
   queryId,
   ...rest
-})
+}))
 
-const withViewerHeightState = (Component) => (props) => {
+const withViewerHeightState = (/** @param {any} Component */ (Component) => (/** @param {any} props */ (props) => {
   const [viewerHeight, setViewerHeight] = useState(DEFAULT_HEIGHT)
   return (
     <Component
@@ -37,11 +38,11 @@ const withViewerHeightState = (Component) => (props) => {
       setViewerHeight={setViewerHeight}
     />
   )
-}
+}))
 
-const withEventHandlerProps = (Component) => (props) => (
+const withEventHandlerProps = (/** @param {any} Component */ (Component) => (/** @param {any} props */ (props) => (
   <Component {...eventHandlers(props)} />
-)
+)))
 
 export default compose(
   withViewerHeightState,

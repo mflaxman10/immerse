@@ -40,6 +40,7 @@ import { addParameterToPanel } from "components/parameters/actions/parameter-vis
 import { isCustomSqlParameter } from "components/parameters/parameters-types"
 import { getTablesForDataSource } from "components/join-manager/utils"
 
+/** @param {any} tableName */
 export function initChartEditorTablePreview(tableName) {
   return {
     type: INIT_CHART_EDITOR_TABLE_PREVIEW,
@@ -47,6 +48,7 @@ export function initChartEditorTablePreview(tableName) {
   }
 }
 
+/** @param {any} tableName */
 export function setChartEditorTablePreview(tableName) {
   return {
     type: SET_CHART_EDITOR_TABLE_PREVIEW,
@@ -54,6 +56,7 @@ export function setChartEditorTablePreview(tableName) {
   }
 }
 
+/** @param {any} savedDataSources */
 export function saveDataSources(savedDataSources) {
   return {
     type: "SAVE_DATASOURCES",
@@ -61,12 +64,13 @@ export function saveDataSources(savedDataSources) {
   }
 }
 
+/** @param {any} chartId */
 export function saveCurrentChart(chartId, chart = {}) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const filtersForChart = getState().omnifilters.filter(
-      (f) =>
+      (/** @param {any} f */ (f) =>
         (f.appliesTo === "CHART" || f.appliesTo === "CROSSFILTER") &&
-        f.chartId === chartId
+        f.chartId === chartId)
     )
 
     dispatch({
@@ -78,6 +82,7 @@ export function saveCurrentChart(chartId, chart = {}) {
   }
 }
 
+/** @param {any} charts */
 export function saveChartsSnapshot(charts) {
   return {
     type: SAVE_CHARTS_SNAPSHOT,
@@ -91,8 +96,9 @@ export function setChartEditorToInitialState() {
   }
 }
 
+/** @param {any} chartId @param {any} chartType */
 export function applyChartEdits(chartId, chartType) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     // when we're sucessfully leaving the chart editor, yank out  all the params this chart uses
     const params = Object.keys(
       makeGetParameterValuesForChart(getState())(chartId)
@@ -115,6 +121,7 @@ export function applyChartEdits(chartId, chartType) {
   }
 }
 
+/** @param {any} chartId @param {any} chartType */
 export function cancelChartEdits(chartId, chartType) {
   return {
     type: CANCEL_CHART_EDITS,
@@ -123,25 +130,29 @@ export function cancelChartEdits(chartId, chartType) {
   }
 }
 
-export const revertFilters = (savedChart, chartId) =>
+export const revertFilters = /** @param {any} savedChart @param {any} chartId */
+(savedChart, chartId) =>
   updateChart(chartId, {
     areFiltersInverse: false,
     filters: [...savedChart.filters]
   })
 
-export const revertRangeFilters = (savedChart, chartId) =>
+export const revertRangeFilters = /** @param {any} savedChart @param {any} chartId */
+(savedChart, chartId) =>
   updateChart(chartId, {
     areFiltersInverse: false,
     rangeFilter: [...savedChart.rangeFilter]
   })
 
-const resetChartsUsingParameterizedCustomDimensions = (
+const resetChartsUsingParameterizedCustomDimensions = /** @param {any} parametersSnapshot @param {any} savedCharts */
+(
   parametersSnapshot,
   savedCharts
-) => async (dispatch, getState) => {
+) => /** @param {any} dispatch @param {any} getState */
+async (dispatch, getState) => {
   const definitions = getParameterDefinitions(getState())
   const customSelectorParameters = Object.keys(definitions).filter((p) =>
-    isCustomSqlParameter(definitions[p])
+    isCustomSqlParameter(/** @type {any} */(definitions)[p])
   )
   const getParameterUsage = makeGetParameterUsage({
     parameters: parametersSnapshot
@@ -162,7 +173,8 @@ const resetChartsUsingParameterizedCustomDimensions = (
   )
 }
 
-const revertSelectorParameters = (parametersSnapshot, savedCharts) => async (
+const revertSelectorParameters = /** @param {any} parametersSnapshot @param {any} savedCharts */
+(parametersSnapshot, savedCharts) => (/** @param {any} dispatch */ async (
   dispatch
 ) => {
   dispatch(resetCustomSqlParametersFromSnapshot(parametersSnapshot))
@@ -173,8 +185,9 @@ const revertSelectorParameters = (parametersSnapshot, savedCharts) => async (
       savedCharts
     )
   )
-}
+})
 
+/** @param {any} chartId @param {any} hasSaved @param {any} savedChart @param {any} newChart @param {any} savedDataSources @param {any} currentDataSource @param {any} shouldResetChart @param {any} savedChartFilters @param {any} parametersSnapshot @param {any} savedCharts */
 export function maybeRevertChartToOldState(
   chartId,
   hasSaved,
@@ -187,7 +200,7 @@ export function maybeRevertChartToOldState(
   parametersSnapshot,
   savedCharts
 ) {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const { charts } = getState()
     const currentChart = charts[chartId]
     // editingSavedChart = whether the user is editing a pre-existing chart (vs
@@ -216,14 +229,14 @@ export function maybeRevertChartToOldState(
             getRasterLayersDiff(
               savedChartLayers,
               newChartLayers
-            ).forEach((layer) =>
+            ).forEach((/** @param {any} layer */ (layer) =>
               dispatch(
                 deleteRasterLayer(
                   chartId,
                   findRasterLayerIndexById(newChartLayers, layer.rasterLayerId),
                   savedChart.currentLayer
                 )
-              )
+              ))
             )
           }
         }

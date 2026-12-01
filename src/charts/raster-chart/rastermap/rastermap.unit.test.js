@@ -15,17 +15,17 @@ import {
 
 describe("Rastermap chart type", () => {
   it("registers under the rastermap type constant", () => {
-    expect(CHART_TYPES.RASTERMAP).toEqual("rastermap")
+    expect(/** @type {any} */(CHART_TYPES).RASTERMAP).toEqual("rastermap")
     expect(backendCharts).toContain("rastermap")
   })
 
   it("requires x and y measures; the color slot is optional", () => {
-    const measures = CHARTS.rastermap.measures
-    expect(measures.map((m) => m.name)).toEqual(["x", "y", "color"])
-    expect(measures.map((m) => m.required)).toEqual([true, true, false])
-    expect(CHARTS.rastermap.minMeasures).toBe(2)
-    expect(CHARTS.rastermap.minDimensions).toBe(0)
-    expect(CHARTS.rastermap.maxDimensions).toBe(0)
+    const measures = /** @type {any} */(CHARTS).rastermap.measures
+    expect(measures.map((/** @param {any} m */ (m) => m.name))).toEqual(["x", "y", "color"])
+    expect(measures.map((/** @param {any} m */ (m) => m.required))).toEqual([true, true, false])
+    expect(/** @type {any} */(CHARTS).rastermap.minMeasures).toBe(2)
+    expect(/** @type {any} */(CHARTS).rastermap.minDimensions).toBe(0)
+    expect(/** @type {any} */(CHARTS).rastermap.maxDimensions).toBe(0)
   })
 
   it("is classified as a multi-layer backend-rendered geo chart", () => {
@@ -37,7 +37,8 @@ describe("Rastermap chart type", () => {
   })
 
   it("is valid when x and y are bound; the color slot may be empty", () => {
-    const makeMeasures = (x, y, color) => [
+    const makeMeasures = /** @param {any} x @param {any} y @param {any} color */
+(x, y, color) => [
       { name: "x", value: x, isRequired: true },
       { name: "y", value: y, isRequired: true },
       { name: "color", value: color, isRequired: false }
@@ -110,7 +111,7 @@ describe("Rastermap chart type", () => {
         "charts/raster-chart/rastermap"
       )
       const state = getRastermapLayerState(baseSpec)
-      expect(state.encoding.color).toEqual({
+      expect(/** @type {any} */(state.encoding).color).toEqual({
         field: PACKED_RGBA_FIELD,
         type: "quantitative",
         // heavydb only takes the packed-RGBA passthrough when NO scale is
@@ -127,8 +128,8 @@ describe("Rastermap chart type", () => {
         ...baseSpec,
         color: { type: "rgb", val: ["#115f9a"] }
       })
-      expect(state.encoding.color.field).toEqual("r")
-      expect(state.encoding.color.scale).toBeDefined()
+      expect(/** @type {any} */(state.encoding).color.field).toEqual("r")
+      expect(/** @type {any} */(state.encoding).color.scale).toBeDefined()
     })
 
     it("keeps the scalar colormap encoding for quantitative color specs", async () => {
@@ -139,13 +140,14 @@ describe("Rastermap chart type", () => {
         ...baseSpec,
         color: { type: "quantitative", val: ["#115f9a"] }
       })
-      expect(state.encoding.color.field).toEqual("r")
-      expect(state.encoding.color.scale.range).toEqual(["#115f9a"])
+      expect(/** @type {any} */(state.encoding).color.field).toEqual("r")
+      expect(/** @type {any} */(state.encoding).color.scale.range).toEqual(["#115f9a"])
     })
   })
 
   describe("truecolor auto-synthesis (fsRgbFallback port)", () => {
-    let synthesizeRgbColorSpec
+    /** @type {any} */
+let synthesizeRgbColorSpec
     beforeAll(async () => {
       ;({ synthesizeRgbColorSpec } = await import(
         "charts/raster-chart/rastermap"
@@ -163,7 +165,8 @@ describe("Rastermap chart type", () => {
     }
 
     it("synthesizes rgb spec when color unbound and packed column present", () => {
-      const out = synthesizeRgbColorSpec(unbound, [
+      /** @type {any} */
+const out = synthesizeRgbColorSpec(unbound, [
         "raster_lon",
         "raster_lat",
         "r",
@@ -176,7 +179,8 @@ describe("Rastermap chart type", () => {
     })
 
     it("detects band_1_N families and alpha", () => {
-      const out = synthesizeRgbColorSpec(unbound, [
+      /** @type {any} */
+const out = synthesizeRgbColorSpec(unbound, [
         "raster_lon",
         "raster_lat",
         "band_1_1",
@@ -195,7 +199,8 @@ describe("Rastermap chart type", () => {
     })
 
     it("strips table-qualified metadata keys", () => {
-      const out = synthesizeRgbColorSpec(unbound, [
+      /** @type {any} */
+const out = synthesizeRgbColorSpec(unbound, [
         "tbl.raster_lon",
         "tbl.packed_rgba"
       ])
@@ -226,20 +231,22 @@ describe("Rastermap chart type", () => {
   })
 
   describe("selectDataSourceColumnNames", () => {
-    let selectDataSourceColumnNames
+    /** @type {any} */
+let selectDataSourceColumnNames
     beforeAll(async () => {
       ;({ selectDataSourceColumnNames } = await import(
         "charts/raster-chart/rastermap"
       ))
     })
 
-    const stateWith = (meta) => ({
+    const stateWith = (/** @param {any} meta */ (meta) => ({
       dashboard: { dataSources: { tbl: { columnMetadata: meta } } }
-    })
+    }))
 
     it("extracts bare column names from array-shaped metadata", () => {
       // the live redux shape: array of {column, label, table, ...}
-      const names = selectDataSourceColumnNames(
+      /** @type {any} */
+const names = selectDataSourceColumnNames(
         stateWith([
           { column: "raster_lon", label: "raster_lon", table: "tbl" },
           { column: "packed_rgba", label: "packed_rgba", table: "tbl" }
@@ -250,7 +257,8 @@ describe("Rastermap chart type", () => {
     })
 
     it("extracts keys from object-keyed metadata", () => {
-      const names = selectDataSourceColumnNames(
+      /** @type {any} */
+const names = selectDataSourceColumnNames(
         stateWith({ raster_lon: {}, packed_rgba: {} }),
         "tbl"
       )
@@ -265,7 +273,8 @@ describe("Rastermap chart type", () => {
     })
 
     it("filters degenerate array entries", () => {
-      const names = selectDataSourceColumnNames(
+      /** @type {any} */
+const names = selectDataSourceColumnNames(
         stateWith([null, { column: "a" }, {}]),
         "tbl"
       )
@@ -297,7 +306,7 @@ describe("Rastermap chart type", () => {
         "packed_rgba"
       ])
       const state = getRastermapLayerState(synthesized)
-      expect(state.encoding.color).toEqual({
+      expect(/** @type {any} */(state.encoding).color).toEqual({
         field: PACKED_RGBA_FIELD,
         type: "quantitative",
         scale: null
@@ -320,7 +329,7 @@ describe("Rastermap chart type", () => {
       const state = getRastermapLayerState(unsynthesized)
       // unbound + unsynthesized emits NO color encoding at all — the layer
       // renders the default fill (black), never the packed truecolor path
-      expect(state.encoding.color?.field ?? null).not.toBe(PACKED_RGBA_FIELD)
+      expect(/** @type {any} */(state.encoding).color?.field ?? null).not.toBe(PACKED_RGBA_FIELD)
     })
   })
 })

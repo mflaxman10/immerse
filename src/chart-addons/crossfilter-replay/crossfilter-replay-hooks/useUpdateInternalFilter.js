@@ -3,7 +3,7 @@
 
 import { useEffect } from "react"
 
-export const useUpdateInternalFilter = ({
+export const useUpdateInternalFilter = (/** @param {any} param0 */ ({
   filter,
   setInternalFilter,
   needsToUpdateCrossfilter
@@ -12,4 +12,4 @@ export const useUpdateInternalFilter = ({
     if (needsToUpdateCrossfilter) {
       setInternalFilter(filter)
     }
-  }, [filter, setInternalFilter, needsToUpdateCrossfilter])
+  }, [filter, setInternalFilter, needsToUpdateCrossfilter]))

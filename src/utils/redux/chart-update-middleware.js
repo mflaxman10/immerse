@@ -14,10 +14,11 @@ const UPDATES_FROM_EVENTS = [
 
 const intersects = curry((a, b) => length(intersection(a, b)) > 0)
 const isEventUpdate = compose(intersects(UPDATES_FROM_EVENTS), keys)
-const isValid = (payload) => payload.sortColumn || payload.ordering
+const isValid = (/** @param {any} payload */ (payload) => payload.sortColumn || payload.ordering)
 
+/** @param {any} action */
 function shouldSave(action) {
-  if (ChartUpdateActionTypes[action.type]) {
+  if (/** @type {any} */(ChartUpdateActionTypes)[action.type]) {
     return action.type === "UPDATE_CHART"
       ? !isEventUpdate(action.payload) && isValid(action.payload)
       : true
@@ -27,10 +28,10 @@ function shouldSave(action) {
 }
 
 export default function chartUpdateMiddleware() {
-  return ({ dispatch }) => (next) => (action) => {
+  return (/** @param {any} param0 */ ({ dispatch }) => (/** @param {any} next */ (next) => (/** @param {any} action */ (action) => {
     if (shouldSave(action)) {
       dispatch(saveLastChartAction(action))
     }
     return next(action)
-  }
+  })))
 }

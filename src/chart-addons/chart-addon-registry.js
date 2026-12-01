@@ -21,7 +21,7 @@ export const getChartAddonTypes = () => {
 const CHART_ADDON_DEFINITIONS = {}
 
 // registers a new chart addon
-export const registerChartAddon = ({
+export const registerChartAddon = (/** @param {any} param0 */ ({
   type,
   component,
   label,
@@ -32,8 +32,8 @@ export const registerChartAddon = ({
   // Default user has permission, otherwise function takes user roles to decide
   userHasPermission = () => true
 }) => {
-  CHART_ADDON_CONSTANTS[type] = type
-  CHART_ADDON_DEFINITIONS[type] = {
+  ;/** @type {any} */(CHART_ADDON_CONSTANTS)[type] = type
+  ;/** @type {any} */(CHART_ADDON_DEFINITIONS)[type] = {
     type,
     component,
     label,
@@ -43,12 +43,12 @@ export const registerChartAddon = ({
     duplicate,
     userHasPermission
   }
-}
+})
 
 // gets a chart addon of the given type, or returns a null component if no such addon type exists.
-export const getChartAddonOfType = (type) => {
-  return CHART_ADDON_DEFINITIONS[type] || { component: () => null }
-}
+export const getChartAddonOfType = (/** @param {any} type */ (type) => {
+  return /** @type {any} */(CHART_ADDON_DEFINITIONS)[type] || { component: () => null }
+})
 
 // returns the complete type -> addon mapping.
 export const getChartAddons = () => {
@@ -61,12 +61,13 @@ const CHART_ADDONS = {}
 
 // registers a chart type -> list of addons.
 // should only be called from chart-registration.
-export const registerChartTypeAddons = (type, addons) => {
-  CHART_ADDONS[type] = addons
+export const registerChartTypeAddons = /** @param {any} type @param {any} addons */
+(type, addons) => {
+  ;/** @type {any} */(CHART_ADDONS)[type] = addons
 }
 
 // given a chart type, returns an array of the addon types this chart can accept.
-export const getChartTypeAddons = (type) => {
-  const chartAddons = CHART_ADDONS[type] || []
-  return chartAddons.filter((addon) => Boolean(CHART_ADDON_DEFINITIONS[addon]))
-}
+export const getChartTypeAddons = (/** @param {any} type */ (type) => {
+  const chartAddons = /** @type {any} */(CHART_ADDONS)[type] || []
+  return chartAddons.filter((/** @param {any} addon */ (addon) => Boolean(/** @type {any} */(CHART_ADDON_DEFINITIONS)[addon])))
+})

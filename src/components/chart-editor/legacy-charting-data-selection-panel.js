@@ -6,6 +6,7 @@ import React from "react"
 import MultiSourceSelectors from "components/multi-source-selectors/multi-source-selectors"
 import { HeavyChartingSelectionPanel } from "./heavy-charting-data-selection-panel"
 
+/** @param {any} param0 */
 export function LegacyChartingDataSelectionPanel({
   actions,
   chart,

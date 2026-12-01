@@ -5,7 +5,8 @@ import { isMultiLayer } from "../charts/raster-chart/raster-utils"
 import pushid from "pushid"
 
 export const RASTER_LAYER_ID_PREFIX = "rasterLayerId"
-export const initRasterLayerIds = (layers = [], chartId, chartType) =>
+export const initRasterLayerIds = /** @param {any} layers @param {any} chartId @param {any} chartType */
+(layers = [], chartId, chartType) =>
   isMultiLayer(chartType)
     ? layers.map((l) => {
         const newRasterLayerId = `${RASTER_LAYER_ID_PREFIX}:${pushid()}`

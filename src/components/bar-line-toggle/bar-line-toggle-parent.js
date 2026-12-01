@@ -14,6 +14,7 @@ const propTypes = {
   chooseLineStyle: PropTypes.func.isRequired
 }
 
+/** @param {any} param0 @param {any} param1 */
 export function mapStateToProps({ charts }, { chartId, measureIndex }) {
   const chart = charts[chartId]
   const { markTypes } = chart
@@ -26,12 +27,14 @@ export function mapStateToProps({ charts }, { chartId, measureIndex }) {
   }
 }
 
+/** @param {any} dispatch */
 export function mapDispatchToProps(dispatch) {
   return {
     dispatch
   }
 }
 
+/** @param {any} param0 @param {any} param1 @param {any} param2 */
 export function mergeProps(
   { markType },
   { dispatch },
@@ -39,14 +42,14 @@ export function mergeProps(
 ) {
   return {
     markType,
-    setMarkType: (newMarkType) => {
+    setMarkType: (/** @param {any} newMarkType */ (newMarkType) => {
       dispatch(setMarkType(chartId, measureIndex, newMarkType))
 
       // make sure dotted lines don't display when switching to bar mark type
       if (newMarkType === "bar") {
         chooseLineStyle("solid")
       }
-    }
+    })
   }
 }
 

@@ -17,7 +17,7 @@ export const setCrossFilter = async ({ payload = {} }) => {
   const { chartId, filters = [] } = payload
   disableFilterNotifications()
 
-  await getStore().dispatch(setChartFilters(chartId, filters))
+  await /** @type {any} */(getStore()).dispatch(setChartFilters(chartId, filters))
 
   enableFilterNotifications()
   return {

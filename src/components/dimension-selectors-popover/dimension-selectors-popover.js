@@ -40,6 +40,7 @@ DimensionSelectorsPopover.propTypes = {
   updateExtractInterval: PropTypes.func.isRequired
 }
 
+/** @param {any} props */
 export default function DimensionSelectorsPopover(props) {
   return (
     <Popover

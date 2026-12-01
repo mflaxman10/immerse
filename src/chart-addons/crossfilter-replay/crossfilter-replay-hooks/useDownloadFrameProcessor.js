@@ -5,6 +5,7 @@ import { useCallback, useRef } from "react"
 import html2canvas from "html2canvas"
 import GIFEncoder from "gif-encoder-2"
 
+/** @param {any} u8a */
 function Uint8ToString(u8a) {
   const CHUNK_SZ = 0x8000
   const c = []
@@ -14,27 +15,28 @@ function Uint8ToString(u8a) {
   return c.join("")
 }
 
-export const useDownloadFrameProcessor = ({ downloadId, looping = false }) => {
+export const useDownloadFrameProcessor = (/** @param {any} param0 */ ({ downloadId, looping = false }) => {
   const gif = useRef(undefined)
 
   const downloader = useCallback(
-    async (animationInfo, duration, frames) => {
+    /** @param {any} animationInfo @param {any} duration @param {any} frames */
+async (animationInfo, duration, frames) => {
       const elementId = `chart${downloadId}`
 
       const canvas = await html2canvas(document.getElementById(elementId))
 
       if (animationInfo.frame === 1) {
         gif.current = new GIFEncoder(canvas.width, canvas.height)
-        gif.current?.setRepeat(looping ? -1 : 0) // eslint-disable-line
-        gif.current?.setDelay(duration / frames) // eslint-disable-line
-        gif.current?.start() // eslint-disable-line
+        ;/** @type {any} */(gif.current)?.setRepeat(looping ? -1 : 0) // eslint-disable-line
+        ;/** @type {any} */(gif.current)?.setDelay(duration / frames) // eslint-disable-line
+        ;/** @type {any} */(gif.current)?.start() // eslint-disable-line
       }
 
-      gif.current?.addFrame(canvas.getContext("2d")) // eslint-disable-line
+      ;/** @type {any} */(gif.current)?.addFrame(canvas.getContext("2d")) // eslint-disable-line
 
       if (animationInfo.frame === frames && gif.current) {
-        gif.current.finish()
-        const buffer = gif.current.out.getData()
+        ;/** @type {any} */(gif.current).finish()
+        const buffer = /** @type {any} */(gif.current).out.getData()
 
         const b64encoded = btoa(Uint8ToString(buffer))
 
@@ -59,4 +61,4 @@ export const useDownloadFrameProcessor = ({ downloadId, looping = false }) => {
   )
 
   return downloadId ? downloader : undefined
-}
+})

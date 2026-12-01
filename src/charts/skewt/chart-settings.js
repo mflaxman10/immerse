@@ -9,7 +9,7 @@ import { useChartUpdateFromEvent } from "charts/utils/hooks"
 
 import "./chart.scss"
 
-const ChartTemplateSettings = (props) => {
+const ChartTemplateSettings = (/** @param {any} props */ (props) => {
   const onUpdateSettingsValue = useChartUpdateFromEvent(
     props.id,
     "settingsValue"
@@ -32,6 +32,6 @@ const ChartTemplateSettings = (props) => {
       </div>
     </>
   )
-}
+})
 
 export default ChartTemplateSettings

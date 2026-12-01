@@ -22,7 +22,8 @@ describe("parseCrossFilterTokens", () => {
     copyFields: { field1: "field2" }
   }
 
-  let crossfilterExtractorSpy
+  /** @type {any} */
+let crossfilterExtractorSpy
 
   beforeEach(() => {
     crossfilterExtractorSpy = jest.fn()
@@ -37,7 +38,7 @@ describe("parseCrossFilterTokens", () => {
       .mockImplementation((flag) => {
         return (
           flag ===
-          featureFlagsModule.available_feature_flags.PARSE_CROSSFILTER_TOKENS
+          /** @type {any} */(featureFlagsModule.available_feature_flags).PARSE_CROSSFILTER_TOKENS
         )
       })
   })
@@ -67,7 +68,7 @@ describe("parseCrossFilterTokens", () => {
   ])("%s", (pattern, has) => {
     const expected = { tableName: expectedValues.tableName }
     for (const key of has) {
-      expected[key] = expectedValues[key]
+      ;/** @type {any} */(expected)[key] = /** @type {any} */(expectedValues)[key]
     }
 
     parseCrossFilterTokens(`\${${pattern}}`, opts)
@@ -99,7 +100,7 @@ describe("parseCrossFilterTokens", () => {
   ])("%s", (pattern, has) => {
     const expected = { tableName: expectedCustomValues.tableName }
     for (const key of has) {
-      expected[key] = expectedCustomValues[key]
+      ;/** @type {any} */(expected)[key] = /** @type {any} */(expectedCustomValues)[key]
     }
 
     parseCrossFilterTokens(`\${${pattern}}`, opts)

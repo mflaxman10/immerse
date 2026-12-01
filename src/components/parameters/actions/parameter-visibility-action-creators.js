@@ -21,10 +21,11 @@ import {
 } from "components/parameters/actions/parameter-sets-action-creators"
 import { isUserFacingParameter } from "components/parameters/parameters-types"
 
-export const addParameterToPanel = (name, defaultValue) => {
-  return async (dispatch, getState) => {
+export const addParameterToPanel = /** @param {any} name @param {any} defaultValue */
+(name, defaultValue) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const parameterDefinitions = getParameterDefinitions(getState())
-    if (!isUserFacingParameter(parameterDefinitions[name])) {
+    if (!isUserFacingParameter(/** @type {any} */(parameterDefinitions)[name])) {
       return
     }
 
@@ -61,10 +62,10 @@ export const addParameterToPanel = (name, defaultValue) => {
   }
 }
 
-export const removeParameterFromPanel = (name) => {
-  return async (dispatch, getState) => {
+export const removeParameterFromPanel = (/** @param {any} name */ (name) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const hasDashboardWidget = getState().dashboard.parameterContainers?.find(
-      (pc) => pc.parameterName === name
+      (/** @param {any} pc */ (pc) => pc.parameterName === name)
     )
     const parameterSetIdForSelectedTab = getParameterSetIdForSelectedTab(
       getState()
@@ -86,4 +87,4 @@ export const removeParameterFromPanel = (name) => {
       })
     }
   }
-}
+})

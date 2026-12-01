@@ -8,22 +8,26 @@ import differenceInMilliseconds from "date-fns/differenceInMilliseconds"
 
 import addSeconds from "date-fns/addSeconds"
 import dateFnsDifferenceInSeconds from "date-fns/differenceInSeconds"
-const differenceInSeconds = (v1, v2) =>
+const differenceInSeconds = /** @param {any} v1 @param {any} v2 */
+(v1, v2) =>
   dateFnsDifferenceInSeconds(v1, v2, { roundingMethod: "ceil" })
 
 import addMinutes from "date-fns/addMinutes"
 import dateFnsDifferenceInMinutes from "date-fns/differenceInMinutes"
-const differenceInMinutes = (v1, v2) =>
+const differenceInMinutes = /** @param {any} v1 @param {any} v2 */
+(v1, v2) =>
   dateFnsDifferenceInMinutes(v1, v2, { roundingMethod: "ceil" })
 
 import addHours from "date-fns/addHours"
 import dateFnsDifferenceInHours from "date-fns/differenceInHours"
-const differenceInHours = (v1, v2) =>
+const differenceInHours = /** @param {any} v1 @param {any} v2 */
+(v1, v2) =>
   dateFnsDifferenceInHours(v1, v2, { roundingMethod: "ceil" })
 
 import addDays from "date-fns/addDays"
 // import differenceInDays from "date-fns/differenceInDays"
-const differenceInDays = (v1, v2) =>
+const differenceInDays = /** @param {any} v1 @param {any} v2 */
+(v1, v2) =>
   Math.ceil(dateFnsDifferenceInHours(v1, v2, { roundingMethod: "ceil" }) / 24)
 
 import addWeeks from "date-fns/addWeeks"
@@ -108,12 +112,13 @@ const { START_OF_WEEK, ENABLE_CROSSFILTER_REPLAY } = available_feature_flags
 
 const weekMap = { week: 1, week_sunday: 0, week_saturday: 6 }
 
-const startOfWeek = (w) =>
+const startOfWeek = (/** @param {any} w */ (w) =>
   dateFnsStartOfWeek(w, {
-    weekStartsOn: weekMap[getFeatureFlag(START_OF_WEEK)]
-  })
+    weekStartsOn: /** @type {any} */(weekMap)[getFeatureFlag(START_OF_WEEK)]
+  }))
 
-const differenceInWeeks = (v1, v2) =>
+const differenceInWeeks = /** @param {any} v1 @param {any} v2 */
+(v1, v2) =>
   // hilarious. I should've gone into stand up comedy
   Math.ceil(
     dateFnsDifferenceInWeeks(
@@ -125,14 +130,16 @@ const differenceInWeeks = (v1, v2) =>
     )
   )
 
-const differenceInMonths = (v1, v2) =>
+const differenceInMonths = /** @param {any} v1 @param {any} v2 */
+(v1, v2) =>
   Math.ceil(
     dateFnsDifferenceInMonths(addDays(endOfMonth(v1), 1), startOfMonth(v2), {
       roundingMethod: "ceil"
     })
   )
 
-const differenceInQuarters = (v1, v2) =>
+const differenceInQuarters = /** @param {any} v1 @param {any} v2 */
+(v1, v2) =>
   Math.ceil(
     dateFnsDifferenceInQuarters(
       addDays(endOfQuarter(v1), 1),
@@ -142,7 +149,8 @@ const differenceInQuarters = (v1, v2) =>
       }
     )
   )
-const differenceInYears = (v1, v2) => getYear(v1) - getYear(v2) + 1
+const differenceInYears = /** @param {any} v1 @param {any} v2 */
+(v1, v2) => getYear(v1) - getYear(v2) + 1
 
 const DEFAULT_TIME_UNIT = "millisecond"
 
@@ -220,8 +228,8 @@ const allTimeBinUnits = [
 
 // We also apply a default start/end function for the numeric case so we can just apply it willy-nilly.
 // and also deal with ms which doesn't have a concept of it since we lack resolution
-const defaultStart = (v) => v
-const defaultEnd = (v) => v
+const defaultStart = (/** @param {any} v */ (v) => v)
+const defaultEnd = (/** @param {any} v */ (v) => v)
 
 const deltaDispatch = {
   millisecond: [
@@ -234,8 +242,10 @@ const deltaDispatch = {
   minute: [addMinutes, differenceInMinutes, startOfMinute, endOfMinute],
   hour: [addHours, differenceInHours, startOfHour, endOfHour],
   quarterday: [
-    (v, delta) => addHours(v, delta * 6),
-    (v1, v2) =>
+    /** @param {any} v @param {any} delta */
+(v, delta) => addHours(v, delta * 6),
+    /** @param {any} v1 @param {any} v2 */
+(v1, v2) =>
       Math.ceil(differenceInHours(v1, v2, { roundingMethod: "ceil" }) / 6),
     startOfHour,
     endOfHour
@@ -246,35 +256,44 @@ const deltaDispatch = {
   quarter: [addQuarters, differenceInQuarters, startOfMonth, endOfMonth],
   year: [addYears, differenceInYears, startOfYear, endOfYear],
   decade: [
-    (v, delta) => addYears(v, delta * 10),
-    (v1, v2) => Math.ceil(differenceInYears(v1, v2) / 10),
+    /** @param {any} v @param {any} delta */
+(v, delta) => addYears(v, delta * 10),
+    /** @param {any} v1 @param {any} v2 */
+(v1, v2) => Math.ceil(differenceInYears(v1, v2) / 10),
     startOfDecade,
     endOfDecade
   ],
   century: [
-    (v, delta) => addYears(v, delta * 100),
-    (v1, v2) => Math.ceil(differenceInYears(v1, v2) / 100),
+    /** @param {any} v @param {any} delta */
+(v, delta) => addYears(v, delta * 100),
+    /** @param {any} v1 @param {any} v2 */
+(v1, v2) => Math.ceil(differenceInYears(v1, v2) / 100),
     startOfYear,
     endOfYear
   ],
   millennium: [
-    (v, delta) => addYears(v, delta * 1000),
-    (v1, v2) => Math.ceil(differenceInYears(v1, v2) / 1000),
+    /** @param {any} v @param {any} delta */
+(v, delta) => addYears(v, delta * 1000),
+    /** @param {any} v1 @param {any} v2 */
+(v1, v2) => Math.ceil(differenceInYears(v1, v2) / 1000),
     startOfYear,
     endOfYear
   ]
 }
 
 const numericDeltas = [
-  (v, delta) => v + delta,
-  (v1, v2) => v1 - v2,
+  /** @param {any} v @param {any} delta */
+(v, delta) => v + delta,
+  /** @param {any} v1 @param {any} v2 */
+(v1, v2) => v1 - v2,
   defaultStart,
   defaultEnd
 ]
 
-const getDeltaFunctions = (columnType, timeUnit) => {
+const getDeltaFunctions = /** @param {any} columnType @param {any} timeUnit */
+(columnType, timeUnit) => {
   if (isTimeType(columnType)) {
-    return deltaDispatch[timeUnit] || deltaDispatch[DEFAULT_TIME_UNIT]
+    return /** @type {any} */(deltaDispatch)[timeUnit] || deltaDispatch[DEFAULT_TIME_UNIT]
   } else if (isNumericType(columnType)) {
     return numericDeltas
   } else {
@@ -286,7 +305,7 @@ const { CHART_ADDON_CROSSFILTER_REPLAY } = getChartAddonTypes()
 const CrossFilterReplay = getChartAddonOfType(CHART_ADDON_CROSSFILTER_REPLAY)
   .component
 
-export const VegaComboCrossFilterReplay = ({ chartId, chartAddonId }) => {
+export const VegaComboCrossFilterReplay = (/** @param {any} param0 */ ({ chartId, chartAddonId }) => {
   const chart = useChart(chartId)
   const currentFilterSet = useCurrentFilterSet()
 
@@ -327,7 +346,7 @@ export const VegaComboCrossFilterReplay = ({ chartId, chartAddonId }) => {
           {
             [OR]: [
               {
-                [AND]: categoryData?.map((d) => d.dimension0)
+                [AND]: categoryData?.map((/** @param {any} d */ (d) => d.dimension0))
               }
             ]
           }
@@ -353,7 +372,8 @@ export const VegaComboCrossFilterReplay = ({ chartId, chartAddonId }) => {
   })
 
   const calculateDelta = useCallback(
-    (f, frames) => {
+    /** @param {any} f @param {any} frames */
+(f, frames) => {
       return (
         diffDelta(
           f[MULTISOURCE][AND][0][BETWEEN][1],
@@ -365,7 +385,7 @@ export const VegaComboCrossFilterReplay = ({ chartId, chartAddonId }) => {
   )
 
   const updateFilterAtFrame = useCallback(
-    ({ filter: f, frame, frames }) => {
+    (/** @param {any} param0 */ ({ filter: f, frame, frames }) => {
       if (!isTimeType(columnType) && !isNumericType(columnType)) {
         const val = [f[MULTISOURCE][AND][0][OR][0][AND][frame - 1]][0]
         return {
@@ -405,7 +425,7 @@ export const VegaComboCrossFilterReplay = ({ chartId, chartAddonId }) => {
       }
 
       return newFilter
-    },
+    }),
     [addDelta, calculateDelta, columnType, startOfDelta]
   )
 
@@ -423,7 +443,7 @@ export const VegaComboCrossFilterReplay = ({ chartId, chartAddonId }) => {
       : undefined
 
   // this should go into a hook or an effect or something
-  const calculateFrames = ({
+  const calculateFrames = (/** @param {any} param0 */ ({
     filter: f,
     frames,
     // duration,
@@ -447,7 +467,7 @@ export const VegaComboCrossFilterReplay = ({ chartId, chartAddonId }) => {
 
       return dynamicDiff
     }
-  }
+  })
 
   // current UI doesn't really have a non-time based concept. So disable it.
   if (!isTimeType(columnType)) {
@@ -468,7 +488,7 @@ export const VegaComboCrossFilterReplay = ({ chartId, chartAddonId }) => {
       calculateFrames={calculateFrames}
     />
   )
-}
+})
 
 if (getFeatureFlag(ENABLE_CROSSFILTER_REPLAY)) {
   registerChartAddon({

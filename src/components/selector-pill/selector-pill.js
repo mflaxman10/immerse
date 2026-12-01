@@ -33,6 +33,7 @@ SelectorPill.propTypes = {
   style: PropTypes.string.isRequired
 }
 
+/** @param {any} param0 */
 export function SelectorPill({
   alias,
   aggType,
@@ -132,6 +133,7 @@ export function SelectorPill({
   )
 }
 
+/** @param {any} param0 */
 export default function DraggableSelectorPill({ makeDroppable, ...props }) {
   return makeDroppable(SelectorPill(props))
 }

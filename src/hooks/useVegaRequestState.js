@@ -10,8 +10,8 @@ export const useHasPendingVegaComboRequest = () => {
 
   return vegaCharts.some((chart) =>
     Object.values(chart.data || {}).some((dataByKey) =>
-      dataByKey.some((data) =>
-        Object.values(data).some((beat) => beat === null || beat?.incomplete)
+      dataByKey.some((/** @param {any} data */ (data) =>
+        Object.values(data).some((beat) => beat === null || beat?.incomplete))
       )
     )
   )

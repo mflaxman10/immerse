@@ -132,18 +132,21 @@ export const initialState = {
   helpCenterOpen: false
 }
 
+/** @param {any} chartType @param {any} selectorType @param {any} index */
 function requiredDataType(chartType, selectorType, index) {
-  return CHARTS[chartType][selectorType][index]
-    ? CHARTS[chartType][selectorType][index].typeName
+  return /** @type {any} */(CHARTS)[chartType][selectorType][index]
+    ? /** @type {any} */(CHARTS)[chartType][selectorType][index].typeName
     : ""
 }
 
+/** @param {any} selector */
 function pillHasPrompt(selector) {
   return (
     selector && ((selector.isRequired && !selector.label) || selector.isError)
   )
 }
 
+/** @param {any} param0 */
 function createPillPrompt({
   chartType,
   selectorType,
@@ -163,6 +166,7 @@ function createPillPrompt({
   }
 }
 
+/** @param {any} index @param {any} position */
 function updatePosition(index, position) {
   return ifElse(
     (selectors) => typeof selectors.index === "undefined",
@@ -172,25 +176,29 @@ function updatePosition(index, position) {
 }
 
 const UIReducers = {
-  [HIDE_CLEAR_FILTERS_DROPDOWN](state) {
+  /** @param {any} state */
+[HIDE_CLEAR_FILTERS_DROPDOWN](state) {
     return Object.assign({}, state, {
       showClearFiltersDropdown: false
     })
   },
 
-  [SHOW_CLEAR_FILTERS_DROPDOWN](state) {
+  /** @param {any} state */
+[SHOW_CLEAR_FILTERS_DROPDOWN](state) {
     return Object.assign({}, state, {
       showClearFiltersDropdown: true
     })
   },
 
-  [HIDE_MODAL](state) {
+  /** @param {any} state */
+[HIDE_MODAL](state) {
     return Object.assign({}, state, {
       modal: initialState.modal
     })
   },
 
-  [SHOW_MODAL](
+  /** @param {any} state @param {any} param1 */
+[SHOW_MODAL](
     state,
     {
       modalType: type,
@@ -219,7 +227,8 @@ const UIReducers = {
     })
   },
 
-  [MODAL_LOADING](state, { optionalText }) {
+  /** @param {any} state @param {any} param1 */
+[MODAL_LOADING](state, { optionalText }) {
     return {
       ...state,
       modal: {
@@ -229,7 +238,8 @@ const UIReducers = {
     }
   },
 
-  [MODAL_DONE](state) {
+  /** @param {any} state */
+[MODAL_DONE](state) {
     return {
       ...state,
       modal: {
@@ -239,28 +249,32 @@ const UIReducers = {
     }
   },
 
-  [SHOW_REFRESH_MODAL](state) {
+  /** @param {any} state */
+[SHOW_REFRESH_MODAL](state) {
     return {
       ...state,
       refreshModal: true
     }
   },
 
-  [CLOSE_REFRESH_MODAL](state) {
+  /** @param {any} state */
+[CLOSE_REFRESH_MODAL](state) {
     return {
       ...state,
       refreshModal: false
     }
   },
 
-  [SET_SELECTOR_POSITION](state, { index, selectorType, position }) {
+  /** @param {any} state @param {any} param1 */
+[SET_SELECTOR_POSITION](state, { index, selectorType, position }) {
     return over(
       lensProp("selectorPositions"),
       over(lensProp(selectorType), updatePosition(index, position))
     )(state)
   },
 
-  [SELECTOR_PILL_HOVER](state, { selector, top }) {
+  /** @param {any} state @param {any} param1 */
+[SELECTOR_PILL_HOVER](state, { selector, top }) {
     const shouldShowPrompt = pillHasPrompt(selector)
     return Object.assign({}, state, {
       selectorPillHover: {
@@ -273,7 +287,8 @@ const UIReducers = {
     })
   },
 
-  [SELECTOR_PILL_NOT_HOVER](state) {
+  /** @param {any} state */
+[SELECTOR_PILL_NOT_HOVER](state) {
     return Object.assign({}, state, {
       selectorPillHover: Object.assign({}, state.selectorPillHover, {
         shouldShowPrompt: false
@@ -281,7 +296,8 @@ const UIReducers = {
     })
   },
 
-  [SHOW_DANGER_MODAL]: (
+  [SHOW_DANGER_MODAL]: /** @param {any} state @param {any} param1 */
+(
     state,
     { className, title, message, primaryAction, secondaryAction }
   ) => ({
@@ -298,12 +314,13 @@ const UIReducers = {
       secondaryAction
     }
   }),
-  [HIDE_DANGER_MODAL]: (state) => ({
+  [HIDE_DANGER_MODAL]: (/** @param {any} state */ (state) => ({
     ...state,
     modal: initialState.modal
-  }),
+  })),
 
-  [SHOW_WARNING_MODAL]: (
+  [SHOW_WARNING_MODAL]: /** @param {any} state @param {any} param1 */
+(
     state,
     { className, title, message, primaryAction, secondaryAction }
   ) => ({
@@ -320,12 +337,13 @@ const UIReducers = {
       secondaryAction
     }
   }),
-  [HIDE_WARNING_MODAL]: (state) => ({
+  [HIDE_WARNING_MODAL]: (/** @param {any} state */ (state) => ({
     ...state,
     modal: initialState.modal
-  }),
+  })),
 
-  [SHOW_DASHBOARD_IMPORT_MODAL](state) {
+  /** @param {any} state */
+[SHOW_DASHBOARD_IMPORT_MODAL](state) {
     return Object.assign({}, state, {
       modal: {
         ...state.modal,
@@ -336,7 +354,8 @@ const UIReducers = {
     })
   },
 
-  [SHOW_INFO_MODAL]: (
+  [SHOW_INFO_MODAL]: /** @param {any} state @param {any} param1 */
+(
     state,
     { hideCloseIcon, title, message, primaryAction }
   ) => ({
@@ -352,12 +371,13 @@ const UIReducers = {
       primaryAction
     }
   }),
-  [HIDE_INFO_MODAL]: (state) => ({
+  [HIDE_INFO_MODAL]: (/** @param {any} state */ (state) => ({
     ...state,
     modal: initialState.modal
-  }),
+  })),
 
-  [OPEN_DASHBOARD_SHARE_MODAL](state) {
+  /** @param {any} state */
+[OPEN_DASHBOARD_SHARE_MODAL](state) {
     return Object.assign({}, state, {
       modal: {
         ...state.modal,
@@ -368,7 +388,8 @@ const UIReducers = {
     })
   },
 
-  [OPEN_DASHBOARD_BULK_SHARE_MODAL](state) {
+  /** @param {any} state */
+[OPEN_DASHBOARD_BULK_SHARE_MODAL](state) {
     return Object.assign({}, state, {
       modal: {
         ...state.modal,
@@ -379,13 +400,15 @@ const UIReducers = {
     })
   },
 
-  [CLOSE_DASHBOARD_SHARE_MODAL](state) {
+  /** @param {any} state */
+[CLOSE_DASHBOARD_SHARE_MODAL](state) {
     return Object.assign({}, state, {
       modal: initialState.modal
     })
   },
 
-  [OPEN_CUSTOM_SQL_MANAGER](state, { filter = {}, customSQLManagerProps }) {
+  /** @param {any} state @param {any} param1 */
+[OPEN_CUSTOM_SQL_MANAGER](state, { filter = {}, customSQLManagerProps }) {
     return {
       ...state,
       modal: {
@@ -403,7 +426,8 @@ const UIReducers = {
     }
   },
 
-  [CLOSE_CUSTOM_SQL_MANAGER](state) {
+  /** @param {any} state */
+[CLOSE_CUSTOM_SQL_MANAGER](state) {
     const newState = {
       ...state,
       modal: {
@@ -420,7 +444,8 @@ const UIReducers = {
     return newState
   },
 
-  [OPEN_CUSTOM_SOURCE_MANAGER](state, { customSourceManagerProps }) {
+  /** @param {any} state @param {any} param1 */
+[OPEN_CUSTOM_SOURCE_MANAGER](state, { customSourceManagerProps }) {
     return {
       ...state,
       modal: {
@@ -433,13 +458,14 @@ const UIReducers = {
     }
   },
 
-  [CLOSE_CUSTOM_SOURCE_MANAGER]: (state) => ({
+  [CLOSE_CUSTOM_SOURCE_MANAGER]: (/** @param {any} state */ (state) => ({
     ...state,
     modal: initialState.modal,
     customSourceManagerProps: {}
-  }),
+  })),
 
-  [OPEN_JOIN_MANAGER](state, { joinManagerProps }) {
+  /** @param {any} state @param {any} param1 */
+[OPEN_JOIN_MANAGER](state, { joinManagerProps }) {
     return {
       ...state,
       modal: {
@@ -452,14 +478,15 @@ const UIReducers = {
     }
   },
 
-  [CLOSE_JOIN_MANAGER]: (state) => ({
+  [CLOSE_JOIN_MANAGER]: (/** @param {any} state */ (state) => ({
     ...state,
     modal:
       state.modal?.type === JOIN_MANAGER ? initialState.modal : state.modal,
     joinManagerProps: {}
-  }),
+  })),
 
-  [SHOW_BANNER](state, action) {
+  /** @param {any} state @param {any} action */
+[SHOW_BANNER](state, action) {
     return Object.assign({}, state, {
       banner: {
         open: true,
@@ -468,7 +495,8 @@ const UIReducers = {
     })
   },
 
-  [HIDE_BANNER](state) {
+  /** @param {any} state */
+[HIDE_BANNER](state) {
     return Object.assign({}, state, {
       banner: {
         open: false,
@@ -477,7 +505,8 @@ const UIReducers = {
     })
   },
 
-  [SHOW_CATEGORY_SELECTION_MODAL](
+  /** @param {any} state @param {any} param1 */
+[SHOW_CATEGORY_SELECTION_MODAL](
     state,
     { dataSource, column, onApplyAction, previousSelections, modalTitle }
   ) {
@@ -502,14 +531,16 @@ const UIReducers = {
     }
   },
 
-  [HIDE_CATEGORY_SELECTION_MODAL](state) {
+  /** @param {any} state */
+[HIDE_CATEGORY_SELECTION_MODAL](state) {
     return {
       ...state,
       modal: initialState.modal
     }
   },
 
-  [MAKE_CATEGORY_SELECTION](state, { selections, onApplyAction }) {
+  /** @param {any} state @param {any} param1 */
+[MAKE_CATEGORY_SELECTION](state, { selections, onApplyAction }) {
     return {
       ...state,
       categorySelector: {
@@ -519,7 +550,8 @@ const UIReducers = {
     }
   },
 
-  [SET_FILTER_NEWLY_CREATED](state, { name }) {
+  /** @param {any} state @param {any} param1 */
+[SET_FILTER_NEWLY_CREATED](state, { name }) {
     return Object.assign({}, state, {
       ...state,
       filters: {
@@ -532,7 +564,8 @@ const UIReducers = {
     })
   },
 
-  [UNSET_FILTER_NEWLY_CREATED](state, { name }) {
+  /** @param {any} state @param {any} param1 */
+[UNSET_FILTER_NEWLY_CREATED](state, { name }) {
     const newFilters = { ...state.filters.newlyCreated }
     delete newFilters[name]
 
@@ -545,14 +578,16 @@ const UIReducers = {
     })
   },
 
-  [SET_CUSTOM_SQL_FILTER_VALIDATION_ERROR](state, { error }) {
+  /** @param {any} state @param {any} param1 */
+[SET_CUSTOM_SQL_FILTER_VALIDATION_ERROR](state, { error }) {
     return {
       ...state,
       customSQLFilterError: error
     }
   },
 
-  [SET_FILTER_PANEL_VIEW_MODE](state, { viewMode }) {
+  /** @param {any} state @param {any} param1 */
+[SET_FILTER_PANEL_VIEW_MODE](state, { viewMode }) {
     return {
       ...state,
       filterPanel: {
@@ -561,7 +596,8 @@ const UIReducers = {
     }
   },
 
-  [SHOW_DASHBOARD_MIGRATION_MODAL](state) {
+  /** @param {any} state */
+[SHOW_DASHBOARD_MIGRATION_MODAL](state) {
     return {
       ...state,
       modal: {
@@ -573,14 +609,16 @@ const UIReducers = {
     }
   },
 
-  [HIDE_DASHBOARD_MIGRATION_MODAL](state) {
+  /** @param {any} state */
+[HIDE_DASHBOARD_MIGRATION_MODAL](state) {
     return {
       ...state,
       modal: initialState.modal
     }
   },
 
-  [SHOW_COHORT_BUILDER_MODAL](state, { isEditing }) {
+  /** @param {any} state @param {any} param1 */
+[SHOW_COHORT_BUILDER_MODAL](state, { isEditing }) {
     return {
       ...state,
       modal: {
@@ -595,14 +633,16 @@ const UIReducers = {
     }
   },
 
-  [HIDE_COHORT_BUILDER_MODAL](state) {
+  /** @param {any} state */
+[HIDE_COHORT_BUILDER_MODAL](state) {
     return {
       ...state,
       modal: initialState.modal
     }
   },
 
-  [SHOW_PARAMETER_MANAGER_MODAL](state, { parameterOnOpen }) {
+  /** @param {any} state @param {any} param1 */
+[SHOW_PARAMETER_MANAGER_MODAL](state, { parameterOnOpen }) {
     return {
       ...state,
       modal: {
@@ -617,14 +657,16 @@ const UIReducers = {
     }
   },
 
-  [HIDE_PARAMETER_MANAGER_MODAL](state) {
+  /** @param {any} state */
+[HIDE_PARAMETER_MANAGER_MODAL](state) {
     return {
       ...state,
       modal: initialState.modal
     }
   },
 
-  [BULK_MIGRATE_CHARTS_START](state) {
+  /** @param {any} state */
+[BULK_MIGRATE_CHARTS_START](state) {
     return {
       ...state,
       modal: {

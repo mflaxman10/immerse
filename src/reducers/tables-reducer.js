@@ -34,18 +34,20 @@ export const initialState = {
 }
 
 export const reducers = {
-  [START_TABLES_REQUEST]: (state) => ({
+  [START_TABLES_REQUEST]: (/** @param {any} state */ (state) => ({
     ...state,
     loading: true
-  }),
+  })),
 
-  [TABLES_TRANSACTION_ERROR]: (state, { error }) => ({
+  [TABLES_TRANSACTION_ERROR]: /** @param {any} state @param {any} param1 */
+(state, { error }) => ({
     ...state,
     loading: false,
     error: getErrorMessageFromBackendError(error)
   }),
 
-  [ADD_TABLES_SUCCESS]: (state, { tables, globalExpressions }) => ({
+  [ADD_TABLES_SUCCESS]: /** @param {any} state @param {any} param1 */
+(state, { tables, globalExpressions }) => ({
     ...state,
     loading: false,
     loaded: true,
@@ -54,20 +56,22 @@ export const reducers = {
     globalExpressions
   }),
 
-  [ADD_TABLES_WITH_META_SUCCESS]: (state, { tablesWithMeta }) => ({
+  [ADD_TABLES_WITH_META_SUCCESS]: /** @param {any} state @param {any} param1 */
+(state, { tablesWithMeta }) => ({
     ...state,
     loading: false,
     error: false,
     listWithMeta: tablesWithMeta
   }),
 
-  [CONFIRM_TABLES_TRANSACTION_ERROR]: (state) => ({
+  [CONFIRM_TABLES_TRANSACTION_ERROR]: (/** @param {any} state */ (state) => ({
     ...state,
     error: false
-  }),
+  })),
 
-  [DROP_TABLE_SUCCESS]: (state, { tableName }) => {
-    const newTablesList = state.list.filter(({ name }) => name !== tableName)
+  [DROP_TABLE_SUCCESS]: /** @param {any} state @param {any} param1 */
+(state, { tableName }) => {
+    const newTablesList = state.list.filter((/** @param {any} param0 */ ({ name }) => name !== tableName))
     return {
       ...state,
       loading: false,
@@ -76,13 +80,14 @@ export const reducers = {
     }
   },
 
-  [TRUNC_TABLE_SUCCESS]: (state) => ({
+  [TRUNC_TABLE_SUCCESS]: (/** @param {any} state */ (state) => ({
     ...state,
     loading: false,
     error: false
-  }),
+  })),
 
-  [SET_TABLE_PICKER_SEARCH_VAL]: (state, { payload }) => ({
+  [SET_TABLE_PICKER_SEARCH_VAL]: /** @param {any} state @param {any} param1 */
+(state, { payload }) => ({
     ...state,
     tablePickerState: {
       ...state.tablePickerState,
@@ -90,7 +95,8 @@ export const reducers = {
     }
   }),
 
-  [SELECT_PREVIEW_TABLE]: (state, { index, name }) => ({
+  [SELECT_PREVIEW_TABLE]: /** @param {any} state @param {any} param1 */
+(state, { index, name }) => ({
     ...state,
     tablePickerState: {
       ...state.tablePickerState,
@@ -101,13 +107,13 @@ export const reducers = {
     }
   }),
 
-  [RESET_PREVIEW_TABLE]: (state) => ({
+  [RESET_PREVIEW_TABLE]: (/** @param {any} state */ (state) => ({
     ...state,
     tablePickerState: {
       ...state.tablePickerState,
-      selectedPreviewTable: { ...initialState.selectedPreviewTable }
+      selectedPreviewTable: { .../** @type {any} */(initialState).selectedPreviewTable }
     }
-  })
+  }))
 }
 
 export default createReducer(reducers, initialState)

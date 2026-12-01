@@ -6,7 +6,7 @@ import Icon from "components/icon/icon"
 import { submitIQFeedback } from "services/iq"
 import "./sql-editor-query-generator.scss"
 
-const FeedbackPanel = ({ feedbackId }) => {
+const FeedbackPanel = (/** @param {any} param0 */ ({ feedbackId }) => {
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [show, setShow] = useState(false)
@@ -16,7 +16,7 @@ const FeedbackPanel = ({ feedbackId }) => {
     setSubmitted(false)
   }, [feedbackId])
 
-  const submitFeedback = async (score) => {
+  const submitFeedback = (/** @param {any} score */ async (score) => {
     setSubmitting(true)
 
     try {
@@ -35,7 +35,7 @@ const FeedbackPanel = ({ feedbackId }) => {
       setSubmitted(true)
       setSubmitting(false)
     }
-  }
+  })
 
   if (!show) {
     return null
@@ -80,6 +80,6 @@ const FeedbackPanel = ({ feedbackId }) => {
       ) : null}
     </div>
   )
-}
+})
 
 export default FeedbackPanel

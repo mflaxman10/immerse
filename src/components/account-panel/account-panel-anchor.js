@@ -5,7 +5,7 @@ import cx from "classnames"
 import Icon from "components/icon/icon"
 import React from "react"
 
-const AccountPanelAnchor = ({ isOpen, onToggleOpen }) => (
+const AccountPanelAnchor = (/** @param {any} param0 */ ({ isOpen, onToggleOpen }) => (
   <div
     {...{
       id: "user-dropdown",
@@ -18,6 +18,6 @@ const AccountPanelAnchor = ({ isOpen, onToggleOpen }) => (
   >
     <Icon name={"default-user"} viewBox="2 2 20 20" />
   </div>
-)
+))
 
 export default AccountPanelAnchor

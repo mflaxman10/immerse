@@ -6,17 +6,19 @@ import { useDispatch } from "react-redux"
 
 import { updateChart } from "actions/update-chart-action-creator"
 
-const defaultProcesor = (v) => v
+const defaultProcesor = (/** @param {any} v */ (v) => v)
 
-export const useChartUpdate = (chartId, field, processor = defaultProcesor) => {
+export const useChartUpdate = /** @param {any} chartId @param {any} field */
+(chartId, field, processor = defaultProcesor) => {
   const dispatch = useDispatch()
   return useCallback(
-    (value) => dispatch(updateChart(chartId, { [field]: processor(value) })),
+    (/** @param {any} value */ (value) => dispatch(updateChart(chartId, { [field]: processor(value) }))),
     [chartId, field, dispatch, processor]
   )
 }
 
-export const useChartUpdateFromEvent = (
+export const useChartUpdateFromEvent = /** @param {any} chartId @param {any} field */
+(
   chartId,
   field,
   targetField = "value",

@@ -15,7 +15,7 @@ import "./docs-panel.scss"
 
 const { GLOBAL_SIDE_NAV } = available_feature_flags
 
-const DocsPanel = ({ isOpen, onToggleOpen = noop, onDocsClick = noop }) => {
+const DocsPanel = (/** @param {any} param0 */ ({ isOpen, onToggleOpen = noop, onDocsClick = noop }) => {
   const appInfo = useSelector(({ connection }) => {
     return {
       coreVersion: `Core v${connection.version}`,
@@ -67,6 +67,6 @@ const DocsPanel = ({ isOpen, onToggleOpen = noop, onDocsClick = noop }) => {
       </MenuSurfaceAnchor>
     </div>
   )
-}
+})
 
 export default DocsPanel

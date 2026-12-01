@@ -39,6 +39,7 @@ const sagaMiddleware = createSagaMiddleware()
 // to modify state (https://immerjs.github.io/immer/freezing/)
 setAutoFreeze(false)
 
+/** @param {any} initialState @param {any} services @param {any} reducer */
 export default function createStoreWithServices(
   initialState,
   services,
@@ -63,7 +64,8 @@ export default function createStoreWithServices(
       ...middleware,
       createLogger({
         collapsed: true,
-        predicate: (_getState, { type }) => !(type in ignoredActions)
+        predicate: /** @param {any} _getState @param {any} param1 */
+(_getState, { type }) => !(type in ignoredActions)
       })
     ]
   }
@@ -82,8 +84,8 @@ export default function createStoreWithServices(
     applyMiddleware(...middleware)
   )(createStore)(higherOrderReducer(reducer), initialState)
 
-  if (module.hot) {
-    module.hot.accept("../reducers", () => {
+  if (/** @type {any} */(module).hot) {
+    ;/** @type {any} */(module).hot.accept("../reducers", () => {
       store.replaceReducer(reducer)
     })
   }

@@ -7,7 +7,8 @@ import RolesSettings from "./index"
 import { fireEvent } from "@testing-library/react"
 
 describe("<RolesSettings />", () => {
-  let defaultState
+  /** @type {any} */
+let defaultState
   beforeEach(() => {
     defaultState = {
       settings: {
@@ -16,7 +17,8 @@ describe("<RolesSettings />", () => {
     }
   })
 
-  const renderComponent = () =>
+  /** @type {any} */
+const renderComponent = () =>
     renderWithRedux(<RolesSettings />, null, defaultState)
 
   test("should render all roles", () => {

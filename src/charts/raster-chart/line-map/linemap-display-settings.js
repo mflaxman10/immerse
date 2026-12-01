@@ -35,6 +35,7 @@ LinemapDisplaySettings.propTypes = {
   onValueChangeWithSizeRange: PropTypes.func.isRequired
 }
 
+/** @param {any} props */
 export function LinemapDisplaySettings(props) {
   const {
     chart: {
@@ -53,12 +54,12 @@ export function LinemapDisplaySettings(props) {
 
   const { SIZE, COLOR } = SELECTOR_ASSIGNMENTS
 
-  const sizeMeasure = measures.find((m) => m.name === SIZE)
+  const sizeMeasure = measures.find((/** @param {any} m */ (m) => m.name === SIZE))
   const sizeMeasureSet =
     typeof (sizeMeasure && sizeMeasure.value) !== "undefined" &&
     !sizeMeasure.isError
   const minMax = sizeMeasure && sizeMeasure.minMax
-  const colorMeasure = measures.find((measure) => measure.name === COLOR)
+  const colorMeasure = measures.find((/** @param {any} measure */ (measure) => measure.name === COLOR))
   const isColorMeasureActive = Boolean(colorMeasure && colorMeasure.value)
 
   const sharedSettingsEnabled = useSharedSettingsEnabled()
@@ -77,8 +78,8 @@ export function LinemapDisplaySettings(props) {
         <div className="chart-editor-label">{"# of Lines"}</div>
         <CustomSlider
           defaultValue={props.chart.cap}
-          max={CHARTS.linemap.defaultCap}
-          min={CHARTS.linemap.capMin}
+          max={/** @type {any} */(CHARTS).linemap.defaultCap}
+          min={/** @type {any} */(CHARTS).linemap.capMin}
           onValueChange={props.onValueChangeWithCap}
           step={1}
         />
@@ -205,6 +206,7 @@ export function LinemapDisplaySettings(props) {
   )
 }
 
+/** @param {any} state @param {any} props */
 function mapStateToProps(state, props) {
   return {
     chart: state.charts[props.chartId],
@@ -212,48 +214,57 @@ function mapStateToProps(state, props) {
   }
 }
 
+/** @param {any} dispatch @param {any} props */
 function mapDispatchToProps(dispatch, props) {
   return {
-    onValueChangeWithAutoSize(autoSize) {
+    /** @param {any} autoSize */
+onValueChangeWithAutoSize(autoSize) {
       dispatch(
         RasterChartActions.updateRasterChart(props.chartId, { autoSize })
       )
     },
-    onValueChangeWithCap(cap) {
+    /** @param {any} cap */
+onValueChangeWithCap(cap) {
       dispatch(RasterChartActions.updateRasterChart(props.chartId, { cap }))
     },
-    onValueChangeWithSizeDomain(sizeDomain) {
+    /** @param {any} sizeDomain */
+onValueChangeWithSizeDomain(sizeDomain) {
       dispatch(
         RasterChartActions.updateRasterChart(props.chartId, { sizeDomain })
       )
     },
-    onValueChangeWithSizeRange(sizeRange) {
+    /** @param {any} sizeRange */
+onValueChangeWithSizeRange(sizeRange) {
       dispatch(
         RasterChartActions.updateRasterChart(props.chartId, { sizeRange })
       )
     },
-    onValueChangeWithDensityAccumulator(densityAccumulatorEnabled) {
+    /** @param {any} densityAccumulatorEnabled */
+onValueChangeWithDensityAccumulator(densityAccumulatorEnabled) {
       dispatch(
         RasterChartActions.updateDensityAccumulator(props.chartId, {
           densityAccumulatorEnabled
         })
       )
     },
-    onValueChangeWithLayerOpacity(value) {
+    /** @param {any} value */
+onValueChangeWithLayerOpacity(value) {
       dispatch(
         RasterChartActions.updateRasterChart(props.chartId, {
           opacity: (value / 100).toFixed(2)
         })
       )
     },
-    onTogglePopup(popupEnabled) {
+    /** @param {any} popupEnabled */
+onTogglePopup(popupEnabled) {
       dispatch(
         RasterChartActions.updateRasterChart(props.chartId, {
           popupEnabled
         })
       )
     },
-    onValueChangeWithFullColorHashing(fullColorHashing) {
+    /** @param {any} fullColorHashing */
+onValueChangeWithFullColorHashing(fullColorHashing) {
       dispatch(
         RasterChartActions.updateRasterChart(props.chartId, {
           fullColorHashing,
@@ -266,6 +277,7 @@ function mapDispatchToProps(dispatch, props) {
   }
 }
 
+/** @param {any} stateProps @param {any} dispatchProps @param {any} ownProps */
 function mergeProps(stateProps, dispatchProps, ownProps) {
   return {
     ...stateProps,
@@ -279,7 +291,8 @@ function mergeProps(stateProps, dispatchProps, ownProps) {
         !stateProps.chart.densityAccumulatorEnabled
       )
     },
-    onValueChangeWithSizeRange(sizeRange) {
+    /** @param {any} sizeRange */
+onValueChangeWithSizeRange(sizeRange) {
       dispatchProps.onValueChangeWithSizeRange(
         Array.isArray(sizeRange)
           ? sizeRange

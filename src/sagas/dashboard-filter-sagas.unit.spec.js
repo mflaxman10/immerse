@@ -38,7 +38,7 @@ describe("dashoard filter sagas", () => {
         })
         .run()
         .then(() => {
-          expect(filterSpy).to.have.been.calledWith("flights", [
+          ;/** @type {any} */(expect(filterSpy).to.have.been).calledWith("flights", [
             { operator: "=" },
             { operator: "<" }
           ])

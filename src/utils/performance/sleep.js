@@ -3,6 +3,7 @@
 
 // utility function. Just sleep for the given number of ms.
 
+/** @param {any} ms */
 export function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }

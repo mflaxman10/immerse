@@ -9,16 +9,17 @@ import { SQL_EDITOR_TEST_ID_QUERY_HISTORY_ITEM } from "./constants"
 
 // TODO: This is nearly an exact copy of `TableRow` in SqlEditorTableSelector
 // Refactor opportunity
+/** @param {any} param0 */
 export default function SqlEditorHistoryItem({
   item,
   setSelected,
   selected,
   insertAtCursor
 }) {
-  const insertValue = (e) => {
+  const insertValue = (/** @param {any} e */ (e) => {
     e.stopPropagation()
     insertAtCursor()
-  }
+  })
 
   return (
     <div

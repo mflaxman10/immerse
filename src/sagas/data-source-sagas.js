@@ -20,9 +20,10 @@ import {
 } from "utils/currently-active-datasources"
 import { getTablesForDataSource } from "components/join-manager/utils"
 
-const hasJoinDatasource = (chartType) =>
-  isGeoTypeSupportedRasterChart(chartType)
+const hasJoinDatasource = (/** @param {any} chartType */ (chartType) =>
+  isGeoTypeSupportedRasterChart(chartType))
 
+/** @param {any} state */
 export function allSources(state) {
   const charts = getActiveChartDataSources(state)
   const filters = getActiveFilterDataSources(state)
@@ -47,6 +48,7 @@ export function* cleanUpDataSources() {
   }
 }
 
+/** @param {any} chartId @param {any} multiSourceIndex */
 export function* resetChart(chartId, multiSourceIndex) {
   const { measures, dimensions, type } = yield select(
     (state) => state.charts[chartId]
@@ -85,6 +87,7 @@ export function* resetChart(chartId, multiSourceIndex) {
   }
 }
 
+/** @param {any} services @param {any} dataSource */
 export function* getColumnMetadata(services, dataSource) {
   const DbCon = services.get("DbCon")
   const CrossFilter = services.get("CrossFilter")
@@ -103,6 +106,7 @@ export function* getColumnMetadata(services, dataSource) {
   }
 }
 
+/** @param {any} param0 */
 export function* selectDataSourceSaga({
   chartId: { chartId },
   dataSource,
@@ -131,6 +135,7 @@ export function* selectDataSourceSaga({
   }
 }
 
+/** @param {any} param0 */
 export function* selectJoinDataSourceSaga({ chartId, dataSource }) {
   const ServicesContext = Services
   const columnMetaData = yield* getColumnMetadata(ServicesContext, dataSource)
@@ -146,6 +151,7 @@ export function* selectJoinDataSourceSaga({ chartId, dataSource }) {
   yield put(DashboardActions.setJoinTableMetadata(dataSource, columnMetaData))
 }
 
+/** @param {any} param0 */
 export function* clearJoinDataSourceSaga({ chartId, dataSource }) {
   yield put(RasterChartActions.removeJoinDataSource(chartId))
 

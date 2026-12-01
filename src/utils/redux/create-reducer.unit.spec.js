@@ -5,22 +5,27 @@ import { expect } from "chai"
 import createReducer from "./create-reducer"
 
 describe("createReducer", () => {
-  const initialState = []
+  /** @type {any} */
+const initialState = []
 
   const reducers = {
-    ["UPDATE"](state, action) {
+    /** @param {any} state @param {any} action */
+["UPDATE"](state, action) {
       state[action.index] = action.value
       return state
     },
-    ["CREATE"](state, action) {
+    /** @param {any} state @param {any} action */
+["CREATE"](state, action) {
       return state.concat([action])
     },
-    ["TRIGGER_FINAL"](state, action) {
+    /** @param {any} state @param {any} action */
+["TRIGGER_FINAL"](state, action) {
       return state
     }
   }
 
-  const finalReducer = (state, action) => {
+  const finalReducer = /** @param {any} state @param {any} action */
+(state, action) => {
     if (action.type === "TRIGGER_FINAL") {
       return state.concat(["BAM"])
     }
@@ -28,7 +33,8 @@ describe("createReducer", () => {
     return state
   }
 
-  const reducer = createReducer(reducers, initialState, finalReducer)
+  /** @type {any} */
+const reducer = createReducer(reducers, initialState, finalReducer)
 
   it("should return a reducer function that takes state and action", () => {
     const create = { type: "CREATE" }

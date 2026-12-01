@@ -16,9 +16,9 @@ import Portal from "components/portal/Portal"
 import { valueIsVisibleOnDashboard } from "components/quick-filters/quick-filter-utils"
 import { process } from "utils/ImmerseSQLPlusPlus/parser"
 
-const tooltipContainerId = (index) => `quick-filter-dropdown-option-${index}`
+const tooltipContainerId = (/** @param {any} index */ (index) => `quick-filter-dropdown-option-${index}`)
 
-export const QuickFilterDropdown = ({
+export const QuickFilterDropdown = (/** @param {any} param0 */ ({
   selectOption,
   selectableValues,
   currentFilter,
@@ -67,7 +67,7 @@ export const QuickFilterDropdown = ({
   const selectOptions = selectedValues
     .concat(
       selectableValues.filter(
-        (value) => !valueIsVisibleOnDashboard(value, currentFilter)
+        (/** @param {any} value */ (value) => !valueIsVisibleOnDashboard(value, currentFilter))
       )
     )
     .map((value) => ({
@@ -77,30 +77,31 @@ export const QuickFilterDropdown = ({
       onClick: () => {
         selectOption(value)
       },
-      toggleOption: (e) => {
+      toggleOption: (/** @param {any} e */ (e) => {
         e.stopPropagation()
         toggleQuickFilterVisibility(currentFilter.name, value)
-      }
+      })
     }))
 
   // Add a divider between selected and unselected options, if any
   if (selectOptions.length > selectedValues.length) {
-    selectOptions[selectedValues.length - 1].lastSelected = true
+    ;/** @type {any} */(selectOptions[selectedValues.length - 1]).lastSelected = true
   }
 
   const useVirtualized = selectOptions.length >= MAX_VISIBLE_ROWS
 
-  const handleTextFieldChange = (e) => setSearchText(e.target.value)
+  const handleTextFieldChange = (/** @param {any} e */ (e) => setSearchText(e.target.value))
   const clearSearchText = () => setSearchText("")
 
-  const isSelectedOption = (option, { enabled, filter }) => {
+  const isSelectedOption = /** @param {any} option @param {any} param1 */
+(option, { enabled, filter }) => {
     if (option.value === "All" && !enabled) {
       return true
     }
     return enabled ? option.value === filter.value : false
   }
 
-  const dropdownListItem = ({ key, style, index }, showTooltip = true) => {
+  const dropdownListItem = (/** @param {any} param0 */ ({ key, style, index }, showTooltip = true) => {
     /** Hide this toggle for options that should always be visible:
      * 1) "All" option
      * 2) The currently selected value for the filter, if that filter is enabled
@@ -130,7 +131,7 @@ export const QuickFilterDropdown = ({
         style={style}
         index={index}
         className={cx({
-          "last-selected": selectOptions[index].lastSelected
+          "last-selected": /** @type {any} */(selectOptions[index]).lastSelected
         })}
         id={showTooltip ? tooltipContainerId(index) : ""}
         onMouseOver={onMouseOver}
@@ -153,11 +154,11 @@ export const QuickFilterDropdown = ({
         </div>
       </SimpleListItem>
     )
-  }
+  })
 
-  const rowRenderer = (rowRendererProps) => {
+  const rowRenderer = (/** @param {any} rowRendererProps */ (rowRendererProps) => {
     return dropdownListItem(rowRendererProps)
-  }
+  })
 
   const virtualizedList = (
     <div className="virtualized-container mdc-list extra-compact">
@@ -239,9 +240,9 @@ export const QuickFilterDropdown = ({
       {dropdownList}
     </div>
   )
-}
+})
 
-QuickFilterDropdown.propTypes = {
+;/** @type {any} */(QuickFilterDropdown).propTypes = {
   selectableValues: PropTypes.arrayOf(PropTypes.string),
   currentFilter: PropTypes.shape({
     enabled: PropTypes.bool,

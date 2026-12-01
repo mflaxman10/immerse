@@ -168,7 +168,7 @@ describe('Charts Reducer', () => {
     const {measures, dimensions} = nextState[1]
 
     // the 2nd dimension (Color) is inactive but it's a default dimension
-    expect(CHARTS['line2'].dimensions.length).to.deep.equal(2)
+    expect(/** @type {any} */(CHARTS)['line2'].dimensions.length).to.deep.equal(2)
     // so it doesn't get removed
     expect(dimensions.length).to.deep.equal(2)
     // a second measure should always be there as a placeholder
@@ -844,7 +844,7 @@ describe('Charts Reducer', () => {
     it('should delete all measures associated with the data source', () => {
       const measures = newState[chartId].measures
     const measuresForSource = measures.filter(
-        ({multiSourceIndex}) => multiSourceIndex === sourceToDelete)
+        (/** @param {any} param0 */ ({multiSourceIndex}) => multiSourceIndex === sourceToDelete))
 
       expect(measuresForSource).to.have.lengthOf(0)
     })
@@ -852,7 +852,7 @@ describe('Charts Reducer', () => {
     it('should delete all dimensions associated with the data source', () => {
       const dimensions = newState[chartId].dimensions
     const dimensionsForSource = dimensions.filter(
-        ({multiSourceIndex}) => multiSourceIndex === sourceToDelete)
+        (/** @param {any} param0 */ ({multiSourceIndex}) => multiSourceIndex === sourceToDelete))
 
       expect(dimensionsForSource).to.have.lengthOf(0)
     })
@@ -865,7 +865,7 @@ describe('Charts Reducer', () => {
     it('should reset the dimensions to default if all multi-aata sources are deleted', () => {
       const noSources = compose(
         state => reducer(state, getThunkActions(deleteMultiSource(chartId, 0))[0]),
-        state => reducer(state, getThunkActions(deleteMultiSource(chartId, 1))[0])
+        (/** @param {any} state */ state => reducer(state, getThunkActions(deleteMultiSource(chartId, 1))[0]))
       )(multiDimensionCharts)
 
     const dimensions = noSources[chartId].dimensions
@@ -876,7 +876,7 @@ describe('Charts Reducer', () => {
     it('should reset the measures to default if all multi-data sources are deleted', () => {
       const noSources = compose(
         state => reducer(state, getThunkActions(deleteMultiSource(chartId, 0))[0]),
-        state => reducer(state, getThunkActions(deleteMultiSource(chartId, 1))[0])
+        (/** @param {any} state */ state => reducer(state, getThunkActions(deleteMultiSource(chartId, 1))[0]))
       )(multiDimensionCharts)
 
     const measures = noSources[chartId].measures
@@ -887,7 +887,7 @@ describe('Charts Reducer', () => {
     it('should reset the restrictedDimensionType to null if all the data sources are deleted', () => {
       const noSources = compose(
         state => reducer(state, getThunkActions(deleteMultiSource(chartId, 0))[0]),
-        state => reducer(state, getThunkActions(deleteMultiSource(chartId, 1))[0])
+        (/** @param {any} state */ state => reducer(state, getThunkActions(deleteMultiSource(chartId, 1))[0]))
       )({
         ...multiDimensionCharts,
         [chartId]: {
@@ -905,7 +905,7 @@ describe('Charts Reducer', () => {
     it('should reset the restrictedDimensionType to null if all the data sources are deleted',() => {
       const type = 'Numeric'
     const oneSource =
-        compose(state => reducer(state, getThunkActions(deleteMultiSource(chartId, 0))[0]))({
+        compose((/** @param {any} state */ state => reducer(state, getThunkActions(deleteMultiSource(chartId, 0))[0])))({
           ...multiDimensionCharts,
           [chartId]:
               {...multiDimensionCharts[chartId], restrictedDimensionType: type}

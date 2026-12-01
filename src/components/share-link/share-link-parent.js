@@ -5,12 +5,12 @@ import { connect } from "react-redux"
 import { initializeDashboardSharingModal } from "actions/dashboard-sharing-action-creators"
 import ShareLink from "./share-link"
 
-const mapStateToProps = (state) => {
+const mapStateToProps = (/** @param {any} state */ (state) => {
   const {
     dashboard: { id }
   } = state
   return { dashboardId: id }
-}
+})
 
 export default connect(mapStateToProps, { initializeDashboardSharingModal })(
   ShareLink

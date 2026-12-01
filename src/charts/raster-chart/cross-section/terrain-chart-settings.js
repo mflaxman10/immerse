@@ -5,7 +5,7 @@ import React from "react"
 import { CROSS_SECTION_SETTINGS_KEYS } from "./constants"
 import CrossSectionDisplaySettings from "./cross-section-display-settings"
 
-const TerrainChartSettings = ({ chart, updateChart, id }) => {
+const TerrainChartSettings = (/** @param {any} param0 */ ({ chart, updateChart, id }) => {
   const { SMOOTHING } = CROSS_SECTION_SETTINGS_KEYS
 
   if (!chart.hasOwnProperty(SMOOTHING)) {
@@ -15,6 +15,6 @@ const TerrainChartSettings = ({ chart, updateChart, id }) => {
   }
 
   return <CrossSectionDisplaySettings chartId={id} />
-}
+})
 
 export default TerrainChartSettings

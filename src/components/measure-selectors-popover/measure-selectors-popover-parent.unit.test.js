@@ -9,17 +9,18 @@ import {
   numValues
 } from "./measure-selectors-popover-parent"
 import { CHARTS } from "constants/charts"
-const some = (f) => (truthiness, value) => truthiness || f(value)
+const some = (/** @param {any} f */ (f) => /** @param {any} truthiness @param {any} value */
+(truthiness, value) => truthiness || f(value))
 
 describe("MeasuresPopover Container", () => {
   describe("maybeFilterMeasures", () => {
     it.skip("filters out array columns if specified in CHARTS", () => {
       const columns = [{ type: "STR", is_array: true }]
-      expect(CHARTS.line.measures[0]).not.to.have.property("type")
+      ;/** @type {any} */(expect(/** @type {any} */(CHARTS).line.measures[0]).not).to.have.property("type")
       expect(
         maybeFilterMeasures("line", {}, "series_1")(columns)
       ).toStrictEqual(columns)
-      expect(CHARTS.pointmap.measures[3].type.noArrays).to.eq(true)
+      ;/** @type {any} */(expect(/** @type {any} */(CHARTS).pointmap.measures[3].type.noArrays)).to.eq(true)
       expect(
         maybeFilterMeasures("pointmap", {}, "color")(columns)
       ).toStrictEqual([])
@@ -152,9 +153,9 @@ describe("MeasuresPopover Container", () => {
 
     describe("options", () => {
       it("should only add an # Records option if there are dimensions on table", () => {
-        const isAllRow = ({ label }) => {
+        const isAllRow = (/** @param {any} param0 */ ({ label }) => {
           return label === "# Records"
-        }
+        })
         expect(options.reduce(some(isAllRow), false)).toEqual(false)
         expect(nextProps.options[1].label).toEqual("# Records")
       })

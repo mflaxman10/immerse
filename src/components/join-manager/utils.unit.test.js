@@ -11,7 +11,8 @@ import { importableStore as store } from "store/importableStore"
 
 describe("Join Manager Utils", () => {
   describe("getFullColumnName", () => {
-    let column
+    /** @type {any} */
+let column
 
     beforeEach(() => {
       column = {
@@ -48,7 +49,8 @@ describe("Join Manager Utils", () => {
     })
   })
   describe("getTablesFromJoinDataSource", () => {
-    let joinDataSource
+    /** @type {any} */
+let joinDataSource
     beforeEach(() => {
       joinDataSource = {
         joins: [
@@ -72,7 +74,8 @@ describe("Join Manager Utils", () => {
       expect(tables.length).toBe(0)
     })
     it("should return all tables in a 2 table join", () => {
-      const tables = getTablesFromJoinDataSource(joinDataSource)
+      /** @type {any} */
+const tables = getTablesFromJoinDataSource(joinDataSource)
       expect(tables.length).toBe(2)
       expect(tables).toEqual(expect.arrayContaining(["lt", "rt"]))
     })
@@ -86,14 +89,17 @@ describe("Join Manager Utils", () => {
         leftTable: "rt",
         rightTable: "rrt"
       })
-      const tables = getTablesFromJoinDataSource(joinDataSource)
+      /** @type {any} */
+const tables = getTablesFromJoinDataSource(joinDataSource)
       expect(tables.length).toBe(3)
       expect(tables).toEqual(expect.arrayContaining(["lt", "rt", "rrt"]))
     })
   })
   describe("getTablesForDataSource", () => {
-    let getStateSpy
-    let joinDataSource
+    /** @type {any} */
+let getStateSpy
+    /** @type {any} */
+let joinDataSource
     beforeEach(() => {
       joinDataSource = {
         joins: [
@@ -111,7 +117,7 @@ describe("Join Manager Utils", () => {
         parameter: "fake-param-name",
         id: "-12345"
       }
-      getStateSpy = jest.spyOn(store, "getState").mockReturnValue({
+      getStateSpy = /** @type {any} */(jest.spyOn(store, "getState")).mockReturnValue({
         joinDataSources: [joinDataSource]
       })
     })

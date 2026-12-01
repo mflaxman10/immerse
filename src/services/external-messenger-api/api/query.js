@@ -8,7 +8,7 @@ import {
   registerAPIMessages
 } from "../ExternalMessenger"
 
-export const query = async ({ payload: q }) => {
+export const query = (/** @param {any} param0 */ async ({ payload: q }) => {
   let results = undefined
   let error = undefined
   try {
@@ -21,7 +21,7 @@ export const query = async ({ payload: q }) => {
     type: "queryResponse",
     payload: { results, error }
   }
-}
+})
 
 registerAPIMessages({ query })
 

@@ -18,13 +18,13 @@ describe("Privileges Sagas", () => {
   describe("getDataSourcePrivileges Method", () => {
     const {getDataSourcePrivileges} = proxyquire("actions/privileges-thunks", {
       "services/session": {
-        getTablePrivileges: async (table) => ({
+        getTablePrivileges: (/** @param {any} table */ async (table) => ({
           ok: true,
           json: async () => ([
             { privs: [false, false, false] },
             { privs: [true, false, true] }
           ])
-        })
+        }))
       }
     })
     it("should handle getting createDashboard privilege from any privilege set", async () =>

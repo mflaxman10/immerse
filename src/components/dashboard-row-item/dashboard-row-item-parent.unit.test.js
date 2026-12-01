@@ -3,7 +3,7 @@
 
 import proxyquire from "proxyquire"
 
-const deleteDashboardMock = (name) => name
+const deleteDashboardMock = (/** @param {any} name */ (name) => name)
 
 const { primaryAction, mapStateToProps } = proxyquire(
   "./dashboard-row-item-parent",

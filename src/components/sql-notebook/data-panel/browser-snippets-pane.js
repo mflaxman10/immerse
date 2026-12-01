@@ -16,6 +16,7 @@ import { isGroupable } from "vega/constants/data-selection-types"
 import { SQL_EDITOR_TEST_ID_SNIPPETS_HEADER } from "../../sql-editor/constants"
 import "./browser-snippets-pane.scss"
 
+/** @param {any} param0 */
 function BrowserSnippet({ label, onClickIcon }) {
   return (
     <div className="insert-action-row" onClick={onClickIcon}>
@@ -31,7 +32,7 @@ function BrowserSnippet({ label, onClickIcon }) {
 }
 
 // Pane that appears when a table or column is selected allows inserting
-const BrowserSnippetPane = ({
+const BrowserSnippetPane = (/** @param {any} param0 */ ({
   selectedRow = {},
   insertAtCursor,
   setSelectedRow
@@ -74,7 +75,7 @@ const BrowserSnippetPane = ({
 
   const tableSnippets = () => (
     <>
-      {getFeatureFlag(available_feature_flags.NO_SELECT_STAR) ? undefined : (
+      {getFeatureFlag(/** @type {any} */(available_feature_flags).NO_SELECT_STAR) ? undefined : (
         <BrowserSnippet
           label="Sample 10 Rows"
           onClickIcon={sample10RowsTable}
@@ -128,8 +129,8 @@ const BrowserSnippetPane = ({
       {isColumn ? columnSnippets() : tableSnippets()}
     </div>
   )
-}
+})
 
-BrowserSnippetPane.propTypes = {}
+;/** @type {any} */(BrowserSnippetPane).propTypes = {}
 
 export default BrowserSnippetPane

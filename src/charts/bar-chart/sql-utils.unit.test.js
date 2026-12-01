@@ -264,7 +264,8 @@ describe("Stacked Bar SQL Utils", () => {
     const measures = [{ aggType: "Sum", value: "airtime" }]
     const dataSource = "flights"
     let groups = ["CA", "NY", "NV", "NC", "AK"]
-    let filterString = null
+    /** @type {any} */
+let filterString = null
     const globalFilterString = null
     const showOther = null
     const sortColumn = { col: { name: "val" }, order: "desc" }

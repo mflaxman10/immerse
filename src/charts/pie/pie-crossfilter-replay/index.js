@@ -29,11 +29,11 @@ const { CHART_ADDON_CROSSFILTER_REPLAY } = getChartAddonTypes()
 const CrossFilterReplay = getChartAddonOfType(CHART_ADDON_CROSSFILTER_REPLAY)
   .component
 
-const updateFilterAtFrame = ({ filter, frame }) => {
+const updateFilterAtFrame = (/** @param {any} param0 */ ({ filter, frame }) => {
   return [filter[frame - 1]]
-}
+})
 
-export const PieCrossFilterReplay = ({ chartId, chartAddonId }) => {
+export const PieCrossFilterReplay = (/** @param {any} param0 */ ({ chartId, chartAddonId }) => {
   const crossfilterId = useLegacyChartingCrossFilterId(chartId)
   const userGeneratedFilter = useIsUserGeneratedFilter(crossfilterId)
 
@@ -54,13 +54,13 @@ export const PieCrossFilterReplay = ({ chartId, chartAddonId }) => {
         setCrossFilter={setCrossFilter}
         updateFilterAtFrame={updateFilterAtFrame}
         defaultFrames={filter?.length}
-        calculateFrames={({ filter: f }) => f.length}
+        calculateFrames={(/** @param {any} param0 */ ({ filter: f }) => f.length)}
         userGeneratedFilter={userGeneratedFilter}
       />
       {filter[0] !== undefined && <div>Replays over : {filter.join(", ")}</div>}
     </div>
   )
-}
+})
 
 if (getFeatureFlag(ENABLE_CROSSFILTER_REPLAY)) {
   registerChartAddon({

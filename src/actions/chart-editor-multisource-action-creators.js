@@ -13,6 +13,7 @@ import {
 
 import { removeChartFromParameterUsage } from "components/parameters/actions/parameter-usage-action-creators"
 
+/** @param {any} chartId */
 export function enterMultiSourceMode(chartId) {
   return {
     type: ENTER_MULTI_SOURCE_MODE,
@@ -20,6 +21,7 @@ export function enterMultiSourceMode(chartId) {
   }
 }
 
+/** @param {any} chartId @param {any} multiSourceIndex */
 export function addMultiSource(chartId, multiSourceIndex) {
   return {
     type: ADD_MULTI_SOURCE,
@@ -28,17 +30,19 @@ export function addMultiSource(chartId, multiSourceIndex) {
   }
 }
 
+/** @param {any} chartId @param {any} multiSourceIndex */
 export function deleteMultiSource(chartId, multiSourceIndex) {
-  return (dispatch) => {
+  return (/** @param {any} dispatch */ (dispatch) => {
     dispatch({
       type: DELETE_MULTI_SOURCE,
       chartId,
       multiSourceIndex
     })
     dispatch(removeChartFromParameterUsage(chartId))
-  }
+  })
 }
 
+/** @param {any} chartId @param {any} multiSourceIndex */
 export function clearMultiSource(chartId, multiSourceIndex) {
   return {
     type: CLEAR_MULTI_SOURCE,
@@ -47,22 +51,24 @@ export function clearMultiSource(chartId, multiSourceIndex) {
   }
 }
 
+/** @param {any} chartId @param {any} keepSourceIndex */
 export function leaveMultiSourceMode(chartId, keepSourceIndex) {
-  return (dispatch) => {
+  return (/** @param {any} dispatch */ (dispatch) => {
     dispatch({
       type: LEAVE_MULTI_SOURCE_MODE,
       chartId,
       keepSourceIndex
     })
     dispatch(removeChartFromParameterUsage(chartId))
-  }
+  })
 }
 
+/** @param {any} chartId @param {any} multiSourceIndex */
 export function deleteMultiSourceAndOpenPreviousFold(
   chartId,
   multiSourceIndex
 ) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const chart = getState().charts[chartId] || {}
     const currentMultiSources = chart.multiSources || {}
     const indexes = Object.values(currentMultiSources).map((s) => s.index)
@@ -83,6 +89,7 @@ export function deleteMultiSourceAndOpenPreviousFold(
   }
 }
 
+/** @param {any} selectedMultiSourcePanel */
 export function selectMultiSourcePanel(selectedMultiSourcePanel) {
   return {
     type: SELECT_MULTI_SOURCE_PANEL,
@@ -90,17 +97,19 @@ export function selectMultiSourcePanel(selectedMultiSourcePanel) {
   }
 }
 
+/** @param {any} chartId */
 export function enterMultiSourceModeAndOpenFold(chartId) {
-  return (dispatch) => {
+  return (/** @param {any} dispatch */ (dispatch) => {
     // enterMultiSourceMode adds a second, blank source panel as well
     dispatch(enterMultiSourceMode(chartId))
     // select and open that second blank one
     dispatch(selectMultiSourcePanel(1))
-  }
+  })
 }
 
+/** @param {any} chartId */
 export function addMultiSourceAndOpenFold(chartId) {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     const chart = getState().charts[chartId] || {}
     const currentMultiSources = chart.multiSources || {}
 

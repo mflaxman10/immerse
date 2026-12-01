@@ -21,16 +21,18 @@
   Defaults to on.
 */
 
+/** @param {any} object */
 export default function mockProxy(
   object,
   shouldProxy = () => true,
-  getDispatch = (t, p) => t[p]
+  getDispatch = /** @param {any} t @param {any} p */
+(t, p) => t[p]
 ) {
   let isMocked = true
 
-  const setMocked = (newMocked) => {
+  const setMocked = (/** @param {any} newMocked */ (newMocked) => {
     isMocked = newMocked
-  }
+  })
   const proxy = new Proxy(object, {
     get(target, prop) {
       if (!shouldProxy(prop) || !isMocked) {

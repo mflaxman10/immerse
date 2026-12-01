@@ -61,7 +61,7 @@ export default class CustomColorsList extends Component {
     searchTerm: ""
   }
 
-  getMarkType = (index) => {
+  getMarkType = (/** @param {any} index */ (index) => {
     const { markTypes, getTrueMeasureIndex } = this.props
     const measureIndex = getTrueMeasureIndex(String(index))
     const markType =
@@ -69,9 +69,9 @@ export default class CustomColorsList extends Component {
         ? markTypes[measureIndex]
         : null
     return markType
-  }
+  })
 
-  removeColor = (index) => () => {
+  removeColor = (/** @param {any} index */ (index) => () => {
     // for boolean domain, we don't have Other category which is not removable
     // so we need to leave one of the boolean element in the domain
     if (
@@ -82,24 +82,24 @@ export default class CustomColorsList extends Component {
       return
     }
     this.props.removeColor(index)
-  }
+  })
 
-  updateDomainValue = (index) => (value) => {
+  updateDomainValue = (/** @param {any} index */ (index) => (/** @param {any} value */ (value) => {
     this.props.setCustomColorValue(value, index, "customDomain")
-  }
+  }))
 
-  updateDefaultOtherRangeValue = (color) => {
+  updateDefaultOtherRangeValue = (/** @param {any} color */ (color) => {
     this.props.setCustomDefaultOtherColorValue(
       color.val[0],
       "defaultOtherRange"
     )
-  }
+  })
 
-  updateDefaultOtherLineStyle = (style) => {
+  updateDefaultOtherLineStyle = (/** @param {any} style */ (style) => {
     this.props.setCustomDefaultOtherColorValue(style, "defaultOtherLineStyle")
-  }
+  })
 
-  updateRangeValue = (index) => (color) => {
+  updateRangeValue = (/** @param {any} index */ (index) => (/** @param {any} color */ (color) => {
     if (isD3ChartWithCustomDomainRange(this.props.chart)) {
       const dcChart = Services.get("dc").getChart(this.props.chart.dcFlag)
       const range = dcChart.customRange()
@@ -108,22 +108,23 @@ export default class CustomColorsList extends Component {
       resetD3ChartMappingDomainRange(this.props.chart)
     }
     this.props.setCustomColorValue(color.val[0], index, "customRange")
-  }
+  }))
 
-  updateLineStyleValue = (index) => (style) => {
+  updateLineStyleValue = (/** @param {any} index */ (index) => (/** @param {any} style */ (style) => {
     this.props.setCustomColorValue(style, index, "lineStyles")
-  }
+  }))
 
   render() {
     const filteredRangeIndices = this.props.range
       // Unfiltered index is needed below, so keep it here
-      .map((range, index) => ({ range, index }))
-      .filter(({ index }) => {
+      .map(/** @param {any} range @param {any} index */
+(range, index) => ({ range, index }))
+      .filter((/** @param {any} param0 */ ({ index }) => {
         // Matches null for null domain value
         const domainValue = this.props.domain[index]
         const stringVal = `${domainValue}`.toLowerCase()
         return stringVal.includes(this.state.searchTerm.toLowerCase())
-      })
+      }))
 
     return (
       <div className="custom-color-list">
@@ -139,7 +140,7 @@ export default class CustomColorsList extends Component {
             "added-color": this.props.addedColor
           })}
         >
-          {filteredRangeIndices.map(({ range, index }) => (
+          {filteredRangeIndices.map((/** @param {any} param0 */ ({ range, index }) => (
             <CustomColorsListItem
               additionalColors={this.props.additionalColors}
               chartId={this.props.chartId}
@@ -169,7 +170,7 @@ export default class CustomColorsList extends Component {
               hideOther={this.props.hideOther}
               updateHideOther={this.props.updateHideOther}
             />
-          ))}
+          )))}
         </div>
         {!this.props.disableOthers && (
           <CustomColorsListItem

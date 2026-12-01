@@ -14,7 +14,7 @@ import { getTypeCategory } from "components/data-column-selector/utils"
 
 import "./styles.scss"
 
-const DataColumnSelector = ({
+const DataColumnSelector = (/** @param {any} param0 */ ({
   onSelectRow,
   activeRow = {},
   searchFieldLabel,
@@ -24,7 +24,7 @@ const DataColumnSelector = ({
   loading = false,
   ...restProps
 }) => {
-  const dataSourcesList = uniq(data.map((column) => column.table))
+  const dataSourcesList = uniq(data.map((/** @param {any} column */ (column) => column.table)))
 
   return (
     <div className="data-column-selector">
@@ -39,7 +39,7 @@ const DataColumnSelector = ({
         }
         filterCategoryColumnKey="type"
         getFilterCategory={getTypeCategory}
-        getFilterCategoryLabel={(category) => DATA_TYPE_CATEGORY_TEXT[category]}
+        getFilterCategoryLabel={(category) => /** @type {any} */(DATA_TYPE_CATEGORY_TEXT)[category]}
         getFilterCategoryIcon={(category) => <DataTypeIcon type={category} />}
         onSelectRow={onSelectRow}
         activeRow={activeRow}
@@ -48,9 +48,9 @@ const DataColumnSelector = ({
       />
     </div>
   )
-}
+})
 
-DataColumnSelector.propTypes = {
+;/** @type {any} */(DataColumnSelector).propTypes = {
   onSelectRow: PropTypes.func,
   activeRow: PropTypes.object,
   searchFieldLabel: PropTypes.string,

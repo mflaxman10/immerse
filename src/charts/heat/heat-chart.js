@@ -39,7 +39,9 @@ import {
 } from "charts/heat/constants"
 import { getTablesForDataSource } from "components/join-manager/utils"
 
-const setHeatMapScales = (chart, type, initXDomain, initYDomain, chartId) => (
+const setHeatMapScales = /** @param {any} chart @param {any} type @param {any} initXDomain @param {any} initYDomain @param {any} chartId */
+(chart, type, initXDomain, initYDomain, chartId) => /** @param {any} dispatch @param {any} getState */
+(
   dispatch,
   getState
 ) => {
@@ -49,10 +51,10 @@ const setHeatMapScales = (chart, type, initXDomain, initYDomain, chartId) => (
     const { charts } = getState()
     const chartState = charts[chartId]
     const xDim = chartState.dimensions.find(
-      (d) => d.name === HEAT_DIMENSION_X_AXIS_NAME
+      (/** @param {any} d */ (d) => d.name === HEAT_DIMENSION_X_AXIS_NAME)
     )
     const yDim = chartState.dimensions.find(
-      (d) => d.name === HEAT_DIMENSION_Y_AXIS_NAME
+      (/** @param {any} d */ (d) => d.name === HEAT_DIMENSION_Y_AXIS_NAME)
     )
 
     // This is what we get when we mutate app state w/ third-party lib events
@@ -84,7 +86,7 @@ const setHeatMapScales = (chart, type, initXDomain, initYDomain, chartId) => (
       chart.xAxis().scale(chart.x()).tickFormat(xAxisTickFormat({}))
     } else if (chartState && !chartState.elasticX) {
       const xDimension = chartState.dimensions.find(
-        (d) => d.name === HEAT_DIMENSION_X_AXIS_NAME
+        (/** @param {any} d */ (d) => d.name === HEAT_DIMENSION_X_AXIS_NAME)
       )
       chart.x(
         getD3Scale(xDim).domain(xDimension.minMax || xDimension.initDomain)
@@ -102,15 +104,17 @@ const setHeatMapScales = (chart, type, initXDomain, initYDomain, chartId) => (
       chart.yAxis().scale(chart.y()).tickFormat(formatNumber)
     } else if (
       (initYDomain && !yDom) ||
-      (initYDomain && yDom && initYDomain.every((v, i) => v === yDom[i]))
+      (initYDomain && yDom && initYDomain.every(/** @param {any} v @param {any} i */
+(v, i) => v === yDom[i]))
     ) {
       chart.y(getD3Scale(yDim).domain(initYDomain))
     }
   })
 }
 
+/** @param {any} crossFilter @param {any} dispatch @param {any} chartId */
 export function createHeatChart(crossFilter, dispatch, chartId) {
-  return function HeatMapChart(chartSpec, node, callback) {
+  return /** @param {any} chartSpec @param {any} node @param {any} callback */ function HeatMapChart(chartSpec, node, callback) {
     try {
       const tables = getTablesForDataSource(chartSpec.dataSource)
       const HeatMap = dc.heatMap(node, tables)
@@ -135,10 +139,10 @@ export function createHeatChart(crossFilter, dispatch, chartId) {
       )
 
       const xDimension = chartSpec.dimensions.find(
-        (d) => d.name === HEAT_DIMENSION_X_AXIS_NAME
+        (/** @param {any} d */ (d) => d.name === HEAT_DIMENSION_X_AXIS_NAME)
       )
       const yDimension = chartSpec.dimensions.find(
-        (d) => d.name === HEAT_DIMENSION_Y_AXIS_NAME
+        (/** @param {any} d */ (d) => d.name === HEAT_DIMENSION_Y_AXIS_NAME)
       )
       const initXDomain = xDimension.minMax
         ? xDimension.minMax
@@ -177,15 +181,16 @@ export function createHeatChart(crossFilter, dispatch, chartId) {
 export const createHeatChartAsync = promisifyChartCreation(createHeatChart)
 
 const heatUpdateMethods = {
-  dimensions(chart, diff, chartSpec) {
+  /** @param {any} chart @param {any} diff @param {any} chartSpec */
+dimensions(chart, diff, chartSpec) {
     const allBinParams = mapBinnedDimensions(chartSpec.dimensions)
     chart.binParams(allBinParams)
     chart.expireCache()
     const xDimension = diff.dimensions.find(
-      (d) => d.name === HEAT_DIMENSION_X_AXIS_NAME
+      (/** @param {any} d */ (d) => d.name === HEAT_DIMENSION_X_AXIS_NAME)
     )
     const yDimension = diff.dimensions.find(
-      (d) => d.name === HEAT_DIMENSION_Y_AXIS_NAME
+      (/** @param {any} d */ (d) => d.name === HEAT_DIMENSION_Y_AXIS_NAME)
     )
     if (allBinParams[0] === null && xDimension && xDimension.minMax) {
       chart.x().domain(xDimension.minMax)

@@ -9,7 +9,7 @@ import DeckGLLinemapSettings from "./deckgl-linemap-settings"
 import DeckGLGeoheatSettings from "./deckgl-geoheat-settings"
 import DeckGLChoroplethSettings from "./deckgl-choropleth-settings"
 
-const DeckGLSettings = (props) => {
+const DeckGLSettings = (/** @param {any} props */ (props) => {
   const { currentLayer, type } = props.chart
   if (currentLayer === "master") {
     return <DeckGLBaseSettings chartId={props.id} />
@@ -23,6 +23,6 @@ const DeckGLSettings = (props) => {
     return <DeckGLChoroplethSettings />
   }
   return <div />
-}
+})
 
 export default DeckGLSettings

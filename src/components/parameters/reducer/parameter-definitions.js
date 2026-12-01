@@ -19,16 +19,18 @@ const parameterDefinitionsReducers = {
   [REMOVE_ALL_PARAMETER_DEFINITIONS]() {
     return INITIAL
   },
-  [RESET_PARAMETER_DEFS_FROM_SNAPSHOT]: (state, { snapshot = INITIAL }) =>
-    snapshot,
-  [ADD_PARAMETER_DEFINITION](state, action) {
+  [RESET_PARAMETER_DEFS_FROM_SNAPSHOT]: (/** @param {any} state */ (state, { snapshot = INITIAL }) =>
+    snapshot),
+  /** @param {any} state @param {any} action */
+[ADD_PARAMETER_DEFINITION](state, action) {
     const { name } = action.payload
     return {
       ...state,
       [name]: action.payload
     }
   },
-  [UPDATE_PARAMETER_DEFINITION](state, action) {
+  /** @param {any} state @param {any} action */
+[UPDATE_PARAMETER_DEFINITION](state, action) {
     const { name } = action.payload
     return {
       ...state,
@@ -38,13 +40,15 @@ const parameterDefinitionsReducers = {
       }
     }
   },
-  [REMOVE_PARAMETER_DEFINITION](state, action) {
+  /** @param {any} state @param {any} action */
+[REMOVE_PARAMETER_DEFINITION](state, action) {
     const { name } = action.payload
     const newState = { ...state }
     delete newState[name]
     return newState
   },
-  [RESET_PARAMETER_FROM_SNAPSHOT](state, { name, snapshot = {} }) {
+  /** @param {any} state @param {any} param1 */
+[RESET_PARAMETER_FROM_SNAPSHOT](state, { name, snapshot = {} }) {
     if (snapshot.definitions?.[name]) {
       return {
         ...state,
@@ -54,7 +58,8 @@ const parameterDefinitionsReducers = {
 
     return state
   },
-  [DELETE_CHART](state, { chartId, tabId }) {
+  /** @param {any} state @param {any} param1 */
+[DELETE_CHART](state, { chartId, tabId }) {
     const newState = { ...state }
 
     Object.values(newState).forEach((definition) => {

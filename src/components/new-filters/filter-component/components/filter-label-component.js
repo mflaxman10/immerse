@@ -14,7 +14,7 @@ import { process } from "utils/ImmerseSQLPlusPlus/parser"
 
 import "../filter-component.scss"
 
-const PrettyPrintFilter = ({ filter }) => {
+const PrettyPrintFilter = (/** @param {any} param0 */ ({ filter }) => {
   if (filter === null) {
     return <li>null</li>
   } else if (filter.type === "LatLonCircle") {
@@ -34,19 +34,19 @@ const PrettyPrintFilter = ({ filter }) => {
     return (
       <li>
         Circle centered at (
-        {filter.position.map((c) => formatCoordinate(c)).join(",")}) with radius{" "}
+        {filter.position.map((/** @param {any} c */ (c) => formatCoordinate(c))).join(",")}) with radius{" "}
         {filter.radius}
       </li>
     )
   } else if (filter.type === "LatLonPoly") {
-    const poly = new HeavyAIDraw.Poly(filter)
+    const poly = new /** @type {any} */(HeavyAIDraw).Poly(filter)
     const xform = poly.globalXform
     return (
       <li>
         LatLon Polygon with vertices at
         <ul>
           {poly.vertsRef
-            .map((pos) => {
+            .map((/** @param {any} pos */ (pos) => {
               const transformed_pos = HeavyAIDraw.Point2d.clone(pos)
               HeavyAIDraw.Point2d.transformMat2d(
                 transformed_pos,
@@ -55,22 +55,23 @@ const PrettyPrintFilter = ({ filter }) => {
               )
               LatLonUtils.conv900913To4326(transformed_pos, transformed_pos)
               return transformed_pos
-            })
-            .map((v, i) => (
-              <li key={i}>({v.map((c) => formatCoordinate(c)).join(", ")})</li>
+            }))
+            .map(/** @param {any} v @param {any} i */
+(v, i) => (
+              <li key={i}>({v.map((/** @param {any} c */ (c) => formatCoordinate(c))).join(", ")})</li>
             ))}
         </ul>
       </li>
     )
   } else if (filter.type === "Poly") {
-    const poly = new HeavyAIDraw.Poly(filter)
+    const poly = new /** @type {any} */(HeavyAIDraw).Poly(filter)
     const xform = poly.globalXform
     return (
       <li>
         Polygon with vertices at
         <ul>
           {poly.vertsRef
-            .map((pos) => {
+            .map((/** @param {any} pos */ (pos) => {
               const transformed_pos = HeavyAIDraw.Point2d.clone(pos)
               HeavyAIDraw.Point2d.transformMat2d(
                 transformed_pos,
@@ -78,9 +79,10 @@ const PrettyPrintFilter = ({ filter }) => {
                 xform
               )
               return transformed_pos
-            })
-            .map((v, i) => (
-              <li key={i}>({v.map((c) => formatCoordinate(c)).join(", ")})</li>
+            }))
+            .map(/** @param {any} v @param {any} i */
+(v, i) => (
+              <li key={i}>({v.map((/** @param {any} c */ (c) => formatCoordinate(c))).join(", ")})</li>
             ))}
         </ul>
       </li>
@@ -97,15 +99,15 @@ const PrettyPrintFilter = ({ filter }) => {
   } else {
     return <li>{filter}</li>
   }
-}
+})
 
-PrettyPrintFilter.displayName = "PrettyPrintFilter"
-PrettyPrintFilter.propTypes = {
+;/** @type {any} */(PrettyPrintFilter).displayName = "PrettyPrintFilter"
+;/** @type {any} */(PrettyPrintFilter).propTypes = {
   filter: PropTypes.object.isRequired,
   filterMetaData: PropTypes.object.isRequired
 }
 
-const BoundingBoxFilter = ({ mapZoomCenter }) => {
+const BoundingBoxFilter = (/** @param {any} param0 */ ({ mapZoomCenter }) => {
   return (
     <div>
       <div>
@@ -124,14 +126,14 @@ const BoundingBoxFilter = ({ mapZoomCenter }) => {
       </ul>
     </div>
   )
-}
+})
 
-BoundingBoxFilter.displayName = "BoundingBoxFilter"
-BoundingBoxFilter.propTypes = {
+;/** @type {any} */(BoundingBoxFilter).displayName = "BoundingBoxFilter"
+;/** @type {any} */(BoundingBoxFilter).propTypes = {
   mapZoomCenter: PropTypes.object.isRequired
 }
 
-const FilterLabel = ({ filterMetaData }) => {
+const FilterLabel = (/** @param {any} param0 */ ({ filterMetaData }) => {
   const hasBoundingBox = hasBoundingBoxFilter(filterMetaData)
 
   if (
@@ -139,7 +141,7 @@ const FilterLabel = ({ filterMetaData }) => {
     (hasBoundingBox ||
       (filterMetaData.chartFilters.length > 0 &&
         filterMetaData.chartFilters.some(
-          (f) => typeof f === "object" && !Array.isArray(f) && f !== null
+          (/** @param {any} f */ (f) => typeof f === "object" && !Array.isArray(f) && f !== null)
         )))
   ) {
     return (
@@ -151,7 +153,8 @@ const FilterLabel = ({ filterMetaData }) => {
               <BoundingBoxFilter mapZoomCenter={filterMetaData.mapZoomCenter} />
             </li>
           )}
-          {filterMetaData.chartFilters.map((filter, i) => (
+          {filterMetaData.chartFilters.map(/** @param {any} filter @param {any} i */
+(filter, i) => (
             <PrettyPrintFilter
               key={i}
               filter={filter}
@@ -164,10 +167,10 @@ const FilterLabel = ({ filterMetaData }) => {
   }
 
   return process(buildFilterLabel(filterMetaData), { trackUsage: false })
-}
+})
 
-FilterLabel.displayName = "FilterLabel"
-FilterLabel.propTypes = {
+;/** @type {any} */(FilterLabel).displayName = "FilterLabel"
+;/** @type {any} */(FilterLabel).propTypes = {
   filterMetaData: PropTypes.object.isRequired
 }
 

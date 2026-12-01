@@ -12,7 +12,7 @@ import { simpleSetParameterValue } from "components/parameters/actions/simple-ac
 
 export const setParameterValues = ({ payload = {} }) => {
   Object.entries(payload).forEach(([name, value]) => {
-    getStore().dispatch(simpleSetParameterValue(name, value))
+    ;/** @type {any} */(getStore()).dispatch(simpleSetParameterValue(name, value))
   })
   return {
     type: "setParameterValuesComplete"

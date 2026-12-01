@@ -142,7 +142,7 @@ const TablePreview = memo(
   }
 )
 
-TablePreview.propTypes = {
+;/** @type {any} */(TablePreview).propTypes = {
   error: PropTypes.bool.isRequired,
   fields: PropTypes.arrayOf(PropTypes.object),
   loading: PropTypes.bool.isRequired,

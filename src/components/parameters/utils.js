@@ -3,7 +3,8 @@
 
 import { varExtractRegex } from "components/parameters/validation"
 
-export const chartIdMatchesUsageId = (chartId, usageId) => {
+export const chartIdMatchesUsageId = /** @param {any} chartId @param {any} usageId */
+(chartId, usageId) => {
   if (typeof usageId !== "string" || typeof chartId !== "string") {
     return undefined
   }
@@ -11,13 +12,13 @@ export const chartIdMatchesUsageId = (chartId, usageId) => {
   return Boolean(usageId === chartId || usageId.match(chartIdWithLayerRegex))
 }
 
-export const getChartIdFromUsageId = (usageId) => {
+export const getChartIdFromUsageId = (/** @param {any} usageId */ (usageId) => {
   if (typeof usageId !== "string") {
     return undefined
   }
   const m = usageId.match(/^(\w+)/)
   return m ? m[0] : undefined
-}
+})
 
 export const parametersInValue = (value = "") => {
   return Array.from(value.matchAll(new RegExp(varExtractRegex, "g"))).map(
@@ -25,9 +26,9 @@ export const parametersInValue = (value = "") => {
   )
 }
 
-export const valueContainsParameter = (value = "", parameterName) => {
+export const valueContainsParameter = (/** @param {any} parameterName */ (value = "", parameterName) => {
   return parametersInValue(value).includes(parameterName)
-}
+})
 
-export const parameterValueRequiresParens = (value) =>
-  !value.match(/^\s*\(.+\)\s*$/i) && value.match(/select/i)
+export const parameterValueRequiresParens = (/** @param {any} value */ (value) =>
+  !value.match(/^\s*\(.+\)\s*$/i) && value.match(/select/i))

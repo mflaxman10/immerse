@@ -8,6 +8,7 @@ import {
 
 export let immerseIsLoaded = false
 
+/** @param {any} newIsLoaded */
 export function setImmerseIsLoaded(newIsLoaded) {
   immerseIsLoaded = newIsLoaded
 }

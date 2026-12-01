@@ -5,7 +5,8 @@ import { Children, Component } from "react"
 import PropTypes from "prop-types"
 
 export default class HeavyServicesProvider extends Component {
-  constructor(props) {
+  /** @param {any} props */
+constructor(props) {
     super(props)
     this.MapD = props.services
   }

@@ -16,16 +16,16 @@ class CohortKebab extends React.PureComponent {
   state = {
     isOpen: false
   }
-  setOpen = (open) => {
+  setOpen = (/** @param {any} open */ (open) => {
     this.setState({
       isOpen: open
     })
-  }
-  changeDimension = (e) => {
+  })
+  changeDimension = (/** @param {any} e */ (e) => {
     e.stopPropagation()
     this.props.changeCohortDimension()
     this.setOpen(false)
-  }
+  })
   render() {
     const { hasDimension } = this.props
     const { isOpen } = this.state

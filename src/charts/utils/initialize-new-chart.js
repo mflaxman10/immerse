@@ -4,17 +4,20 @@
 import { getChartVersion } from "./chart-versioning"
 const CHART_INITIAL_DATA = {}
 
+/** @param {any} type @param {any} initialChartData */
 export function addInitialChartData(type, initialChartData) {
-  CHART_INITIAL_DATA[type] = {
+  ;/** @type {any} */(CHART_INITIAL_DATA)[type] = {
     ...initialChartData,
     type
   }
 }
 
+/** @param {any} type */
 export function getInitialChartData(type) {
-  return CHART_INITIAL_DATA[type] || { type }
+  return /** @type {any} */(CHART_INITIAL_DATA)[type] || { type }
 }
 
+/** @param {any} type @param {any} chart */
 export function addInitialDataToChart(type, chart) {
   const initialChartData = getInitialChartData(type)
 

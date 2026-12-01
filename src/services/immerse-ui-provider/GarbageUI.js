@@ -26,14 +26,14 @@ const GarbageUI = () => {
     Object.keys(immerseUIKeys).sort()[0]
   )
 
-  if (!getFeatureFlag(available_feature_flags.IMMERSE_UI_PROVIDER_DEMO_UI)) {
+  if (!getFeatureFlag(/** @type {any} */(available_feature_flags).IMMERSE_UI_PROVIDER_DEMO_UI)) {
     return null
   }
 
   const keyOptions = Object.keys(immerseUIKeys)
     .sort()
     .map((key) => ({
-      label: `${key} [${immerseUIKeys[key] ? "ON" : "OFF"}]`,
+      label: `${key} [${/** @type {any} */(immerseUIKeys)[key] ? "ON" : "OFF"}]`,
       value: key
     }))
 
@@ -57,7 +57,7 @@ const GarbageUI = () => {
           value={keyOptions.find((option) => option.value === selectedUI)}
           placeholder={"Keys"}
           options={keyOptions}
-          onChange={(option) => setSelectedUI(option.value)}
+          onChange={(/** @param {any} option */ (option) => setSelectedUI(option.value))}
         />
       </div>
       <div
@@ -69,8 +69,8 @@ const GarbageUI = () => {
         }}
       >
         <Switch
-          checked={immerseUIKeys[selectedUI]}
-          onChange={(e) => setImmerseUIKey(selectedUI, e.target.checked)}
+          checked={/** @type {any} */(immerseUIKeys)[selectedUI]}
+          onChange={(/** @param {any} e */ (e) => setImmerseUIKey(selectedUI, e.target.checked))}
         />
       </div>
       <div style={{ marginLeft: "15px" }}>

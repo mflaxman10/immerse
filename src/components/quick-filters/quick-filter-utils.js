@@ -10,7 +10,8 @@ import { FILTER_TYPE_SIMPLE } from "vega/constants/filter-type-constants"
 import { getTablesForDataSource } from "components/join-manager/utils"
 import { CHART_TYPES } from "constants/chart-types"
 
-export const isQuickFilterSupported = (filter, dataSources) => {
+export const isQuickFilterSupported = /** @param {any} filter @param {any} dataSources */
+(filter, dataSources) => {
   const isOrdinalEqualsFilter =
     filter &&
     filter.filterType === FILTER_TYPE_SIMPLE &&
@@ -21,7 +22,7 @@ export const isQuickFilterSupported = (filter, dataSources) => {
     const columnMetadata =
       dataSources[filter.dataSource] &&
       dataSources[filter.dataSource].columnMetadata.find(
-        (col) => col.value === filter.dataExpression
+        (/** @param {any} col */ (col) => col.value === filter.dataExpression)
       )
 
     return columnMetadata && columnMetadata.is_dict && !columnMetadata.is_array
@@ -30,7 +31,7 @@ export const isQuickFilterSupported = (filter, dataSources) => {
   return isOrdinalEqualsFilter
 }
 
-export const getDataSourcesForChart = ({
+export const getDataSourcesForChart = (/** @param {any} param0 */ ({
   dataSelections,
   type,
   dataSource,
@@ -38,12 +39,12 @@ export const getDataSourcesForChart = ({
   multiSources
 }) => {
   const dataSourcesForChart = new Set()
-  if ([CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(type)) {
-    dataSelections.forEach((ds) => {
+  if ([/** @type {any} */(CHART_TYPES).VEGA_COMBO, /** @type {any} */(CHART_TYPES).BOX_PLOT].includes(type)) {
+    dataSelections.forEach((/** @param {any} ds */ (ds) => {
       if (ds.table) {
         dataSourcesForChart.add(ds.table.name)
       }
-    })
+    }))
   } else if (isMultiLayer(type)) {
     // Old charts with layers
     layers.forEach((layer) => {
@@ -61,9 +62,9 @@ export const getDataSourcesForChart = ({
   }
 
   return dataSourcesForChart
-}
+})
 
-export const getTablesForChart = ({
+export const getTablesForChart = (/** @param {any} param0 */ ({
   dataSelections,
   type,
   dataSource,
@@ -71,14 +72,14 @@ export const getTablesForChart = ({
   multiSources
 }) => {
   const tablesForChart = new Set()
-  if ([CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(type)) {
-    dataSelections.forEach((ds) => {
+  if ([/** @type {any} */(CHART_TYPES).VEGA_COMBO, /** @type {any} */(CHART_TYPES).BOX_PLOT].includes(type)) {
+    dataSelections.forEach((/** @param {any} ds */ (ds) => {
       if (ds.table) {
         const dataSelectionDataSource = ds.table.name
         const tablesForLayer = getTablesForDataSource(dataSelectionDataSource)
         tablesForChart.add(...tablesForLayer)
       }
-    })
+    }))
   } else if (isMultiLayer(type)) {
     // Old charts with layers
     layers.forEach((layer) => {
@@ -99,9 +100,10 @@ export const getTablesForChart = ({
   }
 
   return tablesForChart
-}
+})
 
-const filterHasTablesInChart = (filter, chart) => {
+const filterHasTablesInChart = /** @param {any} filter @param {any} chart */
+(filter, chart) => {
   const tablesForFilter = getTablesForFilter(filter.filter)
   const tablesForChart = getTablesForChart(chart)
 
@@ -110,10 +112,11 @@ const filterHasTablesInChart = (filter, chart) => {
   )
 }
 
-export const isQuickFilterVisibleOnDashboard = (filter) =>
-  filter.quickFilter && filter.quickFilter.visible
+export const isQuickFilterVisibleOnDashboard = (/** @param {any} filter */ (filter) =>
+  filter.quickFilter && filter.quickFilter.visible)
 
-const isQuickFilterForChart = (filter, charts, chartId, dataSources) =>
+const isQuickFilterForChart = /** @param {any} filter @param {any} charts @param {any} chartId @param {any} dataSources */
+(filter, charts, chartId, dataSources) =>
   filter.appliesTo === "CHART" &&
   !filter.isBinnedFilter &&
   filter.chartId &&
@@ -122,15 +125,17 @@ const isQuickFilterForChart = (filter, charts, chartId, dataSources) =>
   isQuickFilterSupported(filter.filter, dataSources) &&
   filterHasTablesInChart(filter, charts[chartId])
 
-export const getQuickFiltersForChart = (
+export const getQuickFiltersForChart = /** @param {any} omnifilters @param {any} charts @param {any} chartId @param {any} dataSources */
+(
   omnifilters,
   charts,
   chartId,
   dataSources
 ) =>
-  omnifilters.filter((filter) =>
-    isQuickFilterForChart(filter, charts, chartId, dataSources)
+  omnifilters.filter((/** @param {any} filter */ (filter) =>
+    isQuickFilterForChart(filter, charts, chartId, dataSources))
   )
 
-export const valueIsVisibleOnDashboard = (value, currentFilter) =>
+export const valueIsVisibleOnDashboard = /** @param {any} value @param {any} currentFilter */
+(value, currentFilter) =>
   currentFilter.quickFilter?.optionValues[value] || value === "All"

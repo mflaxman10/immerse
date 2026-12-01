@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-export const useUpdateFlags = ({
+export const useUpdateFlags = (/** @param {any} param0 */ ({
   recalculatedFrames,
   locked,
   camera,
@@ -15,4 +15,4 @@ export const useUpdateFlags = ({
     validFilterUpdate && filter !== internalCrossFilter
 
   return { needsToSetFrames, needsToUpdateCrossfilter }
-}
+})

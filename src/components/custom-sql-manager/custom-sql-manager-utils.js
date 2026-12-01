@@ -48,20 +48,20 @@ export const defaultFilter = (
 
 // Filter geospatial data types, array + time, or array + decimal types from
 // column metadata because they're not supported, currently
-export const getDataSourcesWithUnsupportedColumnsRemoved = (dataSources) => {
+export const getDataSourcesWithUnsupportedColumnsRemoved = (/** @param {any} dataSources */ (dataSources) => {
   const ds = {
     ...dataSources
   }
   Object.keys(ds).forEach((key) => {
     ds[key] = {
       ...ds[key],
-      columnMetadata: ds[key].columnMetadata.filter(({ type, is_array }) =>
-        isSupportedTypeForFilterComponent(type, is_array)
+      columnMetadata: ds[key].columnMetadata.filter((/** @param {any} param0 */ ({ type, is_array }) =>
+        isSupportedTypeForFilterComponent(type, is_array))
       )
     }
   })
   return ds
-}
+})
 
 import { createSelector } from "reselect"
 import { isVegaChart } from "constants/charts"
@@ -100,7 +100,7 @@ export const CONFIRMATION_MODAL_TYPES = {
   MODIFY: "MODIFY"
 }
 
-export const parameterTypeToHeader = (parameterType) => {
+export const parameterTypeToHeader = (/** @param {any} parameterType */ (parameterType) => {
   switch (parameterType) {
     case ParameterTypes.CUSTOM_DIMENSION:
     case ParameterTypes.GLOBAL_DIMENSION:
@@ -114,9 +114,9 @@ export const parameterTypeToHeader = (parameterType) => {
     default:
       return ""
   }
-}
+})
 
-export const chartIsRendered = (chart) => {
+export const chartIsRendered = (/** @param {any} chart */ (chart) => {
   if (isVegaChart(chart.type)) {
     return (
       vegaChartHasDataSource(chart) &&
@@ -125,4 +125,4 @@ export const chartIsRendered = (chart) => {
   }
 
   return Boolean(Services.get("dc").getChart(chart.dcFlag))
-}
+})

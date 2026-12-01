@@ -14,8 +14,10 @@ describe("ContourDisplaySettings", () => {
   jest.setTimeout(20000)
   // Mock Redux useSelector hook
   const chartId = "1"
-  let mockChart
-  let mockDispatch
+  /** @type {any} */
+let mockChart
+  /** @type {any} */
+let mockDispatch
 
   const dbCon = Services.get("DbCon")
   beforeEach(() => {
@@ -27,8 +29,10 @@ describe("ContourDisplaySettings", () => {
     mockDispatch.mockClear()
   })
 
-  const renderAndMock = async (chart) => {
-    const { store } = renderWithRedux(<ContourDisplaySettings />, null, {
+  /** @type {any} */
+const renderAndMock = (/** @param {any} chart */ async (chart) => {
+    /** @type {any} */
+const { store } = renderWithRedux(<ContourDisplaySettings />, null, {
       charts: {
         [chartId]: chart || mockChart
       },
@@ -44,7 +48,7 @@ describe("ContourDisplaySettings", () => {
 
     // Mock Redux dispatch function
     store.dispatch = mockDispatch
-  }
+  })
 
   it("should render the component correctly", async () => {
     await renderAndMock()

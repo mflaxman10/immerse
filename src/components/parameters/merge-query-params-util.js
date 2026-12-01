@@ -7,7 +7,7 @@ import reducer from "./reducer"
 
 // https://www.youtube.com/watch?v=ASQvZr6Zz4o
 
-export const mergeQueryParamsIntoParameters = (
+export const mergeQueryParamsIntoParameters = (/** @param {any} selectedTabId */ (
   parameters = {},
   queryParams = {},
   selectedTabId
@@ -42,7 +42,7 @@ export const mergeQueryParamsIntoParameters = (
   // to the setParameterValue thunk.
   Object.entries(queryParams).forEach(([name, value]) => {
     // only set values on defined parameters. This should also be guarded in the action creator.
-    if (parameters.definitions[name]) {
+    if (/** @type {any} */(parameters).definitions[name]) {
       state = reducer(
         state,
         rawSetParameterValue({ name, value, parameterSetId })
@@ -51,4 +51,4 @@ export const mergeQueryParamsIntoParameters = (
   })
 
   return state
-}
+})

@@ -3,6 +3,7 @@
 
 export const chartLabelsIcons = {}
 
+/** @param {any} chartType @param {any} labelsIcons */
 export function addChartLabelsIcons(chartType, labelsIcons) {
-  chartLabelsIcons[chartType] = labelsIcons
+  ;/** @type {any} */(chartLabelsIcons)[chartType] = labelsIcons
 }

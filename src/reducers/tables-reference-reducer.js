@@ -16,20 +16,23 @@ export const initialState = {
 }
 
 export const reducers = {
-  [ADD_TABLES_REF_REQUEST](state) {
+  /** @param {any} state */
+[ADD_TABLES_REF_REQUEST](state) {
     return Object.assign({}, state, {
       loading: true
     })
   },
 
-  [ADD_TABLES_REF_ERROR](state) {
+  /** @param {any} state */
+[ADD_TABLES_REF_ERROR](state) {
     return Object.assign({}, state, {
       loading: false,
       error: true
     })
   },
 
-  [ADD_TABLES_REF_SUCCESS](state, { tablesReference }) {
+  /** @param {any} state @param {any} param1 */
+[ADD_TABLES_REF_SUCCESS](state, { tablesReference }) {
     return Object.assign({}, state, {
       loading: false,
       error: false,

@@ -28,7 +28,7 @@ const { CHART_ADDON_CROSSFILTER_REPLAY } = getChartAddonTypes()
 const CrossFilterReplay = getChartAddonOfType(CHART_ADDON_CROSSFILTER_REPLAY)
   .component
 
-export const PointmapCrossFilterReplay = ({ chartId, chartAddonId }) => {
+export const PointmapCrossFilterReplay = (/** @param {any} param0 */ ({ chartId, chartAddonId }) => {
   const crossfilterId = useLegacyChartingCrossFilterId(chartId)
 
   const filter = useLegacyFilters({
@@ -52,7 +52,7 @@ export const PointmapCrossFilterReplay = ({ chartId, chartAddonId }) => {
       />
     </div>
   )
-}
+})
 
 if (getFeatureFlag(ENABLE_CROSSFILTER_REPLAY)) {
   registerChartAddon({

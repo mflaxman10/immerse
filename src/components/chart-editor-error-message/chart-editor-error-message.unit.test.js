@@ -70,9 +70,9 @@ describe("ChartEditorErrorMessage Component", () => {
     it("should display the correct prompt", () => {
       const { getAllByRole } = renderComponent()
       const missingItems = getAllByRole("listitem")
-      missingItems.forEach((item) => {
+      missingItems.forEach((/** @param {any} item */ (item) => {
         expect(item).toHaveClass("missing")
-      })
+      }))
       expect(missingItems[0].textContent).toMatch(/.*dimension.*/)
       expect(missingItems[1].textContent).toMatch(/.*size measure.*/)
     })
@@ -143,7 +143,8 @@ describe("ChartEditorErrorMessage Component", () => {
   })
 
   describe("Hover Behavior", () => {
-    let dispatchSpy
+    /** @type {any} */
+let dispatchSpy
     beforeEach(() => {
       dispatchSpy = jest.fn().mockImplementation((action) => {
         if (typeof action === "function") {

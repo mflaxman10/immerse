@@ -68,7 +68,8 @@ export default class ColorPicker extends Component {
     lockedTopN: false
   }
 
-  constructor(props) {
+  /** @param {any} props */
+constructor(props) {
     super(props)
     this.isSelected = this.isSelected.bind(this)
     this.chooseColor = this.chooseColor.bind(this)
@@ -77,7 +78,8 @@ export default class ColorPicker extends Component {
     this.reverseColors = this.reverseColors.bind(this)
   }
 
-  isSelected(color) {
+  /** @param {any} color */
+isSelected(color) {
     return color.key === this.props.color.key
   }
 
@@ -89,7 +91,8 @@ export default class ColorPicker extends Component {
     this.props.updateShowColorPopup(false)
   }
 
-  chooseColor(color) {
+  /** @param {any} color */
+chooseColor(color) {
     if (isD3ChartWithCustomDomainRange(this.props.chart)) {
       const dcChart = Services.get("dc").getChart(this.props.chart.dcFlag)
       if (dcChart) {
@@ -130,7 +133,7 @@ export default class ColorPicker extends Component {
 
   showDensityAccumulatorColors = () =>
     this.props.densityAccumulatorEnabled &&
-    DENSITY_ACCUMULATION_CHARTS[this.props.chartType]
+    /** @type {any} */(DENSITY_ACCUMULATION_CHARTS)[this.props.chartType]
 
   render() {
     if (this.props.color === null) {
@@ -142,7 +145,7 @@ export default class ColorPicker extends Component {
     const additionalColors = [
       ...new Set(
         this.props.color?.customRange?.filter(
-          (r) => !currentPalette?.includes(r)
+          (/** @param {any} r */ (r) => !currentPalette?.includes(r))
         )
       )
     ].sort()

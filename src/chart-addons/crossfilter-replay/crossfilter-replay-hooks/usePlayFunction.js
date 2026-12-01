@@ -3,7 +3,7 @@
 
 import { useCallback } from "react"
 
-export const usePlayFunction = ({
+export const usePlayFunction = (/** @param {any} param0 */ ({
   animationInfo,
   animator,
   currentFrame,
@@ -18,7 +18,8 @@ export const usePlayFunction = ({
   downloadProcessor
 }) =>
   useCallback(
-    (frameArg, shouldDownload) => {
+    /** @param {any} frameArg @param {any} shouldDownload */
+(frameArg, shouldDownload) => {
       if (playing && !frameArg) {
         setPlaying(false)
       } else {
@@ -59,4 +60,4 @@ export const usePlayFunction = ({
       setPlaying,
       downloadProcessor
     ]
-  )
+  ))

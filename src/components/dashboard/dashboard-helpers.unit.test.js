@@ -1074,7 +1074,8 @@ describe("dashboard helpers", () => {
       _numVisibleRows,
       _margin
     )
-    const _layout = []
+    /** @type {any} */
+const _layout = []
 
     beforeEach(() => {
       jest
@@ -1084,7 +1085,7 @@ describe("dashboard helpers", () => {
             "components/control-panel/featureflags"
           )
           return flag ===
-            featureFlagsModule.available_feature_flags.MINIMIZE_CHART_SIZE
+            /** @type {any} */(featureFlagsModule.available_feature_flags).MINIMIZE_CHART_SIZE
             ? false
             : getFeatureFlag(flag)
         })
@@ -1094,7 +1095,8 @@ describe("dashboard helpers", () => {
       jest.clearAllMocks()
     })
     it("It should insert a chart at [x:0, y:0] on the first chart", () => {
-      const gridItem = DashboardHelpers.findInsertionSpot(
+      /** @type {any} */
+const gridItem = DashboardHelpers.findInsertionSpot(
         _layout,
         cols,
         _rowHeight,
@@ -1114,7 +1116,8 @@ describe("dashboard helpers", () => {
       })
     })
     it("It should insert a chart to the right previously placed chart", () => {
-      const gridItem = DashboardHelpers.findInsertionSpot(
+      /** @type {any} */
+const gridItem = DashboardHelpers.findInsertionSpot(
         _layout,
         cols,
         _rowHeight,
@@ -1134,7 +1137,8 @@ describe("dashboard helpers", () => {
       })
     })
     it("It should insert a chart to the right previously placed chart", () => {
-      const gridItem = DashboardHelpers.findInsertionSpot(
+      /** @type {any} */
+const gridItem = DashboardHelpers.findInsertionSpot(
         _layout,
         cols,
         _rowHeight,
@@ -1154,7 +1158,8 @@ describe("dashboard helpers", () => {
       })
     })
     it("It should insert on the next row because first row is full", () => {
-      const gridItem = DashboardHelpers.findInsertionSpot(
+      /** @type {any} */
+const gridItem = DashboardHelpers.findInsertionSpot(
         _layout,
         cols,
         _rowHeight,

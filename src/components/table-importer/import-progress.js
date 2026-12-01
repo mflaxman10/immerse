@@ -16,15 +16,16 @@ moment.relativeTimeThreshold("ss", FEW_SECONDS_THRESHOLD)
 // The number of recent samples we use for the ETA rolling average
 const ETA_SAMPLES = 5
 
-const isValidEta = (estimatedEndTimes) => {
+const isValidEta = (/** @param {any} estimatedEndTimes */ (estimatedEndTimes) => {
   const lastEndTimes = takeLast(ETA_SAMPLES, estimatedEndTimes)
 
   return (
     lastEndTimes.length === ETA_SAMPLES && all((time) => time > 0, lastEndTimes)
   )
-}
+})
 
-const getHumanizedEta = (startTime, estimatedEndTimes) => {
+const getHumanizedEta = /** @param {any} startTime @param {any} estimatedEndTimes */
+(startTime, estimatedEndTimes) => {
   const lastEndTimes = takeLast(ETA_SAMPLES, estimatedEndTimes)
 
   const averageEndTime = sum(lastEndTimes) / ETA_SAMPLES
@@ -40,7 +41,7 @@ const getHumanizedEta = (startTime, estimatedEndTimes) => {
   return humanizedEta
 }
 
-const ImportProgress = ({
+const ImportProgress = (/** @param {any} param0 */ ({
   currentFile,
   status,
   startTime,
@@ -69,9 +70,9 @@ const ImportProgress = ({
       </div>
     </div>
   )
-}
+})
 
-ImportProgress.propTypes = {
+;/** @type {any} */(ImportProgress).propTypes = {
   currentFile: PropTypes.string,
   status: importStatusShape,
   startTime: PropTypes.string,

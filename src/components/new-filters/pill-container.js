@@ -20,7 +20,8 @@ export default class PillContainer extends PureComponent {
     values: PropTypes.arrayOf(PropTypes.string)
   }
 
-  constructor(props) {
+  /** @param {any} props */
+constructor(props) {
     super(props)
     this.state = {
       expanded: false,
@@ -64,7 +65,7 @@ export default class PillContainer extends PureComponent {
     this.setState({
       morePillPosition: numTopRowElements,
       numHidden:
-        this.props.values.filter((value) => value !== null).length -
+        this.props.values.filter((/** @param {any} value */ (value) => value !== null)).length -
         numTopRowElements
     })
   }
@@ -74,11 +75,13 @@ export default class PillContainer extends PureComponent {
      scroll-container div exists just to minimize scroll bar sticking to the bottom
      instead of top when expanding box
   */
-  onResize = (e, { size }) => {
+  onResize = /** @param {any} e @param {any} param1 */
+(e, { size }) => {
     this.setState({ expanded: size.height > this.props.minHeight })
   }
 
-  selectionPill(value, i) {
+  /** @param {any} value @param {any} i */
+selectionPill(value, i) {
     return (
       <div className="selection-pill" key={i}>
         <div className="pill-value">{value}</div>
@@ -89,7 +92,8 @@ export default class PillContainer extends PureComponent {
     )
   }
 
-  morePill(numHidden) {
+  /** @param {any} numHidden */
+morePill(numHidden) {
     return (
       <div className="selection-pill-more" key={"more-pill"}>
         <div className="pill-value">{`${numHidden} more...`}</div>
@@ -99,8 +103,9 @@ export default class PillContainer extends PureComponent {
 
   render() {
     const pills = this.props.values
-      .filter((value) => value !== null)
-      .map((value, i) => this.selectionPill(value, i))
+      .filter((/** @param {any} value */ (value) => value !== null))
+      .map(/** @param {any} value @param {any} i */
+(value, i) => this.selectionPill(value, i))
 
     if (
       !this.state.expanded &&

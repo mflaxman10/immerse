@@ -38,17 +38,18 @@ export function purgeQueues() {
   clearQueues()
   purgeSharedCache()
   Object.keys(cachedQueuedConnectors).forEach(
-    (key) => delete cachedQueuedConnectors[key]
+    (key) => delete /** @type {any} */(cachedQueuedConnectors)[key]
   )
-  Object.keys(paused).forEach((key) => delete paused[key])
+  Object.keys(paused).forEach((key) => delete /** @type {any} */(paused)[key])
   Object.keys(pausedMapMove)
     .filter((key) => key !== "-all")
-    .forEach((key) => delete pausedMapMove[key])
+    .forEach((key) => delete /** @type {any} */(pausedMapMove)[key])
   setPaused(false)
 }
 
+/** @param {any} newPaused */
 export function pauseCrossFilter(newPaused, chartId = "-all") {
-  paused[chartId] = newPaused
+  ;/** @type {any} */(paused)[chartId] = newPaused
 
   setPaused(newPaused)
 
@@ -56,19 +57,20 @@ export function pauseCrossFilter(newPaused, chartId = "-all") {
 }
 
 export function isCrossFilterPaused(chartId = "-all") {
-  return paused[chartId] || paused["-all"]
+  return /** @type {any} */(paused)[chartId] || /** @type {any} */(paused)["-all"]
 }
 
+/** @param {any} newPaused */
 export function pauseMapMoveCrossFilter(newPaused, chartId = "-all") {
-  pausedMapMove[chartId] = newPaused
+  ;/** @type {any} */(pausedMapMove)[chartId] = newPaused
   return paused
 }
 
 export function isMapMoveCrossFilterPaused(chartId = "-all") {
-  return pausedMapMove[chartId] || pausedMapMove["-all"]
+  return /** @type {any} */(pausedMapMove)[chartId] || /** @type {any} */(pausedMapMove)["-all"]
 }
 
-if (getFeatureFlag(available_feature_flags.CROSSFILTER_PAUSE_MAPMOVE)) {
+if (getFeatureFlag(/** @type {any} */(available_feature_flags).CROSSFILTER_PAUSE_MAPMOVE)) {
   pauseMapMoveCrossFilter(true, "-all")
 }
 
@@ -84,7 +86,7 @@ export function createQueuedConnector({
   keyModifier = "",
   tableName
 }) {
-  if (!getFeatureFlag(available_feature_flags.ENABLE_GLOBAL_CHART_QUEUE)) {
+  if (!getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_GLOBAL_CHART_QUEUE)) {
     return connector
   }
 
@@ -104,15 +106,16 @@ export function createQueuedConnector({
   }
 
   const connectorKey = `${chartId}/${keyModifier}/${dashboardId}/${tableName}`
-  if (cachedQueuedConnectors[connectorKey]) {
-    return cachedQueuedConnectors[connectorKey]
+  if (/** @type {any} */(cachedQueuedConnectors)[connectorKey]) {
+    return /** @type {any} */(cachedQueuedConnectors)[connectorKey]
   }
 
   const sharedCache = getSharedCache(tableName)
   const sharedVegaCache = getSharedCache(`${tableName},vega`)
   const queuedQueryAsync = enqueue(
-    getFeatureFlag(available_feature_flags.USE_ARROW)
-      ? (query, options) => {
+    getFeatureFlag(/** @type {any} */(available_feature_flags).USE_ARROW)
+      ? /** @param {any} query @param {any} options */
+(query, options) => {
           // Instead of calling queryAsync, we're calling queryDFAsync to gain
           // the speed benefits of Arrow
           return connector
@@ -120,9 +123,10 @@ export function createQueuedConnector({
               ...options,
               logValues: `${dashboardId}/${chartId}${keySuffix}`
             })
-            .then((data) => tableToJson(data))
+            .then((/** @param {any} data */ (data) => tableToJson(data)))
         }
-      : (query, options) => {
+      : /** @param {any} query @param {any} options */
+(query, options) => {
           return connector.queryAsync(query, {
             ...options,
             logValues: `${dashboardId}/${chartId}${keySuffix}`
@@ -130,13 +134,14 @@ export function createQueuedConnector({
         },
     {
       key: `${chartId}${keySuffix}-queryAsync`,
-      throttle: getFeatureFlag(available_feature_flags.QUERY_THROTTLE),
+      throttle: getFeatureFlag(/** @type {any} */(available_feature_flags).QUERY_THROTTLE),
       resolution: QUEUE_RESOLUTION.SHARED
     }
   )
 
   const queuedQueryDFAsync = enqueue(
-    (query, options) => {
+    /** @param {any} query @param {any} options */
+(query, options) => {
       return connector.queryDFAsync(query, {
         ...options,
         logValues: `${dashboardId}/${chartId}${keySuffix}`
@@ -144,13 +149,14 @@ export function createQueuedConnector({
     },
     {
       key: `${chartId}${keySuffix}-queryDFAsync`,
-      throttle: getFeatureFlag(available_feature_flags.QUERY_THROTTLE),
+      throttle: getFeatureFlag(/** @type {any} */(available_feature_flags).QUERY_THROTTLE),
       resolution: QUEUE_RESOLUTION.SHARED
     }
   )
 
   const queuedRenderVegaAsync = enqueue(
-    (widgetid, vega, options) => {
+    /** @param {any} widgetid @param {any} vega @param {any} options */
+(widgetid, vega, options) => {
       const res = connector.renderVegaAsync(widgetid, vega, {
         ...options,
         logValues: `${dashboardId}/${chartId}`
@@ -159,14 +165,15 @@ export function createQueuedConnector({
     },
     {
       key: `${chartId}${keySuffix}-renderVegaAsync`,
-      throttle: getFeatureFlag(available_feature_flags.QUERY_VEGA_THROTTLE),
-      delay: getFeatureFlag(available_feature_flags.QUERY_VEGA_DELAY),
+      throttle: getFeatureFlag(/** @type {any} */(available_feature_flags).QUERY_VEGA_THROTTLE),
+      delay: getFeatureFlag(/** @type {any} */(available_feature_flags).QUERY_VEGA_DELAY),
       resolution: QUEUE_RESOLUTION.SHARED
     }
   )
 
   const queuedRenderVega = enqueue(
-    (widgetid, vega, options) => {
+    /** @param {any} widgetid @param {any} vega @param {any} options */
+(widgetid, vega, options) => {
       return connector.renderVega(widgetid, vega, {
         ...options,
         logValues: `${dashboardId}/${chartId}`
@@ -174,8 +181,8 @@ export function createQueuedConnector({
     },
     {
       key: `${chartId}${keySuffix}-renderVega`,
-      throttle: getFeatureFlag(available_feature_flags.QUERY_VEGA_THROTTLE),
-      delay: getFeatureFlag(available_feature_flags.QUERY_VEGA_DELAY),
+      throttle: getFeatureFlag(/** @type {any} */(available_feature_flags).QUERY_VEGA_THROTTLE),
+      delay: getFeatureFlag(/** @type {any} */(available_feature_flags).QUERY_VEGA_DELAY),
       resolution: QUEUE_RESOLUTION.SHARED
     }
   )
@@ -194,8 +201,9 @@ export function createQueuedConnector({
   const lastQueryDFAsyncValues = new Map()
   const lastRenderValues = new Map()
 
-  const processQuery = (q, options) => {
-    return getFeatureFlag(available_feature_flags.USE_OMNISQLPLUSPLUS)
+  const processQuery = /** @param {any} q @param {any} options */
+(q, options) => {
+    return getFeatureFlag(/** @type {any} */(available_feature_flags).USE_OMNISQLPLUSPLUS)
       ? process(q, {
           ...options,
           trackUsage: shouldTrackUsage(options)
@@ -203,11 +211,13 @@ export function createQueuedConnector({
       : q
   }
 
-  const processCrossSectionVegaData = (d, processOptions) => {
+  const processCrossSectionVegaData = /** @param {any} d @param {any} processOptions */
+(d, processOptions) => {
     let data = { ...d }
 
     if (data.format?.xyCrossSection) {
-      const processTransectCoordinate = (coordinate, tokenSuffix) => {
+      const processTransectCoordinate = /** @param {any} coordinate @param {any} tokenSuffix */
+(coordinate, tokenSuffix) => {
         if (typeof coordinate === "number") {
           return coordinate
         }
@@ -220,8 +230,8 @@ export function createQueuedConnector({
         )
 
         if (isNaN(processedCoordinateNumber)) {
-          if (getStore()?.dispatch) {
-            getStore().dispatch(
+          if (/** @type {any} */(getStore())?.dispatch) {
+            ;/** @type {any} */(getStore()).dispatch(
               setChartDataError(
                 chartId,
                 "Transect coordinates must be numeric."
@@ -293,9 +303,11 @@ export function createQueuedConnector({
   // loop through it and process all the sql queries.
   // then re-create a newly parsed string.
 
-  const processVegaQuery = (vega, options) => {
+  const processVegaQuery = /** @param {any} vega @param {any} options */
+(vega, options) => {
     const parsedVega = JSON.parse(vega)
-    parsedVega.data = parsedVega.data.map((d, i) => {
+    parsedVega.data = parsedVega.data.map(/** @param {any} d @param {any} i */
+(d, i) => {
       let data = { ...d }
       if (d.sql) {
         data = {
@@ -323,20 +335,21 @@ export function createQueuedConnector({
     dashboardId,
     tableName,
     isQueued: true,
-    queryAsync: (q, o = {}, token = "queryAsync") => {
+    queryAsync: (/** @param {any} q */ (q, o = {}, token = "queryAsync") => {
       // eslint-disable-next-line
-      getStore()?.dispatch?.(clearChartDataError(chartId))
+      ;/** @type {any} */(getStore())?.dispatch?.(clearChartDataError(chartId))
 
       const cachedQuery = makeCached(queuedQueryAsync.token(token), {
-        maxCacheSize: getFeatureFlag(available_feature_flags.QUERY_CACHE_SIZE),
-        keyAge: getFeatureFlag(available_feature_flags.QUERY_CACHE_DURATION),
-        memoizer: (query, options) => {
+        maxCacheSize: getFeatureFlag(/** @type {any} */(available_feature_flags).QUERY_CACHE_SIZE),
+        keyAge: getFeatureFlag(/** @type {any} */(available_feature_flags).QUERY_CACHE_DURATION),
+        memoizer: /** @param {any} query @param {any} options */
+(query, options) => {
           return `${query}-${options.eliminateNullRows}`
         },
         cache: sharedCache
       })
 
-      if (getFeatureFlag(available_feature_flags.PAUSE_QUERIES)) {
+      if (getFeatureFlag(/** @type {any} */(available_feature_flags).PAUSE_QUERIES)) {
         return Promise.resolve([{}])
       }
 
@@ -357,16 +370,16 @@ export function createQueuedConnector({
         }
       )
 
-      res.catch((e) => {
+      res.catch((/** @param {any} e */ (e) => {
         // eslint-disable-next-line
-        getStore()?.dispatch?.(setChartDataError(chartId, e.error_msg))
-      })
+        ;/** @type {any} */(getStore())?.dispatch?.(setChartDataError(chartId, e.error_msg))
+      }))
 
-      res.then((response) => {
+      res.then((/** @param {any} response */ (response) => {
         const { shouldUpdateData = true } = o
         if (shouldUpdateData) {
           // eslint-disable-next-line
-          getStore()?.dispatch?.(
+          ;/** @type {any} */(getStore())?.dispatch?.(
             saveChartData({
               chartId,
               token: `${token}${keySuffix}`,
@@ -374,27 +387,28 @@ export function createQueuedConnector({
             })
           )
         }
-      })
+      }))
 
       lastQueryAsyncValues.set(token, res)
 
       return res
-    },
+    }),
 
-    queryDFAsync: (q, o = {}, token = "queryDFAsync") => {
+    queryDFAsync: (/** @param {any} q */ (q, o = {}, token = "queryDFAsync") => {
       // eslint-disable-next-line
-      getStore()?.dispatch?.(clearChartDataError(chartId))
+      ;/** @type {any} */(getStore())?.dispatch?.(clearChartDataError(chartId))
 
       const cachedQuery = makeCached(queuedQueryDFAsync.token(token), {
-        maxCacheSize: getFeatureFlag(available_feature_flags.QUERY_CACHE_SIZE),
-        keyAge: getFeatureFlag(available_feature_flags.QUERY_CACHE_DURATION),
-        memoizer: (query, options) => {
+        maxCacheSize: getFeatureFlag(/** @type {any} */(available_feature_flags).QUERY_CACHE_SIZE),
+        keyAge: getFeatureFlag(/** @type {any} */(available_feature_flags).QUERY_CACHE_DURATION),
+        memoizer: /** @param {any} query @param {any} options */
+(query, options) => {
           return `${query}-${options.eliminateNullRows}`
         },
         cache: sharedCache
       })
 
-      if (getFeatureFlag(available_feature_flags.PAUSE_QUERIES)) {
+      if (getFeatureFlag(/** @type {any} */(available_feature_flags).PAUSE_QUERIES)) {
         return Promise.resolve([{}])
       }
 
@@ -416,31 +430,32 @@ export function createQueuedConnector({
         }
       )
 
-      res.catch((e) =>
-        getStore()?.dispatch?.(clearChartDataError(chartId, e.error_msg))
+      res.catch((/** @param {any} e */ (e) =>
+        /** @type {any} */(getStore())?.dispatch?.(clearChartDataError(chartId, e.error_msg)))
       )
 
       lastQueryDFAsyncValues.set(token, res)
 
       return res
-    },
+    }),
 
-    renderVegaAsync: (widgetid, vega, options = {}) => {
+    renderVegaAsync: /** @param {any} widgetid @param {any} vega */
+(widgetid, vega, options = {}) => {
       // eslint-disable-next-line
-      getStore()?.dispatch?.(clearChartDataError(chartId))
+      ;/** @type {any} */(getStore())?.dispatch?.(clearChartDataError(chartId))
 
       const cachedRenderVegaAsync = makeCached(
         queuedRenderVegaAsync.token(widgetid),
         {
-          maxCacheSize: getFeatureFlag(available_feature_flags.VEGA_CACHE_SIZE),
-          keyAge: getFeatureFlag(available_feature_flags.VEGA_CACHE_DURATION),
+          maxCacheSize: getFeatureFlag(/** @type {any} */(available_feature_flags).VEGA_CACHE_SIZE),
+          keyAge: getFeatureFlag(/** @type {any} */(available_feature_flags).VEGA_CACHE_DURATION),
           memoizer: (...args) => {
             return args[1] // the vega json is the key
           },
           cache: sharedVegaCache
         }
       )
-      if (getFeatureFlag(available_feature_flags.PAUSE_QUERIES)) {
+      if (getFeatureFlag(/** @type {any} */(available_feature_flags).PAUSE_QUERIES)) {
         return Promise.resolve({})
       }
       if (
@@ -462,39 +477,40 @@ export function createQueuedConnector({
         logValues: `${dashboardId}/${chartId}`
       })
 
-      res.then((response) => {
+      res.then((/** @param {any} response */ (response) => {
         // eslint-disable-next-line
-        getStore()?.dispatch?.(
+        ;/** @type {any} */(getStore())?.dispatch?.(
           saveChartData({
             chartId,
             token: `renderVegaAsync${keySuffix}`,
             data: response
           })
         )
-      })
+      }))
 
-      res.catch((e) => {
+      res.catch((/** @param {any} e */ (e) => {
         // eslint-disable-next-line
-        getStore()?.dispatch?.(setChartDataError(chartId, e.error_msg))
-      })
+        ;/** @type {any} */(getStore())?.dispatch?.(setChartDataError(chartId, e.error_msg))
+      }))
 
       lastRenderValues.set("renderVegaAsync", res)
 
       return res
     },
-    renderVega: (widgetid, vega, options = {}) => {
+    renderVega: /** @param {any} widgetid @param {any} vega */
+(widgetid, vega, options = {}) => {
       // eslint-disable-next-line
-      getStore()?.dispatch?.(clearChartDataError(chartId))
+      ;/** @type {any} */(getStore())?.dispatch?.(clearChartDataError(chartId))
 
       const cachedRenderVega = makeCached(queuedRenderVega, {
-        maxCacheSize: getFeatureFlag(available_feature_flags.VEGA_CACHE_SIZE),
-        keyAge: getFeatureFlag(available_feature_flags.VEGA_CACHE_DURATION),
+        maxCacheSize: getFeatureFlag(/** @type {any} */(available_feature_flags).VEGA_CACHE_SIZE),
+        keyAge: getFeatureFlag(/** @type {any} */(available_feature_flags).VEGA_CACHE_DURATION),
         memoizer: (...args) => {
           return args[1] // the vega json is the key
         },
         cache: sharedVegaCache
       })
-      if (getFeatureFlag(available_feature_flags.PAUSE_QUERIES)) {
+      if (getFeatureFlag(/** @type {any} */(available_feature_flags).PAUSE_QUERIES)) {
         return Promise.resolve({ vega_metadata: "{}" })
       }
       if (isCrossFilterPaused(chartId) && lastRenderValues.get("renderVega")) {
@@ -513,10 +529,10 @@ export function createQueuedConnector({
         logValues: `${dashboardId}/${chartId}`
       })
 
-      res.catch((e) => {
+      res.catch((/** @param {any} e */ (e) => {
         // eslint-disable-next-line
-        getStore()?.dispatch?.(setChartDataError(chartId, e.error_msg))
-      })
+        ;/** @type {any} */(getStore())?.dispatch?.(setChartDataError(chartId, e.error_msg))
+      }))
 
       lastRenderValues.set("renderVega", res)
 
@@ -524,7 +540,7 @@ export function createQueuedConnector({
     },
     getResultRowForPixelAsync: (...args) => {
       // eslint-disable-next-line
-      getStore()?.dispatch?.(clearChartDataError(chartId))
+      ;/** @type {any} */(getStore())?.dispatch?.(clearChartDataError(chartId))
 
       if (
         isCrossFilterPaused(chartId) &&
@@ -536,30 +552,30 @@ export function createQueuedConnector({
       // fine. The third argument is a list of column-ish things. Process them.
       args = [...args]
       args[2] = Object.keys(args[2]).reduce((bucket, key) => {
-        bucket[key] = args[2][key].map((field) =>
+        ;/** @type {any} */(bucket)[key] = args[2][key].map((/** @param {any} field */ (field) =>
           processQuery(field, {
             dashboardId,
             chartId,
             table: tableName,
             token: "getResultRowForPixelAsync",
             keySuffix
-          })
+          }))
         )
         return bucket
       }, {})
 
       const res = queuedGetResultRowForPixelAsync(...args)
 
-      res.catch((e) => {
+      res.catch((/** @param {any} e */ (e) => {
         // eslint-disable-next-line
-        getStore()?.dispatch?.(setChartDataError(chartId, e.error_msg))
-      })
+        ;/** @type {any} */(getStore())?.dispatch?.(setChartDataError(chartId, e.error_msg))
+      }))
 
       lastRenderValues.set("getResultRowForPixelAsync", res)
 
       return res
     },
-    validateQuery: (query) => {
+    validateQuery: (/** @param {any} query */ (query) => {
       const processedQuery = processQuery(query, {
         dashboardId,
         chartId,
@@ -570,11 +586,11 @@ export function createQueuedConnector({
       })
 
       return connector.validateQuery(processedQuery)
-    }
+    })
   }
 
   Object.setPrototypeOf(queuedConnector, connector)
-  cachedQueuedConnectors[connectorKey] = queuedConnector
+  ;/** @type {any} */(cachedQueuedConnectors)[connectorKey] = queuedConnector
   return queuedConnector
 }
 

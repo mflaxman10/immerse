@@ -52,9 +52,9 @@ export const initialState = {
   }
 }
 
-const isInitialRenderDone = ({ initialRender }) =>
+const isInitialRenderDone = (/** @param {any} param0 */ ({ initialRender }) =>
   !initialRender.error &&
-  (initialRender.done || initialRender.numCharts === initialRender.counter)
+  (initialRender.done || initialRender.numCharts === initialRender.counter))
 
 const overRedraw = over(lensProp("redraw"))
 const overInitialRender = over(lensProp("initialRender"))
@@ -73,14 +73,14 @@ const setPending = compose(
   set(lensProp("error"), false)
 )
 
-const setError = (e) =>
+const setError = (/** @param {any} e */ (e) =>
   compose(
     set(lensProp("done"), false),
     set(lensProp("pending"), false),
     set(lensProp("error"), e)
-  )
+  ))
 
-const setId = (id) => set(lensProp("id"), id)
+const setId = (/** @param {any} id */ (id) => set(lensProp("id"), id))
 
 const DC_STATE_DONE = {
   done: true,
@@ -95,15 +95,18 @@ const DC_STATE_PENDING = {
 }
 
 const dcReducers = {
-  [CHART_REDRAW_REQUEST](state, { id }) {
+  /** @param {any} state @param {any} param1 */
+[CHART_REDRAW_REQUEST](state, { id }) {
     return overRedraw(compose(setId(id), setPending))(state)
   },
 
-  [CHART_REDRAW_SUCCESS](state, { id }) {
+  /** @param {any} state @param {any} param1 */
+[CHART_REDRAW_SUCCESS](state, { id }) {
     return overRedraw(compose(setId(id), setDone))(state)
   },
 
-  [CHART_REDRAW_ERROR](state, { error, id }) {
+  /** @param {any} state @param {any} param1 */
+[CHART_REDRAW_ERROR](state, { error, id }) {
     return overRedraw(compose(setId(id), setError(error)))(state)
   },
 
@@ -111,17 +114,20 @@ const dcReducers = {
 
   [REDRAW_ALL_SUCCESS]: overRedrawAll(setDone),
 
-  [REDRAW_ALL_ERROR]: (state, { error }) =>
+  [REDRAW_ALL_ERROR]: /** @param {any} state @param {any} param1 */
+(state, { error }) =>
     overRedrawAll(setError(error))(state),
 
   [RENDER_ALL_REQUEST]: overRenderAll(setPending),
 
   [RENDER_ALL_SUCCESS]: overRenderAll(setDone),
 
-  [RENDER_ALL_ERROR]: (state, { error }) =>
+  [RENDER_ALL_ERROR]: /** @param {any} state @param {any} param1 */
+(state, { error }) =>
     overRenderAll(setError(getErrorMessageFromBackendError(error)))(state),
 
-  [CHART_RENDER_REQUEST]: (state, { id }) => {
+  [CHART_RENDER_REQUEST]: /** @param {any} state @param {any} param1 */
+(state, { id }) => {
     return {
       ...state,
       initialRender: isInitialRenderDone(state)
@@ -139,7 +145,8 @@ const dcReducers = {
     }
   },
 
-  [CHART_RENDER_SUCCESS]: (state, { id }) => {
+  [CHART_RENDER_SUCCESS]: /** @param {any} state @param {any} param1 */
+(state, { id }) => {
     return {
       ...state,
       render: {
@@ -157,7 +164,8 @@ const dcReducers = {
     }
   },
 
-  [CHART_RENDER_ERROR]: (state, { error, id }) => {
+  [CHART_RENDER_ERROR]: /** @param {any} state @param {any} param1 */
+(state, { error, id }) => {
     return isInitialRenderDone(state)
       ? {
           ...state,
@@ -176,10 +184,12 @@ const dcReducers = {
 
   [INITIAL_RENDER_DONE]: overInitialRender(setDone),
 
-  [INITIAL_RENDER_ERROR]: (state, { error }) =>
+  [INITIAL_RENDER_ERROR]: /** @param {any} state @param {any} param1 */
+(state, { error }) =>
     overInitialRender(setError(getErrorMessageFromBackendError(error)))(state),
 
-  [RESET_SPECIFIC_DC_STATE]: (state, { key }) => {
+  [RESET_SPECIFIC_DC_STATE]: /** @param {any} state @param {any} param1 */
+(state, { key }) => {
     if (state[key]) {
       if (key === "render") {
         return {

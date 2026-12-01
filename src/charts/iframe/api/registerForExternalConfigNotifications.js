@@ -5,6 +5,7 @@ import { getStore } from "services/ImmerseCrossFilter/utils"
 import { filterHandlers } from "services/external-messenger-api/utils"
 
 import { getExternalConfig } from "./getExternalConfig"
+/** @type {any} */
 let ExternalConfigNotifications = []
 
 let shouldSendExternalConfigNotifications = true
@@ -16,7 +17,8 @@ export function disableExternalConfigNotifications() {
   shouldSendExternalConfigNotifications = false
 }
 
-export const postExternalConfigNotification = async (chartId) => {
+/** @type {any} */
+export const postExternalConfigNotification = (/** @param {any} chartId */ async (chartId) => {
   if (!shouldSendExternalConfigNotifications) {
     return
   }
@@ -24,20 +26,23 @@ export const postExternalConfigNotification = async (chartId) => {
     chartId: responseHandlerChartId,
     responseHandler
   } of ExternalConfigNotifications) {
-    const chart = getStore().getState().charts[chartId]
+    const chart = /** @type {any} */(getStore()).getState().charts[chartId]
 
     if (responseHandlerChartId === chartId && chart?.type === "iframe") {
       const externalConfig = getExternalConfig({ payload: { chartId } })
       responseHandler(externalConfig)
     }
   }
-}
+})
 
-const externalConfigFilter = (existing, filteredValue) =>
+const externalConfigFilter = /** @param {any} existing @param {any} filteredValue */
+(existing, filteredValue) =>
   existing.chartId !== filteredValue.chartId ||
   existing.responseKey !== filteredValue.responseKey
 
-export const registerForExternalConfigNotifications = (
+/** @type {any} */
+export const registerForExternalConfigNotifications = /** @param {any} data @param {any} responseHandler */
+(
   data,
   responseHandler
 ) => {
@@ -60,7 +65,9 @@ export const registerForExternalConfigNotifications = (
   }
 }
 
-export const unregisterForExternalConfigNotifications = (
+/** @type {any} */
+export const unregisterForExternalConfigNotifications = /** @param {any} data @param {any} responseHandler */
+(
   data,
   responseHandler
 ) => {

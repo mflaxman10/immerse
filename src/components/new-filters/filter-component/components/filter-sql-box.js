@@ -7,6 +7,7 @@ import { ResizableBox } from "react-resizable"
 
 import FilterLabel from "./filter-label-component"
 
+/** @param {any} param0 */
 export default function FilterSqlBox({ minHeight, width, filterMetaData }) {
   return (
     <ResizableBox

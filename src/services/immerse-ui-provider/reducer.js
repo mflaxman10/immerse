@@ -8,7 +8,8 @@ import {
   DISABLE_ALL_IMMERSE_UI_KEYS
 } from "./constants"
 
-const reducer = (state, action) => {
+const reducer = /** @param {any} state @param {any} action */
+(state, action) => {
   switch (action.type) {
     case SET_IMMERSE_UI_KEY: {
       const { key, value } = action.payload

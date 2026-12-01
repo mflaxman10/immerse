@@ -33,8 +33,9 @@ export const getStore = () => {
 //
 // But you still probably don't want to use this directly. Go use the hooks in charts/utils/hooks/useFilter
 // instead. They route to here anyway, but keep things nicely synced with the store.
+/** @param {any} chartId @param {any} table @param {any} layerId @param {any} useFakeChart */
 export function getChartFilters(chartId, table, layerId, useFakeChart) {
-  const state = getStore().getState()
+  const state = /** @type {any} */(getStore()).getState()
   const chart = useFakeChart ? undefined : state.charts[chartId]
   const omnifilters = state.omnifilters
 
@@ -47,6 +48,7 @@ export function getChartFilters(chartId, table, layerId, useFakeChart) {
   })
 }
 
+/** @param {any} param0 */
 export function getChartFiltersInternal({
   chartId,
   tables,
@@ -68,7 +70,7 @@ export function getChartFiltersInternal({
   // our table and if THAT is BERendered AND it's a simple filter, then we self-apply. Fun.
 
   let selfApplyBERendered =
-    isBERendered(chart.type) || chart.type === CHART_TYPES.BACKEND_CHOROPLETH
+    isBERendered(chart.type) || chart.type === /** @type {any} */(CHART_TYPES).BACKEND_CHOROPLETH
   const isGeoJoin = chart && chart.geoJoin && chart.geoJoin.table
   const excludeChartFilterSet = new Set(excludeChartFilters)
 
@@ -87,7 +89,7 @@ export function getChartFiltersInternal({
       if (intersection(tables, layerTables).length) {
         selfApplyBERendered =
           isBERendered(layer.type) ||
-          layer.type === CHART_TYPES.BACKEND_CHOROPLETH
+          layer.type === /** @type {any} */(CHART_TYPES).BACKEND_CHOROPLETH
       }
     })
   }
@@ -96,7 +98,7 @@ export function getChartFiltersInternal({
     (chart && selfApplyBERendered && !isGeoJoin) ||
     Boolean(chart.selfApplyFilters) ||
     (chart.type === "table" &&
-      !chart.dimensions.some((d) => d.value !== undefined))
+      !chart.dimensions.some((/** @param {any} d */ (d) => d.value !== undefined)))
 
   return omnifilters.filter((filterMetaData) => {
     // If any tables are shared, grab the filter. The string will be
@@ -139,8 +141,9 @@ export function getChartFiltersInternal({
 //
 // But you still probably don't want to use this directly. Go use the hooks in charts/utils/hooks/useFilter
 // instead. They route to here anyway, but keep things nicely synced with the store.
+/** @param {any} table @param {any} excludeFilters */
 export function getDashboardFilters(table, excludeFilters = []) {
-  const state = getStore().getState()
+  const state = /** @type {any} */(getStore()).getState()
   const omnifilters = state.omnifilters
 
   return getDashboardFiltersInternal({
@@ -150,6 +153,7 @@ export function getDashboardFilters(table, excludeFilters = []) {
   })
 }
 
+/** @param {any} param0 */
 export function getDashboardFiltersInternal({
   tables,
   excludeFilters = [],
@@ -172,6 +176,7 @@ export function getDashboardFiltersInternal({
   })
 }
 
+/** @param {any} sqlStr */
 export function isRelative(sqlStr) {
   return /DATE_ADD\(([^,|.]+), (DATEDIFF\(\w+, ?\d+, ?\w+\(\)\)[-+0-9]*|[-0-9]+), ([0-9]+|NOW\(\))\)|NOW\(\)/g.test(
     sqlStr
@@ -190,14 +195,16 @@ const TYPES = {
   "[object Error]": "error"
 }
 
+/** @param {any} o */
 export function type(o) {
   return (
-    TYPES[typeof o] ||
-    TYPES[Object.prototype.toString.call(o)] ||
+    /** @type {any} */(TYPES)[typeof o] ||
+    /** @type {any} */(TYPES)[Object.prototype.toString.call(o)] ||
     (o ? "object" : "null")
   )
 }
 
+/** @param {any} value @param {any} wrapInQuotes @param {any} isExact */
 export function formatFilterValue(value, wrapInQuotes, isExact) {
   const valueType = type(value)
   if (valueType === "string") {
@@ -219,12 +226,14 @@ export function formatFilterValue(value, wrapInQuotes, isExact) {
   }
 }
 
+/** @param {any} sqlStr */
 export function replaceRelative(sqlStr) {
   const relativeDateRegex = /DATE_ADD\(([^,|.]+), (DATEDIFF\(\w+, ?\d+, ?\w+\(\)\)[-+0-9]*|[-0-9]+), ([0-9]+|NOW\(\))\)/g
   const now = moment().utc()
   const withRelative = sqlStr.replace(
     relativeDateRegex,
-    (match, datepart, number) => {
+    /** @param {any} match @param {any} datepart @param {any} number */
+(match, datepart, number) => {
       if (isNaN(number)) {
         const num = Number(number.slice(number.lastIndexOf(")") + 1))
         if (isNaN(num)) {
@@ -249,6 +258,7 @@ export function replaceRelative(sqlStr) {
   )
 }
 
+/** @param {any} queryBinParams @param {any} results */
 export function unBinResults(queryBinParams, results) {
   const unbinnedResults = [...results]
   const numRows = results.length
@@ -338,30 +348,33 @@ export function unBinResults(queryBinParams, results) {
   return unbinnedResults
 }
 
-export const getExpressionAlias = (expression) => {
+export const getExpressionAlias = (/** @param {any} expression */ (expression) => {
   const { agg_mode, measureName } = expression || {}
   return `${expression.name} AS ${snakeCase(
     `${agg_mode}_${process(measureName, { useDisplayName: true })}`
   )}`
-}
+})
 
-const mapCustomExpressionStringsToDimensionLabels = (
+const mapCustomExpressionStringsToDimensionLabels = /** @param {any} crossFilterDimension @param {any} dimensions */
+(
   crossFilterDimension,
   dimensions
 ) =>
   crossFilterDimension
     .getDimensionName()
-    .map((expressionString, i) =>
+    .map(/** @param {any} expressionString @param {any} i */
+(expressionString, i) =>
       dimensions[i].custom ? dimensions[i].label : expressionString
     )
 
-export const getUnbinnedQuery = (
+export const getUnbinnedQuery = /** @param {any} query @param {any} param1 @param {any} crossFilterDimension @param {any} crossFilterGroup */
+(
   query,
   { chartId },
   crossFilterDimension,
   crossFilterGroup
 ) => {
-  const { charts } = getStore().getState()
+  const { charts } = /** @type {any} */(getStore()).getState()
   const { dimensions, measures } = charts[chartId]
 
   if (crossFilterGroup) {
@@ -372,12 +385,13 @@ export const getUnbinnedQuery = (
 
     const binParams = crossFilterGroup.binParams() || []
     const expressions = (crossFilterGroup.getExpressions() || []).filter(
-      ({ agg_mode, name }) => agg_mode !== "count" && name !== "val"
+      (/** @param {any} param0 */ ({ agg_mode, name }) => agg_mode !== "count" && name !== "val")
     ) // Filter out "hidden" count(*) from select
     const expressionsAliases = expressions.map(getExpressionAlias)
 
     const queryBits = binParams.reduce(
-      (result, params, i) => {
+      /** @param {any} result @param {any} params @param {any} i */
+(result, params, i) => {
         const unBinnedColumn = !params
         const { binBounds = [], numBins = 0 } = params || {}
         const [minBounds = 0, maxBounds = 0] = binBounds
@@ -417,8 +431,8 @@ export const getUnbinnedQuery = (
       }
     )
 
-    const allSelectedAsIs = queryBits.selectedAsIs.every((value) =>
-      Boolean(value)
+    const allSelectedAsIs = queryBits.selectedAsIs.every((/** @param {any} value */ (value) =>
+      Boolean(value))
     )
     const castSubQuery = `SELECT ${queryBits.castClauses.join(
       ", "
@@ -436,6 +450,7 @@ export const getUnbinnedQuery = (
   return `SELECT ${createProjectMeasures(measures, true)} FROM (${query})`
 }
 
+/** @param {any} layerName @param {any} chart */
 export function getLayerIdFromName(layerName, chart) {
   if (layerName === undefined) {
     return layerName
@@ -465,19 +480,20 @@ export function getLayerIdFromName(layerName, chart) {
   }
 }
 
+/** @param {any} tables */
 export function enhanceTables(tables = []) {
   // if we've been given no tables to enhance, then we just return what we've got.
   const thisStore = getStore()
-  if (!tables.length || !thisStore.getState) {
+  if (!tables.length || !/** @type {any} */(thisStore).getState) {
     return tables
   }
 
   const enhancedTables = [...tables]
-  const state = thisStore.getState()
+  const state = /** @type {any} */(thisStore).getState()
   const tableParams = makeGetParametersOfType(state)(ParameterTypes.TABLE)
 
   // Add join data sources
-  state.joinDataSources.forEach((jds) => {
+  state.joinDataSources.forEach((/** @param {any} jds */ (jds) => {
     enhancedTables.push({
       name: jds.name,
       // Removes label, add type, parameter, and datasource
@@ -485,7 +501,7 @@ export function enhanceTables(tables = []) {
       parameter: jds.parameter,
       dataSource: toParameterSyntax(jds.parameter)
     })
-  })
+  }))
 
   tableParams.forEach((tableParam) =>
     enhancedTables.push({
@@ -499,10 +515,11 @@ export function enhanceTables(tables = []) {
   return enhancedTables.sort((a, b) => a.name.localeCompare(b.name))
 }
 
+/** @param {any} columnMetadata */
 export function enhanceColumnMetadata(columnMetadata = [], table = null) {
   // if we've been given no columnMetadata to enhance, then we just return what we've got.
   const thisStore = getStore()
-  if (!columnMetadata.length || !thisStore.getState) {
+  if (!columnMetadata.length || !/** @type {any} */(thisStore).getState) {
     return columnMetadata
   }
 
@@ -511,7 +528,7 @@ export function enhanceColumnMetadata(columnMetadata = [], table = null) {
   // these all should be the same table, so just pull out the first one.
   table = table || columnMetadata[0].table
 
-  const state = thisStore.getState()
+  const state = /** @type {any} */(thisStore).getState()
 
   const paramColumns = makeGetParameterColumnsForTable(state)(table)
   Object.entries(paramColumns).forEach(([paramName, column]) => {
@@ -535,6 +552,7 @@ export function enhanceColumnMetadata(columnMetadata = [], table = null) {
 // this just gets the field info for the table, along with objects to populate from it.
 // it all slots directly into the sharedCrossFilter
 
+/** @param {any} param0 */
 export function getCustomTableExpressionFields({
   connector,
   table,
@@ -542,8 +560,8 @@ export function getCustomTableExpressionFields({
   columnNameCountMap = {}
 }) {
   const tableStmt = `SELECT * from ${table}`
-  return connector.validateQuery(process(tableStmt)).then((res) => {
-    res.forEach((element) => {
+  return connector.validateQuery(process(tableStmt)).then((/** @param {any} res */ (res) => {
+    res.forEach((/** @param {any} element */ (element) => {
       const compoundName = `${table}.${element.name}`
       columnTypeMap[compoundName] = {
         table,
@@ -558,11 +576,12 @@ export function getCustomTableExpressionFields({
         columnNameCountMap[element.name] === undefined
           ? 1
           : columnNameCountMap[element.name] + 1
-    })
+    }))
     return res
-  })
+  }))
 }
 
+/** @param {any} param0 */
 function getTableFields({
   connector,
   table,
@@ -585,10 +604,11 @@ function getTableFields({
     })
   }
 
-  return connector.getFieldsAsync(table).then((tableDescriptor) => {
+  return connector.getFieldsAsync(table).then((/** @param {any} tableDescriptor */ (tableDescriptor) => {
     tableDescriptors.push(tableDescriptor)
     const columns = [...tableDescriptor.columns]
-    tableDescriptor.columns.forEach((element, i) => {
+    tableDescriptor.columns.forEach(/** @param {any} element @param {any} i */
+(element, i) => {
       const compoundName = `${table}.${element.name}`
       columnTypeMap[compoundName] = {
         table,
@@ -622,9 +642,10 @@ function getTableFields({
     }
 
     return columns
-  })
+  }))
 }
 
+/** @param {any} param0 */
 export async function getFields({
   connector,
   tables,

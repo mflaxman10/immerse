@@ -8,6 +8,7 @@ import { MINMAX_TOKEN } from "utils/ImmerseSQLPlusPlus/trackable-tokens"
 import { getWindowFunctions } from "utils/windowfuncs"
 import { importableProcess as process } from "utils/ImmerseSQLPlusPlus/parser-importable"
 
+/** @param {any} column */
 function getMinMax(
   column,
   { min, max } = {},
@@ -21,18 +22,20 @@ function getMinMax(
       { expression: column, agg_mode: "max", name: max }
     ])
     .objValuesAsync({ ignoreFilters, ignoreChartFilters, token })
-    .then((bounds) => [bounds[min], bounds[max]])
+    .then((/** @param {any} bounds */ (bounds) => [bounds[min], bounds[max]]))
 }
 
+/** @param {any} column */
 function getTopN(column) {
   const group = this.dimension(column).order("val").group().reduceCount(column)
 
   // get topN + 1 categories to determine if there is Other category or not in the result
   return group
     .topAsync(NUM_DEFAULT_CATEGORIES + 1, 0, null, true)
-    .then((results) => results.map((result) => result.key0))
+    .then((/** @param {any} results */ (results) => results.map((/** @param {any} result */ (result) => result.key0))))
 }
 
+/** @param {any} selector @param {any} index */
 function getPointGeoDomain(selector, index) {
   return this.groupAll()
     .reduce([
@@ -48,12 +51,13 @@ function getPointGeoDomain(selector, index) {
       }
     ])
     .valuesAsync(true, true)
-    .then(({ minimum, maximum }) => [
+    .then((/** @param {any} param0 */ ({ minimum, maximum }) => [
       minimum === "-Infinity" ? 0 : minimum,
       maximum === "-Infinity" ? 1 : maximum
-    ])
+    ]))
 }
 
+/** @param {any} selector */
 function getPolyGeoDomain(selector) {
   return this.groupAll()
     .reduce([
@@ -79,14 +83,15 @@ function getPolyGeoDomain(selector) {
       }
     ])
     .valuesAsync(true, true)
-    .then(({ xmin, xmax, ymin, ymax }) => [
+    .then((/** @param {any} param0 */ ({ xmin, xmax, ymin, ymax }) => [
       xmin === "-Infinity" ? 0 : xmin,
       xmax === "-Infinity" ? 1 : xmax,
       ymin === "-Infinity" ? 0 : ymin,
       ymax === "-Infinity" ? 1 : ymax
-    ])
+    ]))
 }
 
+/** @param {any} selector */
 function getDomain(selector) {
   if (isQuantitative(selector.type)) {
     if (
@@ -103,6 +108,7 @@ function getDomain(selector) {
   }
 }
 
+/** @param {any} crossfilter */
 export function enhanceCrossfilter(crossfilter) {
   crossfilter.getMinMax = getMinMax.bind(crossfilter)
   crossfilter.getTopN = getTopN.bind(crossfilter)
@@ -122,33 +128,37 @@ export function createCrossfilterService() {
     removeCrossfilter
   }
 
-  function setCrossfilter(tableKey, cf) {
-    state[tableKey] = enhanceCrossfilter(cf)
+  /** @param {any} tableKey @param {any} cf */
+function setCrossfilter(tableKey, cf) {
+    ;/** @type {any} */(state)[tableKey] = enhanceCrossfilter(cf)
     return api
   }
 
-  function getCrossfilter(tableKey, chartId, keyModifier) {
-    if (state[tableKey]) {
+  /** @param {any} tableKey @param {any} chartId @param {any} keyModifier */
+function getCrossfilter(tableKey, chartId, keyModifier) {
+    if (/** @type {any} */(state)[tableKey]) {
       if (chartId) {
-        const cfWithChart = state[tableKey].cloneWithChartId(
+        const cfWithChart = /** @type {any} */(state)[tableKey].cloneWithChartId(
           chartId,
           keyModifier
         )
         return enhanceCrossfilter(cfWithChart)
       } else {
-        return state[tableKey]
+        return /** @type {any} */(state)[tableKey]
       }
     } else {
       return null
     }
   }
 
-  function getCrossfilterById(id) {
+  /** @param {any} id */
+function getCrossfilterById(id) {
     return Object.values(state).find((cf) => cf.getId() === id)
   }
 
-  function removeCrossfilter(tableKey) {
-    delete state[tableKey]
+  /** @param {any} tableKey */
+function removeCrossfilter(tableKey) {
+    delete /** @type {any} */(state)[tableKey]
     return api
   }
 

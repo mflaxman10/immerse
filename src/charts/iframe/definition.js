@@ -55,8 +55,9 @@ const iframeChartDefinition = {
   Component: IFrameChart,
   iconId: "icon-chart-iframe",
   exportChartData: {
-    getChartData: (chart) => chart.data,
-    getColumnKey: (column, columnIndex, groupType) => {
+    getChartData: (/** @param {any} chart */ (chart) => chart.data),
+    getColumnKey: /** @param {any} column @param {any} columnIndex @param {any} groupType */
+(column, columnIndex, groupType) => {
       if (groupType === "measure") {
         return `measure${columnIndex}`
       } else {
@@ -64,7 +65,7 @@ const iframeChartDefinition = {
           column,
           columnIndex,
           groupType,
-          (colName) => colName !== "color"
+          (/** @param {any} colName */ (colName) => colName !== "color")
         )
       }
     }
@@ -120,7 +121,7 @@ const iframeChartDefinition = {
     defaultColors: { type: "none" }
   },
   disableAddons: [CHART_ADDON_EXPORT_AS_IMAGE],
-  visible: getFeatureFlag(available_feature_flags.ENABLE_IFRAME_CHART)
+  visible: getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_IFRAME_CHART)
 }
 
 export default iframeChartDefinition

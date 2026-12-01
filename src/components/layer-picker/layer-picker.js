@@ -17,9 +17,10 @@ import {
 } from "components/control-panel/featureflags"
 import { CHART_DEFS } from "constants/chart-types"
 
-const maxLayersConfig = getFeatureFlag(available_feature_flags.MAX_MAP_LAYERS)
+const maxLayersConfig = getFeatureFlag(/** @type {any} */(available_feature_flags).MAX_MAP_LAYERS)
 const MAX_NUM_LAYERS = maxLayersConfig === -1 ? Infinity : maxLayersConfig
 
+/** @param {any} props */
 export default function LayerPicker(props) {
   const { saveCurrentLayer, id, currentLayer: mountLayer } = props
 
@@ -41,7 +42,7 @@ export default function LayerPicker(props) {
     return namesRef.current
   }
 
-  const editLayerLabel = (i) => {
+  const editLayerLabel = (/** @param {any} i */ (i) => {
     const map = getMap()
     const node = map.get(i)
     setLayerLabelEditable(!layerLabelEditable)
@@ -62,24 +63,25 @@ export default function LayerPicker(props) {
         selection.addRange(range)
       }, 0)
     }
-  }
+  })
 
-  const renameLayername = (labelText) => {
+  const renameLayername = (/** @param {any} labelText */ (labelText) => {
     const {
       chart: { currentLayer = 0, layers }
     } = props
-    const otherLayers = layers.filter((layer, index) => index !== currentLayer)
+    const otherLayers = layers.filter(/** @param {any} layer @param {any} index */
+(layer, index) => index !== currentLayer)
     // test to see if label is same as any other layer label
-    if (otherLayers.some((layer) => layer.labelText === labelText.trim())) {
+    if (otherLayers.some((/** @param {any} layer */ (layer) => layer.labelText === labelText.trim()))) {
       setLayerEditableError("The layer name must be unique")
     } else {
       props.setLayerLabel(props.id, currentLayer, labelText)
       setLayerEditableError("")
       setLayerLabelEditable(false)
     }
-  }
+  })
 
-  const deleteLayer = (layerId) => () => {
+  const deleteLayer = (/** @param {any} layerId */ (layerId) => () => {
     props.dispatch(
       showModal({
         heading: "Delete Layer",
@@ -97,19 +99,19 @@ export default function LayerPicker(props) {
         }
       })
     )
-  }
+  })
 
   const addLayer = () =>
     props.addLayer(props.id, props.currentLayer, props.chart?.type)
 
-  const switchLayer = (layerId) => () => {
+  const switchLayer = (/** @param {any} layerId */ (layerId) => () => {
     const {
       chart: { currentLayer = 0 }
     } = props
     if (layerId !== currentLayer) {
       props.switchLayer(props.id, layerId, currentLayer)
     }
-  }
+  })
 
   const showEnterprisePrompt = () => {}
 
@@ -124,20 +126,20 @@ export default function LayerPicker(props) {
 
   const { chart, layers = [], currentLayer = 0, layersEnabled } = props
 
-  const onKeyBoardEnter = (e) => {
+  const onKeyBoardEnter = (/** @param {any} e */ (e) => {
     if (e.key === "Enter") {
       e.preventDefault()
       renameLayername(e.currentTarget.textContent)
     }
-  }
+  })
 
   const chartSupportsNumLayers = () => {
-    const chartDef = CHART_DEFS[chart.type]
+    const chartDef = /** @type {any} */(CHART_DEFS)[chart.type]
     return (
       // Does not specify, allow max from feature flags
       !chartDef?.hasOwnProperty("supportedNumLayers") ||
       // if specified, make sure we're under the specified number
-      layers.length < CHART_DEFS[chart.type].supportedNumLayers
+      layers.length < /** @type {any} */(CHART_DEFS)[chart.type].supportedNumLayers
     )
   }
 
@@ -160,7 +162,8 @@ export default function LayerPicker(props) {
             </button>
           </div>
         )}
-        {layers.map((layer, i) => {
+        {layers.map(/** @param {any} layer @param {any} i */
+(layer, i) => {
           const layerLabel = layer.labelText || `Layer ${i + 1}`
           return (
             <div

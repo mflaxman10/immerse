@@ -147,9 +147,10 @@ class FilterPanel extends PureComponent {
      sets the lastTouchedFilter to undefined. That way, we'll never show the animation again, and it
      only turns on for the next filter when it comes in through here and is new. Ta da.
   */
-  static getDerivedStateFromProps = (props, state) => {
+  static getDerivedStateFromProps = /** @param {any} props @param {any} state */
+(props, state) => {
     const newFilters = Object.values(props.filters).reduce((nf, dsFilters) => {
-      const filterNames = dsFilters.map((f) => f.name)
+      const filterNames = dsFilters.map((/** @param {any} f */ (f) => f.name))
       nf.push(...filterNames)
       return nf
     }, [])
@@ -160,7 +161,7 @@ class FilterPanel extends PureComponent {
       oldFilters: newFilters
     }
 
-    const unseenFilters = newFilters.filter((f) => !oldFilters.includes(f))
+    const unseenFilters = newFilters.filter((/** @param {any} f */ (f) => !oldFilters.includes(f)))
 
     if (unseenFilters.length) {
       newState.lastTouchedFilter = unseenFilters[0]
@@ -178,13 +179,14 @@ class FilterPanel extends PureComponent {
     // we don't have a way to delete cohorts, and that's awful. We *need* some way to
     // get rid of them. And until we have an interface for it, we'll expose a couple of
     // functions in the console to do it. Delete these lines when we have a real interface.
-    window.deleteCohort = this.props.actions.deleteCohort
-    window.deleteAllCohorts = this.props.actions.deleteAllCohorts
+    ;/** @type {any} */(window).deleteCohort = this.props.actions.deleteCohort
+    ;/** @type {any} */(window).deleteAllCohorts = this.props.actions.deleteAllCohorts
 
     this.preventEmptySimpleModeView()
   }
 
-  componentDidUpdate(prevProps) {
+  /** @param {any} prevProps */
+componentDidUpdate(prevProps) {
     // avoid opening to cohort builder when switching to a filter set with no dimension selected
     if (this.props.viewMode === FILTER_PANEL_VIEWS.COHORT_BUILDER) {
       const { selectedFilterSet } = this.props
@@ -209,10 +211,10 @@ class FilterPanel extends PureComponent {
   }
 
   componentWillUnMount() {
-    window.deleteCohort = () =>
+    ;/** @type {any} */(window).deleteCohort = () =>
       // eslint-disable-next-line no-console
       console.log("Please open the filter panel to delete a cohort")
-    window.deleteAllCohorts = () =>
+    ;/** @type {any} */(window).deleteAllCohorts = () =>
       // eslint-disable-next-line no-console
       console.log("Please open the filter panel to delete a cohort")
   }
@@ -228,7 +230,8 @@ class FilterPanel extends PureComponent {
     }
   }
 
-  updateFilter = async (filter, name, enabled) => {
+  updateFilter = /** @param {any} filter @param {any} name @param {any} enabled */
+async (filter, name, enabled) => {
     // updateFilter is called with the filter object, but we need to look to the filter meta data
     // to know whether it's a crossfilter or a dashboard filter.
     // our filter data is stuffed into our dataSources array, so we look through our sources and
@@ -239,7 +242,7 @@ class FilterPanel extends PureComponent {
     for (const dataSource of this.props.dataSources) {
       if (this.props.filters[dataSource]) {
         filterMetadata = this.props.filters[dataSource].find(
-          (fmd) => fmd.name === name
+          (/** @param {any} fmd */ (fmd) => fmd.name === name)
         )
         if (filterMetadata !== undefined) {
           break
@@ -269,48 +272,50 @@ class FilterPanel extends PureComponent {
     }
   }
 
-  updateCohort = (dimension, filter, name) => {
+  updateCohort = /** @param {any} dimension @param {any} filter @param {any} name */
+(dimension, filter, name) => {
     this.props.actions.setDashboardCohort(dimension, filter, name)
   }
 
-  toggleFiltersForDataSource = (dataSource, enabled) => {
+  toggleFiltersForDataSource = /** @param {any} dataSource @param {any} enabled */
+(dataSource, enabled) => {
     if (this.props.filters[dataSource]) {
-      this.props.filters[dataSource].forEach((filter) => {
+      this.props.filters[dataSource].forEach((/** @param {any} filter */ (filter) => {
         if (this.props.filterValidator(filter) === false) {
           return
         }
         this.toggleFilter(filter, enabled)
-      })
+      }))
     }
   }
 
-  removeFilter = (filterMetaData) => {
+  removeFilter = (/** @param {any} filterMetaData */ (filterMetaData) => {
     if (isOldFilter(filterMetaData)) {
       this.props.actions.deleteFilterX(filterMetaData.name)
     } else {
       this.props.actions.clearFilterByName(filterMetaData.name)
     }
-  }
+  })
 
-  unsetFilterNewlyCreated = (name) => {
+  unsetFilterNewlyCreated = (/** @param {any} name */ (name) => {
     this.props.actions.unsetFilterNewlyCreated(name)
-  }
+  })
 
-  toggleFilter = (filterMetaData, enabled = undefined) => {
+  toggleFilter = (/** @param {any} filterMetaData */ (filterMetaData, enabled = undefined) => {
     if (isOldFilter(filterMetaData)) {
       this.props.actions.toggleFilterX(filterMetaData.name, enabled)
     } else {
       this.props.actions.toggleFilterByName(filterMetaData.name, enabled)
     }
-  }
+  })
 
-  toggleFilterSimpleMode = (filterMetaData, simpleModeEnabled = undefined) => {
+  toggleFilterSimpleMode = (/** @param {any} filterMetaData */ (filterMetaData, simpleModeEnabled = undefined) => {
     // TODO: Deal with old filters
     this.props.actions.toggleFilterSimpleModeByName(
       filterMetaData.name,
       simpleModeEnabled
     )
-  }
+  })
 
   noteLastTouchedFilter = () => {
     this.setState({ lastTouchedFilter: undefined })
@@ -318,7 +323,8 @@ class FilterPanel extends PureComponent {
 
   // when the user selects a name and "saves" their cohort. `clearDimension` is
   // used if we want to clear the dimension from the cohort builder
-  applyCohort = (
+  applyCohort = /** @param {any} name @param {any} createNewFilterSet @param {any} replaceFilterSet @param {any} clearDimension */
+(
     name,
     createNewFilterSet,
     replaceFilterSet,
@@ -359,23 +365,26 @@ class FilterPanel extends PureComponent {
     this.props.actions.setCohortAggregateFilter(blankAggregrateFilter)
   }
 
-  updateCohortAggregateFilter = (filter, name) => {
+  updateCohortAggregateFilter = /** @param {any} filter @param {any} name */
+(filter, name) => {
     this.props.actions.setCohortAggregateFilter(filter, name)
   }
 
-  removeCohortAggregateFilter = (name) => {
+  removeCohortAggregateFilter = (/** @param {any} name */ (name) => {
     this.props.actions.removeCohortAggregateFilter(name)
-  }
+  })
 
-  toggleCohortAggregateFilter = (name, enabled) => {
+  toggleCohortAggregateFilter = /** @param {any} name @param {any} enabled */
+(name, enabled) => {
     this.props.actions.toggleCohortAggregateFilter(name, enabled)
   }
 
-  setCohortAggregateFilterValidity = (name, valid) => {
+  setCohortAggregateFilterValidity = /** @param {any} name @param {any} valid */
+(name, valid) => {
     this.props.actions.setCohortAggregateFilterValidity(name, valid)
   }
 
-  renderPostfilter = (filterMetaData) => {
+  renderPostfilter = (/** @param {any} filterMetaData */ (filterMetaData) => {
     const { dataSource } = this.getCohortBuilderState()
     const columnMetadata = this.props.dataSourcesFull[dataSource].columnMetadata
     const { dataExpression } = getChildlessFilter(filterMetaData.filter)
@@ -393,9 +402,10 @@ class FilterPanel extends PureComponent {
         dataSource={dataSource}
       />
     )
-  }
+  })
 
-  renderFilterComponent(filterMetaData, i, dataSource) {
+  /** @param {any} filterMetaData @param {any} i @param {any} dataSource */
+renderFilterComponent(filterMetaData, i, dataSource) {
     const commonFilterProps = {
       filterMetaData,
       updateFilter: this.updateFilter,
@@ -404,7 +414,7 @@ class FilterPanel extends PureComponent {
       openCategorySelectionModal: this.props.actions.openCategorySelectionModal,
       categorySelectorState: this.props.categorySelectorState,
       onTouchCallback: this.noteLastTouchedFilter,
-      isLastTouchedFilter: this.state.lastTouchedFilter === filterMetaData.name
+      isLastTouchedFilter: /** @type {any} */(this.state).lastTouchedFilter === filterMetaData.name
     }
 
     if (filterMetaData.appliesTo === "GLOBAL") {
@@ -467,14 +477,15 @@ class FilterPanel extends PureComponent {
     }
   }
 
-  renderSimpleFiltersMode(dataSources, filters, selectedFilterSet) {
+  /** @param {any} dataSources @param {any} filters @param {any} selectedFilterSet */
+renderSimpleFiltersMode(dataSources, filters, selectedFilterSet) {
     return (
       <div className="filter-panel-simple-mode" id="filter-panel-scroller">
-        {dataSources.sort().map((dataSource) => {
+        {dataSources.sort().map((/** @param {any} dataSource */ (dataSource) => {
           const dataSourceFilters = filters[dataSource] || []
 
           const simpleModeFilters = dataSourceFilters.filter(
-            (filter) => filter.simpleModeEnabled
+            (/** @param {any} filter */ (filter) => filter.simpleModeEnabled)
           )
 
           return (
@@ -498,8 +509,10 @@ class FilterPanel extends PureComponent {
                 <div className="filter-subsection panel-filters">
                   <div className="filter-component-container">
                     {simpleModeFilters
-                      .sort((a, b) => a.name.localeCompare(b.name))
-                      .map((filterMetaData, i) =>
+                      .sort(/** @param {any} a @param {any} b */
+(a, b) => a.name.localeCompare(b.name))
+                      .map(/** @param {any} filterMetaData @param {any} i */
+(filterMetaData, i) =>
                         this.renderFilterComponent(
                           filterMetaData,
                           i,
@@ -511,23 +524,24 @@ class FilterPanel extends PureComponent {
               </CollapsibleList>
             </List>
           )
-        })}
+        }))}
       </div>
     )
   }
 
   // Render filters when we're viewing the "Filters" tab on the filter panel
-  renderFilterSetViewMode(dataSources, filters, selectedFilterSet) {
+  /** @param {any} dataSources @param {any} filters @param {any} selectedFilterSet */
+renderFilterSetViewMode(dataSources, filters, selectedFilterSet) {
     const showZeroSourceState = dataSources.length === 0
 
-    const dataSourceSections = dataSources.sort().map((dataSource) => {
+    const dataSourceSections = dataSources.sort().map((/** @param {any} dataSource */ (dataSource) => {
       const dataSourceFilters = filters[dataSource] || []
 
       const dashboardFilters = dataSourceFilters.filter(
-        (filter) => filter.appliesTo === "GLOBAL"
+        (/** @param {any} filter */ (filter) => filter.appliesTo === "GLOBAL")
       )
       const crossFilters = dataSourceFilters.filter(
-        (filter) => filter.appliesTo === "CROSSFILTER"
+        (/** @param {any} filter */ (filter) => filter.appliesTo === "CROSSFILTER")
       )
       return (
         <List className="filter-panel-datasource-container" key={dataSource}>
@@ -569,8 +583,10 @@ class FilterPanel extends PureComponent {
               ) : null}
               <div className="filter-component-container">
                 {dashboardFilters
-                  .sort((a, b) => a.name.localeCompare(b.name))
-                  .map((filterMetaData, i) =>
+                  .sort(/** @param {any} a @param {any} b */
+(a, b) => a.name.localeCompare(b.name))
+                  .map(/** @param {any} filterMetaData @param {any} i */
+(filterMetaData, i) =>
                     this.renderFilterComponent(filterMetaData, i, dataSource)
                   )}
               </div>
@@ -587,8 +603,10 @@ class FilterPanel extends PureComponent {
               >
                 <div className="filter-component-container chart-filters">
                   {crossFilters
-                    .sort((a, b) => a.name.localeCompare(b.name))
-                    .map((filterMetaData, i) =>
+                    .sort(/** @param {any} a @param {any} b */
+(a, b) => a.name.localeCompare(b.name))
+                    .map(/** @param {any} filterMetaData @param {any} i */
+(filterMetaData, i) =>
                       this.renderFilterComponent(filterMetaData, i, dataSource)
                     )}
                 </div>
@@ -597,7 +615,7 @@ class FilterPanel extends PureComponent {
           </CollapsibleList>
         </List>
       )
-    })
+    }))
     return (
       <>
         {showZeroSourceState ? (
@@ -615,15 +633,16 @@ class FilterPanel extends PureComponent {
   }
 
   // Render filters when we're viewing the "Create Cohort" tab on the filter panel
-  renderCohortBuilderViewMode(filters, selectedFilterSet) {
+  /** @param {any} filters @param {any} selectedFilterSet */
+renderCohortBuilderViewMode(filters, selectedFilterSet) {
     const { dataSource, dimension } = this.getCohortBuilderState()
     const dataSourceFilters = filters[dataSource] || []
 
     const dashboardFilters = dataSourceFilters.filter(
-      (filter) => filter.appliesTo === "GLOBAL"
+      (/** @param {any} filter */ (filter) => filter.appliesTo === "GLOBAL")
     )
     const crossFilters = dataSourceFilters.filter(
-      (filter) => filter.appliesTo === "CROSSFILTER"
+      (/** @param {any} filter */ (filter) => filter.appliesTo === "CROSSFILTER")
     )
     return (
       <>
@@ -659,8 +678,10 @@ class FilterPanel extends PureComponent {
                 />
                 <div className="filter-component-container">
                   {dashboardFilters
-                    .sort((a, b) => a.name.localeCompare(b.name))
-                    .map((filterMetaData, i) =>
+                    .sort(/** @param {any} a @param {any} b */
+(a, b) => a.name.localeCompare(b.name))
+                    .map(/** @param {any} filterMetaData @param {any} i */
+(filterMetaData, i) =>
                       this.renderFilterComponent(filterMetaData, i, dataSource)
                     )}
                 </div>
@@ -677,8 +698,10 @@ class FilterPanel extends PureComponent {
                 >
                   <div className="filter-component-container chart-filters">
                     {crossFilters
-                      .sort((a, b) => a.name.localeCompare(b.name))
-                      .map((filterMetaData, i) =>
+                      .sort(/** @param {any} a @param {any} b */
+(a, b) => a.name.localeCompare(b.name))
+                      .map(/** @param {any} filterMetaData @param {any} i */
+(filterMetaData, i) =>
                         this.renderFilterComponent(
                           filterMetaData,
                           i,
@@ -744,7 +767,7 @@ class FilterPanel extends PureComponent {
     }
   }
 
-  changeViewMode = (viewMode) => {
+  changeViewMode = (/** @param {any} viewMode */ (viewMode) => {
     const switchingToCohortBuilder =
       this.props.viewMode === FILTER_PANEL_VIEWS.FILTER_SETS &&
       viewMode === FILTER_PANEL_VIEWS.COHORT_BUILDER
@@ -760,7 +783,7 @@ class FilterPanel extends PureComponent {
     } else {
       this.props.actions.setFilterPanelViewMode(viewMode)
     }
-  }
+  })
   openCohortSnackbar() {
     if (this.snackbarTimeout) {
       clearTimeout(this.snackbarTimeout)
@@ -845,7 +868,8 @@ class FilterPanel extends PureComponent {
   }
 }
 
-const mapStateToProps = (state, ownProps) => {
+const mapStateToProps = /** @param {any} state @param {any} ownProps */
+(state, ownProps) => {
   const selectedFilterSet = getSelectedFilterSet(state)
   const selectedFilterIds = selectedFilterSet ? selectedFilterSet.filters : []
 
@@ -855,10 +879,10 @@ const mapStateToProps = (state, ownProps) => {
 
   const simpleFiltersForSelectedFilterSet = state.omnifilters
     .filter(
-      (f) =>
-        selectedFilterIds.includes(f.name) || selectedFilterSet === undefined
+      (/** @param {any} f */ (f) =>
+        selectedFilterIds.includes(f.name) || selectedFilterSet === undefined)
     )
-    .filter((f) => f.simpleModeEnabled)
+    .filter((/** @param {any} f */ (f) => f.simpleModeEnabled))
 
   const filterSetHasSimpleFilters = simpleFiltersForSelectedFilterSet.length > 0
 
@@ -886,7 +910,7 @@ const mapStateToProps = (state, ownProps) => {
   }
 }
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = (/** @param {any} dispatch */ (dispatch) => ({
   actions: bindActionCreators(
     {
       ...filterActions,
@@ -920,6 +944,6 @@ const mapDispatchToProps = (dispatch) => ({
     },
     dispatch
   )
-})
+}))
 
 export default connect(mapStateToProps, mapDispatchToProps)(FilterPanel)

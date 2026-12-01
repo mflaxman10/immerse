@@ -5,8 +5,8 @@ import React from "react"
 
 import { BoxPlotChartSettings } from "components/chart-settings/box-plot"
 
-const BoxPlotSettings = (props) => {
+const BoxPlotSettings = (/** @param {any} props */ (props) => {
   return <BoxPlotChartSettings chartId={props.id} />
-}
+})
 
 export default BoxPlotSettings

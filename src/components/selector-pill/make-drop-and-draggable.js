@@ -8,24 +8,27 @@ import {
   resetD3ChartDomainRange
 } from "reducers/charts/helpers/color-helpers"
 
+/** @param {any} props */
 function type(props) {
   return props.selectorType
 }
 
+/** @param {any} param0 */
 function beginDrag({ index }) {
   return {
     index
   }
 }
 
+/** @param {any} dragType */
 function collect(dragType) {
   if (dragType === "target") {
-    return (dragConnect, monitor) => ({
+    return /** @param {any} dragConnect @param {any} monitor */ (dragConnect, monitor) => ({
       connectDropTarget: dragConnect.dropTarget(),
       isOver: monitor.isOver()
     })
   } else if (dragType === "source") {
-    return (dragConnect, monitor) => ({
+    return /** @param {any} dragConnect @param {any} monitor */ (dragConnect, monitor) => ({
       connectDragSource: dragConnect.dragSource(),
       isDragging: monitor.isDragging()
     })
@@ -36,6 +39,7 @@ function collect(dragType) {
   }
 }
 
+/** @param {any} props @param {any} monitor */
 export function drop(props, monitor) {
   const dragIndex = monitor.getItem().index
   const hoverIndex = props.index

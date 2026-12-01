@@ -12,7 +12,7 @@ import IconDateTime from "components/svg-icons/icon-date-time"
 import IconColumn from "components/svg-icons/icon-column"
 import IconCustom from "components/svg-icons/icon-data-type-custom"
 
-const DataTypeIcon = ({ type }) => {
+const DataTypeIcon = (/** @param {any} param0 */ ({ type }) => {
   switch (type) {
     case DATA_TYPE_CATEGORY.ENUM:
       return <IconEnum />
@@ -31,9 +31,9 @@ const DataTypeIcon = ({ type }) => {
     default:
       throw new Error("Unhandled data type for DataTypeIcon")
   }
-}
+})
 
-DataTypeIcon.propTypes = {
+;/** @type {any} */(DataTypeIcon).propTypes = {
   type: PropTypes.string
 }
 

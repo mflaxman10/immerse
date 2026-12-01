@@ -44,20 +44,22 @@ const defaultProps = {
   setFilterValidity: noop
 }
 
-const enterValue = (container, field = "value", value = "1") => {
+const enterValue = (/** @param {any} container */ (container, field = "value", value = "1") => {
   const input = getByTestId(container, `filter-component-input-${field}`)
   input.focus()
   fireEvent.change(input, { target: { value } })
   input.blur()
-}
+})
 
 describe("Aggregate filter component updateFilter", () => {
-  let updateFilter = null
+  /** @type {any} */
+let updateFilter = null
   beforeEach(() => {
     updateFilter = jest.fn()
   })
   it("should call updateFilter on blur", () => {
-    const { container } = render(
+    /** @type {any} */
+const { container } = render(
       <AggregateFilter {...defaultProps} updateFilter={updateFilter} />
     )
     enterValue(container)
@@ -81,7 +83,7 @@ describe("Aggregate filter toggle and delete", () => {
     )
     const toggle = getByTestId(container, "cohort-aggregate-filter-toggle")
     toggle.click()
-    expect(toggle.checked).toBe(true)
+    expect(/** @type {any} */(toggle).checked).toBe(true)
   })
 })
 

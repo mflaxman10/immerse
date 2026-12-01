@@ -56,14 +56,14 @@ const customSelectorOptions = [
   }
 ]
 
-const renderOption = (option) => (
+const renderOption = (/** @param {any} option */ (option) => (
   <div className="mark-shape-label">
     <div className="mark-shape-icon">{option.icon}</div>
     {option.label}
   </div>
-)
+))
 
-const MarkShapeSelector = ({ markShape, onChange, hasOrientation }) => {
+const MarkShapeSelector = (/** @param {any} param0 */ ({ markShape, onChange, hasOrientation }) => {
   let markTypeOptions = []
   if (hasOrientation) {
     const temp = customSelectorOptions.map((option) => {
@@ -88,9 +88,9 @@ const MarkShapeSelector = ({ markShape, onChange, hasOrientation }) => {
       hasOrientation={hasOrientation}
     />
   )
-}
+})
 
-MarkShapeSelector.propTypes = {
+;/** @type {any} */(MarkShapeSelector).propTypes = {
   markShape: PropTypes.string.isRequired,
   onChange: PropTypes.func.isRequired
 }

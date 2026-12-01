@@ -4,7 +4,7 @@
 import { useRef } from "react"
 import deepEquals from "fast-deep-equal"
 
-export const useStaticValue = (value) => {
+export const useStaticValue = (/** @param {any} value */ (value) => {
   const staticValue = useRef(value)
 
   if (!deepEquals(staticValue.current, value)) {
@@ -12,4 +12,4 @@ export const useStaticValue = (value) => {
   }
 
   return staticValue.current
-}
+})

@@ -39,11 +39,11 @@ describe("BaseSourceSelector", () => {
 
   describe("Joins enabled", () => {
     beforeAll(() => {
-      setFeatureFlag(available_feature_flags.ENABLE_JOINS, true)
+      setFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_JOINS, true)
     })
 
     afterAll(() => {
-      setFeatureFlag(available_feature_flags.ENABLE_JOINS, false)
+      setFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_JOINS, false)
     })
 
     it("should render data source selector with null table options", async () => {

@@ -14,7 +14,8 @@ const middlewares = [thunk]
 const mockStore = configureStore(middlewares)
 
 describe("useCurrentEditingChart", () => {
-  let mockState
+  /** @type {any} */
+let mockState
 
   beforeEach(() => {
     mockState = {
@@ -28,7 +29,8 @@ describe("useCurrentEditingChart", () => {
   })
 
   const renderWithProvider = () => {
-    const store = mockStore(mockState)
+    /** @type {any} */
+const store = mockStore(mockState)
     return renderHook(() => useCurrentEditingChart(), {
       // eslint-disable-next-line react/display-name
       wrapper: ({ children }) => <Provider store={store}>{children}</Provider>

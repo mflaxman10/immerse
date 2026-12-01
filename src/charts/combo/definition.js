@@ -18,14 +18,14 @@ import ComboChartSettings from "./chart-settings"
 import dimensionSettings from "./dimension-settings"
 import getComboChartData from "./getComboChartData"
 
-const getChartData = (chart) => {
+const getChartData = (/** @param {any} chart */ (chart) => {
   if (!chart.dataSource && chart.multiSources) {
     return chart.data
   } else {
     // Take the first source (data will be a multi-source hash even in single-source mode)
     return chart.data[0]
   }
-}
+})
 
 const comboChartDefinition = {
   type: "line2",
@@ -38,7 +38,8 @@ const comboChartDefinition = {
   iconId: "icon-chart-line2",
   exportChartData: {
     getChartData,
-    getColumnKey: (column, columnIndex, groupType) => {
+    getColumnKey: /** @param {any} column @param {any} columnIndex @param {any} groupType */
+(column, columnIndex, groupType) => {
       if (groupType === "measure") {
         return `val${columnIndex === 0 ? "" : columnIndex}`
       } else {
@@ -46,11 +47,12 @@ const comboChartDefinition = {
           column,
           columnIndex,
           groupType,
-          (colName) => colName !== "color"
+          (/** @param {any} colName */ (colName) => colName !== "color")
         )
       }
     },
-    exportChartData: (chart, doExport) => {
+    exportChartData: /** @param {any} chart @param {any} doExport */
+(chart, doExport) => {
       if (
         chart.type === "line2" &&
         chart.dataSource &&
@@ -66,10 +68,10 @@ const comboChartDefinition = {
       const zip = new JSZip()
       Object.values(chart.multiSources).forEach(({ table, index }) => {
         const dimensions = chart.dimensions.filter(
-          (d) => d.multiSourceIndex === index
+          (/** @param {any} d */ (d) => d.multiSourceIndex === index)
         )
         const measures = chart.measures.filter(
-          (d) => d.multiSourceIndex === index
+          (/** @param {any} d */ (d) => d.multiSourceIndex === index)
         )
         const aliases = getAliases(dimensions, measures, chart.type)
         const { filename, blob } = prepareBlob(

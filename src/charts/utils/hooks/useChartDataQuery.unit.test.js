@@ -479,7 +479,7 @@ describe("useChartDataQuery", () => {
   })
 
   it("can useChartDataQuery with single table filters", () => {
-    jest.spyOn(store, "getState").mockReturnValue(joinMockState)
+    ;/** @type {any} */(jest.spyOn(store, "getState")).mockReturnValue(joinMockState)
     const { result } = renderHookWithStore(() => useChartDataQuery("1"), {
       initialState: joinMockState
     })
@@ -490,7 +490,7 @@ describe("useChartDataQuery", () => {
   })
 
   it("can useChartDataQuery with join data source", () => {
-    jest.spyOn(store, "getState").mockReturnValue(joinMockState)
+    ;/** @type {any} */(jest.spyOn(store, "getState")).mockReturnValue(joinMockState)
     const { result } = renderHookWithStore(() => useChartDataQuery("2"), {
       initialState: joinMockState
     })

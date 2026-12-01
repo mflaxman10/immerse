@@ -9,6 +9,7 @@ import { noop } from "utils/helpers"
 import { divider } from "../filter-component-options"
 import FilterDropdownMenu from "./filter-dropdown-menu"
 
+/** @param {any} param0 */
 export default function FilterDropdownOption({
   selectedOption,
   option,

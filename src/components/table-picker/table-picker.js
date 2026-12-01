@@ -16,7 +16,7 @@ import {
 } from "react-router-dom"
 import { ROUTE_DATA_MANAGEMENT } from "routes/paths"
 
-const TablePicker = ({
+const TablePicker = (/** @param {any} param0 */ ({
   tables: {
     list,
     tablePickerState: {
@@ -33,7 +33,7 @@ const TablePicker = ({
 }) => {
   const routeMatch = useRouteMatch()
   const selectorRootPath = generatePath(ROUTE_DATA_MANAGEMENT, {
-    dbName: routeMatch.params.database
+    dbName: /** @type {any} */(routeMatch.params).database
   })
   const history = useHistory()
 
@@ -70,7 +70,8 @@ const TablePicker = ({
                 {...{
                   gotoTableImporter: routeToImporter,
                   list,
-                  determineIfSelected: (_, index) =>
+                  determineIfSelected: /** @param {any} _ @param {any} index */
+(_, index) =>
                     Boolean(index === previewIndex),
                   searchVal,
                   selectPreviewTable,
@@ -100,9 +101,9 @@ const TablePicker = ({
       </div>
     </div>
   )
-}
+})
 
-TablePicker.propTypes = {
+;/** @type {any} */(TablePicker).propTypes = {
   tables: tablesShape.isRequired,
   updateSearchVal: PropTypes.func.isRequired,
   selectPreviewTable: PropTypes.func.isRequired,

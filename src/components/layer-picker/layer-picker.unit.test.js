@@ -7,7 +7,8 @@ import { render } from "@testing-library/react"
 import LayerPicker from "./layer-picker"
 
 describe("LayerPicker Component", () => {
-  function renderPicker(props) {
+  /** @param {any} props */
+function renderPicker(props) {
     return render(<LayerPicker {...props} />)
   }
 

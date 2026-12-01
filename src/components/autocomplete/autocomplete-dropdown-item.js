@@ -5,7 +5,7 @@ import React, { useRef } from "react"
 import PropTypes from "prop-types"
 import cx from "classnames"
 
-const AutocompleteDropdownItem = ({
+const AutocompleteDropdownItem = (/** @param {any} param0 */ ({
   datum,
   index,
   isHighlight,
@@ -21,14 +21,14 @@ const AutocompleteDropdownItem = ({
   if (forceIntoView) {
     const itemEl = itemRef.current ?? {}
     const top =
-      itemEl.offsetTop -
-      (itemEl.offsetParent ? itemEl.offsetParent.scrollTop : 0)
-    const { height } = itemEl.getBoundingClientRect?.() ?? {}
-    const parentHeight = itemEl.offsetParent
-      ? itemEl.offsetParent.getBoundingClientRect?.()?.height
+      /** @type {any} */(itemEl).offsetTop -
+      (/** @type {any} */(itemEl).offsetParent ? /** @type {any} */(itemEl).offsetParent.scrollTop : 0)
+    const { height } = /** @type {any} */(itemEl).getBoundingClientRect?.() ?? {}
+    const parentHeight = /** @type {any} */(itemEl).offsetParent
+      ? /** @type {any} */(itemEl).offsetParent.getBoundingClientRect?.()?.height
       : 0
     if (top < 0 || top > parentHeight - height) {
-      itemEl.scrollIntoView(false)
+      ;/** @type {any} */(itemEl).scrollIntoView(false)
     }
   }
 
@@ -66,9 +66,9 @@ const AutocompleteDropdownItem = ({
       )}
     </div>
   )
-}
+})
 
-AutocompleteDropdownItem.propTypes = {
+;/** @type {any} */(AutocompleteDropdownItem).propTypes = {
   datum: PropTypes.shape({
     meta: PropTypes.string || PropTypes.bool,
     value: PropTypes.string.isRequired || PropTypes.bool.isRequired

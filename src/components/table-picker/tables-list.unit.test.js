@@ -6,7 +6,8 @@ import { render, screen, fireEvent } from "@testing-library/react"
 import TablesList from "components/table-picker/tables-list"
 
 describe("TablesList Component", () => {
-  let props
+  /** @type {any} */
+let props
 
   beforeEach(() => {
     props = {

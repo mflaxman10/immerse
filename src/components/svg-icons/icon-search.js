@@ -3,7 +3,7 @@
 
 import React from "react"
 
-const IconSearch = (props) => (
+const IconSearch = (/** @param {any} props */ (props) => (
   <svg
     width={18}
     height={18}
@@ -26,6 +26,6 @@ const IconSearch = (props) => (
       </g>
     </g>
   </svg>
-)
+))
 
 export default IconSearch

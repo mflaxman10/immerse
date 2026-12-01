@@ -18,7 +18,8 @@ const createUpdateFunctionForChart = proxyquire(
       renderChart: () => "RENDER_CHART"
     },
     "./color-chart": {
-      default: (chart, spec, cb) => {
+      default: /** @param {any} chart @param {any} spec @param {any} cb */
+(chart, spec, cb) => {
         colorChartCalled = true
         cb()
       }
@@ -27,10 +28,13 @@ const createUpdateFunctionForChart = proxyquire(
 ).default
 
 describe("createUpdateFunctionForChart", () => {
-  let dispatch = null
-  let generalUpdate = null
+  /** @type {any} */
+let dispatch = null
+  /** @type {any} */
+let generalUpdate = null
   let specificUpdates = {}
-  let dcChart = null
+  /** @type {any} */
+let dcChart = null
 
   beforeEach(() => {
     colorChartCalled = false
@@ -75,7 +79,8 @@ describe("createUpdateFunctionForChart", () => {
 
   it("should apply async update on geoJson change", () => {
     specificUpdates = {
-      geoJson: (a, b, c, cb) => cb()
+      geoJson: /** @param {any} a @param {any} b @param {any} c @param {any} cb */
+(a, b, c, cb) => cb()
     }
     runUpdate(dcChart, { geoJson: {} }, {})
     expect(dispatch).toHaveBeenCalled()
@@ -106,7 +111,8 @@ describe("createUpdateFunctionForChart", () => {
         height: 300,
         width: 300
       }
-      const result = shouldNotUpdate(dcChart, changes)
+      /** @type {any} */
+const result = shouldNotUpdate(dcChart, changes)
       expect(result).toEqual(true)
     })
     it("should return false if height and width are different than dcChart", () => {
@@ -114,7 +120,8 @@ describe("createUpdateFunctionForChart", () => {
         height: 255,
         width: 255
       }
-      const result = shouldNotUpdate(dcChart, changes)
+      /** @type {any} */
+const result = shouldNotUpdate(dcChart, changes)
       expect(result).toEqual(false)
     })
   })

@@ -13,8 +13,9 @@ import {
 describe("immerse ui provider set-default-keys test suite", () => {
   it("can setDefaultImmerseUIKeys", () => {
     let ui = {}
-    const setImmerseUIKey = function setImmerseUIKey(key, value) {
-      ui[key] = value
+    const setImmerseUIKey = /** @param {any} key @param {any} value */
+function setImmerseUIKey(key, value) {
+      ;/** @type {any} */(ui)[key] = value
     }
 
     setDefaultImmerseUIKeys({ ui_on: ["add_chart"] }, {}, setImmerseUIKey)

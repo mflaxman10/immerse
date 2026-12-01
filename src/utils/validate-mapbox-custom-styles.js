@@ -3,7 +3,7 @@
 
 // checks to see if custom basemap styles for Mapbox GL JS were specified in servers.json
 // the mapboxCustomStyles property should be an array of plain objects with "label" and "value" properties
-const validateMapboxCustomStyles = (config) => {
+const validateMapboxCustomStyles = (/** @param {any} config */ (config) => {
   const { mapboxCustomStyles } = config
   if (
     mapboxCustomStyles &&
@@ -16,6 +16,6 @@ const validateMapboxCustomStyles = (config) => {
     return mapboxCustomStyles
   }
   return []
-}
+})
 
 export default validateMapboxCustomStyles

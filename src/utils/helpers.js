@@ -10,19 +10,23 @@ import {
 } from "../charts/utils/coordinate-helpers"
 import { snakeCase } from "lodash/string"
 
+/** @param {any} chart @param {any} nextChart */
 export function diff(chart, nextChart) {
   return uniq(concat(keys(chart), keys(nextChart))).reduce((changes, key) => {
     if (!equals(chart[key], nextChart[key])) {
-      changes[key] = nextChart[key]
+      ;/** @type {any} */(changes)[key] = nextChart[key]
     }
     return changes
   }, {})
 }
 
+/** @param {any} measures */
 export function createProjectMeasures(measures, invertAliases = false) {
-  const result = []
+  /** @type {any} */
+const result = []
 
-  measures.forEach((m, index) => {
+  measures.forEach(/** @param {any} m @param {any} index */
+(m, index) => {
     if (m.value) {
       result.push(
         m.value === "*"
@@ -37,24 +41,29 @@ export function createProjectMeasures(measures, invertAliases = false) {
   return result
 }
 
+/** @param {any} measures */
 export function addColNames(measures) {
-  return measures.map((measure, i) => {
+  return measures.map(/** @param {any} measure @param {any} i */
+(measure, i) => {
     measure.name = `col${i}`
     return measure
   })
 }
 
+/** @param {any} measures */
 export function removeColNames(measures) {
-  return measures.map((measure) => {
+  return measures.map((/** @param {any} measure */ (measure) => {
     delete measure.name
     return measure
-  })
+  }))
 }
 
 export function noop() {}
 
+/** @param {any} callback @param {any} ms */
 export function debounce(callback, ms) {
-  let timeoutId = null
+  /** @type {any} */
+let timeoutId = null
   return (...args) => {
     if (typeof timeoutId === "number") {
       clearTimeout(timeoutId)
@@ -63,12 +72,14 @@ export function debounce(callback, ms) {
   }
 }
 
+/** @param {any} dimensions @param {any} measures */
 export function getColAliases(dimensions, measures) {
-  return concat(dimensions, measures).map((d) =>
-    formatAlias(d, dimensions.length)
+  return /** @type {any} */(concat(dimensions, measures)).map((/** @param {any} d */ (d) =>
+    formatAlias(d, dimensions.length))
   )
 }
 
+/** @param {any} d @param {any} numDims */
 export function formatAlias(d, numDims) {
   if (d.isBinned) {
     return `${d.extract ? "EXT" : "BIN"} ${d.label} ${
@@ -81,28 +92,30 @@ export function formatAlias(d, numDims) {
   }
 }
 
-export const isSortColumnPresent = (
+export const isSortColumnPresent = /** @param {any} sortColumnLabel @param {any} dimensions @param {any} measures */
+(
   sortColumnLabel,
   dimensions = [],
   measures = []
 ) => [...dimensions, ...measures].some(({ label }) => label === sortColumnLabel)
 
-export const createSetter = (prop) => (val) => (selector) =>
-  merge(selector, { [prop]: val })
+export const createSetter = (/** @param {any} prop */ (prop) => (/** @param {any} val */ (val) => (/** @param {any} selector */ (selector) =>
+  merge(selector, { [prop]: val }))))
 
 export const numberWithCommas = (n = 0) =>
   typeof n === "number"
     ? n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")
     : "0"
 
-export const comparableValue = (v) => {
+export const comparableValue = (/** @param {any} v */ (v) => {
   if (Object.prototype.toString.call(v) === "[object Date]") {
     return v.getTime()
   } else {
     return v
   }
-}
+})
 
+/** @param {any} chart @param {any} type @param {any} withRadius @param {any} initXDomain @param {any} initYDomain */
 export function setScales(chart, type, withRadius, initXDomain, initYDomain) {
   chart.on(type, () => {
     if (chart.elasticX()) {
@@ -133,14 +146,17 @@ export function setScales(chart, type, withRadius, initXDomain, initYDomain) {
   })
 }
 
-export const outOfBounds = (val, min, max) => val < min || val > max
+export const outOfBounds = /** @param {any} val @param {any} min @param {any} max */
+(val, min, max) => val < min || val > max
 
 // used in tests. If you have a thunk that dispatches multiple actions, this'll give you an array of them.
-export const getThunkActions = (thunk) => {
-  const actions = []
-  const dispatch = (action) => actions.push(action)
+/** @type {any} */
+export const getThunkActions = (/** @param {any} thunk */ (thunk) => {
+  /** @type {any} */
+const actions = []
+  const dispatch = (/** @param {any} action */ (action) => actions.push(action))
 
   thunk(dispatch)
 
   return actions
-}
+})

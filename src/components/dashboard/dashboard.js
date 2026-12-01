@@ -75,9 +75,10 @@ const {
 
 import { ImmerseUIContext } from "services/immerse-ui-provider/ImmerseUIContext"
 
+/** @param {any} oldItem @param {any} newLayout */
 function layoutUnchanged(oldItem, newLayout) {
   const targetKeys = Object.keys(oldItem)
-  const newItem = newLayout.find((newDataGrid) => oldItem.i === newDataGrid.i)
+  const newItem = newLayout.find((/** @param {any} newDataGrid */ (newDataGrid) => oldItem.i === newDataGrid.i))
   let unchanged = true
 
   if (newItem) {
@@ -92,9 +93,9 @@ function layoutUnchanged(oldItem, newLayout) {
   return unchanged
 }
 
-const shouldHideBorder = (type) =>
+const shouldHideBorder = (/** @param {any} type */ (type) =>
   getFeatureFlag(HIDE_CHARTS_CONTAINERS) &&
-  ["text2", "text", "number"].includes(type)
+  ["text2", "text", "number"].includes(type))
 
 /**
  * Row height and col width change when the window is resized, which means that
@@ -173,7 +174,8 @@ class Dashboard extends Component {
     dashboardGridMargin: DEFAULT_DATABASE_STYLES.chart.dashboardGridMargin
   }
 
-  constructor(props) {
+  /** @param {any} props */
+constructor(props) {
     super(props)
 
     this.dashboardContainerRef = React.createRef()
@@ -201,7 +203,8 @@ class Dashboard extends Component {
     window.onresize = this.debouncedRecalculateGridLayout
   }
 
-  UNSAFE_componentWillReceiveProps(nextProps) {
+  /** @param {any} nextProps */
+UNSAFE_componentWillReceiveProps(nextProps) {
     const fromEditing = !nextProps.editing && this.props.editing
     const toEditing = nextProps.editing && !this.props.editing
     const toEditingExistingChart =
@@ -222,7 +225,8 @@ class Dashboard extends Component {
     }
   }
 
-  componentDidUpdate(prevProps) {
+  /** @param {any} prevProps */
+componentDidUpdate(prevProps) {
     if (prevProps.configPanelWidth !== this.props.configPanelWidth) {
       this.debouncedRecalculateGridLayout()
     }
@@ -251,7 +255,7 @@ class Dashboard extends Component {
     this.setState(newState, () => {
       this.props.dispatch(
         updateLayout(
-          this.props.layout.map((dataGrid) => {
+          this.props.layout.map((/** @param {any} dataGrid */ (dataGrid) => {
             const layoutItem = allContainers.find(
               (container) => container.id === dataGrid.i
             )
@@ -268,7 +272,7 @@ class Dashboard extends Component {
               minH,
               maxH
             })
-          })
+          }))
         )
       )
     })
@@ -278,7 +282,8 @@ class Dashboard extends Component {
     this.recalculateGridLayout()
   }, RESIZE_DEBOUNCE_MS)
 
-  onResizeStop = (layout, item) => {
+  onResizeStop = /** @param {any} layout @param {any} item */
+(layout, item) => {
     if (!this.props.layout.length && !Object.keys(this.chartRefs).length) {
       return
     }
@@ -298,7 +303,7 @@ class Dashboard extends Component {
       this.state.rowHeight
     )
 
-    const layoutIndex = layout.findIndex((dataGrid) => dataGrid.i === item.i)
+    const layoutIndex = layout.findIndex((/** @param {any} dataGrid */ (dataGrid) => dataGrid.i === item.i))
     const newLayout = [...layout]
     newLayout[layoutIndex] = {
       ...layout[layoutIndex],
@@ -316,30 +321,30 @@ class Dashboard extends Component {
    * existing layout.
    * @param id Key to store on layout object
    */
-  generateDataGrid = (id) => {
+  generateDataGrid = (/** @param {any} id */ (id) => {
     const { layout, charts } = this.props
     const { rowHeight, colWidth } = this.state
     const chartType = charts[id]?.type
 
     return (
-      layout.find((l) => l.i === id) ||
+      layout.find((/** @param {any} l */ (l) => l.i === id)) ||
       findInsertionSpot(layout, NUM_COLS, rowHeight, colWidth, id, chartType)
     )
-  }
+  })
 
-  onLayoutChange = (layout) => {
+  onLayoutChange = (/** @param {any} layout */ (layout) => {
     const oldLayout = this.props.layout
 
     const layoutChanged = oldLayout.some(
-      (dataGrid) => !layoutUnchanged(dataGrid, layout)
+      (/** @param {any} dataGrid */ (dataGrid) => !layoutUnchanged(dataGrid, layout))
     )
 
     if (layoutChanged) {
       this.props.dispatch(updateDashboardSaveState(true))
     }
 
-    this.props.dispatch(updateLayout(layout.map((l) => Object.assign({}, l))))
-  }
+    this.props.dispatch(updateLayout(layout.map((/** @param {any} l */ (l) => Object.assign({}, l)))))
+  })
 
   addNewChart = () => {
     // This is for the large grey CTA button that appears on the dashboard itself when there are no
@@ -349,9 +354,9 @@ class Dashboard extends Component {
     this.props.dispatch(createNewChartAfterMax(nextIndex))
   }
 
-  addChartRef = (id) => (node) => {
-    this.chartRefs[id] = node
-  }
+  addChartRef = (/** @param {any} id */ (id) => (/** @param {any} node */ (node) => {
+    ;/** @type {any} */(this).chartRefs[id] = node
+  }))
 
   toggleAdvancedFilterControls = (showAdvancedFilterControls = undefined) => {
     this.setState({
@@ -362,28 +367,28 @@ class Dashboard extends Component {
     })
   }
 
-  visibleQuickFiltersForChart = (chartId) =>
+  visibleQuickFiltersForChart = (/** @param {any} chartId */ (chartId) =>
     getQuickFiltersForChart(
       this.props.omnifilters,
       this.props.charts,
       chartId,
       this.props.dataSources
-    ).filter((f) => {
+    ).filter((/** @param {any} f */ (f) => {
       // show all quick filters in chart editor
       if (this.props.editId && this.props.editId.length) {
         return true
       }
       // otherwise show only visible filters
       return isQuickFilterVisibleOnDashboard(f)
-    })
+    })))
 
-  setDashboardConfigPanelOpen = (open) => {
+  setDashboardConfigPanelOpen = (/** @param {any} open */ (open) => {
     this.setState({
       dashboardConfigPanelOpen: open
     })
     // kick layout so it resizes
     this.recalculateGridLayout()
-  }
+  })
 
   addTab = () => {
     this.props.dispatch(addDashboardTab())
@@ -444,7 +449,7 @@ class Dashboard extends Component {
         )}
         id="dashboard-container"
         ref={this.dashboardContainerRef}
-        onScroll={this.onScroll}
+        onScroll={/** @type {any} */(this).onScroll}
         data-dashboard-loaded={this.props.isDashboardLoaded}
         data-dashboard-saved={this.props.isDashboardSaved}
       >
@@ -531,10 +536,10 @@ class Dashboard extends Component {
                               !restrictViewing && IMMERSE_UI_CHART_RESIZE
                           }}
                         >
-                          {parameterContainers.map((widget) => (
+                          {parameterContainers.map((/** @param {any} widget */ (widget) => (
                             <div
                               key={widget.id}
-                              data-grid={layout.find((l) => l.i === widget.id)}
+                              data-grid={layout.find((/** @param {any} l */ (l) => l.i === widget.id))}
                               className={cx({ invisible: this.props.editId })}
                             >
                               <DashboardParameterWidget
@@ -545,9 +550,9 @@ class Dashboard extends Component {
                                 renderPopoversToPortal
                               />
                             </div>
-                          ))}
+                          )))}
                           {this.props.chartContainers.map(
-                            ({ id, containerType }) => {
+                            (/** @param {any} param0 */ ({ id, containerType }) => {
                               const quickFiltersForChart = this.visibleQuickFiltersForChart(
                                 id
                               )
@@ -606,7 +611,7 @@ class Dashboard extends Component {
                                   </div>
                                 </div>
                               )
-                            }
+                            })
                           )}
                         </ReactGridLayout>
                       )}

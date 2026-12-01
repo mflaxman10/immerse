@@ -11,25 +11,26 @@ export const addTablesRequest = () => ({
   type: ADD_TABLES_REF_REQUEST
 })
 
-export const addTablesError = (error) => ({
+export const addTablesError = (/** @param {any} error */ (error) => ({
   type: ADD_TABLES_REF_ERROR,
   error
-})
+}))
 
-export const addTablesSuccess = (tablesReference) => ({
+export const addTablesSuccess = (/** @param {any} tablesReference */ (tablesReference) => ({
   type: ADD_TABLES_REF_SUCCESS,
   tablesReference
-})
+}))
 
-export const getTables = () => (dispatch, getState, services) => {
+export const getTables = () => /** @param {any} dispatch @param {any} getState @param {any} services */
+(dispatch, getState, services) => {
   dispatch(addTablesRequest())
   return services
     .get("DbCon")
     .getTablesAsync()
-    .then((tables) => {
+    .then((/** @param {any} tables */ (tables) => {
       dispatch(addTablesSuccess(tables))
-    })
-    .catch((error) => {
+    }))
+    .catch((/** @param {any} error */ (error) => {
       dispatch(addTablesError(error))
-    })
+    }))
 }

@@ -5,8 +5,9 @@ import urljoin from "url-join"
 
 // Use this for same-origin requests. Adds a prefix to the URL based on the
 // value set in `app-config.js`.
+/** @param {any} url */
 export function fetchJsonPromiseSameOrigin(url) {
-  const prefix = window.IMMERSE_PATH_PREFIX || ""
+  const prefix = /** @type {any} */(window).IMMERSE_PATH_PREFIX || ""
 
   return fetch(urljoin("/", prefix, url), {
     credentials: "same-origin"
@@ -14,6 +15,7 @@ export function fetchJsonPromiseSameOrigin(url) {
 }
 
 // Use this for cross-origin requests. URL will not be prefixed.
+/** @param {any} url */
 export function fetchJsonPromiseCrossOrigin(url) {
   return fetch(url).then((r) => r.json())
 }

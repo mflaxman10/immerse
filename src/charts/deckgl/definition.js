@@ -35,7 +35,7 @@ const deckGLChartDefinition = {
   Component: DeckGLChart,
   iconId: "icon-chart-deckgl",
   exportChartData: {
-    getChartData: (chart) => chart.data
+    getChartData: (/** @param {any} chart */ (chart) => chart.data)
   },
   IconComponent: function DeckGLIconComponent() {
     return (

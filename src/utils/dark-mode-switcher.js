@@ -34,7 +34,7 @@ import { DARK_THEME, LIGHT_THEME, CUSTOM_THEME } from "./theme/types"
 
 export function getThemes() {
   const customThemeEnabled =
-    store.getState().userConfigurableUI?.customThemeEnabled ||
+    /** @type {any} */(store).getState().userConfigurableUI?.customThemeEnabled ||
     getFeatureFlag(ENABLE_CUSTOM_THEME)
 
   let themes = [DARK_THEME, LIGHT_THEME]
@@ -48,6 +48,7 @@ export function getAllThemes() {
   return [DARK_THEME, LIGHT_THEME, CUSTOM_THEME]
 }
 
+/** @param {any} newTheme */
 export function setUIThemeDefault(newTheme) {
   if (newTheme === null || !getThemes().includes(newTheme)) {
     removeFeatureFlag(UI_DEFAULT_THEME)
@@ -57,6 +58,7 @@ export function setUIThemeDefault(newTheme) {
 }
 
 // Any calls to this also needs to set the theme in the store
+/** @param {any} newTheme */
 export function setCurrentTheme(newTheme) {
   if (getThemes().includes(newTheme)) {
     setFeatureFlag(UI_THEME, newTheme)
@@ -65,6 +67,7 @@ export function setCurrentTheme(newTheme) {
   return newTheme
 }
 
+/** @param {any} newTheme @param {any} includeCustom */
 export async function setCurrentThemeAsync(newTheme, includeCustom) {
   if (includeCustom || getThemes().includes(newTheme)) {
     await setFeatureFlag(UI_THEME, newTheme)
@@ -75,5 +78,5 @@ export function currentTheme() {
   return getFeatureFlag(UI_THEME) || getFeatureFlag(UI_DEFAULT_THEME)
 }
 
-window.currentTheme = currentTheme
-window.setCurrentTheme = setCurrentTheme
+;/** @type {any} */(window).currentTheme = currentTheme
+;/** @type {any} */(window).setCurrentTheme = setCurrentTheme

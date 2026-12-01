@@ -9,7 +9,8 @@ import clearSelectorReducer from "reducers/charts/clear-selector-reducer"
 import updateSelectorReducer from "reducers/charts/update-selector-reducer"
 
 export default {
-  [ActionTypes.TOGGLE_BINNING](state, { id }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.TOGGLE_BINNING](state, { id }) {
     const dimensions = state[id].dimensions.slice()
     const { isBinned } = dimensions[X_ENCODING_INDEX]
     dimensions[X_ENCODING_INDEX].isBinned = !isBinned
@@ -22,7 +23,8 @@ export default {
       }
     }
   },
-  [ActionTypes.SYNC_BIN_INTERVAL](state, { id, interval }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.SYNC_BIN_INTERVAL](state, { id, interval }) {
     const dimensions = state[id].dimensions.slice()
     dimensions[X_ENCODING_INDEX].timeBin = interval
 
@@ -34,7 +36,8 @@ export default {
       }
     }
   },
-  [ActionTypes.CLEAR_LINE_CHART_FILTERS](state, { id }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.CLEAR_LINE_CHART_FILTERS](state, { id }) {
     return {
       ...state,
       [id]: {
@@ -44,7 +47,8 @@ export default {
       }
     }
   },
-  [ActionTypes.RESET_LINE_CHART](state, { id, spec }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.RESET_LINE_CHART](state, { id, spec }) {
     return {
       ...state,
       [id]: {
@@ -53,7 +57,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_NUM_BINS](state, { id, numBins }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_NUM_BINS](state, { id, numBins }) {
     const dimensions = state[id].dimensions.slice()
     dimensions[X_ENCODING_INDEX].numOfBins = numBins
 
@@ -65,7 +70,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_BIN_EXTENT](state, { id, extent }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_BIN_EXTENT](state, { id, extent }) {
     const dimensions = state[id].dimensions.slice()
     dimensions[X_ENCODING_INDEX].currentLowValue = extent[0]
     dimensions[X_ENCODING_INDEX].currentHighValue = extent[1]
@@ -78,7 +84,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_LINE_MEASURE_AGGTYPE](state, { id, aggType }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_LINE_MEASURE_AGGTYPE](state, { id, aggType }) {
     const measures = state[id].measures.slice()
     measures[Y_ENCODING_INDEX].aggType = aggType
 
@@ -90,7 +97,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_DATETRUNC_INTERVAL](state, { id, interval }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_DATETRUNC_INTERVAL](state, { id, interval }) {
     const dimensions = state[id].dimensions.slice()
     dimensions[X_ENCODING_INDEX].timeBin = interval
     dimensions[X_ENCODING_INDEX].extract = false
@@ -103,7 +111,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_EXTRACT_INTERVAL](state, { id, interval }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_EXTRACT_INTERVAL](state, { id, interval }) {
     const dimensions = state[id].dimensions.slice()
     dimensions[X_ENCODING_INDEX].timeBin = interval
     dimensions[X_ENCODING_INDEX].extract = true
@@ -117,7 +126,8 @@ export default {
       }
     }
   },
-  [ActionTypes.TOGGLE_RANGE_CHART_OFF](state, { id }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.TOGGLE_RANGE_CHART_OFF](state, { id }) {
     return {
       ...state,
       [id]: {
@@ -126,7 +136,8 @@ export default {
       }
     }
   },
-  [ActionTypes.TOGGLE_RANGE_CHART_ON](state, { id }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.TOGGLE_RANGE_CHART_ON](state, { id }) {
     return {
       ...state,
       [id]: {
@@ -135,7 +146,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_LINE_SOLID_COLOR](state, { id, updates }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_LINE_SOLID_COLOR](state, { id, updates }) {
     return {
       ...state,
       [id]: {
@@ -144,7 +156,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_LINE_CHART](state, { id, updates }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_LINE_CHART](state, { id, updates }) {
     return {
       ...state,
       [id]: {
@@ -153,25 +166,30 @@ export default {
       }
     }
   },
-  [ActionTypes.REMOVE_LINE_CHART_DIMENSION]: (state, { id, index }) =>
+  [ActionTypes.REMOVE_LINE_CHART_DIMENSION]: /** @param {any} state @param {any} param1 */
+(state, { id, index }) =>
     clearSelectorReducer(state, {
       chartId: id,
       selectorType: "dimensions",
       selectorIndex: index
     }),
-  [ActionTypes.REMOVE_LINE_CHART_MEASURE]: (state, { id, index }) =>
+  [ActionTypes.REMOVE_LINE_CHART_MEASURE]: /** @param {any} state @param {any} param1 */
+(state, { id, index }) =>
     clearSelectorReducer(state, {
       chartId: id,
       selectorType: "measures",
       selectorIndex: index
     }),
-  [ActionTypes.ADD_LINE_CHART_DIMENSION](state, { id, ...rest }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.ADD_LINE_CHART_DIMENSION](state, { id, ...rest }) {
     return addDimensionReducer(state, { chartId: id, ...rest })
   },
-  [ActionTypes.ADD_LINE_CHART_MEASURE](state, { id, ...rest }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.ADD_LINE_CHART_MEASURE](state, { id, ...rest }) {
     return addMeasureReducer(state, { chartId: id, ...rest })
   },
-  [ActionTypes.UPDATE_LINE_CHART_MEASURE](state, { id, index, setter }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_LINE_CHART_MEASURE](state, { id, index, setter }) {
     return updateSelectorReducer(state, {
       chartId: id,
       selectorType: "measures",
@@ -179,7 +197,8 @@ export default {
       setter
     })
   },
-  [ActionTypes.UPDATE_LINE_CHART_DIMENSION](state, { id, index, setter }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_LINE_CHART_DIMENSION](state, { id, index, setter }) {
     return updateSelectorReducer(state, {
       chartId: id,
       selectorType: "dimensions",

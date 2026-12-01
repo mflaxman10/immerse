@@ -10,11 +10,12 @@ import {
   FILTER_TYPE_MULTISOURCE
 } from "vega/constants/filter-type-constants"
 
+/** @param {any} givenQueryAsync */
 export function getConnector(givenQueryAsync) {
   return {
     query: jest.fn((query, options, callback) => {
-      if (queryMap[query]) {
-        return queryMap[query]
+      if (/** @type {any} */(queryMap)[query]) {
+        return /** @type {any} */(queryMap)[query]
       }
       throw new Error(
         `cannot call query on ${query}, ${options}, ${callback} : undefined result`
@@ -23,23 +24,24 @@ export function getConnector(givenQueryAsync) {
     queryAsync:
       givenQueryAsync ||
       jest.fn((query, options, callback) => {
-        if (queryMap[query]) {
-          return Promise.resolve(queryMap[query])
+        if (/** @type {any} */(queryMap)[query]) {
+          return Promise.resolve(/** @type {any} */(queryMap)[query])
         }
         throw new Error(
           `cannot call query on ${query}, ${options}, ${callback} : undefined result`
         )
       }),
     getFieldsAsync: jest.fn((table) => {
-      if (fieldsMap[table] === undefined) {
+      if (/** @type {any} */(fieldsMap)[table] === undefined) {
         throw new Error(`Could not get fields for ${table}`)
       } else {
-        return Promise.resolve(fieldsMap[table])
+        return Promise.resolve(/** @type {any} */(fieldsMap)[table])
       }
     })
   }
 }
 
+/** @param {any} dataSource @param {any} chartId */
 export async function getTestCrossFilter(
   dataSource,
   tables = ["test_table"],
@@ -51,14 +53,15 @@ export async function getTestCrossFilter(
     tables,
     dataSource
   )
-  await crossfilter.getFieldsAsync()
+  await /** @type {any} */(crossfilter).getFieldsAsync()
   if (chartId) {
-    return crossfilter.cloneWithChartId(chartId)
+    return /** @type {any} */(crossfilter).cloneWithChartId(chartId)
   }
 
   return crossfilter
 }
 
+/** @param {any} expression */
 export async function getTestDimension(
   expression,
   isGlobal = false,
@@ -68,6 +71,7 @@ export async function getTestDimension(
   return crossfilter.dimension(expression, isGlobal)
 }
 
+/** @param {any} expression */
 export async function getTestGroup(
   expression,
   isGlobal = false,
@@ -77,6 +81,7 @@ export async function getTestGroup(
   const dim = crossfilter.dimension(expression, isGlobal)
   return dim.group()
 }
+/** @param {any} chartId */
 export async function getTestGroupAll(table = "test_table", chartId) {
   const crossfilter = await getTestCrossFilter(table, [table], chartId)
   return crossfilter.groupAll()

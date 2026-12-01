@@ -3,6 +3,7 @@
 
 export const chartSettingsComponents = {}
 
+/** @param {any} chartType @param {any} SettingsComponent */
 export function addChartSettingsComponent(chartType, SettingsComponent) {
-  chartSettingsComponents[chartType] = SettingsComponent
+  ;/** @type {any} */(chartSettingsComponents)[chartType] = SettingsComponent
 }

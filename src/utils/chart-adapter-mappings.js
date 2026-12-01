@@ -15,18 +15,21 @@
 const chartAdapterDimensionMap = {}
 
 // gets the mapping from chartId -> is internal crossfilter dimension
+/** @param {any} chartId @param {any} dimension */
 export function setChartAdapterDimensionMapping(chartId, dimension) {
-  chartAdapterDimensionMap[chartId] = dimension
+  ;/** @type {any} */(chartAdapterDimensionMap)[chartId] = dimension
   return dimension
 }
 
 // given a chartId, returns its internal dimension
+/** @param {any} chartId */
 export function getChartAdapterDimensionMapping(chartId) {
-  return chartAdapterDimensionMap[chartId]
+  return /** @type {any} */(chartAdapterDimensionMap)[chartId]
 }
 
+/** @param {any} chartId */
 export function removeChartAdapterDimensionMapping(chartId) {
-  delete chartAdapterDimensionMap[chartId]
+  delete /** @type {any} */(chartAdapterDimensionMap)[chartId]
 }
 
 // get all of the mappings from chartId -> internal dimension.
@@ -36,15 +39,18 @@ export function getAllChartAdapterDimensionMappings() {
 
 const dcAdapterRegistry = {}
 
+/** @param {any} chartId @param {any} dcAdapter */
 export function registerDCAdapter(chartId, dcAdapter) {
-  dcAdapterRegistry[chartId] = dcAdapter
+  ;/** @type {any} */(dcAdapterRegistry)[chartId] = dcAdapter
   return dcAdapter
 }
 
+/** @param {any} chartId */
 export function dcAdapterForChartId(chartId) {
-  return dcAdapterRegistry[chartId]
+  return /** @type {any} */(dcAdapterRegistry)[chartId]
 }
 
+/** @param {any} chartId */
 export function deregisterDCAdapter(chartId) {
-  delete dcAdapterRegistry[chartId]
+  delete /** @type {any} */(dcAdapterRegistry)[chartId]
 }

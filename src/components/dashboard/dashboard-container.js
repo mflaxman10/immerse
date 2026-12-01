@@ -26,6 +26,7 @@ const propTypes = {
   params: PropTypes.object.isRequired
 }
 
+/** @param {any} state */
 function mapStateToProps(state) {
   const isDashboardLoaded = Boolean(
     !state.dashboards.dashboardLoading &&
@@ -55,17 +56,17 @@ function mapStateToProps(state) {
     isPolyRasterEnabled: state.connection.isPolyRasterEnabled,
     dashboardId: state.dashboard.id,
     dashboardSpec: state.dashboard,
-    chartContainers: state.dashboard.chartContainers.map((d) =>
-      Object.assign({}, d, { containerType: state.charts[d.id].type })
+    chartContainers: state.dashboard.chartContainers.map((/** @param {any} d */ (d) =>
+      Object.assign({}, d, { containerType: state.charts[d.id].type }))
     ),
     parameterContainers: (state.dashboard.parameterContainers || []).map(
-      (widget) => {
+      (/** @param {any} widget */ (widget) => {
         return {
           ...widget,
           containerType: PARAMETER_CONTAINER,
-          ...getParameterDefinitions(state)[widget.parameterName]
+          .../** @type {any} */(getParameterDefinitions(state))[widget.parameterName]
         }
-      }
+      })
     ),
     layout: state.dashboard.layout,
     useCSSTransforms: !state.app.isFirefox,

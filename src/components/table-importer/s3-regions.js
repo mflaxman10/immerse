@@ -6,19 +6,20 @@ import {
   available_feature_flags
 } from "components/control-panel/featureflags"
 
-const concatIfDefined = (array1, array2) =>
+const concatIfDefined = /** @param {any} array1 @param {any} array2 */
+(array1, array2) =>
   array2 ? array1.concat(array2) : array1
 
-const parseAndConvertAdditionalRegions = (jsonString) => {
+const parseAndConvertAdditionalRegions = (/** @param {any} jsonString */ (jsonString) => {
   try {
     const regions = JSON.parse(jsonString)
-    return regions.map((region) => ({ value: region[0], label: region[1] }))
+    return regions.map((/** @param {any} region */ (region) => ({ value: region[0], label: region[1] })))
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error("Invalid AWS Region formatting in feature flag")
     return undefined
   }
-}
+})
 
 // Current valid regions can be found at https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region
 
@@ -100,7 +101,7 @@ const regions = [
 ]
 
 // Additional regions defined through feature flag
-const additionalRegions = getFeatureFlag(available_feature_flags.AWS_REGIONS)
+const additionalRegions = getFeatureFlag(/** @type {any} */(available_feature_flags).AWS_REGIONS)
 const convertedAdditionalRegions = additionalRegions
   ? parseAndConvertAdditionalRegions(additionalRegions)
   : undefined

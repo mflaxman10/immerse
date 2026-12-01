@@ -10,6 +10,7 @@ import {
 
 import { getChartData } from "./getChartData"
 import { filterHandlers } from "../utils"
+/** @type {any} */
 let ChartDataNotifications = []
 
 let shouldSendChartDataNotifications = true
@@ -21,7 +22,8 @@ export function disableChartDataNotifications() {
   shouldSendChartDataNotifications = false
 }
 
-export const postChartDataNotification = async (chartId) => {
+/** @type {any} */
+export const postChartDataNotification = (/** @param {any} chartId */ async (chartId) => {
   if (!shouldSendChartDataNotifications || !chartId.match(/^\d+$/)) {
     return
   }
@@ -37,13 +39,16 @@ export const postChartDataNotification = async (chartId) => {
       responseHandler(chartData)
     }
   }
-}
+})
 
-const chartDataFilter = (existing, filteredValue) =>
+const chartDataFilter = /** @param {any} existing @param {any} filteredValue */
+(existing, filteredValue) =>
   existing.chartId !== filteredValue.chartId ||
   existing.responseKey !== filteredValue.responseKey
 
-export const registerForChartDataNotifications = (data, responseHandler) => {
+/** @type {any} */
+export const registerForChartDataNotifications = /** @param {any} data @param {any} responseHandler */
+(data, responseHandler) => {
   const registeredChartId = data?.payload?.chartId
   const responseKey = data?.responseKey
   const handler = { chartId: registeredChartId, responseKey, responseHandler }
@@ -56,7 +61,7 @@ export const registerForChartDataNotifications = (data, responseHandler) => {
 
   ChartDataNotifications.push(handler)
 
-  const state = getStore().getState()
+  const state = /** @type {any} */(getStore()).getState()
   const allChartData = Object.keys(state.charts)
     .filter(
       (chartId) =>
@@ -77,7 +82,9 @@ export const registerForChartDataNotifications = (data, responseHandler) => {
   }
 }
 
-export const unregisterForChartDataNotifications = (data, responseHandler) => {
+/** @type {any} */
+export const unregisterForChartDataNotifications = /** @param {any} data @param {any} responseHandler */
+(data, responseHandler) => {
   const chartId = data?.payload?.chartId
   const responseKey = data?.responseKey
 

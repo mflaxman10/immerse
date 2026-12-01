@@ -27,6 +27,7 @@ CustomModal.propTypes = {
   type: PropTypes.oneOf(Object.keys(ModalTypes))
 }
 
+/** @param {any} props */
 export default function CustomModal(props) {
   switch (props.type) {
     case ModalTypes.DASHBOARD_IMPORT:

@@ -10,7 +10,8 @@ import userEvent from "@testing-library/user-event"
 
 describe("Autocomplete Component", () => {
   describe("Autocomplete Event Handlers", () => {
-    let defaultProps
+    /** @type {any} */
+let defaultProps
     beforeEach(() => {
       defaultProps = {
         testid: "autocomplete-parent",
@@ -18,10 +19,11 @@ describe("Autocomplete Component", () => {
       }
     })
 
-    const renderComponent = (props) => {
-      const mergedProps = { ...defaultProps, ...props }
+    const renderComponent = (/** @param {any} props */ (props) => {
+      /** @type {any} */
+const mergedProps = { ...defaultProps, ...props }
       return render(<AutocompleteParent {...mergedProps} />)
-    }
+    })
 
     it("should set open state and activate dropdown when input is clicked", () => {
       const props = {
@@ -60,9 +62,9 @@ describe("Autocomplete Component", () => {
       }
       const { getByRole } = renderComponent(props)
 
-      expect(getByRole("textbox").value).toEqual(props.selectedOption.value)
+      expect(/** @type {any} */(getByRole("textbox")).value).toEqual(props.selectedOption.value)
       fireEvent.click(getByRole("button"))
-      expect(getByRole("textbox").value).toEqual("")
+      expect(/** @type {any} */(getByRole("textbox")).value).toEqual("")
     })
 
     it("should update inputValue when input value changed", () => {
@@ -71,9 +73,9 @@ describe("Autocomplete Component", () => {
       }
       const { getByRole } = renderComponent(props)
       const newValue = "new"
-      expect(getByRole("textbox").value).toEqual(props.selectedOption.value)
+      expect(/** @type {any} */(getByRole("textbox")).value).toEqual(props.selectedOption.value)
       fireEvent.change(getByRole("textbox"), { target: { value: newValue } })
-      expect(getByRole("textbox").value).toEqual(newValue)
+      expect(/** @type {any} */(getByRole("textbox")).value).toEqual(newValue)
     })
 
     it("should set option highlight index on mouseenter and mouseleave", () => {
@@ -121,7 +123,8 @@ describe("Autocomplete Component", () => {
     it("should submit correct value when forceComplete is disabled", () => {
       const newValue = "newvalue"
       const newOption = { value: newValue, label: newValue }
-      const props = {
+      /** @type {any} */
+const props = {
         openByDefault: true,
         forceComplete: false,
         selectedOption: { value: "test" },
@@ -169,7 +172,7 @@ describe("Autocomplete Component", () => {
       })
 
       // It should _stay_ whatever the selected option was in props
-      expect(input.value).toBe(selectedOptionText)
+      expect(/** @type {any} */(input).value).toBe(selectedOptionText)
     })
 
     it("should select value when enter is pressed", async () => {
@@ -208,10 +211,10 @@ describe("Autocomplete Component", () => {
 
       fireEvent.focus(input)
       fireEvent.change(input, { target: { value: newValue } })
-      expect(input.value).toBe(newValue)
+      expect(/** @type {any} */(input).value).toBe(newValue)
       fireEvent.keyDown(input, { keyCode: KEYCODE.Esc })
 
-      expect(input.value).toEqual(props.selectedOption.value)
+      expect(/** @type {any} */(input).value).toEqual(props.selectedOption.value)
       expect(props.onExit).toHaveBeenCalled()
     })
 
@@ -225,12 +228,12 @@ describe("Autocomplete Component", () => {
       const input = getByRole("textbox")
       fireEvent.change(input, { target: { value: newValue } })
 
-      expect(input.value).toEqual(newValue)
+      expect(/** @type {any} */(input).value).toEqual(newValue)
       userEvent.click(document.body)
       await waitFor(() => {
         expect(props.onExit).toHaveBeenCalled()
       })
-      expect(input.value).toEqual(props.selectedOption.value)
+      expect(/** @type {any} */(input).value).toEqual(props.selectedOption.value)
     })
 
     it("should highlight correct options on arrow keys press", () => {
@@ -280,7 +283,7 @@ describe("Autocomplete Component", () => {
       fireEvent.click(input)
       fireEvent.focus(input)
       fireEvent.keyDown(input, { keyCode: KEYCODE.Tab })
-      expect(input.value).toEqual(defaultProps.options[0].value)
+      expect(/** @type {any} */(input).value).toEqual(defaultProps.options[0].value)
 
       fireEvent.mouseMove(getByTestId("autocomplete-dropdown-list"))
       const allItems = queryAllByTestId("autocomplete-dropdown-item")
@@ -288,7 +291,7 @@ describe("Autocomplete Component", () => {
       fireEvent.mouseEnter(lastItem)
 
       fireEvent.keyDown(input, { keyCode: KEYCODE.Tab })
-      expect(input.value).toEqual(defaultProps.options[2].value)
+      expect(/** @type {any} */(input).value).toEqual(defaultProps.options[2].value)
     })
   })
 })

@@ -27,7 +27,7 @@ import { getActiveDataSources } from "utils/currently-active-datasources"
 import { redrawAll } from "actions/dc-action-creators"
 import { updateDashboardSaveState } from "actions/dashboard-save-state-action-creators"
 
-const extractChartFilter = (chart) => {
+const extractChartFilter = (/** @param {any} chart */ (chart) => {
   if (chart.filters && chart.filters.length) {
     return chart.filters
   } else if (chart.rangeFilter && chart.rangeFilter.length) {
@@ -35,7 +35,7 @@ const extractChartFilter = (chart) => {
   } else {
     return []
   }
-}
+})
 
 export const mapNumFilters = compose(
   sum,
@@ -48,16 +48,17 @@ const isValid = compose(not, Boolean, prop("error"))
 const hasValue = compose(Boolean, prop("value"))
 const hasOperand = compose(Boolean, prop("operand"))
 const hasExpression = compose(Boolean, prop("expression"))
-const isNullFilter = (f) =>
-  f.operator === "IS NULL" || f.operator === "NOT NULL"
+const isNullFilter = (/** @param {any} f */ (f) =>
+  f.operator === "IS NULL" || f.operator === "NOT NULL")
 
-const shouldBeCounted = (filterObj) =>
+const shouldBeCounted = (/** @param {any} filterObj */ (filterObj) =>
   ((hasValue(filterObj) && hasOperand(filterObj)) ||
     hasExpression(filterObj) ||
     isNullFilter(filterObj)) &&
-  isValid(filterObj)
+  isValid(filterObj))
 export const mapNumFilterValues = compose(length, filter(shouldBeCounted))
 
+/** @param {any} state @param {any} ownProps */
 function mapStateToProps(state, ownProps) {
   const {
     charts,
@@ -76,10 +77,10 @@ function mapStateToProps(state, ownProps) {
 
   const numActiveFiltersForSelectedFilterSet = omnifilters
     .filter(
-      (f) =>
-        selectedFilterIds.includes(f.name) || selectedFilterSet === undefined
+      (/** @param {any} f */ (f) =>
+        selectedFilterIds.includes(f.name) || selectedFilterSet === undefined)
     )
-    .filter((f) => f.enabled && !f.isBinnedFilter).length
+    .filter((/** @param {any} f */ (f) => f.enabled && !f.isBinnedFilter)).length
 
   const currentDataSource =
     dashboard.currentDataSource || getActiveDataSources(state, true)[0]
@@ -116,9 +117,11 @@ function mapStateToProps(state, ownProps) {
   }
 }
 
+/** @param {any} dispatch */
 function mapDispatchToProps(dispatch) {
   return {
-    redrawAll(group, allCharts) {
+    /** @param {any} group @param {any} allCharts */
+redrawAll(group, allCharts) {
       if (allCharts) {
         dispatch(DashboardActions.refreshDashboard())
       } else {
@@ -131,7 +134,8 @@ function mapDispatchToProps(dispatch) {
     showClearFiltersDropdown() {
       dispatch(UIActions.showClearFiltersDropDown())
     },
-    addChart(newChartId) {
+    /** @param {any} newChartId */
+addChart(newChartId) {
       dispatch(createNewChartAfterMax(newChartId))
     },
     clearAllFilters() {
@@ -139,7 +143,8 @@ function mapDispatchToProps(dispatch) {
       dispatch(FilterActions.clearAllInputFilters())
       dispatch(updateDashboardSaveState())
     },
-    setStreamingInterval(interval) {
+    /** @param {any} interval */
+setStreamingInterval(interval) {
       dispatch(DashboardActions.setStreamingInterval(interval))
     },
     refreshDashboard() {
@@ -153,10 +158,12 @@ function mapDispatchToProps(dispatch) {
       dispatch(ChartActions.clearChartFiltersForAllCharts())
       dispatch(updateDashboardSaveState())
     },
-    clearFilterSetCrossFilters(filterSetId) {
+    /** @param {any} filterSetId */
+clearFilterSetCrossFilters(filterSetId) {
       dispatch(clearCrossFiltersFromFilterSet(filterSetId))
     },
-    setChartFilters(chartId, filters) {
+    /** @param {any} chartId @param {any} filters */
+setChartFilters(chartId, filters) {
       dispatch(ChartFilterActions.setChartFilters(chartId, filters))
     },
 
@@ -182,18 +189,22 @@ function mapDispatchToProps(dispatch) {
 
       dispatch(DashboardActions.saveDashboard())
     },
-    async toggleFilterByName(name, newVal) {
+    /** @param {any} name @param {any} newVal */
+async toggleFilterByName(name, newVal) {
       await dispatch(toggleFilterByName(name, newVal))
     },
-    toggleFilterX(name, newVal) {
+    /** @param {any} name @param {any} newVal */
+toggleFilterX(name, newVal) {
       dispatch(toggleFilterX(name, newVal))
     },
-    clearDashboardFilter(name) {
+    /** @param {any} name */
+clearDashboardFilter(name) {
       dispatch(clearFilterByName(name))
     }
   }
 }
 
+/** @param {any} param0 @param {any} param1 @param {any} ownProps */
 function mergeProps(
   { dashboardContainers, ...stateProps },
   { addChart, ...dispatchProps },

@@ -8,6 +8,7 @@ LoadingWidget.propTypes = {
   message: PropTypes.string
 }
 
+/** @param {any} param0 */
 export default function LoadingWidget({ message }) {
   return (
     <div className="loading-widget" data-testid="loading-widget">

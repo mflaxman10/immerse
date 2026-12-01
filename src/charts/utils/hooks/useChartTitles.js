@@ -9,12 +9,12 @@ import { process as processParameters } from "utils/ImmerseSQLPlusPlus/parser"
 
 export const useChartTitles = () => {
   return useSelector((state) =>
-    Object.keys(state.charts).reduce((bucket, chartId) => {
+    Object.keys(/** @type {any} */(state).charts).reduce((bucket, chartId) => {
       if (!chartId.match(/^\d+$/)) {
         return bucket
       }
 
-      const chart = state.charts[chartId]
+      const chart = /** @type {any} */(state).charts[chartId]
 
       let title = chart.title
 
@@ -28,7 +28,7 @@ export const useChartTitles = () => {
         token: "chartTitle"
       })
 
-      bucket[chartId] = processedTitle
+      ;/** @type {any} */(bucket)[chartId] = processedTitle
       return bucket
     }, {})
   )

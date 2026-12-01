@@ -5,14 +5,15 @@ import React from "react"
 import PropTypes from "prop-types"
 import Icon from "components/icon/icon"
 
+/** @param {any} param0 */
 export default function ShareLink({
   dashboardId,
   initializeDashboardSharingModal
 }) {
-  const handleClick = (e) => {
+  const handleClick = (/** @param {any} e */ (e) => {
     e.preventDefault()
     initializeDashboardSharingModal(dashboardId)
-  }
+  })
 
   return (
     <div

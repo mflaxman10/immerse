@@ -16,6 +16,7 @@ import {
 
 import "charts/chart-definitions"
 
+/** @param {any} chartType */
 function createAction(chartType) {
   return {
     chartType,
@@ -841,7 +842,7 @@ describe("updateChartType Reducer", () => {
     const type = "histogram"
     const nextState = updateChartTypeReducer(initialState, createAction(type))
     expect(nextState["1"].dimensions.length).to.be.at.most(
-      CHARTS[type].maxDimensions
+      /** @type {any} */(CHARTS)[type].maxDimensions
     )
   })
 
@@ -850,7 +851,7 @@ describe("updateChartType Reducer", () => {
     const nextState = updateChartTypeReducer(initialState, createAction(type))
 
     expect(nextState["1"].measures.length).to.be.at.most(
-      CHARTS[type].maxMeasures
+      /** @type {any} */(CHARTS)[type].maxMeasures
     )
   })
 
@@ -862,7 +863,7 @@ describe("updateChartType Reducer", () => {
     )
     const finalState = updateChartTypeReducer(nextState, createAction(type))
 
-    expect(finalState["1"].dimensions.length).to.eql(CHARTS[type].maxDimensions)
+    expect(finalState["1"].dimensions.length).to.eql(/** @type {any} */(CHARTS)[type].maxDimensions)
   })
 
   it("should add more measures if required by the max", () => {
@@ -872,7 +873,7 @@ describe("updateChartType Reducer", () => {
       createAction("histogram")
     )
     const finalState = updateChartTypeReducer(nextState, createAction(type))
-    expect(finalState["1"].measures.length).to.eql(CHARTS[type].maxMeasures)
+    expect(finalState["1"].measures.length).to.eql(/** @type {any} */(CHARTS)[type].maxMeasures)
   })
 
   it("should update the measures names according to the chart type", () => {
@@ -882,7 +883,8 @@ describe("updateChartType Reducer", () => {
       }
 
       const nextState = updateChartTypeReducer(initialState, createAction(type))
-      nextState["1"].measures.forEach((measure, index) => {
+      nextState["1"].measures.forEach(/** @param {any} measure @param {any} index */
+(measure, index) => {
         expect(measure.name).to.eql(
           namedMeasures(type)[index] ? namedMeasures(type)[index].name : "col0"
         )
@@ -897,7 +899,8 @@ describe("updateChartType Reducer", () => {
 
     expect(measures.length).to.eql(nextState["1"].measures.length)
 
-    nextState["1"].measures.forEach((measure, index) => {
+    nextState["1"].measures.forEach(/** @param {any} measure @param {any} index */
+(measure, index) => {
       expect(measure.name).to.eql(`col${index}`)
     })
   })

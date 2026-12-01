@@ -26,6 +26,7 @@ const RENDER_REDRAW_RETURN_ACTIONS = [
   vegaConstants.RECEIVE_ERROR
 ]
 
+/** @param {any} requestState @param {any} getState */
 function isOutdatedRequest(requestState, getState) {
   const {
     id: currentDashboardId,
@@ -69,7 +70,7 @@ function isOutdatedRequest(requestState, getState) {
 }
 
 export default function cancelAsyncMiddleware() {
-  return ({ getState }) => (next) => (action) => {
+  return (/** @param {any} param0 */ ({ getState }) => (/** @param {any} next */ (next) => (/** @param {any} action */ (action) => {
     // Stop any post-render actions if a request returns after the triggering
     // view is no longer active.
     if (RENDER_REDRAW_RETURN_ACTIONS.includes(action.type)) {
@@ -81,5 +82,5 @@ export default function cancelAsyncMiddleware() {
     }
     // eslint-disable-next-line consistent-return
     return next(action)
-  }
+  })))
 }

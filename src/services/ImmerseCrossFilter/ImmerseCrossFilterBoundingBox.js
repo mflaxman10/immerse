@@ -12,6 +12,7 @@ import {
 import { CHART_TYPES } from "constants/charts"
 import { CHART_TYPE_WINDBARB } from "charts/raster-chart/windbarb/constants"
 
+/** @param {any} param0 */
 export function boundingBoxEnabledFilterString({
   newFilterString,
   chartId,
@@ -19,7 +20,7 @@ export function boundingBoxEnabledFilterString({
   layerName,
   layerId
 }) {
-  const chart = getStore().getState().charts[newCrossFilter.chartId]
+  const chart = /** @type {any} */(getStore()).getState().charts[newCrossFilter.chartId]
   const table = newCrossFilter.getDataSource()
   return boundingBoxEnabledFilterStringInternal({
     newFilterString,
@@ -31,6 +32,7 @@ export function boundingBoxEnabledFilterString({
   })
 }
 
+/** @param {any} param0 */
 export function boundingBoxEnabledFilterStringInternal({
   newFilterString,
   chartId,
@@ -76,8 +78,8 @@ export function boundingBoxEnabledFilterStringInternal({
     // if not, check the chart's type, unless it's cross-section, or windbarb, which doesn't need one
     else {
       needsBoundingBox = [
-        CHART_TYPES.CROSS_SECTION,
-        CHART_TYPES.CROSS_SECTION_TERRAIN,
+        /** @type {any} */(CHART_TYPES).CROSS_SECTION,
+        /** @type {any} */(CHART_TYPES).CROSS_SECTION_TERRAIN,
         CHART_TYPE_WINDBARB
       ].includes(chart.type)
         ? false
@@ -100,25 +102,25 @@ export function boundingBoxEnabledFilterStringInternal({
       if (mapZoomCenter === undefined) {
         const xMeasure =
           chart.layers[layerId].measures.find(
-            (m) => m.name === "x" && m.minMax && m.minMax.length === 2
+            (/** @param {any} m */ (m) => m.name === "x" && m.minMax && m.minMax.length === 2)
           ) ||
           chart.measures.find(
-            (m) => m.name === "x" && m.minMax && m.minMax.length === 2
+            (/** @param {any} m */ (m) => m.name === "x" && m.minMax && m.minMax.length === 2)
           )
         const yMeasure =
           chart.layers[layerId].measures.find(
-            (m) => m.name === "y" && m.minMax && m.minMax.length === 2
+            (/** @param {any} m */ (m) => m.name === "y" && m.minMax && m.minMax.length === 2)
           ) ||
           chart.measures.find(
-            (m) => m.name === "y" && m.minMax && m.minMax.length === 2
+            (/** @param {any} m */ (m) => m.name === "y" && m.minMax && m.minMax.length === 2)
           )
 
         const geoMeasure =
           chart.layers[layerId].measures.find(
-            (m) => m.name === "geo" && m.categories && m.categories.length === 4
+            (/** @param {any} m */ (m) => m.name === "geo" && m.categories && m.categories.length === 4)
           ) ||
           chart.measures.find(
-            (m) => m.name === "geo" && m.categories && m.categories.length === 4
+            (/** @param {any} m */ (m) => m.name === "geo" && m.categories && m.categories.length === 4)
           )
         // const dcChart = dc.getChart(chart.dcFlag)
         // const bounds = dcChart.getDataRenderBounds()
@@ -159,8 +161,8 @@ export function boundingBoxEnabledFilterStringInternal({
     }
     // the only other option should be backendScatter, but be extra careful
     else if (chart.type === "backendScatter") {
-      const xMeasure = chart.measures.find((m) => m.name === "x")
-      const yMeasure = chart.measures.find((m) => m.name === "y")
+      const xMeasure = chart.measures.find((/** @param {any} m */ (m) => m.name === "x"))
+      const yMeasure = chart.measures.find((/** @param {any} m */ (m) => m.name === "y"))
       if (xMeasure && xMeasure.minMax && yMeasure && yMeasure.minMax) {
         const boundingBox = andFilter([
           betweenFilter(

@@ -34,7 +34,7 @@ describe("AppOverlay Component", () => {
     })
 
     it("should show CustomModal if shouldShowModal prop is true and type is a CustomModal type", () => {
-      test.each(CUSTOM_MODAL_TYPES_SET, async (customModalType) => {
+      test.each(CUSTOM_MODAL_TYPES_SET, (/** @param {any} customModalType */ async (customModalType) => {
         render(
           <AppOverlay
             shouldShowModal
@@ -46,7 +46,7 @@ describe("AppOverlay Component", () => {
         await waitFor(() => {
           expect(screen.getByTestId("custom-modal")).toBeInTheDocument()
         })
-      })
+      }))
     })
 
     it("should show use a generic simpleDialog if shouldShowModal prop is true and no type is passed", async () => {
@@ -62,7 +62,7 @@ describe("AppOverlay Component", () => {
         [WARNING_MODAL_TYPE, "simple-warning-dialog"],
         [INFO_MODAL_TYPE, "simple-info-dialog"]
       ]
-      test.each(modalTypes, ([modalType, testId]) => {
+      test.each(modalTypes, (/** @param {any} param0 */ ([modalType, testId]) => {
         render(
           <AppOverlay
             shouldShowModal
@@ -72,12 +72,13 @@ describe("AppOverlay Component", () => {
           />
         )
         expect(screen.getByTestId(testId)).toBeInTheDocument()
-      })
+      }))
     })
   })
 
   describe("getLoadingMessage", () => {
-    let state
+    /** @type {any} */
+let state
 
     beforeEach(() => {
       state = {
@@ -103,36 +104,42 @@ describe("AppOverlay Component", () => {
 
     it("should return Loading Table", () => {
       state.tables.loading = true
-      const message = getLoadingMessage(state)
+      /** @type {any} */
+const message = getLoadingMessage(state)
       expect(message).toBe("Loading")
     })
 
     it("should return Loading Dashboard", () => {
       state.dashboards.dashboardLoading = true
-      const message = getLoadingMessage(state)
+      /** @type {any} */
+const message = getLoadingMessage(state)
       expect(message).toBe("Loading Dashboard")
     })
 
     it("should return Loading Dashboards", () => {
       state.dashboards.loading = true
-      const message = getLoadingMessage(state)
+      /** @type {any} */
+const message = getLoadingMessage(state)
       expect(message).toBe("Loading Dashboards")
     })
 
     it("should return Loading Data Preview", () => {
       state.importer.loading = true
-      const message = getLoadingMessage(state)
+      /** @type {any} */
+const message = getLoadingMessage(state)
       expect(message).toBe("Loading Data Preview")
     })
 
     it("should return Connecting", () => {
       state.connection.loading = true
-      const message = getLoadingMessage(state)
+      /** @type {any} */
+const message = getLoadingMessage(state)
       expect(message).toBe("Connecting")
     })
 
     it("should return Nadda", () => {
-      const message = getLoadingMessage(state)
+      /** @type {any} */
+const message = getLoadingMessage(state)
       expect(message).toBe("")
     })
   })

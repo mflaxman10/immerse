@@ -19,7 +19,7 @@ describe("<ChartTypePanelParent />", () => {
       const chartTypeButtons = calculateChartTypeButtons({
         chartTypes: filterChartTypes(isPolyRasterEnabled, isRenderingEnabled),
         chart: {
-          type: CHART_TYPES.BAR,
+          type: /** @type {any} */(CHART_TYPES).BAR,
           currentLayer: `master`,
           isPolyRasterEnabled: true,
           isRenderingEnabled: false
@@ -29,9 +29,9 @@ describe("<ChartTypePanelParent />", () => {
 
       expect(
         chartTypeButtons.find(
-          (btn) =>
-            btn.type === CHART_TYPES.POINTMAP ||
-            btn.type === CHART_TYPES.BACKEND_SCATTER
+          (/** @param {any} btn */ (btn) =>
+            btn.type === /** @type {any} */(CHART_TYPES).POINTMAP ||
+            btn.type === /** @type {any} */(CHART_TYPES).BACKEND_SCATTER)
         )
       ).toBeFalsy()
     })
@@ -41,7 +41,7 @@ describe("<ChartTypePanelParent />", () => {
       const chartTypeButtons = calculateChartTypeButtons({
         chartTypes: filterChartTypes(isPolyRasterEnabled, isRenderingEnabled),
         chart: {
-          type: CHART_TYPES.BAR,
+          type: /** @type {any} */(CHART_TYPES).BAR,
           currentLayer: `master`,
           isPolyRasterEnabled: false,
           isRenderingEnabled: true
@@ -51,7 +51,7 @@ describe("<ChartTypePanelParent />", () => {
 
       expect(
         chartTypeButtons.find(
-          (btn) => btn.type === CHART_TYPES.BACKEND_CHOROPLETH
+          (/** @param {any} btn */ (btn) => btn.type === /** @type {any} */(CHART_TYPES).BACKEND_CHOROPLETH)
         )
       ).toBeFalsy()
     })
@@ -61,7 +61,7 @@ describe("<ChartTypePanelParent />", () => {
       const chartTypeButtons = calculateChartTypeButtons({
         chartTypes: filterChartTypes(isPolyRasterEnabled, isRenderingEnabled),
         chart: {
-          type: CHART_TYPES.BAR,
+          type: /** @type {any} */(CHART_TYPES).BAR,
           currentLayer: `master`,
           layers: [{}, {}],
           isPolyRasterEnabled: true,
@@ -72,7 +72,7 @@ describe("<ChartTypePanelParent />", () => {
 
       expect(
         chartTypeButtons.find(
-          (btn) => btn.type === CHART_TYPES.BACKEND_CHOROPLETH
+          (/** @param {any} btn */ (btn) => btn.type === /** @type {any} */(CHART_TYPES).BACKEND_CHOROPLETH)
         )
       ).toBeTruthy()
     })
@@ -82,7 +82,7 @@ describe("<ChartTypePanelParent />", () => {
     it("should enable some ChartTypeButtons based on active selectors", () => {
       const props = {
         chart: {
-          type: CHART_TYPES.PIE,
+          type: /** @type {any} */(CHART_TYPES).PIE,
           dimensions: [{ value: "join_time", type: "FLOAT" }],
           measures: [{ value: "followers", type: `INT` }]
         },

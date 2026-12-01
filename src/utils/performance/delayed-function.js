@@ -13,8 +13,9 @@
 
 import { sleep } from "./sleep"
 
+/** @param {any} f */
 export function makeDelayed(f) {
-  return (delay) => {
+  return (/** @param {any} delay */ (delay) => {
     return async (...args) => {
       if (delay > 0) {
         await sleep(delay)
@@ -22,5 +23,5 @@ export function makeDelayed(f) {
 
       return f(...args)
     }
-  }
+  })
 }

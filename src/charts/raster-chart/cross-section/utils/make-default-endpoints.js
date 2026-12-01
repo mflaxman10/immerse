@@ -3,6 +3,7 @@
 
 import { EndpointDefaultOptions } from "../constants"
 
+/** @param {any} lonBounds @param {any} latBounds @param {any} defaultOption */
 export function makeDefaultEndpoints(lonBounds, latBounds, defaultOption) {
   const [lonMin, lonMax] = lonBounds
   const [latMin, latMax] = latBounds

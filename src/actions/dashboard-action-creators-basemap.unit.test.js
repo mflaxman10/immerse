@@ -7,8 +7,8 @@ import {
   normalizeMinimalistBasemapState
 } from "actions/dashboard-action-creators"
 
-const decodeSerializedState = (state) =>
-  JSON.parse(window.decodeURIComponent(window.escape(window.atob(state))))
+const decodeSerializedState = (/** @param {any} state */ (state) =>
+  JSON.parse(window.decodeURIComponent(window.escape(window.atob(state)))))
 
 describe("dashboard-action-creators minimalist basemap", () => {
   it("serializes legacy minimalist basemap objects using the sentinel value", () => {

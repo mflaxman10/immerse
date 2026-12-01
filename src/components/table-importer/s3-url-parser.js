@@ -3,7 +3,8 @@
 const parse = require("url").parse
 
 const s3UrlParser = {
-  fromUrl(url) {
+  /** @param {any} url */
+fromUrl(url) {
     const uri = parse(url)
     uri.pathname = decodeURIComponent(uri.pathname || "")
 
@@ -40,7 +41,8 @@ const s3UrlParser = {
     }
   },
 
-  toUrl(bucket, key) {
+  /** @param {any} bucket @param {any} key */
+toUrl(bucket, key) {
     return {
       s3: ["s3:/", bucket, key].join("/"),
       "bucket-in-path": ["https://s3.amazonaws.com", bucket, key].join("/"),
@@ -48,12 +50,14 @@ const s3UrlParser = {
     }
   },
 
-  convert(url, to) {
+  /** @param {any} url @param {any} to */
+convert(url, to) {
     const params = s3UrlParser.fromUrl(url)
-    return s3UrlParser.toUrl(params.Bucket, params.Key)[to]
+    return /** @type {any} */(s3UrlParser).toUrl(params.Bucket, params.Key)[to]
   },
 
-  valid(url) {
+  /** @param {any} url */
+valid(url) {
     const params = s3UrlParser.fromUrl(url)
     return params.Bucket && params.Key
   }

@@ -23,10 +23,11 @@ import { updateChart } from "actions/update-chart-action-creator"
 
 import "./raster.scss"
 
+/** @param {any} param0 */
 function isSelectorLoading({ measures, dimensions }) {
   return (
-    measures.some((measure) => measure.loading) ||
-    dimensions.some((dimension) => dimension.loading)
+    measures.some((/** @param {any} measure */ (measure) => measure.loading)) ||
+    dimensions.some((/** @param {any} dimension */ (dimension) => dimension.loading))
   )
 }
 
@@ -60,7 +61,8 @@ const createRasterComponent = () =>
       }
     }
 
-    UNSAFE_componentWillReceiveProps(nextProps) {
+    /** @param {any} nextProps */
+UNSAFE_componentWillReceiveProps(nextProps) {
       if (
         (nextProps.chart.type !== "backendScatter" &&
           nextProps.chart.currentLayer !== "master" &&
@@ -121,7 +123,7 @@ const createRasterComponent = () =>
     componentWillUnmount() {
       this.props.dispatch(destroyGeoHeatChart(this.props.id))
       if (this.props.chart.layers) {
-        this.props.chart.layers.forEach((layer) => {
+        this.props.chart.layers.forEach((/** @param {any} layer */ (layer) => {
           const { dataSource, type, measures, dimensions } = layer
           removeLayerAdapterDimensionMappingHandler(
             this.props.id,
@@ -130,7 +132,7 @@ const createRasterComponent = () =>
             measures,
             dimensions
           )
-        })
+        }))
       } else {
         const { dataSource, type, measures, dimensions } = this.props.chart
         removeLayerAdapterDimensionMappingHandler(

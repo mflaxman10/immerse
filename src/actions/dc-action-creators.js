@@ -31,12 +31,15 @@ import {
   getFeatureFlag
 } from "components/control-panel/featureflags"
 
-export const chartRenderRequest = (id) => action(CHART_RENDER_REQUEST, { id })
+export const chartRenderRequest = (/** @param {any} id */ (id) => action(CHART_RENDER_REQUEST, { id }))
 
-export const chartRenderError = (error, id) =>
+export const chartRenderError = /** @param {any} error @param {any} id */
+(error, id) =>
   action(CHART_RENDER_ERROR, { error, id })
 
-export const handleAllChartsRendered = (id, dashboardId, tabId) => (
+export const handleAllChartsRendered = /** @param {any} id @param {any} dashboardId @param {any} tabId */
+(id, dashboardId, tabId) => /** @param {any} dispatch @param {any} getState @param {any} services */
+(
   dispatch,
   getState,
   services
@@ -70,7 +73,9 @@ export const handleAllChartsRendered = (id, dashboardId, tabId) => (
   // end TODO
 }
 
-export const chartRenderSuccess = (id, dashboardId, tabId) => (
+export const chartRenderSuccess = /** @param {any} id @param {any} dashboardId @param {any} tabId */
+(id, dashboardId, tabId) => /** @param {any} dispatch @param {any} getState @param {any} services */
+(
   dispatch,
   getState,
   services
@@ -87,7 +92,7 @@ export const chartRenderSuccess = (id, dashboardId, tabId) => (
 
   let numRenderedCharts = counter
 
-  if (getFeatureFlag(available_feature_flags.CHART_LEVEL_ERRORS)) {
+  if (getFeatureFlag(/** @type {any} */(available_feature_flags).CHART_LEVEL_ERRORS)) {
     const numErroredCharts = Object.values(charts).reduce(
       (total, c) => (c.dataError ? total + 1 : total),
       0
@@ -105,26 +110,28 @@ export const chartRenderSuccess = (id, dashboardId, tabId) => (
       .then(() => {
         dispatch(handleAllChartsRendered(id, dashboardId, tabId))
       })
-      .catch((error) => {
+      .catch((/** @param {any} error */ (error) => {
         /**
          * There are core features (removing charts, refreshing dashboard) that
          * we prevent if we've set a render error. Presumably, in the world of
          * chart level errors, aside from setting an error on the chart, we
          * should otherwise pretend everything is fine.
          */
-        if (getFeatureFlag(available_feature_flags.CHART_LEVEL_ERRORS)) {
+        if (getFeatureFlag(/** @type {any} */(available_feature_flags).CHART_LEVEL_ERRORS)) {
           dispatch(handleAllChartsRendered(id, dashboardId, tabId))
         } else {
           dispatch(action(RENDER_ALL_ERROR, { error, dashboardId, tabId }))
           dispatch(action(INITIAL_RENDER_ERROR, { error, dashboardId, tabId }))
         }
-      })
+      }))
   } else {
     return null
   }
 }
 
-export const redrawAll = (group, all, excludeDcChart) => (
+export const redrawAll = /** @param {any} group @param {any} all @param {any} excludeDcChart */
+(group, all, excludeDcChart) => /** @param {any} dispatch @param {any} getState @param {any} services */
+(
   dispatch,
   getState,
   services
@@ -139,16 +146,18 @@ export const redrawAll = (group, all, excludeDcChart) => (
     .then(() => {
       return dispatch(action(REDRAW_ALL_SUCCESS, { dashboardId, tabId, group }))
     })
-    .catch((error) => {
+    .catch((/** @param {any} error */ (error) => {
       dispatch(setAppError(REDRAW_ALL_ERROR, error))
-    })
+    }))
 }
 
-export const renderChartRedrawAllWithExcludeChart = (
+export const renderChartRedrawAllWithExcludeChart = /** @param {any} dcChart @param {any} id @param {any} dataSource */
+(
   dcChart,
   id,
   dataSource
-) => (dispatch, getState) => {
+) => /** @param {any} dispatch @param {any} getState */
+(dispatch, getState) => {
   dispatch(chartRenderRequest(id))
   const { id: dashboardId, selectedTabId: tabId } = getState().dashboard
   return dcChart
@@ -157,10 +166,12 @@ export const renderChartRedrawAllWithExcludeChart = (
       dispatch(action(CHART_RENDER_SUCCESS, { id, dashboardId, tabId }))
       dispatch(redrawAll(dataSource, false, dcChart))
     })
-    .catch((error) => dispatch(chartRenderError(error, id)))
+    .catch((/** @param {any} error */ (error) => dispatch(chartRenderError(error, id))))
 }
 
-export const renderChart = (dcChart, id) => (dispatch, getState) => {
+export const renderChart = /** @param {any} dcChart @param {any} id */
+(dcChart, id) => /** @param {any} dispatch @param {any} getState */
+(dispatch, getState) => {
   const { id: dashboardId, selectedTabId: tabId } = getState().dashboard
   dispatch(chartRenderRequest(id))
   return dcChart
@@ -168,15 +179,17 @@ export const renderChart = (dcChart, id) => (dispatch, getState) => {
     .then(() =>
       dispatch(action(CHART_RENDER_SUCCESS, { id, dashboardId, tabId }))
     )
-    .catch((error) => dispatch(chartRenderError(error, id)))
+    .catch((/** @param {any} error */ (error) => dispatch(chartRenderError(error, id))))
 }
 
-export const resetSpecificDCState = (key) => ({
+export const resetSpecificDCState = (/** @param {any} key */ (key) => ({
   type: RESET_SPECIFIC_DC_STATE,
   key
-})
+}))
 
-export const redrawChart = (dcChart, id, expireCache) => (
+export const redrawChart = /** @param {any} dcChart @param {any} id @param {any} expireCache */
+(dcChart, id, expireCache) => /** @param {any} dispatch @param {any} getState */
+(
   dispatch,
   getState
 ) => {
@@ -192,10 +205,12 @@ export const redrawChart = (dcChart, id, expireCache) => (
     .then(() =>
       dispatch(action(CHART_REDRAW_SUCCESS, { id, dashboardId, tabId }))
     )
-    .catch((error) => dispatch(action(CHART_REDRAW_ERROR, { error, id })))
+    .catch((/** @param {any} error */ (error) => dispatch(action(CHART_REDRAW_ERROR, { error, id }))))
 }
 
-export const redrawAllFromDashboardFilter = (group, all) => (
+export const redrawAllFromDashboardFilter = /** @param {any} group @param {any} all */
+(group, all) => /** @param {any} dispatch @param {any} getState @param {any} services */
+(
   dispatch,
   getState,
   services
@@ -210,7 +225,8 @@ export const redrawAllFromDashboardFilter = (group, all) => (
     )
 }
 
-export const addPointMapEventListeners = (editId) => (
+export const addPointMapEventListeners = (/** @param {any} editId */ (editId) => /** @param {any} dispatch @param {any} getState @param {any} services */
+(
   dispatch,
   getState,
   services
@@ -225,9 +241,10 @@ export const addPointMapEventListeners = (editId) => (
       dcChart.addMapListeners()
     }
   })
-}
+})
 
-export const removePointMapEventListeners = (editId) => (
+export const removePointMapEventListeners = (/** @param {any} editId */ (editId) => /** @param {any} dispatch @param {any} getState @param {any} services */
+(
   dispatch,
   getState,
   services
@@ -241,4 +258,4 @@ export const removePointMapEventListeners = (editId) => (
       }
     }
   })
-}
+})

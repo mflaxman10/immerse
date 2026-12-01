@@ -25,6 +25,7 @@ const propTypes = {
   multiSourceIndex: PropTypes.number.isRequired
 }
 
+/** @param {any} param0 @param {any} param1 */
 function mapStateToProps({ charts }, { chartId }) {
   return {
     chartType: charts[chartId].type,
@@ -32,9 +33,11 @@ function mapStateToProps({ charts }, { chartId }) {
   }
 }
 
+/** @param {any} dispatch @param {any} param1 */
 function mapDispatchToProps(dispatch, { chartId, type, multiSourceIndex }) {
   return {
-    addCustomMeasure: (chartType) => (index, value, label) => {
+    addCustomMeasure: (/** @param {any} chartType */ (chartType) => /** @param {any} index @param {any} value @param {any} label */
+(index, value, label) => {
       dispatch(
         customMeasure(
           chartId,
@@ -50,8 +53,9 @@ function mapDispatchToProps(dispatch, { chartId, type, multiSourceIndex }) {
           multiSourceIndex
         )
       )
-    },
-    addCustomPostFilter: (chartType) => (index, value, label) => {
+    }),
+    addCustomPostFilter: (/** @param {any} chartType */ (chartType) => /** @param {any} index @param {any} value @param {any} label */
+(index, value, label) => {
       dispatch(
         customPostFilter(chartId, chartType, index, {
           value,
@@ -61,8 +65,9 @@ function mapDispatchToProps(dispatch, { chartId, type, multiSourceIndex }) {
           type: "CUSTOM"
         })
       )
-    },
-    addCustomDimension: (chartType) => (index, value, label) => {
+    }),
+    addCustomDimension: (/** @param {any} chartType */ (chartType) => /** @param {any} index @param {any} value @param {any} label */
+(index, value, label) => {
       dispatch(
         customDimension(
           chartId,
@@ -78,8 +83,8 @@ function mapDispatchToProps(dispatch, { chartId, type, multiSourceIndex }) {
           multiSourceIndex
         )
       )
-    },
-    createNewCustomSQL: (dataSource) => (index) => {
+    }),
+    createNewCustomSQL: (/** @param {any} dataSource */ (dataSource) => (/** @param {any} index */ (index) => {
       dispatch(
         openCustomSQLSelectorModal(
           chartId,
@@ -88,12 +93,14 @@ function mapDispatchToProps(dispatch, { chartId, type, multiSourceIndex }) {
           null,
           index,
           {},
-          OLD_SELECTORS_TO_MODAL_TYPE[type],
+          /** @type {any} */(OLD_SELECTORS_TO_MODAL_TYPE)[type],
           true
         )
       )
-    },
-    editParameterizedCustomSql: (dataSource, selectorType) => (
+    })),
+    editParameterizedCustomSql: /** @param {any} dataSource @param {any} selectorType */
+(dataSource, selectorType) => /** @param {any} name @param {any} customSQLType */
+(
       name,
       customSQLType
     ) =>
@@ -108,7 +115,8 @@ function mapDispatchToProps(dispatch, { chartId, type, multiSourceIndex }) {
           layerId: multiSourceIndex
         })
       ),
-    addSelector: (chartType) => (index, selector) => {
+    addSelector: (/** @param {any} chartType */ (chartType) => /** @param {any} index @param {any} selector */
+(index, selector) => {
       dispatch(
         ChartActions.addSelector(type)(
           chartId,
@@ -118,16 +126,19 @@ function mapDispatchToProps(dispatch, { chartId, type, multiSourceIndex }) {
           multiSourceIndex
         )
       )
-    },
-    removeSelector(index, dataType) {
+    }),
+    /** @param {any} index @param {any} dataType */
+removeSelector(index, dataType) {
       dispatch(ChartActions.removeSelector(chartId, { index, type, dataType }))
     },
-    clearSelector(index) {
+    /** @param {any} index */
+clearSelector(index) {
       dispatch(ChartActions.clearSelector(chartId, { index, type }))
     }
   }
 }
 
+/** @param {any} stateProps @param {any} dispatchProps @param {any} param2 */
 function mergeProps(
   stateProps,
   dispatchProps,
@@ -148,7 +159,7 @@ function mergeProps(
     dataSource,
     [type]: selectors,
     hasActiveDimensions:
-      stateProps.dimensions.filter((d) => d.value && !d.inactive).length > 0,
+      stateProps.dimensions.filter((/** @param {any} d */ (d) => d.value && !d.inactive)).length > 0,
     index,
     addSelector: dispatchProps.addSelector(stateProps.chartType),
     clearSelector: dispatchProps.clearSelector,

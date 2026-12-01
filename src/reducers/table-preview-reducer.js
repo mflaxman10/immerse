@@ -21,20 +21,23 @@ export const initialState = {
 }
 
 export const reducers = {
-  [GET_DATA_SOURCE_PREVIEW_REQUEST](state) {
+  /** @param {any} state */
+[GET_DATA_SOURCE_PREVIEW_REQUEST](state) {
     return Object.assign({}, state, {
       loading: true
     })
   },
 
-  [GET_DATA_SOURCE_PREVIEW_ERROR](state) {
+  /** @param {any} state */
+[GET_DATA_SOURCE_PREVIEW_ERROR](state) {
     return Object.assign({}, state, {
       loading: false,
       error: true
     })
   },
 
-  [GET_DATA_SOURCE_PREVIEW_SUCCESS]: (
+  [GET_DATA_SOURCE_PREVIEW_SUCCESS]: /** @param {any} state @param {any} param1 */
+(
     state,
     {
       tableName,
@@ -57,13 +60,15 @@ export const reducers = {
       sampleRows
     }
   }),
-  [SET_DATA_SOURCE_PRIVS]: (state, { dataSourcePrivileges }) => ({
+  [SET_DATA_SOURCE_PRIVS]: /** @param {any} state @param {any} param1 */
+(state, { dataSourcePrivileges }) => ({
     ...state,
     dataSourcePrivileges
   }),
-  [SET_COLUMN_COMMENT]: (state, { columnName, comment }) => {
+  [SET_COLUMN_COMMENT]: /** @param {any} state @param {any} param1 */
+(state, { columnName, comment }) => {
     const colIndex = state.tableDetails.row_desc.findIndex(
-      (row) => row.col_name === columnName
+      (/** @param {any} row */ (row) => row.col_name === columnName)
     )
 
     const newRowDesc = state.tableDetails.row_desc.slice()
@@ -77,7 +82,8 @@ export const reducers = {
       }
     }
   },
-  [SET_DATA_SOURCE_COMMENT]: (state, { comment }) => ({
+  [SET_DATA_SOURCE_COMMENT]: /** @param {any} state @param {any} param1 */
+(state, { comment }) => ({
     ...state,
     tableDetails: {
       ...state.tableDetails,

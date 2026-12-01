@@ -15,6 +15,7 @@ import {
   ROUTE_SETTINGS
 } from "routes/paths"
 
+/** @param {any} path */
 export function atDashboardsList(path) {
   return (
     Boolean(matchPath(path, { path: ROUTE_ROOT, exact: true })) ||
@@ -22,6 +23,7 @@ export function atDashboardsList(path) {
   )
 }
 
+/** @param {any} database */
 export function routeToDashboardsList(database) {
   // there's a single solitary edge case for this route - the `/login` prompt. You can be
   // on it and attempt to hit the home logo, which'll bounce you to the dashboards list.
@@ -31,10 +33,12 @@ export function routeToDashboardsList(database) {
   return `/${database !== undefined ? `${database}/` : ""}dashboards`
 }
 
+/** @param {any} path */
 export function inDashboard(path) {
   return Boolean(matchPath(path, { path: ROUTE_DASHBOARD }))
 }
 
+/** @param {any} database @param {any} dashboardId @param {any} tabId @param {any} filterSetId */
 export function routeToDashboard(database, dashboardId, tabId, filterSetId) {
   const params = new URLSearchParams()
 
@@ -54,36 +58,44 @@ export function routeToDashboard(database, dashboardId, tabId, filterSetId) {
   }
 }
 
+/** @param {any} path */
 export function onEditPath(path) {
   return Boolean(matchPath(path, { path: ROUTE_CHART_EDITOR }))
 }
 
+/** @param {any} database @param {any} dashboardId @param {any} chartId */
 export function routeToChartEditor(database, dashboardId, chartId) {
   return `/${database}/dashboard/${
     dashboardId ? `${dashboardId}/` : ""
   }chart/${chartId}/edit`
 }
 
+/** @param {any} path */
 export function atLoginPath(path) {
   return Boolean(matchPath(path, { path: ROUTE_LOGIN }))
 }
 
+/** @param {any} path */
 export function atLoggedOutPath(path) {
   return Boolean(matchPath(path, { path: ROUTE_LOGGED_OUT }))
 }
 
+/** @param {any} path */
 export function atDataManagerPath(path) {
   return Boolean(matchPath(path, { path: ROUTE_DATA_MANAGER }))
 }
 
+/** @param {any} database */
 export function routeToDataManager(database) {
   return `/${database}/data-manager`
 }
 
+/** @param {any} path */
 export function atSqlEditorPath(path) {
   return Boolean(matchPath(path, { path: ROUTE_SQL_EDITOR }))
 }
 
+/** @param {any} path */
 export function atImporterPath(path) {
   return Boolean(
     matchPath(path, {
@@ -92,23 +104,27 @@ export function atImporterPath(path) {
   )
 }
 
+/** @param {any} path */
 export function atSettingsPath(path) {
   return Boolean(matchPath(path, { path: ROUTE_SETTINGS }))
 }
 
+/** @param {any} database */
 export function routeToSqlEditor(database) {
   return `/${database}/sql-editor`
 }
 
+/** @param {any} database */
 export function routeToSqlNotebook(database) {
   return `/${database}/sql-notebook`
 }
 
+/** @param {any} database */
 export function routeToSettings(database) {
   return `/${database}/settings`
 }
 
-export const getNavigationTitle = (route) => {
+export const getNavigationTitle = (/** @param {any} route */ (route) => {
   if (atDashboardsList(route)) {
     return "Dashboards"
   }
@@ -138,9 +154,10 @@ export const getNavigationTitle = (route) => {
   }
 
   return ""
-}
+})
 
-export const getNavigationBaseRoute = (route, database) => {
+export const getNavigationBaseRoute = /** @param {any} route @param {any} database */
+(route, database) => {
   if (atDashboardsList(route) || inDashboard(route)) {
     return routeToDashboardsList(database)
   }

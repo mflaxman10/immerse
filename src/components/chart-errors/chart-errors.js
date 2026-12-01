@@ -7,7 +7,7 @@ import { Icon } from "@rmwc/icon"
 
 import "./chart-errors.scss"
 
-const ChartErrors = ({ errorMessage }) => (
+const ChartErrors = (/** @param {any} param0 */ ({ errorMessage }) => (
   <div className="chart-errors">
     <div>
       <Icon
@@ -18,6 +18,6 @@ const ChartErrors = ({ errorMessage }) => (
     <p>Could not render chart</p>
     <p className="chart-errors__message">{errorMessage}</p>
   </div>
-)
+))
 
 export default ChartErrors

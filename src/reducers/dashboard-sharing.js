@@ -32,7 +32,8 @@ const initialState = {
 }
 
 const dashboardSharingReducers = {
-  [`${GET_ALL_USERS_AND_ROLES}_PENDING`](state) {
+  /** @param {any} state */
+[`${GET_ALL_USERS_AND_ROLES}_PENDING`](state) {
     return {
       ...state,
       allUsersAndRolesLoadState: {
@@ -42,7 +43,8 @@ const dashboardSharingReducers = {
     }
   },
 
-  [`${GET_ALL_USERS_AND_ROLES}_ERROR`](state) {
+  /** @param {any} state */
+[`${GET_ALL_USERS_AND_ROLES}_ERROR`](state) {
     return {
       ...state,
       allUsersAndRolesLoadState: {
@@ -52,15 +54,16 @@ const dashboardSharingReducers = {
     }
   },
 
-  [`${GET_ALL_USERS_AND_ROLES}_FULFILLED`](state, action) {
+  /** @param {any} state @param {any} action */
+[`${GET_ALL_USERS_AND_ROLES}_FULFILLED`](state, action) {
     const { users = [], roles = [] } = action.payload
 
     const allUsersAndRoles = [
-      ...roles.sort().map((id) => ({
+      ...roles.sort().map((/** @param {any} id */ (id) => ({
         id,
         type: "ROLE"
-      })),
-      ...users.sort().map((id) => ({ id, type: "USER" }))
+      }))),
+      ...users.sort().map((/** @param {any} id */ (id) => ({ id, type: "USER" })))
     ]
 
     return {
@@ -75,7 +78,8 @@ const dashboardSharingReducers = {
     }
   },
 
-  [`${GET_DASHBOARD_GRANTEES}_PENDING`](state) {
+  /** @param {any} state */
+[`${GET_DASHBOARD_GRANTEES}_PENDING`](state) {
     return {
       ...state,
       allUsersAndRolesLoadState: {
@@ -85,7 +89,8 @@ const dashboardSharingReducers = {
     }
   },
 
-  [`${GET_DASHBOARD_GRANTEES}_ERROR`](state) {
+  /** @param {any} state */
+[`${GET_DASHBOARD_GRANTEES}_ERROR`](state) {
     return {
       ...state,
       allUsersAndRolesLoadState: {
@@ -95,11 +100,12 @@ const dashboardSharingReducers = {
     }
   },
 
-  [`${GET_DASHBOARD_GRANTEES}_FULFILLED`](state, action) {
-    const sharedUsersList = action.payload.map(({ name, is_user }) => ({
+  /** @param {any} state @param {any} action */
+[`${GET_DASHBOARD_GRANTEES}_FULFILLED`](state, action) {
+    const sharedUsersList = action.payload.map((/** @param {any} param0 */ ({ name, is_user }) => ({
       id: name,
       type: is_user ? "USER" : "ROLE"
-    }))
+    })))
 
     return {
       ...state,
@@ -114,19 +120,21 @@ const dashboardSharingReducers = {
     }
   },
 
-  [POPULATE_DASHBOARD_SHARED_USERS_LIST](state, action) {
+  /** @param {any} state @param {any} action */
+[POPULATE_DASHBOARD_SHARED_USERS_LIST](state, action) {
     return {
       ...state,
       sharedUsersList: action.payload
     }
   },
 
-  [ADD_DASHBOARD_SHARED_USER](state, action) {
+  /** @param {any} state @param {any} action */
+[ADD_DASHBOARD_SHARED_USER](state, action) {
     // don't pass user object by reference
     const newUser = { ...action.user }
     // make sure to not add the same user twice
     const userExists = state.sharedUsersList.find(
-      (user) => user.id === newUser.id
+      (/** @param {any} user */ (user) => user.id === newUser.id)
     )
     return {
       ...state,
@@ -136,31 +144,35 @@ const dashboardSharingReducers = {
     }
   },
 
-  [REMOVE_DASHBOARD_SHARED_USER](state, action) {
+  /** @param {any} state @param {any} action */
+[REMOVE_DASHBOARD_SHARED_USER](state, action) {
     const oldUserId = action.user && action.user.id
     return {
       ...state,
       sharedUsersList: state.sharedUsersList.filter(
-        (user) => user.id !== oldUserId
+        (/** @param {any} user */ (user) => user.id !== oldUserId)
       )
     }
   },
 
-  [UPDATE_DASHBOARD_SHARED_USERS_LIST](state, action) {
+  /** @param {any} state @param {any} action */
+[UPDATE_DASHBOARD_SHARED_USERS_LIST](state, action) {
     return {
       ...state,
       sharedUsersList: action.payload
     }
   },
 
-  [UPDATE_DASHBOARD_SHARE_AUTOSUGGEST_VALUE](state, action) {
+  /** @param {any} state @param {any} action */
+[UPDATE_DASHBOARD_SHARE_AUTOSUGGEST_VALUE](state, action) {
     return {
       ...state,
       autosuggestValue: action.value
     }
   },
 
-  [UPDATE_DASHBOARD_SHARE_SUGGESTIONS](state, action) {
+  /** @param {any} state @param {any} action */
+[UPDATE_DASHBOARD_SHARE_SUGGESTIONS](state, action) {
     return {
       ...state,
       suggestions: action.payload

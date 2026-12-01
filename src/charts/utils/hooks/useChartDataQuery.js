@@ -6,7 +6,7 @@ import { buildQuery } from "charts/iframe/queryBuilder"
 import { useChart } from "./useChart"
 import { useChartFilterString } from "./useChartFilterString"
 
-export const useChartDataQuery = (chartId, options = {}) => {
+export const useChartDataQuery = (/** @param {any} chartId */ (chartId, options = {}) => {
   const chart = useChart(chartId)
   const filterString = useChartFilterString({ chartId })
 
@@ -25,4 +25,4 @@ export const useChartDataQuery = (chartId, options = {}) => {
   }
 
   return buildQuery(querySpec)
-}
+})

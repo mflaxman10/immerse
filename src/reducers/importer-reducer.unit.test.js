@@ -25,16 +25,19 @@ import ImporterReducer, {
   reducers
 } from "./importer-reducer"
 
+/** @param {any} state @param {any} actionType */
 function testRequestAction(state, actionType) {
   const nextState = ImporterReducer(state, actionType)
   expect(nextState).toEqual(setRequestState(state, actionType))
 }
 
+/** @param {any} state @param {any} actionType */
 function testErrorAction(state, actionType) {
   const nextState = ImporterReducer(state, actionType)
   expect(nextState).toEqual(setErrorState(state, actionType))
 }
 
+/** @param {any} state @param {any} actionType */
 function testSuccessAction(state, actionType) {
   const nextState = ImporterReducer(state, actionType)
   expect(nextState).toEqual(setSuccessState(state, actionType))

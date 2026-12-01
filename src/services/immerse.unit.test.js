@@ -4,9 +4,10 @@
 import Services from "services/immerse"
 
 beforeAll(() => {
-  const throwOnAccess = (obj) => {
+  const throwOnAccess = (/** @param {any} obj */ (obj) => {
     const handler = {
-      get(target, propKey) {
+      /** @param {any} target @param {any} propKey */
+get(target, propKey) {
         return (...args) => {
           throw new Error(
             `Unmocked Services-con called -> ${propKey + JSON.stringify(args)}`
@@ -15,7 +16,7 @@ beforeAll(() => {
       }
     }
     return new Proxy(obj, handler)
-  }
+  })
 
   Services.set("DbCon", throwOnAccess({}))
 })
@@ -31,6 +32,6 @@ describe("Services services", () => {
 
   it("set not have __IMMERSE__ access", () => {
     // eslint-disable-next-line no-underscore-dangle
-    expect(window.__IMMERSE__).toBeFalsy()
+    expect(/** @type {any} */(window).__IMMERSE__).toBeFalsy()
   })
 })

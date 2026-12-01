@@ -7,7 +7,8 @@ import ColorSwatch from "./color-swatch"
 import { fireEvent, render, screen } from "@testing-library/react"
 
 describe("ColorSwatch Component", () => {
-  let props = null
+  /** @type {any} */
+let props = null
 
   beforeEach(() => {
     props = {
@@ -17,7 +18,8 @@ describe("ColorSwatch Component", () => {
     }
   })
 
-  const renderComponent = () => render(<ColorSwatch {...props} />)
+  /** @type {any} */
+const renderComponent = () => render(<ColorSwatch {...props} />)
 
   it("should show if color type is quantitative", () => {
     renderComponent()

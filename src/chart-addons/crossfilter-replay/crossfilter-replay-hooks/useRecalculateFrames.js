@@ -3,7 +3,7 @@
 
 import { useEffect } from "react"
 
-export const useRecalculateFrames = ({
+export const useRecalculateFrames = (/** @param {any} param0 */ ({
   setFrames,
   recalculatedFrames,
   needsToSetFrames
@@ -12,4 +12,4 @@ export const useRecalculateFrames = ({
     if (needsToSetFrames) {
       setFrames(recalculatedFrames)
     }
-  }, [setFrames, recalculatedFrames, needsToSetFrames])
+  }, [setFrames, recalculatedFrames, needsToSetFrames]))

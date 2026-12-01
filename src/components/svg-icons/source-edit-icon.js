@@ -3,7 +3,7 @@
 
 import React from "react"
 
-export const SourceEditIcon = (props) => (
+export const SourceEditIcon = (/** @param {any} props */ (props) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="24"
@@ -23,4 +23,4 @@ export const SourceEditIcon = (props) => (
       clipRule="evenodd"
     />
   </svg>
-)
+))

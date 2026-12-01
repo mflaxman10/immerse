@@ -15,21 +15,21 @@ export function CrossSectionDisplaySettings() {
 
   const { type, rasterLayerId, savedColors, smoothing, searchDistance } = chart
 
-  const updateSmoothing = (value) => {
+  const updateSmoothing = (/** @param {any} value */ (value) => {
     dispatch(
       updateRasterChart(chartId, {
         smoothing: value
       })
     )
-  }
+  })
 
-  const updateSearchDistance = (value) => {
+  const updateSearchDistance = (/** @param {any} value */ (value) => {
     dispatch(
       updateRasterChart(chartId, {
         searchDistance: value
       })
     )
-  }
+  })
 
   return (
     <div key={rasterLayerId} data-testid="cross-section-display-settings">
@@ -52,7 +52,7 @@ export function CrossSectionDisplaySettings() {
         </div>
       </div>
 
-      {type === CHART_TYPES.CROSS_SECTION && (
+      {type === /** @type {any} */(CHART_TYPES).CROSS_SECTION && (
         <>
           <div className="chart-editor-section search-distance">
             <div className="chart-editor-label">Search Distance</div>

@@ -4,7 +4,7 @@ describe("mesh2d crossfilter opacity mask", () => {
   it("translates filter predicates into a dense-grid-safe CASE opacity mask", () => {
     const layer = {}
     rasterLayerMesh2dMixin(layer)
-    layer.setState({
+    ;/** @type {any} */(layer).setState({
       transform: [{ rasterMesh2d: {} }],
       mark: { type: "mesh2d" },
       encoding: {
@@ -24,7 +24,7 @@ describe("mesh2d crossfilter opacity mask", () => {
       enableHitTesting: false
     })
     const mockChart = { _getPixelRatio: () => 1, usePixelRatio: () => 1, useGeoTypes: () => true }
-    const out = layer.__genVega({
+    const out = /** @type {any} */(layer).__genVega({
       chart: mockChart,
       table: "my_table",
       filter: "my_table.col > 5",
@@ -37,7 +37,7 @@ describe("mesh2d crossfilter opacity mask", () => {
     console.log("TRANSFORMS:", JSON.stringify(out.data.slice(1)))
 
     // globalFilter AND-combination
-    const out2 = layer.__genVega({
+    const out2 = /** @type {any} */(layer).__genVega({
       chart: mockChart,
       table: "my_table",
       filter: "my_table.col > 5",
@@ -52,7 +52,7 @@ describe("mesh2d crossfilter opacity mask", () => {
     expect(out2.data[0].sql).not.toContain("WHERE")
 
     // no filters: mask is constant 1, query stays dense
-    const out3 = layer.__genVega({
+    const out3 = /** @type {any} */(layer).__genVega({
       chart: mockChart,
       table: "my_table",
       filter: "",

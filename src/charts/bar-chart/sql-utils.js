@@ -6,13 +6,13 @@ import { compose, contains, has, nth, path, prop } from "ramda"
 
 export const has2ndDimension = compose(has("value"), nth(1))
 
-export const toAggExpr = (measure, alias = true, sortColumn = null) => {
+export const toAggExpr = (/** @param {any} measure */ (measure, alias = true, sortColumn = null) => {
   let aggType = ""
   const type = measure.aggType
   const value = measure.value
 
   // sort column "# Records" overrides any measure
-  if (sortColumn && sortColumn.col && sortColumn.col.name === "countval") {
+  if (sortColumn && /** @type {any} */(sortColumn).col && /** @type {any} */(sortColumn).col.name === "countval") {
     aggType = "count(*)"
   } else if (type === "# Unique") {
     aggType = `approx_count_distinct(${value})`
@@ -29,14 +29,15 @@ export const toAggExpr = (measure, alias = true, sortColumn = null) => {
   }
 
   return aggType
-}
+})
 
-export const groupingCase = (dimensions, groups, showOther) => {
+export const groupingCase = /** @param {any} dimensions @param {any} groups @param {any} showOther */
+(dimensions, groups, showOther) => {
   if (has2ndDimension(dimensions) && groups.length) {
     return sls`
       CASE
         WHEN ${dimensions[1].value} IN (${groups
-      .map((d) => `'${d.replace(/'/gi, "''")}'`)
+      .map((/** @param {any} d */ (d) => `'${d.replace(/'/gi, "''")}'`))
       .join(",")})
           THEN ${dimensions[1].value}
         ELSE ${showOther ? "'other'" : "'undefined'"}
@@ -45,7 +46,7 @@ export const groupingCase = (dimensions, groups, showOther) => {
   return ""
 }
 
-export const toWhereClause = (props) => {
+export const toWhereClause = (/** @param {any} props */ (props) => {
   const {
     measures,
     dimensions,
@@ -115,8 +116,9 @@ export const toWhereClause = (props) => {
   }
 
   return `${wc})`
-}
+})
 
+/** @param {any} param0 */
 export function genLimitSQL({
   dimensions,
   measures,
@@ -135,6 +137,7 @@ export function genLimitSQL({
     DESC LIMIT ${numberGroups}`
 }
 
+/** @param {any} param0 */
 export function genTopKSQL({
   dimensions,
   measures,
@@ -179,6 +182,7 @@ export function genTopKSQL({
   `
 }
 
+/** @param {any} param0 */
 export default function genSQL({
   dimensions,
   measures,

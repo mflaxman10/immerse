@@ -11,12 +11,12 @@ import {
 export const getFilters = () => {
   return {
     type: "filters",
-    payload: getStore()
+    payload: /** @type {any} */(getStore())
       .getState()
       .omnifilters.filter(
-        (f) => f.appliesTo === "GLOBAL" || f.appliesTo === "CROSSFILTER"
+        (/** @param {any} f */ (f) => f.appliesTo === "GLOBAL" || f.appliesTo === "CROSSFILTER")
       )
-      .map((f) => f.filter)
+      .map((/** @param {any} f */ (f) => f.filter))
   }
 }
 

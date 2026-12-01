@@ -54,7 +54,7 @@ const CHARTS_WITH_ALL_OTHERS = [
   "backendChoropleth"
 ]
 
-const withAddedState = (Component) => (props) => {
+const withAddedState = (/** @param {any} Component */ (Component) => (/** @param {any} props */ (props) => {
   const [addedColor, setAddedColor] = useState(false)
   const addedColorAnimation = (callback = noop) => {
     setAddedColor(true)
@@ -71,11 +71,13 @@ const withAddedState = (Component) => (props) => {
       addedColorAnimation={addedColorAnimation}
     />
   )
-}
+}))
 
+/** @param {any} dispatch @param {any} props */
 function mapDispatchToProps(dispatch, props) {
   return {
-    setCustomColorValue(value, index, key) {
+    /** @param {any} value @param {any} index @param {any} key */
+setCustomColorValue(value, index, key) {
       if (value.length) {
         if (props.isMultiSource) {
           dispatch(
@@ -86,7 +88,8 @@ function mapDispatchToProps(dispatch, props) {
         }
       }
     },
-    setCustomDefaultOtherColorValue(value, key) {
+    /** @param {any} value @param {any} key */
+setCustomDefaultOtherColorValue(value, key) {
       if (props.isMultiSource) {
         dispatch(
           setCustomDefaultOtherColorValueMultiSource(
@@ -100,7 +103,8 @@ function mapDispatchToProps(dispatch, props) {
         dispatch(setCustomDefaultOtherColorValue(props.id, value, key))
       }
     },
-    addColor(value) {
+    /** @param {any} value */
+addColor(value) {
       props.addedColorAnimation()
       if (props.isMultiSource) {
         dispatch(
@@ -119,12 +123,14 @@ function mapDispatchToProps(dispatch, props) {
         dispatch(toggleOtherMultiSeries(props.id))
       }
     },
-    updateHideOther(val) {
+    /** @param {any} val */
+updateHideOther(val) {
       if (!props.isMultiSource) {
         dispatch(updateHideOther(props.id, val, props.currentLayer))
       }
     },
-    removeColor(index) {
+    /** @param {any} index */
+removeColor(index) {
       if (props.isMultiSource) {
         dispatch(
           removeCustomColorMultiSource(props.id, index, props.multiSourceIndex)
@@ -133,7 +139,8 @@ function mapDispatchToProps(dispatch, props) {
         dispatch(removeCustomColor(props.id, index))
       }
     },
-    changeSelectorValue(customKey) {
+    /** @param {any} customKey */
+changeSelectorValue(customKey) {
       if (props.color.customKey !== customKey) {
         props.updateChartColor(
           Object.assign({}, props.color, {
@@ -149,7 +156,8 @@ function mapDispatchToProps(dispatch, props) {
         }
       }
     },
-    toggleYAxisOrientationWithProps(trueMeasureIndex, orientation) {
+    /** @param {any} trueMeasureIndex @param {any} orientation */
+toggleYAxisOrientationWithProps(trueMeasureIndex, orientation) {
       if (props.chartType === "line2") {
         dispatch(
           toggleYAxisOrientation(props.chartId, trueMeasureIndex, orientation)
@@ -159,22 +167,24 @@ function mapDispatchToProps(dispatch, props) {
   }
 }
 
+/** @param {any} param0 @param {any} dispatchProps @param {any} param2 */
 function mergeProps(
   { measures, ...stateProps },
   dispatchProps,
   { hasColorDimension, isMultiSource, multiSourceIndex, ...ownProps }
 ) {
-  const toggleYAxisOrientationWithProps = (trueMeasureIndex, orientation) =>
+  const toggleYAxisOrientationWithProps = /** @param {any} trueMeasureIndex @param {any} orientation */
+(trueMeasureIndex, orientation) =>
     dispatchProps.toggleYAxisOrientationWithProps(
       Number(trueMeasureIndex),
       orientation
     )
-  const getTrueMeasureIndex = (measureIndex) =>
+  const getTrueMeasureIndex = (/** @param {any} measureIndex */ (measureIndex) =>
     getTrueSelectorIndex(
       measures,
       hasColorDimension ? "0" : measureIndex,
       isMultiSource ? multiSourceIndex : null
-    )
+    ))
 
   return {
     ...stateProps,
@@ -205,6 +215,7 @@ CustomColorHeader.propTypes = {
   )
 }
 
+/** @param {any} props */
 function CustomColorHeader(props) {
   if (props.options.length > 1) {
     return (
@@ -252,6 +263,7 @@ CustomColors.propTypes = Object.assign({}, CustomColorHeader.propTypes, {
   onUnlockTopN: PropTypes.func.isRequired
 })
 
+/** @param {any} props */
 function CustomColors(props) {
   let lineStyles = []
   if (!isEmpty(path(["color", "lineStyles"], props))) {
@@ -265,7 +277,7 @@ function CustomColors(props) {
       return getD3ChartColorRange(props.chart)
     } else {
       return path(["color", "customRange"], props)
-        ? props.color.customRange.filter((i) => i !== "other")
+        ? props.color.customRange.filter((/** @param {any} i */ (i) => i !== "other"))
         : []
     }
   }
@@ -349,7 +361,7 @@ export default compose(
   withAddedState,
   connect(
     (state, { multiSourceIndex }) => {
-      const chartState = state.charts[state.chartEditor.editId]
+      const chartState = /** @type {any} */(state).charts[/** @type {any} */(state).chartEditor.editId]
       const measures = chartState.measures
       const table = getDataSource(chartState, multiSourceIndex)
 

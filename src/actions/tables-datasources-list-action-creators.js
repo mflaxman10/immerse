@@ -35,7 +35,8 @@ export const dataManagerTransactionError = (
   error
 })
 
-export const addTablesSuccess = (tables, globalExpressions) => ({
+export const addTablesSuccess = /** @param {any} tables @param {any} globalExpressions */
+(tables, globalExpressions) => ({
   type: ADD_TABLES_SUCCESS,
   tables,
   globalExpressions
@@ -50,7 +51,8 @@ export const addTablesSuccess = (tables, globalExpressions) => ({
 // Don't import this function directly other than in parameter-values-action-creators
 // otherwise, import this function from tables-get-data-sources-list, which populates setParameterValue for you.
 // this is to bust a circular dependency
-export const getDataSourcesList = (setParameterValue) => (
+export const getDataSourcesList = (/** @param {any} setParameterValue */ (setParameterValue) => /** @param {any} dispatch @param {any} getState @param {any} services */
+(
   dispatch,
   getState,
   services
@@ -61,11 +63,11 @@ export const getDataSourcesList = (setParameterValue) => (
   return Promise.all([
     DbCon.getTablesAsync(),
     DbCon.getCustomExpressionsAsync()
-      .then((ces) =>
-        ces.map((ce) => ({
+      .then((/** @param {any} ces */ (ces) =>
+        ces.map((/** @param {any} ce */ (ce) => ({
           ...ce,
           expression_json: JSON.parse(ce.expression_json)
-        }))
+        }))))
       )
       .catch(() => [])
   ])
@@ -73,7 +75,7 @@ export const getDataSourcesList = (setParameterValue) => (
       dispatch(addTablesSuccess(enhanceTables(tables), globalExpressions))
 
       // TODO: Find another home for this
-      if (getFeatureFlag(available_feature_flags.ENABLE_GLOBAL_CUSTOM_SQL)) {
+      if (getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_GLOBAL_CUSTOM_SQL)) {
         const { id: parameterSetId } =
           getParameterSetForDashboard(getState()) || {}
         if (!parameterSetId) {
@@ -82,25 +84,25 @@ export const getDataSourcesList = (setParameterValue) => (
         const existingParameters = getParameterDefinitions(getState())
 
         globalExpressions
-          .filter(({ data_source_type }) => data_source_type === 0)
-          .filter(({ expression_json }) =>
+          .filter((/** @param {any} param0 */ ({ data_source_type }) => data_source_type === 0))
+          .filter((/** @param {any} param0 */ ({ expression_json }) =>
             Object.keys(GlobalExpressionType).includes(
               expression_json?.selectorType
-            )
+            ))
           )
-          .forEach(({ id, name, expression_json, data_source_name }) => {
+          .forEach((/** @param {any} param0 */ ({ id, name, expression_json, data_source_name }) => {
             const { value, selectorType, ...col } = expression_json
             const paramName = buildGlobalExpressionParameterName({
               globalExpressionType: selectorType,
               dataSource: data_source_name,
               label: name
             })
-            if (!existingParameters[paramName]) {
+            if (!/** @type {any} */(existingParameters)[paramName]) {
               dispatch(
                 addParameterDefinition({
                   name: paramName,
                   displayName: name,
-                  type: ParameterTypes[`GLOBAL_${selectorType}`],
+                  type: /** @type {any} */(ParameterTypes)[`GLOBAL_${selectorType}`],
                   source: data_source_name,
                   defaultValue: value,
                   defaultColumnMetadata: col,
@@ -116,10 +118,10 @@ export const getDataSourcesList = (setParameterValue) => (
                 shouldHandleValueChangeOfParam: false
               })
             )
-          })
+          }))
       }
     })
     .catch((error) => {
       dispatch(dataManagerTransactionError(error))
     })
-}
+})

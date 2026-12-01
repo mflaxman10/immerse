@@ -9,7 +9,7 @@ import { useChartUpdateFromEvent } from "charts/utils/hooks"
 
 import { IMMERSE_CHART_ID } from "./constants"
 
-const IFrameChartSettings = (props) => {
+const IFrameChartSettings = (/** @param {any} props */ (props) => {
   const [urlWithChartId, setUrlWithChartId] = useState()
 
   useEffect(() => {
@@ -52,6 +52,6 @@ const IFrameChartSettings = (props) => {
       )}
     </div>
   )
-}
+})
 
 export default IFrameChartSettings

@@ -14,7 +14,7 @@ import { andFilter } from "vega/constants/filter-types"
 
 import { useInternalCrossfilterId } from "./useInternalCrossfilterId"
 
-export const useSetChartFilter = ({
+export const useSetChartFilter = (/** @param {any} param0 */ ({
   chartId,
   columns, // could be dimensions or measures. Must all have the same data source.
   layerId,
@@ -26,7 +26,7 @@ export const useSetChartFilter = ({
   const dispatch = useDispatch()
 
   useEffect(() => {
-    const uniqueDataSources = new Set(columns.map((c) => c.dataSource))
+    const uniqueDataSources = new Set(columns.map((/** @param {any} c */ (c) => c.dataSource)))
     if (uniqueDataSources.size !== 1) {
       throw new Error(
         `Cannot useSetChartFilter with multiple data sources. Given ${uniqueDataSources} in chart ${chartId}`
@@ -36,8 +36,9 @@ export const useSetChartFilter = ({
 
   return useCallback(
     (...args) => {
-      const filters = []
-      columns.forEach((column) => {
+      /** @type {any} */
+const filters = []
+      columns.forEach((/** @param {any} column */ (column) => {
         const filterValue = args.shift()
         const builtFilter = buildFiltersForColumn(
           column,
@@ -47,9 +48,10 @@ export const useSetChartFilter = ({
         if (builtFilter) {
           filters.push(builtFilter)
         }
-      })
+      }))
 
-      const filter = filters.length === 1 ? filters[0] : andFilter(filters)
+      /** @type {any} */
+const filter = filters.length === 1 ? filters[0] : andFilter(filters)
       if (filter) {
         dispatch(
           setChartFilter(
@@ -68,4 +70,4 @@ export const useSetChartFilter = ({
     },
     [columns, dataSource, dispatch, chartId, layerId, internalID]
   )
-}
+})

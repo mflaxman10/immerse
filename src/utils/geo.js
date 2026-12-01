@@ -5,11 +5,13 @@ export const METERS_PER_DECIMAL_DEGREE = 111319
 export const EARTH_CIRCUMFERENCE = 40075017
 
 // This is a 'dumb' implementation, it gives you the approximate meters at the equator
+/** @param {any} ddDistance */
 export function decimalDegreesToMeters(ddDistance) {
   return ddDistance * METERS_PER_DECIMAL_DEGREE
 }
 
-export const metersPerPixelAtZoom = (latitude, zoomLevel) => {
+export const metersPerPixelAtZoom = /** @param {any} latitude @param {any} zoomLevel */
+(latitude, zoomLevel) => {
   if (
     latitude === null ||
     latitude === undefined ||

@@ -6,7 +6,8 @@ import ChartTypeButton from "components/chart-type-button/chart-type-button"
 import React from "react"
 
 describe("<ChartTypeButton />", () => {
-  let props
+  /** @type {any} */
+let props
 
   beforeEach(() => {
     props = {
@@ -31,7 +32,8 @@ describe("<ChartTypeButton />", () => {
     }
   })
 
-  const renderComponent = () => {
+  /** @type {any} */
+const renderComponent = () => {
     return render(<ChartTypeButton {...props} />)
   }
 

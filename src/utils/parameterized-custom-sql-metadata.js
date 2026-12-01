@@ -9,7 +9,8 @@ import { getStore } from "services/ImmerseCrossFilter/utils"
 import { DATA_TYPE_CATEGORY } from "components/data-column-selector/constants"
 import { ParameterTypes } from "components/parameters/parameters-types"
 
-export const parameterDefinitionToOldSelectorMetadata = (
+export const parameterDefinitionToOldSelectorMetadata = /** @param {any} def @param {any} param1 */
+(
   def,
   { name: _, ...columnMetadata }
 ) => ({
@@ -19,32 +20,37 @@ export const parameterDefinitionToOldSelectorMetadata = (
   value: `$\{${def.name}}`,
   table: def.source
 })
-export const parameterDefinitionToSelectorMetadata = (def, columnMetadata) => ({
+export const parameterDefinitionToSelectorMetadata = /** @param {any} def @param {any} columnMetadata */
+(def, columnMetadata) => ({
   column: columnMetadata,
   label: def.displayName,
   value: `$\{${def.name}}`,
   table: def.source,
   type: "custom_sql"
 })
-export const parameterDefinitionToFilterMetadata = (def, columnMetadata) => ({
+export const parameterDefinitionToFilterMetadata = /** @param {any} def @param {any} columnMetadata */
+(def, columnMetadata) => ({
   ...columnMetadata,
   label: def.displayName,
   value: `$\{${def.name}}`,
   table: def.source,
   type: DATA_TYPE_CATEGORY.CUSTOM
 })
-export const getParameterizedCustomSqlMetadata = (
+/** @type {any} */
+export const getParameterizedCustomSqlMetadata = /** @param {any} table @param {any} parameterType */
+(
   table,
   parameterType,
   parameterToMetadata = parameterDefinitionToOldSelectorMetadata
 ) => {
-  const metadata = []
+  /** @type {any} */
+const metadata = []
   const thisStore = getStore()
   const namedSelectorParameters = makeGetNamedSelectorParametersForTable(
-    thisStore.getState()
+    /** @type {any} */(thisStore).getState()
   )(table, parameterType)
   const getParameterValueColumnMetadata = makeGetParameterValueColumnMetadata(
-    thisStore.getState()
+    /** @type {any} */(thisStore).getState()
   )
 
   const additionalMetadata = {}

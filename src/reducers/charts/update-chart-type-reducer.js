@@ -27,10 +27,12 @@ import { cleanupChartData } from "charts/utils/cleanup-chart-data"
 
 const SORTABLE_CHART_TYPES = ["pie", "row", "bar"]
 
+/** @param {any} type @param {any} defaultVal */
 function defaultSortForChart(type, defaultVal) {
   return type === "scatter" ? "countval" : defaultVal
 }
 
+/** @param {any} index @param {any} param1 */
 function measureToTable(index, { aggType, value }) {
   return {
     agg_mode: aggType,
@@ -39,6 +41,7 @@ function measureToTable(index, { aggType, value }) {
   }
 }
 
+/** @param {any} sortColumn @param {any} prevMeasures @param {any} offset */
 function convertToTable(sortColumn, prevMeasures, offset) {
   const indexOfMeasure = findIndex(propEq("name", sortColumn.col.name))(
     prevMeasures
@@ -53,6 +56,7 @@ function convertToTable(sortColumn, prevMeasures, offset) {
   )
 }
 
+/** @param {any} sortColumn @param {any} prevChartType @param {any} chartType @param {any} measures @param {any} offset */
 function convertGeneric(
   sortColumn,
   prevChartType,
@@ -82,14 +86,17 @@ function convertGeneric(
   }
 }
 
+/** @param {any} param0 */
 function sortColumnTableShapeCheck({ col: { name } }) {
   return name.includes("col") && name !== "color"
 }
 
+/** @param {any} nextChartType */
 function nextChartTypeIsSorted(nextChartType) {
   return SORTABLE_CHART_TYPES.includes(nextChartType)
 }
 
+/** @param {any} sortColumn */
 function validateSortColumnBar(sortColumn) {
   const validSortColumnNames = ["val", "key0"]
   const validOrderNames = ["asc", "desc"]
@@ -114,6 +121,7 @@ function validateSortColumnBar(sortColumn) {
   }
 }
 
+/** @param {any} nextChartType @param {any} param1 */
 export function updateSortColumn(
   nextChartType,
   {
@@ -162,13 +170,14 @@ export function updateSortColumn(
   }
 }
 
+/** @param {any} type */
 function disableBinningForRaster(type) {
-  return function disableBinningForRasterThunk(dimension) {
+  return /** @param {any} dimension */ function disableBinningForRasterThunk(dimension) {
     if (
       type === "geoheat" ||
       type === "pointmap" ||
       type === "backendScatter" ||
-      type === CHART_TYPES.CONTOUR
+      type === /** @type {any} */(CHART_TYPES).CONTOUR
     ) {
       return {
         ...dimension,
@@ -181,17 +190,19 @@ function disableBinningForRaster(type) {
   }
 }
 
+/** @param {any} showOther @param {any} chartType */
 function maybeSetShowOther(showOther, chartType) {
-  return (selectors) =>
+  return (/** @param {any} selectors */ (selectors) =>
     showOther && chartType === "line2"
-      ? selectors.map((selector) =>
-          isColorDimension(selector) ? { ...selector, showOther } : selector
+      ? selectors.map((/** @param {any} selector */ (selector) =>
+          isColorDimension(selector) ? { ...selector, showOther } : selector)
         )
-      : selectors
+      : selectors)
 }
 
+/** @param {any} chartId @param {any} chartType */
 export function updateDimensionsForChart(chartId, chartType) {
-  return (state) =>
+  return (/** @param {any} state */ (state) =>
     updateDimensions(
       chartId,
       compose(
@@ -201,9 +212,10 @@ export function updateDimensionsForChart(chartId, chartType) {
         maybeSetActive("dimensions", chartType),
         maybeSetShowOther(state[chartId].showOther, chartType)
       )
-    )(state)
+    )(state))
 }
 
+/** @param {any} chartId @param {any} chartType */
 export function updateMeasuresForChart(chartId, chartType) {
   return updateMeasures(
     chartId,
@@ -215,6 +227,7 @@ export function updateMeasuresForChart(chartId, chartType) {
   )
 }
 
+/** @param {any} chartId @param {any} chartType */
 export function updatePostFilterForChart(chartId, chartType) {
   if (isRasterPointChart(chartType)) {
     return updatePostFilters(
@@ -225,7 +238,7 @@ export function updatePostFilterForChart(chartId, chartType) {
       )
     )
   } else {
-    return (state) => state
+    return (/** @param {any} state */ (state) => state)
   }
 }
 
@@ -238,17 +251,20 @@ const chartsWithNullDimensions = new Set([
   "scatter",
   "heat"
 ])
+/** @param {any} chartType */
 function shouldShowNullDimensions(chartType) {
   return chartsWithNullDimensions.has(chartType)
 }
 
 const chartsWithoutNullMeasures = new Set(["heat", "row", "scatter", "pie"])
+/** @param {any} chartType */
 function shouldHideNullMeasures(chartType) {
   return chartsWithoutNullMeasures.has(chartType)
 }
 
+/** @param {any} chartId @param {any} chartType */
 export function updateNullDimensionsForChart(chartId, chartType) {
-  return (state) => {
+  return (/** @param {any} state */ (state) => {
     if (
       state[chartId].showNullDimensions === shouldShowNullDimensions(chartType)
     ) {
@@ -261,11 +277,12 @@ export function updateNullDimensionsForChart(chartId, chartType) {
         showNullDimensions: shouldShowNullDimensions(chartType)
       }
     }
-  }
+  })
 }
 
+/** @param {any} chartId @param {any} chartType */
 export function updateNullMeasuresForChart(chartId, chartType) {
-  return (state) => {
+  return (/** @param {any} state */ (state) => {
     if (shouldHideNullMeasures(chartType)) {
       return {
         ...state,
@@ -276,11 +293,12 @@ export function updateNullMeasuresForChart(chartId, chartType) {
       }
     }
     return state
-  }
+  })
 }
 
+/** @param {any} chartId @param {any} nextType */
 export function updateColor(chartId, nextType) {
-  return function updateChartColor(state) {
+  return /** @param {any} state */ function updateChartColor(state) {
     const nextColor = createChartColor(state[chartId], nextType)
 
     return setChart(chartId, "color", nextColor)(state)
@@ -289,26 +307,28 @@ export function updateColor(chartId, nextType) {
 
 // If going to anything that is *not* choropleth, but there is a geojoin,
 // filter any measures with the geojoin table
+/** @param {any} chartId */
 export function filterGeojoinMeasures(chartId) {
-  return (charts) => {
+  return (/** @param {any} charts */ (charts) => {
     const chart = charts[chartId]
 
     if (chart.geoJoin) {
       charts[chartId] = {
         ...chart,
         measures: chart.measures.filter(
-          (measure) => measure.table !== chart.geoJoin.table
+          (/** @param {any} measure */ (measure) => measure.table !== chart.geoJoin.table)
         )
       }
     }
 
     return charts
-  }
+  })
 }
 
+/** @param {any} chartId @param {any} nextChartType */
 function maybeUpdateFilterString(chartId, nextChartType) {
   if (nextChartType === "line2") {
-    return (state) => {
+    return (/** @param {any} state */ (state) => {
       const chart = state[chartId]
       if (
         chart &&
@@ -326,37 +346,39 @@ function maybeUpdateFilterString(chartId, nextChartType) {
         }
       }
       return state
-    }
+    })
   }
-  return (state) => state
+  return (/** @param {any} state */ (state) => state)
 }
 
+/** @param {any} chartId @param {any} chartType */
 function setPostFilter(chartId, chartType) {
   if (isRasterPointChart(chartType)) {
-    return (state) =>
-      setChart(chartId, "postFilters", CHARTS[chartType].postFilters)(state)
+    return (/** @param {any} state */ (state) =>
+      setChart(chartId, "postFilters", /** @type {any} */(CHARTS)[chartType].postFilters)(state))
   } else {
-    return (state) => state
+    return (/** @param {any} state */ (state) => state)
   }
 }
 
+/** @param {any} chartId @param {any} chartType */
 function setCapValue(chartId, chartType) {
   if (chartType === "backendChoropleth") {
     // Using different name for BE Choropleth sampling cap value since we introduced sampling later and
     // needed to apply the new defaultCap to existing Choropleth charts
-    return (state) =>
+    return (/** @param {any} state */ (state) =>
       setChart(
         chartId,
         "polyCap",
-        CHARTS[chartType].defaultCap || state[chartId].polyCap
-      )(state)
+        /** @type {any} */(CHARTS)[chartType].defaultCap || state[chartId].polyCap
+      )(state))
   } else {
-    return (state) =>
+    return (/** @param {any} state */ (state) =>
       setChart(
         chartId,
         "cap",
-        CHARTS[chartType].defaultCap || state[chartId].cap
-      )(state)
+        /** @type {any} */(CHARTS)[chartType].defaultCap || state[chartId].cap
+      )(state))
   }
 }
 
@@ -364,15 +386,16 @@ function setCapValue(chartId, chartType) {
 // sometimes the `timeBin` property doesn't exist on the x-axis dimension,
 // which causes all sorts of issues when generating combo SQL. So, add
 // a timeBin property
+/** @param {any} chartId @param {any} nextChartType */
 function setTimeBinIfEmpty(chartId, nextChartType) {
-  return function updateTimeBinIfEmpty(state) {
+  return /** @param {any} state */ function updateTimeBinIfEmpty(state) {
     const chartState = state[chartId]
     const prevChartType = chartState.type
     if (prevChartType === "line" && nextChartType === "line2") {
       const xAxisDimension = getXAxisDimension(state[chartId].dimensions)
       if (xAxisDimension && typeof xAxisDimension.timeBin === "undefined") {
-        const dimensionsWithFixedTimeBin = chartState.dimensions.map((dim) =>
-          isXAxisDimension(dim) ? { ...dim, timeBin: "auto" } : dim
+        const dimensionsWithFixedTimeBin = chartState.dimensions.map((/** @param {any} dim */ (dim) =>
+          isXAxisDimension(dim) ? { ...dim, timeBin: "auto" } : dim)
         )
         return {
           ...state,
@@ -387,8 +410,9 @@ function setTimeBinIfEmpty(chartId, nextChartType) {
   }
 }
 
+/** @param {any} chartId @param {any} nextChartType */
 function setInitialChartData(chartId, nextChartType) {
-  return function updateInitialChartData(state) {
+  return /** @param {any} state */ function updateInitialChartData(state) {
     const chartState = state[chartId]
     const newChart = addInitialDataToChart(nextChartType, chartState)
 
@@ -400,8 +424,9 @@ function setInitialChartData(chartId, nextChartType) {
   }
 }
 
+/** @param {any} chartId */
 function cleanupOldChartData(chartId) {
-  return function getCleanedUpChart(state) {
+  return /** @param {any} state */ function getCleanedUpChart(state) {
     const chartState = state[chartId]
     const newChart = cleanupChartData(chartState.type, chartState)
 
@@ -413,6 +438,7 @@ function cleanupOldChartData(chartId) {
   }
 }
 
+/** @param {any} state @param {any} param1 */
 export default function reducer(state, { chartId, chartType }) {
   return compose(
     setInitialChartData(chartId, chartType),
@@ -435,7 +461,7 @@ export default function reducer(state, { chartId, chartType }) {
       "sortColumn",
       updateSortColumn(chartType, state[chartId])
     ),
-    setChart(chartId, "isNotDc", CHARTS[chartType].isNotDc),
+    setChart(chartId, "isNotDc", /** @type {any} */(CHARTS)[chartType].isNotDc),
     setPostFilter(chartId, chartType),
     setTimeBinIfEmpty(chartId, chartType),
     setChart(chartId, "data", undefined),

@@ -12,6 +12,7 @@ import { TSourceType } from "@heavyai/connector/dist/browser-connector"
 import TablePreview from "./table-preview"
 import { clearChangedColumnNameList } from "actions/importer-action-creators"
 
+/** @param {any} dispatch */
 function primaryAction(dispatch) {
   return () => {
     dispatch(hideModal())
@@ -19,22 +20,23 @@ function primaryAction(dispatch) {
   }
 }
 
-const maybeReplaceEmptyColumnName = (name, col) =>
+const maybeReplaceEmptyColumnName = /** @param {any} name @param {any} col */
+(name, col) =>
   name || `empty column #${col + 1}`
 
-export const createListOfColumnNameChanges = (data) => {
+export const createListOfColumnNameChanges = (/** @param {any} data */ (data) => {
   let listOfChanges = ""
-  data.changed_columns.forEach((col) => {
+  data.changed_columns.forEach((/** @param {any} col */ (col) => {
     listOfChanges = `${listOfChanges}${maybeReplaceEmptyColumnName(
       data.row_desc[col].col_name,
       col
     )} ➝ ${data.row_desc[col].clean_col_name} \n`
-  })
+  }))
 
   return listOfChanges
-}
+})
 
-export const mapStateToProps = ({
+export const mapStateToProps = (/** @param {any} param0 */ ({
   importer,
   connection: {
     user: { host, port, protocol },
@@ -49,12 +51,13 @@ export const mapStateToProps = ({
   columnCountMismatch: Boolean(importer.columnCountMismatch),
   postUrl: `${protocol}://${host}:${port}`,
   sessionId
-})
+}))
 
-const dispatchHideDangerModal = (dispatch) => () => dispatch(hideDangerModal())
+const dispatchHideDangerModal = (/** @param {any} dispatch */ (dispatch) => () => dispatch(hideDangerModal()))
 
-export const mapDispatchToProps = (dispatch) => ({
-  showChangedColumnHeaders(changedHeaders) {
+export const mapDispatchToProps = (/** @param {any} dispatch */ (dispatch) => ({
+  /** @param {any} changedHeaders */
+showChangedColumnHeaders(changedHeaders) {
     return () => {
       dispatch(
         showModal({
@@ -80,9 +83,10 @@ export const mapDispatchToProps = (dispatch) => ({
         }
       })
     )
-})
+}))
 
-export const mergeProps = (
+export const mergeProps = /** @param {any} stateProps @param {any} param1 @param {any} ownProps */
+(
   stateProps,
   {
     requestImportPreviewData,

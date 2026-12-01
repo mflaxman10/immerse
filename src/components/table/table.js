@@ -8,7 +8,7 @@ import { IncomingHeaders } from "./incoming-table-headers"
 
 const COLUMN_TEXT_CUTOFF = 1000
 
-const Table = ({
+const Table = (/** @param {any} param0 */ ({
   incomingFields,
   editableHeaders,
   editableTypes,
@@ -49,10 +49,12 @@ const Table = ({
       </thead>
       {!previewPlaceholder && (
         <tbody>
-          {rows.map((row, rid) => (
+          {rows.map(/** @param {any} row @param {any} rid */
+(row, rid) => (
             <tr key={`row${rid}`}>
               {appendTableName && <td className="empty-placeholder" />}
-              {row.cols.map((cell, cid) => {
+              {row.cols.map(/** @param {any} cell @param {any} cid */
+(cell, cid) => {
                 const { str_val } = cell.val
                 const value =
                   str_val.length > COLUMN_TEXT_CUTOFF
@@ -72,9 +74,9 @@ const Table = ({
     </table>
     <div className="import-table-preview-placeholder">{previewPlaceholder}</div>
   </>
-)
+))
 
-Table.propTypes = {
+;/** @type {any} */(Table).propTypes = {
   editableHeaders: PropTypes.bool,
   editableTypes: PropTypes.bool,
   handleUpdateDataType: PropTypes.func,

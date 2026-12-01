@@ -46,7 +46,8 @@ const defaultState = {
   candidates: {}
 }
 
-const searchForFlag = (search, setSearch, setCandidates) => {
+const searchForFlag = /** @param {any} search @param {any} setSearch @param {any} setCandidates */
+(search, setSearch, setCandidates) => {
   const searchRegex = new RegExp(search, "i")
 
   const candidates = getAllFeatureFlagGroups().reduce(
@@ -85,7 +86,8 @@ const ControlPanel = ({ permission = "dev" }) => {
   const [localChanges, setLocalChanges] = useState(false)
 
   const updateState = useCallback(
-    (key, value) => {
+    /** @param {any} key @param {any} value */
+(key, value) => {
       setFlagValues({
         ...flagValues,
         [key]: value
@@ -100,15 +102,15 @@ const ControlPanel = ({ permission = "dev" }) => {
   const flags = useMemo(
     () =>
       groups
-        .filter((group) => selectedGroups[group] || candidates[group])
+        .filter((group) => /** @type {any} */(selectedGroups)[group] || /** @type {any} */(candidates)[group])
         .reduce(
           (f, group) => [...f, ...getFeatureFlagsInGroup(group, permission)],
           []
         )
         .sort()
-        .map((flag) => getFeatureFlagDefinition(flag))
+        .map((/** @param {any} flag */ (flag) => getFeatureFlagDefinition(flag)))
         .filter(
-          (def) => !def.hidden && (search.length === 0 || candidates[def.key])
+          (/** @param {any} def */ (def) => !def.hidden && (search.length === 0 || /** @type {any} */(candidates)[def.key]))
         ),
     [groups, selectedGroups, candidates, search, permission]
   )
@@ -120,20 +122,20 @@ const ControlPanel = ({ permission = "dev" }) => {
       <div className="control-panel">
         <List className="groups-list" nonInteractive>
           {groups
-            .filter((group) => getFeatureFlagsInGroup(group, permission).length)
+            .filter((group) => /** @type {any} */(getFeatureFlagsInGroup(group, permission)).length)
             .map((group) => (
               <SimpleListItem
                 key={group}
                 text={group}
-                graphic={icons[group]}
+                graphic={/** @type {any} */(icons)[group]}
                 className={cx({
-                  activated: selectedGroups[group],
-                  "search-candidate": candidates[group]
+                  activated: /** @type {any} */(selectedGroups)[group],
+                  "search-candidate": /** @type {any} */(candidates)[group]
                 })}
                 onClick={() =>
                   setSelectedGroups({
                     ...selectedGroups,
-                    [group]: !selectedGroups[group]
+                    [group]: !/** @type {any} */(selectedGroups)[group]
                   })
                 }
               />
@@ -159,11 +161,11 @@ const ControlPanel = ({ permission = "dev" }) => {
                 see available flags.
               </div>
             )}
-            {flags.map((def) => (
+            {flags.map((/** @param {any} def */ (def) => (
               <div
                 key={def.key}
                 className={cx("feature-flag-control", {
-                  "search-candidate": candidates[def.key]
+                  "search-candidate": /** @type {any} */(candidates)[def.key]
                 })}
               >
                 <div className="control-panel-key">
@@ -181,7 +183,7 @@ const ControlPanel = ({ permission = "dev" }) => {
                   {def.description}
                 </div>
               </div>
-            ))}
+            )))}
           </List>
           {false && localChanges && permission === "super" && (
             <SecondaryButton

@@ -4,8 +4,8 @@
 import React from "react"
 import PointmapDisplaySettings from "charts/raster-chart/point/pointmap-display-settings"
 
-const PointmapChartSettings = (props) => (
+const PointmapChartSettings = (/** @param {any} props */ (props) => (
   <PointmapDisplaySettings chartId={props.id} />
-)
+))
 
 export default PointmapChartSettings

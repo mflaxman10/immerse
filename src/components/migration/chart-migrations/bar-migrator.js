@@ -26,11 +26,13 @@ import { topnSetColor } from "vega/actions/top-n-action-creators"
 import { validColorSchemes } from "vega/charts/color-utils"
 import { process } from "utils/ImmerseSQLPlusPlus/parser"
 
-export const migrateBarChartColorPalette = (
+export const migrateBarChartColorPalette = /** @param {any} sourceChart @param {any} newChartId @param {any} multiSourceMap */
+(
   sourceChart,
   newChartId,
   multiSourceMap
-) => async (dispatch, getState) => {
+) => /** @param {any} dispatch @param {any} getState */
+async (dispatch, getState) => {
   const { color: colorPaletteConfig } = sourceChart
   if (colorPaletteConfig) {
     if (colorPaletteConfig.type === "custom") {
@@ -40,7 +42,7 @@ export const migrateBarChartColorPalette = (
 
       const dimColumn = getState().dashboard.dataSources[
         sourceChart.dataSource
-      ]?.columnMetadata?.find((c) => c.value === processedColumnValue)
+      ]?.columnMetadata?.find((/** @param {any} c */ (c) => c.value === processedColumnValue))
       // first set the color dimension, if it's a column
       if (dimColumn) {
         await dispatch(
@@ -102,7 +104,9 @@ export const migrateBarChartColorPalette = (
   }
 }
 
-const barMigrator = (sourceChartId, newChartId, multiSourceMap) => async (
+const barMigrator = /** @param {any} sourceChartId @param {any} newChartId @param {any} multiSourceMap */
+(sourceChartId, newChartId, multiSourceMap) => /** @param {any} dispatch @param {any} getState */
+async (
   dispatch,
   getState
 ) => {
@@ -157,7 +161,7 @@ const barMigrator = (sourceChartId, newChartId, multiSourceMap) => async (
 
   if (
     sourceChart.colorByDimension &&
-    sourceChart.dimensions.some((d) => d.value === sourceChart.colorByDimension)
+    sourceChart.dimensions.some((/** @param {any} d */ (d) => d.value === sourceChart.colorByDimension))
   ) {
     await dispatch(setGroupingMode(newChartId, "stacked"))
   }

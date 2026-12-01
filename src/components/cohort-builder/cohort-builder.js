@@ -21,14 +21,14 @@ import {
 
 import "./cohort-builder.scss"
 
-const CohortBuilder = ({ isEditingCohort, allDataSources, actions }) => {
+const CohortBuilder = (/** @param {any} param0 */ ({ isEditingCohort, allDataSources, actions }) => {
   const [activeRow, setActiveRow] = useState({})
 
   let tableData = Object.keys(allDataSources).reduce((arr, key) => {
     if (allDataSources[key]) {
       const datasourceColumns = allDataSources[
         key
-      ].columnMetadata.map((col) => ({ ...col, dataSource: key }))
+      ].columnMetadata.map((/** @param {any} col */ (col) => ({ ...col, dataSource: key })))
       return [...arr, ...datasourceColumns]
     }
     return arr
@@ -38,8 +38,8 @@ const CohortBuilder = ({ isEditingCohort, allDataSources, actions }) => {
   // (no BIGINTs, etc), so filter those out. Also don't show other
   // cohorts as an option.
   if (!isEditingCohort) {
-    tableData = tableData.filter(
-      (row) => row.is_dict || supportedIntegerTypesForCohort(row.type)
+    tableData = /** @type {any} */(tableData).filter(
+      (/** @param {any} row */ (row) => row.is_dict || supportedIntegerTypesForCohort(row.type))
     )
   }
 
@@ -103,8 +103,9 @@ const CohortBuilder = ({ isEditingCohort, allDataSources, actions }) => {
       </SimpleDialog>
     </div>
   )
-}
+})
 
+/** @param {any} state */
 function mapStateToProps(state) {
   const { isEditing } = state.ui.modal.cohortBuilderProps || {}
 
@@ -114,7 +115,7 @@ function mapStateToProps(state) {
   }
 }
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = (/** @param {any} dispatch */ (dispatch) => ({
   actions: bindActionCreators(
     {
       createCohort,
@@ -123,6 +124,6 @@ const mapDispatchToProps = (dispatch) => ({
     },
     dispatch
   )
-})
+}))
 
 export default connect(mapStateToProps, mapDispatchToProps)(CohortBuilder)

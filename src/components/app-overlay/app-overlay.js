@@ -49,6 +49,7 @@ import LoadingWidget from "./loading-widget"
 import { BACKEND_ERROR_SESSION_NOT_VALID } from "../../utils/error-handling-helpers"
 import { RefreshPromptModal } from "../modals/refresh-prompt-modal"
 
+/** @param {any} state */
 export function getLoadingMessage(state) {
   if (state.tables.loading) {
     return "Loading"
@@ -74,6 +75,7 @@ const {
   CHART_LEVEL_ERRORS
 } = available_feature_flags
 
+/** @param {any} state @param {any} dispatch */
 export function getErrorMessageAndAction(state, dispatch) {
   /* eslint complexity: ["error", 25] */ // this function is too complex. Sorry.
   if (state.tables.error) {
@@ -226,6 +228,7 @@ export function getErrorMessageAndAction(state, dispatch) {
   }
 }
 
+/** @param {any} dispatch */
 function mapDispatchToProps(dispatch) {
   return {
     dispatch,
@@ -238,6 +241,7 @@ function mapDispatchToProps(dispatch) {
 // FYI, because of the way getErrorMessageAndAction is written and
 // our use of `identity` rather than `mapStateToProps`, `stateProps`
 // is actually the entire redux state.
+/** @param {any} stateProps @param {any} dispatchProps @param {any} ownProps */
 function mergeProps(stateProps, dispatchProps, ownProps) {
   const errorMessageAndAction = getErrorMessageAndAction(
     stateProps,
@@ -349,13 +353,13 @@ export class AppOverlay extends React.PureComponent {
       this.props.modal.hideCloseIcon || !this.props.modal.closeOnAction
 
     const SimpleDialogComponent =
-      {
+      /** @type {any} */({
         [DANGER_MODAL_TYPE]: SimpleDangerDialog,
         [WARNING_MODAL_TYPE]: SimpleWarningDialog,
         [INFO_MODAL_TYPE]: SimpleInfoDialog
         // If no type is passed in, use the generic dialog that has no icon
         // (for example, the About Immerse modal)
-      }[this.props.modal.type] || SimpleDialog
+      })[this.props.modal.type] || SimpleDialog
 
     return (
       <SimpleDialogComponent

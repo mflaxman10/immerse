@@ -3,6 +3,7 @@
 
 export const UPDATE_TEXT = "UPDATE_TEXT"
 
+/** @param {any} text @param {any} id */
 export function updateText(text, id) {
   return {
     type: UPDATE_TEXT,

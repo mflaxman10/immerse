@@ -34,6 +34,7 @@ import { append, any, pick, path } from "ramda"
 import { makeGetParameterValuesForChart } from "components/parameters/selectors"
 import { process } from "utils/ImmerseSQLPlusPlus/parser"
 
+/** @param {any} sortColumnObj */
 function translateSortColumn(sortColumnObj) {
   let sortString = null
 
@@ -61,6 +62,7 @@ function translateSortColumn(sortColumnObj) {
   return sortString
 }
 
+/** @param {any} state @param {any} param1 */
 export function mapStateToProps(state, { id }) {
   const chartState = state.charts[id]
   const dim = chartState.dimensions[0]
@@ -74,16 +76,16 @@ export function mapStateToProps(state, { id }) {
     STR: "string"
   }
   const keyType =
-    translateType[dim.type] === "time" && dim.extract
+    /** @type {any} */(translateType)[dim.type] === "time" && dim.extract
       ? "number"
-      : translateType[dim.type] // [SCAFFOLDING]: FIX ME
-  const measures = chartState.measures.filter((e) => e.value) // remove placeholder measures
-  const hasMultipleMeasures = measures.filter((d) => d.label).length > 1
+      : /** @type {any} */(translateType)[dim.type] // [SCAFFOLDING]: FIX ME
+  const measures = chartState.measures.filter((/** @param {any} e */ (e) => e.value)) // remove placeholder measures
+  const hasMultipleMeasures = measures.filter((/** @param {any} d */ (d) => d.label)).length > 1
   const yMeasures = measures.filter(
-    (d) => d.yAxisOrientation !== Y_AXIS_ORIENTATIONS.RIGHT
+    (/** @param {any} d */ (d) => d.yAxisOrientation !== Y_AXIS_ORIENTATIONS.RIGHT)
   ) // [SCAFFOLDING]: FIX ME
   const yLabel = yMeasures.map(getLabel).join(", ")
-  const dimensions = chartState.dimensions.filter((d) => d.value)
+  const dimensions = chartState.dimensions.filter((/** @param {any} d */ (d) => d.value))
   const hasColorDimension = Boolean(chartState.dimensions[1].label)
   const hasOther = any((d) => d.key1 === CHARTS_DEFAULT_OTHER_ALIASES.other)(
     chartState.data || []
@@ -96,16 +98,16 @@ export function mapStateToProps(state, { id }) {
   }
 
   const measureFormats = measures
-    .filter((d) => d.numberFormat)
-    .map((d) => ({ key: d.label, format: d.numberFormat }))
+    .filter((/** @param {any} d */ (d) => d.numberFormat))
+    .map((/** @param {any} d */ (d) => ({ key: d.label, format: d.numberFormat })))
 
   const dimensionFormats = dimensions
-    .filter((d) => d.dateFormat)
-    .map((d) => ({ key: d.label, format: d.dateFormat }))
+    .filter((/** @param {any} d */ (d) => d.dateFormat))
+    .map((/** @param {any} d */ (d) => ({ key: d.label, format: d.dateFormat })))
 
   const userConfigurableUISettings = getUserConfigurableUISettings(state)
 
-  const omnifilters = state.omnifilters.filter((f) => f.chartId === id)
+  const omnifilters = state.omnifilters.filter((/** @param {any} f */ (f) => f.chartId === id))
 
   const last_streaming_request = state.dashboard.streaming.last_request
 
@@ -125,7 +127,7 @@ export function mapStateToProps(state, { id }) {
       ],
     querySpec: {
       dimensions: chartState.dimensions,
-      measures: measures.map((measure) => pick(["value", "aggType"], measure)),
+      measures: measures.map((/** @param {any} measure */ (measure) => pick(["value", "aggType"], measure))),
       dataSource: chartState.dataSource,
       filterString: chartState.filterString,
       showOther: chartState.showOther,
@@ -152,8 +154,8 @@ export function mapStateToProps(state, { id }) {
       percentageViewEnabled: chartState.percentageViewEnabled,
       xLock: !chartState.elasticX,
       yLock: !chartState.elasticY,
-      measures: measures.map((measure) =>
-        pick(["axisLabel", "label", "aggType", "yAxisOrientation"], measure)
+      measures: measures.map((/** @param {any} measure */ (measure) =>
+        pick(["axisLabel", "label", "aggType", "yAxisOrientation"], measure))
       ),
       dimensions: dimensions.map(pick(["label"])),
       hasLeftAxis: Boolean(yMeasures.length) || hasColorDimension,
@@ -166,6 +168,7 @@ export function mapStateToProps(state, { id }) {
 }
 
 // [SCAFFOLDING]: review this
+/** @param {any} chartState @param {any} hasOther */
 function getColor(chartState, hasOther) {
   const colorRange = chartState.color.customRange
   const colorDomain = chartState.color.customDomain
@@ -174,7 +177,8 @@ function getColor(chartState, hasOther) {
   let color = []
   const styles = chartState.color.lineStyles || chartState.color.lineStyle
   if (colorRange) {
-    color = colorRange.map((d, i) => ({
+    color = colorRange.map(/** @param {any} d @param {any} i */
+(d, i) => ({
       key: colorDomain[i],
       id: i,
       value: d,

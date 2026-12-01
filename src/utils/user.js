@@ -10,6 +10,7 @@ import { IMMERSE_EXPORT_DISABLED_ROLE } from "constants/roles"
 
 const { USER_EXPORT_DISABLED } = available_feature_flags
 
+/** @param {any} roles */
 export function isUserExportDisabled(roles) {
   const userExportDisabledFeatureFlag = getFeatureFlag(USER_EXPORT_DISABLED)
   return (

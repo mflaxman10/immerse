@@ -17,18 +17,21 @@ import { chartSpecShape } from "constants/prop-types"
 import { updateSelectorAction } from "actions/selector-action-creators"
 import { makeGetParameterValuesForChart } from "components/parameters/selectors"
 
+/** @param {any} param0 */
 function isSelectorLoading({ measures, dimensions }) {
   return (
-    measures.some((measure) => measure.loading) ||
-    dimensions.some((dimension) => dimension.loading)
+    measures.some((/** @param {any} measure */ (measure) => measure.loading)) ||
+    dimensions.some((/** @param {any} dimension */ (dimension) => dimension.loading))
   )
 }
 
-const mapStateToProps = (state, { id }) => ({
+const mapStateToProps = /** @param {any} state @param {any} param1 */
+(state, { id }) => ({
   parameterValues: makeGetParameterValuesForChart(state)(id)
 })
 
-const createLineChartComponent = (createChart, updateChart) =>
+const createLineChartComponent = /** @param {any} createChart @param {any} updateChart */
+(createChart, updateChart) =>
   class LineChartComponent extends Component {
     static propTypes = {
       chart: chartSpecShape.isRequired,
@@ -44,7 +47,8 @@ const createLineChartComponent = (createChart, updateChart) =>
       }
     }
 
-    UNSAFE_componentWillReceiveProps(nextProps) {
+    /** @param {any} nextProps */
+UNSAFE_componentWillReceiveProps(nextProps) {
       if (
         this.props.chart.width !== nextProps.chart.width ||
         this.props.chart.height !== nextProps.chart.height
@@ -58,7 +62,8 @@ const createLineChartComponent = (createChart, updateChart) =>
       }
     }
 
-    shouldComponentUpdate(nextProps) {
+    /** @param {any} nextProps */
+shouldComponentUpdate(nextProps) {
       return (
         this.getYAxisLabel(this.props.chart) !==
           this.getYAxisLabel(nextProps.chart) ||
@@ -72,7 +77,8 @@ const createLineChartComponent = (createChart, updateChart) =>
       this.props.dispatch(destroyLineChart(this.props.dcFlag, this.props.id))
     }
 
-    getYAxisLabel(chart) {
+    /** @param {any} chart */
+getYAxisLabel(chart) {
       const yField = chart.measures[Y_ENCODING_INDEX]
 
       return typeof chart.yAxisLabel === "string"
@@ -80,7 +86,8 @@ const createLineChartComponent = (createChart, updateChart) =>
         : yField.axisLabel || yField.label
     }
 
-    getXAxisLabel(chart) {
+    /** @param {any} chart */
+getXAxisLabel(chart) {
       return (
         chart.dimensions[X_ENCODING_INDEX].axisLabel ||
         chart.dimensions[X_ENCODING_INDEX].label

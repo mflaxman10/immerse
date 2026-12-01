@@ -4,8 +4,10 @@
 import { mapDispatchToProps } from "components/chart-editor-table-preview/chart-editor-table-preview-parent"
 
 describe("<TableChartPreviewParent />", () => {
-  let dispatch = null
-  let props = null
+  /** @type {any} */
+let dispatch = null
+  /** @type {any} */
+let props = null
 
   beforeEach(() => {
     dispatch = jest.fn()

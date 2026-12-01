@@ -4,5 +4,5 @@
 import { useSelector } from "react-redux"
 
 export const useCrossLinks = () => {
-  return useSelector((state) => state.crosslinks)
+  return useSelector((state) => /** @type {any} */(state).crosslinks)
 }

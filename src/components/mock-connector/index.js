@@ -10,19 +10,21 @@ import "./mock-connector-styles.css"
 
 const connector = Services.get("DbCon")
 
+/** @param {any} mockMap */
 function pruneMockMap(mockMap) {
   const prunedMap = { ...mockMap }
   const tablesToKeep = new Set(Object.keys(prunedMap.getFieldsAsync))
   if (tablesToKeep.size && prunedMap.getTablesAsync) {
-    prunedMap.getTablesAsync = mockMap.getTablesAsync.filter((table) =>
-      tablesToKeep.has(table.name)
+    prunedMap.getTablesAsync = mockMap.getTablesAsync.filter((/** @param {any} table */ (table) =>
+      tablesToKeep.has(table.name))
     )
   }
 
   return prunedMap
 }
 
-const uploadFile = async (evt, setMessage, setHasMockedQueries) => {
+const uploadFile = /** @param {any} evt @param {any} setMessage @param {any} setHasMockedQueries */
+async (evt, setMessage, setHasMockedQueries) => {
   evt.preventDefault()
   const reader = new FileReader()
   reader.onload = async (e) => {
@@ -95,8 +97,9 @@ const MockContainer = () => {
           icon="get_app"
           data-testid="download-puppeteer-interrupts"
           onClick={() => {
-            const interruptsFile = interrupts
-              .reduce((file, line) => {
+            const interruptsFile = /** @type {any} */(interrupts)
+              .reduce(/** @param {any} file @param {any} line */
+(file, line) => {
                 return [...file, line.join("\t")]
               }, [])
               .join("\n")
@@ -152,10 +155,10 @@ const MockContainer = () => {
           icon="get_app"
           data-testid="download-query-mocks"
           onClick={() => {
-            if (window.mockMap) {
+            if (/** @type {any} */(window).mockMap) {
               const dataStr = URL.createObjectURL(
                 new Blob(
-                  [JSON.stringify(pruneMockMap(window.mockMap), null, 2)],
+                  [JSON.stringify(pruneMockMap(/** @type {any} */(window).mockMap), null, 2)],
                   {
                     type: "text/json"
                   }
@@ -165,7 +168,7 @@ const MockContainer = () => {
               downloadAnchorNode.setAttribute("href", dataStr)
               downloadAnchorNode.setAttribute(
                 "download",
-                document.querySelector("[data-testid='query-mocks-file']").value
+                /** @type {any} */(document.querySelector("[data-testid='query-mocks-file']")).value
               )
               document.body.appendChild(downloadAnchorNode) // required for firefox
               downloadAnchorNode.click()

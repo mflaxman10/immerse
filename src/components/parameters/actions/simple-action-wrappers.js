@@ -15,12 +15,13 @@ import {
 import { updateDashboardSaveState } from "actions/dashboard-save-state-action-creators"
 import { redrawChartsUsingParameter } from "components/parameters/actions/parameter-redraw-actions"
 
-export const simpleSetParameterValue = (
+export const simpleSetParameterValue = /** @param {any} parameter @param {any} value */
+(
   parameter,
   value,
   defaultValue = false
 ) => {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const tabParameterSetId = getParameterSetIdForSelectedTab(getState())
     const setterAction = defaultValue ? setParameterDefault : setParameterValue
 

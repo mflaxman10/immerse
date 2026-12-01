@@ -44,6 +44,7 @@ const colorScheme = [
   "#d0f400"
 ]
 
+/** @param {any} props */
 export function WindbarbDisplaySettings(props) {
   const {
     chart: {
@@ -58,7 +59,7 @@ export function WindbarbDisplaySettings(props) {
   // const sizeMeasureSet =
   //   measures?.[2]?.value !== undefined && !measures[2].isError
   // const minMax = measures[2] && measures[2].minMax
-  const colorMeasure = measures.find((measure) => measure.name === "color")
+  const colorMeasure = measures.find((/** @param {any} measure */ (measure) => measure.name === "color"))
   const isColorMeasureActive = Boolean(colorMeasure?.value)
 
   return (
@@ -73,8 +74,8 @@ export function WindbarbDisplaySettings(props) {
           <CustomSlider
             defaultValue={props.chart.cap}
             testid={"barb-number"}
-            max={CHARTS.windbarb.defaultCap}
-            min={CHARTS.windbarb.capMin}
+            max={/** @type {any} */(CHARTS).windbarb.defaultCap}
+            min={/** @type {any} */(CHARTS).windbarb.capMin}
             onValueChange={props.onValueChangeWithCap}
             step={1}
           />
@@ -180,7 +181,7 @@ export function WindbarbDisplaySettings(props) {
           </div>
         )}
         <div className="chart-editor-section color-ramps">
-          {getFeatureFlag(available_feature_flags.ENABLE_COLOR_RAMPS) && (
+          {getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_COLOR_RAMPS) && (
             <ColorRampParent chartId={props.id} colors={colorScheme} />
           )}
         </div>
@@ -189,10 +190,11 @@ export function WindbarbDisplaySettings(props) {
   )
 }
 
-const isColorMeasureActive = (measures) =>
-  Boolean(measures.find((m) => m.name === "color")?.value)
+const isColorMeasureActive = (/** @param {any} measures */ (measures) =>
+  Boolean(measures.find((/** @param {any} m */ (m) => m.name === "color"))?.value))
 
-const mapStateToProps = (state, props) => {
+const mapStateToProps = /** @param {any} state @param {any} props */
+(state, props) => {
   const chart = state.charts[props.chartId]
   const densityAccumulatorEnabled = isColorMeasureActive(chart.measures)
 
@@ -207,46 +209,56 @@ const mapStateToProps = (state, props) => {
   }
 }
 
-const mapDispatchToProps = (dispatch, props) => ({
-  onValueChangeWithAutoSize(autoSize) {
+const mapDispatchToProps = /** @param {any} dispatch @param {any} props */
+(dispatch, props) => ({
+  /** @param {any} autoSize */
+onValueChangeWithAutoSize(autoSize) {
     dispatch(RasterChartActions.updateRasterChart(props.chartId, { autoSize }))
   },
-  onValueChangeWithMarkShape(markShape) {
+  /** @param {any} markShape */
+onValueChangeWithMarkShape(markShape) {
     dispatch(RasterChartActions.updateRasterChart(props.chartId, { markShape }))
   },
-  onValueChangeWithCap(cap) {
+  /** @param {any} cap */
+onValueChangeWithCap(cap) {
     dispatch(RasterChartActions.updateRasterChart(props.chartId, { cap }))
   },
-  onValueChangeWithSizeDomain(sizeDomain) {
+  /** @param {any} sizeDomain */
+onValueChangeWithSizeDomain(sizeDomain) {
     dispatch(
       RasterChartActions.updateRasterChart(props.chartId, { sizeDomain })
     )
   },
-  onValueChangeWithSizeRange(sizeRange) {
+  /** @param {any} sizeRange */
+onValueChangeWithSizeRange(sizeRange) {
     dispatch(RasterChartActions.updateRasterChart(props.chartId, { sizeRange }))
   },
-  onValueChangeWithDensityAccumulator(densityAccumulatorEnabled) {
+  /** @param {any} densityAccumulatorEnabled */
+onValueChangeWithDensityAccumulator(densityAccumulatorEnabled) {
     dispatch(
       RasterChartActions.updateDensityAccumulator(props.chartId, {
         densityAccumulatorEnabled
       })
     )
   },
-  onValueChangeWithLayerOpacity(value) {
+  /** @param {any} value */
+onValueChangeWithLayerOpacity(value) {
     dispatch(
       RasterChartActions.updateRasterChart(props.chartId, {
         opacity: (value / 100).toFixed(2)
       })
     )
   },
-  onTogglePopup(popupEnabled) {
+  /** @param {any} popupEnabled */
+onTogglePopup(popupEnabled) {
     dispatch(
       RasterChartActions.updateRasterChart(props.chartId, {
         popupEnabled
       })
     )
   },
-  onSetPrioritizedColorCategory(option) {
+  /** @param {any} option */
+onSetPrioritizedColorCategory(option) {
     let updateOption = null
     if (option.value !== "no_priority") {
       updateOption = option
@@ -260,6 +272,7 @@ const mapDispatchToProps = (dispatch, props) => ({
   }
 })
 
+/** @param {any} stateProps @param {any} dispatchProps @param {any} ownProps */
 function mergeProps(stateProps, dispatchProps, ownProps) {
   return {
     ...stateProps,
@@ -273,7 +286,8 @@ function mergeProps(stateProps, dispatchProps, ownProps) {
         !stateProps.chart.densityAccumulatorEnabled
       )
     },
-    onValueChangeWithSizeRange(sizeRange) {
+    /** @param {any} sizeRange */
+onValueChangeWithSizeRange(sizeRange) {
       dispatchProps.onValueChangeWithSizeRange(
         Array.isArray(sizeRange)
           ? sizeRange

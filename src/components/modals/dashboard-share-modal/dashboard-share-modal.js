@@ -31,6 +31,7 @@ DashboardShareModal.propTypes = {
   bulkUnshare: PropTypes.func
 }
 
+/** @param {any} param0 */
 function DashboardShareModal({
   bulk,
   addDashboardSharedUser,
@@ -70,7 +71,7 @@ function DashboardShareModal({
     }
   }
 
-  const renderSharedUsersList = (grantees) => {
+  const renderSharedUsersList = (/** @param {any} grantees */ (grantees) => {
     const sharedUsers =
       grantees && filter(({ id }) => id !== dashboardOwner, grantees)
 
@@ -103,7 +104,7 @@ function DashboardShareModal({
         </div>
       )
     }
-  }
+  })
 
   const title = bulk ? "Share/Unshare Dashboards" : "Dashboard Sharing"
 

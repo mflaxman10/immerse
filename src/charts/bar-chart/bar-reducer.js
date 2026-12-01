@@ -7,7 +7,8 @@ import { Y_AXIS_ORIENTATIONS } from "constants/charts"
 import { getLabel } from "./utils"
 
 export default {
-  [actions.RECEIVE_BAR_CHART_DATA](state, { id, data }) {
+  /** @param {any} state @param {any} param1 */
+[actions.RECEIVE_BAR_CHART_DATA](state, { id, data }) {
     return {
       ...state,
       [id]: {
@@ -17,7 +18,8 @@ export default {
       }
     }
   },
-  [actions.REQUEST_BAR_CHART_DATA](state, { id }) {
+  /** @param {any} state @param {any} param1 */
+[actions.REQUEST_BAR_CHART_DATA](state, { id }) {
     return {
       ...state,
       [id]: {
@@ -26,7 +28,8 @@ export default {
       }
     }
   },
-  [actions.SET_BAR_CHART_X_AXIS_LABEL](state, { id, label }) {
+  /** @param {any} state @param {any} param1 */
+[actions.SET_BAR_CHART_X_AXIS_LABEL](state, { id, label }) {
     const dimensions = clone(state[id].dimensions)
     dimensions[0].axisLabel = label
     return {
@@ -37,7 +40,8 @@ export default {
       }
     }
   },
-  [actions.SET_BAR_CHART_Y_AXIS_LABEL](state, { id, label }) {
+  /** @param {any} state @param {any} param1 */
+[actions.SET_BAR_CHART_Y_AXIS_LABEL](state, { id, label }) {
     const measures = clone(state[id].measures)
 
     // look up our existing label. If we're not changing from the CALCULATED
@@ -58,13 +62,14 @@ export default {
       }
     }
   },
-  [actions.SET_BAR_CHART_Y_AXIS_DOMAIN](state, { id, extent }) {
+  /** @param {any} state @param {any} param1 */
+[actions.SET_BAR_CHART_Y_AXIS_DOMAIN](state, { id, extent }) {
     const measures = clone(state[id].measures)
-    measures.forEach((measure) => {
+    measures.forEach((/** @param {any} measure */ (measure) => {
       if (measure.yAxisOrientation !== Y_AXIS_ORIENTATIONS.RIGHT) {
         measure.minMax = extent
       }
-    })
+    }))
     return {
       ...state,
       [id]: {
@@ -74,7 +79,8 @@ export default {
       }
     }
   },
-  [actions.SET_BAR_CHART_X_AXIS_DOMAIN](state, { id, extent }) {
+  /** @param {any} state @param {any} param1 */
+[actions.SET_BAR_CHART_X_AXIS_DOMAIN](state, { id, extent }) {
     const dimensions = clone(state[id].dimensions)
     dimensions[0].currentLowValue = extent[0]
     dimensions[0].currentHighValue = extent[1]
@@ -87,7 +93,8 @@ export default {
       }
     }
   },
-  [actions.TOGGLE_BAR_CHART_X_DOMAIN_LOCK](state, { id, isLocked }) {
+  /** @param {any} state @param {any} param1 */
+[actions.TOGGLE_BAR_CHART_X_DOMAIN_LOCK](state, { id, isLocked }) {
     const dimensions = clone(state[id].dimensions)
     if (isLocked) {
       dimensions[0].currentLowValue = dimensions[0].min_val
@@ -102,13 +109,14 @@ export default {
       }
     }
   },
-  [actions.TOGGLE_BAR_CHART_Y_DOMAIN_LOCK](state, { id, isLocked, extent }) {
+  /** @param {any} state @param {any} param1 */
+[actions.TOGGLE_BAR_CHART_Y_DOMAIN_LOCK](state, { id, isLocked, extent }) {
     const measures = clone(state[id].measures)
-    measures.forEach((measure) => {
+    measures.forEach((/** @param {any} measure */ (measure) => {
       if (measure.yAxisOrientation !== Y_AXIS_ORIENTATIONS.RIGHT) {
         measure.minMax = isLocked ? extent : null
       }
-    })
+    }))
     return {
       ...state,
       [id]: {
@@ -118,7 +126,8 @@ export default {
       }
     }
   },
-  [actions.SET_BAR_CHART_BINNING](state, { id, bin }) {
+  /** @param {any} state @param {any} param1 */
+[actions.SET_BAR_CHART_BINNING](state, { id, bin }) {
     const dimensions = clone(state[id].dimensions)
     dimensions[0].autobin = false
     dimensions[0].timeBin = bin
@@ -130,7 +139,8 @@ export default {
       }
     }
   },
-  [actions.SET_BAR_CHART_AUTO_BIN](state, { id, isSelected }) {
+  /** @param {any} state @param {any} param1 */
+[actions.SET_BAR_CHART_AUTO_BIN](state, { id, isSelected }) {
     const dimensions = clone(state[id].dimensions)
     if (isSelected) {
       dimensions[0].autobin = true
@@ -146,7 +156,8 @@ export default {
       return state
     }
   },
-  [actions.DISABLE_BAR_CHART_DIMENSION](state, { id, index }) {
+  /** @param {any} state @param {any} param1 */
+[actions.DISABLE_BAR_CHART_DIMENSION](state, { id, index }) {
     const chart = state[id]
     return {
       ...state,
@@ -160,7 +171,8 @@ export default {
       }
     }
   },
-  [actions.ENABLE_BAR_CHART_DIMENSION](state, { id, index }) {
+  /** @param {any} state @param {any} param1 */
+[actions.ENABLE_BAR_CHART_DIMENSION](state, { id, index }) {
     const chart = state[id]
     return {
       ...state,
@@ -174,7 +186,8 @@ export default {
       }
     }
   },
-  [actions.DISABLE_BAR_CHART_MEASURE](state, { id, index }) {
+  /** @param {any} state @param {any} param1 */
+[actions.DISABLE_BAR_CHART_MEASURE](state, { id, index }) {
     const chart = state[id]
     return {
       ...state,
@@ -188,7 +201,8 @@ export default {
       }
     }
   },
-  [actions.ENABLE_BAR_CHART_MEASURE](state, { id, index }) {
+  /** @param {any} state @param {any} param1 */
+[actions.ENABLE_BAR_CHART_MEASURE](state, { id, index }) {
     const chart = state[id]
     return {
       ...state,
@@ -202,7 +216,8 @@ export default {
       }
     }
   },
-  [actions.RESET_BAR_CHART_COLORS](state, { id }) {
+  /** @param {any} state @param {any} param1 */
+[actions.RESET_BAR_CHART_COLORS](state, { id }) {
     const chart = state[id]
     const { key, val } = chart.color
     const newColor = {
@@ -219,7 +234,8 @@ export default {
       }
     }
   },
-  [actions.ADD_BAR_CHART_FILTER](state, { id, value }) {
+  /** @param {any} state @param {any} param1 */
+[actions.ADD_BAR_CHART_FILTER](state, { id, value }) {
     const chart = state[id]
     const { filters } = chart
     return {
@@ -230,14 +246,15 @@ export default {
       }
     }
   },
-  [actions.REMOVE_BAR_CHART_FILTER](state, { id, value }) {
+  /** @param {any} state @param {any} param1 */
+[actions.REMOVE_BAR_CHART_FILTER](state, { id, value }) {
     const chart = state[id]
     const { filters } = chart
     return {
       ...state,
       [id]: {
         ...chart,
-        filters: filters.filter((d) => d !== value)
+        filters: filters.filter((/** @param {any} d */ (d) => d !== value))
       }
     }
   }

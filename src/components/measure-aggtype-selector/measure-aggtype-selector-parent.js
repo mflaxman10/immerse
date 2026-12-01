@@ -31,20 +31,24 @@ const propTypes = {
   index: PropTypes.number.isRequired
 }
 
+/** @param {any} param0 @param {any} param1 */
 function mapStateToProps({ charts }, { chartId }) {
   return {
     chartType: charts[chartId].type
   }
 }
 
+/** @param {any} dispatch */
 function mapDispatchToProps(dispatch) {
   return {
     dispatch
   }
 }
 
+/** @param {any} measure @param {any} chartType */
 export function filterAggtypesOnMeasureType(measure, chartType) {
-  let aggs = []
+  /** @type {any} */
+let aggs = []
   if (
     (chartType === "pointmap" || chartType === "backendScatter") &&
     isPositionMeasure(measure)
@@ -52,13 +56,13 @@ export function filterAggtypesOnMeasureType(measure, chartType) {
     aggs = GEO_POSITION_AGG_TYPES
   } else if (chartType === "backendChoropleth" && measure.name === "geo") {
     aggs = []
-  } else if (ALL_TYPES[measure.type] && !isNonDictString(measure)) {
+  } else if (/** @type {any} */(ALL_TYPES)[measure.type] && !isNonDictString(measure)) {
     if (chartType === "line" || chartType === "line2") {
       // Leave Sample out for line2 / combo chart because it currently causes issues due to the
       // mildly broken dynamic top N refresh Also line
       // chart, for a consistent experience between the two and fewer issues switching.
       aggs = AGG_TYPES_WITHOUT_SAMPLE
-    } else if (chartType === CHART_TYPES.CONTOUR) {
+    } else if (chartType === /** @type {any} */(CHART_TYPES).CONTOUR) {
       aggs = GEO_RASTERIZE_AGG_TYPES
     } else {
       aggs = AGG_TYPES
@@ -71,6 +75,7 @@ export function filterAggtypesOnMeasureType(measure, chartType) {
   return aggs
 }
 
+/** @param {any} param0 @param {any} param1 @param {any} param2 */
 export function mergeProps(
   { chartType },
   { dispatch },
@@ -78,8 +83,8 @@ export function mergeProps(
 ) {
   return {
     measure,
-    updateAggType: (aggType) => () => {
-      if (chartType === CHART_TYPES.LINE) {
+    updateAggType: (/** @param {any} aggType */ (aggType) => () => {
+      if (chartType === /** @type {any} */(CHART_TYPES).LINE) {
         dispatch(updateLineMeasureAggType(chartId, aggType))
       } else {
         if (measure.name !== "postFilter") {
@@ -87,14 +92,14 @@ export function mergeProps(
             updateSelector(chartId, "measures", index, setAggType(aggType))
           )
         }
-        if (chartType === CHART_TYPES.GEOHEAT) {
+        if (chartType === /** @type {any} */(CHART_TYPES).GEOHEAT) {
           dispatch({ type: "SET_GEOHEAT_MEASURE", chartId })
         } else if (
           isRasterPointChart(chartType) ||
           [
-            CHART_TYPES.LINEMAP,
-            CHART_TYPES.CONTOUR,
-            CHART_TYPES.BACKEND_CHOROPLETH
+            /** @type {any} */(CHART_TYPES).LINEMAP,
+            /** @type {any} */(CHART_TYPES).CONTOUR,
+            /** @type {any} */(CHART_TYPES).BACKEND_CHOROPLETH
           ].includes(chartType)
         ) {
           if (measure.name === "postFilter") {
@@ -115,11 +120,11 @@ export function mergeProps(
               chartId
             })
           }
-        } else if (chartType === CHART_TYPES.BACKEND_CHOROPLETH) {
+        } else if (chartType === /** @type {any} */(CHART_TYPES).BACKEND_CHOROPLETH) {
           dispatch({ type: "UPDATE_RASTER_CHART", chartId })
         }
       }
-    },
+    }),
     aggTypes: filterAggtypesOnMeasureType(measure, chartType)
   }
 }

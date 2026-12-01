@@ -8,7 +8,7 @@ import { routeToDashboardsList } from "../../utils/routerPath"
 import { handleGetUserRoles } from "../../actions/connection-action-creators"
 import { getUserPrivileges } from "../../actions/privileges-thunks"
 
-export const exchangeSessionAction = (dbName) => async (dispatch) => {
+export const exchangeSessionAction = (/** @param {any} dbName */ (dbName) => (/** @param {any} dispatch */ async (dispatch) => {
   const exchangeResp = await exchangeSession(dbName)
   const sessionInfo = await exchangeResp.json()
   await dispatch({
@@ -18,4 +18,4 @@ export const exchangeSessionAction = (dbName) => async (dispatch) => {
   await dispatch(handleGetUserRoles(sessionInfo.is_super))
   await dispatch(getUserPrivileges(sessionInfo.database))
   dispatch(push(routeToDashboardsList(dbName)))
-}
+}))

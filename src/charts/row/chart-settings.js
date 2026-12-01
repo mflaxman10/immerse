@@ -9,7 +9,7 @@ import ColorPickerParent from "components/color-picker/color-picker-parent"
 import ChartFormatting from "components/chart-settings/chart-formatting"
 import NullToggle from "charts/components/null-toggle"
 
-const RowChartSettings = (props) => {
+const RowChartSettings = (/** @param {any} props */ (props) => {
   return (
     <div>
       <div className="chart-editor-section">
@@ -51,5 +51,5 @@ const RowChartSettings = (props) => {
       />
     </div>
   )
-}
+})
 export default RowChartSettings

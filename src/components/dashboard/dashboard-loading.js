@@ -43,11 +43,11 @@ class DashboardLoading extends PureComponent {
       for (const [key, value] of queryParams) {
         if (key.startsWith("parameter.")) {
           const parameterKey = key.slice(10)
-          parametersFromQueryString[parameterKey] = value
+          ;/** @type {any} */(parametersFromQueryString)[parameterKey] = value
         }
       }
 
-      store.dispatch(
+      ;/** @type {any} */(store).dispatch(
         getDashboard(
           match.params.dashboardId,
           selectedFilterSet,
@@ -56,8 +56,8 @@ class DashboardLoading extends PureComponent {
         )
       )
     } else {
-      store.dispatch(loadDash())
-      store.dispatch(
+      ;/** @type {any} */(store).dispatch(loadDash())
+      ;/** @type {any} */(store).dispatch(
         setDashboardPrivileges({
           editDashboard: true,
           deleteDashboard: true
@@ -66,7 +66,7 @@ class DashboardLoading extends PureComponent {
     }
   }
 
-  componentDidUpdate = async ({
+  componentDidUpdate = (/** @param {any} param0 */ async ({
     match: { params: { dashboardId: prevDashboardId } = {} } = {},
     location: { search: prevSearch },
     selectedTabId: prevTabId,
@@ -92,7 +92,7 @@ class DashboardLoading extends PureComponent {
         prevDashboardId !== "chart")
     ) {
       stopStreaming()
-      store.dispatch(getDashboard(dashboardId, filterSet, selectedTabId))
+      ;/** @type {any} */(store).dispatch(getDashboard(dashboardId, filterSet, selectedTabId))
     } else if (
       getFeatureFlag(DASHBOARD_TABS) &&
       prevDashboardId === dashboardId
@@ -129,7 +129,7 @@ class DashboardLoading extends PureComponent {
         setTimeout(
           // Use selectedTabId; it'll be set in the same update where the tab is
           // deleted, whereas the query param won't be updated in the same tick.
-          () => store.dispatch(loadDashboardTab(filterSet, selectedTabId)),
+          () => /** @type {any} */(store).dispatch(loadDashboardTab(filterSet, selectedTabId)),
           0
         )
         return
@@ -137,10 +137,10 @@ class DashboardLoading extends PureComponent {
 
       if (prevTab && prevTab !== tab && tabs?.[tab]) {
         if (tabs[prevTab]) {
-          await store.dispatch(softSaveDashboardTab())
+          await /** @type {any} */(store).dispatch(softSaveDashboardTab())
           // Copy any changes that should apply to the entire dashboard (save
           // state, title) from current tab to the tab we are selecting
-          store.dispatch(copyCommonTabState(tab))
+          ;/** @type {any} */(store).dispatch(copyCommonTabState(tab))
         }
 
         // Refresh interval is unique to each tab; clear current
@@ -154,10 +154,10 @@ class DashboardLoading extends PureComponent {
          * doesn't exist on the tab that is being loaded).
          * This looks suspiciously similar to https://github.com/reduxjs/react-redux/issues/1397
          */
-        setTimeout(() => store.dispatch(loadDashboardTab(filterSet, tab)), 0)
+        setTimeout(() => /** @type {any} */(store).dispatch(loadDashboardTab(filterSet, tab)), 0)
       }
     }
-  }
+  })
 
   componentWillUnmount() {
     /**
@@ -165,7 +165,7 @@ class DashboardLoading extends PureComponent {
      * to restore the unsaved dashboard state. For this to work, we need to "soft save" the current dashboard
      * (that is, copy the current dashboard state to the dashboard.tabs state in redux).
      */
-    store.dispatch(softSaveDashboardTab())
+    ;/** @type {any} */(store).dispatch(softSaveDashboardTab())
     stopStreaming()
   }
 

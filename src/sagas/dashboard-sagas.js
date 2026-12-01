@@ -76,6 +76,7 @@ import { buildDefaultCustomizableTopNOptions } from "vega/charts/top-n-utils"
 // list in the state. This function automatically fixes this by
 // cross-referencing the `charts` list with the dashboard's `chartContainers`
 // and `dataSources`, and removing any charts that shouldn't be there.
+/** @param {any} dashboardState */
 function removeIncompleteCharts(dashboardState) {
   const {
     charts = {},
@@ -83,7 +84,7 @@ function removeIncompleteCharts(dashboardState) {
   } = dashboardState
 
   const chartIds = Object.keys(charts)
-  const chartContainerIds = chartContainers.map((chart) => chart.id)
+  const chartContainerIds = chartContainers.map((/** @param {any} chart */ (chart) => chart.id))
   const dataSourceIds = Object.keys(dataSources)
 
   // The charts that _should_ exist (are referenced from either
@@ -112,6 +113,7 @@ function removeIncompleteCharts(dashboardState) {
 
 // Combo charts created prior to 4.7 had a bin maximum of 400. The number of bins is
 // updated from 400 to 1000 on combo charts to address an issue with combo binning labeling.
+/** @param {any} dashboardState */
 function updateComboChartsBinMax(dashboardState) {
   const previousBinMax = 400
   const currentBinMax = 1000
@@ -130,10 +132,12 @@ function updateComboChartsBinMax(dashboardState) {
 
 // This function migrates dashboard filters from the old "filters" redux state
 // into the new omnifilters state.
+/** @param {any} dashboardState */
 function moveOldFiltersIntoOmnifilters(dashboardState) {
   const { filters = [], omnifilters = [] } = dashboardState
 
-  const convertRelativeValue = (relativeValue, datePart) => {
+  const convertRelativeValue = /** @param {any} relativeValue @param {any} datePart */
+(relativeValue, datePart) => {
     if (relativeValue.now) {
       return "NOW"
     }
@@ -302,7 +306,8 @@ function moveOldFiltersIntoOmnifilters(dashboardState) {
     })
     .filter(Boolean)
 
-  const convertedDashboardFilterIds = []
+  /** @type {any} */
+const convertedDashboardFilterIds = []
 
   newFilters.forEach((filter) => {
     const name = pushid()
@@ -312,7 +317,7 @@ function moveOldFiltersIntoOmnifilters(dashboardState) {
       appliesTo: "GLOBAL",
       enabled: true,
       dataSources: [
-        filter.filter ? filter.filter.dataSource : filter.dataSource
+        /** @type {any} */(filter).filter ? /** @type {any} */(filter).filter.dataSource : /** @type {any} */(filter).dataSource
       ],
       name,
       filter
@@ -325,6 +330,7 @@ function moveOldFiltersIntoOmnifilters(dashboardState) {
   }
 }
 
+/** @param {any} dashboardState @param {any} filterIds */
 function addFilterSetlessDashboardFiltersToDefaultFilterSet(
   dashboardState,
   filterIds
@@ -356,11 +362,13 @@ function addFilterSetlessDashboardFiltersToDefaultFilterSet(
 }
 
 // Charts created before being able to set top n options for color measures that use the mode agg
+/** @param {any} dashboardState */
 function fixVegaComboTopN(dashboardState) {
   Object.keys(dashboardState.charts).forEach((key) => {
     const chart = dashboardState.charts[key]
-    if (chart?.type === CHART_TYPES.VEGA_COMBO) {
-      chart.dataSelections?.forEach((ds, idx) => {
+    if (chart?.type === /** @type {any} */(CHART_TYPES).VEGA_COMBO) {
+      chart.dataSelections?.forEach(/** @param {any} ds @param {any} idx */
+(ds, idx) => {
         if (
           ds?.measures?.color?.aggregate === "Mode" &&
           !ds?.measureTopNOptions
@@ -378,6 +386,7 @@ function fixVegaComboTopN(dashboardState) {
 // Prior to 5.5, vega combo filter names included the chart ID to make them
 // "unique". However, this didn't consider filtersets. In 5.5, we updated the
 // names to include the filterset.
+/** @param {any} dashboardState */
 function fixVegaComboFilters(dashboardState) {
   if (
     !Array.isArray(dashboardState.omnifilters) ||
@@ -386,7 +395,7 @@ function fixVegaComboFilters(dashboardState) {
     return
   }
 
-  dashboardState.omnifilters.forEach((omnifilter) => {
+  dashboardState.omnifilters.forEach((/** @param {any} omnifilter */ (omnifilter) => {
     if (/^chart.*-(range-)?crossfilter$/.test(omnifilter.name)) {
       // find which filterset this belongs to
       Object.values(dashboardState.filterZones).find((zone) => {
@@ -402,10 +411,11 @@ function fixVegaComboFilters(dashboardState) {
         return false
       })
     }
-  })
+  }))
 }
 
 // Prior to 5.5, the default tab was missing a tabId property
+/** @param {any} dashboardTabs */
 function fixTabIds(dashboardTabs) {
   Object.keys(dashboardTabs).forEach((tabId) => {
     if (!dashboardTabs[tabId].tabId) {
@@ -418,6 +428,7 @@ const DATA_ACCESS_FAILURE = new Error(
   "You do not have privileges to one of the underlying tables"
 )
 
+/** @param {any} param0 */
 export function* getView({
   id,
   link,
@@ -464,7 +475,7 @@ export function* getView({
   }
 }
 
-const insureRasterLayerIdsExist = (charts) =>
+const insureRasterLayerIdsExist = (/** @param {any} charts */ (charts) =>
   Object.keys(charts).reduce((newCharts, chartId) => {
     const chart = charts[chartId]
     return isMultiLayer(chart.type) && chart.layers
@@ -481,8 +492,9 @@ const insureRasterLayerIdsExist = (charts) =>
             ...chart
           }
         }
-  }, {})
+  }, {}))
 
+/** @param {any} dashboardId @param {any} dashboardOwner @param {any} dashboardTabs @param {any} dashboardStateUnpacked @param {any} selectedFilterSetId @param {any} selectedTabId @param {any} parameters @param {any} joinDataSources @param {any} sharedSettings */
 function* loadDashboard(
   dashboardId,
   dashboardOwner,
@@ -527,7 +539,7 @@ function* loadDashboard(
   // this'll blow away any XFILTER (prototype) or old crossfilter style filters (with crossfilterId)
   // from omnifilters. We'll add things back in a little later.
   dashboardState.omnifilters = dashboardState.omnifilters.filter(
-    (f) => f.appliesTo !== "XFILTER" || f.crossfilterId === undefined
+    (/** @param {any} f */ (f) => f.appliesTo !== "XFILTER" || f.crossfilterId === undefined)
   )
 
   dashboardState.parameters = parameters
@@ -577,7 +589,7 @@ function* loadDashboard(
     })
   )
 
-  if (getFeatureFlag(available_feature_flags.CLEAR_PARAMETER_USAGE)) {
+  if (getFeatureFlag(/** @type {any} */(available_feature_flags).CLEAR_PARAMETER_USAGE)) {
     yield put(clearParameterUsage())
   }
 
@@ -623,14 +635,14 @@ function* loadDashboard(
   }
   // end XXX TODO linking
   if (
-    getFeatureFlag(available_feature_flags.USE_CACHED_COHORTS) &&
-    (getFeatureFlag(available_feature_flags.AUTO_REFRESH_CACHED_COHORTS) ||
-      getFeatureFlag(available_feature_flags.AUTO_RECREATE_CACHED_COHORTS))
+    getFeatureFlag(/** @type {any} */(available_feature_flags).USE_CACHED_COHORTS) &&
+    (getFeatureFlag(/** @type {any} */(available_feature_flags).AUTO_REFRESH_CACHED_COHORTS) ||
+      getFeatureFlag(/** @type {any} */(available_feature_flags).AUTO_RECREATE_CACHED_COHORTS))
   ) {
     const promise = yield call(
-      window.refreshCohorts,
+      /** @type {any} */(window).refreshCohorts,
       undefined,
-      getFeatureFlag(available_feature_flags.AUTO_REFRESH_CACHED_COHORTS)
+      getFeatureFlag(/** @type {any} */(available_feature_flags).AUTO_REFRESH_CACHED_COHORTS)
     )
     yield put({ type: "COHORTS_REFRESHED", promise })
   }
@@ -644,11 +656,11 @@ function* loadDashboard(
   const newState = yield select()
 
   const hasNewChartFilters = newState.omnifilters.find(
-    (f) => f.chartId !== undefined
+    (/** @param {any} f */ (f) => f.chartId !== undefined)
   )
   if (!hasNewChartFilters) {
     for (const chartId of Object.keys(newState.charts)) {
-      if (newState.charts[chartId].type !== CHART_TYPES.HEAT) {
+      if (newState.charts[chartId].type !== /** @type {any} */(CHART_TYPES).HEAT) {
         yield put.resolve(setFilterX(chartId))
         yield put.resolve(setChartSpecificBinFilters(chartId))
       }
@@ -661,7 +673,7 @@ function* loadDashboard(
 function resetDcState() {
   Services.get("dc")
     .chartRegistry.listAll()
-    .forEach((chart) => {
+    .forEach((/** @param {any} chart */ (chart) => {
       chart.on("filtered", null)
       if (chart.removeMapListeners) {
         chart.removeMapListeners()
@@ -671,11 +683,12 @@ function resetDcState() {
         chart.resetSvg()
       }
       chart.destroyChart()
-    })
+    }))
   Services.get("dc").deregisterAllCharts()
   Services.get("dc").resetState()
 }
 
+/** @param {any} param0 */
 function* loadDashboardTab({ selectedFilterSetId, selectedTabId }) {
   try {
     yield put(action(ActionTypes.SET_DASHBOARD_LOAD_PENDING))
@@ -712,9 +725,10 @@ function* loadDashboardTab({ selectedFilterSetId, selectedTabId }) {
 }
 
 export const getFirstTabId = (tabs = {}) =>
-  Object.keys(tabs).find((tabId) => tabs[tabId].index === 0) ||
+  Object.keys(tabs).find((tabId) => /** @type {any} */(tabs)[tabId].index === 0) ||
   Object.keys(tabs)[0]
 
+/** @param {any} connector @param {any} view @param {any} id @param {any} selectedFilterSetId @param {any} selectedTabId @param {any} parametersFromQueryString */
 function* loadDashboardView(
   connector,
   view,
@@ -811,6 +825,7 @@ function* loadDashboardView(
   )
 }
 
+/** @param {any} connector @param {any} view */
 function* loadLinkView(connector, view) {
   const dashboardStateInitial = yield call(deserialize, view.view_state)
 
@@ -828,7 +843,7 @@ function* loadLinkView(connector, view) {
   // this'll blow away any XFILTER (prototype) or old crossfilter style filters (with crossfilterId)
   // from omnifilters. We'll add things back in a little later.
   dashboardState.omnifilters = dashboardState.omnifilters.filter(
-    (f) => f.appliesTo !== "XFILTER" || f.crossfilterId === undefined
+    (/** @param {any} f */ (f) => f.appliesTo !== "XFILTER" || f.crossfilterId === undefined)
   )
 
   fixVegaComboFilters(dashboardState)
@@ -856,7 +871,7 @@ function* loadLinkView(connector, view) {
   const newState = yield select()
 
   const hasNewChartFilters = newState.omnifilters.find(
-    (f) => f.chartId !== undefined
+    (/** @param {any} f */ (f) => f.chartId !== undefined)
   )
   if (!hasNewChartFilters) {
     for (const chartId of Object.keys(newState.charts)) {
@@ -867,6 +882,7 @@ function* loadLinkView(connector, view) {
   // END TODO MIGRATION Block
 }
 
+/** @param {any} connector @param {any} cfManager @param {any} filterService @param {any} filters @param {any} source */
 function* getTableColumns(
   connector,
   cfManager,

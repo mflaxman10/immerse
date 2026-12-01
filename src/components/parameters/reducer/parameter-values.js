@@ -26,9 +26,10 @@ const parameterValuesReducers = {
   [REMOVE_ALL_PARAMETER_VALUES]() {
     return INITIAL
   },
-  [RESET_PARAMETER_VALUES_FROM_SNAPSHOT]: (state, { snapshot = INITIAL }) =>
-    snapshot,
-  [SET_PARAMETER_VALUE](state, action) {
+  [RESET_PARAMETER_VALUES_FROM_SNAPSHOT]: (/** @param {any} state */ (state, { snapshot = INITIAL }) =>
+    snapshot),
+  /** @param {any} state @param {any} action */
+[SET_PARAMETER_VALUE](state, action) {
     const { name, value, columnMetadata, parameterSetId } = action.payload
     const newState = {
       [name]: { [parameterSetId]: {} },
@@ -46,7 +47,8 @@ const parameterValuesReducers = {
     }
     return newState
   },
-  [REMOVE_PARAMETER_VALUE](state, action) {
+  /** @param {any} state @param {any} action */
+[REMOVE_PARAMETER_VALUE](state, action) {
     const { name, parameterSetId } = action.payload
     const newState = { ...state }
     newState[name] = { ...newState[name] }
@@ -54,7 +56,8 @@ const parameterValuesReducers = {
     delete newState[name][parameterSetId]?.columnMetadata
     return cleanupState(newState, name, parameterSetId)
   },
-  [SET_PARAMETER_HIDE]: (state, { name, hide, parameterSetId }) => ({
+  [SET_PARAMETER_HIDE]: /** @param {any} state @param {any} param1 */
+(state, { name, hide, parameterSetId }) => ({
     ...state,
     [name]: {
       ...state[name],
@@ -64,7 +67,8 @@ const parameterValuesReducers = {
       }
     }
   }),
-  [SET_PARAMETER_DEFAULT](state, action) {
+  /** @param {any} state @param {any} action */
+[SET_PARAMETER_DEFAULT](state, action) {
     const {
       name,
       defaultValue,
@@ -87,7 +91,8 @@ const parameterValuesReducers = {
     }
     return newState
   },
-  [REMOVE_PARAMETER_DEFAULT](state, action) {
+  /** @param {any} state @param {any} action */
+[REMOVE_PARAMETER_DEFAULT](state, action) {
     const { name, parameterSetId } = action.payload
     const newState = { ...state }
     newState[name] = { ...newState[name] }
@@ -97,15 +102,16 @@ const parameterValuesReducers = {
   },
   // this one's a little tedious. iterate through all parameters, and all sets they are in.
   // then add a new entry for the id.
-  [DUPLICATE_PARAMETER_SET](state, action) {
+  /** @param {any} state @param {any} action */
+[DUPLICATE_PARAMETER_SET](state, action) {
     const { id: oldSetId, newId: newSetId } = action.payload
     return Object.keys(state).reduce((bucket, name) => {
-      bucket[name] = { ...state[name] }
+      ;/** @type {any} */(bucket)[name] = { ...state[name] }
 
       // if we have an entry for the old parameter set, we add a new one.
-      if (bucket[name][oldSetId] !== undefined) {
-        bucket[name][newSetId] = {
-          ...bucket[name][oldSetId],
+      if (/** @type {any} */(bucket)[name][oldSetId] !== undefined) {
+        ;/** @type {any} */(bucket)[name][newSetId] = {
+          .../** @type {any} */(bucket)[name][oldSetId],
           parameterSetId: newSetId
         }
       }
@@ -114,25 +120,27 @@ const parameterValuesReducers = {
     }, {})
   },
   // if a definition is removed, we need to clean up its values.
-  [REMOVE_PARAMETER_DEFINITION](state, action) {
+  /** @param {any} state @param {any} action */
+[REMOVE_PARAMETER_DEFINITION](state, action) {
     const { name } = action.payload
     const newState = { ...state }
     delete newState[name]
     return newState
   },
   // if a set is removed, we need to clean up its values.
-  [REMOVE_PARAMETER_SETS](state, action) {
+  /** @param {any} state @param {any} action */
+[REMOVE_PARAMETER_SETS](state, action) {
     const { sets } = action.payload
     const parameterSetsToRemove = new Set(sets)
     return Object.keys(state).reduce((bucket, name) => {
       // recall - values is an object mapping name -> { parameterSetId -> {value, defaultValue} }
       // so, for each parameter name, update its list of values.
-      bucket[name] = Object.keys(state[name]).reduce(
+      ;/** @type {any} */(bucket)[name] = Object.keys(state[name]).reduce(
         (setBucket, parameterSetId) => {
           // if the parameter has an entry for a parameter set that we're deleting, we skip it.
           // otherwise, we keep it.
           if (!parameterSetsToRemove.has(parameterSetId)) {
-            setBucket[parameterSetId] = state[name][[parameterSetId]]
+            ;/** @type {any} */(setBucket)[parameterSetId] = state[name][[parameterSetId]]
           }
           return setBucket
         },
@@ -141,7 +149,8 @@ const parameterValuesReducers = {
       return bucket
     }, {})
   },
-  [CLEAR_PARAMETER_VALUES](state, action) {
+  /** @param {any} state @param {any} action */
+[CLEAR_PARAMETER_VALUES](state, action) {
     const { name, parameterSetId } = action.payload
     const newState = {
       [name]: { [parameterSetId]: {} },
@@ -159,7 +168,8 @@ const parameterValuesReducers = {
     }
     return newState
   },
-  [ADD_PARAMETER_TO_PANEL](state, action) {
+  /** @param {any} state @param {any} action */
+[ADD_PARAMETER_TO_PANEL](state, action) {
     const { name, parameterSetId } = action.payload
     return {
       ...state,
@@ -172,7 +182,8 @@ const parameterValuesReducers = {
       }
     }
   },
-  [REMOVE_PARAMETER_FROM_PANEL](state, { payload: { name, parameterSetId } }) {
+  /** @param {any} state @param {any} param1 */
+[REMOVE_PARAMETER_FROM_PANEL](state, { payload: { name, parameterSetId } }) {
     return {
       ...state,
       [name]: {
@@ -184,7 +195,8 @@ const parameterValuesReducers = {
       }
     }
   },
-  [RESET_PARAMETER_FROM_SNAPSHOT](state, { name, snapshot = {} }) {
+  /** @param {any} state @param {any} param1 */
+[RESET_PARAMETER_FROM_SNAPSHOT](state, { name, snapshot = {} }) {
     if (snapshot.values?.[name]) {
       return {
         ...state,
@@ -196,6 +208,7 @@ const parameterValuesReducers = {
   }
 }
 
+/** @param {any} state @param {any} name @param {any} parameterSetId */
 function cleanupState(state, name, parameterSetId) {
   if (
     state[name][parameterSetId]?.value === undefined &&

@@ -17,6 +17,7 @@
     returns your defaultValue.
 */
 
+/** @param {any} key */
 export function retrieveFromLocalStorage(
   key,
   { defaultValue, asJSON = false } = {}
@@ -41,6 +42,7 @@ export function retrieveFromLocalStorage(
 // will return the value if it's set, or undefined if not. But you probably don't care about the return.
 // if you set an undefined, it'll delete the key.
 
+/** @param {any} key @param {any} value */
 export function storeInLocalStorage(key, value) {
   try {
     if (value === undefined) {
@@ -57,6 +59,7 @@ export function storeInLocalStorage(key, value) {
 }
 
 // this is just a pretty wrapper so you don't have to call storeInLocalStorage(key, undefined) if you don't want to.
+/** @param {any} key */
 export function deleteFromLocalStorage(key) {
   return storeInLocalStorage(key, undefined)
 }

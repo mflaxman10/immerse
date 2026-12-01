@@ -10,6 +10,7 @@ import { SQL_EDITOR_TEST_ID_RESULTS_META } from "./constants"
 // TODO: Clean up/move this component when we remove the old SQL editor
 import SqlEditorDataViewerParent from "components/sql-editor/sql-editor-data-viewer-parent"
 
+/** @param {any} queryResults */
 export function resultsMetaText(queryResults, queryLimit = QUERY_LIMIT) {
   if (queryResults.results) {
     const { results } = queryResults
@@ -52,6 +53,7 @@ export function resultsMetaText(queryResults, queryLimit = QUERY_LIMIT) {
 
   return ""
 }
+/** @param {any} param0 */
 export default function SqlEditorResults({ queryResults, resultsTableHeight }) {
   return (
     <React.Fragment>

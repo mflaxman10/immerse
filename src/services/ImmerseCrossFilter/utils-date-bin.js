@@ -49,6 +49,7 @@ import {
 
 const { START_OF_WEEK } = available_feature_flags
 
+/** @type {any} */
 let WEEK_OPTIONS = null
 function getWeekOptions() {
   if (WEEK_OPTIONS === null) {
@@ -68,56 +69,69 @@ function getWeekOptions() {
 
 const startBinDispatch = {
   [MILLISECOND]: addMilliseconds,
-  [SECOND]: (d, m) => startOfSecond(addSeconds(d, m)),
-  [MINUTE]: (d, m) => startOfMinute(addMinutes(d, m)),
-  [HOUR]: (d, m) => startOfHour(addHours(d, m)),
-  [DAY]: (d, m) => startOfDay(addDays(d, m)),
-  [WEEK]: (d, m) => startOfWeek(addWeeks(d, m), getWeekOptions()),
-  [MONTH]: (d, m) => startOfMonth(addMonths(d, m)),
-  [QUARTER]: (d, m) => startOfQuarter(addQuarters(d, m)),
-  [YEAR]: (d, m) => startOfYear(addYears(d, m)),
-  [DECADE]: (d, m) => startOfDecade(addYears(d, m * 10))
+  [SECOND]: /** @param {any} d @param {any} m */
+(d, m) => startOfSecond(addSeconds(d, m)),
+  [MINUTE]: /** @param {any} d @param {any} m */
+(d, m) => startOfMinute(addMinutes(d, m)),
+  [HOUR]: /** @param {any} d @param {any} m */
+(d, m) => startOfHour(addHours(d, m)),
+  [DAY]: /** @param {any} d @param {any} m */
+(d, m) => startOfDay(addDays(d, m)),
+  [WEEK]: /** @param {any} d @param {any} m */
+(d, m) => startOfWeek(addWeeks(d, m), getWeekOptions()),
+  [MONTH]: /** @param {any} d @param {any} m */
+(d, m) => startOfMonth(addMonths(d, m)),
+  [QUARTER]: /** @param {any} d @param {any} m */
+(d, m) => startOfQuarter(addQuarters(d, m)),
+  [YEAR]: /** @param {any} d @param {any} m */
+(d, m) => startOfYear(addYears(d, m)),
+  [DECADE]: /** @param {any} d @param {any} m */
+(d, m) => startOfDecade(addYears(d, m * 10))
 }
 
 const endBinDispatch = {
-  [MILLISECOND]: (date) => date,
+  [MILLISECOND]: (/** @param {any} date */ (date) => date),
   [SECOND]: endOfSecond,
   [MINUTE]: endOfMinute,
   [HOUR]: endOfHour,
   [DAY]: endOfDay,
-  [WEEK]: (d) => endOfWeek(d, getWeekOptions()),
+  [WEEK]: (/** @param {any} d */ (d) => endOfWeek(d, getWeekOptions())),
   [MONTH]: endOfMonth,
   [QUARTER]: endOfQuarter,
   [YEAR]: endOfYear,
   [DECADE]: endOfDecade
 }
 
+/** @param {any} date */
 export function toFakeUTCDate(date) {
   return addMinutes(date, date.getTimezoneOffset())
 }
 
+/** @param {any} date */
 export function fromFakeUTCDate(date) {
   return addMinutes(date, -date.getTimezoneOffset())
 }
 
 const requiresUTC = new Set([DAY, WEEK, MONTH, QUARTER, YEAR, DECADE])
 
+/** @param {any} date @param {any} bin */
 export function makeBinEndDate(date, bin) {
   if (!requiresUTC.has(bin)) {
-    return endBinDispatch[bin](date)
+    return /** @type {any} */(endBinDispatch)[bin](date)
   }
   const utcDate = toFakeUTCDate(date)
-  const utcEndDate = endBinDispatch[bin](utcDate)
+  const utcEndDate = /** @type {any} */(endBinDispatch)[bin](utcDate)
   const endDate = fromFakeUTCDate(utcEndDate)
   return endDate
 }
 
+/** @param {any} date @param {any} bin @param {any} magnitude */
 export function makeBinStartDate(date, bin, magnitude) {
   if (!requiresUTC.has(bin)) {
-    return startBinDispatch[bin](date, magnitude)
+    return /** @type {any} */(startBinDispatch)[bin](date, magnitude)
   }
   const utcDate = toFakeUTCDate(date)
-  const utcStartDate = startBinDispatch[bin](utcDate, magnitude)
+  const utcStartDate = /** @type {any} */(startBinDispatch)[bin](utcDate, magnitude)
   const startDate = fromFakeUTCDate(utcStartDate)
   return startDate
 }

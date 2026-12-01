@@ -12,7 +12,7 @@ const errorActionTypes = {
 }
 
 export default function appErrorMiddleware() {
-  return ({ dispatch }) => (next) => (action) => {
+  return (/** @param {any} param0 */ ({ dispatch }) => (/** @param {any} next */ (next) => (/** @param {any} action */ (action) => {
     if (action.error && action.error instanceof DestroyedChartError) {
       // eslint-disable-next-line no-console
       console.warn(action.error)
@@ -25,11 +25,11 @@ export default function appErrorMiddleware() {
       return
     }
 
-    if (errorActionTypes[action.type]) {
+    if (/** @type {any} */(errorActionTypes)[action.type]) {
       dispatch(setAppError(action.type, action.error))
     }
 
     // eslint-disable-next-line consistent-return
     return next(action)
-  }
+  })))
 }

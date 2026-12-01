@@ -21,13 +21,15 @@ import SelectorPillWrapper from "components/selector-pill/selector-pill-wrapper"
 import { selectorShape } from "constants/prop-types"
 import { getFullColumnName } from "components/join-manager/utils"
 
+/** @param {any} param0 */
 function shouldStopAddingDimension({ option, chartType }) {
   return (
-    [CHART_TYPES.GEOHEAT, CHART_TYPES.CONTOUR].includes(chartType) ||
-    (!ALL_NUMERICAL_TYPES[option.type] && !TIME_UNITS[option.type])
+    [/** @type {any} */(CHART_TYPES).GEOHEAT, /** @type {any} */(CHART_TYPES).CONTOUR].includes(chartType) ||
+    (!/** @type {any} */(ALL_NUMERICAL_TYPES)[option.type] && !/** @type {any} */(TIME_UNITS)[option.type])
   )
 }
 
+/** @param {any} param0 */
 function shouldStopAddingMeasure({ option, hasActiveDimensions, chartType }) {
   if (chartType === "line2") {
     // line2 charts may have infinite number of measures
@@ -38,16 +40,17 @@ function shouldStopAddingMeasure({ option, hasActiveDimensions, chartType }) {
   // and the selected option is from a join, don't require a dimension to select
   // aggregation type.
   const isAutoAggregated =
-    [CHART_TYPES.BACKEND_CHOROPLETH, CHART_TYPES.LINEMAP].includes(chartType) &&
+    [/** @type {any} */(CHART_TYPES).BACKEND_CHOROPLETH, /** @type {any} */(CHART_TYPES).LINEMAP].includes(chartType) &&
     option.is_join
   return (
     chartType !== "number" &&
     (option.value === "*" ||
       (!hasActiveDimensions && !isAutoAggregated) ||
-      Boolean(TEXT_AND_BOOL_TYPES[option.type]))
+      Boolean(/** @type {any} */(TEXT_AND_BOOL_TYPES)[option.type]))
   )
 }
 
+/** @param {any} param0 */
 function shouldStopEditingSelector({ option, ...props }) {
   if (props.type === "measure") {
     return shouldStopAddingMeasure({ option, ...props })
@@ -57,7 +60,7 @@ function shouldStopEditingSelector({ option, ...props }) {
   return false
 }
 
-export const withStateContainer = (Component) => (props) => {
+export const withStateContainer = (/** @param {any} Component */ (Component) => (/** @param {any} props */ (props) => {
   const [editMode, setEditMode] = useState(false)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const [showCustom, setShowCustom] = useState(false)
@@ -65,7 +68,7 @@ export const withStateContainer = (Component) => (props) => {
   const [isPropagate, setPropagation] = useState(true)
   const [isStopPropagate, setStopPropagation] = useState(false)
 
-  const onOpenChange = (open) => setIsDropdownOpen(open)
+  const onOpenChange = (/** @param {any} open */ (open) => setIsDropdownOpen(open))
   const startEditingSelector = () => {
     if (props.dataSource) {
       setEditMode(true)
@@ -76,7 +79,7 @@ export const withStateContainer = (Component) => (props) => {
     setIsDropdownOpen(false)
     setShowCustom(false)
   }
-  const onKeyDown = (e) => {
+  const onKeyDown = (/** @param {any} e */ (e) => {
     if (isStopPropagate) {
       setStopPropagation(false)
     } else if (isPropagate) {
@@ -99,13 +102,13 @@ export const withStateContainer = (Component) => (props) => {
           return
       }
     }
-  }
-  const showCustomSQLSelector = (index) => {
+  })
+  const showCustomSQLSelector = (/** @param {any} index */ (index) => {
     setIsDropdownOpen(false)
     setShowCustomBinSettings(false)
     setShowCustom(true)
     props.createNewCustomSQL(index)
-  }
+  })
   const closeCustomSelector = () => {
     setIsDropdownOpen(true)
     setShowCustom(false)
@@ -142,9 +145,9 @@ export const withStateContainer = (Component) => (props) => {
       stopPropagation={stopPropagation}
     />
   )
-}
+}))
 
-export const onValueChange = ({ index, selector = {}, ...props }) => (
+export const onValueChange = (/** @param {any} param0 */ ({ index, selector = {}, ...props }) => (/** @param {any} option */ (
   option
 ) => {
   if (option) {
@@ -176,7 +179,7 @@ export const onValueChange = ({ index, selector = {}, ...props }) => (
   } else {
     props.removeSelector(index, selector)
   }
-}
+}))
 
 SelectorContainer.propTypes = {
   chartId: PropTypes.string.isRequired,
@@ -188,6 +191,7 @@ SelectorContainer.propTypes = {
   type: PropTypes.oneOf(["measure", "dimension", "postFilter"]).isRequired
 }
 
+/** @param {any} props */
 export function SelectorContainer(props) {
   return (
     <SelectorPillWrapper
@@ -233,6 +237,7 @@ SelectorPillContent.propTypes = {
   type: PropTypes.oneOf(["measure", "dimension", "postFilter"]).isRequired
 }
 
+/** @param {any} param0 */
 export function SelectorPillContent({ Popover, ...props }) {
   if (props.editMode || props.loading) {
     return (
@@ -303,8 +308,8 @@ export function SelectorPillContent({ Popover, ...props }) {
   }
 }
 
-const withOnValueChange = (Component) => (props) => (
+const withOnValueChange = (/** @param {any} Component */ (Component) => (/** @param {any} props */ (props) => (
   <Component {...props} onValueChange={onValueChange(props)} />
-)
+)))
 
 export default compose(withStateContainer, withOnValueChange)(SelectorContainer)

@@ -6,6 +6,7 @@ import { setLastFilteredSize } from "@heavyai/charting/src/core/core-async"
 import { process } from "utils/ImmerseSQLPlusPlus/parser"
 import { getJoinFilters } from "./ImmerseCrossFilter/ImmerseCrossFilterJoin"
 
+/** @param {any} tableName @param {any} filterStrings */
 function writeQuery(tableName, filterStrings = []) {
   let query = `SELECT COUNT(*) AS val FROM ${tableName}`
 
@@ -17,6 +18,7 @@ function writeQuery(tableName, filterStrings = []) {
   return process(query, { trackUsage: false })
 }
 
+/** @param {any} connector @param {any} crossfilter */
 export default function createGroupAll(connector, crossfilter) {
   const tableName = crossfilter.getDataSource()
 
@@ -28,7 +30,8 @@ export default function createGroupAll(connector, crossfilter) {
     return crossfilter.getId()
   }
 
-  function queryAsync(query, opts) {
+  /** @param {any} query @param {any} opts */
+function queryAsync(query, opts) {
     return crossfilter
       .queryAsync(
         query,
@@ -36,15 +39,15 @@ export default function createGroupAll(connector, crossfilter) {
           ...opts,
           logValues: {
             chartId: tableName,
-            dashboardId: getStore().getState().dashboard.id
+            dashboardId: /** @type {any} */(getStore()).getState().dashboard.id
           }
         },
         "count"
       )
-      .then((res) => {
+      .then((/** @param {any} res */ (res) => {
         setLastFilteredSize(crossfilter.getId(), res[0].val)
         return res[0].val
-      })
+      }))
   }
 
   function valueAsync(

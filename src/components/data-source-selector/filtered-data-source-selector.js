@@ -10,23 +10,25 @@ import {
 import { connect } from "react-redux"
 import { getTablesWithMeta } from "actions/tables-action-creators"
 
+/** @param {any} param0 @param {any} ownProps */
 export function mapStateToProps(
   { tables: { listWithMeta, loading, loaded } },
   ownProps
 ) {
-  const filteredList = listWithMeta.filter((a) =>
-    ownProps.dataSourceFilterFunc(a)
+  const filteredList = listWithMeta.filter((/** @param {any} a */ (a) =>
+    ownProps.dataSourceFilterFunc(a))
   )
   return {
-    tables: filteredList.map((table) => ({
+    tables: filteredList.map((/** @param {any} table */ (table) => ({
       value: table.name, // TODO(adb): deprecate
       label: table.name
-    })),
+    }))),
     loadingTables: loading,
     loadedTables: loaded
   }
 }
 
+/** @param {any} dispatch */
 export function mapDispatchToProps(dispatch) {
   return {
     getTables() {
@@ -35,7 +37,7 @@ export function mapDispatchToProps(dispatch) {
   }
 }
 
-export const FilteredDataSourceSelector = (props) => (
+export const FilteredDataSourceSelector = (/** @param {any} props */ (props) => (
   <BaseDataSourceSelector
     dataSource={props.dataSource}
     getTables={props.getTables}
@@ -48,9 +50,9 @@ export const FilteredDataSourceSelector = (props) => (
     loadingTables={props.loadingTables}
     loadedTables={props.loadedTables}
   />
-)
+))
 
-FilteredDataSourceSelector.propTypes = {
+;/** @type {any} */(FilteredDataSourceSelector).propTypes = {
   ...BaseDataSourceSelectorPropTypes,
   dataSourceFilterFunc: PropTypes.func.isRequired
 }

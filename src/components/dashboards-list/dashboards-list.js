@@ -18,12 +18,14 @@ import {
 
 const { SHOW_DASHBOARD_VERSIONS, LANDING_PAGE_PANELS } = available_feature_flags
 
+/** @param {any} searchVal */
 export function makeSearchFilter(searchVal) {
   return searchVal
-    ? (item) => searchFilter(searchVal.toLowerCase(), item)
+    ? (/** @param {any} item */ (item) => searchFilter(searchVal.toLowerCase(), item))
     : () => true
 }
 
+/** @param {any} term @param {any} item */
 function searchFilter(term, item) {
   const name = item.dashboard_name.toLowerCase() || ""
   const update_time = item.update_time || ""
@@ -37,10 +39,12 @@ function searchFilter(term, item) {
   )
 }
 
+/** @param {any} value */
 export function handleUntitledDashboard(value) {
   return value === "" ? "Untitled" : value
 }
 
+/** @param {any} col @param {any} sortCol @param {any} sortOrder */
 function getIcon(col, sortCol, sortOrder) {
   const res = {}
   if (col === sortCol) {
@@ -80,31 +84,32 @@ const defaultSortOrder = {
   update_time: 1
 }
 
+/** @param {any} props */
 export function DashboardsList(props) {
   const [sortCol, setSortCol] = useState("update_time")
   const [sortOrder, setSortOrder] = useState(1)
 
-  const changeSort = (col) => {
-    setSortOrder(sortCol === col ? -sortOrder : defaultSortOrder[col] || -1)
+  const changeSort = (/** @param {any} col */ (col) => {
+    setSortOrder(sortCol === col ? -sortOrder : /** @type {any} */(defaultSortOrder)[col] || -1)
     setSortCol(col)
-  }
+  })
 
   const [sortedList, setSortedList] = useState(props.list)
   useEffect(() => {
-    const listWithParsedSources = props.list.map((row) => ({
+    const listWithParsedSources = props.list.map((/** @param {any} row */ (row) => ({
       ...row,
       tableName:
         row && row.dashboard_metadata && row.dashboard_metadata.length
           ? JSON.parse(row.dashboard_metadata).table
           : null
-    }))
+    })))
 
     const filteredList =
       props.filters.length && props.filterEnabled
-        ? listWithParsedSources.filter((item) =>
-            props.filters.every((val) => {
+        ? listWithParsedSources.filter((/** @param {any} item */ (item) =>
+            props.filters.every((/** @param {any} val */ (val) => {
               const filterKey = Object.keys(val)[0]
-              const rowKey = filterTypesMap[filterKey]
+              const rowKey = /** @type {any} */(filterTypesMap)[filterKey]
               if (
                 rowKey === "update_time" &&
                 Array.isArray(val[filterKey]) &&
@@ -120,7 +125,7 @@ export function DashboardsList(props) {
                 return (
                   dashboardSources &&
                   dashboardSources.some(
-                    (dashboardSource) => val[filterKey][dashboardSource]
+                    (/** @param {any} dashboardSource */ (dashboardSource) => val[filterKey][dashboardSource])
                   )
                 )
               } else {
@@ -135,7 +140,7 @@ export function DashboardsList(props) {
                     return item[rowKey] === val[filterKey]
                 }
               }
-            })
+            })))
           )
         : listWithParsedSources
 
@@ -158,23 +163,23 @@ export function DashboardsList(props) {
     setAllSelected(
       sortedList.length > 0 &&
         props.selected.size >= sortedList.length &&
-        sortedList.every(({ dashboard_id }) => props.selected.has(dashboard_id))
+        sortedList.every((/** @param {any} param0 */ ({ dashboard_id }) => props.selected.has(dashboard_id)))
     )
   }, [sortedList, props.selected])
 
-  const toggleAllSelected = (evt) => {
+  const toggleAllSelected = (/** @param {any} evt */ (evt) => {
     if (evt.currentTarget.checked) {
       props.selectAllDashboardsInList(
-        sortedList.map(({ dashboard_id }) => dashboard_id)
+        sortedList.map((/** @param {any} param0 */ ({ dashboard_id }) => dashboard_id))
       )
       setAllSelected(true)
     } else {
       props.deselectAllDashboardsInList(
-        sortedList.map(({ dashboard_id }) => dashboard_id)
+        sortedList.map((/** @param {any} param0 */ ({ dashboard_id }) => dashboard_id))
       )
       setAllSelected(false)
     }
-  }
+  })
 
   return (
     <div className="dashboards-container">
@@ -261,8 +266,9 @@ export function DashboardsList(props) {
   )
 }
 
+/** @param {any} sortCol @param {any} sortOrder */
 export function makeListComparator(sortCol, sortOrder) {
-  return (a, b) => {
+  return /** @param {any} a @param {any} b */ (a, b) => {
     const aVal =
       a[sortCol] && a[sortCol].toLowerCase
         ? a[sortCol].toLowerCase()
@@ -281,6 +287,7 @@ export function makeListComparator(sortCol, sortOrder) {
   }
 }
 
+/** @param {any} param0 */
 function ListItems({
   canCreateDashboard,
   sharingEnabled,
@@ -295,7 +302,7 @@ function ListItems({
   const domRef = useRef(null)
   useEffect(() => {
     if (domRef.current) {
-      domRef.current.scrollToRow(0)
+      ;/** @type {any} */(domRef.current).scrollToRow(0)
     }
   }, [sortedList, sortCol, sortOrder, searchVal])
 

@@ -11,7 +11,7 @@ import { Tooltip } from "@rmwc/tooltip"
 import CohortDimensionSection from "components/new-filters/filter-panel/components/cohort-dimension-section"
 import { useJoinFromParameter } from "components/join-manager/use-join-from-parameter"
 
-const DataSourceHeader = ({
+const DataSourceHeader = (/** @param {any} param0 */ ({
   dataSource,
   onClick,
   dataSourceFilters,
@@ -24,7 +24,7 @@ const DataSourceHeader = ({
   changeCohortDimension
 }) => {
   const dataSourceHasFiltersEnabled = dataSourceFilters.some(
-    (filter) => filter.enabled
+    (/** @param {any} filter */ (filter) => filter.enabled)
   )
 
   const joinDataSource = useJoinFromParameter(dataSource)
@@ -38,7 +38,7 @@ const DataSourceHeader = ({
             <Switch
               disabled={dataSourceFilters.length === 0}
               checked={dataSourceHasFiltersEnabled}
-              onClick={(e) => {
+              onClick={(/** @param {any} e */ (e) => {
                 e.stopPropagation()
 
                 // Interacting with the Switch component lags significantly
@@ -46,7 +46,7 @@ const DataSourceHeader = ({
                 setTimeout(() => {
                   toggleFiltersForDataSource(!dataSourceHasFiltersEnabled)
                 }, 0)
-              }}
+              })}
             />
           </div>
           {dataSource && (
@@ -90,9 +90,9 @@ const DataSourceHeader = ({
       )}
     </div>
   )
-}
+})
 
-DataSourceHeader.propTypes = {
+;/** @type {any} */(DataSourceHeader).propTypes = {
   dataSource: PropTypes.string,
   dataSourceFilters: PropTypes.arrayOf(PropTypes.object),
   selectedFilterSet: PropTypes.shape({

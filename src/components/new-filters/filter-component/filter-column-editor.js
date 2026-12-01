@@ -118,7 +118,8 @@ class FilterColumnEditor extends PureComponent {
     allowedDataSources: []
   }
 
-  constructor(props) {
+  /** @param {any} props */
+constructor(props) {
     super(props)
 
     this.state = {
@@ -138,14 +139,14 @@ class FilterColumnEditor extends PureComponent {
     }
   }
 
-  onSelectRow = (selectedRow) => {
+  onSelectRow = (/** @param {any} selectedRow */ (selectedRow) => {
     this.props.actions.selectFilterColumn(
       this.props.existingFilterData,
       selectedRow,
       this.props.columnSelectAction,
       this.props.shouldAutoEnable
     )
-  }
+  })
 
   buildTableData = () => {
     const {
@@ -157,12 +158,13 @@ class FilterColumnEditor extends PureComponent {
       customSqlMetadata = []
     } = this.props
     // Assemble our table rows, showing just rows from active data sources
-    let tableData = this.state.activeDataSources.reduce((arr, source) => {
+    let tableData = this.state.activeDataSources.reduce(/** @param {any} arr @param {any} source */
+(arr, source) => {
       if (allDataSources[source]) {
-        const rows = allDataSources[source].columnMetadata.map((metadata) => ({
+        const rows = allDataSources[source].columnMetadata.map((/** @param {any} metadata */ (metadata) => ({
           ...metadata,
           source
-        }))
+        })))
         return [...arr, ...rows]
       }
       return arr
@@ -172,7 +174,7 @@ class FilterColumnEditor extends PureComponent {
     // if specified
     const cohortRowsFromAllowedDatasources = this.props.allowedDataSources
       .length
-      ? cohortRows.filter((cohort) => allowedDataSources.includes(cohort.table))
+      ? cohortRows.filter((/** @param {any} cohort */ (cohort) => allowedDataSources.includes(cohort.table)))
       : cohortRows
     tableData = tableData.concat(cohortRowsFromAllowedDatasources)
 
@@ -180,12 +182,13 @@ class FilterColumnEditor extends PureComponent {
 
     tableData = [
       ...sortedToTopOptions,
-      ...tableData.sort((a, b) => a.value.localeCompare(b.value))
+      ...tableData.sort(/** @param {any} a @param {any} b */
+(a, b) => a.value.localeCompare(b.value))
     ]
 
     // filter out unsupported data types specified by parent component
     if (dataTypeFilter) {
-      tableData = tableData.filter((row) => dataTypeFilter(row.type))
+      tableData = tableData.filter((/** @param {any} row */ (row) => dataTypeFilter(row.type)))
     }
 
     return tableData
@@ -223,7 +226,7 @@ class FilterColumnEditor extends PureComponent {
           filterCategoryColumnKey="type"
           getFilterCategory={getTypeCategory}
           getFilterCategoryLabel={(category) =>
-            DATA_TYPE_CATEGORY_TEXT[category]
+            /** @type {any} */(DATA_TYPE_CATEGORY_TEXT)[category]
           }
           getFilterCategoryIcon={(category) => <DataTypeIcon type={category} />}
           onSelectRow={this.onSelectRow}
@@ -255,6 +258,7 @@ class FilterColumnEditor extends PureComponent {
   }
 }
 
+/** @param {any} state */
 function mapStateToProps(state) {
   return {
     // Props from the redux state
@@ -265,7 +269,7 @@ function mapStateToProps(state) {
   }
 }
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = (/** @param {any} dispatch */ (dispatch) => ({
   actions: bindActionCreators(
     {
       getDataSourcesList,
@@ -275,6 +279,6 @@ const mapDispatchToProps = (dispatch) => ({
     },
     dispatch
   )
-})
+}))
 
 export default connect(mapStateToProps, mapDispatchToProps)(FilterColumnEditor)

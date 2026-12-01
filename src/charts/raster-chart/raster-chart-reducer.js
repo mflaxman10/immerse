@@ -38,7 +38,8 @@ import { clampDggsResolution, getLayerDggs, normalizeLegacyDggs } from "./dggs"
  * charts) or the chart itself (single-layer charts). Never touches
  * dataSource, dimensions or omnifilters — dggs is pure layer settings state.
  */
-const updateChartDggs = (chart, layerIndex, updater) => {
+const updateChartDggs = /** @param {any} chart @param {any} layerIndex @param {any} updater */
+(chart, layerIndex, updater) => {
   const layers = chart.layers
   const isMultilayer = Array.isArray(layers) && layers.length > 1
 
@@ -61,14 +62,14 @@ const updateChartDggs = (chart, layerIndex, updater) => {
     const chartUpdate = {}
     if (mirrorToChart) {
       if (next) {
-        chartUpdate.dggs = next
+        ;/** @type {any} */(chartUpdate).dggs = next
       }
     }
     const updatedChart = {
       ...chart,
       ...chartUpdate,
       layers: adjust(
-        (layer) => {
+        (/** @param {any} layer */ (layer) => {
           const updated = { ...layer }
           if (next) {
             updated.dggs = next
@@ -76,7 +77,7 @@ const updateChartDggs = (chart, layerIndex, updater) => {
             delete updated.dggs
           }
           return updated
-        },
+        }),
         targetIndex,
         layers
       )
@@ -98,11 +99,13 @@ const updateChartDggs = (chart, layerIndex, updater) => {
   return updated
 }
 
-const mergeAtIndex = (index, updates, collection) =>
+const mergeAtIndex = /** @param {any} index @param {any} updates @param {any} collection */
+(index, updates, collection) =>
   over(lensIndex(index), mergeR(updates), collection)
 
 export default {
-  [ActionTypes.UPDATE_RASTER_CHART](state, { chartId, updates }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_RASTER_CHART](state, { chartId, updates }) {
     return {
       ...state,
       [chartId]: {
@@ -111,7 +114,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_DENSITY_ACCUMULATOR](
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_DENSITY_ACCUMULATOR](
     state,
     { chartId, updates: { densityAccumulatorEnabled } }
   ) {
@@ -126,7 +130,8 @@ export default {
       }
     }
   },
-  [ActionTypes.REMOVE_RASTER_CHART_MEASURE](state, { chartId, index }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.REMOVE_RASTER_CHART_MEASURE](state, { chartId, index }) {
     const chart = state[chartId]
     const { color, type, autoSize, measures, densityAccumulatorEnabled } = chart
     const { name, isRequired } = measures[index]
@@ -155,7 +160,8 @@ export default {
       }
     }
   },
-  [ActionTypes.REMOVE_RASTER_CHART_DIMENSION](state, { chartId, index }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.REMOVE_RASTER_CHART_DIMENSION](state, { chartId, index }) {
     const chart = state[chartId]
     const dimensions = remove(index, 1, chart.dimensions)
     // NOTE: It appears there currently is not support for a chart with 1 optional dimension. The only chart that requires this is backend choropleth, so for now we can work around this limitation by simply pushing a dimension onto the dims array if the chart is choropleth and length is 0. A better solution would be to separate number of dimensions with whether or not a dimension is required.
@@ -192,7 +198,8 @@ export default {
       }
     }
   },
-  [ActionTypes.REMOVE_RASTER_CHART_POST_FILTER](state, { chartId, index }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.REMOVE_RASTER_CHART_POST_FILTER](state, { chartId, index }) {
     const chart = state[chartId]
     const layers = chart.layers
     const currentLayer = chart.currentLayer || 0
@@ -257,7 +264,8 @@ export default {
       }
     }
   },
-  [ActionTypes.ADD_RASTER_CHART_MEASURE](state, { chartId, index, measure }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.ADD_RASTER_CHART_MEASURE](state, { chartId, index, measure }) {
     const { measures, ...chart } = state[chartId]
     const targetMeasure = measures[index]
     const sizeRangeDefault =
@@ -296,7 +304,8 @@ export default {
       }
     }
   ),
-  [ActionTypes.SET_LAYER_LABEL](
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.SET_LAYER_LABEL](
     state,
     { chartId, currentLayerIndex, labelText }
   ) {
@@ -315,7 +324,8 @@ export default {
       }
     }
   },
-  [ActionTypes.ADD_RASTER_CHART_POST_FILTER](
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.ADD_RASTER_CHART_POST_FILTER](
     state,
     { chartId, index, selector }
   ) {
@@ -367,7 +377,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_COLOR_LEGEND](state, { chartId, updates, legendIndex }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_COLOR_LEGEND](state, { chartId, updates, legendIndex }) {
     const chart = state[chartId]
     const layers = chart.layers
     const currentLayer = chart.currentLayer || 0
@@ -377,7 +388,7 @@ export default {
         ...state,
         [chartId]: {
           ...chart,
-          layers: adjust((l) => ({ ...l, ...updates }), currentLayer, layers)
+          layers: adjust((/** @param {any} l */ (l) => ({ ...l, ...updates })), currentLayer, layers)
         }
       }
     } else if (currentLayer === "master" && typeof legendIndex === "number") {
@@ -385,7 +396,7 @@ export default {
         ...state,
         [chartId]: {
           ...chart,
-          layers: adjust((l) => ({ ...l, ...updates }), legendIndex, layers)
+          layers: adjust((/** @param {any} l */ (l) => ({ ...l, ...updates })), legendIndex, layers)
         }
       }
     } else {
@@ -399,7 +410,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_CHART_LAYER](state, { chartId, updates, layerIndex }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_CHART_LAYER](state, { chartId, updates, layerIndex }) {
     const chart = state[chartId]
     const layers = chart.layers
     const currentLayer = chart.currentLayer || 0
@@ -409,7 +421,7 @@ export default {
         ...state,
         [chartId]: {
           ...chart,
-          layers: adjust((l) => ({ ...l, ...updates }), currentLayer, layers)
+          layers: adjust((/** @param {any} l */ (l) => ({ ...l, ...updates })), currentLayer, layers)
         }
       }
     } else if (currentLayer === "master" && typeof layerIndex === "number") {
@@ -417,7 +429,7 @@ export default {
         ...state,
         [chartId]: {
           ...chart,
-          layers: adjust((l) => ({ ...l, ...updates }), layerIndex, layers)
+          layers: adjust((/** @param {any} l */ (l) => ({ ...l, ...updates })), layerIndex, layers)
         }
       }
     } else {
@@ -431,14 +443,15 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_RASTER_CHART_MEASURE](state, { chartId, index, setter }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_RASTER_CHART_MEASURE](state, { chartId, index, setter }) {
     const chart = state[chartId]
     const measures = over(lensIndex(index), setter, chart.measures)
     const measure = measures[index]
     // If using a join for choropleth or line map, query is auto aggregated by geometry rowid
     const isAutoAgged =
       measure.is_join &&
-      [CHART_TYPES.BACKEND_CHOROPLETH, CHART_TYPES.LINEMAP].includes(chart.type)
+      [/** @type {any} */(CHART_TYPES).BACKEND_CHOROPLETH, /** @type {any} */(CHART_TYPES).LINEMAP].includes(chart.type)
     const isAgg =
       chart.dimensions.filter(isSelectorUsable).length || isAutoAgged
 
@@ -478,7 +491,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_RASTER_CHART_POST_FILTER](
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_RASTER_CHART_POST_FILTER](
     state,
     { chartId, index, setter }
   ) {
@@ -495,7 +509,7 @@ export default {
         ...state,
         [chartId]: {
           ...chart,
-          layers: adjust((l) => ({ ...l, postFilters }), currentLayer, layers),
+          layers: adjust((/** @param {any} l */ (l) => ({ ...l, postFilters })), currentLayer, layers),
           postFilters
         }
       }
@@ -509,7 +523,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_RASTER_GEOHEAT_DIMENSION](
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_RASTER_GEOHEAT_DIMENSION](
     state,
     { chartId, index, setter }
   ) {
@@ -523,7 +538,8 @@ export default {
       }
     }
   },
-  [SELECT_GEO_JOIN_DATA_SOURCE](state, { chartId, dataSource }) {
+  /** @param {any} state @param {any} param1 */
+[SELECT_GEO_JOIN_DATA_SOURCE](state, { chartId, dataSource }) {
     const chart = state[chartId]
     return {
       ...state,
@@ -533,7 +549,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_GEO_JOIN_COLUMN](state, { chartId, column }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_GEO_JOIN_COLUMN](state, { chartId, column }) {
     const chart = state[chartId]
     return {
       ...state,
@@ -543,14 +560,16 @@ export default {
       }
     }
   },
-  [ActionTypes.REMOVE_GEO_JOIN_DATA_SOURCE](state, { chartId }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.REMOVE_GEO_JOIN_DATA_SOURCE](state, { chartId }) {
     const chart = dissoc("geoJoin", state[chartId])
     return {
       ...state,
       [chartId]: chart
     }
   },
-  [ActionTypes.UPDATE_RASTER_LAYER_FILTERS](
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_RASTER_LAYER_FILTERS](
     state,
     { chartId, layerId, filters }
   ) {
@@ -572,7 +591,7 @@ export default {
         ...state,
         [chartId]: {
           ...chart,
-          layers: chart.layers.map((layer) => {
+          layers: chart.layers.map((/** @param {any} layer */ (layer) => {
             if (layer.filters) {
               return {
                 ...layer,
@@ -581,14 +600,15 @@ export default {
             } else {
               return layer
             }
-          })
+          }))
         }
       }
     } else {
       return state
     }
   },
-  [ActionTypes.UPDATE_MEASURES_DOMAINS](state, { chartId, domains }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_MEASURES_DOMAINS](state, { chartId, domains }) {
     return reduce(
       (nextState, domain) => {
         const { measures, ...chart } = nextState[chartId]
@@ -645,7 +665,8 @@ export default {
       domains
     )
   },
-  [ActionTypes.CLEAR_RASTER_MAP_ZOOM_CENTER](state, { chartId }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.CLEAR_RASTER_MAP_ZOOM_CENTER](state, { chartId }) {
     const chart = state[chartId]
 
     return {
@@ -656,7 +677,8 @@ export default {
       }
     }
   },
-  [ActionTypes.TOGGLE_LINKED_ZOOM](state, { chartId, linkedZoom }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.TOGGLE_LINKED_ZOOM](state, { chartId, linkedZoom }) {
     const chart = state[chartId]
     return {
       ...state,
@@ -666,7 +688,8 @@ export default {
       }
     }
   },
-  [ActionTypes.ADD_POPUP_COLUMN](state, { chartId, column }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.ADD_POPUP_COLUMN](state, { chartId, column }) {
     const hoverSelectedColumns = Array.from(state[chartId].hoverSelectedColumns)
     const dimensions = Array.from(state[chartId].dimensions).filter(
       isSelectorUsable
@@ -706,7 +729,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_POPUP_COLUMN](state, { chartId, updatedColumn }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_POPUP_COLUMN](state, { chartId, updatedColumn }) {
     const hoverSelectedColumns = Array.from(state[chartId].hoverSelectedColumns)
     const measures = Array.from(state[chartId].measures)
 
@@ -780,7 +804,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_POPUP_COLUMNS](state, { chartId, hoverSelectedColumns }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_POPUP_COLUMNS](state, { chartId, hoverSelectedColumns }) {
     return {
       ...state,
       [chartId]: {
@@ -789,7 +814,8 @@ export default {
       }
     }
   },
-  [ActionTypes.REMOVE_POPUP_COLUMN](state, { chartId, column }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.REMOVE_POPUP_COLUMN](state, { chartId, column }) {
     const hoverSelectedColumns = Array.from(state[chartId].hoverSelectedColumns)
 
     const removeColumnIndex = hoverSelectedColumns.findIndex(
@@ -813,7 +839,8 @@ export default {
       }
     }
   },
-  [ActionTypes.UPDATE_POPUP_COLUMN_FORMAT](
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.UPDATE_POPUP_COLUMN_FORMAT](
     state,
     { chartId, selectedColumn, columnFormat }
   ) {
@@ -821,7 +848,7 @@ export default {
 
     // Right now, we update format for all duplicate columns even they have different aggregate value.
     const updatedHoverSelectedColumns = chart.hoverSelectedColumns.map(
-      (hsc) => {
+      (/** @param {any} hsc */ (hsc) => {
         if (hsc.value === selectedColumn.value) {
           return {
             ...hsc,
@@ -830,7 +857,7 @@ export default {
         } else {
           return hsc
         }
-      }
+      })
     )
 
     return {
@@ -841,7 +868,8 @@ export default {
       }
     }
   },
-  [ActionTypes.SET_PRIORITIZED_COLOR](state, { chartId, option }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.SET_PRIORITIZED_COLOR](state, { chartId, option }) {
     // assumes there can be multiple prioritized color category
     let prioritizedColor = state[chartId].color.prioritizedColor
       ? Array.from(state[chartId].color.prioritizedColor)
@@ -862,7 +890,8 @@ export default {
       }
     }
   },
-  [ActionTypes.CONTOUR_INTERVALS_CHANGED](
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.CONTOUR_INTERVALS_CHANGED](
     state,
     { chartId, intervalSize, intervalSubdivisions }
   ) {
@@ -883,7 +912,8 @@ export default {
     }
   },
 
-  [ActionTypes.CONTOUR_MAJOR_INTERVAL_SETTINGS_CHANGED](
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.CONTOUR_MAJOR_INTERVAL_SETTINGS_CHANGED](
     state,
     { chartId, updates }
   ) {
@@ -899,7 +929,8 @@ export default {
       }
     }
   },
-  [ActionTypes.CONTOUR_MINOR_INTERVAL_SETTINGS_CHANGED](
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.CONTOUR_MINOR_INTERVAL_SETTINGS_CHANGED](
     state,
     { chartId, updates }
   ) {
@@ -915,7 +946,8 @@ export default {
       }
     }
   },
-  [ActionTypes.CONTOUR_GRID_CELL_SETTINGS_CHANGED](
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.CONTOUR_GRID_CELL_SETTINGS_CHANGED](
     state,
     { chartId, field, value }
   ) {
@@ -931,7 +963,8 @@ export default {
       }
     }
   },
-  [ActionTypes.SET_DGGS_CONFIG](state, { chartId, config, layerIndex }) {
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.SET_DGGS_CONFIG](state, { chartId, config, layerIndex }) {
     const chart = state[chartId]
     if (!chart) {
       return state
@@ -954,7 +987,8 @@ export default {
       )
     }
   },
-  [ActionTypes.SET_DGGS_RESOLUTION](
+  /** @param {any} state @param {any} param1 */
+[ActionTypes.SET_DGGS_RESOLUTION](
     state,
     { chartId, resolution, layerIndex }
   ) {
@@ -964,7 +998,7 @@ export default {
     }
     return {
       ...state,
-      [chartId]: updateChartDggs(chart, layerIndex, (current) => {
+      [chartId]: updateChartDggs(chart, layerIndex, (/** @param {any} current */ (current) => {
         if (!current) {
           // resolution only has meaning on top of an existing config
           return current
@@ -973,7 +1007,7 @@ export default {
           ...current,
           resolution: clampDggsResolution(current.system, resolution)
         }
-      })
+      }))
     }
   },
   [ActionTypes.ADD_CROSS_SECTION_LINE_SELECTION]: produce(

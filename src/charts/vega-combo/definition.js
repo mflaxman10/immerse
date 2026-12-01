@@ -42,12 +42,13 @@ const vegaComboChartDefinition = {
   Component: VegaComboChart,
   iconId: "icon-chart-vega-combo",
   exportChartData: {
-    exportChartData: (chart, doExport) => {
+    exportChartData: /** @param {any} chart @param {any} doExport */
+(chart, doExport) => {
       const data = chart.data
       // export each layer as its own file
       const zip = new JSZip()
 
-      const getSelectorLabelWithAgg = (selector) => {
+      const getSelectorLabelWithAgg = (/** @param {any} selector */ (selector) => {
         // Count is the only one that won't hav a column
         if (!selector?.column && selector?.type !== "count") {
           return null
@@ -63,21 +64,24 @@ const vegaComboChartDefinition = {
 
           return agg ? `${columnLabel}(${agg})` : columnLabel
         }
-      }
+      })
 
-      data.focus.forEach((layerBeats, index) => {
+      data.focus.forEach(/** @param {any} layerBeats @param {any} index */
+(layerBeats, index) => {
         const layerData = getLatestBeatData(layerBeats).table
 
         const dataSelection = chart.dataSelections[index]
 
         const dimensionLabelEntries = dataSelection.dimensions.xAxis.map(
-          (d, idx) => [
+          /** @param {any} d @param {any} idx */
+(d, idx) => [
             `dimension${idx}`,
             getSelectorLabelWithAgg(d) ?? `dimension${idx}`
           ]
         )
         const measureLabelEntries = dataSelection.measures.size.map(
-          (m, idx) => [
+          /** @param {any} m @param {any} idx */
+(m, idx) => [
             `measure${idx}`,
             getSelectorLabelWithAgg(m) ?? `measure${idx}`
           ]
@@ -162,7 +166,8 @@ const vegaComboChartDefinition = {
   initialChartData: { isNotDc: true },
   addons: [VEGA_COMBO_CHART_ADDON_CROSSFILTER_REPLAY],
   ChartSettingsComponent: VegaComboChartSettings,
-  DataSelectionPanel: function VegaDataSelectionPanelWrapper({
+  DataSelectionPanel: /** @param {any} param0 */
+function VegaDataSelectionPanelWrapper({
     id,
     chart,
     tablePreview

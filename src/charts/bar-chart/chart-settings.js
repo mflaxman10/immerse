@@ -17,12 +17,13 @@ import { useOnValueChangeWithPercentageView } from "charts/utils/shared-chart-se
 
 const first = find(lensIndex(0))
 
+/** @param {any} list */
 function getFirst(list) {
   const newList = first(list)
   return newList ? [newList] : []
 }
 
-const BarChartSettings = (props) => {
+const BarChartSettings = (/** @param {any} props */ (props) => {
   const { chart: { percentageViewEnabled = false } = {} } = props
 
   const onValueChangeWithPercentageView = useOnValueChangeWithPercentageView(
@@ -79,6 +80,6 @@ const BarChartSettings = (props) => {
       />
     </div>
   )
-}
+})
 
 export default BarChartSettings

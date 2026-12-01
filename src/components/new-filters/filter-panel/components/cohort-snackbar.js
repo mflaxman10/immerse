@@ -7,7 +7,7 @@ import SuccessIcon from "components/svg-icons/icon-success"
 
 import "./cohort-snackbar.scss"
 
-export const CohortSnackbar = ({ cohortApplied }) => (
+export const CohortSnackbar = (/** @param {any} param0 */ ({ cohortApplied }) => (
   <div className="cohort-snackbar">
     <div className="cohort-snackbar-icon">
       <SuccessIcon />
@@ -19,9 +19,9 @@ export const CohortSnackbar = ({ cohortApplied }) => (
       } successfully`}</span>
     </div>
   </div>
-)
+))
 
-CohortSnackbar.propTypes = {
+;/** @type {any} */(CohortSnackbar).propTypes = {
   cohortApplied: PropTypes.bool
 }
 

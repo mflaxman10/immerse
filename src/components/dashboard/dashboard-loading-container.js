@@ -11,7 +11,7 @@ const propTypes = {
   params: PropTypes.object
 }
 
-const mapStateToProps = ({
+const mapStateToProps = (/** @param {any} param0 */ ({
   dashboard: {
     loadState: { complete },
     selectedTabId,
@@ -21,7 +21,7 @@ const mapStateToProps = ({
   loadComplete: complete,
   selectedTabId,
   tabs
-})
+}))
 
 export default compose(
   setPropTypes(propTypes),

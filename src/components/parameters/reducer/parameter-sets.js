@@ -19,9 +19,10 @@ const parameterSetsReducers = {
   [REMOVE_ALL_PARAMETER_SETS]() {
     return INITIAL
   },
-  [RESET_PARAMETER_SETS_FROM_SNAPSHOT]: (state, { snapshot = INITIAL }) =>
-    snapshot,
-  [ADD_PARAMETER_SET](state, action) {
+  [RESET_PARAMETER_SETS_FROM_SNAPSHOT]: (/** @param {any} state */ (state, { snapshot = INITIAL }) =>
+    snapshot),
+  /** @param {any} state @param {any} action */
+[ADD_PARAMETER_SET](state, action) {
     const {
       name = "Parameter set",
       id,
@@ -34,27 +35,31 @@ const parameterSetsReducers = {
       [id]: { name, id, parent, tabId, showHidden }
     }
   },
-  [SET_HIDE_HIDDEN_PARAMETER_SET]: (state, { id, hideHidden }) => ({
+  [SET_HIDE_HIDDEN_PARAMETER_SET]: /** @param {any} state @param {any} param1 */
+(state, { id, hideHidden }) => ({
     ...state,
     [id]: {
       ...state[id],
       hideHidden
     }
   }),
-  [RENAME_PARAMETER_SET](state, action) {
+  /** @param {any} state @param {any} action */
+[RENAME_PARAMETER_SET](state, action) {
     const { name, id } = action.payload
     return {
       ...state,
       [id]: { ...state[id], name, id }
     }
   },
-  [REMOVE_PARAMETER_SETS](state, action) {
+  /** @param {any} state @param {any} action */
+[REMOVE_PARAMETER_SETS](state, action) {
     const { sets = [] } = action.payload
     const newState = { ...state }
-    sets.forEach((id) => delete newState[id])
+    sets.forEach((/** @param {any} id */ (id) => delete newState[id]))
     return newState
   },
-  [DUPLICATE_PARAMETER_SET](state, action) {
+  /** @param {any} state @param {any} action */
+[DUPLICATE_PARAMETER_SET](state, action) {
     const { id, newId, tabId } = action.payload
     return {
       ...state,

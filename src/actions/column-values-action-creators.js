@@ -24,14 +24,16 @@ import {
   available_feature_flags
 } from "components/control-panel/featureflags"
 
-const startDistinctColumnValues = (dataSource, column, requestTime) => ({
+const startDistinctColumnValues = /** @param {any} dataSource @param {any} column @param {any} requestTime */
+(dataSource, column, requestTime) => ({
   type: START_GET_DISTINCT_COLUMN_VALUES_REQUEST,
   dataSource,
   column,
   requestTime
 })
 
-const getDistinctColumnValuesSuccess = (
+const getDistinctColumnValuesSuccess = /** @param {any} dataSource @param {any} column @param {any} data @param {any} requestTime */
+(
   dataSource,
   column,
   data,
@@ -44,21 +46,24 @@ const getDistinctColumnValuesSuccess = (
   requestTime
 })
 
-const getDistinctColumnValuesError = (dataSource, column, error) => ({
+const getDistinctColumnValuesError = /** @param {any} dataSource @param {any} column @param {any} error */
+(dataSource, column, error) => ({
   type: GET_DISTINCT_COLUMN_VALUES_ERROR,
   dataSource,
   column,
   error
 })
 
-const getColumnMinMaxSuccess = (dataSource, column, data) => ({
+const getColumnMinMaxSuccess = /** @param {any} dataSource @param {any} column @param {any} data */
+(dataSource, column, data) => ({
   type: GET_COLUMN_MIN_MAX_SUCCESS,
   dataSource,
   column,
   data
 })
 
-const getColumnMinMaxError = (dataSource, column, error) => ({
+const getColumnMinMaxError = /** @param {any} dataSource @param {any} column @param {any} error */
+(dataSource, column, error) => ({
   type: GET_COLUMN_MIN_MAX_ERROR,
   dataSource,
   column,
@@ -67,7 +72,7 @@ const getColumnMinMaxError = (dataSource, column, error) => ({
 
 const FAKE_FILTER_PANEL_CHART = "FAKE_FILTER_PANEL_CHART"
 
-export const getDistinctColumnValues = ({
+export const getDistinctColumnValues = (/** @param {any} param0 */ ({
   dataSource,
   column,
   searchTerm,
@@ -91,7 +96,7 @@ export const getDistinctColumnValues = ({
   )
 
   if (
-    getFeatureFlag(available_feature_flags.FILTERS_ACCEPT_FILTERS) &&
+    getFeatureFlag(/** @type {any} */(available_feature_flags).FILTERS_ACCEPT_FILTERS) &&
     crossfilter &&
     !ignoreAllFilters
   ) {
@@ -114,9 +119,9 @@ export const getDistinctColumnValues = ({
 
   const cachedQuery = makeCached(
     enqueue(
-      async ({ query }) => {
+      (/** @param {any} param0 */ async ({ query }) => {
         return connector.queryAsync(query)
-      },
+      }),
       {
         key: `getDistinctColumnValues`,
         delay: 200,
@@ -126,7 +131,7 @@ export const getDistinctColumnValues = ({
     {
       maxCacheSize: 100,
       keyAge: 60 * 60 * 1000, // 1 hour
-      memoizer: ({ query }) => query,
+      memoizer: (/** @param {any} param0 */ ({ query }) => query),
       cache: getSharedCache("getDistinctColumnValues")
     }
   )
@@ -134,11 +139,11 @@ export const getDistinctColumnValues = ({
   const query = `SELECT ${column} as col, count(*) as num FROM ${dataSource} ${whereClause} group by col order by num desc limit ${limit}`
   const cardinalityQuery = `SELECT approx_count_distinct(${column}) as num FROM ${dataSource}`
 
-  return async (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ async (dispatch, getState, services) => {
     try {
       let cardinality = 0
       const max_cardinality = getFeatureFlag(
-        available_feature_flags.AUTOCOMPLETE_TABLE_LIMIT
+        /** @type {any} */(available_feature_flags).AUTOCOMPLETE_TABLE_LIMIT
       )
 
       if (max_cardinality >= 0) {
@@ -148,7 +153,7 @@ export const getDistinctColumnValues = ({
             connector
           })
 
-          if (cardinality[0].num > max_cardinality) {
+          if (/** @type {any} */(cardinality)[0].num > max_cardinality) {
             return
           }
         } catch (e) {
@@ -167,25 +172,27 @@ export const getDistinctColumnValues = ({
       dispatch(getDistinctColumnValuesError(dataSource, column, e, requestTime))
     }
   }
-}
+})
 
-export const clearDistinctColumnValues = (dataSource, column) => ({
+export const clearDistinctColumnValues = /** @param {any} dataSource @param {any} column */
+(dataSource, column) => ({
   type: CLEAR_DISTINCT_COLUMN_VALUES,
   dataSource,
   column
 })
 
-export const getColumnMinMax = (dataSource, column) => {
+export const getColumnMinMax = /** @param {any} dataSource @param {any} column */
+(dataSource, column) => {
   const query = `SELECT min(${column}) as '${column}_min', max(${column}) as '${column}_max' FROM ${dataSource}`
-  return function executeSQLThunk(dispatch, getState, services) {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ function executeSQLThunk(dispatch, getState, services) {
     return services
       .get("DbCon")
       .queryAsync(process(query, { trackUsage: false }))
-      .then((data) => {
+      .then((/** @param {any} data */ (data) => {
         dispatch(getColumnMinMaxSuccess(dataSource, column, data))
-      })
-      .catch((error) => {
+      }))
+      .catch((/** @param {any} error */ (error) => {
         dispatch(getColumnMinMaxError(dataSource, column, error))
-      })
+      }))
   }
 }

@@ -3,8 +3,9 @@
 
 import { isMultiLayer } from "charts/raster-chart/raster-utils"
 
+/** @param {any} chartId @param {any} mapZoomCenter */
 export function setChartZoom(chartId, mapZoomCenter) {
-  return async (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ async (dispatch, getState, services) => {
     const chart = getState().charts[chartId]
 
     if (chart === undefined || !isMultiLayer(chart.type)) {

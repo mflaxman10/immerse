@@ -4,7 +4,7 @@
 import { rasterLayer } from "@heavyai/charting"
 
 export const pointMapChart = {
-  getLayerAt: (i) => pointMapChart.layers[i],
+  getLayerAt: (/** @param {any} i */ (i) => pointMapChart.layers[i]),
   dimensions: [
     {
       inactive: false,

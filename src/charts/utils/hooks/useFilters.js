@@ -11,12 +11,12 @@ import {
 import { useStaticValue } from "hooks"
 
 export const useAllFilters = () => {
-  return useSelector((state) => state.omnifilters)
+  return useSelector((state) => /** @type {any} */(state).omnifilters)
 }
 
 export const useEnabledFilters = () => {
   const allFilters = useAllFilters()
-  return allFilters.filter((fm) => fm.enabled)
+  return allFilters.filter((/** @param {any} fm */ (fm) => fm.enabled))
 }
 
 // PLEASE NOTE - this hook is -very- noisy and prone to re-firing even when the data hasn't changed.
@@ -58,7 +58,7 @@ export const useChartFilters = ({
   return chartFilters
 }
 
-export const useDashboardFilters = ({
+export const useDashboardFilters = (/** @param {any} param0 */ ({
   table,
   excludeFilters: givenExcludeFilters = []
 } = {}) => {
@@ -77,4 +77,4 @@ export const useDashboardFilters = ({
   }, [table, excludeFilters, omnifilters])
 
   return dashboardFilters
-}
+})

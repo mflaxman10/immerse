@@ -20,13 +20,15 @@ const blacklist = {
   [SET_CHART_DATA_ERROR]: true
 }
 
-const isUpdateFilterAction = ({ type, payload }) =>
-  type === ActionTypes.UPDATE_CHART && payload.filters
+const isUpdateFilterAction = (/** @param {any} param0 */ ({ type, payload }) =>
+  type === ActionTypes.UPDATE_CHART && payload.filters)
 
-const isChartWithNoType = (chart, { chartType }) =>
+const isChartWithNoType = /** @param {any} chart @param {any} param1 */
+(chart, { chartType }) =>
   !chart || (!chart.type && !chartType)
 
-const hasFixedSortError = (state, action) => {
+const hasFixedSortError = /** @param {any} state @param {any} action */
+(state, action) => {
   const chart = state[action.chartId || action.id]
   if (chart.hasError === "sort") {
     const { payload, type } = action
@@ -38,10 +40,11 @@ const hasFixedSortError = (state, action) => {
   }
 }
 
-const shouldBypassErrorChecking = (state, action) => {
+const shouldBypassErrorChecking = /** @param {any} state @param {any} action */
+(state, action) => {
   const chart = state[action.chartId || action.id]
   return (
-    blacklist[action.type] ||
+    /** @type {any} */(blacklist)[action.type] ||
     isChartWithNoType(chart, action) ||
     isVegaChart(chart.type) ||
     isUpdateFilterAction(action) ||
@@ -49,6 +52,7 @@ const shouldBypassErrorChecking = (state, action) => {
   )
 }
 
+/** @param {any} state @param {any} action @param {any} oldState */
 export default function chartsErrorCheckReducer(state, action, oldState) {
   const chartId = action.chartId || action.id
   const chart = state[chartId]

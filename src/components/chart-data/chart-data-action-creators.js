@@ -11,8 +11,8 @@ import {
 
 export const initializeChartData = () => ({ type: INITIALIZE_CHART_DATA })
 
-export const saveChartData = ({ chartId, token, data }) => {
-  return async (dispatch, getState) => {
+export const saveChartData = (/** @param {any} param0 */ ({ chartId, token, data }) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const existingData = getState().chartData?.[chartId]?.[token]
     if (existingData !== data) {
       await dispatch({
@@ -22,9 +22,9 @@ export const saveChartData = ({ chartId, token, data }) => {
       postChartDataNotification(chartId)
     }
   }
-}
+})
 
-export const deleteChartData = (chartId) => ({
+export const deleteChartData = (/** @param {any} chartId */ (chartId) => ({
   type: DELETE_CHART_DATA,
   payload: { chartId }
-})
+}))

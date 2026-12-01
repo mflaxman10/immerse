@@ -3,6 +3,7 @@
 
 import { namedMeasures } from "constants/charts"
 
+/** @param {any} measure @param {any} chartType @param {any} i @param {any} dimensions */
 export function addUniqueAggtypeMeasure(measure, chartType, i, dimensions) {
   return {
     expression: measure.value,
@@ -16,6 +17,7 @@ export function addUniqueAggtypeMeasure(measure, chartType, i, dimensions) {
   }
 }
 
+/** @param {any} measure @param {any} chartType @param {any} i @param {any} dimensions */
 export function addMedianAggtypeMeasure(measure, chartType, i, dimensions) {
   return {
     expression: measure.value,
@@ -29,6 +31,7 @@ export function addMedianAggtypeMeasure(measure, chartType, i, dimensions) {
   }
 }
 
+/** @param {any} measure @param {any} chartType @param {any} i @param {any} dimensions */
 export function addRegularMeasure(measure, chartType, i, dimensions) {
   return {
     expression: measure.value,
@@ -42,10 +45,13 @@ export function addRegularMeasure(measure, chartType, i, dimensions) {
   }
 }
 
+/** @param {any} measures @param {any} chartType @param {any} chartSpec */
 export function createMultiReduction(measures, chartType, chartSpec) {
-  const multiReduction = []
+  /** @type {any} */
+const multiReduction = []
 
-  measures.forEach((measure, i) => {
+  measures.forEach(/** @param {any} measure @param {any} i */
+(measure, i) => {
     if (measure.aggType === "# Unique") {
       multiReduction.push(
         addUniqueAggtypeMeasure(measure, chartType, i, chartSpec.dimensions)
@@ -63,6 +69,7 @@ export function createMultiReduction(measures, chartType, chartSpec) {
   return multiReduction
 }
 
+/** @param {any} dimension @param {any} measures @param {any} chartType @param {any} chartSpec */
 export default function composeMeasures(
   dimension,
   measures,

@@ -26,12 +26,13 @@ const setAllActive = compose(
   filter(({ value }) => value)
 )
 
+/** @param {any} m */
 function maxFilter(m) {
-  return (d, i) => d.value && (d.originIndex || i) >= m
+  return /** @param {any} d @param {any} i */ (d, i) => d.value && (d.originIndex || i) >= m
 }
 
 function setInactiveIfOver(max = 0) {
-  return (selectors) => {
+  return (/** @param {any} selectors */ (selectors) => {
     const active = range(0, max)
       .map((num, index) => selectors[index] || {})
       .map(setActive)
@@ -39,7 +40,7 @@ function setInactiveIfOver(max = 0) {
     const inactive = selectors.filter(maxFilter(max)).map(setInactive)
 
     return concat(active, inactive)
-  }
+  })
 }
 
 const selectorToMaxMap = {
@@ -48,11 +49,13 @@ const selectorToMaxMap = {
   postFilters: "maxPostFilters"
 }
 
+/** @param {any} selectorType @param {any} chartType */
 export function maybeSetActive(selectorType, chartType) {
-  const max = CHARTS[chartType][selectorToMaxMap[selectorType]]
+  const max = /** @type {any} */(CHARTS)[chartType][/** @type {any} */(selectorToMaxMap)[selectorType]]
   return max === Infinity ? setAllActive : setInactiveIfOver(max)
 }
 
+/** @param {any} selectorIndex */
 export function removeSelector(selectorIndex) {
   return filterIdx((val, index) => selectorIndex !== index)
 }

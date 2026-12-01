@@ -64,24 +64,26 @@ export const BUBBLE_RELATIVE_SIZE_MAXIMUM = 0.25
 
 // If the user has a "size" measure - which is the measure that determines the
 // size of the bubbles in the bubble chart based on the column selected
-export const hasSizeMeasure = (chartSpec) => {
+export const hasSizeMeasure = (/** @param {any} chartSpec */ (chartSpec) => {
   return chartSpec.measures.some(
-    (measure) => measure.name === "size" && !measure.isError && measure.value
+    (/** @param {any} measure */ (measure) => measure.name === "size" && !measure.isError && measure.value)
   )
-}
+})
 
+/** @param {any} param0 */
 export function mapSpecToHeader({ measures, dimensions }) {
   const popupHeader = []
 
   popupHeader.push({
     type: "dimension",
     label: process(
-      dimensions.map((d) => d.label).reduce((a, b) => `${a} / ${b}`),
+      dimensions.map((/** @param {any} d */ (d) => d.label)).reduce(/** @param {any} a @param {any} b */
+(a, b) => `${a} / ${b}`),
       { useDisplayName: true }
     )
   })
 
-  measures.forEach((measure) => {
+  measures.forEach((/** @param {any} measure */ (measure) => {
     if (measure.value) {
       popupHeader.push({
         type: "measure",
@@ -89,12 +91,13 @@ export function mapSpecToHeader({ measures, dimensions }) {
         alias: measure.name
       })
     }
-  })
+  }))
   return popupHeader
 }
 
+/** @param {any} crossFilter */
 export function createScatterChart(crossFilter) {
-  return function Scatter(chartSpec, node, callback) {
+  return /** @param {any} chartSpec @param {any} node @param {any} callback */ function Scatter(chartSpec, node, callback) {
     try {
       const tables = getTablesForDataSource(chartSpec.dataSource)
       const ScatterChart = dc.bubbleChart(node, tables)
@@ -111,10 +114,10 @@ export function createScatterChart(crossFilter) {
         .renderVerticalGridLines(true)
         .cap(chartSpec.cap)
         .othersGrouper(false)
-        .keyAccessor((d) => d.x)
-        .valueAccessor((d) => d.y)
+        .keyAccessor((/** @param {any} d */ (d) => d.x))
+        .valueAccessor((/** @param {any} d */ (d) => d.y))
         .radiusValueAccessor(radiusValueAccessor)
-        .colorAccessor((d) => d.key0)
+        .colorAccessor((/** @param {any} d */ (d) => d.key0))
         .transitionDuration(TRANSITION_DURATION)
         .xAxisLabel(
           chartSpec.measures[0].axisLabel || chartSpec.measures[0].label
@@ -136,10 +139,10 @@ export function createScatterChart(crossFilter) {
           largestBubbleRelativeSize || DEFAULT_LARGEST_BUBBLE_RELATIVE_SIZE
         )
 
-      const mapping = store
+      const mapping = /** @type {any} */(store)
         .getState()
         .sharedSettings.mappings.find(
-          (m) => m.id === chartSpec.color?.paletteMappingId
+          (/** @param {any} m */ (m) => m.id === chartSpec.color?.paletteMappingId)
         )?.mapping
       if (
         (mapping ??
@@ -188,11 +191,11 @@ export function createScatterChart(crossFilter) {
       }
 
       const measureFormats = chartSpec.measures
-        .filter((d) => d.numberFormat)
-        .map((d) => ({
+        .filter((/** @param {any} d */ (d) => d.numberFormat))
+        .map((/** @param {any} d */ (d) => ({
           key: process(d.label, { trackUsage: false }),
           format: d.numberFormat
-        }))
+        })))
 
       ScatterChart.valueFormatter(immerseAutoFormatter(measureFormats))
       setDateFormatter(ScatterChart, chartSpec.dimensions, chartSpec.type)
@@ -218,7 +221,8 @@ export const createScatterChartAsync = promisifyChartCreation(
 const scatterUpdateMethods = {
   // e.g. When the user changes a bubble chart's measures, run this function to
   // update the heavyai-charting chart accordingly
-  measures(chart, updates, chartSpec) {
+  /** @param {any} chart @param {any} updates @param {any} chartSpec */
+measures(chart, updates, chartSpec) {
     let measures = composeMeasures(
       chart.dimension(),
       updates.measures,
@@ -266,12 +270,14 @@ const scatterUpdateMethods = {
   },
   // This gets called when the user doesn't have a size measure on their bubble
   // chart and they update the bubble size
-  unsizedBubbleRadius(chart, updates) {
+  /** @param {any} chart @param {any} updates */
+unsizedBubbleRadius(chart, updates) {
     chart.minRadius(updates.unsizedBubbleRadius || DEFAULT_BUBBLE_RADIUS)
   },
   // This gets called when the user has a size measure on their bubble chart and
   // they update the bubble size range
-  sizedBubbleRelativeSizeRange(chart, updates) {
+  /** @param {any} chart @param {any} updates */
+sizedBubbleRelativeSizeRange(chart, updates) {
     const [smallestBubbleRelativeSize, largestBubbleRelativeSize] =
       updates.sizedBubbleRelativeSizeRange || []
     chart.minBubbleRelativeSize(
@@ -283,6 +289,7 @@ const scatterUpdateMethods = {
   }
 }
 
+/** @param {any} d */
 function radiusValueAccessor(d) {
   return typeof d.size === "undefined" ? DEFAULT_BUBBLE_RADIUS : d.size
 }

@@ -22,10 +22,10 @@ import "./sql-editor-tables-browser.scss"
 // the original list changed
 const tablesSelector = defaultMemoize((tablesReferenceList) =>
   tablesReferenceList
-    ? tablesReferenceList.map((table) => ({
+    ? tablesReferenceList.map((/** @param {any} table */ (table) => ({
         value: table.name,
         label: table.name
-      }))
+      })))
     : []
 )
 
@@ -38,7 +38,7 @@ const columnsSelector = defaultMemoize(({ tableName, fields }) =>
   }))
 )
 
-export const mapStateToProps = (
+export const mapStateToProps = (/** @param {any} ownProps */ (
   { tablesReference = {}, tablePreview = {} },
   ownProps
 ) => ({
@@ -55,20 +55,21 @@ export const mapStateToProps = (
   columnsLoading: tablePreview.loading,
   columnsError: tablePreview.error,
   ...ownProps
-})
+}))
 
-export const mapDispatchToProps = (dispatch) => ({
+export const mapDispatchToProps = (/** @param {any} dispatch */ (dispatch) => ({
   requestTables() {
     dispatch(getTables())
   },
-  requestTablePreview(tableName) {
+  /** @param {any} tableName */
+requestTablePreview(tableName) {
     dispatch(getDataSourcePreview(tableName))
   }
-})
+}))
 
 const connector = connect(mapStateToProps, mapDispatchToProps)
 
-const SqlEditorTablesBrowser = ({
+const SqlEditorTablesBrowser = (/** @param {any} param0 */ ({
   insertAtCursor,
   tables,
   tablesLoading,
@@ -83,18 +84,18 @@ const SqlEditorTablesBrowser = ({
   const [showColumns, setShowColumns] = useState(false)
   const [currentTableName, setCurrentTableName] = useState("")
 
-  const exportRowValue = ({ value }) => {
+  const exportRowValue = (/** @param {any} param0 */ ({ value }) => {
     insertAtCursor(value)
-  }
+  })
 
-  const navigateToColumns = (row) => {
+  const navigateToColumns = (/** @param {any} row */ (row) => {
     const { value } = row
     requestTablePreview(value)
     setCurrentTableName(value)
     setShowTables(false)
     setShowColumns(true)
     setSelectedRow(row)
-  }
+  })
 
   const navigateToTables = () => {
     setShowColumns(false)
@@ -178,6 +179,6 @@ const SqlEditorTablesBrowser = ({
       </div>
     </div>
   )
-}
+})
 
 export default connector(SqlEditorTablesBrowser)

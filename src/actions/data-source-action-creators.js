@@ -10,6 +10,7 @@ export const CLEAR_GEO_JOIN_DATA_SOURCE_REQUEST =
   "CLEAR_GEO_JOIN_DATA_SOURCE_REQUEST"
 export const DATA_SOURCE_UPDATED = "DATA_SOURCE_UPDATED"
 
+/** @param {any} chartId @param {any} dataSource @param {any} multiSourceIndex */
 export function selectDataSource(chartId, dataSource, multiSourceIndex) {
   return {
     type: SELECT_DATA_SOURCE_REQUEST,
@@ -19,6 +20,7 @@ export function selectDataSource(chartId, dataSource, multiSourceIndex) {
   }
 }
 
+/** @param {any} dataSource @param {any} columnMetadata */
 export function dataSourceUpdated(dataSource, columnMetadata) {
   return {
     type: DATA_SOURCE_UPDATED,
@@ -27,6 +29,7 @@ export function dataSourceUpdated(dataSource, columnMetadata) {
   }
 }
 
+/** @param {any} chartId @param {any} dataSource @param {any} columnMetaData @param {any} multiSourceIndex */
 export function setSource(
   chartId,
   dataSource,
@@ -42,6 +45,7 @@ export function setSource(
   }
 }
 
+/** @param {any} chartId @param {any} dataSource */
 export function selectJoinDataSource(chartId, dataSource) {
   return {
     type: SELECT_GEO_JOIN_DATA_SOURCE_REQUEST,
@@ -50,6 +54,7 @@ export function selectJoinDataSource(chartId, dataSource) {
   }
 }
 
+/** @param {any} chartId */
 export function clearJoinDataSource(chartId) {
   return {
     type: CLEAR_GEO_JOIN_DATA_SOURCE_REQUEST,

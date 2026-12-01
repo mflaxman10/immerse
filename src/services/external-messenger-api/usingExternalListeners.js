@@ -8,19 +8,23 @@ import {
 
 export let usingExternalListeners = false
 
+/** @param {any} newUsingExternalListeners */
 export function setUsingExternalListeners(newUsingExternalListeners) {
   usingExternalListeners = newUsingExternalListeners
 }
 
+/** @type {any} */
 let validOrigins = []
 
+/** @param {any} newValidOrigins */
 export function setValidOrigins(newValidOrigins) {
   validOrigins = newValidOrigins
 }
 
+/** @param {any} origin */
 export function isValidOrigin(origin) {
   return (
-    !getFeatureFlag(available_feature_flags.EMBEDDED_API_SECURITY) ||
+    !getFeatureFlag(/** @type {any} */(available_feature_flags).EMBEDDED_API_SECURITY) ||
     validOrigins.includes(origin)
   )
 }

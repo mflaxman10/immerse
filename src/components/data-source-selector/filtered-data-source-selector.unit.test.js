@@ -6,7 +6,7 @@ import {
   mapDispatchToProps
 } from "./filtered-data-source-selector"
 
-const dataSourceFilterFunc = (table) => table.type === 1
+const dataSourceFilterFunc = (/** @param {any} table */ (table) => table.type === 1)
 
 describe("FilteredDataSourceSelector", () => {
   const state = {

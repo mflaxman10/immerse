@@ -14,7 +14,7 @@ const props = {
 test("SearchInput onSearch should update parent with input event", () => {
   render(<SearchInput {...props} />)
   const input = screen.getByTestId("dashboard-search-bar-field")
-  expect(input.value).toBe("test")
+  expect(/** @type {any} */(input).value).toBe("test")
   fireEvent.change(input, {
     target: { value: "My new value" }
   })

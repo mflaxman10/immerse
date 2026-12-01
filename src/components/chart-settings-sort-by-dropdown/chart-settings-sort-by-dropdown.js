@@ -32,14 +32,14 @@ export default class ChartSettingsSortByDropdown extends Component {
     updateSortByValue: PropTypes.func.isRequired
   }
 
-  renderOption = ({ label, type }) => (
+  renderOption = (/** @param {any} param0 */ ({ label, type }) => (
     <div className="sort-by-container">
       <span className="sort-by-label">
         {process(label, { useDisplayName: true })}
       </span>
       {type && <span className="sort-type">{type}</span>}
     </div>
-  )
+  ))
 
   render() {
     return (

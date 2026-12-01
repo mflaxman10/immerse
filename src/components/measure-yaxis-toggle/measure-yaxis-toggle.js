@@ -11,6 +11,7 @@ MeasureYAxisToggle.propTypes = {
   yAxisOrientation: PropTypes.string
 }
 
+/** @param {any} param0 */
 export function MeasureYAxisToggle({
   toggleYAxisOrientation,
   yAxisOrientation

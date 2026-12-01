@@ -5,6 +5,6 @@ import { useSelector } from "react-redux"
 
 export const useCurrentFilterSet = () => {
   return useSelector((state) =>
-    Object.values(state.filterZones).find((filterSet) => filterSet.selected)
+    Object.values(/** @type {any} */(state).filterZones).find((filterSet) => filterSet.selected)
   )
 }

@@ -72,6 +72,7 @@ import {
 
 const { POINTMAP_MAX_POINTS } = available_feature_flags
 
+/** @param {any} chart */
 function updateChartSortingIfNeeded(chart) {
   if (chart.sortColumn && !chart.sortColumn.col) {
     const fixedChart = {
@@ -86,10 +87,11 @@ function updateChartSortingIfNeeded(chart) {
   return chart
 }
 
+/** @param {any} chart */
 function updateColorsWithDefaultOther(chart) {
   if (chart.color && chart.color.customDomain) {
     const hasDefaultInDomain = chart.color.customDomain.filter(
-      (d) => d === "Default"
+      (/** @param {any} d */ (d) => d === "Default")
     ).length
 
     if (hasDefaultInDomain) {
@@ -128,7 +130,7 @@ function updateColorsWithDefaultOther(chart) {
     } else if (
       chart.type === "pointmap" &&
       !chart.color.defaultOtherDomain &&
-      !chart.measures.find((m) => m.name === "color").type === "BOOL" // no need to add "Other" for boolean column
+      !chart.measures.find((/** @param {any} m */ (m) => m.name === "color")).type === "BOOL" // no need to add "Other" for boolean column
     ) {
       return over(
         lensProp("color"),
@@ -187,6 +189,7 @@ export const upgradeVegaCombo = ifElse(
   identity
 )
 
+/** @param {any} chart */
 function migrateTopNLegendProp(chart) {
   if (
     typeof chart.topnLegendPinned !== "undefined" &&
@@ -222,6 +225,7 @@ const normalizeChartsState = compose(
   dissoc("0")
 )
 
+/** @param {any} chart */
 function normalizePointmap(chart) {
   if (chart.type === "pointmap") {
     if (chart.color && chart.color.key === "rainbow") {
@@ -243,12 +247,14 @@ function normalizePointmap(chart) {
   return chart
 }
 
+/** @param {any} chart */
 function addMapZoomCenterBounds(chart) {
-  function listWithNamesToObj(list) {
+  /** @param {any} list */
+function listWithNamesToObj(list) {
     const objWithNames = {}
-    list.forEach((item) => {
-      objWithNames[item.name] = item
-    })
+    list.forEach((/** @param {any} item */ (item) => {
+      ;/** @type {any} */(objWithNames)[item.name] = item
+    }))
     return objWithNames
   }
 
@@ -278,10 +284,12 @@ function addMapZoomCenterBounds(chart) {
   return chart
 }
 
+/** @param {any} chart */
 function updateChartSavedColors(chart) {
   if (colorsNeedUpgrade(chart)) {
     const oldColorMeasure = chart.measures.reduce(
-      (result, measure) =>
+      /** @param {any} result @param {any} measure */
+(result, measure) =>
         (result = measure.name === "color" ? measure : result),
       null
     )
@@ -317,9 +325,11 @@ function updateChartSavedColors(chart) {
     return chart
   }
 }
+/** @param {any} chart */
 function colorsNeedUpgrade(chart) {
   return chart.color && typeof chart.savedColors === "undefined"
 }
+/** @param {any} scaleType */
 function scaleTypeToColorType(scaleType) {
   switch (scaleType) {
     case "continuous":
@@ -435,15 +445,15 @@ export const normalizeAppState = compose(
   msdCompatibilityReducer
 )
 
-const isISODateString = (s) =>
-  typeof s === "string" && moment(s, moment.ISO_8601, true).isValid()
+const isISODateString = (/** @param {any} s */ (s) =>
+  typeof s === "string" && moment(s, moment.ISO_8601, true).isValid())
 
-const makeDate = (s) =>
-  s === null || s === undefined ? s : moment(s, moment.ISO_8601, true).toDate()
+const makeDate = (/** @param {any} s */ (s) =>
+  s === null || s === undefined ? s : moment(s, moment.ISO_8601, true).toDate())
 
 const maybeMakeDate = ifElse(isISODateString, makeDate, identity)
-const convertDateStringArrayToDates = (dateStringArray) =>
-  dateStringArray && dateStringArray.map((s) => makeDate(s))
+const convertDateStringArrayToDates = (/** @param {any} dateStringArray */ (dateStringArray) =>
+  dateStringArray && dateStringArray.map((/** @param {any} s */ (s) => makeDate(s))))
 
 export const convertDateStringsToDateObjects = compose(
   over(lensProp("currentLowValue"), makeDate),
@@ -483,7 +493,7 @@ export const replaceValuesIfTimeStamp = ifElse(
   identity
 )
 
-export const replaceValuesIfDateFilter = (filterObj) => {
+export const replaceValuesIfDateFilter = (/** @param {any} filterObj */ (filterObj) => {
   if (Array.isArray(filterObj)) {
     return map((value) => replaceValuesIfDateFilter(value), filterObj)
   } else if (
@@ -494,7 +504,7 @@ export const replaceValuesIfDateFilter = (filterObj) => {
   } else {
     return filterObj
   }
-}
+})
 
 export const convertISODatesToRegularDates = compose(
   ifElse(
@@ -519,7 +529,7 @@ export const convertISODatesToRegularDates = compose(
   )
 )
 
-export const convertISODatesInRelativeOmnifilterValue = (v) => {
+export const convertISODatesInRelativeOmnifilterValue = (/** @param {any} v */ (v) => {
   if (isISODateString(v)) {
     return makeDate(v)
   } else if (v && v.value) {
@@ -529,9 +539,9 @@ export const convertISODatesInRelativeOmnifilterValue = (v) => {
     }
   }
   return v
-}
+})
 
-export const convertISODatesInOmnifilters = (filter) => {
+export const convertISODatesInOmnifilters = (/** @param {any} filter */ (filter) => {
   if (filterHasChild(filter)) {
     return {
       ...filter,
@@ -573,7 +583,7 @@ export const convertISODatesInOmnifilters = (filter) => {
     }
   }
   return filter
-}
+})
 
 export const convertISODatesInOmnifiltersMeta = compose(
   ifElse(
@@ -587,19 +597,20 @@ export const convertISODatesInOmnifiltersMeta = compose(
   over(lensProp("filter"), map(convertISODatesInOmnifilters))
 )
 
-export const setNumCharts = (num) =>
-  over(lensProp("initialRender"), set(lensProp("numCharts"), num))
+export const setNumCharts = (/** @param {any} num */ (num) =>
+  over(lensProp("initialRender"), set(lensProp("numCharts"), num)))
 
-export const preservePending = (pending) =>
-  over(lensProp("initialRender"), set(lensProp("pending"), pending))
+export const preservePending = (/** @param {any} pending */ (pending) =>
+  over(lensProp("initialRender"), set(lensProp("pending"), pending)))
 
-export const normalizeDCState = (
+export const normalizeDCState = /** @param {any} param0 @param {any} param1 @param {any} charts */
+(
   { chartContainers },
   { initialRender },
   charts
 ) => {
   const dcCharts = chartContainers.filter(
-    (d) => d.id && charts[d.id] && !charts[d.id].isNotDc
+    (/** @param {any} d */ (d) => d.id && charts[d.id] && !charts[d.id].isNotDc)
   )
   return compose(
     setNumCharts(dcCharts.length + 1),
@@ -607,7 +618,7 @@ export const normalizeDCState = (
   )
 }
 
-export const checkForCustomBasemap = (charts) => {
+export const checkForCustomBasemap = (/** @param {any} charts */ (charts) => {
   if (isEmpty(charts)) {
     return charts
   }
@@ -622,10 +633,11 @@ export const checkForCustomBasemap = (charts) => {
   })
 
   return charts
-}
+})
 
+/** @param {any} reducer */
 export default function loadDashboardHigherOrderReducer(reducer) {
-  return (state, action) => {
+  return /** @param {any} state @param {any} action */ (state, action) => {
     if (action.type === LOAD_DASHBOARD_SUCCESS) {
       const {
         annotations,

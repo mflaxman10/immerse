@@ -147,14 +147,15 @@ const nullProps = {
   filterMetaData: stringEqualsNull
 }
 
-const enterValue = (container, field = "value", value = "1") => {
+const enterValue = (/** @param {any} container */ (container, field = "value", value = "1") => {
   const input = getByTestId(container, `filter-component-input-${field}`)
   fireEvent.focus(input)
   fireEvent.change(input, { target: { value } })
   fireEvent.blur(input)
-}
+})
 
-const selectOptionByText = (container, text) => {
+const selectOptionByText = /** @param {any} container @param {any} text */
+(container, text) => {
   fireEvent.click(getByTestId(container, "filter-component-dropdown-menu"))
   fireEvent.click(getByText(container, text))
 }
@@ -165,7 +166,7 @@ describe("Filter component input fields", () => {
       <Filter {...defaultProps} filterMetaData={numericGreaterThan} />
     )
     expect(
-      getByTestId(container, "filter-component-input-value").value
+      /** @type {any} */(getByTestId(container, "filter-component-input-value")).value
     ).toEqual("0")
   })
   it("should populate start/end input fields with existing filter values", () => {
@@ -182,9 +183,9 @@ describe("Filter component input fields", () => {
       <Filter {...defaultProps} filterMetaData={betweenFilter} />
     )
     expect(
-      getByTestId(container, "filter-component-input-start").value
+      /** @type {any} */(getByTestId(container, "filter-component-input-start")).value
     ).toEqual("1")
-    expect(getByTestId(container, "filter-component-input-end").value).toEqual(
+    expect(/** @type {any} */(getByTestId(container, "filter-component-input-end")).value).toEqual(
       "10"
     )
   })
@@ -200,7 +201,7 @@ describe("Filter component input fields", () => {
       <Filter {...defaultProps} filterMetaData={incompleteFilter} />
     )
     expect(
-      getByTestId(container, "filter-component-input-value").value
+      /** @type {any} */(getByTestId(container, "filter-component-input-value")).value
     ).toEqual("")
   })
   it("should render empty start/end fields when between filter has null values", () => {
@@ -217,10 +218,10 @@ describe("Filter component input fields", () => {
       <Filter {...defaultProps} filterMetaData={incompleteBetweenFilter} />
     )
     expect(
-      getByTestId(container, "filter-component-input-start").value
+      /** @type {any} */(getByTestId(container, "filter-component-input-start")).value
     ).toEqual("")
 
-    expect(getByTestId(container, "filter-component-input-end").value).toEqual(
+    expect(/** @type {any} */(getByTestId(container, "filter-component-input-end")).value).toEqual(
       ""
     )
   })
@@ -249,26 +250,30 @@ describe("Newly created filter component behaviors", () => {
 })
 
 describe("Filter component updateFilter", () => {
-  let updateFilter = null
+  /** @type {any} */
+let updateFilter = null
   beforeEach(() => {
     updateFilter = jest.fn()
   })
   it("should call updateFilter on blur", () => {
-    const { container } = render(
+    /** @type {any} */
+const { container } = render(
       <Filter {...defaultProps} updateFilter={updateFilter} newlyCreated />
     )
     enterValue(container)
     expect(updateFilter).toHaveBeenCalled()
   })
   it("should disable filter on blur if no value is entered", () => {
-    const { container } = render(
+    /** @type {any} */
+const { container } = render(
       <Filter {...defaultProps} updateFilter={updateFilter} newlyCreated />
     )
     enterValue(container, "value", "")
     expect(updateFilter.mock.calls[0][2]).toEqual(false)
   })
   it("should enable filter on operator change only if a transferable value is entered", () => {
-    const { container } = render(
+    /** @type {any} */
+const { container } = render(
       <Filter
         {...defaultProps}
         filterMetaData={numericGreaterThan}

@@ -37,6 +37,7 @@ function mockCrossfilter() {
   }
 }
 
+/** @param {any} geoTable */
 function polyLayerState(geoTable) {
   return {
     data: [{ table: geoTable, attr: "geom" }],
@@ -55,6 +56,7 @@ function polyLayerState(geoTable) {
   }
 }
 
+/** @param {any} geoTable */
 function genVegaFor(geoTable) {
   const layer = rasterLayer("polys")
   layer.setState(polyLayerState(geoTable))
@@ -93,7 +95,8 @@ describe("dynamic DGGS bbox crossfilter emission", () => {
     FILTER_TYPE_SIMPLE
   } = require("vega/constants/filter-type-constants")
 
-  function bboxGeoFilter(dataSource) {
+  /** @param {any} dataSource */
+function bboxGeoFilter(dataSource) {
     return {
       filterType: FILTER_TYPE_BOUNDING_BOX,
       dataSource,
@@ -105,7 +108,8 @@ describe("dynamic DGGS bbox crossfilter emission", () => {
     }
   }
 
-  function resFilter(dataSource) {
+  /** @param {any} dataSource */
+function resFilter(dataSource) {
     return {
       filterType: FILTER_TYPE_SIMPLE,
       dataSource,
@@ -181,7 +185,8 @@ describe("dynamic DGGS bbox crossfilter emission", () => {
 
 
 describe("dynamic DGGS choropleth render SQL composition", () => {
-  function genVegaWithFilters(geoTable, filterStrings, globalFilter) {
+  /** @param {any} geoTable @param {any} filterStrings @param {any} globalFilter */
+function genVegaWithFilters(geoTable, filterStrings, globalFilter) {
     const layer = rasterLayer("polys")
     layer.setState(polyLayerState(geoTable))
     layer.crossfilter({

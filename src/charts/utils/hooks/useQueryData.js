@@ -11,7 +11,8 @@ import { useDashboardId } from "./useDashboardId"
 import { useChart } from "./useChart"
 import { useDashboardRefresh } from "./useDashboardRefresh"
 
-export const useQueryData = (chartId, dataQuery, options = {}) => {
+export const useQueryData = /** @param {any} chartId @param {any} dataQuery */
+(chartId, dataQuery, options = {}) => {
   const dispatch = useDispatch()
   const dashboardId = useDashboardId()
   const chart = useChart(chartId)
@@ -43,12 +44,12 @@ export const useQueryData = (chartId, dataQuery, options = {}) => {
     dataQuery &&
       connector
         .queryAsync(dataQuery, { shouldUpdateData: shouldUpdate })
-        .then((_data) => {
+        .then((/** @param {any} _data */ (_data) => {
           if (shouldUpdate) {
             dispatch(updateChart(chartId, { data: _data }))
           }
           setData(_data)
-        })
+        }))
   }, [
     connector,
     dataQuery,

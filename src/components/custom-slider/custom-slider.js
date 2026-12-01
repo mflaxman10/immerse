@@ -55,7 +55,8 @@ export default class CustomSlider extends Component {
     value: this.getDefaultValue()
   }
 
-  UNSAFE_componentWillReceiveProps({ defaultValue, values }) {
+  /** @param {any} param0 */
+UNSAFE_componentWillReceiveProps({ defaultValue, values }) {
     const newValue = values || defaultValue
     if (newValue) {
       this.setState({
@@ -79,7 +80,7 @@ export default class CustomSlider extends Component {
     return typeof this.props.min === "undefined" ? SLIDER_MIN : this.props.min
   }
 
-  handleBlur = (e) => {
+  handleBlur = (/** @param {any} e */ (e) => {
     const startOrEndInput =
       e.target.className === "start-input" ? START_INPUT_INDEX : END_INPUT_INDEX
 
@@ -90,7 +91,7 @@ export default class CustomSlider extends Component {
     if (this.props.onBlur) {
       this.props.onBlur()
     }
-  }
+  })
 
   handleFocus = () => {
     if (this.props.onFocus) {
@@ -98,7 +99,7 @@ export default class CustomSlider extends Component {
     }
   }
 
-  onSubmit = (e) => {
+  onSubmit = (/** @param {any} e */ (e) => {
     e.preventDefault()
     const index =
       e.target.parentNode.className.indexOf("start") > NEGATIVE_ONE
@@ -106,9 +107,10 @@ export default class CustomSlider extends Component {
         : END_INPUT_INDEX
     const value = this.parseInputValue(e.target.childNodes[0].value, index)
     this.updateValue(value)
-  }
+  })
 
-  parseInputValue(value, index) {
+  /** @param {any} value @param {any} index */
+parseInputValue(value, index) {
     if (isNaN(Number(value))) {
       return this.state.value
     }
@@ -138,7 +140,7 @@ export default class CustomSlider extends Component {
     return newValue
   }
 
-  onInputChange = (e) => {
+  onInputChange = (/** @param {any} e */ (e) => {
     const value = e.target.value
     const index =
       e.target.className === "start-input" ? START_INPUT_INDEX : END_INPUT_INDEX
@@ -154,16 +156,16 @@ export default class CustomSlider extends Component {
     }
 
     this.setState({ inputValues })
-  }
+  })
 
-  onSliderChange = (value) => {
+  onSliderChange = (/** @param {any} value */ (value) => {
     this.setState({
       sliderValue: value,
       inputValues: value
     })
-  }
+  })
 
-  onSliderAfter = (value) => {
+  onSliderAfter = (/** @param {any} value */ (value) => {
     if (!this.props.fuzzyValues) {
       if (this.props.range) {
         this.startInputRef.blur()
@@ -171,9 +173,10 @@ export default class CustomSlider extends Component {
       this.endInputRef.blur()
     }
     this.updateValue(value)
-  }
+  })
 
-  updateValue(value) {
+  /** @param {any} value */
+updateValue(value) {
     const {
       onValueChange = () => {
         /* do nothing */
@@ -183,13 +186,13 @@ export default class CustomSlider extends Component {
     this.setState({ sliderValue: value, value, inputValues: value })
   }
 
-  setupStartInputRef = (node) => {
+  setupStartInputRef = (/** @param {any} node */ (node) => {
     this.startInputRef = node
-  }
+  })
 
-  setupEndInputRef = (node) => {
+  setupEndInputRef = (/** @param {any} node */ (node) => {
     this.endInputRef = node
-  }
+  })
   render() {
     const {
       testid,

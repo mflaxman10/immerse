@@ -45,7 +45,7 @@ const tableChartDefinition = {
     showNullMeasures: true
   },
   crossfilterOverrides: {
-    orderBy: ({
+    orderBy: (/** @param {any} param0 */ ({
       group,
       chart,
       sortOrder,
@@ -88,7 +88,7 @@ const tableChartDefinition = {
         const reduceSize = reduceArray.length
         for (let r = 0; r < reduceSize; r += 1) {
           const measure = chart.measures.find(
-            ({ name }) => name === reduceArray[r]
+            (/** @param {any} param0 */ ({ name }) => name === reduceArray[r])
           )
           orderByArray.push(
             `${
@@ -116,7 +116,7 @@ const tableChartDefinition = {
       }
 
       return orderByArray
-    }
+    })
   },
   visible: true
 }

@@ -9,11 +9,11 @@ import cx from "classnames"
 import { NUM_BINS_FOR_TIME } from "constants/data-types"
 import { TIME_SPANS } from "utils/time-helpers"
 
-const isLineOrHistogram = (chartType) =>
-  chartType === "line" || chartType === "line2" || chartType === "histogram"
+const isLineOrHistogram = (/** @param {any} chartType */ (chartType) =>
+  chartType === "line" || chartType === "line2" || chartType === "histogram")
 
-const currentValue = (timeBin) =>
-  !timeBin || timeBin === "" || timeBin === "auto" ? "isodow" : timeBin
+const currentValue = (/** @param {any} timeBin */ (timeBin) =>
+  !timeBin || timeBin === "" || timeBin === "auto" ? "isodow" : timeBin)
 
 const sortedTimeSpans = [...TIME_SPANS].sort(
   (a, b) => b.numSeconds - a.numSeconds
@@ -34,6 +34,7 @@ export const EXTRACT_INTERVAL_OPTIONS = [
   { value: "minute", label: "Minute" }
 ]
 
+/** @param {any} chartType */
 function maxNumberOfRenderPoints(chartType) {
   switch (chartType) {
     case "table":
@@ -43,11 +44,13 @@ function maxNumberOfRenderPoints(chartType) {
   }
 }
 
+/** @param {any} start @param {any} end */
 export function boundsToRangeSecs(start, end) {
   const ONE_SECOND_IN_MS = 1000
   return Math.abs((start.getTime() - end.getTime()) / ONE_SECOND_IN_MS)
 }
 
+/** @param {any} param0 */
 export function createOptions({ binning, binBounds, chartType }) {
   if (binning) {
     if (binBounds[0] === null || binBounds[1] === null) {
@@ -70,7 +73,7 @@ export function createOptions({ binning, binBounds, chartType }) {
   }
 }
 
-const withToggleState = (Component) => (props) => {
+const withToggleState = (/** @param {any} Component */ (Component) => (/** @param {any} props */ (props) => {
   const [binning, toggle] = useState(() => !props.dimension.extract)
   const onBinningClick = () => {
     const options = createOptions({ ...props, binning: true })
@@ -101,9 +104,9 @@ const withToggleState = (Component) => (props) => {
       onExtractClick={onExtractClick}
     />
   )
-}
+}))
 
-const propsMapper = (props) => ({
+const propsMapper = (/** @param {any} props */ (props) => ({
   allowsExtract: !isLineOrHistogram(props.chartType),
   onChange: props.binning
     ? props.updateBinInterval
@@ -111,7 +114,7 @@ const propsMapper = (props) => ({
   options: createOptions(props),
   currentValue: currentValue(props.timeBinInputVal),
   ...props
-})
+}))
 
 DimensionTimeBinSettings.propTypes = {
   allowsExtract: PropTypes.bool.isRequired,
@@ -128,6 +131,7 @@ DimensionTimeBinSettings.propTypes = {
   ).isRequired
 }
 
+/** @param {any} props */
 export function DimensionTimeBinSettings(props) {
   return (
     <div className="time-bin-settings-popover">
@@ -162,9 +166,9 @@ export function DimensionTimeBinSettings(props) {
   )
 }
 
-const withPropsMapper = (Component) => (props) => (
+const withPropsMapper = (/** @param {any} Component */ (Component) => (/** @param {any} props */ (props) => (
   <Component {...propsMapper(props)} />
-)
+)))
 
 export default compose(
   withToggleState,

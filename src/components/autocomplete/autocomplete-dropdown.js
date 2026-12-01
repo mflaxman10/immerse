@@ -25,6 +25,7 @@ AutocompleteDropdown.propTypes = {
   showEmptyState: PropTypes.bool
 }
 
+/** @param {any} props */
 export default function AutocompleteDropdown(props) {
   return (
     <div className="autocomplete-dropdown" data-testid="autocomplete-dropdown">
@@ -33,7 +34,8 @@ export default function AutocompleteDropdown(props) {
         data-testid="autocomplete-dropdown-list"
         onMouseMove={props.mouseMove}
       >
-        {props.options.map((d, i) => (
+        {props.options.map(/** @param {any} d @param {any} i */
+(d, i) => (
           <AutocompleteDropdownItem
             datum={d}
             index={i}

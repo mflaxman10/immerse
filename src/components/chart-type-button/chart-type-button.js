@@ -10,9 +10,9 @@ import { Tooltip } from "@rmwc/tooltip"
 import { typeAliases } from "./chart-type-button-type-aliases"
 import { CHART_DEFS } from "constants/chart-types"
 
-export const getTypeAlias = (chartType) => typeAliases[chartType] ?? chartType
+export const getTypeAlias = (/** @param {any} chartType */ (chartType) => /** @type {any} */(typeAliases)[chartType] ?? chartType)
 
-const ChartTypeButton = ({
+const ChartTypeButton = (/** @param {any} param0 */ ({
   id,
   chart,
   updateChartType,
@@ -24,7 +24,7 @@ const ChartTypeButton = ({
   isEnabled,
   disabled
 }) => {
-  const subTypes = CHART_DEFS[chart.type].subTypes ?? []
+  const subTypes = /** @type {any} */(CHART_DEFS)[chart.type].subTypes ?? []
   return (
     <Tooltip
       content={reqMsg}
@@ -52,9 +52,9 @@ const ChartTypeButton = ({
       </div>
     </Tooltip>
   )
-}
+})
 
-ChartTypeButton.propTypes = {
+;/** @type {any} */(ChartTypeButton).propTypes = {
   chart: chartShape.isRequired,
   chartType: PropTypes.string.isRequired,
   className: PropTypes.string.isRequired,

@@ -40,6 +40,7 @@ ChoroplethDisplaySettings.propTypes = {
   onTogglePopup: PropTypes.func.isRequired
 }
 
+/** @param {any} props */
 export function ChoroplethDisplaySettings(props) {
   const {
     chart: {
@@ -75,8 +76,8 @@ export function ChoroplethDisplaySettings(props) {
         <CustomSlider
           defaultValue={props.chart.polyCap}
           testid={"polygon-number"}
-          max={CHARTS.backendChoropleth.capMax}
-          min={CHARTS.backendChoropleth.capMin}
+          max={/** @type {any} */(CHARTS).backendChoropleth.capMax}
+          min={/** @type {any} */(CHARTS).backendChoropleth.capMin}
           onValueChange={props.onValueChangeWithPolyCap}
           step={1}
         />
@@ -203,6 +204,7 @@ export function ChoroplethDisplaySettings(props) {
   )
 }
 
+/** @param {any} state @param {any} props */
 function mapStateToProps(state, props) {
   const borderColorPalette = [
     ...getUserConfigurableUISettings(state).colorPalettes.solid
@@ -212,14 +214,14 @@ function mapStateToProps(state, props) {
     borderColorPalette.unshift(DEFAULT_POLY_BORDER_COLOR)
   }
   const chart = state.charts[props.chartId]
-  const colorMeasure = chart.measures.find((m) => m.name === "color")
+  const colorMeasure = chart.measures.find((/** @param {any} m */ (m) => m.name === "color"))
   const mappings =
-    state.sharedSettings.mappings?.filter((mapping) => {
+    state.sharedSettings.mappings?.filter((/** @param {any} mapping */ (mapping) => {
       return (
         mapping.dataSource === chart.dataSource &&
         mapping.column === colorMeasure?.value
       )
-    }) ?? []
+    })) ?? []
   const fullColorHashing = chart?.fullColorHashing ?? false
 
   return {
@@ -233,43 +235,51 @@ function mapStateToProps(state, props) {
   }
 }
 
+/** @param {any} dispatch @param {any} props */
 function mapDispatchToProps(dispatch, props) {
   return {
-    onValueChangeWithBorderWidth(borderWidth) {
+    /** @param {any} borderWidth */
+onValueChangeWithBorderWidth(borderWidth) {
       dispatch(
         RasterChartActions.updateRasterChart(props.chartId, { borderWidth })
       )
     },
-    onValueChangeWithBorderColor(borderColor) {
+    /** @param {any} borderColor */
+onValueChangeWithBorderColor(borderColor) {
       dispatch(
         RasterChartActions.updateRasterChart(props.chartId, { borderColor })
       )
     },
-    onValueChangeWithBorderColorFromFill(event) {
+    /** @param {any} event */
+onValueChangeWithBorderColorFromFill(event) {
       dispatch(
         RasterChartActions.updateRasterChart(props.chartId, {
           hasBorderColorFromFill: event.target.checked
         })
       )
     },
-    onValueChangeWithPolyCap(polyCap) {
+    /** @param {any} polyCap */
+onValueChangeWithPolyCap(polyCap) {
       dispatch(RasterChartActions.updateRasterChart(props.chartId, { polyCap }))
     },
-    onValueChangeWithLayerOpacity(value) {
+    /** @param {any} value */
+onValueChangeWithLayerOpacity(value) {
       dispatch(
         RasterChartActions.updateRasterChart(props.chartId, {
           opacity: (value / 100).toFixed(2)
         })
       )
     },
-    onTogglePopup(popupEnabled) {
+    /** @param {any} popupEnabled */
+onTogglePopup(popupEnabled) {
       dispatch(
         RasterChartActions.updateRasterChart(props.chartId, {
           popupEnabled
         })
       )
     },
-    onValueChangeWithDggsSystem(system) {
+    /** @param {any} system */
+onValueChangeWithDggsSystem(system) {
       if (system === "off") {
         dispatch(RasterChartActions.setDggsConfig(props.chartId, null))
       } else {
@@ -283,10 +293,12 @@ function mapDispatchToProps(dispatch, props) {
         )
       }
     },
-    onValueChangeWithDggsResolution(resolution) {
+    /** @param {any} resolution */
+onValueChangeWithDggsResolution(resolution) {
       dispatch(RasterChartActions.setDggsResolution(props.chartId, resolution))
     },
-    onValueChangeWithFullColorHashing(event) {
+    /** @param {any} event */
+onValueChangeWithFullColorHashing(event) {
       const fullColorHashing = event.target.checked
       dispatch(
         RasterChartActions.updateRasterChart(props.chartId, {

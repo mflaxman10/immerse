@@ -12,6 +12,7 @@ import {
   validBasemap
 } from "charts/raster-chart/basemap"
 
+/** @param {any} param0 @param {any} param1 */
 export function mapStateToProps({ charts }, { chartId }) {
   const chart = charts[chartId]
   return {
@@ -21,9 +22,11 @@ export function mapStateToProps({ charts }, { chartId }) {
   }
 }
 
+/** @param {any} dispatch @param {any} param1 */
 export function mapDispatchToProps(dispatch, { chartId, chartType }) {
   return {
-    updateBasemap(value, option) {
+    /** @param {any} value @param {any} option */
+updateBasemap(value, option) {
       if (chartType === "choropleth") {
         dispatch(updateChart(chartId, { basemap: option }))
       } else {
@@ -33,6 +36,7 @@ export function mapDispatchToProps(dispatch, { chartId, chartType }) {
   }
 }
 
+/** @param {any} param0 @param {any} param1 */
 export function mergeProps(
   { chartId, options, basemap, mapboxCustomStyles, offline },
   { updateBasemap }
@@ -47,11 +51,13 @@ export function mergeProps(
   }
 }
 
+/** @param {any} props */
 function BasemapDropdownWithPreview(props) {
   const [preview, setPreview] = useState(
     () => props.basemap || getDefaultBasemap()
   )
-  const onOptionHover = (_index, item) => setPreview(item)
+  const onOptionHover = /** @param {any} _index @param {any} item */
+(_index, item) => setPreview(item)
   const onOptionOut = () => setPreview(props.basemap)
   return (
     <ChartSettingsBasemapDropdown

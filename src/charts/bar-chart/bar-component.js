@@ -55,7 +55,8 @@ const configSpecShape = {
 }
 
 // Returns true if the value of a parameter that is used as a dimension has changed
-const hasChangedDimensionParameterValues = (
+const hasChangedDimensionParameterValues = /** @param {any} param0 @param {any} param1 */
+(
   { parameterValues },
   { parameterValues: nextParameterValues, querySpec }
 ) => {
@@ -66,13 +67,13 @@ const hasChangedDimensionParameterValues = (
     }
   })
 
-  return querySpec.dimensions.some((dimension) => {
+  return querySpec.dimensions.some((/** @param {any} dimension */ (dimension) => {
     const paramsInDimension =
       (dimension.value && dimension.value.match(varExtractRegex)) || []
-    return paramsInDimension.some((paramName) =>
-      changedParameterValues.has(paramName)
+    return paramsInDimension.some((/** @param {any} paramName */ (paramName) =>
+      changedParameterValues.has(paramName))
     )
-  })
+  }))
 }
 
 export default class BarChartComponent extends Component {
@@ -175,21 +176,22 @@ export default class BarChartComponent extends Component {
     return this.isVisible
   }
 
-  UNSAFE_componentWillUpdate(_nextProps) {
+  /** @param {any} _nextProps */
+UNSAFE_componentWillUpdate(_nextProps) {
     this.hasChanges = false
     const hasChanged = this.isDifferent(_nextProps, this.props)
     const hasChangedFromKeys = this.isDifferentFromKeys(_nextProps, this.props)
 
-    const hasDimensionChanges = hasChanged((d) =>
+    const hasDimensionChanges = hasChanged((/** @param {any} d */ (d) =>
       // Omit the auto-detected topN property - it is derived from the other props
       // also axisLabel, because that shouldn't trigger fetching new data
-      d.querySpec.dimensions.map((dimension) =>
-        omit(["topN", "axisLabel"], dimension)
-      )
+      d.querySpec.dimensions.map((/** @param {any} dimension */ (dimension) =>
+        omit(["topN", "axisLabel"], dimension))
+      ))
     )
 
     const hasQuerySpecChanges =
-      hasChanged((d) => d.last_streaming_request) ||
+      hasChanged((/** @param {any} d */ (d) => d.last_streaming_request)) ||
       hasChangedFromKeys(
         [
           "measures",
@@ -201,7 +203,7 @@ export default class BarChartComponent extends Component {
           "numberGroups",
           "customColorAssignment"
         ],
-        (d) => d.querySpec
+        (/** @param {any} d */ (d) => d.querySpec)
       )
 
     if (
@@ -209,28 +211,28 @@ export default class BarChartComponent extends Component {
       hasDimensionChanges ||
       // Parameter values don't modify the chart spec; they're only processed
       // when a query is fired.
-      hasChanged((d) => d.parameterValues)
+      hasChanged((/** @param {any} d */ (d) => d.parameterValues))
     ) {
       const colorGroupsShouldReset =
-        hasChanged((d) =>
+        hasChanged((/** @param {any} d */ (d) =>
           // Any dimension changes except those to the derived topN, showOther and axisLabel should
           // trigger a new top N preflight query and reset of the color groups with the results
-          d.querySpec.dimensions.map((dimension) =>
-            omit(["topN", "showOther", "axisLabel"], dimension)
-          )
+          d.querySpec.dimensions.map((/** @param {any} dimension */ (dimension) =>
+            omit(["topN", "showOther", "axisLabel"], dimension))
+          ))
         ) || hasChangedDimensionParameterValues(this.props, _nextProps)
 
       this.fetchData(_nextProps, colorGroupsShouldReset)
     }
 
-    if (hasChanged((d) => d.filters)) {
+    if (hasChanged((/** @param {any} d */ (d) => d.filters))) {
       // fire crossfiltering on other charts
       this.dcAdapter.filter(_nextProps.filters)
       // update styling of bars so only selected bars have color
       this.setChartConfig({ selectedKeys: _nextProps.filters })
     }
 
-    if (hasChanged((d) => d.omnifilters)) {
+    if (hasChanged((/** @param {any} d */ (d) => d.omnifilters))) {
       this.dcAdapter.redrawGroup()
     }
 
@@ -265,8 +267,8 @@ export default class BarChartComponent extends Component {
     }
 
     if (
-      hasChanged((d) => d.userConfiguredAxisLength) ||
-      hasChanged((d) => d.userConfiguredAxisFontSize)
+      hasChanged((/** @param {any} d */ (d) => d.userConfiguredAxisLength)) ||
+      hasChanged((/** @param {any} d */ (d) => d.userConfiguredAxisFontSize))
     ) {
       this.setChartConfig(
         autoSetMarginBottom(
@@ -295,7 +297,7 @@ export default class BarChartComponent extends Component {
       this.setChartConfig({ xAxisLabel: _nextProps.configSpec.xAxisLabel })
     }
 
-    if (hasChanged((d) => d.configSpec.timeBin)) {
+    if (hasChanged((/** @param {any} d */ (d) => d.configSpec.timeBin))) {
       this.setChartConfig({
         binningIsEnabled: Boolean(
           _nextProps.configSpec.timeBin && !_nextProps.configSpec.extract
@@ -304,8 +306,8 @@ export default class BarChartComponent extends Component {
     }
 
     if (
-      hasChanged((d) => d.data) ||
-      (hasChanged((d) => d.isLoadingData) && !_nextProps.isLoadingData) ||
+      hasChanged((/** @param {any} d */ (d) => d.data)) ||
+      (hasChanged((/** @param {any} d */ (d) => d.isLoadingData)) && !_nextProps.isLoadingData) ||
       this.props.configSpec.percentageViewEnabled !==
         _nextProps.configSpec.percentageViewEnabled
     ) {
@@ -324,10 +326,10 @@ export default class BarChartComponent extends Component {
       this.renderChart()
     }
 
-    if (hasChanged((d) => d.dataSource)) {
+    if (hasChanged((/** @param {any} d */ (d) => d.dataSource))) {
       window.setTimeout(() => {
         if (this.dcAdapter) {
-          this.dcAdapter.destroy()
+          ;/** @type {any} */(this.dcAdapter).destroy()
         }
         this.dcAdapter = this.setAdapter(
           _nextProps.dataSource,
@@ -354,11 +356,13 @@ export default class BarChartComponent extends Component {
   dcAdapter = null
 
   isDifferent = curry(
-    (_nextProps, _props, _accessor) =>
+    /** @param {any} _nextProps @param {any} _props @param {any} _accessor */
+(_nextProps, _props, _accessor) =>
       !deepEquals(_accessor(_nextProps), _accessor(_props))
   )
 
-  isDifferentFromKeys = curry((_next, _current, _list, _accessor) => {
+  isDifferentFromKeys = curry(/** @param {any} _next @param {any} _current @param {any} _list @param {any} _accessor */
+(_next, _current, _list, _accessor) => {
     const currentProps = pick(_list, _accessor(_current))
     const nextProps = pick(_list, _accessor(_next))
     return !deepEquals(currentProps, nextProps)
@@ -373,13 +377,13 @@ export default class BarChartComponent extends Component {
     h: this.containerRef.offsetHeight
   })
 
-  setupChartRef = (_node) => {
+  setupChartRef = (/** @param {any} _node */ (_node) => {
     this.chartRef = _node
-  }
+  })
 
-  setupContainerRef = (_node) => {
+  setupContainerRef = (/** @param {any} _node */ (_node) => {
     this.containerRef = _node
-  }
+  })
 
   bindListeners() {
     const chartId = this.props.id
@@ -390,21 +394,21 @@ export default class BarChartComponent extends Component {
       .on("autoBinToggle.component", (...args) =>
         this.props.setAutoBin(chartId, ...args)
       )
-      .on("domainChange.component", (d) => {
+      .on("domainChange.component", (/** @param {any} d */ (d) => {
         if (d.axis === "x") {
           this.props.setXAxisDomain(chartId, d.extent)
         } else if (d.axis === "y") {
           this.props.setYAxisDomain(chartId, d.extent)
         }
-      })
-      .on("domainLockToggle.component", (d) => {
+      }))
+      .on("domainLockToggle.component", (/** @param {any} d */ (d) => {
         if (d.axis === "x") {
           this.props.toggleXDomainLock(chartId, d.isLocked, d.extent)
         } else if (d.axis === "y") {
           this.props.toggleYDomainLock(chartId, d.isLocked, d.extent)
         }
-      })
-      .on("mouseClickPanel.component", (d) => {
+      }))
+      .on("mouseClickPanel.component", (/** @param {any} d */ (d) => {
         const { filters } = this.props
         if (d && d.x && filters) {
           if (filters.includes(d.x)) {
@@ -413,10 +417,11 @@ export default class BarChartComponent extends Component {
             this.props.addChartFilter(chartId, d.x)
           }
         }
-      })
+      }))
   }
 
-  fetchData = (props, colorGroupsShouldReset) => {
+  fetchData = /** @param {any} props @param {any} colorGroupsShouldReset */
+(props, colorGroupsShouldReset) => {
     const globalFilterString = this.props.crossfilter.getGlobalFilterString()
     this.props.fetchData(
       { globalFilterString, ...props.querySpec },
@@ -426,20 +431,21 @@ export default class BarChartComponent extends Component {
     )
   }
 
-  updateChart = (_config) => {
+  updateChart = (/** @param {any} _config */ (_config) => {
     this.barChart.setConfig(_config).render()
-  }
+  })
 
   renderChart = () => {
     this.barChart.render()
   }
 
-  setChartConfig = (_config) => {
+  setChartConfig = (/** @param {any} _config */ (_config) => {
     this.barChart.setConfig(_config)
     this.hasChanges = true
-  }
+  })
 
-  setData = (_data, configSpec) => {
+  setData = /** @param {any} _data @param {any} configSpec */
+(_data, configSpec) => {
     this.barChart.setData(_data, configSpec)
   }
 
@@ -447,7 +453,8 @@ export default class BarChartComponent extends Component {
     this.barChart.setEvents()
   }
 
-  setAdapter = (dataSource, cfDimension) => {
+  setAdapter = /** @param {any} dataSource @param {any} cfDimension */
+(dataSource, cfDimension) => {
     const adapter = dcAdapter(dataSource)
     adapter.setDimension(cfDimension)
     adapter.events.on("redrawGroup.component", (...args) =>

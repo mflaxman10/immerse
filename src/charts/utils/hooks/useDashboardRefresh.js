@@ -4,5 +4,5 @@
 import { useSelector } from "react-redux"
 
 export const useDashboardRefresh = () => {
-  return useSelector((state) => state?.dashboard?.streaming?.last_request)
+  return useSelector((state) => /** @type {any} */(state)?.dashboard?.streaming?.last_request)
 }

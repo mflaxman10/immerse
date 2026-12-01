@@ -18,7 +18,7 @@ export const mapStateToProps = ({
     dataSourceDescriptor = {}
   } = {}
 }) => {
-  const viewSql = dataSourceDescriptor.view_sql
+  const viewSql = /** @type {any} */(dataSourceDescriptor).view_sql
   const isView = Boolean(viewSql)
 
   return {
@@ -32,12 +32,13 @@ export const mapStateToProps = ({
   }
 }
 
-export const mapDispatchToProps = (dispatch) => ({
-  requestTablePreview(name) {
+export const mapDispatchToProps = (/** @param {any} dispatch */ (dispatch) => ({
+  /** @param {any} name */
+requestTablePreview(name) {
     dispatch(getDataSourcePreview(name))
     dispatch(getDataSourcePrivs(name))
   }
-})
+}))
 
 export default connect(
   mapStateToProps,

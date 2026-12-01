@@ -11,8 +11,9 @@ import specificChartUpdates from "charts/utils/specific-chart-updates"
 import { setValueFormatter } from "actions/charts-action-creators"
 import { getTablesForDataSource } from "components/join-manager/utils"
 
+/** @param {any} crossFilter */
 export function createNumberChart(crossFilter) {
-  return function Number(chartSpec, node, callback) {
+  return /** @param {any} chartSpec @param {any} node @param {any} callback */ function Number(chartSpec, node, callback) {
     try {
       const tables = getTablesForDataSource(chartSpec.dataSource)
       const NumberChart = dc.numberChart(node, tables)
@@ -36,7 +37,8 @@ export function createNumberChart(crossFilter) {
 }
 
 const allUpdates = Object.assign({}, specificChartUpdates, {
-  measures(chart, updates, chartSpec) {
+  /** @param {any} chart @param {any} updates @param {any} chartSpec */
+measures(chart, updates, chartSpec) {
     const measures = composeMeasures(
       chart.dimension(),
       updates.measures,

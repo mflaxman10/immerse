@@ -57,7 +57,7 @@ describe("Logo", () => {
 
   it("should mount an image if a logoURL is provided", () => {
     state.connection.serversJsonPending = false
-    state.connection.user.customStyles.logoURL = "fooo"
+    ;/** @type {any} */(state.connection.user.customStyles).logoURL = "fooo"
     const { container, getByRole } = render(
       <Provider store={store}>
         <Logo />
@@ -71,8 +71,8 @@ describe("Logo", () => {
 
   it("should mount an image for dark theme if a darkThemeLogoURL is provided", () => {
     state.connection.serversJsonPending = false
-    delete state.connection.user.customStyles.logoURL
-    state.connection.user.customStyles.darkThemeLogoURL = "baaar"
+    delete /** @type {any} */(state.connection.user.customStyles).logoURL
+    ;/** @type {any} */(state.connection.user.customStyles).darkThemeLogoURL = "baaar"
     state.userConfigurableUI.uiTheme = DARK_THEME
     const { container, getByRole } = render(
       <Provider store={store}>

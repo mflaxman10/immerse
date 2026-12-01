@@ -24,14 +24,15 @@ const mockProps = {
   momentFormat: "MMM DD YYYY HH:mm:ss:SSS"
 }
 
-const setup = (propOverrides) => {
+const setup = (/** @param {any} propOverrides */ (propOverrides) => {
   const { container } = render(
     <FilterTimeModal {...mockProps} {...propOverrides} />
   )
   return container
-}
+})
 
-const enterValueAndClickApply = (container, value, inputName = "start") => {
+const enterValueAndClickApply = /** @param {any} container @param {any} value */
+(container, value, inputName = "start") => {
   const input = getByTestId(container, `time-filter-input-${inputName}`)
   fireEvent.change(input, { target: { value } })
   fireEvent.blur(input)
@@ -75,7 +76,7 @@ describe("Time filter modal", () => {
     enterValueAndClickApply(container, "2019-11-12T00:16:46.619Z", "end")
     enterValueAndClickApply(container, "2019-12-13T00:16:46.619Z", "end")
     expect(
-      queryByTestId(container, "filter-time-modal-error").value
+      /** @type {any} */(queryByTestId(container, "filter-time-modal-error")).value
     ).toBeFalsy()
     expect(submitTimeFilter).toHaveBeenCalled()
   })

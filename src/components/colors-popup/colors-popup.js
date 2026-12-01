@@ -21,6 +21,7 @@ import {
 } from "services/colors"
 import "./colors-popup.scss"
 
+/** @param {any} type */
 export function buildSwatch(type) {
   const swatches = {
     quantitative: [
@@ -43,7 +44,7 @@ export function buildSwatch(type) {
     ]
   }
 
-  return swatches[type]
+  return /** @type {any} */(swatches)[type]
 }
 
 export default class ColorsPopup extends Component {
@@ -80,9 +81,9 @@ export default class ColorsPopup extends Component {
         // solid color swatches as well.
         !this.props.hideSolid &&
         [
-          CHART_TYPES.PIE,
-          CHART_TYPES.SCATTER,
-          CHART_TYPES.BACKEND_SCATTER
+          /** @type {any} */(CHART_TYPES).PIE,
+          /** @type {any} */(CHART_TYPES).SCATTER,
+          /** @type {any} */(CHART_TYPES).BACKEND_SCATTER
         ].includes(this.props.chartType)
       ) {
         return buildSwatch("ordinal")
@@ -93,7 +94,7 @@ export default class ColorsPopup extends Component {
       this.props.showDensityAccumulatorColors
     ) {
       return buildSwatch("quantitative")
-    } else if (this.props.chartType === CHART_TYPES.CROSS_SECTION_TERRAIN) {
+    } else if (this.props.chartType === /** @type {any} */(CHART_TYPES).CROSS_SECTION_TERRAIN) {
       return buildSwatch("terrain")
     } else if (colors === "solid" || colors === "none") {
       return buildSwatch("solid")
@@ -114,14 +115,15 @@ export default class ColorsPopup extends Component {
       histogram: true
     }
     return (
-      CHARTS[this.props.chartType]?.customColorable &&
+      /** @type {any} */(CHARTS)[this.props.chartType]?.customColorable &&
       this.props.selectedColor.type !== "quantitative" &&
       !(this.props.chartType in chartTypesWithoutColorByDimButton) &&
       this.props.numActiveDimensions > 1
     )
   }
 
-  chooseColor(color) {
+  /** @param {any} color */
+chooseColor(color) {
     this.props.chooseColor(
       Object.assign({}, color, {
         lineStyle: this.props.selectedColor.lineStyle
@@ -129,7 +131,8 @@ export default class ColorsPopup extends Component {
     )
   }
 
-  renderSwatchColors(swatch) {
+  /** @param {any} swatch */
+renderSwatchColors(swatch) {
     return Object.keys(swatch.colors).map((key, i) => {
       const val = swatch.colors[key]
       const { type } = swatch
@@ -147,7 +150,8 @@ export default class ColorsPopup extends Component {
     })
   }
 
-  chooseLineStyle(style) {
+  /** @param {any} style */
+chooseLineStyle(style) {
     this.props.chooseColor(
       Object.assign({}, this.props.selectedColor, { lineStyle: style })
     )
@@ -159,7 +163,8 @@ export default class ColorsPopup extends Component {
     return (
       <div className="color-picker-popup">
         <div>
-          {this.swatches.map((swatch, index) => (
+          {this.swatches.map(/** @param {any} swatch @param {any} index */
+(swatch, index) => (
             <>
               <div className="color-header">{swatch.label}</div>
               <div

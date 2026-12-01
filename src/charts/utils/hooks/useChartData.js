@@ -4,8 +4,8 @@
 import { useChartDataQuery } from "./useChartDataQuery"
 import { useQueryData } from "./useQueryData"
 
-export const useChartData = (chartId, options = {}) => {
+export const useChartData = (/** @param {any} chartId */ (chartId, options = {}) => {
   const dataQuery = useChartDataQuery(chartId, options)
 
   return useQueryData(chartId, dataQuery, options)
-}
+})

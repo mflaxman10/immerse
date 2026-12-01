@@ -10,6 +10,6 @@ describe("<IconClearFilter /> component", () => {
   it("should render a component", () => {
     const { container } = render(<IconClearFilter />)
     expect(container.firstChild).not.toBeEmpty()
-    expect(container.firstChild.tagName).toBe("svg")
+    expect(/** @type {any} */(container.firstChild).tagName).toBe("svg")
   })
 })

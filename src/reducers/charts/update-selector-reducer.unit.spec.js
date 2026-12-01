@@ -11,9 +11,12 @@ import { setAggType } from "./helpers/measure-object-helpers"
 chai.use(spies)
 
 describe("updateSelectorReducer", () => {
-  let action
-  let dispatch
-  let getState
+  /** @type {any} */
+let action
+  /** @type {any} */
+let dispatch
+  /** @type {any} */
+let getState
 
   const state = {
     charts: {
@@ -27,7 +30,7 @@ describe("updateSelectorReducer", () => {
 
   beforeEach(() => {
     action = {}
-    dispatch = sinon.spy(a => (action = a))
+    dispatch = sinon.spy((/** @param {any} a */ a => (action = a)))
     getState = () => state
   })
 
@@ -35,8 +38,9 @@ describe("updateSelectorReducer", () => {
     const aggType = "MAX"
     const thunk = updateSelector("1", "measures", 1, setAggType(aggType))
     thunk(dispatch, getState)
-    expect(dispatch).to.have.been.called
-    const nextState = updateSelectorReducer(state.charts, action)
+    ;/** @type {any} */(expect(dispatch).to.have.been).called
+    /** @type {any} */
+const nextState = updateSelectorReducer(state.charts, action)
     expect(nextState[1].measures[1].aggType).to.eql(aggType)
   })
 })

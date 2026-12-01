@@ -33,6 +33,7 @@ export const initialState = {
   sqlEditorPrivilegeError: false
 }
 
+/** @param {any} action */
 export default function SQLEditorReducer(state = initialState, action) {
   switch (action.type) {
     case SQL_EDITOR_EXECUTE_REQUEST:

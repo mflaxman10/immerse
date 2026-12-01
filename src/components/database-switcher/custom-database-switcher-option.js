@@ -5,10 +5,10 @@ import IconOpenNewTab from "../svg-icons/icon-open-new-tab"
 import React from "react"
 import { routeToDashboardsList } from "../../utils/routerPath"
 
-export const CustomDatabaseSwitcherOption = (
+export const CustomDatabaseSwitcherOption = (/** @param {any} dispatchExchangeSession */ (
   dispatchExchangeSession,
-  wrapChange = (f) => f()
-) => ({ data: { label, value: dbName }, innerProps }) => (
+  wrapChange = (/** @param {any} f */ (f) => f())
+) => (/** @param {any} param0 */ ({ data: { label, value: dbName }, innerProps }) => (
   <div
     {...{
       className: "database-switcher-option",
@@ -33,4 +33,4 @@ export const CustomDatabaseSwitcherOption = (
       <IconOpenNewTab />
     </a>
   </div>
-)
+)))

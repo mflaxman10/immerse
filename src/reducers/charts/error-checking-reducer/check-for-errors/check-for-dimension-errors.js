@@ -5,11 +5,13 @@ import { ifElse, lensProp, set } from "ramda"
 import { CHARTS } from "constants/charts"
 import { mapIdx } from "utils/ramda-helpers"
 
+/** @param {any} chartType */
 export function maybeSetDimensionError(chartType) {
   return ifElse(
     (dimension) => dimension.type && (!dimension.inactive || dimension.loading),
-    (dimension, index) => {
-      const dimensionSpec = CHARTS[chartType].dimensions[index]
+    /** @param {any} dimension @param {any} index */
+(dimension, index) => {
+      const dimensionSpec = /** @type {any} */(CHARTS)[chartType].dimensions[index]
       if (
         typeof dimensionSpec === "object" &&
         typeof dimensionSpec.type === "object" &&
@@ -31,4 +33,4 @@ export function maybeSetDimensionError(chartType) {
   Accepts a collection of dimensions and returns a new collection with
   the appropriate isError property
 */
-export default (chartType) => mapIdx(maybeSetDimensionError(chartType))
+export default (/** @param {any} chartType */ (chartType) => mapIdx(maybeSetDimensionError(chartType)))

@@ -42,7 +42,7 @@ export const RESIZE_DEBOUNCE_MS = 400
 export const SLIDER_MAX = 100
 export const SLIDER_MIN = 1
 export const SUBROWS_PER_VISIBLE_ROW = getFeatureFlag(
-  available_feature_flags.MINIMIZE_CHART_SIZE
+  /** @type {any} */(available_feature_flags).MINIMIZE_CHART_SIZE
 )
   ? 100
   : 10
@@ -108,6 +108,7 @@ export const POINT_DEFAULT_OPACITY = 0.85
 
 export const DEFAULT_STROKEWIDTH = 2
 
+/** @param {any} layerType */
 export function layerDefaultOpacity(layerType) {
   switch (layerType) {
     case "deckgl-geoheat":

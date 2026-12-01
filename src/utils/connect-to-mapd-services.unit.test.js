@@ -7,10 +7,10 @@ import { render, screen } from "@testing-library/react"
 import connectToMapDServices from "./connect-to-mapd-services"
 
 describe("connectToMapDServices", () => {
-  const Leaf = (props) => (
+  const Leaf = (/** @param {any} props */ (props) => (
     <div data-testid="leaf">{props.MapD ? props.MapD.marker : "no-services"}</div>
-  )
-  Leaf.propTypes = { MapD: PropTypes.object }
+  ))
+  ;/** @type {any} */(Leaf).propTypes = { MapD: PropTypes.object }
 
   class LegacyProvider extends React.Component {
     getChildContext() {
@@ -34,11 +34,11 @@ describe("connectToMapDServices", () => {
   })
 
   it("passes through own props unchanged", () => {
-    const Spy = (props) => {
+    const Spy = (/** @param {any} props */ (props) => {
       expect(props.own).toBe("yes")
       return <div data-testid="leaf" />
-    }
-    Spy.propTypes = { own: PropTypes.string }
+    })
+    ;/** @type {any} */(Spy).propTypes = { own: PropTypes.string }
     const Connected = connectToMapDServices(Spy)
     render(
       <LegacyProvider services={{}}>

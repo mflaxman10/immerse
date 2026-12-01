@@ -3,13 +3,14 @@
 
 import R from "ramda"
 
-const allHaveDataSource = (charts) =>
+const allHaveDataSource = (/** @param {any} charts */ (charts) =>
   R.compose(
     R.all((id) => charts[id].dataSource),
     R.keys,
     R.dissoc("0")
-  )(charts)
+  )(charts))
 
+/** @param {any} state */
 export default function reducer(state) {
   const nextCharts = state.charts
 

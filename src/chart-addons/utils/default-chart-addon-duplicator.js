@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-export const defaultDuplicateChartAddon = (addon) => ({
+export const defaultDuplicateChartAddon = (/** @param {any} addon */ (addon) => ({
   ...addon
-})
+}))

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 const getTextChartData = (chart = {}) => {
-  return chart.text
+  return /** @type {any} */(chart).text
 }
 
 export default getTextChartData

@@ -25,9 +25,9 @@ export class ShareLinkPopover extends Component {
     this.inputbox.select()
   }
 
-  setupInputRef = (node) => {
+  setupInputRef = (/** @param {any} node */ (node) => {
     this.inputbox = node
-  }
+  })
 
   render() {
     return (
@@ -65,6 +65,7 @@ export class ShareLinkPopover extends Component {
   }
 }
 
+/** @param {any} props */
 function ShareLinkPopoverWithState(props) {
   const [shouldShowSuccessMsg, toggle] = useState(false)
   const showSuccessMsg = () => toggle(true)

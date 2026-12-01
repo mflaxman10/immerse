@@ -11,6 +11,7 @@ import { Tooltip } from "@rmwc/tooltip"
 import "@rmwc/tooltip/tooltip.css"
 import "@rmwc/icon/icon.css"
 
+/** @param {any} param0 */
 export default function FilterTitleBar({
   displayName,
   enabled,
@@ -29,15 +30,15 @@ export default function FilterTitleBar({
   columnSearchText,
   hideAdvancedFilterControls
 }) {
-  const onClickToggleNotPropagated = (e) => {
+  const onClickToggleNotPropagated = (/** @param {any} e */ (e) => {
     e.stopPropagation()
 
     // Interacting with the Switch component lags significantly
     // without this setTimeout #whenindoubt
     setTimeout(onClickToggle, 0)
-  }
+  })
 
-  const handleInputKeyDown = (e) => {
+  const handleInputKeyDown = (/** @param {any} e */ (e) => {
     // This is some black magic to trigger DataTable's keydown when a user
     // keys down in the search input. This is the result of DataTable being
     // separate from the search field.
@@ -48,7 +49,7 @@ export default function FilterTitleBar({
     ReactTestUtils.Simulate.keyDown(dataTableRef.current, {
       keyCode: e.keyCode
     })
-  }
+  })
 
   const renderSearchField = () => {
     return (

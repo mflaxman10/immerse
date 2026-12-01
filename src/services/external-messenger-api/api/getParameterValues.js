@@ -14,13 +14,13 @@ import {
 } from "components/parameters/selectors"
 
 export const getParameterValues = () => {
-  const state = getStore().getState()
+  const state = /** @type {any} */(getStore()).getState()
 
   const definitions = getParameterDefinitions(state)
   const getParameterValue = makeGetParameterValue(state)
 
   const values = Object.keys(definitions).reduce((bucket, def) => {
-    bucket[def] = getParameterValue(def)
+    ;/** @type {any} */(bucket)[def] = getParameterValue(def)
     return bucket
   }, {})
 

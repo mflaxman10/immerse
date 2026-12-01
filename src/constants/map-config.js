@@ -6,7 +6,7 @@
 // in heavy.conf's [web] section. process.env fallback keeps local
 // `npm start` working via the .env file (see webpack.config.dev.ts's
 // Dotenv plugin).
-const runtimeMapConfig = window.MAP_CONFIG || {}
+const runtimeMapConfig = /** @type {any} */(window).MAP_CONFIG || {}
 
 export const MAPBOX_TOKEN =
   runtimeMapConfig.mapboxToken || process.env.MAPBOX_TOKEN

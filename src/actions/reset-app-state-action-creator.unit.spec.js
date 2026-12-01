@@ -29,6 +29,7 @@ function createChart() {
   }
 }
 
+/** @param {any} thunk */
 function run(thunk) {
   const services = new Map()
   services.set("dc", dc)
@@ -39,19 +40,19 @@ describe("resetAppState Action Creator", () => {
   it("should teardown all charts", () => {
     run(resetAppState())
     charts.forEach(chart => {
-      expect(chart.on).to.have.been.calledWith("filtered", null)
-      expect(chart.filterAll).to.have.been.called
-      expect(chart.resetSvg).to.have.been.called
-      expect(chart.destroyChart).to.have.been.called
+      ;/** @type {any} */(expect(chart.on).to.have.been).calledWith("filtered", null)
+      ;/** @type {any} */(expect(chart.filterAll).to.have.been).called
+      ;/** @type {any} */(expect(chart.resetSvg).to.have.been).called
+      ;/** @type {any} */(expect(chart.destroyChart).to.have.been).called
     })
   })
   it("should deregister all charts", () => {
-    expect(dc.deregisterAllCharts).to.have.been.called
+    ;/** @type {any} */(expect(dc.deregisterAllCharts).to.have.been).called
   })
   it("should reset DC state", () => {
-    expect(dc.resetState).to.have.been.called
+    ;/** @type {any} */(expect(dc.resetState).to.have.been).called
   })
   it("should dispatch RESET_APP_STATE", () => {
-    expect(dispatch).to.have.been.calledWith({ type: RESET_APP_STATE })
+    ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({ type: RESET_APP_STATE })
   })
 })

@@ -10,7 +10,8 @@ import { UPDATE_RASTER_CHART } from "../raster-chart-actions"
 import * as reactRedux from "react-redux"
 
 describe("<CrossSectionDisplaySettings />", () => {
-  let defaultState
+  /** @type {any} */
+let defaultState
 
   beforeEach(() => {
     defaultState = {
@@ -19,7 +20,7 @@ describe("<CrossSectionDisplaySettings />", () => {
       },
       charts: {
         "0": {
-          type: CHART_TYPES.CROSS_SECTION,
+          type: /** @type {any} */(CHART_TYPES).CROSS_SECTION,
           rasterLayerId: "huh",
           savedColors: {},
           smoothing: 10,
@@ -47,7 +48,8 @@ describe("<CrossSectionDisplaySettings />", () => {
       }
     }
   })
-  const renderComponent = ({ store, initialState } = {}) => {
+  /** @type {any} */
+const renderComponent = ({ store, initialState } = {}) => {
     return renderWithRedux(
       <CrossSectionDisplaySettings />,
       store,
@@ -64,8 +66,9 @@ describe("<CrossSectionDisplaySettings />", () => {
     })
 
     test("should only render smoothing for terrain type", () => {
-      defaultState.charts["0"].type = CHART_TYPES.CROSS_SECTION_TERRAIN
-      const { getByTestId, queryByTestId } = renderComponent(defaultState)
+      defaultState.charts["0"].type = /** @type {any} */(CHART_TYPES).CROSS_SECTION_TERRAIN
+      /** @type {any} */
+const { getByTestId, queryByTestId } = renderComponent(defaultState)
       expect(getByTestId("cross-section-display-settings")).toBeInTheDocument()
       expect(getByTestId("cross-section-smoothing")).toBeInTheDocument()
       expect(

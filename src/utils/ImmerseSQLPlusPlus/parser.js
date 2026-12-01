@@ -22,14 +22,15 @@ import { addParameterToPanel } from "components/parameters/actions/parameter-vis
 const SELF_REF_ERROR = "ParameterSelfReferentialError"
 
 class ParameterSelfReferentialError extends Error {
-  constructor(message) {
+  /** @param {any} message */
+constructor(message) {
     super(message)
     this.name = SELF_REF_ERROR
   }
 }
 
 // you want this to return false - if it's true then it's self-referential and would cause a loop.
-export const isSelfReferentialParameter = (parameter) => {
+export const isSelfReferentialParameter = (/** @param {any} parameter */ (parameter) => {
   try {
     process(`\${${parameter}}`)
     return false
@@ -39,9 +40,10 @@ export const isSelfReferentialParameter = (parameter) => {
     }
     throw e
   }
-}
+})
 
 // never ever -ever- set the isRecursing flag manually.
+/** @param {any} sql */
 export function process(
   sql,
   options = {},
@@ -70,11 +72,11 @@ export function process(
     return ""
   }
 
-  if (options.useDisplayName && options.trackUsage !== true) {
-    options.trackUsage = false
+  if (/** @type {any} */(options).useDisplayName && /** @type {any} */(options).trackUsage !== true) {
+    ;/** @type {any} */(options).trackUsage = false
   }
 
-  const state = getStore().getState ? getStore().getState() : {}
+  const state = /** @type {any} */(getStore()).getState ? /** @type {any} */(getStore()).getState() : {}
   const parameterDefs = getParameterDefinitions(state)
   const getParameterValue = makeGetParameterValue(state)
   const varFinderRegex = new RegExp(varFinderRegexPattern, "gs")
@@ -90,7 +92,7 @@ export function process(
   // to start with, only check at the top level.
   if (!isRecursing) {
     Object.keys(parameterDefs).forEach((param) => {
-      if (parameterDefs[param].type === "TABLE") {
+      if (/** @type {any} */(parameterDefs)[param].type === "TABLE") {
         const regex = new RegExp(`\\\${${param}}\\.`, "gs")
         sql = sql.replace(regex, "")
       }
@@ -111,14 +113,14 @@ export function process(
     const parameter = m.match(varExtractRegex)[1]
 
     // if it's not a defined parameter - do nothing with it.
-    if (!parameterDefs[parameter]) {
+    if (!/** @type {any} */(parameterDefs)[parameter]) {
       invalidParameters.add(parameter)
       return m
     } else {
-      if (options.useDisplayName) {
-        if (parameterDefs[parameter].displayName) {
+      if (/** @type {any} */(options).useDisplayName) {
+        if (/** @type {any} */(parameterDefs)[parameter].displayName) {
           parametersInUse.add(parameter)
-          return firstChar + parameterDefs[parameter].displayName
+          return firstChar + /** @type {any} */(parameterDefs)[parameter].displayName
         }
       }
 
@@ -130,7 +132,7 @@ export function process(
 
       parametersInUse.add(parameter)
       const parameterValue = getParameterValue(parameter)
-      processedParameterValues[parameter] = parameterValue
+      ;/** @type {any} */(processedParameterValues)[parameter] = parameterValue
 
       return (
         // and finally, put that first char back in...unless it's a backslash.
@@ -149,9 +151,10 @@ export function process(
 
   processedSql = parseChartTokens(
     processedSql,
-    options.chartId,
+    /** @type {any} */(options).chartId,
     processedChartParameterValues,
-    (p, v) => {
+    /** @param {any} p @param {any} v */
+(p, v) => {
       if (parentChartParameters.has(p)) {
         throw new ParameterSelfReferentialError(
           `The parameter chart.${p} refers to itself and can't be processed.`
@@ -169,7 +172,7 @@ export function process(
         ignoreFilters,
         isRecursing: true
       })
-      processedChartParameterValues[p] = processed
+      ;/** @type {any} */(processedChartParameterValues)[p] = processed
       return processed
     }
   )
@@ -179,7 +182,8 @@ export function process(
     options,
     ignoreFilters,
     tablesWithCopiedFilters,
-    (s, i) =>
+    /** @param {any} s @param {any} i */
+(s, i) =>
       process(s, options, {
         parametersInUse,
         processedParameterValues,
@@ -200,7 +204,7 @@ export function process(
       onProcessComplete = () => {},
       trackUsage = true
     } = options
-    const dispatch = getStore().dispatch
+    const dispatch = /** @type {any} */(getStore()).dispatch
 
     if (trackUsage && dispatch) {
       dispatch(
@@ -226,7 +230,7 @@ export function process(
         // but don't do it if we're in the chart editor, since we don't know if those are
         // final values yet.
         parametersInUse.forEach((parameter) => {
-          getStore().dispatch(addParameterToPanel(parameter))
+          ;/** @type {any} */(getStore()).dispatch(addParameterToPanel(parameter))
         })
       }
     }

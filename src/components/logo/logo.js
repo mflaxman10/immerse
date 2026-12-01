@@ -12,6 +12,7 @@ import {
   useImmerseUITheme
 } from "utils/theme/use-immerse-ui-theme"
 
+/** @param {any} state */
 function customLogoSelector(state) {
   const { darkThemeLogoURL, logoURL } = customStyleSelector(state)
   return isThemeDarkOrCustom(state.userConfigurableUI.uiTheme) &&
@@ -20,6 +21,7 @@ function customLogoSelector(state) {
     : logoURL
 }
 
+/** @param {any} state */
 function mapStateToProps(state) {
   return {
     customLogo: customLogoSelector(state),
@@ -32,6 +34,7 @@ Logo.propTypes = {
   serversJsonPending: PropTypes.bool
 }
 
+/** @param {any} param0 */
 function Logo({ customLogo, serversJsonPending }) {
   if (serversJsonPending) {
     return <div className="app-logo" />

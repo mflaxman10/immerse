@@ -23,6 +23,7 @@ export const initialState = {
   selectedMultiSourcePanel: 0
 }
 
+/** @param {any} action */
 export default function chartEditor(state = initialState, action) {
   switch (action.type) {
     case "SAVE_DATASOURCES":

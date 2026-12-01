@@ -6,7 +6,7 @@ import PropTypes from "prop-types"
 
 import SqlEditorContent from "components/sql-editor/sql-editor-content"
 
-const SqlEditor = ({
+const SqlEditor = (/** @param {any} param0 */ ({
   hasPrevDashboard,
   backToDashboard,
   history,
@@ -21,7 +21,8 @@ const SqlEditor = ({
   const sortedHistory = useMemo(
     // Could technically get out of order if user manages to execute a query before
     // previous session history is loaded
-    () => history.slice().sort((a, b) => a.timestamp - b.timestamp),
+    () => history.slice().sort(/** @param {any} a @param {any} b */
+(a, b) => a.timestamp - b.timestamp),
     [history]
   )
 
@@ -42,9 +43,9 @@ const SqlEditor = ({
       />
     </div>
   ) : null
-}
+})
 
-SqlEditor.propTypes = {
+;/** @type {any} */(SqlEditor).propTypes = {
   backToDashboard: PropTypes.func.isRequired,
   executeSQLStatement: PropTypes.func.isRequired,
   hasPrevDashboard: PropTypes.bool.isRequired,

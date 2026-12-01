@@ -26,30 +26,31 @@ import { getTablesForDataSource } from "components/join-manager/utils"
 const NUMBER_OF_RESULTS_TO_FETCH = 50
 const MIN_FOUND_PERCENTAGE = 0.3
 
-export const initializeCount = (jsonJoinKeys) => (countMap) => {
-  jsonJoinKeys.forEach((name) => {
+export const initializeCount = (/** @param {any} jsonJoinKeys */ (jsonJoinKeys) => (/** @param {any} countMap */ (countMap) => {
+  jsonJoinKeys.forEach((/** @param {any} name */ (name) => {
     countMap[name] = 0
-  })
+  }))
   return countMap
-}
+}))
 
-export const mapJoinKeysToResults = (results, jsonJoinKeys, names) => (
+export const mapJoinKeysToResults = /** @param {any} results @param {any} jsonJoinKeys @param {any} names */
+(results, jsonJoinKeys, names) => (/** @param {any} countMap */ (
   countMap
 ) => {
-  results.forEach((geo) => {
-    jsonJoinKeys.forEach((name) => {
+  results.forEach((/** @param {any} geo */ (geo) => {
+    jsonJoinKeys.forEach((/** @param {any} name */ (name) => {
       if (
         !Array.isArray(geo.key0) &&
         names[name][String(geo.key0).toLowerCase()]
       ) {
         countMap[name] = countMap[name] + 1
       }
-    })
-  })
+    }))
+  }))
   return countMap
-}
+})
 
-export const findLargestGeotypeJoinCount = (countMap) => {
+export const findLargestGeotypeJoinCount = (/** @param {any} countMap */ (countMap) => {
   let geoType = null
   let maxCount = 0
   for (const key in countMap) {
@@ -59,12 +60,14 @@ export const findLargestGeotypeJoinCount = (countMap) => {
     }
   }
   return { maxCount, geoType }
-}
+})
 
-export const findJsonJoinKey = (chart, jsonJoinKeys, names, joinCallback) => {
+export const findJsonJoinKey = /** @param {any} chart @param {any} jsonJoinKeys @param {any} names @param {any} joinCallback */
+(chart, jsonJoinKeys, names, joinCallback) => {
   chart
     .group()
-    .top(NUMBER_OF_RESULTS_TO_FETCH, undefined, undefined, (err, results) => {
+    .top(NUMBER_OF_RESULTS_TO_FETCH, undefined, undefined, /** @param {any} err @param {any} results */
+(err, results) => {
       if (err) {
         joinCallback(err, null)
       }
@@ -88,7 +91,8 @@ export const findJsonJoinKey = (chart, jsonJoinKeys, names, joinCallback) => {
 
 // --------------------------------------------------------------- //
 
-export const clearOverlay = (chart, callback) => {
+export const clearOverlay = /** @param {any} chart @param {any} callback */
+(chart, callback) => {
   chart.removeGeoJson("metaData")
   if (chart.legend()) {
     chart.legend().removeLegend()
@@ -98,8 +102,8 @@ export const clearOverlay = (chart, callback) => {
 
 // --------------------------------------------------------------- //
 
-export const mapGeoDataToMetaDataNames = (geo) => {
-  geo.metaData.features.forEach((feature) => {
+export const mapGeoDataToMetaDataNames = (/** @param {any} geo */ (geo) => {
+  geo.metaData.features.forEach((/** @param {any} feature */ (feature) => {
     Object.keys(feature.properties).forEach((name) => {
       if (geo.metaData.names[name]) {
         geo.metaData.names[name][
@@ -107,12 +111,13 @@ export const mapGeoDataToMetaDataNames = (geo) => {
         ] = true
       }
     })
-  })
+  }))
 
   return geo
-}
+})
 
-export const maybeParseTopojson = (chartSpec, jsonFile, geoData) => (geo) => {
+export const maybeParseTopojson = /** @param {any} chartSpec @param {any} jsonFile @param {any} geoData */
+(chartSpec, jsonFile, geoData) => (/** @param {any} geo */ (geo) => {
   if (chartSpec.geoJsonConfig[jsonFile].isTopo) {
     geo.metaData = Object.assign(
       {},
@@ -126,19 +131,20 @@ export const maybeParseTopojson = (chartSpec, jsonFile, geoData) => (geo) => {
   }
 
   return geo
-}
+})
 
-export const setUpMetaDataNames = (joinKeys) => (geo) => {
+export const setUpMetaDataNames = (/** @param {any} joinKeys */ (joinKeys) => (/** @param {any} geo */ (geo) => {
   geo.metaData.names = {}
 
-  joinKeys.forEach((val) => {
+  joinKeys.forEach((/** @param {any} val */ (val) => {
     geo.metaData.names[val] = {}
-  })
+  }))
 
   return geo
-}
+}))
 
-export const joinGeoAndOverlay = (chart, jsonFile, chartSpec, callback) => {
+export const joinGeoAndOverlay = /** @param {any} chart @param {any} jsonFile @param {any} chartSpec @param {any} callback */
+(chart, jsonFile, chartSpec, callback) => {
   if (jsonFile) {
     fetchJsonPromiseSameOrigin(`/geojson/${jsonFile}`)
       .then((geoData) => {
@@ -150,7 +156,8 @@ export const joinGeoAndOverlay = (chart, jsonFile, chartSpec, callback) => {
           maybeParseTopojson(chartSpec, jsonFile, geoData)
         )({})
 
-        const joinCallback = (err, results) => {
+        const joinCallback = /** @param {any} err @param {any} results */
+(err, results) => {
           if (err) {
             return callback(err)
           } else if (results) {
@@ -158,7 +165,7 @@ export const joinGeoAndOverlay = (chart, jsonFile, chartSpec, callback) => {
               .overlayGeoJson(
                 geo.metaData.features,
                 "metaData",
-                (d) => d.properties[results]
+                (/** @param {any} d */ (d) => d.properties[results])
               )
               .fitBounds()
             return (
@@ -179,8 +186,9 @@ export const joinGeoAndOverlay = (chart, jsonFile, chartSpec, callback) => {
   }
 }
 
+/** @param {any} crossFilter */
 export function createChoroplethChart(crossFilter) {
-  return (chartSpec, node, callback) => {
+  return /** @param {any} chartSpec @param {any} node @param {any} callback */ (chartSpec, node, callback) => {
     try {
       const MAP_UPDATE_INTERVAL = 40
 
@@ -204,7 +212,7 @@ export function createChoroplethChart(crossFilter) {
       Choropleth.dimension(dimensions).group(measures)
 
       Choropleth.shiftToZoom(
-        getFeatureFlag(available_feature_flags.UI_SHIFT_TO_ZOOM)
+        getFeatureFlag(/** @type {any} */(available_feature_flags).UI_SHIFT_TO_ZOOM)
       )
 
       return Choropleth.init().then(() => {
@@ -222,10 +230,12 @@ export const createChoroplethChartAsync = promisifyChartCreation(
 )
 
 const choroplethUpdateMethods = {
-  geoJson(chart, updates, chartSpec, callback) {
+  /** @param {any} chart @param {any} updates @param {any} chartSpec @param {any} callback */
+geoJson(chart, updates, chartSpec, callback) {
     joinGeoAndOverlay(chart, updates.geoJson, chartSpec, callback)
   },
-  basemap(chart, chartSpec) {
+  /** @param {any} chart @param {any} chartSpec */
+basemap(chart, chartSpec) {
     chart.mapStyle(currentBasemapValue(chartSpec))
   }
 }

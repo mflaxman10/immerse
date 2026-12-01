@@ -64,26 +64,26 @@ import {
   updatePaletteMapping
 } from "components/shared-settings/palette-mapping-thunks"
 
-const getRouteParams = ({ pathname }) => {
+const getRouteParams = (/** @param {any} param0 */ ({ pathname }) => {
   const match = matchPath(pathname, { path: ROUTE_CHART_EDITOR }) || {
     params: {}
   }
 
   return match.params
-}
+})
 
-const isSelectorValid = (selector) => Boolean(selector.value)
+const isSelectorValid = (/** @param {any} selector */ (selector) => Boolean(selector.value))
 
-const hasActiveSelectors = (chart) => {
+const hasActiveSelectors = (/** @param {any} chart */ (chart) => {
   const selectors = concat(chart.measures, chart.dimensions)
   return (
     chart.type === "text" ||
     chart.type === "text2" ||
     any(isSelectorValid, selectors)
   )
-}
+})
 
-const isMultiLayer = (chart) => {
+const isMultiLayer = (/** @param {any} chart */ (chart) => {
   const isCrossSectionAndEnabled =
     isCrossSectionType(chart.type) && isCrossSectionTerrainEnabled()
   const isMultiLayerType = [
@@ -91,31 +91,32 @@ const isMultiLayer = (chart) => {
     "pointmap",
     "backendChoropleth",
     "linemap",
-    CHART_TYPES.CONTOUR,
-    CHART_TYPES.RASTERMAP,
+    /** @type {any} */(CHART_TYPES).CONTOUR,
+    /** @type {any} */(CHART_TYPES).RASTERMAP,
     CHART_TYPE_WINDBARB
   ].includes(chart.type)
   return isMultiLayerType || isCrossSectionAndEnabled
-}
+})
 
-const isMultiSourceChart = (chart) =>
-  MULTISOURCE_CHART_TYPES.includes(chart.type)
+const isMultiSourceChart = (/** @param {any} chart */ (chart) =>
+  MULTISOURCE_CHART_TYPES.includes(chart.type))
 
-const hasMultiSourceWithTable = (chart) =>
+const hasMultiSourceWithTable = (/** @param {any} chart */ (chart) =>
   Boolean(
     chart.multiSources &&
       values(filter(({ table }) => table, chart.multiSources)).length
-  )
+  ))
 
-const normalizeSelectors = (selectors = []) =>
+const normalizeSelectors = (/** @param {any} selectors */ (selectors = []) =>
   selectors.map((selector, index) => ({
     ...selector,
     index,
     multiSourceIndex: isNil(selector.multiSourceIndex)
       ? 0
       : selector.multiSourceIndex
-  }))
+  })))
 
+/** @param {any} param0 @param {any} param1 */
 export function mapStateToProps(
   {
     dc: { render, redraw },
@@ -210,7 +211,7 @@ export function mapStateToProps(
         charts[id] &&
         !hasDataSource &&
         chart.type !== "text" &&
-        chart.type !== CHART_TYPES.TEXT2
+        chart.type !== /** @type {any} */(CHART_TYPES).TEXT2
     ),
     shouldShowErrorDisplay,
     selectorPillHover,
@@ -220,26 +221,32 @@ export function mapStateToProps(
   }
 }
 
+/** @param {any} dispatch @param {any} props */
 export function mapDispatchToProps(dispatch, props) {
   const params = getRouteParams(props.location)
   return {
     dispatch,
-    applyChartEdits(id, chart) {
+    /** @param {any} id @param {any} chart */
+applyChartEdits(id, chart) {
       dispatch(applyChartEdits(id, chart.type))
     },
-    cancelChartEdits(id, chart) {
+    /** @param {any} id @param {any} chart */
+cancelChartEdits(id, chart) {
       dispatch(cancelChartEdits(id, chart.type))
     },
-    updateChart(id, update) {
+    /** @param {any} id @param {any} update */
+updateChart(id, update) {
       dispatch(updateSagaChart(id, update))
     },
-    updateChartType(id, type) {
+    /** @param {any} id @param {any} type */
+updateChartType(id, type) {
       dispatch(updateChartType(id, type))
     },
     goToDashboard() {
       dispatch(navigateToDashboard())
     },
-    maybeRevertChartToOldState(
+    /** @param {any} id @param {any} hasSaved @param {any} savedChart @param {any} chart @param {any} savedDataSources @param {any} dataSource @param {any} shouldResetChart @param {any} savedFilters @param {any} parametersSnapshot @param {any} savedCharts */
+maybeRevertChartToOldState(
       id,
       hasSaved,
       savedChart,
@@ -266,13 +273,15 @@ export function mapDispatchToProps(dispatch, props) {
         )
       )
     },
-    discardInactiveSelectors(id) {
+    /** @param {any} id */
+discardInactiveSelectors(id) {
       dispatch(discardInactiveSelectors(id))
     },
-    savePaletteMappingChanges({ id: chartId, chart, sharedSettings }) {
-      if ([CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(chart.type)) {
+    /** @param {any} param0 */
+savePaletteMappingChanges({ id: chartId, chart, sharedSettings }) {
+      if ([/** @type {any} */(CHART_TYPES).VEGA_COMBO, /** @type {any} */(CHART_TYPES).BOX_PLOT].includes(chart.type)) {
         // Save any unsaved palette mapping changes, and re-apply to layer
-        chart.dataSelections.forEach((ds) => {
+        chart.dataSelections.forEach((/** @param {any} ds */ (ds) => {
           let pmId = null
           let isMeasure = false
           const { layerId } = ds
@@ -292,7 +301,7 @@ export function mapDispatchToProps(dispatch, props) {
           }
           if (pmId) {
             const selectedPaletteMapping = sharedSettings.mappings.find(
-              (pm) => pm.id === pmId
+              (/** @param {any} pm */ (pm) => pm.id === pmId)
             )
             const color = categoricalColorFromChart(
               chart,
@@ -311,10 +320,11 @@ export function mapDispatchToProps(dispatch, props) {
             )
             dispatch(clearLastPaletteMappingId(chartId, layerId, isMeasure))
           }
-        })
+        }))
       } else {
         // Do all the layers if they exist, then do the chart
-        chart.layers?.forEach((layer, idx) => {
+        chart.layers?.forEach(/** @param {any} layer @param {any} idx */
+(layer, idx) => {
           // If we have a palette mapping id, don't do anything
           const pmId = layer.color?.lastPaletteMappingId
           if (pmId && !layer.color?.paletteMappingId) {
@@ -350,36 +360,42 @@ export function mapDispatchToProps(dispatch, props) {
       dispatch(updateDashboardSaveState(warnUnsaved))
     },
     setChartSpecificBinFilters() {
-      dispatch(setChartSpecificBinFilters(params.chartId))
+      dispatch(setChartSpecificBinFilters(/** @type {any} */(params).chartId))
     },
-    showMaster(chartId, layerId) {
+    /** @param {any} chartId @param {any} layerId */
+showMaster(chartId, layerId) {
       dispatch(RasterActions.saveCurrentRasterLayer(chartId, layerId))
       dispatch(RasterActions.combineRasterLayers(chartId))
     },
-    switchLayer(chartId, layerId, currentLayerId = 0) {
+    /** @param {any} chartId @param {any} layerId */
+switchLayer(chartId, layerId, currentLayerId = 0) {
       dispatch(RasterActions.destroyRasterChartLegend(chartId)) // destroy raster chart legends when switching between layers
       dispatch(RasterActions.destroyRasterChart(chartId)) // destroy previous chart when switching between layers
       dispatch(RasterActions.saveCurrentRasterLayer(chartId, currentLayerId))
       dispatch(RasterActions.setRasterLayer(chartId, layerId))
     },
-    setLayerLabel(chartId, currentLayerId = 0, labelText) {
+    /** @param {any} chartId @param {any} labelText */
+setLayerLabel(chartId, currentLayerId = 0, labelText) {
       dispatch(
         RasterActions.setLayerLabel(chartId, currentLayerId, labelText.trim())
       )
     },
-    saveCurrentLayer(chartId, currentLayerId = 0) {
+    /** @param {any} chartId */
+saveCurrentLayer(chartId, currentLayerId = 0) {
       dispatch(RasterActions.saveCurrentRasterLayer(chartId, currentLayerId))
     },
-    addLayer(chartId, currentLayerId = 0, chartType) {
+    /** @param {any} chartId @param {any} chartType */
+addLayer(chartId, currentLayerId = 0, chartType) {
       dispatch(RasterActions.saveCurrentRasterLayer(chartId, currentLayerId))
       // If it's a cross section chart, add a new terrain layer, otherwise
       // create a layer of the same type
       const newLayerType = isCrossSectionType(chartType)
-        ? CHART_TYPES.CROSS_SECTION_TERRAIN
+        ? /** @type {any} */(CHART_TYPES).CROSS_SECTION_TERRAIN
         : chartType
       dispatch(RasterActions.addNewRasterLayer(chartId, newLayerType))
     },
-    deleteLayer(chartId, currentLayerId) {
+    /** @param {any} chartId @param {any} currentLayerId */
+deleteLayer(chartId, currentLayerId) {
       dispatch(
         RasterActions.deleteRasterLayer(
           chartId,
@@ -389,17 +405,19 @@ export function mapDispatchToProps(dispatch, props) {
       ) // currentLayerId is updated current layer whereas this.currentLayer is prev state currentLayer that helps to handle legend logic
     },
     onEnterMultiSourceMode() {
-      dispatch(enterMultiSourceModeAndOpenFold(params.chartId))
+      dispatch(enterMultiSourceModeAndOpenFold(/** @type {any} */(params).chartId))
     },
     onAddMultiSource() {
-      dispatch(addMultiSourceAndOpenFold(params.chartId))
+      dispatch(addMultiSourceAndOpenFold(/** @type {any} */(params).chartId))
     },
-    onDeleteMultiSource(multiSourceIndex) {
+    /** @param {any} multiSourceIndex */
+onDeleteMultiSource(multiSourceIndex) {
       dispatch(
-        deleteMultiSourceAndOpenPreviousFold(params.chartId, multiSourceIndex)
+        deleteMultiSourceAndOpenPreviousFold(/** @type {any} */(params).chartId, multiSourceIndex)
       )
     },
-    setEditorInitialState({
+    /** @param {any} param0 */
+setEditorInitialState({
       charts,
       dashboard: { dataSources, loadState, currentDataSource },
       params: { chartId }
@@ -423,12 +441,14 @@ export function mapDispatchToProps(dispatch, props) {
         dispatch(saveChartsSnapshot(charts))
       }
     },
-    deleteChart(chartId) {
+    /** @param {any} chartId */
+deleteChart(chartId) {
       dispatch(deleteChart(chartId))
     }
   }
 }
 
+/** @param {any} stateProps @param {any} dispatchProps */
 export function mergeProps(stateProps, dispatchProps) {
   return {
     ...stateProps,
@@ -439,7 +459,8 @@ export function mergeProps(stateProps, dispatchProps) {
   }
 }
 
-const usePrevValues = (value, callback) => {
+const usePrevValues = /** @param {any} value @param {any} callback */
+(value, callback) => {
   const prevValues = useRef(value)
 
   useEffect(() => {
@@ -450,7 +471,7 @@ const usePrevValues = (value, callback) => {
   }, [value, callback])
 }
 
-export const chartEditorParentSaveChart = (props) => {
+export const chartEditorParentSaveChart = (/** @param {any} props */ (props) => {
   props.updateDashboardSaveState(true)
   props.discardInactiveSelectors(props.id)
   if (
@@ -466,9 +487,9 @@ export const chartEditorParentSaveChart = (props) => {
   props.savePaletteMappingChanges(props)
   props.applyChartEdits(props.id, props.chart)
   props.goToDashboard()
-}
+})
 
-export const ChartEditorParent = (props) => {
+export const ChartEditorParent = (/** @param {any} props */ (props) => {
   const [hasSaved, setHasSaved] = useState(false)
   const [parametersSnapshot, setParametersSnapshot] = useState(null)
 
@@ -538,7 +559,7 @@ export const ChartEditorParent = (props) => {
       ]
     ),
     useCallback(
-      (prevValues) => {
+      (/** @param {any} prevValues */ (prevValues) => {
         const {
           params,
           charts,
@@ -563,7 +584,7 @@ export const ChartEditorParent = (props) => {
         } else if (!params.chartId && editorId) {
           resetChartEditor()
         }
-      },
+      }),
       [props.params, props.charts, props.chartEditor, props.editorId, hasSaved] // eslint-disable-line
     )
   )
@@ -624,9 +645,9 @@ export const ChartEditorParent = (props) => {
       }`}
     />
   )
-}
+})
 
-ChartEditorParent.propTypes = {
+;/** @type {any} */(ChartEditorParent).propTypes = {
   addLayer: PropTypes.func,
   applyChartEdits: PropTypes.func.isRequired,
   cancelChartEdits: PropTypes.func.isRequired,

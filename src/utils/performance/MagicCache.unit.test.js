@@ -24,7 +24,7 @@ describe("MagicCache test suite ", () => {
   })
 
   it("evicts cache when too large", async () => {
-    const func = (a) => a.toUpperCase()
+    const func = (/** @param {any} a */ (a) => a.toUpperCase())
     const sharedCache = new Map()
     const cachedFunc = makeCached(func, { maxCacheSize: 5, cache: sharedCache })
     cachedFunc("a")
@@ -56,7 +56,7 @@ describe("MagicCache test suite ", () => {
   it("uses a custom cache validator", async () => {
     const func = jest.fn((a) => a.toUpperCase())
     const cachedFunc = makeCached(func, {
-      validCachedValue: ({ key }) => key !== `["b"]`
+      validCachedValue: (/** @param {any} param0 */ ({ key }) => key !== `["b"]`)
     })
     cachedFunc("a")
     cachedFunc("a")
@@ -71,7 +71,7 @@ describe("MagicCache test suite ", () => {
   it("uses a custom cache memoizer", async () => {
     const func = jest.fn((a) => a.toUpperCase())
     const cachedFunc = makeCached(func, {
-      validCachedValue: ({ key }) => key !== "b",
+      validCachedValue: (/** @param {any} param0 */ ({ key }) => key !== "b"),
       memoizer: (...args) => args[0]
     })
     cachedFunc("a")
@@ -87,7 +87,7 @@ describe("MagicCache test suite ", () => {
   it("uses a custom shouldCache", async () => {
     const func = jest.fn((a) => a.toUpperCase())
     const cachedFunc = makeCached(func, {
-      shouldCache: (key) => key !== "b"
+      shouldCache: (/** @param {any} key */ (key) => key !== "b")
     })
     cachedFunc("a")
     cachedFunc("a")

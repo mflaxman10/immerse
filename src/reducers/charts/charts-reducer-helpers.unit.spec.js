@@ -30,7 +30,7 @@ describe("Charts Reducer Helper Functions", () => {
 
     const update = updateChart("1")
     const updateMeasures = update("measures")
-    const addMeasure = updateMeasures(m => m.concat([{}]))
+    const addMeasure = updateMeasures((/** @param {any} m */ m => m.concat([{}])))
     const next = addMeasure(state)
 
     it("should apply update to key of chart", () => {

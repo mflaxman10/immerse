@@ -20,19 +20,19 @@ export const setDashboardFilter = async ({ payload = {} }) => {
   const { name, filter } = payload
   disableFilterNotifications()
   if (filter) {
-    await getStore().dispatch(setDashboardFilterAction(filter, name))
+    await /** @type {any} */(getStore()).dispatch(setDashboardFilterAction(filter, name))
   } else {
-    await getStore().dispatch(clearFilterByNameAction(name))
+    await /** @type {any} */(getStore()).dispatch(clearFilterByNameAction(name))
   }
   enableFilterNotifications()
   return {
     type: "dashboardFilterResponse",
-    payload: getStore()
+    payload: /** @type {any} */(getStore())
       .getState()
       .omnifilters.filter(
-        (f) => f.appliesTo === "GLOBAL" || f.appliesTo === "CROSSFILTER"
+        (/** @param {any} f */ (f) => f.appliesTo === "GLOBAL" || f.appliesTo === "CROSSFILTER")
       )
-      .map((f) => f.filter)
+      .map((/** @param {any} f */ (f) => f.filter))
   }
 }
 

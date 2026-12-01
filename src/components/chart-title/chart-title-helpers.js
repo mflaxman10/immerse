@@ -17,22 +17,24 @@ import { shouldShowAggType } from "utils/selector-helpers"
 import { EndpointSelectorNames } from "charts/raster-chart/cross-section/constants"
 import { isCrossSectionType } from "charts/raster-chart/cross-section/utils/is-cross-section-type"
 
-const getDimensionsPart = (dimensions, chartType) => {
+const getDimensionsPart = /** @param {any} dimensions @param {any} chartType */
+(dimensions, chartType) => {
   const dimensionLabels = isVegaChart(chartType)
-    ? dimensions.map((dimension) => getDimensionLabel(dimension))
+    ? dimensions.map((/** @param {any} dimension */ (dimension) => getDimensionLabel(dimension)))
     : dimensions
         .filter(
-          (dimension) =>
+          (/** @param {any} dimension */ (dimension) =>
             !dimension.inactive &&
             dimension.value &&
-            !(isGeoChart(chartType) && ["Lon", "Lat"].includes(dimension.name))
+            !(isGeoChart(chartType) && ["Lon", "Lat"].includes(dimension.name)))
         )
-        .map((dimension) => dimension.label)
+        .map((/** @param {any} dimension */ (dimension) => dimension.label))
 
   return dimensionLabels.length ? `by ${dimensionLabels.join(", ")}` : ""
 }
 
-const getAggType = (measure, dimensionsLength, chart) => {
+const getAggType = /** @param {any} measure @param {any} dimensionsLength @param {any} chart */
+(measure, dimensionsLength, chart) => {
   // This is the same helper used to determine if we show the aggregate type in
   // the selector (see selector-pill-parent) so it should match in the chart title
   const showAggType = shouldShowAggType(
@@ -43,13 +45,14 @@ const getAggType = (measure, dimensionsLength, chart) => {
     measure.aggType,
     getIsNonGeoJoinedChoroplethColorMeasure(chart, measure)
   )
-  return showAggType ? `${AGGTYPE_ALIASES[measure.aggType]} ` : ""
+  return showAggType ? `${/** @type {any} */(AGGTYPE_ALIASES)[measure.aggType]} ` : ""
 }
 
-const getMeasuresPart = (measures, dimensionsLength, dataSelections, chart) => {
+const getMeasuresPart = /** @param {any} measures @param {any} dimensionsLength @param {any} dataSelections @param {any} chart */
+(measures, dimensionsLength, dataSelections, chart) => {
   let measureLabels = measures
     .filter(
-      (measure) =>
+      (/** @param {any} measure */ (measure) =>
         !measure.inactive &&
         measure.value &&
         // For geo charts, we remove lat/lon/geo measures and include the data source
@@ -57,13 +60,13 @@ const getMeasuresPart = (measures, dimensionsLength, dataSelections, chart) => {
         !(
           isCrossSectionType(chart.type) &&
           Object.values(EndpointSelectorNames).includes(measure.name)
-        )
+        ))
     )
     .map(
-      (measure) =>
+      (/** @param {any} measure */ (measure) =>
         `${getAggType(measure, dimensionsLength, chart)}${
           measure.label === "*" ? "# Records" : measure.label
-        }`
+        }`)
     )
 
   if (isVegaChart(chart.type)) {
@@ -75,7 +78,7 @@ const getMeasuresPart = (measures, dimensionsLength, dataSelections, chart) => {
   return measureLabels.join(", ")
 }
 
-const composeTitle = (chart) => {
+const composeTitle = (/** @param {any} chart */ (chart) => {
   const { dataSelections, dimensions, measures, type, dataSource } = chart
 
   // For geo charts, we remove lat/lon/geo measures and include the data source
@@ -83,7 +86,7 @@ const composeTitle = (chart) => {
 
   const titleDimensions = isVegaChart(type)
     ? flattenDimensionSelectorExpressions(dataSelections)
-    : dimensions.filter((d) => d.value && !d.inactive)
+    : dimensions.filter((/** @param {any} d */ (d) => d.value && !d.inactive))
 
   titleParts.push(
     getMeasuresPart(measures, titleDimensions.length, dataSelections, chart)
@@ -98,14 +101,15 @@ const composeTitle = (chart) => {
       .replace(/\r?\n|\r/g, " ")
       .trim()
   )
-}
+})
 
+/** @param {any} chart */
 export function createAutoTitle(chart) {
   const { copyNumber, currentLayer, layers } = chart
   let title = composeTitle(chart)
 
   if (currentLayer === "master" && layers.length) {
-    title = layers.map((layer) => composeTitle(layer)).join(" / ")
+    title = layers.map((/** @param {any} layer */ (layer) => composeTitle(layer))).join(" / ")
   }
 
   if (copyNumber > 0) {
@@ -115,9 +119,9 @@ export function createAutoTitle(chart) {
   let parametersInAutoTitle = {}
   const titleWithParams = process(title, {
     useDisplayName: true,
-    onProcessComplete: ({ processedParameterValues }) => {
+    onProcessComplete: (/** @param {any} param0 */ ({ processedParameterValues }) => {
       parametersInAutoTitle = processedParameterValues
-    }
+    })
   })
 
   return {

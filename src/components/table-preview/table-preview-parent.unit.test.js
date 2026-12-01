@@ -4,8 +4,10 @@
 import { mapDispatchToProps } from "components/table-preview/table-preview-parent"
 
 describe("TablePreview Parent Component", () => {
-  let dispatch = null
-  let props = null
+  /** @type {any} */
+let dispatch = null
+  /** @type {any} */
+let props = null
 
   beforeEach(() => {
     dispatch = jest.fn()

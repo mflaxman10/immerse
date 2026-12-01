@@ -21,32 +21,41 @@ const { START_OF_WEEK } = available_feature_flags
 
 // Sometimes, binning bounds can get incorrectly set to [null, null]. This
 // checks whether they're null
-const binBoundsNotNull = (bounds) =>
-  Array.isArray(bounds) && bounds[0] !== null && bounds[1] !== null
+const binBoundsNotNull = (/** @param {any} bounds */ (bounds) =>
+  Array.isArray(bounds) && bounds[0] !== null && bounds[1] !== null)
 
+/** @param {any} param0 */
 export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
-  let reduceExpression = null
-  let expressions = null
+  /** @type {any} */
+let reduceExpression = null
+  /** @type {any} */
+let expressions = null
 
-  let reduceSubExpressions = null
+  /** @type {any} */
+let reduceSubExpressions = null
 
-  let reduceVars = null
-  let orderExpression = null
-  let binParams = []
-  let currentOrderBySegmentBuilder = null
+  /** @type {any} */
+let reduceVars = null
+  /** @type {any} */
+let orderExpression = null
+  /** @type {any} */
+let binParams = []
+  /** @type {any} */
+let currentOrderBySegmentBuilder = null
 
-  const newGroup = {
+  /** @type {any} */
+const newGroup = {
     dimension: () => newDimension,
-    order: (newOrderExpression) => {
+    order: (/** @param {any} newOrderExpression */ (newOrderExpression) => {
       orderExpression = newOrderExpression
 
       return newGroup
-    },
+    }),
     getExpressions: () => expressions,
     getReduceExpression: () => reduceExpression,
     getReduceVars: () => reduceVars,
     getOrderExpression: () => orderExpression,
-    binParams: (binParamsIn) => {
+    binParams: (/** @param {any} binParamsIn */ (binParamsIn) => {
       if (!binParamsIn) {
         return binParams
       } else {
@@ -54,9 +63,10 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
 
         return newGroup
       }
-    },
-    allAsync: (callback) => {
-      const orderClauseArray = newDimension.value().map((d, i) => `key${i}`)
+    }),
+    allAsync: (/** @param {any} callback */ (callback) => {
+      const orderClauseArray = newDimension.value().map(/** @param {any} d @param {any} i */
+(d, i) => `key${i}`)
       // TODO yuck. This should be refactored to accept an object - encapsulate it inside the old API.
       return newGroup.topAsync(
         undefined,
@@ -67,13 +77,14 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
         callback,
         `ORDER BY ${orderClauseArray.join(",")}`
       )
-    },
-    all: (callback) => newGroup.allAsync(callback),
+    }),
+    all: (/** @param {any} callback */ (callback) => newGroup.allAsync(callback)),
     /*
       this is enhanced from old crossfilter, which implemented nearly redundant stacked methods
       for top/bottom. Instead, just call top with a couple of extra args.
     */
-    bottomAsync: (k, offset, renderSpec, callback, ignoreFilters) => {
+    bottomAsync: /** @param {any} k @param {any} offset @param {any} renderSpec @param {any} callback @param {any} ignoreFilters */
+(k, offset, renderSpec, callback, ignoreFilters) => {
       return newGroup.topAsync(
         k,
         offset,
@@ -83,7 +94,8 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
         callback
       )
     },
-    top: (k, offset, renderSpec, callback) => {
+    top: /** @param {any} k @param {any} offset @param {any} renderSpec @param {any} callback */
+(k, offset, renderSpec, callback) => {
       return newGroup.topAsync(
         k,
         offset,
@@ -93,20 +105,20 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
         callback
       )
     },
-    buildDimContainsArray: (dimensions) => {
+    buildDimContainsArray: (/** @param {any} dimensions */ (dimensions) => {
       const { columnCompoundMap } = newCrossFilter.sharedCrossFilter
       const columnTypeMap = newCrossFilter.getColumns()
       return dimensions.map(
-        (d) =>
+        (/** @param {any} d */ (d) =>
           (columnTypeMap && columnTypeMap[d] && columnTypeMap[d].is_array) ||
           (columnCompoundMap &&
             columnCompoundMap[d] &&
-            columnCompoundMap[d].is_array)
+            columnCompoundMap[d].is_array))
       )
-    },
+    }),
     getCurrentOrderBySegment: (forceUnbinned = false) =>
       currentOrderBySegmentBuilder(forceUnbinned),
-    buildOrderBySegment: ({
+    buildOrderBySegment: (/** @param {any} param0 */ ({
       orderByClause,
       sortOrder,
       orderingByDimension,
@@ -116,7 +128,7 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
     }) => (forceUnbinned = false) => {
       // charts can define their own "order by" clause generator so we check if one exists
       const chartId = newGroup.getCrossfilter().chartId
-      const chart = getStore().getState().charts[chartId]
+      const chart = /** @type {any} */(getStore()).getState().charts[chartId]
 
       const getOrderByClauseOverride = newGroup.getCrossfilter()
         .sharedCrossFilter.crossFilterOverrides.orderBy?.[chart?.type]
@@ -174,10 +186,12 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
         }
       }
       return orderByArray
-    },
-    getGroupBy: (renderSpec) => {
-      const groupByArray = []
-      dimArray.forEach((d, i) => {
+    }),
+    getGroupBy: (/** @param {any} renderSpec */ (renderSpec) => {
+      /** @type {any} */
+const groupByArray = []
+      dimArray.forEach(/** @param {any} d @param {any} i */
+(d, i) => {
         if (renderSpec && d.match(/rowid\s*$/)) {
           groupByArray.push(d)
         } else {
@@ -185,8 +199,9 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
         }
       })
       return groupByArray
-    },
-    getQuery: (
+    }),
+    getQuery: /** @param {any} limit @param {any} offset @param {any} renderSpec @param {any} sortOrder @param {any} ignoreFilters @param {any} queryBinParams @param {any} orderByClause */
+(
       limit,
       offset,
       renderSpec,
@@ -198,7 +213,8 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
       const binningParams = queryBinParams || newGroup.binParams()
       const queryArray = ["SELECT"]
 
-      const myProjectExpressions = groupGetProjectOn(
+      /** @type {any} */
+const myProjectExpressions = groupGetProjectOn(
         Boolean(renderSpec),
         binningParams,
         reduceExpression,
@@ -229,9 +245,11 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
       }
 
       if (binningParams) {
-        const havingArray = []
+        /** @type {any} */
+const havingArray = []
 
-        binningParams.forEach((bp, i) => {
+        binningParams.forEach(/** @param {any} bp @param {any} i */
+(bp, i) => {
           if (bp !== null && !bp.timeBin) {
             let havingSubClause = `key${i} >= 0 AND key${i} < ${bp.numBins}`
             if (!newDimension.eliminateNull()) {
@@ -248,7 +266,8 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
 
       const dimensionAliases = newDimension
         .value()
-        .map((_, index) => `key${index}`)
+        .map(/** @param {any} _ @param {any} index */
+(_, index) => `key${index}`)
       const orderingByDimension = dimensionAliases.includes(
         newGroup.getOrderExpression()
       )
@@ -266,20 +285,24 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
 
       return [...queryArray, ...orderBySegment].join(" ")
     },
-    getTopQuery: (limit, offset, renderSpec) =>
+    getTopQuery: /** @param {any} limit @param {any} offset @param {any} renderSpec */
+(limit, offset, renderSpec) =>
       newGroup.getQuery(limit, offset, renderSpec, "DESC"),
-    getBottomQuery: (limit, offset, renderSpec) =>
+    getBottomQuery: /** @param {any} limit @param {any} offset @param {any} renderSpec */
+(limit, offset, renderSpec) =>
       newGroup.getQuery(limit, offset, renderSpec, "ASC"),
 
-    getUnbinnedQuery: (query) =>
-      getUnbinnedQuery(query, newCrossFilter, newDimension, newGroup),
-    topAsync: (
+    getUnbinnedQuery: (/** @param {any} query */ (query) =>
+      getUnbinnedQuery(query, newCrossFilter, newDimension, newGroup)),
+    topAsync: /** @param {any} k @param {any} offset @param {any} renderSpec @param {any} ignoreFilters @param {any} orderByClause */
+(
       k,
       offset,
       renderSpec,
       ignoreFilters,
       sortOrder = "DESC",
-      callback = (_, res) => res,
+      callback = /** @param {any} _ @param {any} res */
+(_, res) => res,
       orderByClause
     ) => {
       // k is the limit on the query
@@ -315,8 +338,8 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
       )
 
       const postProcessors = [
-        (results) =>
-          queryBinParams ? unBinResults(queryBinParams, results) : results
+        (/** @param {any} results */ (results) =>
+          queryBinParams ? unBinResults(queryBinParams, results) : results)
       ]
 
       const options = {
@@ -332,19 +355,19 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
       }
       return newCrossFilter
         .queryAsync(query, options, "topAsync")
-        .then((res) =>
+        .then((/** @param {any} res */ (res) =>
           newCrossFilter.sharedCrossFilter.applyPostProcessors(
             res,
             postProcessors
-          )
+          ))
         )
-        .then((res) => callback(null, res))
-        .catch((e) => callback(e))
+        .then((/** @param {any} res */ (res) => callback(null, res)))
+        .catch((/** @param {any} e */ (e) => callback(e)))
     },
     getCrossfilter: () => {
       return newCrossFilter
     },
-    reduce: (exprs) => {
+    reduce: (/** @param {any} exprs */ (exprs) => {
       if (exprs) {
         expressions = exprs
         const res = groupReduce(exprs)
@@ -355,8 +378,9 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
       } else {
         return reduceSubExpressions
       }
-    },
-    reduceCount: (countExpression, name) => {
+    }),
+    reduceCount: /** @param {any} countExpression @param {any} name */
+(countExpression, name) => {
       newGroup.reduce([
         {
           expression: countExpression,
@@ -366,7 +390,7 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
       ])
       return newGroup
     },
-    writeFilter: (binningConfig = []) => {
+    writeFilter: (/** @param {any} binningConfig */ (binningConfig = []) => {
       const filterString = buildFilterString(newCrossFilter.chartId, {
         includeCharts: true,
         includeGlobals: true,
@@ -378,11 +402,11 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
 
       const allFilters = [filterString, selfFilterString]
 
-      const { charts } = getStore().getState()
+      const { charts } = /** @type {any} */(getStore()).getState()
       const xfilterChart = charts[newCrossFilter.chartId] || {}
 
       if (
-        xfilterChart.type === CHART_TYPES.HEAT &&
+        xfilterChart.type === /** @type {any} */(CHART_TYPES).HEAT &&
         !allFilters.some((s) => s.includes("BETWEEN"))
       ) {
         binningConfig.forEach((config, i) => {
@@ -408,7 +432,7 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
       return isRelative(filtersQuery)
         ? replaceRelative(filtersQuery)
         : filtersQuery
-    },
+    }),
     getMinMaxWithFilters: ({ min = "min_val", max = "max_val" } = {}) => {
       const filters = newGroup.writeFilter()
       const filterQ = filters.length ? `WHERE ${filters}` : ""
@@ -420,15 +444,15 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
         queryId: -1
       }
 
-      const postProcessors = [(d) => d[0]]
+      const postProcessors = [(/** @param {any} d */ (d) => d[0])]
 
       return newCrossFilter
         .queryAsync(query, options, "group-minmax-with-filters")
-        .then((res) =>
+        .then((/** @param {any} res */ (res) =>
           newCrossFilter.sharedCrossFilter.applyPostProcessors(
             res,
             postProcessors
-          )
+          ))
         )
     }
   }
@@ -447,6 +471,7 @@ export default function getGroup({ newCrossFilter, newDimension, dimArray }) {
 // the rest is mostly just pulled whole hog from old crossfilter
 // there should be lots of opportunity to refactor here.
 
+/** @param {any} isRenderQuery @param {any} queryBinParams @param {any} reduceExpression @param {any} dimArray @param {any} dimContainsArray */
 function groupGetProjectOn(
   isRenderQuery,
   queryBinParams,
@@ -486,6 +511,7 @@ function groupGetProjectOn(
   return projectExpressions || ""
 }
 
+/** @param {any} expressions */
 function groupReduce(expressions) {
   const reduceSubExpressions = expressions
   let reduceExpression = ""
@@ -523,6 +549,7 @@ function groupReduce(expressions) {
   return { reduceSubExpressions, reduceExpression, reduceVars }
 }
 
+/** @param {any} expression @param {any} queryBinParams */
 function getBinnedDimExpression(expression, queryBinParams) {
   const { binBounds, numBins = 0, timeBin, extract } = queryBinParams
   // jscs:ignore maximumLineLength
@@ -567,23 +594,27 @@ function getBinnedDimExpression(expression, queryBinParams) {
   }
 }
 
+/** @param {any} columnName */
 function isNotNull(columnName) {
   return `${columnName} IS NOT NULL`
 }
+/** @param {any} item */
 function notEmptyNotStarNotComposite(item) {
   return (
     notEmpty(item.expression) && item.expression !== "*" && !item.isComposite
   )
 }
 
+/** @param {any} measures */
 function excludeNullMeasuresFilter(measures) {
   const measureNames = measures
     .filter(notEmptyNotStarNotComposite)
-    .map((m) => m.expression)
+    .map((/** @param {any} m */ (m) => m.expression))
   const maybeParseParameters = measureNames.map(parseParensIfExist).flat()
   return maybeParseParameters.map(isNotNull).join(" AND ")
 }
 
+/** @param {any} measureValue */
 function parseParensIfExist(measureValue) {
   // Regex goes down for 4 levels deep in terms of nesting ().
   const checkParens = /\(([^()]*|\(([^()]*|\(([^()]*|\([^()]*\))*\))*\))*\)/g
@@ -591,14 +622,15 @@ function parseParensIfExist(measureValue) {
 
   if (thereIsParens) {
     const parsedParens = measureValue.match(checkParens)
-    return parsedParens.map((str) => {
+    return parsedParens.map((/** @param {any} str */ (str) => {
       return str.slice(1, -1)
-    })
+    }))
   } else {
     return [measureValue]
   }
 }
 
+/** @param {any} item */
 function notEmpty(item) {
   switch (typeof item) {
     case "undefined":
@@ -625,6 +657,7 @@ function notEmpty(item) {
   }
 }
 
+/** @param {any} string */
 function uncast(string) {
   const matching = string.match(/^CAST\((\w+\.)?([\w_]+)/)
   if (matching) {

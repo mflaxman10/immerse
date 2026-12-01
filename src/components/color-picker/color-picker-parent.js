@@ -45,8 +45,9 @@ const propTypes = {
   savedColors: PropTypes.object.isRequired
 }
 
-const isColorMeasureColunmAllNull = (minMax) => equals(minMax, [null, null]) // check if colorMeasure column is all null
+const isColorMeasureColunmAllNull = (/** @param {any} minMax */ (minMax) => equals(minMax, [null, null])) // check if colorMeasure column is all null
 
+/** @param {any} color @param {any} chart @param {any} colorMeasure */
 function isCustomColorsOn(color, chart, colorMeasure) {
   const chartType = chart.type
   if (chartType === "line2" || chartType === "bar") {
@@ -59,12 +60,12 @@ function isCustomColorsOn(color, chart, colorMeasure) {
     colorMeasure?.type === "STR"
   ) {
     return false
-  } else if ([CHART_TYPES.PIE, CHART_TYPES.SCATTER].includes(chartType)) {
+  } else if ([/** @type {any} */(CHART_TYPES).PIE, /** @type {any} */(CHART_TYPES).SCATTER].includes(chartType)) {
     return Boolean(color?.isCustom && !colorMeasure && chart.colorByDimension)
   } else {
     return Boolean(
       color?.isCustom &&
-        CHARTS[chartType].customColorable &&
+        /** @type {any} */(CHARTS)[chartType].customColorable &&
         (!colorMeasure ||
           (isRasterChartButNotGeoheat(chartType) &&
             colorMeasure.colorType === COLOR_PALETTE_TYPES.ORDINAL))
@@ -72,15 +73,18 @@ function isCustomColorsOn(color, chart, colorMeasure) {
   }
 }
 
+/** @param {any} dimensions */
 function dimensionCustomColorsOptions(dimensions) {
   return dimensions
-    .filter((d) => d.value)
-    .map((d, i) => ({
+    .filter((/** @param {any} d */ (d) => d.value))
+    .map(/** @param {any} d @param {any} i */
+(d, i) => ({
       value: `key${i}`,
       label: d.value
     }))
 }
 
+/** @param {any} param0 @param {any} param1 */
 export function mapStateToProps(
   { charts, sharedSettings },
   { id, multiSourceIndex }
@@ -110,13 +114,13 @@ export function mapStateToProps(
   })
 
   const paletteMapping = sharedSettings.mappings?.find(
-    (m) => m.id === chart.color?.paletteMappingId
+    (/** @param {any} m */ (m) => m.id === chart.color?.paletteMappingId)
   )?.mapping
   let color = paletteMapping ?? chart.color
 
   if (isMultiSource) {
     color = chart.color[multiSourceIndex]
-  } else if (colorMeasure && isColorMeasureColunmAllNull(colorMeasure.minMax)) {
+  } else if (colorMeasure && isColorMeasureColunmAllNull(/** @type {any} */(colorMeasure).minMax)) {
     color = nullColor
   }
 
@@ -184,7 +188,7 @@ export function mapStateToProps(
         : dimensionCustomColorsOptions(dimensions),
     customOrdinalColors: chartHasCategoricalColoring({
       chartType: chart.type,
-      colorType: colorMeasure?.colorType || color?.type,
+      colorType: /** @type {any} */(colorMeasure)?.colorType || color?.type,
       colorMeasure,
       chart
     }),
@@ -218,19 +222,22 @@ export function mapStateToProps(
   }
 }
 
+/** @param {any} color */
 function savedColorKey(color) {
   return color.column ? `custom_${color.column}` : color.type
 }
 
+/** @param {any} dispatch @param {any} param1 */
 export function mapDispatchToProps(dispatch, { id, savedColors = {} }) {
-  function createUpdateChartColor(actionCreator) {
-    return function updateChartColor(color, chart) {
+  /** @param {any} actionCreator */
+function createUpdateChartColor(actionCreator) {
+    return /** @param {any} color @param {any} chart */ function updateChartColor(color, chart) {
       const colorPayload = {
         color,
         savedColors: set(lensProp(savedColorKey(color)), color, savedColors)
       }
       if (color.column) {
-        colorPayload.colorByDimension = color.column
+        ;/** @type {any} */(colorPayload).colorByDimension = color.column
       }
       if (isD3ChartWithCustomDomainRange(chart)) {
         dispatch(clearD3ChartColor(id))
@@ -254,21 +261,23 @@ export function mapDispatchToProps(dispatch, { id, savedColors = {} }) {
     updateLineColor: createUpdateChartColor(
       LineChartActions.updateLineSolidColor
     ),
-    updateShowColorPopup: (showColorPopup) =>
-      dispatch(updateChart(id, { showColorPopup })),
-    updateColorByDimension: (columnName) =>
-      dispatch(updateChart(id, { colorByDimension: columnName })),
+    updateShowColorPopup: (/** @param {any} showColorPopup */ (showColorPopup) =>
+      dispatch(updateChart(id, { showColorPopup }))),
+    updateColorByDimension: (/** @param {any} columnName */ (columnName) =>
+      dispatch(updateChart(id, { colorByDimension: columnName }))),
     updateChartColors: () => dispatch(updateChartColors(id)),
-    updateChart: (updates) => dispatch(updateChart(id, { ...updates }))
+    updateChart: (/** @param {any} updates */ (updates) => dispatch(updateChart(id, { ...updates })))
   }
 }
 
+/** @param {any} stateProps @param {any} dispatchProps @param {any} ownProps */
 export function mergeProps(stateProps, dispatchProps, ownProps) {
   return {
     ...stateProps,
     ...dispatchProps,
     ...ownProps,
-    updateChartColor(color) {
+    /** @param {any} color */
+updateChartColor(color) {
       if (
         isRasterChartButNotGeoheat(stateProps.chartType) &&
         color.type === COLOR_PALETTE_TYPES.ORDINAL
@@ -276,8 +285,8 @@ export function mergeProps(stateProps, dispatchProps, ownProps) {
         dispatchProps.updateCategoricalRasterColor(color)
       } else if (
         isRasterPointChart(stateProps.chartType) ||
-        stateProps.chartType === CHART_TYPES.CONTOUR ||
-        stateProps.chartType === CHART_TYPES.RASTERMAP ||
+        stateProps.chartType === /** @type {any} */(CHART_TYPES).CONTOUR ||
+        stateProps.chartType === /** @type {any} */(CHART_TYPES).RASTERMAP ||
         isCrossSectionType(stateProps.chartType)
       ) {
         dispatchProps.updateRasterColor(color)

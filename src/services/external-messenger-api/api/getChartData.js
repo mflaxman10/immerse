@@ -10,16 +10,17 @@ import {
 
 const chartTypeDispatch = {}
 
+/** @param {any} type @param {any} func */
 export function registerAPIChartDataFormatter(type, func) {
-  chartTypeDispatch[type] = func
+  ;/** @type {any} */(chartTypeDispatch)[type] = func
 }
 
 export const getChartData = ({ payload = {} }) => {
   const { chartId } = payload
-  const state = getStore().getState()
+  const state = /** @type {any} */(getStore()).getState()
 
   const chart = state.charts[chartId]
-  const getData = chartTypeDispatch[chart?.type]
+  const getData = /** @type {any} */(chartTypeDispatch)[chart?.type]
 
   const data =
     chart && getData

@@ -9,8 +9,10 @@ import * as ui from "reducers/ui-reducer"
 
 describe("Clear Dashboard Reducer", () => {
   let initialState = {}
-  let clearDashboardReducer = undefined
-  let reducer = undefined
+  /** @type {any} */
+let clearDashboardReducer = undefined
+  /** @type {any} */
+let reducer = undefined
 
   beforeEach(() => {
     initialState = {
@@ -29,7 +31,8 @@ describe("Clear Dashboard Reducer", () => {
   })
 
   it("should clear all reducers to initialstate", () => {
-    const state = clearDashboardReducer({}, { type: CLEAR_DASHBOARD })
+    /** @type {any} */
+const state = clearDashboardReducer({}, { type: CLEAR_DASHBOARD })
     expect(state).toEqual({
       charts: {},
       dashboard: dashboard.initialState,

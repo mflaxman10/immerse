@@ -104,6 +104,7 @@
 
 const sharedCache = new Map()
 
+/** @param {any} key */
 export function getSharedCache(key) {
   if (sharedCache.get(key) === undefined) {
     sharedCache.set(key, new Map())
@@ -111,6 +112,7 @@ export function getSharedCache(key) {
   return sharedCache.get(key)
 }
 
+/** @param {any} key */
 export function clearSharedCache(key) {
   sharedCache.delete(key)
 }
@@ -119,6 +121,7 @@ export function purgeSharedCache() {
   sharedCache.clear()
 }
 
+/** @param {any} param0 */
 function saveInCache({ cache, key, val, maxCacheSize }) {
   cache.set(key, { accessTime: Date.now(), val })
 
@@ -132,10 +135,12 @@ function saveInCache({ cache, key, val, maxCacheSize }) {
   }
 }
 
+/** @param {any} param0 */
 function removeFromCache({ cache, key }) {
   cache.delete(key)
 }
 
+/** @param {any} param0 */
 function retrieveFromCache({ cache, key, keyAge, validCachedValue }) {
   const cacheVal = cache.get(key)
 
@@ -150,8 +155,10 @@ function retrieveFromCache({ cache, key, keyAge, validCachedValue }) {
     : undefined
 }
 
+/** @param {any} param0 */
 function purgeCache({ cache, validCachedValue, keyAge }) {
-  cache.forEach((val, key) => {
+  cache.forEach(/** @param {any} val @param {any} key */
+(val, key) => {
     const cacheVal = cache.get(key)
     const valid = validCachedValue({
       key,
@@ -166,6 +173,7 @@ function purgeCache({ cache, validCachedValue, keyAge }) {
 }
 
 // eslint-disable-next-line
+/** @param {any} param0 */
 export function defaultCacheValidator({ key, val, accessTime, keyAge }) {
   return !keyAge || accessTime + keyAge > Date.now()
 }
@@ -176,6 +184,7 @@ function defaultMemoizer(...args) {
 
 const cachedFunctions = new Map()
 
+/** @param {any} func */
 export function makeCached(func, options = {}) {
   const {
     validCachedValue = defaultCacheValidator,
@@ -191,7 +200,7 @@ export function makeCached(func, options = {}) {
   // okay, if it's not shared OR we don't have a cached version, make a new one.
   if (!cachedFunctions.get(func) || !shared) {
     // the raw cachedFunction takes a key, which it then uses to return the appropriate function
-    const cachedFunc = (key) => {
+    const cachedFunc = (/** @param {any} key */ (key) => {
       // look for a cached value
       const cachedValue = retrieveFromCache({
         cache,
@@ -219,19 +228,19 @@ export function makeCached(func, options = {}) {
         saveInCache({ cache, key, val: res, maxCacheSize })
         return res
       }
-    }
+    })
 
     // utiity functions tacked onto the raw flavor - evict will remove a value from the cache
-    cachedFunc.evict = (key) => removeFromCache({ cache, key })
+    ;/** @type {any} */(cachedFunc).evict = (/** @param {any} key */ (key) => removeFromCache({ cache, key }))
     // purge will remove all cached values
-    cachedFunc.purge = () => purgeCache({ cache, validCachedValue, keyAge })
+    ;/** @type {any} */(cachedFunc).purge = () => purgeCache({ cache, validCachedValue, keyAge })
     // and the memoized function (returned by default) will invoke the memoizer automatically for us based upon args
-    cachedFunc.memoized = (...args) => {
+    ;/** @type {any} */(cachedFunc).memoized = (...args) => {
       const key = memoizer(...args)
       return cachedFunc(key)(...args)
     }
     // we also maintain a reference to the original value.
-    cachedFunc.original = func
+    ;/** @type {any} */(cachedFunc).original = func
 
     cachedFunctions.set(func, cachedFunc)
   }

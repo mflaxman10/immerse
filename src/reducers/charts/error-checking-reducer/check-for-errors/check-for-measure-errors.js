@@ -20,6 +20,7 @@ import {
 } from "ramda"
 import { ALL_TYPES } from "constants/data-types"
 
+/** @param {any} param0 */
 function isUsable({ value, inactive }) {
   return value && !inactive
 }
@@ -28,6 +29,7 @@ function isBlocked() {
 } // use to block certain measures
 const numUsable = compose(length, filter(isUsable))
 const isAllRow = compose(equals("*"), prop("value"))
+/** @param {any} dimensions */
 function isNotEmpty(dimensions) {
   return numUsable(dimensions) > 0
 }
@@ -39,20 +41,22 @@ export const customMeasureCheck = () =>
     identity
   )
 
-export const countAllMeasureCheck = (chartType) =>
+export const countAllMeasureCheck = (/** @param {any} chartType */ (chartType) =>
   ifElse(
     ({ name, value }) =>
-      GEO_MEASURE_CHARTS[chartType] &&
+      /** @type {any} */(GEO_MEASURE_CHARTS)[chartType] &&
       value === "*" &&
       (name === "x" || name === "y"), // error if # records used as lon/lat measure
     set(lensProp("isError"), true),
     identity
-  )
+  ))
 
+/** @param {any} measure */
 export function setErrorIfBlocked(measure) {
   return set(lensProp("isError"), isBlocked(measure), measure)
 }
 
+/** @param {any} condition @param {any} callback */
 export function unlessSetErrorFalse(condition, callback) {
   return ifElse(condition, callback, set(lensProp("isError"), false))
 }
@@ -62,6 +66,7 @@ export const maybeSetErrorIfBlocked = unlessSetErrorFalse(
   setErrorIfBlocked
 )
 
+/** @param {any} dimensions */
 export function tableMeasureCheck(dimensions) {
   return unlessSetErrorFalse(
     () => isNotEmpty(dimensions),
@@ -69,6 +74,7 @@ export function tableMeasureCheck(dimensions) {
   )
 }
 
+/** @param {any} dimensions @param {any} chartType */
 function allRowsCheck(dimensions, chartType) {
   return ifElse(
     (measure) =>
@@ -82,13 +88,14 @@ function allRowsCheck(dimensions, chartType) {
   )
 }
 
+/** @param {any} chartType */
 export function measureTypeAllowed(chartType) {
-  const MEASURES = CHARTS[chartType].measures
-  return (measure) => {
+  const MEASURES = /** @type {any} */(CHARTS)[chartType].measures
+  return (/** @param {any} measure */ (measure) => {
     const expectedMeasureTypes =
       view(
         lensPath(["0", "type"]),
-        MEASURES.filter((MEASURE) => MEASURE.name === measure.name)
+        MEASURES.filter((/** @param {any} MEASURE */ (MEASURE) => MEASURE.name === measure.name))
       ) || ALL_TYPES
 
     const isAllowed = () => {
@@ -102,9 +109,10 @@ export function measureTypeAllowed(chartType) {
     return typeof measure.type === "undefined" || isAllowed()
       ? measure
       : set(lensProp("isError"), true, measure)
-  }
+  })
 }
 
+/** @param {any} chartType @param {any} dimensions */
 export function maybeSetMeasureError(chartType, dimensions) {
   return compose(
     allRowsCheck(dimensions, chartType),
@@ -122,5 +130,6 @@ export function maybeSetMeasureError(chartType, dimensions) {
   Accepts a collection of measures and returns a new collection with
   the appropriate isError property
 */
-export default (chartType, dimensions = []) =>
+export default /** @param {any} chartType @param {any} dimensions */
+(chartType, dimensions = []) =>
   map(maybeSetMeasureError(chartType, dimensions))

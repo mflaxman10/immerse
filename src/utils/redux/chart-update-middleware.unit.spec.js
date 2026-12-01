@@ -11,6 +11,7 @@ import chartUpdateMiddleware from "./chart-update-middleware"
 
 chai.use(spies)
 
+/** @param {any} action */
 async function applyMiddlewareAndReturnSpies(action) {
   const next = sinon.spy()
   const dispatch = sinon.spy()
@@ -28,7 +29,7 @@ describe("chartUpdateMiddleware", () => {
     const actions = types.map((type) => ({ type, payload: {} }))
     actions.forEach(async (action) => {
       const { next } = await applyMiddlewareAndReturnSpies(action)
-      expect(next).to.have.been.calledWith(action)
+      ;/** @type {any} */(expect(next).to.have.been).calledWith(action)
     })
   })
 
@@ -49,10 +50,10 @@ describe("chartUpdateMiddleware", () => {
     const resultFromOrdering = await applyMiddlewareAndReturnSpies(
       orderColumnAction
     )
-    expect(resultFromSort.dispatch).to.have.been.calledWith(
+    ;/** @type {any} */(expect(resultFromSort.dispatch).to.have.been).calledWith(
       saveLastChartAction(sortColumnAction)
     )
-    expect(resultFromOrdering.dispatch).to.have.been.calledWith(
+    ;/** @type {any} */(expect(resultFromOrdering.dispatch).to.have.been).calledWith(
       saveLastChartAction(orderColumnAction)
     )
   })

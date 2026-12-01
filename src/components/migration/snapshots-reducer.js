@@ -23,7 +23,8 @@ const snapshotsReducers = {
   // if one doesn't exist, we'll append to the end of the array.
   //
   // if it's an unnamed snapshot, then we'll append it to the end of the list, as long as it isn't a dupe.
-  [SAVE_SNAPSHOT](state, action) {
+  /** @param {any} state @param {any} action */
+[SAVE_SNAPSHOT](state, action) {
     const { id, snapshot, type, name } = action.payload
     const snapshots = state[type][id] || []
     const newSnapshots = [...snapshots]
@@ -32,7 +33,7 @@ const snapshotsReducers = {
     if (snapshots && snapshots.length) {
       // do we have a name?
       if (name !== undefined) {
-        const lastSnapIdx = snapshots.findIndex((s) => s.name === name)
+        const lastSnapIdx = snapshots.findIndex((/** @param {any} s */ (s) => s.name === name))
         // did we find a snapshot with that name?
         if (lastSnapIdx > 0) {
           // if it's different, then overwrite it
@@ -67,18 +68,20 @@ const snapshotsReducers = {
       return state
     }
   },
-  [LOAD_SNAPSHOT](state) {
+  /** @param {any} state */
+[LOAD_SNAPSHOT](state) {
     // this is a placeholder action. I may not add something here.
     return state
   },
-  [DISCARD_SNAPSHOT](state, action) {
+  /** @param {any} state @param {any} action */
+[DISCARD_SNAPSHOT](state, action) {
     const { id, type, name } = action.payload
     const snapshots = state[type][id]
     if (snapshots && snapshots.length) {
       const newSnapshots =
         name === undefined
           ? snapshots.slice(0, snapshots.length - 1)
-          : snapshots.filter((snapshot) => snapshot.name !== name)
+          : snapshots.filter((/** @param {any} snapshot */ (snapshot) => snapshot.name !== name))
       return {
         ...state,
         [type]: {
@@ -90,7 +93,8 @@ const snapshotsReducers = {
       return state
     }
   },
-  [DISCARD_ALL_SNAPSHOTS](state, action) {
+  /** @param {any} state @param {any} action */
+[DISCARD_ALL_SNAPSHOTS](state, action) {
     const { id, type } = action.payload
     const snapshots = state[type][id]
     if (snapshots && snapshots.length) {

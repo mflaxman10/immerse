@@ -14,12 +14,12 @@ export const REMOVE_BY_DELETE = "REMOVE_BY_DELETE"
 export const REMOVE_BY_NO_DISPLAY = "REMOVE_BY_NO_DISPLAY"
 export const REMOVE_BY_NO_OPACITY = "REMOVE_BY_NO_OPACITY"
 
-export const ImmerseUIRequired = ({
+export const ImmerseUIRequired = (/** @param {any} param0 */ ({
   uiKey,
   children,
   type = REMOVE_BY_DELETE
 }) => {
-  const value = useImmerseUIContext().immerseUIKeys[uiKey]
+  const value = /** @type {any} */(useImmerseUIContext()).immerseUIKeys[uiKey]
   if (!value) {
     switch (type) {
       case REMOVE_BY_DELETE:
@@ -36,4 +36,4 @@ export const ImmerseUIRequired = ({
   }
 
   return children
-}
+})

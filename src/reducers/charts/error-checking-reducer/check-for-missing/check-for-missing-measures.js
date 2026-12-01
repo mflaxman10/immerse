@@ -7,11 +7,13 @@ import { setIsRequired } from "reducers/charts/helpers/selector-object-helpers"
 
 // Multi-source aware `isMissing`. Checks the measures *per data source* to mark them as required
 // or not based on the configured `minMeasures` values in the `CHARTS` constant.
-const isMissingMultiSource = (measures, chartType) => {
+const isMissingMultiSource = /** @param {any} measures @param {any} chartType */
+(measures, chartType) => {
   // Walks the measures array, keeping track of the count of measures per data source. If the
   // measure is <= the minMeasures w.r.t. the data source, it's marked as required.
   const newMeasures = measures.reduce(
-    (acc, val) => {
+    /** @param {any} acc @param {any} val */
+(acc, val) => {
       const multiSourceIndex =
         typeof val.multiSourceIndex === "undefined" ? -1 : val.multiSourceIndex
 
@@ -22,7 +24,7 @@ const isMissingMultiSource = (measures, chartType) => {
           : 0
 
       const updatedMeasure =
-        count < CHARTS[chartType].minMeasures
+        count < /** @type {any} */(CHARTS)[chartType].minMeasures
           ? setIsRequired(true)(val)
           : setIsRequired(false)(val)
 
@@ -38,19 +40,22 @@ const isMissingMultiSource = (measures, chartType) => {
   return newMeasures.values
 }
 
+/** @param {any} chartType */
 export function isMissing(chartType) {
-  return (measure, index) => {
-    const isRequired = index + 1 <= CHARTS[chartType].minMeasures
+  return /** @param {any} measure @param {any} index */ (measure, index) => {
+    const isRequired = index + 1 <= /** @type {any} */(CHARTS)[chartType].minMeasures
 
     return isRequired && (!measure.value || measure.loading)
   }
 }
 
+/** @param {any} chartType */
 export function measureRequiredCheck(chartType) {
   return ifElse(isMissing(chartType), setIsRequired(true), setIsRequired(false))
 }
 
-export default (chartType, multiSource) => (measures) =>
+export default /** @param {any} chartType @param {any} multiSource */
+(chartType, multiSource) => (/** @param {any} measures */ (measures) =>
   multiSource
     ? isMissingMultiSource(measures, chartType)
-    : measures.map(measureRequiredCheck(chartType))
+    : measures.map(measureRequiredCheck(chartType)))

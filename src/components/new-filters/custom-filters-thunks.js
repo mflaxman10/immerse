@@ -21,7 +21,9 @@ import {
 } from "components/data-manager/utils/global-custom-sql"
 import { FILTER_TYPE_SQL } from "vega/constants/filter-type-constants"
 
-export const validateCustomSqlFilter = (filter, chartId) => (
+export const validateCustomSqlFilter = /** @param {any} filter @param {any} chartId */
+(filter, chartId) => /** @param {any} dispatch @param {any} getState @param {any} services */
+(
   dispatch,
   getState,
   services
@@ -36,7 +38,8 @@ export const validateCustomSqlFilter = (filter, chartId) => (
 
   return connector.validateQuery(query)
 }
-export const submitCustomSqlFilter = (
+export const submitCustomSqlFilter = /** @param {any} filter @param {any} name @param {any} chartId @param {any} layerId @param {any} autoEnable @param {any} isShared @param {any} isGlobal */
+(
   filter,
   name,
   chartId,
@@ -44,7 +47,7 @@ export const submitCustomSqlFilter = (
   autoEnable,
   isShared,
   isGlobal
-) => (dispatch) => {
+) => (/** @param {any} dispatch */ (dispatch) => {
   dispatch(validateCustomSqlFilter(filter, chartId))
     .then(async () => {
       const newFilter = { ...filter }
@@ -129,17 +132,18 @@ export const submitCustomSqlFilter = (
         dispatch(toggleFilterByName(name, true))
       }
     })
-    .catch((error) => {
+    .catch((/** @param {any} error */ (error) => {
       dispatch(setCustomSqlFilterError(getErrorMessageFromBackendError(error)))
-    })
-}
-export const submitCustomSql = (
+    }))
+})
+export const submitCustomSql = /** @param {any} filterEditing @param {any} customSqlFilter @param {any} shouldAutoEnable @param {any} shared @param {any} global */
+(
   filterEditing,
   customSqlFilter,
   shouldAutoEnable,
   shared,
   global
-) => (dispatch) => {
+) => (/** @param {any} dispatch */ (dispatch) => {
   // Use existing name if editing a filter
   const filterName =
     filterEditing &&
@@ -159,4 +163,4 @@ export const submitCustomSql = (
       global
     )
   )
-}
+})

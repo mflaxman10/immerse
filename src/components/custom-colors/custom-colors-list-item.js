@@ -24,13 +24,15 @@ import { MenuSurface, MenuSurfaceAnchor } from "@rmwc/menu"
 // This portal element is used to render autocomplete above the scrollable inner list
 export const COLUMN_AUTOCOMPLETE_PORTAL_ID = "column-autocomplete-portal-root"
 
+/** @param {any} arr */
 function isNotUndefined(arr) {
   return typeof arr !== "undefined"
 }
 
+/** @param {any} selectedOptions @param {any} options */
 function filterSelectedOptions(selectedOptions, options) {
   return options.filter(
-    (option) => !(selectedOptions || []).includes(option.value) // option value will be the true value
+    (/** @param {any} option */ (option) => !(selectedOptions || []).includes(option.value)) // option value will be the true value
   )
 }
 
@@ -137,41 +139,41 @@ export class CustomColorsListItem extends Component {
     })
   }
 
-  handleValueChange = (option) => {
+  handleValueChange = (/** @param {any} option */ (option) => {
     this.props.updateDomainValue(option.value)
-  }
+  })
 
-  handleNewColor = async (option) => {
+  handleNewColor = (/** @param {any} option */ async (option) => {
     this.props.addColor(option.value)
 
     // If the last option is added from autocomplete dropdown,
     // there is no more option left to be considered a part of Other category
     // Thus, set color.hideOthers to true
     if (
-      this.state.cardinality > -1 &&
-      this.state.cardinality - this.props.selectedOptions.length <= 1 &&
+      /** @type {any} */(this.state).cardinality > -1 &&
+      /** @type {any} */(this.state).cardinality - this.props.selectedOptions.length <= 1 &&
       !this.props.hideOther
     ) {
       this.props.updateHideOther(true)
     }
-  }
+  })
 
-  colorPopupHandleKeyDown = (e) => {
+  colorPopupHandleKeyDown = (/** @param {any} e */ (e) => {
     if (e.keyCode === KEYCODE.Esc || e.keyCode === KEYCODE.Enter) {
       this.closeSwatchPopup()
     }
-  }
+  })
 
-  renderOption = (item) => (
+  renderOption = (/** @param {any} item */ (item) => (
     <div className={"autocomplete-dropdown-item-content"}>
       <div className={"value"}>{item.label}</div>
       <div className={"meta"}>{item.count}</div>
     </div>
-  )
+  ))
 
-  getElementOffsetById = (id) => {
+  getElementOffsetById = (/** @param {any} id */ (id) => {
     return document.getElementById(id)?.getBoundingClientRect()?.top ?? 0
-  }
+  })
 
   render() {
     const options = this.props.autosuggestedOptions[this.props.columnName]
@@ -242,7 +244,7 @@ export class CustomColorsListItem extends Component {
       return (
         <div
           className={cx("custom-color-add-row", {
-            disabled: this.state.loading
+            disabled: /** @type {any} */(this.state).loading
           })}
         >
           <button
@@ -262,13 +264,13 @@ export class CustomColorsListItem extends Component {
                 options
               )}
               renderOption={this.renderOption}
-              updateInputValue={(inputValue) => {
+              updateInputValue={(/** @param {any} inputValue */ (inputValue) => {
                 this.props.autosuggest(
                   inputValue,
                   this.props.columnName,
                   this.props.table
                 )
-              }}
+              })}
               updateValue={this.handleNewColor}
               testid={"add-color-autocomplete"}
               updateOptionsOnPropsChange

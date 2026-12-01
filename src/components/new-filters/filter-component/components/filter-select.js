@@ -5,6 +5,7 @@ import React, { useEffect } from "react"
 import PropTypes from "prop-types"
 import FilterDropdownMenu from "./filter-dropdown-menu"
 
+/** @param {any} param0 */
 export default function FilterSelect({
   selectedOption,
   onMenuSelect,
@@ -17,15 +18,15 @@ export default function FilterSelect({
 }) {
   const containerRef = React.useRef()
 
-  const handleClickOut = (e) => {
+  const handleClickOut = (/** @param {any} e */ (e) => {
     const node = containerRef
     if (
       menuIsOpen &&
-      !(node && node.current && node.current.contains(e.target))
+      !(node && node.current && /** @type {any} */(node.current).contains(e.target))
     ) {
       closeMenu()
     }
-  }
+  })
 
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOut)
@@ -35,7 +36,8 @@ export default function FilterSelect({
     }
   })
 
-  const onClickOption = (optionName, e) => {
+  const onClickOption = /** @param {any} optionName @param {any} e */
+(optionName, e) => {
     e.stopPropagation()
     onMenuSelect(optionName)
     closeMenu()
@@ -72,7 +74,7 @@ export default function FilterSelect({
         <FilterDropdownMenu
           selectedOption={selectedOption}
           // submenu options need to live in our list of valid options, but render them separately
-          options={options.filter((option) => !option.isChildOption)}
+          options={options.filter((/** @param {any} option */ (option) => !option.isChildOption))}
           testId={testId}
           classNames={"operator-menu"}
           onClickOption={onClickOption}

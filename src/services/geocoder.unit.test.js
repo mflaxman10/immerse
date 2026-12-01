@@ -17,6 +17,7 @@ const geojson = {
 const data = {
   results: [geojson]
 }
+/** @type {any} */
 let initGeocoder
 
 describe("Geocoder", () => {
@@ -34,18 +35,18 @@ describe("Geocoder", () => {
   })
 
   it("should have a location method that returns geojson", () => {
-    return initGeocoder.locate("california").then((result) => {
+    return initGeocoder.locate("california").then((/** @param {any} result */ (result) => {
       expect(result).toEqual({
         bounds: {
           sw: [10, 10],
           ne: [10, 10]
         }
       })
-    })
+    }))
   })
 
   it("should parse low zoom level and return geojson", () => {
-    return initGeocoder.locate("california, !1").then((result) => {
+    return initGeocoder.locate("california, !1").then((/** @param {any} result */ (result) => {
       expect(result).toEqual({
         bounds: {
           sw: [10, 10],
@@ -54,11 +55,11 @@ describe("Geocoder", () => {
         center: [10, 10],
         zoom: 1
       })
-    })
+    }))
   })
 
   it("should parse high zoom level and return geojson", () => {
-    return initGeocoder.locate("california, !10").then((result) => {
+    return initGeocoder.locate("california, !10").then((/** @param {any} result */ (result) => {
       expect(result).toEqual({
         bounds: {
           sw: [10, 10],
@@ -67,11 +68,11 @@ describe("Geocoder", () => {
         center: [10, 10],
         zoom: 10
       })
-    })
+    }))
   })
 
   it("should parse zoom level and return geojson with query in parentheses", () => {
-    return initGeocoder.locate("(california, !10)").then((result) => {
+    return initGeocoder.locate("(california, !10)").then((/** @param {any} result */ (result) => {
       expect(result).toEqual({
         bounds: {
           sw: [10, 10],
@@ -80,6 +81,6 @@ describe("Geocoder", () => {
         center: [10, 10],
         zoom: 10
       })
-    })
+    }))
   })
 })

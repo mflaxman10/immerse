@@ -28,15 +28,16 @@ describe("getSelectorAlias function", () => {
     })
 
     it('should return an alias with the "Col" prefix', () => {
-      const isColPrefix = (alias) => alias.substring(0, 3) === "Col"
+      const isColPrefix = (/** @param {any} alias */ (alias) => alias.substring(0, 3) === "Col")
       expect(measuresAliases.every(isColPrefix)).toEqual(true)
       expect(dimensionsAliases.every(isColPrefix)).toEqual(true)
     })
 
     it("should return an alias with a numeriacl suffix based on its index", () => {
-      const hasProperIndex = (start) => (alias, index) => {
+      const hasProperIndex = (/** @param {any} start */ (start) => /** @param {any} alias @param {any} index */
+(alias, index) => {
         return alias[alias.length - 1] === (index + start).toString()
-      }
+      })
       expect(dimensionsAliases.every(hasProperIndex(1))).toEqual(true)
       expect(
         measuresAliases.every(hasProperIndex(dimensions.length + 1))
@@ -58,23 +59,23 @@ describe("getSelectorAlias function", () => {
     it("should return the proper alias based on the chart type", () => {
       expect(
         getSelectorAlias("row", { name: "val", selectorType: "measures" }, 0)
-      ).toEqual(MEASURE_NAME_ALIASES?.row?.val)
+      ).toEqual(/** @type {any} */(MEASURE_NAME_ALIASES)?.row?.val)
       expect(
         getSelectorAlias("pie", { name: "color", selectorType: "measures" }, 0)
-      ).toEqual(MEASURE_NAME_ALIASES.pie.color)
+      ).toEqual(/** @type {any} */(MEASURE_NAME_ALIASES).pie.color)
       expect(
         getSelectorAlias("scatter", { name: "y", selectorType: "measures" }, 0)
-      ).toEqual(MEASURE_NAME_ALIASES.scatter.y)
+      ).toEqual(/** @type {any} */(MEASURE_NAME_ALIASES).scatter.y)
       expect(
         getSelectorAlias("scatter", { name: "x", selectorType: "measures" }, 0)
-      ).toEqual(MEASURE_NAME_ALIASES.scatter.x)
+      ).toEqual(/** @type {any} */(MEASURE_NAME_ALIASES).scatter.x)
       expect(
         getSelectorAlias(
           "line",
           { name: "series_1", selectorType: "measures" },
           0
         )
-      ).toEqual(MEASURE_NAME_ALIASES.line.series_1)
+      ).toEqual(/** @type {any} */(MEASURE_NAME_ALIASES).line.series_1)
     })
   })
 })

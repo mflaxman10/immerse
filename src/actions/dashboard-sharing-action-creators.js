@@ -35,6 +35,7 @@ export function closeDashboardShareModal() {
   }
 }
 
+/** @param {any} payload */
 export function populateDashboardSharedUsersList(payload) {
   return {
     type: POPULATE_DASHBOARD_SHARED_USERS_LIST,
@@ -42,6 +43,7 @@ export function populateDashboardSharedUsersList(payload) {
   }
 }
 
+/** @param {any} user */
 export function addDashboardSharedUser(user) {
   return {
     type: ADD_DASHBOARD_SHARED_USER,
@@ -49,6 +51,7 @@ export function addDashboardSharedUser(user) {
   }
 }
 
+/** @param {any} user */
 export function removeDashboardSharedUser(user) {
   return {
     type: REMOVE_DASHBOARD_SHARED_USER,
@@ -56,6 +59,7 @@ export function removeDashboardSharedUser(user) {
   }
 }
 
+/** @param {any} payload */
 export function updateDashboardSharedUsersList(payload) {
   return {
     type: UPDATE_DASHBOARD_SHARED_USERS_LIST,
@@ -63,6 +67,7 @@ export function updateDashboardSharedUsersList(payload) {
   }
 }
 
+/** @param {any} value */
 export function updateDashboardAutosuggestValue(value) {
   return {
     type: UPDATE_DASHBOARD_SHARE_AUTOSUGGEST_VALUE,
@@ -70,6 +75,7 @@ export function updateDashboardAutosuggestValue(value) {
   }
 }
 
+/** @param {any} payload */
 export function updateDashboardShareSuggestions(payload) {
   return {
     type: UPDATE_DASHBOARD_SHARE_SUGGESTIONS,
@@ -77,7 +83,8 @@ export function updateDashboardShareSuggestions(payload) {
   }
 }
 
-const getAllUsersAndRoles = () => (dispatch, _getState, services) => {
+const getAllUsersAndRoles = () => /** @param {any} dispatch @param {any} _getState @param {any} services */
+(dispatch, _getState, services) => {
   const DbCon = services.get("DbCon")
   dispatch({
     type: GET_ALL_USERS_AND_ROLES,
@@ -88,7 +95,8 @@ const getAllUsersAndRoles = () => (dispatch, _getState, services) => {
   })
 }
 
-export const initializeDashboardSharingModal = (dashboardId) => (
+export const initializeDashboardSharingModal = (/** @param {any} dashboardId */ (dashboardId) => /** @param {any} dispatch @param {any} _getState @param {any} services */
+(
   dispatch,
   _getState,
   services
@@ -102,15 +110,17 @@ export const initializeDashboardSharingModal = (dashboardId) => (
   })
 
   dispatch(openDashboardShareModal())
-}
+})
 
-export const initializeDashboardBulkSharingModal = () => (dispatch) => {
+export const initializeDashboardBulkSharingModal = () => (/** @param {any} dispatch */ (dispatch) => {
   dispatch(getAllUsersAndRoles())
   dispatch(updateDashboardSharedUsersList([]))
   dispatch(openDashboardBulkShareModal())
-}
+})
 
-export const shareDashboard = (dashboardId, sharedUsersList) => (
+export const shareDashboard = /** @param {any} dashboardId @param {any} sharedUsersList */
+(dashboardId, sharedUsersList) => /** @param {any} dispatch @param {any} getState @param {any} services */
+(
   dispatch,
   getState,
   services
@@ -121,9 +131,9 @@ export const shareDashboard = (dashboardId, sharedUsersList) => (
     dashboardSharing: { originalSharedUsersList }
   } = getState()
 
-  const sharedUsersListIds = sharedUsersList.map((user) => user.id)
+  const sharedUsersListIds = sharedUsersList.map((/** @param {any} user */ (user) => user.id))
   const originalSharedUsersListIds = originalSharedUsersList.map(
-    (user) => user.id
+    (/** @param {any} user */ (user) => user.id)
   )
 
   // share_dashboard is used to grant permissions and unshare_dashboard to revoke -

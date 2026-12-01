@@ -7,7 +7,7 @@ import { TDatumType } from "@heavyai/connector/dist/browser-connector"
 import { findTypeStringByColumnType } from "../../constants/table-data-types"
 
 // Headers from an existing table; displayed when appending data.
-export const DestTableHeaders = ({
+export const DestTableHeaders = (/** @param {any} param0 */ ({
   destTableFields,
   existingColumnComments
 }) => (
@@ -17,7 +17,8 @@ export const DestTableHeaders = ({
         <strong>Existing</strong>
       </span>
     </th>
-    {destTableFields.map((field, i) => (
+    {destTableFields.map(/** @param {any} field @param {any} i */
+(field, i) => (
       <th key={`append-header${i}`}>
         <span className="column-name">
           <strong>{field.column}</strong>
@@ -29,8 +30,8 @@ export const DestTableHeaders = ({
       </th>
     ))}
   </tr>
-)
+))
 
-DestTableHeaders.propTypes = {
+;/** @type {any} */(DestTableHeaders).propTypes = {
   destTableFields: PropTypes.array
 }

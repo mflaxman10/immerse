@@ -13,7 +13,8 @@ import { addSelector } from "./charts-action-creators"
 import { isCrossSectionType } from "charts/raster-chart/cross-section/utils/is-cross-section-type"
 import { hasMeasuresSet } from "charts/utils/has-measures-set"
 
-export const needsLineSpecUpdate = (
+export const needsLineSpecUpdate = /** @param {any} id @param {any} measures @param {any} lineSpec */
+(
   id,
   measures,
   lineSpec,
@@ -49,20 +50,21 @@ export const needsLineSpecUpdate = (
   return false
 }
 
-export const addSelectorsFromLineSpec = (
+export const addSelectorsFromLineSpec = /** @param {any} id @param {any} lineSpec */
+(
   id,
   lineSpec,
   defaultKey = EndpointDefaultOptions.NORTH,
-  chartType = CHART_TYPES.CROSS_SECTION
-) => (dispatch) => {
-  const chartDefMeasures = CHART_DEFS[chartType].dimensionSettings().measures
+  chartType = /** @type {any} */(CHART_TYPES).CROSS_SECTION
+) => (/** @param {any} dispatch */ (dispatch) => {
+  const chartDefMeasures = /** @type {any} */(CHART_DEFS)[chartType].dimensionSettings().measures
 
   dispatch(
     addSelector("measures")(
       id,
       chartType,
       chartDefMeasures.findIndex(
-        (m) => m.name === EndpointSelectorNames.START_LON
+        (/** @param {any} m */ (m) => m.name === EndpointSelectorNames.START_LON)
       ),
       {
         value: lineSpec[0][0],
@@ -78,7 +80,7 @@ export const addSelectorsFromLineSpec = (
       id,
       chartType,
       chartDefMeasures.findIndex(
-        (m) => m.name === EndpointSelectorNames.START_LAT
+        (/** @param {any} m */ (m) => m.name === EndpointSelectorNames.START_LAT)
       ),
       {
         value: lineSpec[0][1],
@@ -94,7 +96,7 @@ export const addSelectorsFromLineSpec = (
       id,
       chartType,
       chartDefMeasures.findIndex(
-        (m) => m.name === EndpointSelectorNames.END_LON
+        (/** @param {any} m */ (m) => m.name === EndpointSelectorNames.END_LON)
       ),
       {
         value: lineSpec[1][0],
@@ -110,7 +112,7 @@ export const addSelectorsFromLineSpec = (
       id,
       chartType,
       chartDefMeasures.findIndex(
-        (m) => m.name === EndpointSelectorNames.END_LAT
+        (/** @param {any} m */ (m) => m.name === EndpointSelectorNames.END_LAT)
       ),
       {
         value: lineSpec[1][1],
@@ -120,9 +122,10 @@ export const addSelectorsFromLineSpec = (
       undefined
     )
   )
-}
+})
 
-export const getCrossSectionLonLatMinMax = (chartId) => async (
+export const getCrossSectionLonLatMinMax = (/** @param {any} chartId */ (chartId) => /** @param {any} dispatch @param {any} getState @param {any} services */
+async (
   dispatch,
   getState,
   services
@@ -136,8 +139,8 @@ export const getCrossSectionLonLatMinMax = (chartId) => async (
 
   // Only do this if we have valid lat/lng
   if (hasMeasuresSet(chart, ["lat", "lon"])) {
-    const latMeasure = chart.measures.find((m) => m.name === "lat")
-    const lonMeasure = chart.measures.find((m) => m.name === "lon")
+    const latMeasure = chart.measures.find((/** @param {any} m */ (m) => m.name === "lat"))
+    const lonMeasure = chart.measures.find((/** @param {any} m */ (m) => m.name === "lon"))
     return Promise.all([
       crossfilter.getMinMax(
         lonMeasure?.value,
@@ -161,9 +164,10 @@ export const getCrossSectionLonLatMinMax = (chartId) => async (
   } else {
     return Promise.reject("Default endpoints can't be set without a lat/lng")
   }
-}
+})
 
-export const updateSelectorDefaults = (dataSources) => async (
+export const updateSelectorDefaults = (/** @param {any} dataSources */ (dataSources) => /** @param {any} dispatch @param {any} getState */
+async (
   dispatch,
   getState
 ) => {
@@ -177,8 +181,8 @@ export const updateSelectorDefaults = (dataSources) => async (
 
     if (
       !isCrossSectionType(charts[id].type) ||
-      !charts[id].measures.some((m) => m.defaultKey || !m?.value) ||
-      !dataSourcesNormal.some((src) => sourcesForChart.has(src)) ||
+      !charts[id].measures.some((/** @param {any} m */ (m) => m.defaultKey || !m?.value)) ||
+      !dataSourcesNormal.some((/** @param {any} src */ (src) => sourcesForChart.has(src))) ||
       !charts[id].measures[0] ||
       !charts[id].measures[1]
     ) {
@@ -192,7 +196,7 @@ export const updateSelectorDefaults = (dataSources) => async (
 
       const defaultOption =
         charts[id]?.measures?.find(
-          (m) => m.name === EndpointSelectorNames.START_LON
+          (/** @param {any} m */ (m) => m.name === EndpointSelectorNames.START_LON)
         ) ?? {}
       const lineSpec = makeDefaultEndpoints(
         lonMinMax,
@@ -224,4 +228,4 @@ export const updateSelectorDefaults = (dataSources) => async (
       )
     }
   })
-}
+})

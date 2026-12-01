@@ -46,7 +46,7 @@ describe("Raster Chart", () => {
       const reducer = geoheatReducer[actions.SET_GEOHEAT_MARK_TYPE]
       const action = actions.setMarkType("1", "hex")
       const state = { 1: { mark: "square" } }
-      expect(reducer(state, action)[1].mark).toEqual("hex")
+      expect(/** @type {any} */(reducer(state, action))[1].mark).toEqual("hex")
     })
     it("should handle SET_GEOHEAT_COLOR_RANGE action", () => {
       const reducer = geoheatReducer[actions.SET_GEOHEAT_COLOR_RANGE]
@@ -57,7 +57,7 @@ describe("Raster Chart", () => {
         }
       })
       const state = { 1: { color: {} } }
-      expect(reducer(state, action)[1].color).toStrictEqual({
+      expect(/** @type {any} */(reducer(state, action))[1].color).toStrictEqual({
         range: ["red", "blue"],
         val: []
       })
@@ -66,7 +66,7 @@ describe("Raster Chart", () => {
       const reducer = geoheatReducer[actions.SET_GEOHEAT_PIXEL_SIZE]
       const action = actions.setPixelSize("1", 25)
       const state = { 1: { pixelSize: 1 } }
-      expect(reducer(state, action)[1].pixelSize).toEqual(25)
+      expect(/** @type {any} */(reducer(state, action))[1].pixelSize).toEqual(25)
     })
   })
 

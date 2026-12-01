@@ -19,6 +19,7 @@ import {
 import { fitCrossSectionsToFilter } from "charts/raster-chart/cross-section/cross-section"
 import { getTablesForDataSource } from "components/join-manager/utils"
 
+/** @param {any} param0 */
 export function* handleFilterStateChange({ index, attributes }) {
   const {
     connection: { isMSDEnabled },
@@ -54,6 +55,7 @@ export function* handleClearAllFilters() {
   yield put(redrawAll(null, true))
 }
 
+/** @param {any} param0 */
 export function* handleGetFilterSize({ index }) {
   const MAX_CARDINALITY = 2000000
   try {
@@ -75,6 +77,7 @@ export function* handleGetFilterSize({ index }) {
   }
 }
 
+/** @param {any} param0 */
 export function* handleGetFilterMinMax({ index, value, filter }) {
   const cf = Services.get("crossfilter").getCrossfilter(filter.dataSource)
   const bounds = yield call(cf.getMinMax, value)
@@ -91,6 +94,7 @@ export function* handleGetFilterMinMax({ index, value, filter }) {
   )
 }
 
+/** @param {any} param0 */
 export function* selectFilterDataSourceSaga({ index, dataSource }) {
   const columnMetaData = yield* getColumnMetadata(Services, dataSource)
   yield put(

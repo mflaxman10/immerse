@@ -24,16 +24,16 @@ const textChartDefinition = {
   Component: TextChart,
   iconId: "icon-chart-text",
   exportChartData: {
-    getChartData: (chart) => chart.text,
+    getChartData: (/** @param {any} chart */ (chart) => chart.text),
     /* NOTE - text chart export is actually disabled
        So this isn't actually available. But just in case we ever flip it back on, this is the code to make it work.
     */
-    getChartBlob: ({ dataSource, chartType, timeStamp, outputData }) => {
+    getChartBlob: (/** @param {any} param0 */ ({ dataSource, chartType, timeStamp, outputData }) => {
       const htmlData = outputData[0]
       const blob = new Blob([htmlData], { type: "text/html;charset=utf-8" })
       const filename = `immerse-${dataSource}-${chartType}-${timeStamp}.html`
       return { blob, filename }
-    }
+    })
   },
   IconComponent: function TextIconComponent() {
     return (

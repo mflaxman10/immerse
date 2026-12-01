@@ -143,9 +143,9 @@ export const linkedParamState = {
   }
 }
 
-export const getPopulatedMockStore = (modifiedState) => {
+export const getPopulatedMockStore = (/** @param {any} modifiedState */ (modifiedState) => {
   return mockStore({ ...paramState, ...modifiedState })
-}
+})
 
 export const mockVariables = {
   sampleName,

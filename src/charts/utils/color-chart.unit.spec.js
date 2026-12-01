@@ -15,17 +15,17 @@ import { CHARTS_DEFAULT_COLORS, getColors } from "services/colors"
 describe("colorChart", () => {
   describe("shouldRemoveLegend", () => {
     const chart = {
-      colorAccessor: x => {
+      colorAccessor: (/** @param {any} x */ x => {
         if (typeof x === "function") {
         }
         return chart
-      },
-      colors: x => {
+      }),
+      colors: (/** @param {any} x */ x => {
         if (typeof x === "function") {
         }
         return chart
-      },
-      legend: x => {
+      }),
+      legend: (/** @param {any} x */ x => {
         if (typeof x === "object") {
           return chart
         }
@@ -40,7 +40,7 @@ describe("colorChart", () => {
           },
           removeLegend: () => {}
         }
-      },
+      }),
       ordinalColors: () => {}
     }
 
@@ -90,24 +90,24 @@ describe("colorChart", () => {
     it("mutates chart if present", () => {
       let passingTests = 1
       const chart = {
-        colorAccessor: x => {
+        colorAccessor: (/** @param {any} x */ x => {
           if (typeof x === "function") {
             passingTests = 2 * passingTests
           }
           return chart
-        },
-        colors: x => {
+        }),
+        colors: (/** @param {any} x */ x => {
           if (typeof x === "function") {
             passingTests = 3 * passingTests
           }
           return chart
-        },
-        legend: x => {
+        }),
+        legend: (/** @param {any} x */ x => {
           if (typeof x === "object") {
             passingTests = 5 * passingTests
           }
           return chart
-        }
+        })
       }
       expect(colorChartWithMeasure(chart, {}, 0, 0, [])).to.eql(chart)
       expect(passingTests).to.eql(30)
@@ -135,17 +135,17 @@ describe("colorChart", () => {
 
     const chart = {
       isMulti: () => isMulti,
-      colorAccessor: x => {
+      colorAccessor: (/** @param {any} x */ x => {
         if (typeof x === "function") {
         }
         return chart
-      },
-      colors: x => {
+      }),
+      colors: (/** @param {any} x */ x => {
         if (typeof x === "function") {
         }
         return chart
-      },
-      legend: x => {
+      }),
+      legend: (/** @param {any} x */ x => {
         if (typeof x === "object") {
           return chart
         }
@@ -156,7 +156,7 @@ describe("colorChart", () => {
             }
           }
         }
-      }
+      })
     }
     it("should return a colorScale if no chart is provided", () => {
       const colorScale = colorChartWithCustomColors(null, color, null)
@@ -169,7 +169,7 @@ describe("colorChart", () => {
     })
 
     it("should add other to colorScale", () => {
-      chart.showOther = () => true
+      ;/** @type {any} */(chart).showOther = () => true
 
       const colorScale = colorChartWithCustomColors(chart, color, ["dimension"])
       expect(colorScale.domain()).to.deep.equal(
@@ -185,7 +185,7 @@ describe("colorChart", () => {
         { value: "test" },
         "dimension2"
       ])
-      expect(setTitle).to.have.been.calledWith("test")
+      ;/** @type {any} */(expect(setTitle).to.have.been).calledWith("test")
     })
   })
 })

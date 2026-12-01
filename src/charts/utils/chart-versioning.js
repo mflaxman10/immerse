@@ -4,26 +4,29 @@
 const CHART_VERSIONS = {}
 
 const DEFAULT_VERSION = 1.0
-const DEFAULT_UPGRADER = (chart) => chart
+const DEFAULT_UPGRADER = (/** @param {any} chart */ (chart) => chart)
 
+/** @param {any} type */
 export function addChartVersion(
   type,
   version = DEFAULT_VERSION,
   upgrader = DEFAULT_UPGRADER
 ) {
-  CHART_VERSIONS[type] = { version, upgrader }
+  ;/** @type {any} */(CHART_VERSIONS)[type] = { version, upgrader }
 }
 
+/** @param {any} type */
 export function getChartVersion(type) {
   // you'd think that we wouldn't need to return the default, but we have unit tests created w/charts w/o chart types
   return (
-    CHART_VERSIONS[type] || {
+    /** @type {any} */(CHART_VERSIONS)[type] || {
       version: DEFAULT_VERSION,
       upgrader: DEFAULT_UPGRADER
     }
   )
 }
 
+/** @param {any} chart */
 export function upgradeChart(chart) {
   const { version, upgrader } = getChartVersion(chart.type)
   if (version !== chart.version) {
@@ -33,6 +36,7 @@ export function upgradeChart(chart) {
   }
 }
 
+/** @param {any} charts */
 export function upgradeCharts(charts) {
   return Object.entries(charts).reduce((newCharts, [id, chart]) => {
     const upgradedChart = upgradeChart(chart)

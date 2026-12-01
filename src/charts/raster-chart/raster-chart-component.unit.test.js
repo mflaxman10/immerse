@@ -12,8 +12,10 @@ import {
 
 describe("raster chart components", () => {
   describe("Pointmap Component", () => {
-    let chart
-    let props
+    /** @type {any} */
+let chart
+    /** @type {any} */
+let props
 
     beforeEach(() => {
       chart = {
@@ -54,7 +56,8 @@ describe("raster chart components", () => {
 
     it("should dispatch width/height changes", async () => {
       const chartUpdates = { width: 100, height: 100 }
-      const { rerender } = render(<PointmapChartComponent {...props} />)
+      /** @type {any} */
+const { rerender } = render(<PointmapChartComponent {...props} />)
 
       // Reset after initial render so we only get the update dispatches
       props.dispatch.mockReset()
@@ -79,7 +82,8 @@ describe("raster chart components", () => {
         measures: [],
         dimensions: []
       }
-      const { unmount, rerender } = render(
+      /** @type {any} */
+const { unmount, rerender } = render(
         <PointmapChartComponent {...props} />
       )
       rerender(<PointmapChartComponent {...props} chart={newChart} />)

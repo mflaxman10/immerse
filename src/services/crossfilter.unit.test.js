@@ -42,14 +42,14 @@ describe("Crossfilter Service", () => {
   it("should be able to add instance and get quantitative domain", () => {
     const cf = CrossFilter.crossfilter(mockConnector, "table")
 
-    return cf.getFieldsAsync().then(() => {
+    return /** @type {any} */(cf).getFieldsAsync().then(() => {
       manager.setCrossfilter("table", cf)
       return manager
         .getCrossfilter("table")
         .getDomain({ type: "INT", value: "column" })
-        .then((a) => {
+        .then((/** @param {any} a */ (a) => {
           expect(Array.isArray(a)).toEqual(true)
-        })
+        }))
     })
   })
 
@@ -57,9 +57,9 @@ describe("Crossfilter Service", () => {
     return manager
       .getCrossfilter("table")
       .getDomain({ type: "STR", value: "column" })
-      .then((a) => {
+      .then((/** @param {any} a */ (a) => {
         expect(Array.isArray(a)).toEqual(true)
-      })
+      }))
   })
 
   it("should be able to remove instances", () => {

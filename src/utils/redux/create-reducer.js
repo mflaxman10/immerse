@@ -1,12 +1,13 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
+/** @param {any} reducers @param {any} initialState */
 export default function createReducer(
   reducers,
   initialState,
-  finalReduce = (a) => a
+  finalReduce = (/** @param {any} a */ (a) => a)
 ) {
-  return (state = initialState, action) => {
+  return (/** @param {any} action */ (state = initialState, action) => {
     const reducer = reducers[action.type]
 
     if (reducer) {
@@ -19,5 +20,5 @@ export default function createReducer(
     }
 
     return state
-  }
+  })
 }

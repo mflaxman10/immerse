@@ -20,18 +20,19 @@ export default class SegmentedControl extends Component {
     setValue: PropTypes.func.isRequired
   }
 
-  setValue(val) {
+  /** @param {any} val */
+setValue(val) {
     this.props.setValue(val)
   }
 
   render() {
     const { options } = this.props
 
-    const createSetter = (val) => () => this.setValue(val)
+    const createSetter = (/** @param {any} val */ (val) => () => this.setValue(val))
 
     return (
       <div className="segmented-control" id={this.props.id}>
-        {options.map((option) => (
+        {options.map((/** @param {any} option */ (option) => (
           <button
             className={`button segmented-button ${
               option.default ? "active" : ""
@@ -45,7 +46,7 @@ export default class SegmentedControl extends Component {
             {this.props.hasIcons && <Icon name={option.value} />}
             {option.label}
           </button>
-        ))}
+        )))}
       </div>
     )
   }

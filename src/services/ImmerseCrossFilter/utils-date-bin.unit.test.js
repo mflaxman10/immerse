@@ -7,7 +7,7 @@ import { makeBinStartDate, makeBinEndDate } from "./utils-date-bin"
 
 const dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSX"
 
-const parseDate = (dateStr) => parse(dateStr, dateFormat, startOfToday())
+const parseDate = (/** @param {any} dateStr */ (dateStr) => parse(dateStr, dateFormat, startOfToday()))
 
 describe("crossfilter date bin utils", () => {
   it("can makeBinStartDate with ms offset", () => {

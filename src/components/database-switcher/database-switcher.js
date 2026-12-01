@@ -11,19 +11,19 @@ import { CustomDatabaseSwitcherOption } from "./custom-database-switcher-option"
 import "./database-switcher.scss"
 import SingleDatabaseDisplay from "./single-database-display"
 
-const mapStateToProps = (state) => {
+const mapStateToProps = (/** @param {any} state */ (state) => {
   const selectedDb = state.connection.sessionInfo?.database
 
   return {
     selectedDb
   }
-}
-
-const mapDispatchToProps = (dispatch) => ({
-  dispatchExchangeSession: (dbName) => dispatch(exchangeSessionAction(dbName))
 })
 
-const DatabaseSwitcher = ({
+const mapDispatchToProps = (/** @param {any} dispatch */ (dispatch) => ({
+  dispatchExchangeSession: (/** @param {any} dbName */ (dbName) => dispatch(exchangeSessionAction(dbName)))
+}))
+
+const DatabaseSwitcher = (/** @param {any} param0 */ ({
   selectedDb,
   dispatchExchangeSession,
   wrapChange,
@@ -31,10 +31,10 @@ const DatabaseSwitcher = ({
 }) => {
   const [dbAccessList, setDbAccessList] = useState([])
   const options = dbAccessList
-    .filter((dbInfo) => dbInfo.dbName !== selectedDb)
+    .filter((dbInfo) => /** @type {any} */(dbInfo).dbName !== selectedDb)
     .map((dbInfo) => ({
-      label: dbInfo.dbName,
-      value: dbInfo.dbName
+      label: /** @type {any} */(dbInfo).dbName,
+      value: /** @type {any} */(dbInfo).dbName
     }))
     .sort((a, b) => a.label.localeCompare(b.label))
 
@@ -78,6 +78,6 @@ const DatabaseSwitcher = ({
       }}
     />
   )
-}
+})
 
 export default connect(mapStateToProps, mapDispatchToProps)(DatabaseSwitcher)

@@ -18,15 +18,16 @@ import {
  * @param process A recursive process function to call
  * @returns the sql with ${crossfilter.tokens} replaced
  */
-export const parseCrossFilterTokens = (
+export const parseCrossFilterTokens = /** @param {any} sql @param {any} options */
+(
   sql,
   options,
   ignoreFilters = new Set(),
   tablesWithCopiedFilters = new Set(),
-  process = (s) => s
+  process = (/** @param {any} s */ (s) => s)
 ) => {
   // if we're not parsing cf tokens, then just return our original string.
-  if (!getFeatureFlag(available_feature_flags.PARSE_CROSSFILTER_TOKENS)) {
+  if (!getFeatureFlag(/** @type {any} */(available_feature_flags).PARSE_CROSSFILTER_TOKENS)) {
     return sql
   }
 
@@ -34,7 +35,8 @@ export const parseCrossFilterTokens = (
 
   return sql.replace(
     crossfilterRegex,
-    (
+    /** @param {any} m @param {any} firstChar @param {any} tableName1 @param {any} cfChartId1 @param {any} copyToTable @param {any} copyFieldsString @param {any} tableName2 @param {any} cfChartId2 @param {any} fallback */
+(
       m,
       firstChar,
       tableName1,
@@ -56,13 +58,13 @@ export const parseCrossFilterTokens = (
       let copyFields = undefined
       if (copyFieldsString) {
         copyFields = Object.fromEntries(
-          copyFieldsString.split(",").flatMap((s) => {
+          copyFieldsString.split(",").flatMap((/** @param {any} s */ (s) => {
             const f = s.match(/\s*(\w+)\s*=\s*(\w+)\s*/)
             if (f) {
               return [[f[1], f[2]]]
             }
             return []
-          })
+          }))
         )
       }
       tablesWithCopiedFilters.add(tableName)

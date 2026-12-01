@@ -23,6 +23,7 @@ ChartEditorTablePreview.propTypes = {
   isView: PropTypes.bool
 }
 
+/** @param {any} param0 */
 export default function ChartEditorTablePreview({
   error,
   loading,

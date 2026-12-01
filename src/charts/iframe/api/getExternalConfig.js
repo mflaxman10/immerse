@@ -6,7 +6,7 @@ import { getStore } from "services/ImmerseCrossFilter/utils"
 export const getExternalConfig = ({ payload = {} }) => {
   const { chartId } = payload
 
-  const chart = getStore().getState().charts[chartId]
+  const chart = /** @type {any} */(getStore()).getState().charts[chartId]
 
   let config = {}
 

@@ -23,12 +23,13 @@ import {
   FILTER_TYPE_BETWEEN
 } from "vega/constants/filter-type-constants"
 
-export const getOmnifilters = (state) => state.omnifilters
+export const getOmnifilters = (/** @param {any} state */ (state) => state.omnifilters)
 
 export const getFiltersValidation = createSelector(
   [getOmnifilters],
   (omnifilters) =>
-    omnifilters.reduce((mapping, filterMetadata) => {
+    omnifilters.reduce(/** @param {any} mapping @param {any} filterMetadata */
+(mapping, filterMetadata) => {
       mapping[filterMetadata.name] = checkFilterForCompleteness(
         filterMetadata.filter
       )
@@ -37,6 +38,7 @@ export const getFiltersValidation = createSelector(
 ) // this function is too complex. Sorry.
 
 /* eslint complexity: ["error", 40] */
+/** @param {any} filter */
 export function checkFilterForCompleteness(filter) {
   // undefined filter? No way that's true.
   if (filter === undefined) {
@@ -69,7 +71,8 @@ export function checkFilterForCompleteness(filter) {
 
   // subfilters? check 'em all.
   if (filter.filters) {
-    return filter.filters.reduce((complete, f) => {
+    return filter.filters.reduce(/** @param {any} complete @param {any} f */
+(complete, f) => {
       complete = complete && checkFilterForCompleteness(f)
       return complete
     }, true)
@@ -134,6 +137,7 @@ export function checkFilterForCompleteness(filter) {
 
 // given a value and a filter, will tell you if the filter is valid.
 
+/** @param {any} value @param {any} filter */
 export function isFilterValueValid(value, filter) {
   const processedValue =
     typeof value === "string" ? process(value, { trackUsage: false }) : value
@@ -183,14 +187,14 @@ export function isFilterValueValid(value, filter) {
 
 export const makeFilterValidator = createSelector(
   [getFiltersValidation],
-  (filtersValidation) => (filterMetaData) =>
-    filtersValidation[filterMetaData.name]
+  (filtersValidation) => (/** @param {any} filterMetaData */ (filterMetaData) =>
+    filtersValidation[filterMetaData.name])
 )
 
 export const makeGetParameterizedCustomSqlFiltersByValue = createSelector(
   [getOmnifilters],
-  (omnifilters) => (value) =>
+  (omnifilters) => (/** @param {any} value */ (value) =>
     omnifilters.filter(
-      (f) => (f.sharedCustom || f.globalCustom) && f.filter?.sql === value
-    )
+      (/** @param {any} f */ (f) => (f.sharedCustom || f.globalCustom) && f.filter?.sql === value)
+    ))
 )

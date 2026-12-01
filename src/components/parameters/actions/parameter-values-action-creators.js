@@ -22,31 +22,31 @@ import {
 import { ParameterTypes } from "components/parameters/parameters-types"
 import { getCustomColumnMetadata } from "actions/selector-action-creators"
 
-const handleValueChangeOfParam = (name) => {
-  return async (dispatch, getState) => {
+const handleValueChangeOfParam = (/** @param {any} name */ (name) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     // okay, if we've changed the value of a parameter, we need to check in here.
     // if it's a table param, then we want to re-fetch the data sources list.
     const definitions = getParameterDefinitions(getState())
 
-    if (definitions[name]?.type === ParameterTypes.TABLE) {
+    if (/** @type {any} */(definitions)[name]?.type === ParameterTypes.TABLE) {
       dispatch(getDataSourcesList(setParameterValue))
     }
 
     // and post our parameter notification
     postParameterNotification()
   }
-}
+})
 
 export const removeAllParameterValues = () => ({
   type: REMOVE_ALL_PARAMETER_VALUES
 })
 
-export const resetParameterValuesFromSnapshot = (snapshot) => ({
+export const resetParameterValuesFromSnapshot = (/** @param {any} snapshot */ (snapshot) => ({
   type: RESET_PARAMETER_VALUES_FROM_SNAPSHOT,
   snapshot
-})
+}))
 
-export const rawSetParameterValue = ({
+export const rawSetParameterValue = (/** @param {any} param0 */ ({
   name,
   value,
   columnMetadata,
@@ -54,16 +54,19 @@ export const rawSetParameterValue = ({
 }) => ({
   type: SET_PARAMETER_VALUE,
   payload: { name, value, columnMetadata, parameterSetId }
-})
+}))
 
-export const setParameterHide = (name, hide, parameterSetId) => ({
+export const setParameterHide = /** @param {any} name @param {any} hide @param {any} parameterSetId */
+(name, hide, parameterSetId) => ({
   type: SET_PARAMETER_HIDE,
   name,
   hide,
   parameterSetId
 })
 
-export const setParameterHideInTab = (name, hide, parameterSetId) => (
+export const setParameterHideInTab = /** @param {any} name @param {any} hide @param {any} parameterSetId */
+(name, hide, parameterSetId) => /** @param {any} dispatch @param {any} getState */
+(
   dispatch,
   getState
 ) =>
@@ -75,7 +78,9 @@ export const setParameterHideInTab = (name, hide, parameterSetId) => (
     )
   )
 
-const getMetadataForParameterValue = (value, name) => async (
+const getMetadataForParameterValue = /** @param {any} value @param {any} name */
+(value, name) => /** @param {any} dispatch @param {any} getState */
+async (
   dispatch,
   getState
 ) => {
@@ -86,18 +91,19 @@ const getMetadataForParameterValue = (value, name) => async (
     ParameterTypes.CUSTOM_MEASURE,
     ParameterTypes.GLOBAL_DIMENSION,
     ParameterTypes.GLOBAL_MEASURE
-  ].includes(definitions[name]?.type)
-    ? await getCustomColumnMetadata(value, definitions[name].source, getState())
+  ].includes(/** @type {any} */(definitions)[name]?.type)
+    ? await getCustomColumnMetadata(value, /** @type {any} */(definitions)[name].source, getState())
     : Promise.resolve(undefined)
 }
 
+/** @param {any} param0 */
 export function setParameterValue({
   name,
   value,
   parameterSetId,
   shouldHandleValueChangeOfParam = true
 }) {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     if (!parameterSetId) {
       parameterSetId = getParameterSetIdForSelectedTab(getState())
     }
@@ -122,25 +128,27 @@ export function setParameterValue({
   }
 }
 
-export const removeParameterValue = (name, parameterSetId) => ({
+export const removeParameterValue = /** @param {any} name @param {any} parameterSetId */
+(name, parameterSetId) => ({
   type: REMOVE_PARAMETER_VALUE,
   payload: { name, parameterSetId }
 })
 
 // As opposed to removeParameterValue, this only sets value properties to
 // null instead of removing the entire value object from the set.
-export const clearParameterValues = (name, parameterSetId) => {
-  return async (dispatch) => {
+export const clearParameterValues = /** @param {any} name @param {any} parameterSetId */
+(name, parameterSetId) => {
+  return (/** @param {any} dispatch */ async (dispatch) => {
     await dispatch({
       type: CLEAR_PARAMETER_VALUES,
       payload: { name, parameterSetId }
     })
     await dispatch(handleValueChangeOfParam(name))
-  }
+  })
 }
 
-export const setParameterDefault = ({ name, defaultValue, parameterSetId }) => {
-  return async (dispatch, getState) => {
+export const setParameterDefault = (/** @param {any} param0 */ ({ name, defaultValue, parameterSetId }) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     if (!parameterSetId) {
       parameterSetId = getParameterSetIdForSelectedTab(getState())
     }
@@ -160,9 +168,10 @@ export const setParameterDefault = ({ name, defaultValue, parameterSetId }) => {
     })
     await dispatch(handleValueChangeOfParam(name))
   }
-}
+})
 
-export const removeParameterDefault = (name, parameterSetId) => ({
+export const removeParameterDefault = /** @param {any} name @param {any} parameterSetId */
+(name, parameterSetId) => ({
   type: REMOVE_PARAMETER_DEFAULT,
   payload: { name, parameterSetId }
 })

@@ -3,7 +3,7 @@
 
 import React from "react"
 
-const IconReplayLoop = (props) => (
+const IconReplayLoop = (/** @param {any} props */ (props) => (
   <svg
     width="18"
     height="18"
@@ -17,6 +17,6 @@ const IconReplayLoop = (props) => (
       fill={props.style.fill ?? "#AAAAAA"}
     />
   </svg>
-)
+))
 
 export default IconReplayLoop

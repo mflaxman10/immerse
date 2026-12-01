@@ -11,10 +11,10 @@ import { VisibilityToggle } from "components/quick-filters/visibility-toggle"
 import Popover from "components/popover/popover"
 import { process } from "utils/ImmerseSQLPlusPlus/parser"
 
-export const categoricalFilterToLabel = ({ enabled, filter: { value } }) =>
-  enabled ? process(String(value), { useDisplayName: true }) : "All"
+export const categoricalFilterToLabel = (/** @param {any} param0 */ ({ enabled, filter: { value } }) =>
+  enabled ? process(String(value), { useDisplayName: true }) : "All")
 
-export const QuickFilterNotchItem = ({
+export const QuickFilterNotchItem = (/** @param {any} param0 */ ({
   setActiveDropdown,
   activeDropdown,
   currentFilter,
@@ -53,7 +53,7 @@ export const QuickFilterNotchItem = ({
         Object.keys(currentFilter.quickFilter.optionValues)) ||
       []
 
-  const selectOption = (newValue) => {
+  const selectOption = (/** @param {any} newValue */ (newValue) => {
     if (newValue === "All") {
       toggleFilterByName(currentFilter.name, false)
     } else {
@@ -61,7 +61,7 @@ export const QuickFilterNotchItem = ({
     }
 
     toggleDropdown()
-  }
+  })
 
   return (
     <div className={notchItemContainerClass}>
@@ -100,9 +100,9 @@ export const QuickFilterNotchItem = ({
       </div>
     </div>
   )
-}
+})
 
-QuickFilterNotchItem.propTypes = {
+;/** @type {any} */(QuickFilterNotchItem).propTypes = {
   setActiveDropdown: PropTypes.func,
   activeDropdown: PropTypes.string,
   currentFilter: PropTypes.shape({

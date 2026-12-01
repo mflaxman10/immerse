@@ -3,7 +3,7 @@
 
 import React from "react"
 
-const IconReplayClock = (props) => (
+const IconReplayClock = (/** @param {any} props */ (props) => (
   <svg
     width="18"
     height="14"
@@ -17,6 +17,6 @@ const IconReplayClock = (props) => (
       fill="#AAAAAA"
     />
   </svg>
-)
+))
 
 export default IconReplayClock

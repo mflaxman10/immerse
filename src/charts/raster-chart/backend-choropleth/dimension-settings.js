@@ -17,9 +17,9 @@ import {
 
 const backendChoroplethDimensionSettings = {
   capMin: 1,
-  capMax: getFeatureFlag(available_feature_flags.CHOROPLETH_MAX_POLYGONS),
+  capMax: getFeatureFlag(/** @type {any} */(available_feature_flags).CHOROPLETH_MAX_POLYGONS),
   defaultCap: getFeatureFlag(
-    available_feature_flags.CHOROPLETH_DEFAULT_POLYGONS
+    /** @type {any} */(available_feature_flags).CHOROPLETH_DEFAULT_POLYGONS
   ),
   minDimensions: 0,
   maxDimensions: 1,

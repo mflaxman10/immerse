@@ -24,8 +24,9 @@ import {
 } from "actions/charts-action-creators"
 import { getTablesForDataSource } from "components/join-manager/utils"
 
+/** @param {any} crossFilter */
 export function createRowChart(crossFilter) {
-  return function Row(chartSpec, node, callback) {
+  return /** @param {any} chartSpec @param {any} node @param {any} callback */ function Row(chartSpec, node, callback) {
     try {
       const tables = getTablesForDataSource(chartSpec.dataSource)
       const RowChart = dc.rowChart(node, tables)
@@ -71,7 +72,8 @@ export function createRowChart(crossFilter) {
 }
 
 const rowChartUpdateMethods = {
-  height(chart, { height }) {
+  /** @param {any} chart @param {any} param1 */
+height(chart, { height }) {
     if (height === 0) {
       chart.measureLabelsOn(false)
     } else if (height > 0) {
@@ -79,7 +81,8 @@ const rowChartUpdateMethods = {
     }
     chart.height(height)
   },
-  width(chart, { width }) {
+  /** @param {any} chart @param {any} param1 */
+width(chart, { width }) {
     if (width === 0) {
       chart.measureLabelsOn(false)
     } else if (width > 0) {
@@ -101,7 +104,7 @@ export const addRowChartEventListeners = addChartEventListeners(
       "xDomain",
       "measures",
       0,
-      (minMax) => (mes) => merge({}, mes, { minMax })
+      (/** @param {any} minMax */ (minMax) => (/** @param {any} mes */ (mes) => merge({}, mes, { minMax })))
     )
   })
 )

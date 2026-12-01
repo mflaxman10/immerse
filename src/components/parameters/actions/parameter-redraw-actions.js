@@ -41,7 +41,8 @@ import { setDimension } from "vega/actions/data-selection-thunks"
 import { ParameterTypes } from "components/parameters/parameters-types"
 import { CHART_TYPES } from "constants/chart-types"
 
-const clearNonRasterCrossfilters = ({ type, hasError }, chartId) => (
+const clearNonRasterCrossfilters = /** @param {any} param0 @param {any} chartId */
+({ type, hasError }, chartId) => (/** @param {any} dispatch */ (
   dispatch
 ) => {
   if (hasError) {
@@ -59,8 +60,9 @@ const clearNonRasterCrossfilters = ({ type, hasError }, chartId) => (
       })
     )
   }
-}
+})
 
+/** @param {any} parameter @param {any} chartId @param {any} chartType @param {any} index @param {any} dimension @param {any} multiSourceIndex */
 function getParameterizedDimensionBinning(
   parameter,
   chartId,
@@ -69,9 +71,9 @@ function getParameterizedDimensionBinning(
   dimension,
   multiSourceIndex
 ) {
-  return async (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     if (
-      getParameterDefinitions(getState())[parameter]?.type ===
+      /** @type {any} */(getParameterDefinitions(getState()))[parameter]?.type ===
       ParameterTypes.CUSTOM_DIMENSION
     ) {
       const { columnMetadata } = makeGetParameterValueObject(getState())(
@@ -101,17 +103,18 @@ function getParameterizedDimensionBinning(
   }
 }
 
-const hasRasterButNotGeoheatLayers = (chart) =>
+const hasRasterButNotGeoheatLayers = (/** @param {any} chart */ (chart) =>
   isRasterChartButNotGeoheat(chart.type) ||
-  (chart.layers || []).some(({ type }) => isRasterChartButNotGeoheat(type))
+  (chart.layers || []).some((/** @param {any} param0 */ ({ type }) => isRasterChartButNotGeoheat(type))))
 
-const nonGeoheatRasterDimensionChanged = (parameterName, chart) => {
+const nonGeoheatRasterDimensionChanged = /** @param {any} parameterName @param {any} chart */
+(parameterName, chart) => {
   if (!hasRasterButNotGeoheatLayers) {
     return false
   }
 
-  const dimensionUsesParameter = (m) =>
-    valueContainsParameter(m.value, parameterName)
+  const dimensionUsesParameter = (/** @param {any} m */ (m) =>
+    valueContainsParameter(m.value, parameterName))
 
   return (
     chart.dimensions.some(dimensionUsesParameter) ||
@@ -119,19 +122,23 @@ const nonGeoheatRasterDimensionChanged = (parameterName, chart) => {
   )
 }
 
-const handleDimensionParameterValueChanges = (
+/** @type {any} */
+const handleDimensionParameterValueChanges = /** @param {any} id @param {any} chart @param {any} parameterName */
+(
   id,
   chart,
   parameterName
-) => async (dispatch, getState) => {
+) => /** @param {any} dispatch @param {any} getState */
+async (dispatch, getState) => {
   let hasChangedDimensions = false
   const { columnMetadata } = makeGetParameterValueObject(getState())(
     parameterName
   )
-  if ([CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(chart.type)) {
-    const setDimensions = []
+  if ([/** @type {any} */(CHART_TYPES).VEGA_COMBO, /** @type {any} */(CHART_TYPES).BOX_PLOT].includes(chart.type)) {
+    /** @type {any} */
+const setDimensions = []
 
-    chart.dataSelections.forEach((layer) =>
+    chart.dataSelections.forEach((/** @param {any} layer */ (layer) =>
       Object.keys(layer.dimensions || {}).forEach((dimensionName) =>
         Array.isArray(layer.dimensions[dimensionName])
           ? layer.dimensions[dimensionName].forEach((d, i) => {
@@ -156,7 +163,7 @@ const handleDimensionParameterValueChanges = (
               layer.dimensions[dimensionName].column?.value,
               parameterName
             )
-      )
+      ))
     )
 
     await Promise.all(setDimensions)
@@ -164,7 +171,8 @@ const handleDimensionParameterValueChanges = (
   }
 
   await Promise.all(
-    (chart.dimensions || []).map(async (d, i) => {
+    (chart.dimensions || []).map(/** @param {any} d @param {any} i */
+async (d, i) => {
       if (d.value && valueContainsParameter(d.value, parameterName)) {
         const isHistogramColorDimension =
           chart.type === "histogram" && i === SERIES_ENCODING_INDEX
@@ -207,22 +215,24 @@ const handleDimensionParameterValueChanges = (
   }
 }
 
-const handleMeasureParameterValueChanges = (id, chart, parameterName) => async (
+const handleMeasureParameterValueChanges = /** @param {any} id @param {any} chart @param {any} parameterName */
+(id, chart, parameterName) => (/** @param {any} dispatch */ async (
   dispatch
 ) => {
   const hasChangedPositionMeasure = (chart.measures || []).some(
-    (m) =>
+    (/** @param {any} m */ (m) =>
       m.value &&
       isPositionMeasure(m) &&
-      valueContainsParameter(m.value, parameterName)
+      valueContainsParameter(m.value, parameterName))
   )
 
   if (hasChangedPositionMeasure && isRasterChartButNotGeoheat(chart.type)) {
     await dispatch(clearRasterChartFilters(id, true))
   }
-}
+})
 
-const clearChartErrors = (id) => (dispatch, getState) => {
+const clearChartErrors = (/** @param {any} id */ (id) => /** @param {any} dispatch @param {any} getState */
+(dispatch, getState) => {
   const chart = getState().charts[id]
   if (chart.dataError || chart.hasError) {
     batch(() => {
@@ -230,9 +240,10 @@ const clearChartErrors = (id) => (dispatch, getState) => {
       dispatch(clearChartDataError(id))
     })
   }
-}
+})
 
-export const redrawChartsUsingParameter = (parameterName) => async (
+export const redrawChartsUsingParameter = (/** @param {any} parameterName */ (parameterName) => /** @param {any} dispatch @param {any} getState @param {any} services */
+async (
   dispatch,
   getState,
   services
@@ -305,4 +316,4 @@ export const redrawChartsUsingParameter = (parameterName) => async (
       }
     })
   )
-}
+})

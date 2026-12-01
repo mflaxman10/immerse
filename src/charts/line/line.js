@@ -45,6 +45,7 @@ import {
 } from "actions/charts-action-creators"
 import { getTablesForDataSource } from "components/join-manager/utils"
 
+/** @param {any} chartId @param {any} node @param {any} dimension @param {any} spec */
 export function createLineChart(chartId, node, dimension, spec) {
   let chart = null
   const tables = getTablesForDataSource(spec.dataSource)
@@ -138,14 +139,14 @@ export function createLineChart(chartId, node, dimension, spec) {
     chart
       .renderArea(spec.renderArea)
       .interpolate("linear")
-      .defined((d) => d.y !== null)
+      .defined((/** @param {any} d */ (d) => d.y !== null))
   }
 
   if (!spec.isRange && spec.rangeFilter.length) {
     chart.x().domain([...last(spec.rangeFilter)])
   }
 
-  spec.filters.forEach((fltr) => chart.filter(fltr, spec.areFiltersInverse))
+  spec.filters.forEach((/** @param {any} fltr */ (fltr) => chart.filter(fltr, spec.areFiltersInverse)))
 
   setValueFormatter(chart, spec.measures, spec.type)
   setDateFormatter(chart, spec.dimensions, spec.type)
@@ -153,6 +154,7 @@ export function createLineChart(chartId, node, dimension, spec) {
   return chart
 }
 
+/** @param {any} chart @param {any} param1 */
 export function updateColor(chart, { color, showOther, dimensions }) {
   if (color.type === "solid") {
     chart.ordinalColors(color.val)
@@ -187,13 +189,14 @@ export function updateColor(chart, { color, showOther, dimensions }) {
   }
 }
 
+/** @param {any} chartId @param {any} chartSpec @param {any} node @param {any} rangeNode */
 export function createLineChartAsync(chartId, chartSpec, node, rangeNode) {
   return new Promise((resolve) => {
     const crossfilter = Services.get("crossfilter").getCrossfilter(
       chartSpec.dataSource,
       chartId
     )
-    const projections = chartSpec.dimensions.map((dimension) => dimension.value)
+    const projections = chartSpec.dimensions.map((/** @param {any} dimension */ (dimension) => dimension.value))
     const dimension = crossfilter.dimension(projections)
 
     const LineChart = createLineChart(chartId, node, dimension, {
@@ -238,8 +241,10 @@ export function createLineChartAsync(chartId, chartSpec, node, rangeNode) {
   })
 }
 
+/** @param {any} chart @param {any} color */
 function customMultiLineAccessor(chart, color) {
-  function aliasDefaultOtherDomain(defaultOtherDomain, numDomains, isMulti) {
+  /** @param {any} defaultOtherDomain @param {any} numDomains @param {any} isMulti */
+function aliasDefaultOtherDomain(defaultOtherDomain, numDomains, isMulti) {
     if (isMulti) {
       return CHARTS_DEFAULT_OTHER_ALIASES.other
     }
@@ -247,7 +252,7 @@ function customMultiLineAccessor(chart, color) {
       ? CHARTS_DEFAULT_OTHER_ALIASES.default
       : defaultOtherDomain
   }
-  return function colorAccessor(d) {
+  return /** @param {any} d */ function colorAccessor(d) {
     return chart.colorDomain().includes(chart.series().keys()[d.layer])
       ? chart.series().keys()[d.layer]
       : aliasDefaultOtherDomain(
@@ -259,6 +264,7 @@ function customMultiLineAccessor(chart, color) {
 }
 
 // eslint-disable-next-line consistent-return
+/** @param {any} chartSpec */
 function setState(
   chartSpec,
   { updateRange = false, updateFocus = false } = {}
@@ -328,7 +334,8 @@ function setState(
   }
 }
 
-export const addLineChartEventListeners = (props, dcChart) => {
+export const addLineChartEventListeners = /** @param {any} props @param {any} dcChart */
+(props, dcChart) => {
   const chartListeners = {
     bin: binEventListenerForLine,
     updateBinBounds: updateBinBoundsListener,

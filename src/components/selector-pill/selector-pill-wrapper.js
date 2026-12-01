@@ -12,6 +12,7 @@ import {
   getFeatureFlag
 } from "components/control-panel/featureflags"
 
+/** @param {any} param0 @param {any} param1 */
 function mapStateToProps({ charts }, { chartId }) {
   const { measures, dimensions } = charts[chartId]
   return {
@@ -19,6 +20,7 @@ function mapStateToProps({ charts }, { chartId }) {
   }
 }
 
+/** @param {any} dispatch @param {any} param1 */
 function mapDispatchToProps(dispatch, { chartId, selectorType, index }) {
   return {
     setSelectorPillHover() {
@@ -29,12 +31,14 @@ function mapDispatchToProps(dispatch, { chartId, selectorType, index }) {
     selectorPillNotHover() {
       dispatch(UIActions.selectorPillNotHover())
     },
-    setSelectorPosition(position) {
+    /** @param {any} position */
+setSelectorPosition(position) {
       dispatch(UIActions.setSelectorPosition(selectorType, index, position))
     }
   }
 }
 
+/** @param {any} props */
 export function SelectorPillWrapper(props) {
   const selectorPillWrapperRef = useRef(null)
   const [lastNumSelectors, setLastNumSelectors] = useState(-1)
@@ -43,8 +47,8 @@ export function SelectorPillWrapper(props) {
 
   const updateSelectorPosition = useCallback(() => {
     if (selectorPillWrapperRef.current) {
-      const { top } = selectorPillWrapperRef.current.getBoundingClientRect()
-      const topOffset = getFeatureFlag(available_feature_flags.GLOBAL_SIDE_NAV)
+      const { top } = /** @type {any} */(selectorPillWrapperRef.current).getBoundingClientRect()
+      const topOffset = getFeatureFlag(/** @type {any} */(available_feature_flags).GLOBAL_SIDE_NAV)
         ? 0
         : TOP_BAR_HEIGHT
       const position = top + window.pageYOffset - topOffset

@@ -28,16 +28,16 @@ const text2ChartDefinition = {
   Component: Text2Chart,
   iconId: "icon-chart-text2",
   exportChartData: {
-    getChartData: (chart) => chart.text2,
+    getChartData: (/** @param {any} chart */ (chart) => chart.text2),
     /* NOTE - text chart export is actually disabled
        So this isn't actually available. But just in case we ever flip it back on, this is the code to make it work.
     */
-    getChartBlob: ({ dataSource, chartType, timeStamp, outputData }) => {
+    getChartBlob: (/** @param {any} param0 */ ({ dataSource, chartType, timeStamp, outputData }) => {
       const htmlData = outputData[0]
       const blob = new Blob([htmlData], { type: "text/html;charset=utf-8" })
       const filename = `immerse-${dataSource}-${chartType}-${timeStamp}.html`
       return { blob, filename }
-    }
+    })
   },
   IconComponent: function Text2IconComponent() {
     return (
@@ -65,7 +65,7 @@ const text2ChartDefinition = {
     allowedColorTypes: { solid: true },
     aliases: { measures: { val: "value" } }
   },
-  visible: getFeatureFlag(available_feature_flags.ENABLE_NEW_TEXT_CHART)
+  visible: getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_NEW_TEXT_CHART)
 }
 
 export default text2ChartDefinition

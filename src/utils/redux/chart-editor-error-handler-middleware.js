@@ -5,10 +5,11 @@ import * as ActionTypes from "constants/action-types"
 import { setChartHasError } from "actions/charts-action-creators"
 import { setSelectorError } from "actions/selector-action-creators"
 
-const isErrorActionType = (type) =>
+const isErrorActionType = (/** @param {any} type */ (type) =>
   type === ActionTypes.CHART_RENDER_ERROR ||
-  type === ActionTypes.CHART_REDRAW_ERROR
+  type === ActionTypes.CHART_REDRAW_ERROR)
 
+/** @param {any} id @param {any} lastChartUpdateAction */
 export function getSetErrorAction(id, lastChartUpdateAction) {
   // If navigating away from dashboard/tab, state might have been wiped by the
   // time this error returns--in which case we don't need to set an error.
@@ -46,7 +47,7 @@ export function getSetErrorAction(id, lastChartUpdateAction) {
 }
 
 export default function chartEditorErrorHandlingMiddleware() {
-  return ({ dispatch, getState }) => (next) => (action) => {
+  return (/** @param {any} param0 */ ({ dispatch, getState }) => (/** @param {any} next */ (next) => (/** @param {any} action */ (action) => {
     const {
       app: { lastChartUpdateAction }
     } = getState()
@@ -57,5 +58,5 @@ export default function chartEditorErrorHandlingMiddleware() {
       }
     }
     return next(action)
-  }
+  })))
 }

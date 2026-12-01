@@ -3,14 +3,16 @@
 
 import { SET_INIT_X_DOMAIN, SET_INIT_Y_DOMAIN } from "constants/action-types"
 
-export const setInitXDomain = (domain, chartId, dimensionAxisName) => ({
+export const setInitXDomain = /** @param {any} domain @param {any} chartId @param {any} dimensionAxisName */
+(domain, chartId, dimensionAxisName) => ({
   chartId,
   domain,
   dimensionAxisName,
   type: SET_INIT_X_DOMAIN
 })
 
-export const setInitYDomain = (domain, chartId, dimensionAxisName) => ({
+export const setInitYDomain = /** @param {any} domain @param {any} chartId @param {any} dimensionAxisName */
+(domain, chartId, dimensionAxisName) => ({
   chartId,
   domain,
   dimensionAxisName,

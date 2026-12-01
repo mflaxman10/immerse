@@ -167,8 +167,8 @@ describe("scatterChart", () => {
       }
       const updateSpec = Object.assign({}, spec, measureUpdate)
       update(chart, measureUpdate, updateSpec)
-      expect(chart.xAxisLabel()).toEqual(measureUpdate.measures[0].label)
-      expect(chart.yAxisLabel()).toEqual(measureUpdate.measures[1].label)
+      expect(/** @type {any} */(chart).xAxisLabel()).toEqual(measureUpdate.measures[0].label)
+      expect(/** @type {any} */(chart).yAxisLabel()).toEqual(measureUpdate.measures[1].label)
     })
   })
 

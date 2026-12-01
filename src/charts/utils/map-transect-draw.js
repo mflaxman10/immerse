@@ -13,6 +13,7 @@ const VERTEX_LABEL_LAYER_ID = "vertex-labels"
 const VERTEX_LABEL_LAYER_SOURCE = "vertex-labels-source"
 
 // Initialize mapbox layer for placing labels
+/** @param {any} dcChart */
 export function addVertexLabelLayer(dcChart) {
   if (!dcChart.map().getSource(VERTEX_LABEL_LAYER_SOURCE)) {
     dcChart.map().addSource(VERTEX_LABEL_LAYER_SOURCE, {
@@ -39,15 +40,18 @@ export function addVertexLabelLayer(dcChart) {
 }
 
 // For all 2-vertex lines on chart, labels start and endpoints as "A" and "B"
+/** @param {any} dcChart */
 export function setEndpointLabelsFromLines(dcChart) {
   const lines = dcChart
     .filters()
-    .filter((f) => f.type === "LatLonPolyLine" && f.verts.length === 2)
+    .filter((/** @param {any} f */ (f) => f.type === "LatLonPolyLine" && f.verts.length === 2))
   setLineLabelData(dcChart, makeLineLabelFeaturesGeoJson(lines))
 }
 
+/** @param {any} lines */
 function makeLineLabelFeaturesGeoJson(lines) {
-  const features = []
+  /** @type {any} */
+const features = []
 
   Object.values(lines).forEach((line) => {
     const [start, end] = convertPolyLineFilterToLatLon(line)
@@ -58,18 +62,20 @@ function makeLineLabelFeaturesGeoJson(lines) {
   return features
 }
 
+/** @param {any} filter */
 function convertPolyLineFilterToLatLon(filter) {
-  const polyLine = new HeavyAIDraw.PolyLine(filter)
+  const polyLine = new /** @type {any} */(HeavyAIDraw).PolyLine(filter)
   const xform = polyLine.globalXform
 
-  return polyLine.vertsRef.map((v) => {
+  return polyLine.vertsRef.map((/** @param {any} v */ (v) => {
     const transformed_pos = HeavyAIDraw.Point2d.clone(v)
     HeavyAIDraw.Point2d.transformMat2d(transformed_pos, transformed_pos, xform)
     LatLonUtils.conv900913To4326(transformed_pos, transformed_pos)
     return transformed_pos
-  })
+  }))
 }
 
+/** @param {any} coordinates @param {any} text */
 function makePointGeoJson(coordinates, text) {
   return {
     type: "Feature",
@@ -83,6 +89,7 @@ function makePointGeoJson(coordinates, text) {
   }
 }
 
+/** @param {any} dcChart @param {any} labelPoints */
 export function setLineLabelData(dcChart, labelPoints) {
   if (!dcChart.map()?.getSource) {
     return

@@ -33,6 +33,7 @@ MeasureSelectorsPopover.propTypes = {
   stopPropagation: PropTypes.func
 }
 
+/** @param {any} props */
 export default function MeasureSelectorsPopover(props) {
   return (
     <Popover

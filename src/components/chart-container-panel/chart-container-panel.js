@@ -8,7 +8,7 @@ import { isIE11 } from "utils/browser-detection"
 import TextContainer from "charts/text/text-container"
 import Text2Container from "charts/text2/text-container"
 
-const ChartContainerPanel = ({ chartType, id, ...props }) => {
+const ChartContainerPanel = (/** @param {any} param0 */ ({ chartType, id, ...props }) => {
   if (chartType === "text") {
     if (isIE11()) {
       /*
@@ -28,9 +28,9 @@ const ChartContainerPanel = ({ chartType, id, ...props }) => {
   } else {
     return <ChartContainerParent cid={id} {...props} />
   }
-}
+})
 
-ChartContainerPanel.propTypes = {
+;/** @type {any} */(ChartContainerPanel).propTypes = {
   chartType: PropTypes.string.isRequired,
   id: PropTypes.string.isRequired
 }

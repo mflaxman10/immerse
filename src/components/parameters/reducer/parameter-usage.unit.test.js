@@ -70,7 +70,7 @@ describe("parameter-usage reducer test suite", () => {
       tabId: selectedTabId
     })
 
-    expect(newState).toEqual({ [otherTabId]: initialState[otherTabId] })
+    expect(newState).toEqual({ [otherTabId]: /** @type {any} */(initialState)[otherTabId] })
   })
 
   it("can REMOVE_CHART_FROM_PARAMETER_USAGE", () => {

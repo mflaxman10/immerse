@@ -8,12 +8,14 @@ import identity from "ramda/src/identity"
 import ifElse from "ramda/src/ifElse"
 import { clearSelector } from "./helpers/selectors-collection-helpers"
 
+/** @param {any} savedColors @param {any} defaultColor */
 function nextColor(savedColors, defaultColor) {
   return savedColors[defaultColor.type]
     ? savedColors[defaultColor.type]
     : defaultColor
 }
 
+/** @param {any} state @param {any} id */
 function removeColorByDimension(state, id) {
   return {
     ...state,
@@ -24,6 +26,7 @@ function removeColorByDimension(state, id) {
   }
 }
 
+/** @param {any} state @param {any} param1 */
 export default function clearSelectorReducer(
   state,
   { chartId, selectorType, selectorIndex }
@@ -47,7 +50,7 @@ export default function clearSelectorReducer(
             getColors(CHARTS_DEFAULT_COLORS)[chart.type]
           )
         ),
-        (stateArg) => removeColorByDimension(stateArg, chartId)
+        (/** @param {any} stateArg */ (stateArg) => removeColorByDimension(stateArg, chartId))
       ),
       identity
     ),

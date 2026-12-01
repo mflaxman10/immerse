@@ -3,6 +3,7 @@
 
 import deepEquals from "fast-deep-equal"
 
+/** @param {any} state @param {any} param1 */
 export default function updateChartReducer(state, { chartId, payload }) {
   // Prevent the bug where some charts would call `updateChart` after a chart has been
   // deleted, causing an incomplete chart object to be re-added to the `charts` list in the state.

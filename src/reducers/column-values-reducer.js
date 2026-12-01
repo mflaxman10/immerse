@@ -13,7 +13,8 @@ import {
 
 export const initialState = {}
 
-const isOutdatedColumnValuesQuery = (
+const isOutdatedColumnValuesQuery = /** @param {any} state @param {any} dataSource @param {any} column @param {any} requestTime */
+(
   state,
   dataSource,
   column,
@@ -24,7 +25,8 @@ const isOutdatedColumnValuesQuery = (
 }
 
 const ColumnValuesReducers = {
-  [START_GET_DISTINCT_COLUMN_VALUES_REQUEST](
+  /** @param {any} state @param {any} param1 */
+[START_GET_DISTINCT_COLUMN_VALUES_REQUEST](
     state,
     { dataSource, column, requestTime }
   ) {
@@ -47,7 +49,8 @@ const ColumnValuesReducers = {
     }
   },
 
-  [GET_DISTINCT_COLUMN_VALUES_SUCCESS](
+  /** @param {any} state @param {any} param1 */
+[GET_DISTINCT_COLUMN_VALUES_SUCCESS](
     state,
     { data, dataSource, column, requestTime }
   ) {
@@ -71,7 +74,8 @@ const ColumnValuesReducers = {
     }
   },
 
-  [GET_DISTINCT_COLUMN_VALUES_ERROR](
+  /** @param {any} state @param {any} param1 */
+[GET_DISTINCT_COLUMN_VALUES_ERROR](
     state,
     { dataSource, column, error, requestTime }
   ) {
@@ -95,7 +99,8 @@ const ColumnValuesReducers = {
     }
   },
 
-  [CLEAR_DISTINCT_COLUMN_VALUES](state, { dataSource, column }) {
+  /** @param {any} state @param {any} param1 */
+[CLEAR_DISTINCT_COLUMN_VALUES](state, { dataSource, column }) {
     return {
       ...state,
       [dataSource]: {
@@ -111,7 +116,8 @@ const ColumnValuesReducers = {
     }
   },
 
-  [GET_COLUMN_MIN_MAX_SUCCESS](state, { dataSource, column, data }) {
+  /** @param {any} state @param {any} param1 */
+[GET_COLUMN_MIN_MAX_SUCCESS](state, { dataSource, column, data }) {
     return {
       ...state,
       [dataSource]: {
@@ -125,7 +131,8 @@ const ColumnValuesReducers = {
     }
   },
 
-  [GET_COLUMN_MIN_MAX_ERROR](state, { dataSource, column, error }) {
+  /** @param {any} state @param {any} param1 */
+[GET_COLUMN_MIN_MAX_ERROR](state, { dataSource, column, error }) {
     return {
       ...state,
       [dataSource]: {

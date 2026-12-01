@@ -14,6 +14,7 @@ CustomColorsSwatch.propTypes = {
   onClick: PropTypes.func.isRequired
 }
 
+/** @param {any} param0 */
 export default function CustomColorsSwatch({
   colorValue,
   id,

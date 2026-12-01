@@ -4,7 +4,7 @@
 import { createBrowserHistory } from "history"
 
 const history = createBrowserHistory({
-  basename: window.IMMERSE_PATH_PREFIX || ""
+  basename: /** @type {any} */(window).IMMERSE_PATH_PREFIX || ""
 })
 
 export default history

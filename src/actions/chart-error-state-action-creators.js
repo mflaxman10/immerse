@@ -5,7 +5,9 @@ import { CLEAR_CHART_HAS_ERROR } from "constants/action-types"
 
 export const SET_CHART_DATA_ERROR = "SET_CHART_DATA_ERROR"
 
-export const setChartDataError = (chartId, error) => (dispatch, getState) => {
+export const setChartDataError = /** @param {any} chartId @param {any} error */
+(chartId, error) => /** @param {any} dispatch @param {any} getState */
+(dispatch, getState) => {
   const existingChartError = getState().charts?.[chartId]?.dataError
   if (existingChartError !== error) {
     dispatch({
@@ -16,8 +18,9 @@ export const setChartDataError = (chartId, error) => (dispatch, getState) => {
   }
 }
 
-export const clearChartDataError = (chartId) => setChartDataError(chartId)
+export const clearChartDataError = (/** @param {any} chartId */ (chartId) => setChartDataError(chartId))
 
+/** @param {any} chartId */
 export function clearChartHasError(chartId) {
   return {
     type: CLEAR_CHART_HAS_ERROR,

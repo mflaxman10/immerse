@@ -23,23 +23,25 @@ import {
   useImmerseUITheme
 } from "utils/theme/use-immerse-ui-theme"
 
-const mapStateToProps = ({ sqlEditor: { value, history } }) => ({
+const mapStateToProps = (/** @param {any} param0 */ ({ sqlEditor: { value, history } }) => ({
   inputValue: value,
   history
-})
+}))
 
-const mapDispatchToProps = (dispatch) => ({
-  setCursorPosition(cursorPosition) {
+const mapDispatchToProps = (/** @param {any} dispatch */ (dispatch) => ({
+  /** @param {any} cursorPosition */
+setCursorPosition(cursorPosition) {
     dispatch(SQLEditorStoreCursorPosition(cursorPosition))
   },
-  storeInputValue(value) {
+  /** @param {any} value */
+storeInputValue(value) {
     dispatch(SQLEditorStoreInput(value))
   }
-})
+}))
 
 const connector = connect(mapStateToProps, mapDispatchToProps)
 
-const SqlEditorInput = ({
+const SqlEditorInput = (/** @param {any} param0 */ ({
   inputValue,
   storeInputValue,
   setCursorPosition,
@@ -105,7 +107,8 @@ const SqlEditorInput = ({
     storeInputValue(newInputValue)
   }
 
-  const onKeyUp = (editor, event) => {
+  const onKeyUp = /** @param {any} editor @param {any} event */
+(editor, event) => {
     if (event.key === "ArrowUp" && shouldAllowKeyboardHistoryNav()) {
       decrementHistoryIndex()
     }
@@ -115,21 +118,23 @@ const SqlEditorInput = ({
     }
   }
 
-  const onBeforeChange = (editor, data, val) => {
+  const onBeforeChange = /** @param {any} editor @param {any} data @param {any} val */
+(editor, data, val) => {
     storeInputValue(val)
   }
 
   // Using this instead of `onBeforeChange` because `onBeforeChange` doesn't capture
   // moving the cursor with the mouse
-  const onCursorActivity = (editor) => {
+  const onCursorActivity = (/** @param {any} editor */ (editor) => {
     setCursorPosition(editor.getCursor())
     editor.focus()
-  }
+  })
   const debouncedOnCursorActivity = debounce(onCursorActivity, 120)
 
   // Coerces result from connector into the format that Codemirror desires
-  const formatAutoCompleteHints = (results, line, ch) => {
-    const list = flatten(results.map((result) => result.hints))
+  const formatAutoCompleteHints = /** @param {any} results @param {any} line @param {any} ch */
+(results, line, ch) => {
+    const list = flatten(results.map((/** @param {any} result */ (result) => result.hints)))
     const fromChar = results[0] ? ch - results[0].replaced.length : ch
 
     // From/to are the start and end cursor positions of the word being autocompleted/replaced
@@ -146,7 +151,7 @@ const SqlEditorInput = ({
     }
   }
 
-  const getAutoCompleteHints = async (editor) => {
+  const getAutoCompleteHints = (/** @param {any} editor */ async (editor) => {
     const query = editor.getValue()
     const doc = editor.getDoc()
     const { line, ch } = doc.getCursor()
@@ -163,7 +168,8 @@ const SqlEditorInput = ({
       Services.get("DbCon").getCompletionHints(
         query,
         { cursor },
-        (error, result) => {
+        /** @param {any} error @param {any} result */
+(error, result) => {
           if (error) {
             reject(error)
           } else {
@@ -174,7 +180,7 @@ const SqlEditorInput = ({
     })
 
     return formatAutoCompleteHints(results, line, ch)
-  }
+  })
 
   const codeMirrorOptions = {
     placeholder: "Enter SQL statement...",
@@ -192,9 +198,9 @@ const SqlEditorInput = ({
     theme: isThemeDarkOrCustom(theme) ? "monokai" : "default"
   }
 
-  const editorDidMount = (editor) => {
+  const editorDidMount = (/** @param {any} editor */ (editor) => {
     setEditor(editor)
-  }
+  })
 
   return (
     <div className="sql-editor__input" data-testid={SQL_EDITOR_TEST_ID_INPUT}>
@@ -209,9 +215,9 @@ const SqlEditorInput = ({
       />
     </div>
   )
-}
+})
 
-SqlEditorInput.propTypes = {
+;/** @type {any} */(SqlEditorInput).propTypes = {
   inputValue: PropTypes.string,
   storeInputValue: PropTypes.func,
   onEnter: PropTypes.func

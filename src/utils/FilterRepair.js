@@ -14,12 +14,13 @@ import { isDateType } from "constants/data-types"
 import { FILTER_TYPE_BETWEEN } from "vega/constants/filter-type-constants"
 import { findJoinDataSourceForParameter } from "components/join-manager/use-join-from-parameter"
 
+/** @param {any} dashboardState */
 export default function repairFilters(dashboardState) {
-  if (getFeatureFlag(available_feature_flags.REPAIR_INVALID_FILTERS)) {
+  if (getFeatureFlag(/** @type {any} */(available_feature_flags).REPAIR_INVALID_FILTERS)) {
     repairInvalidFilters(dashboardState)
   }
 
-  if (getFeatureFlag(available_feature_flags.REPAIR_DATEBIN_FILTERS)) {
+  if (getFeatureFlag(/** @type {any} */(available_feature_flags).REPAIR_DATEBIN_FILTERS)) {
     repairDateBinFilters(dashboardState)
   }
 }
@@ -30,7 +31,7 @@ export default function repairFilters(dashboardState) {
  * expressions so ambiguity should not be a problem. Always falls back to datasource
  * as the table.
  */
-const findFilterTableFromColumns = ({
+const findFilterTableFromColumns = (/** @param {any} param0 */ ({
   dashboardState,
   filter = {},
   dataSource
@@ -41,24 +42,24 @@ const findFilterTableFromColumns = ({
     // Lookup the dataExpression in our columns to see if we can find a table
     const { columnMetadata } = dataSources[dataSource] ?? {}
     if (columnMetadata) {
-      const column = columnMetadata.find((cm) => {
+      const column = columnMetadata.find((/** @param {any} cm */ (cm) => {
         return (
           filter.dataExpression === `${cm.table}.${cm.label}` ||
           filter.dataExpression === cm.label
         )
-      })
+      }))
       return column?.table ?? dataSource
     }
   }
   return dataSource
-}
+})
 
 /**
  * A "table" property was added to filters, this converts filters that don't have the table property by adding
  * datasource as the property, or if it's a join datasource it tries to find the table from the dataExpression
  */
 export function repairJoinFilters(dashboardState) {
-  dashboardState.omnifilters.forEach((filter) => {
+  dashboardState.omnifilters.forEach((/** @param {any} filter */ (filter) => {
     if (!filter.filter?.table && filter.filter.dataSource) {
       const { dataSource } = filter.filter
 
@@ -72,30 +73,32 @@ export function repairJoinFilters(dashboardState) {
 
     const childFilters = getChildFilters(filter)
     childFilters.forEach((childFilter) => {
-      if (!childFilter.table && childFilter.dataSource) {
+      if (!/** @type {any} */(childFilter).table && /** @type {any} */(childFilter).dataSource) {
         const foundTable = findFilterTableFromColumns({
           dashboardState,
           filter: childFilter,
-          dataSource: childFilter.dataSource
+          dataSource: /** @type {any} */(childFilter).dataSource
         })
-        childFilter.table = foundTable
+        ;/** @type {any} */(childFilter).table = foundTable
       }
     })
-  })
+  }))
 }
 
+/** @param {any} dashboardState */
 export function repairInvalidFilters(dashboardState) {
   // pull out a set of all filter names which are a member of a filter set.
   const filterHasParent = Object.values(dashboardState.filterZones).reduce(
     (family, filterSet) => {
-      filterSet.filters.forEach((filter) => family.add(filter))
+      filterSet.filters.forEach((/** @param {any} filter */ (filter) => family.add(filter)))
       return family
     },
     new Set()
   )
 
   // iterate over the filters.
-  dashboardState.omnifilters.forEach((filter, filterIdx) => {
+  dashboardState.omnifilters.forEach(/** @param {any} filter @param {any} filterIdx */
+(filter, filterIdx) => {
     const filterName = filter.name
 
     // step one. Destroy orphaned filters.
@@ -111,11 +114,11 @@ export function repairInvalidFilters(dashboardState) {
     const labelValueMap = Object.values(dashboardState.charts).reduce(
       (mapping, chart) => {
         if (chart.layers) {
-          chart.layers.forEach((layer) => {
-            layer.measures.forEach((measure) => {
+          chart.layers.forEach((/** @param {any} layer */ (layer) => {
+            layer.measures.forEach((/** @param {any} measure */ (measure) => {
               mapping[measure.label] = measure.value
-            })
-          })
+            }))
+          }))
         }
         return mapping
       },
@@ -160,10 +163,11 @@ export function repairInvalidFilters(dashboardState) {
 
 const binsToCheck = ["month", "quarter", "year", "decade"]
 
+/** @param {any} dashboardState */
 export function repairDateBinFilters(dashboardState) {
   dashboardState.omnifilters
-    .filter((f) => f.appliesTo === "CROSSFILTER")
-    .forEach((f) => {
+    .filter((/** @param {any} f */ (f) => f.appliesTo === "CROSSFILTER"))
+    .forEach((/** @param {any} f */ (f) => {
       const childSet = getChildFilters(f)
 
       Array.from(childSet)
@@ -173,9 +177,9 @@ export function repairDateBinFilters(dashboardState) {
             isDateType(filter.dataType)
         )
         .forEach((filter) => {
-          const binStartDate = new Date(filter.start)
+          const binStartDate = new Date(/** @type {any} */(filter).start)
 
-          const binEndDate = new Date(filter.end)
+          const binEndDate = new Date(/** @type {any} */(filter).end)
 
           binsToCheck.forEach((bin) => {
             const invalidEndDate = makeInvalidBinEndDate(binStartDate, bin)
@@ -186,13 +190,13 @@ export function repairDateBinFilters(dashboardState) {
               // update the filter.
 
               const validISOEndDate = validEndDate.toISOString()
-              const invalidISOEndDate = filter.end
+              const invalidISOEndDate = /** @type {any} */(filter).end
 
-              filter.end = validISOEndDate
+              ;/** @type {any} */(filter).end = validISOEndDate
               // and update the chart.
               dashboardState.charts[f.chartId].filters = dashboardState.charts[
                 f.chartId
-              ].filters.map((chartf) => {
+              ].filters.map((/** @param {any} chartf */ (chartf) => {
                 // it's either an array of strings, in which case update it if it matches the bad one.
                 if (chartf === invalidISOEndDate) {
                   return validISOEndDate
@@ -205,11 +209,11 @@ export function repairDateBinFilters(dashboardState) {
                 }
                 // otherwise, we're leaving it as is.
                 return chartf
-              })
+              }))
             }
           })
         })
-    })
+    }))
 }
 
 const BAD_CONSTANTS = {
@@ -219,6 +223,7 @@ const BAD_CONSTANTS = {
   decade: 315360000 // this is a known bad constant, kept for repair purposes. Keep it and never use it.
 }
 
+/** @param {any} date @param {any} bin */
 function makeInvalidBinEndDate(date, bin) {
-  return new Date(date.getTime() + BAD_CONSTANTS[bin] * 1000 - 1)
+  return new Date(date.getTime() + /** @type {any} */(BAD_CONSTANTS)[bin] * 1000 - 1)
 }

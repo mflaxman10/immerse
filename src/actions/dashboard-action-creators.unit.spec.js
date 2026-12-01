@@ -40,7 +40,8 @@ describe("Dashboard Actions", () => {
   })
 
   describe("saveDashboard Action", () => {
-    let dispatch
+    /** @type {any} */
+let dispatch
     const title = "allthecharts"
     const titleFormatted = "allthecharts"
     const dataSources = { TEST: {} }
@@ -70,7 +71,7 @@ describe("Dashboard Actions", () => {
 
         return task(dispatch, getState, services).then(() => {
           const actionSpy = services.get("DbCon").createDashboardAsync
-          expect(actionSpy).to.have.been.calledWith(
+          ;/** @type {any} */(expect(actionSpy).to.have.been).calledWith(
             title,
             serializedAndBase64State,
             null,
@@ -80,8 +81,8 @@ describe("Dashboard Actions", () => {
               dashboard_name_formatted: titleFormatted
             })
           )
-          expect(dispatch).to.have.been.calledThrice
-          expect(dispatch).to.have.been.calledWith({
+          ;/** @type {any} */(expect(dispatch).to.have.been).calledThrice
+          ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
             type: "SAVE_DASHBOARD_REQUEST"
           })
         })
@@ -97,9 +98,9 @@ describe("Dashboard Actions", () => {
         )
 
         return task(dispatch, getState, services).then(() => {
-          expect(
+          ;/** @type {any} */(expect(
             services.get("DbCon").createDashboardAsync
-          ).to.have.been.calledWith(
+          ).to.have.been).calledWith(
             title,
             serializedAndBase64State,
             null,
@@ -110,8 +111,8 @@ describe("Dashboard Actions", () => {
             })
           )
 
-          expect(dispatch).to.have.been.calledThrice
-          expect(dispatch).to.have.been.calledWith({
+          ;/** @type {any} */(expect(dispatch).to.have.been).calledThrice
+          ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
             type: "SAVE_DASHBOARD_REQUEST"
           })
         })
@@ -126,11 +127,11 @@ describe("Dashboard Actions", () => {
 
       it("should dispatch request and error", () =>
         task(dispatch, getState, services).then(() => {
-          expect(dispatch).to.have.been.calledThrice
-          expect(dispatch).to.have.been.calledWith({
+          ;/** @type {any} */(expect(dispatch).to.have.been).calledThrice
+          ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
             type: "SAVE_DASHBOARD_REQUEST"
           })
-          expect(dispatch).to.have.been.calledWith({
+          ;/** @type {any} */(expect(dispatch).to.have.been).calledWith({
             type: "SAVE_DASHBOARD_ERROR",
             error: undefined
           })

@@ -29,8 +29,9 @@ export const resetSnapshots = () => ({
   are never written to disk. This is by current design, but may change.
 */
 
-export const saveSnapshot = (id, type = "chart", name) => {
-  return (dispatch, getState) => {
+export const saveSnapshot = /** @param {any} id @param {any} name */
+(id, type = "chart", name) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     let snapshot = null
     if (type === "chart") {
       snapshot = getState().charts[id]
@@ -52,14 +53,15 @@ export const saveSnapshot = (id, type = "chart", name) => {
   snapshots.
 */
 
-export const loadSnapshot = (id, type = "chart", name) => {
-  return async (dispatch, getState) => {
+export const loadSnapshot = /** @param {any} id @param {any} name */
+(id, type = "chart", name) => {
+  return /** @param {any} dispatch @param {any} getState */ async (dispatch, getState) => {
     const snapshots = getState().snapshots[type][id]
     if (snapshots && snapshots.length) {
       const { snapshot } =
         name === undefined
           ? snapshots[snapshots.length - 1]
-          : snapshots.find((s) => s.name === name)
+          : snapshots.find((/** @param {any} s */ (s) => s.name === name))
 
       dispatch({ type: LOAD_SNAPSHOT, payload: { id, type, name } })
       dispatch(discardSnapshot(id, type, name))
@@ -77,10 +79,12 @@ export const loadSnapshot = (id, type = "chart", name) => {
   }
 }
 
+/** @param {any} id @param {any} name */
 export function discardSnapshot(id, type = "chart", name) {
   return { type: DISCARD_SNAPSHOT, payload: { id, type, name } }
 }
 
+/** @param {any} id */
 export function discardAllSnapshots(id, type = "chart") {
   return { type: DISCARD_ALL_SNAPSHOTS, payload: { id, type } }
 }

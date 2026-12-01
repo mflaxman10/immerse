@@ -27,7 +27,8 @@ import {
 } from "components/parameters/selectors"
 import { removeParameterValue } from "components/parameters/actions"
 
-const parameterDimensionsToDataGrid = (
+const parameterDimensionsToDataGrid = /** @param {any} id @param {any} dimensionsInPx @param {any} colWidth @param {any} rowHeight */
+(
   id,
   dimensionsInPx,
   colWidth,
@@ -57,10 +58,12 @@ const parameterDimensionsToDataGrid = (
 }
 
 // Adds parameter widget to the top left of the dashboard layout, shifting down anything underneath.
-export const addParameterToLayout = (parameterDataGrid, layout) => {
+export const addParameterToLayout = /** @param {any} parameterDataGrid @param {any} layout */
+(parameterDataGrid, layout) => {
   const originalIndices = {}
-  layout.forEach((l, i) => {
-    originalIndices[l.i] = i
+  layout.forEach(/** @param {any} l @param {any} i */
+(l, i) => {
+    ;/** @type {any} */(originalIndices)[l.i] = i
   })
 
   const newLayout = layout.slice()
@@ -70,22 +73,24 @@ export const addParameterToLayout = (parameterDataGrid, layout) => {
 
   layout
     .slice()
-    .sort((a, b) => a.y - b.y)
-    .forEach((dataGrid) => {
+    .sort(/** @param {any} a @param {any} b */
+(a, b) => a.y - b.y)
+    .forEach((/** @param {any} dataGrid */ (dataGrid) => {
       if (dataGrid.x < maxShiftColumn) {
         // Handles the case where a wide chart is pushed down, then pushes down all columns beneath it.
         maxShiftColumn = Math.max(maxShiftColumn, _right(dataGrid))
-        newLayout[originalIndices[dataGrid.i]] = {
+        newLayout[/** @type {any} */(originalIndices)[dataGrid.i]] = {
           ...dataGrid,
           y: dataGrid.y + parameterDataGrid.h
         }
       }
-    })
+    }))
 
   return [...newLayout, parameterDataGrid]
 }
 
-export const addParameterDashboardWidget = (parameterName) => (
+export const addParameterDashboardWidget = (/** @param {any} parameterName */ (parameterName) => /** @param {any} dispatch @param {any} getState */
+(
   dispatch,
   getState
 ) => {
@@ -119,16 +124,17 @@ export const addParameterDashboardWidget = (parameterName) => (
 
     dispatch(updateDashboardSaveState(true))
   })
-}
+})
 
-export const removeParameterDashboardWidget = (id) => (dispatch, getState) => {
+export const removeParameterDashboardWidget = (/** @param {any} id */ (id) => /** @param {any} dispatch @param {any} getState */
+(dispatch, getState) => {
   // If this is the only place a parameter exists on a tab, remove it from the
   // parameter set for the tab
   const { parameterContainers } = getState().dashboard
-  const parameterId = parameterContainers.find((pc) => pc.id === id)
+  const parameterId = parameterContainers.find((/** @param {any} pc */ (pc) => pc.id === id))
     .parameterName
   const hasOtherDashboardWidgets = parameterContainers.some(
-    (pc) => pc.parameterName === parameterId && pc.id !== id
+    (/** @param {any} pc */ (pc) => pc.parameterName === parameterId && pc.id !== id)
   )
   const hasPanelWidget = makeParameterIsVisibleInPanel(getState())(parameterId)
 
@@ -145,4 +151,4 @@ export const removeParameterDashboardWidget = (id) => (dispatch, getState) => {
       )
     )
   }
-}
+})

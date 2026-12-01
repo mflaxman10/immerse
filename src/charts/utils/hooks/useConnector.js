@@ -4,11 +4,11 @@
 import Services from "services/immerse"
 import { createQueuedConnector } from "services/ConnectorWithQueue"
 
-export const useConnector = ({ chartId, dashboardId, tableName }) => {
+export const useConnector = (/** @param {any} param0 */ ({ chartId, dashboardId, tableName }) => {
   return createQueuedConnector({
     connector: Services.get("DbCon"),
     dashboardId,
     chartId,
     tableName
   })
-}
+})

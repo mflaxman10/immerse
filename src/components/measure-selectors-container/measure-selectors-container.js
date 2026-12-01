@@ -19,6 +19,7 @@ MeasureSelectorsContainer.propTypes = {
   removeSelector: PropTypes.func.isRequired
 }
 
+/** @param {any} props */
 export default function MeasureSelectorsContainer(props) {
   return (
     <div
@@ -36,7 +37,8 @@ export default function MeasureSelectorsContainer(props) {
           None Required
         </div>
       )}
-      {props.measures.map((measure, index) => {
+      {props.measures.map(/** @param {any} measure @param {any} index */
+(measure, index) => {
         let selectorContainer = null
 
         if (

@@ -13,14 +13,16 @@ import {
 export const INITIAL = {}
 
 const chartAddonsReducer = {
-  [ADD_CHART_ADDON](state, action) {
+  /** @param {any} state @param {any} action */
+[ADD_CHART_ADDON](state, action) {
     const { id, type } = action.payload
     return {
       ...state,
       [id]: { type }
     }
   },
-  [REMOVE_CHART_ADDON](state, action) {
+  /** @param {any} state @param {any} action */
+[REMOVE_CHART_ADDON](state, action) {
     const { id } = action.payload
     if (id in state) {
       const newState = { ...state }
@@ -30,7 +32,8 @@ const chartAddonsReducer = {
       return state
     }
   },
-  [UPDATE_CHART_ADDON](state, action) {
+  /** @param {any} state @param {any} action */
+[UPDATE_CHART_ADDON](state, action) {
     const { id, updates } = action.payload
     delete updates.id // you should never pass in an id with updates, but just in case - toss it.
     delete updates.type // you should never pass in a type with updates, but just in case - toss it.
@@ -42,7 +45,8 @@ const chartAddonsReducer = {
       }
     }
   },
-  [DUPLICATE_CHART_ADDON](state, action) {
+  /** @param {any} state @param {any} action */
+[DUPLICATE_CHART_ADDON](state, action) {
     const { id, addon } = action.payload
     return {
       ...state,

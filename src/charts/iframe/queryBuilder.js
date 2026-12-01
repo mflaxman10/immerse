@@ -3,6 +3,7 @@
 
 import { isSelectorUsable, toSQLAgg } from "utils/selector-helpers"
 
+/** @param {any} dimensions */
 function buildDimensionSQL(dimensions = []) {
   return dimensions
     .filter(isSelectorUsable)
@@ -16,6 +17,7 @@ function buildDimensionSQL(dimensions = []) {
     .toString()
 }
 
+/** @param {any} dimensions */
 function buildGroupBySQL(dimensions = []) {
   return dimensions
     .filter(isSelectorUsable)
@@ -23,14 +25,15 @@ function buildGroupBySQL(dimensions = []) {
     .toString()
 }
 
+/** @param {any} i */
 function getMeasureLabel(measure = {}, i) {
   /* if (!measure.label) {
     return `measure${i}`
   } else */
-  if (measure.name) {
-    return measure.name
-  } else if (measure.label.match(/\${/)) {
-    const param = measure.label.replace(/(\${|})/g, "").replace(/.+_/, "")
+  if (/** @type {any} */(measure).name) {
+    return /** @type {any} */(measure).name
+  } else if (/** @type {any} */(measure).label.match(/\${/)) {
+    const param = /** @type {any} */(measure).label.replace(/(\${|})/g, "").replace(/.+_/, "")
 
     return `${param}__`
   } else {
@@ -39,6 +42,7 @@ function getMeasureLabel(measure = {}, i) {
   }
 }
 
+/** @param {any} measures @param {any} is_aggregate */
 function buildMeasureSQL(measures = [], is_aggregate) {
   if (is_aggregate) {
     return measures
@@ -54,10 +58,10 @@ function buildMeasureSQL(measures = [], is_aggregate) {
 }
 
 export function buildQuery(querySpec = {}) {
-  const dimensionSQL = buildDimensionSQL(querySpec.dimensions)
+  const dimensionSQL = buildDimensionSQL(/** @type {any} */(querySpec).dimensions)
   const measureSQL = buildMeasureSQL(
-    querySpec.measures,
-    dimensionSQL.length || querySpec.forceAggregate
+    /** @type {any} */(querySpec).measures,
+    dimensionSQL.length || /** @type {any} */(querySpec).forceAggregate
   )
 
   if (!dimensionSQL && !measureSQL) {
@@ -68,25 +72,25 @@ export function buildQuery(querySpec = {}) {
     "SELECT",
     [dimensionSQL, measureSQL].filter((c) => c.length).join(", "),
     "FROM",
-    querySpec.dataSource
+    /** @type {any} */(querySpec).dataSource
   ]
 
-  const filterString = !querySpec.unfiltered && querySpec.filterString
+  const filterString = !/** @type {any} */(querySpec).unfiltered && /** @type {any} */(querySpec).filterString
 
   if (filterString?.length) {
     query.push("WHERE", filterString)
   }
 
   if (dimensionSQL.length) {
-    query.push("GROUP BY", buildGroupBySQL(querySpec.dimensions))
+    query.push("GROUP BY", buildGroupBySQL(/** @type {any} */(querySpec).dimensions))
   }
 
-  if (querySpec.orderBy) {
-    query.push("ORDER BY", querySpec.orderBy)
+  if (/** @type {any} */(querySpec).orderBy) {
+    query.push("ORDER BY", /** @type {any} */(querySpec).orderBy)
   }
 
-  if (querySpec.limit) {
-    query.push("LIMIT", querySpec.limit)
+  if (/** @type {any} */(querySpec).limit) {
+    query.push("LIMIT", /** @type {any} */(querySpec).limit)
   }
 
   return query.join(" ")

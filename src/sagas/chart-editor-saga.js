@@ -8,6 +8,7 @@ import { setChartEditorTablePreview } from "actions/chart-editor-action-creators
 
 const HOVER_DELAY = 500
 
+/** @param {any} action */
 export function* handleTablePreview(action) {
   yield delay(HOVER_DELAY)
   yield put(setChartEditorTablePreview(action.tableName))

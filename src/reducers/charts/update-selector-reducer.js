@@ -15,7 +15,7 @@ import {
   HEAT_DIMENSION_Y_AXIS_NAME
 } from "charts/heat/constants"
 
-const syncMinMaxAndCurrentHighLowValues = (selector) => {
+const syncMinMaxAndCurrentHighLowValues = (/** @param {any} selector */ (selector) => {
   const hasMinMax = selector.minMax && selector.minMax.length
   if (hasMinMax && selector.minMax[0] !== selector.currentLowValue) {
     selector.currentLowValue = selector.minMax[0]
@@ -24,16 +24,17 @@ const syncMinMaxAndCurrentHighLowValues = (selector) => {
     selector.currentHighValue = selector.minMax[1]
   }
   return selector
-}
+})
 
-const resetMinMaxAndCurrentHighLowValues = (selector) => {
+const resetMinMaxAndCurrentHighLowValues = (/** @param {any} selector */ (selector) => {
   selector.minMax = [selector.min_val, selector.max_val]
   selector.currentLowValue = selector.min_val
   selector.currentHighValue = selector.max_val
-}
+})
 
 // TODO: multiSource
 // Take second look at this "true index" pattern to see if it can be done any better
+/** @param {any} charts @param {any} param1 */
 export default function updateSelectorReducer(
   charts,
   {
@@ -59,12 +60,12 @@ export default function updateSelectorReducer(
   const deltaSelector = [...charts[chartId][selectorType]]
   const newSelector = setter(deltaSelector[trueSelectorIndex])
   if (
-    charts[chartId].type === CHART_TYPES.HEAT &&
+    charts[chartId].type === /** @type {any} */(CHART_TYPES).HEAT &&
     ((newSelector.name === HEAT_DIMENSION_Y_AXIS_NAME && elasticY) ||
       (newSelector.name === HEAT_DIMENSION_X_AXIS_NAME && elasticX))
   ) {
     resetMinMaxAndCurrentHighLowValues(newSelector)
-  } else if (charts[chartId].type === CHART_TYPES.HEAT) {
+  } else if (charts[chartId].type === /** @type {any} */(CHART_TYPES).HEAT) {
     syncMinMaxAndCurrentHighLowValues(newSelector)
   }
   deltaSelector[trueSelectorIndex] = newSelector

@@ -24,17 +24,19 @@ import {
 import { buildDashboardFilterMetadata } from "vega/constants/filter-metadata-types"
 import { hasParamSyntax } from "utils/parameters"
 
-const filtersToString = (filters, tableName, ignoreFilters, process) => {
-  const filterStrings = filters.map((f) =>
+const filtersToString = /** @param {any} filters @param {any} tableName @param {any} ignoreFilters @param {any} process */
+(filters, tableName, ignoreFilters, process) => {
+  const filterStrings = filters.map((/** @param {any} f */ (f) =>
     process(
       buildOmnifilterSql(f, tableName),
       new Set([...ignoreFilters, f.name])
-    )
+    ))
   )
   return `(${filterStrings.join(" AND ")})`
 }
 
-const copyFilterAsCohortTo = (
+const copyFilterAsCohortTo = /** @param {any} filters @param {any} originalTable @param {any} copyToTable @param {any} copyToField @param {any} copyFromField @param {any} ignoreFilters @param {any} process */
+(
   filters,
   originalTable,
   copyToTable,
@@ -59,7 +61,8 @@ const copyFilterAsCohortTo = (
   return buildDashboardFilterMetadata(pushid(), filter, true)
 }
 
-const copyFilterTo = (filter, originalTable, copyToTable, copyFields) => {
+const copyFilterTo = /** @param {any} filter @param {any} originalTable @param {any} copyToTable @param {any} copyFields */
+(filter, originalTable, copyToTable, copyFields) => {
   if (isMultiSourceFilter(filter)) {
     if (originalTable in filter.filtersByDataSource) {
       const filtersByDataSource = {
@@ -173,7 +176,8 @@ const copyFilterTo = (filter, originalTable, copyToTable, copyFields) => {
  * @param options.ignoreFilters (optional) set of filter names to ignore
  * @returns SQL filter string
  */
-export const crossfilterExtractor = ({
+/** @type {any} */
+export const crossfilterExtractor = (/** @param {any} param0 */ ({
   tableName,
   chartId,
   layerId = undefined,
@@ -184,13 +188,13 @@ export const crossfilterExtractor = ({
   copyFields = undefined,
   cohortFields = undefined,
   fallback = "NULL",
-  process = (s) => s,
+  process = (/** @param {any} s */ (s) => s),
   ignoreFilters = new Set()
 }) => {
   const lid =
     layerId && typeof layerId === "number"
       ? layerId
-      : getLayerIdFromName(layerName, getStore().getState().charts[chartId])
+      : getLayerIdFromName(layerName, /** @type {any} */(getStore()).getState().charts[chartId])
 
   // pull back all applicable chart-specific/crossfilters.
   let relevantFilters = [...getChartFilters(chartId, tableName, lid)]
@@ -213,7 +217,8 @@ export const crossfilterExtractor = ({
   let buildTableName = tableName
   if (copyToTable) {
     let copyFilters = true
-    let cohortFilters = []
+    /** @type {any} */
+let cohortFilters = []
     buildTableName = copyToTable
     if (cohortFields) {
       cohortFilters = Object.entries(
@@ -276,6 +281,6 @@ export const crossfilterExtractor = ({
     ignoreFilters,
     process
   )
-}
+})
 
 export default crossfilterExtractor

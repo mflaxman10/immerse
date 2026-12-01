@@ -273,7 +273,8 @@ describe("ImmerseCrossFilter", () => {
   describe("Join data source", () => {
     const joinDataSourceParam = "-NbpVtrY5NOsJRzc6vW5"
     const joinDataSource = toParameterSyntax(joinDataSourceParam)
-    let joinState
+    /** @type {any} */
+let joinState
     beforeEach(() => {
       joinState = cloneDeep({
         ...filterState,
@@ -286,7 +287,8 @@ describe("ImmerseCrossFilter", () => {
       dataSource: crossfilterDataSource = joinDataSource,
       tables: crossfilterTables = ["test_table", "test_pointmap_table_1"]
     } = {}) => {
-      const store = mockStore(joinState)
+      /** @type {any} */
+const store = mockStore(joinState)
       setStore(store)
 
       return getTestCrossFilter(

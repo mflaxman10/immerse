@@ -6,7 +6,8 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { SelectableCard } from "./selectable-card"
 
 describe("<SelectableCard />", () => {
-  let defaultProps
+  /** @type {any} */
+let defaultProps
   beforeEach(() => {
     defaultProps = {
       title: "Test Title",

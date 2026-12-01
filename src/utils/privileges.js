@@ -8,6 +8,6 @@ import {
 
 // All users can edit dashboards unless the RESTRICTED_VIEWING FF is on,
 // in which case they need `editDashboard` permissions
-export const userCanEditDashboard = (privileges) =>
-  !getFeatureFlag(available_feature_flags.RESTRICTED_VIEWING) ||
-  privileges.editDashboard
+export const userCanEditDashboard = (/** @param {any} privileges */ (privileges) =>
+  !getFeatureFlag(/** @type {any} */(available_feature_flags).RESTRICTED_VIEWING) ||
+  privileges.editDashboard)

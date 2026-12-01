@@ -14,7 +14,7 @@ import { initialChart } from "reducers/charts/helpers/initialChart"
 
 import "./migration-container.css"
 
-const MigrationContainer = (props) => {
+const MigrationContainer = (/** @param {any} props */ (props) => {
   const [selected, setSelected] = useState({})
   const [comparator, setComparator] = useState(undefined)
   const [sharedScrolling, setSharedScrolling] = useState(false)
@@ -43,16 +43,17 @@ const MigrationContainer = (props) => {
       !dc.getChart(chart.dcFlag) ||
       !dc.getChart(chart.dcFlag).isCountChart()
     ) {
-      bucket[chartId] = {
+      ;/** @type {any} */(bucket)[chartId] = {
         obj: chart,
         type: "chart",
         id: chartId,
         title: chart.title || chartId
       }
       const snaps = props.snapshots[chartId] || []
-      snaps.forEach((snap, i) => {
+      snaps.forEach(/** @param {any} snap @param {any} i */
+(snap, i) => {
         const snapshotKey = `${chartId},${i}`
-        bucket[snapshotKey] = {
+        ;/** @type {any} */(bucket)[snapshotKey] = {
           obj: snap.snapshot,
           type: "snapshot",
           id: snapshotKey,
@@ -76,9 +77,9 @@ const MigrationContainer = (props) => {
               return (
                 <li
                   key={chartId}
-                  className={selectedClasses[selected[chartId] || 0]}
+                  className={selectedClasses[/** @type {any} */(selected)[chartId] || 0]}
                   onClick={() => {
-                    let val = (selected[chartId] || 0) + 1
+                    let val = (/** @type {any} */(selected)[chartId] || 0) + 1
                     if (val === 2) {
                       val = 0
                     }
@@ -115,23 +116,23 @@ const MigrationContainer = (props) => {
           </label>
         </div>
         {Object.keys(charts)
-          .filter((chartId) => selected[chartId])
+          .filter((chartId) => /** @type {any} */(selected)[chartId])
           .map((chartId) => {
             /* const chartWalk = deepPathWalk(chart)
             // toss out the first key - it's the root one.
             if (chartWalk[0].key.length === 0) {
               chartWalk.pop()
             }*/
-            const chart = charts[chartId]
+            const chart = /** @type {any} */(charts)[chartId]
             const chartJSON =
-              localCharts[chartId] || JSON.stringify(chart.obj, undefined, 2)
+              /** @type {any} */(localCharts)[chartId] || JSON.stringify(chart.obj, undefined, 2)
             return (
               <div className="chart-json-container" key={chartId}>
                 <div>{chart.title}</div>
                 <div>
                   <textarea
                     className={
-                      invalidCharts[chartId] ? "invalid-chart" : undefined
+                      /** @type {any} */(invalidCharts)[chartId] ? "invalid-chart" : undefined
                     }
                     rows={30}
                     cols={50}
@@ -158,7 +159,7 @@ const MigrationContainer = (props) => {
                     }}
                     onScroll={(e) => {
                       if (sharedScrolling) {
-                        setScrollTop(e.target.scrollTop)
+                        setScrollTop(/** @type {any} */(e.target).scrollTop)
                       }
                     }}
                     value={chartJSON}
@@ -168,16 +169,16 @@ const MigrationContainer = (props) => {
                     {chart.type === "chart" && (
                       <SecondaryButton
                         onClick={async () => {
-                          if (localCharts[chartId]) {
-                            const newChart = JSON.parse(localCharts[chartId])
+                          if (/** @type {any} */(localCharts)[chartId]) {
+                            const newChart = JSON.parse(/** @type {any} */(localCharts)[chartId])
                             await props.updateChart(chartId, newChart)
                             props.setChartFilters(chartId, newChart.filters)
                             const newLocalCharts = { ...localCharts }
-                            delete newLocalCharts[chartId]
+                            delete /** @type {any} */(newLocalCharts)[chartId]
                             setLocalCharts(newLocalCharts)
                           }
                         }}
-                        disabled={invalidCharts[chartId]}
+                        disabled={/** @type {any} */(invalidCharts)[chartId]}
                       >
                         Update chart
                       </SecondaryButton>
@@ -212,15 +213,15 @@ const MigrationContainer = (props) => {
       </div>
     </div>
   )
-}
+})
 
-const mapStateToProps = (state) => {
+const mapStateToProps = (/** @param {any} state */ (state) => {
   return {
     charts: state.charts,
     snapshots: state.snapshots.chart,
     store: state
   }
-}
+})
 
 export default connect(mapStateToProps, {
   updateChart,

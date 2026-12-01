@@ -8,7 +8,7 @@ import ColorPickerParent from "components/color-picker/color-picker-parent"
 import ChartFormatting from "components/chart-settings/chart-formatting"
 import { useOnValueChangeWithRangeChart } from "charts/utils/shared-chart-settings-handlers"
 
-const HistogramChartSettings = (props) => {
+const HistogramChartSettings = (/** @param {any} props */ (props) => {
   const onValueChangeWithRangeChart = useOnValueChangeWithRangeChart(
     props.id,
     props.dispatch,
@@ -39,6 +39,6 @@ const HistogramChartSettings = (props) => {
       />
     </div>
   )
-}
+})
 
 export default HistogramChartSettings

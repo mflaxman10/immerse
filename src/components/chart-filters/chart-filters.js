@@ -18,6 +18,7 @@ import { getDataSourcesForFilter } from "vega/utils/filter"
 import { getTablesForDataSource } from "components/join-manager/utils"
 import { intersection } from "lodash"
 
+/** @param {any} chart */
 function getDataSources(chart) {
   if (chart.multiSources && Object.values(chart.multiSources).length) {
     return Object.values(chart.multiSources).map((source) => source.table)
@@ -37,6 +38,7 @@ function getDataSources(chart) {
   So hold your nose and slog through it.
 */
 
+/** @param {any} chartId @param {any} charts @param {any} omnifilters */
 function getFilters(chartId, charts, omnifilters) {
   const chart = charts[chartId]
 
@@ -44,8 +46,10 @@ function getFilters(chartId, charts, omnifilters) {
   const dataSources = getDataSources(chart)
 
   // set up our list of personal filters + other filters.
-  const myFilters = []
-  const otherFilters = []
+  /** @type {any} */
+const myFilters = []
+  /** @type {any} */
+const otherFilters = []
 
   Object.values(omnifilters).forEach((filterMetaData) => {
     const filterDataSources = getDataSourcesForFilter(filterMetaData)
@@ -83,7 +87,7 @@ function getFilters(chartId, charts, omnifilters) {
   display an SQL string.
 */
 
-const ChartFilters = ({
+const ChartFilters = (/** @param {any} param0 */ ({
   chartId,
   charts = {},
   omnifilters = [],
@@ -145,9 +149,9 @@ const ChartFilters = ({
       )}
     </ul>
   )
-}
+})
 
-ChartFilters.propTypes = {
+;/** @type {any} */(ChartFilters).propTypes = {
   chartId: PropTypes.string,
   charts: PropTypes.object,
   omnifilters: PropTypes.array,
@@ -156,10 +160,10 @@ ChartFilters.propTypes = {
   dehighlightCharts: PropTypes.func
 }
 
-const mapStateToProps = (state) => ({
+const mapStateToProps = (/** @param {any} state */ (state) => ({
   charts: state.charts,
-  omnifilters: state.omnifilters.filter((filter) => filter.enabled)
-})
+  omnifilters: state.omnifilters.filter((/** @param {any} filter */ (filter) => filter.enabled))
+}))
 
 export default connect(mapStateToProps, { highlightCharts, dehighlightCharts })(
   ChartFilters

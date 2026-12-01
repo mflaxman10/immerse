@@ -10,6 +10,6 @@ describe("<IconDateTime /> component", () => {
   it("should render a component", () => {
     const { container } = render(<IconDateTime />)
     expect(container.firstChild).not.toBeEmpty()
-    expect(container.firstChild.tagName).toBe("svg")
+    expect(/** @type {any} */(container.firstChild).tagName).toBe("svg")
   })
 })

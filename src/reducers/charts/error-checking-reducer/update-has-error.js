@@ -4,11 +4,12 @@
 import { all, concat, values } from "ramda"
 import { setChart } from "reducers/charts/charts-reducer-helpers"
 
-const missing = (selector) =>
-  selector.isRequired ? !selector.value || selector.loading : false
+const missing = (/** @param {any} selector */ (selector) =>
+  selector.isRequired ? !selector.value || selector.loading : false)
 
-const noError = (selector) => !selector.isError && !missing(selector)
+const noError = (/** @param {any} selector */ (selector) => !selector.isError && !missing(selector))
 
+/** @param {any} chartId @param {any} state */
 function hasError(chartId, state) {
   const selectors = concat(
     values(state[chartId].measures),
@@ -17,5 +18,5 @@ function hasError(chartId, state) {
   return !all(noError, selectors)
 }
 
-export default (chartId) => (state) =>
-  setChart(chartId, "hasError", hasError(chartId, state))(state)
+export default (/** @param {any} chartId */ (chartId) => (/** @param {any} state */ (state) =>
+  setChart(chartId, "hasError", hasError(chartId, state))(state)))

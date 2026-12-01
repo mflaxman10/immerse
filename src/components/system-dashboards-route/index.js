@@ -18,7 +18,7 @@ const SystemDashboardsRoute = () => {
     const routeToSystemDashboard = async () => {
       const dashboards = await Services.get("DbCon").getDashboardsAsync()
       const dashboard = dashboards.find(
-        (dash) => dash.dashboard_name === dashboardName
+        (/** @param {any} dash */ (dash) => dash.dashboard_name === dashboardName)
       )
 
       if (dashboard) {

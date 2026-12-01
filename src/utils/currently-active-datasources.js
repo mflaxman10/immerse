@@ -6,29 +6,30 @@ import { CHART_TYPES } from "constants/chart-types"
 
 // Pass this the contents of `store.omnifilters`, or a filtered subset of
 // `store.omnifilters`
-const getFiltersByDataSource = (omnifilters) =>
-  omnifilters.reduce((filtersBySource, filter) => {
+const getFiltersByDataSource = (/** @param {any} omnifilters */ (omnifilters) =>
+  omnifilters.reduce(/** @param {any} filtersBySource @param {any} filter */
+(filtersBySource, filter) => {
     const filterDataSources = filter?.dataSources || []
     filterDataSources
-      .filter((dataSource) => dataSource !== null)
-      .forEach((dataSource) => {
+      .filter((/** @param {any} dataSource */ (dataSource) => dataSource !== null))
+      .forEach((/** @param {any} dataSource */ (dataSource) => {
         if (filtersBySource[dataSource] === undefined) {
           filtersBySource[dataSource] = []
         }
         filtersBySource[dataSource].push(filter)
-      })
+      }))
     return filtersBySource
-  }, {})
+  }, {}))
 
-const getFiltersInCurrentFilterSet = (state) => {
+const getFiltersInCurrentFilterSet = (/** @param {any} state */ (state) => {
   const selectedFilterSet = getSelectedFilterSet(state)
   const selectedFilters = selectedFilterSet ? selectedFilterSet.filters : []
   return state.omnifilters.filter(
-    (omnifilter) =>
+    (/** @param {any} omnifilter */ (omnifilter) =>
       selectedFilters.includes(omnifilter.name) ||
-      selectedFilterSet === undefined
+      selectedFilterSet === undefined)
   )
-}
+})
 
 /**
  * Get all data sources from charts
@@ -69,12 +70,12 @@ export function getActiveChartDataSources(state, targetChartId) {
         dataSources.push(layerSources)
       }
       if (
-        [CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(chart.type) &&
+        [/** @type {any} */(CHART_TYPES).VEGA_COMBO, /** @type {any} */(CHART_TYPES).BOX_PLOT].includes(chart.type) &&
         chart.dataSelections
       ) {
         const vegaSources = chart.dataSelections
-          .filter((ds) => ds.table && ds.table.name)
-          .map((ds) => ds.table.name)
+          .filter((/** @param {any} ds */ (ds) => ds.table && ds.table.name))
+          .map((/** @param {any} ds */ (ds) => ds.table.name))
         dataSources.push(vegaSources)
       }
       return dataSources
@@ -83,6 +84,7 @@ export function getActiveChartDataSources(state, targetChartId) {
     .filter((value, index, self) => value && self.indexOf(value) === index)
 }
 
+/** @param {any} state @param {any} limitToCurrentFilterSet */
 export function getActiveFilterDataSources(state, limitToCurrentFilterSet) {
   let filters = state.omnifilters || []
   if (limitToCurrentFilterSet) {
@@ -97,6 +99,7 @@ export function getActiveFilterDataSources(state, limitToCurrentFilterSet) {
 // you to limit the results the current filter set. Certain things
 // can add sources to `state.dashboard.dataSources` without that source actually
 // being used, so we don't want those to show up
+/** @param {any} state */
 export function getActiveDataSources(state, limitToCurrentFilterSet = false) {
   const filterDataSources = getActiveFilterDataSources(
     state,
@@ -111,9 +114,10 @@ export function getActiveDataSources(state, limitToCurrentFilterSet = false) {
   return dataSources
 }
 
-export const getFiltersInCurrentFilterSetByDataSource = (state) =>
-  getFiltersByDataSource(getFiltersInCurrentFilterSet(state))
+export const getFiltersInCurrentFilterSetByDataSource = (/** @param {any} state */ (state) =>
+  getFiltersByDataSource(getFiltersInCurrentFilterSet(state)))
 
+/** @param {any} state */
 export function getSavedAndActiveDataSources(state) {
   const savedDataSources = Object.keys(state.dashboard?.dataSources || {})
   return Array.from(

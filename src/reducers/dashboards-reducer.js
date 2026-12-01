@@ -42,9 +42,10 @@ export const initialState = {
 }
 
 const overDelete = over(lensProp("delete"))
-const filterView = (id) => filter((v) => v.dashboard_id !== id)
+const filterView = (/** @param {any} id */ (id) => filter((v) => v.dashboard_id !== id))
 
-const setStatus = (loading, done, error, loaded) =>
+const setStatus = /** @param {any} loading @param {any} done @param {any} error @param {any} loaded */
+(loading, done, error, loaded) =>
   compose(
     set(lensProp("loading"), loading),
     set(lensProp("done"), done),
@@ -55,25 +56,29 @@ const setStatus = (loading, done, error, loaded) =>
 const setLoading = setStatus(true, false, false, false)
 const setDone = setStatus(false, true, false, true)
 const setSuccess = setStatus(false, false, false, true)
-const setError = (e) => setStatus(false, false, e, true)
+const setError = (/** @param {any} e */ (e) => setStatus(false, false, e, true))
 
 export const reducers = {
-  [DELETE_DASHBOARD_REQUEST](state, { id }) {
+  /** @param {any} state @param {any} param1 */
+[DELETE_DASHBOARD_REQUEST](state, { id }) {
     return compose(
       overDelete(setLoading),
       overDelete(set(lensProp("id"), id))
     )(state)
   },
 
-  [DELETE_DASHBOARD_ERROR](state, { error = true }) {
+  /** @param {any} state */
+[DELETE_DASHBOARD_ERROR](state, { error = true }) {
     return overDelete(setError(error))(state)
   },
 
-  [CONFIRM_DELETE_DASHBOARD_ERROR](state) {
+  /** @param {any} state */
+[CONFIRM_DELETE_DASHBOARD_ERROR](state) {
     return overDelete(setSuccess)(state)
   },
 
-  [DELETE_DASHBOARD_SUCCESS](state, { id }) {
+  /** @param {any} state @param {any} param1 */
+[DELETE_DASHBOARD_SUCCESS](state, { id }) {
     if (state.selected.has(id)) {
       const selected = new Set(state.selected)
       selected.delete(id)
@@ -88,11 +93,13 @@ export const reducers = {
     )(state)
   },
 
-  [DELETE_DASHBOARD_DONE](state) {
+  /** @param {any} state */
+[DELETE_DASHBOARD_DONE](state) {
     return overDelete(setDone)(state)
   },
 
-  [GET_DASHBOARDS_REQUEST](state, action) {
+  /** @param {any} state @param {any} action */
+[GET_DASHBOARDS_REQUEST](state, action) {
     return {
       ...state,
       loading: true,
@@ -103,30 +110,36 @@ export const reducers = {
     }
   },
 
-  [GET_DASHBOARDS_ERROR]: (state, { error = true }) =>
-    setError(getErrorMessageFromBackendError(error))(state),
+  [GET_DASHBOARDS_ERROR]: (/** @param {any} state */ (state, { error = true }) =>
+    setError(getErrorMessageFromBackendError(error))(state)),
 
-  [GET_DASHBOARDS_SUCCESS](state, { response }) {
+  /** @param {any} state @param {any} param1 */
+[GET_DASHBOARDS_SUCCESS](state, { response }) {
     return compose(set(lensProp("list"), response), setSuccess)(state)
   },
 
-  [CONFIRM_GET_DASHBOARDS_ERROR](state) {
+  /** @param {any} state */
+[CONFIRM_GET_DASHBOARDS_ERROR](state) {
     return setSuccess(state)
   },
 
-  [SET_DASHBOARD_LOAD_PENDING](state) {
+  /** @param {any} state */
+[SET_DASHBOARD_LOAD_PENDING](state) {
     return assoc("dashboardLoading", true, state)
   },
 
-  [CONFIRM_LOAD_DASHBOARD_DATA_ACCESS_ERROR](state) {
+  /** @param {any} state */
+[CONFIRM_LOAD_DASHBOARD_DATA_ACCESS_ERROR](state) {
     return assoc("dashboardLoading", false, state)
   },
 
-  [SET_DASHBOARD_LOAD_SUCCESS](state) {
+  /** @param {any} state */
+[SET_DASHBOARD_LOAD_SUCCESS](state) {
     return assoc("dashboardLoading", false, state)
   },
 
-  [TOGGLE_DASHBOARD](state, { id }) {
+  /** @param {any} state @param {any} param1 */
+[TOGGLE_DASHBOARD](state, { id }) {
     const selected = new Set(state.selected)
     if (selected.has(id)) {
       selected.delete(id)
@@ -140,25 +153,28 @@ export const reducers = {
     }
   },
 
-  [SELECT_ALL_DASHBOARDS_IN_LIST](state, { ids }) {
+  /** @param {any} state @param {any} param1 */
+[SELECT_ALL_DASHBOARDS_IN_LIST](state, { ids }) {
     const selected = new Set(state.selected)
-    ids.forEach((id) => selected.add(id))
+    ids.forEach((/** @param {any} id */ (id) => selected.add(id)))
     return {
       ...state,
       selected
     }
   },
 
-  [DESELECT_ALL_DASHBOARDS_IN_LIST](state, { ids }) {
+  /** @param {any} state @param {any} param1 */
+[DESELECT_ALL_DASHBOARDS_IN_LIST](state, { ids }) {
     const selected = new Set(state.selected)
-    ids.forEach((id) => selected.delete(id))
+    ids.forEach((/** @param {any} id */ (id) => selected.delete(id)))
     return {
       ...state,
       selected
     }
   },
 
-  [CLEAR_ALL_DASHBOARD_SELECTIONS](state) {
+  /** @param {any} state */
+[CLEAR_ALL_DASHBOARD_SELECTIONS](state) {
     return {
       ...state,
       selected: new Set()

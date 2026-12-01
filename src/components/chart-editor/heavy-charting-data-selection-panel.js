@@ -8,6 +8,7 @@ import MeasureSelectorsContainerParent from "components/measure-selectors-contai
 import PostFilterSelectorsContainerParent from "components/post-filter/post-filter-selectors-parent"
 import PreFilterComponent from "vega/components/PreFilter/PreFilter"
 
+/** @param {any} param0 */
 export function HeavyChartingSelectionPanel({
   chart,
   id,

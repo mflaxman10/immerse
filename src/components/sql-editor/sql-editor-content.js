@@ -30,7 +30,7 @@ import SqlEditorBrowserSnippetsPane from "./sql-editor-browser-snippets-pane"
 
 const DEFAULT_INPUT_PANE_HEIGHT = 300
 
-const Drawer = ({
+const Drawer = (/** @param {any} param0 */ ({
   drawerOpen,
   selectedRow,
   setSelectedRow,
@@ -100,8 +100,9 @@ const Drawer = ({
       </div>
     </div>
   )
-}
+})
 
+/** @param {any} param0 */
 export default function SqlEditorContent({
   executeSQLStatement,
   history,
@@ -118,11 +119,11 @@ export default function SqlEditorContent({
   const [isResizingResults, setIsResizingResults] = useState(false)
   const [editorInstance, setEditorInstance] = useState(null)
 
-  const insertAtCursor = (stringToInsert) => {
+  const insertAtCursor = (/** @param {any} stringToInsert */ (stringToInsert) => {
     const doc = editorInstance.getDoc()
     const cursor = doc.getCursor()
     doc.replaceRange(stringToInsert, cursor)
-  }
+  })
 
   const splitPaneRef = useRef(null)
   const inputPaneRef = useRef(null)
@@ -154,10 +155,10 @@ export default function SqlEditorContent({
     }
   }
 
-  const onSelection = (editor) => {
+  const onSelection = (/** @param {any} editor */ (editor) => {
     // Needs timeout to prevent grabbing previous selection. (Sorry.)
     setTimeout(() => setSelectionValue(editor.doc.getSelection()), 0)
-  }
+  })
 
   let inputIsValidJSON = false
   try {

@@ -30,13 +30,14 @@ import { connect } from "react-redux"
 import { getFullColumnName } from "components/join-manager/utils"
 
 // determines if AutoComplete's dropdown is displayed or not
+/** @param {any} props */
 export function shouldDropDown(props) {
   if (props.isDropdownOpen || !props.hasSettings) {
     return true
   } else if (
     props.dimension &&
-    (Boolean(ALL_NUMERICAL_TYPES[props.dimension.type]) ||
-      Boolean(TIME_UNITS[props.dimension.type]))
+    (Boolean(/** @type {any} */(ALL_NUMERICAL_TYPES)[props.dimension.type]) ||
+      Boolean(/** @type {any} */(TIME_UNITS)[props.dimension.type]))
   ) {
     return false
   } else if (
@@ -50,7 +51,7 @@ export function shouldDropDown(props) {
   }
 }
 
-const withDefaultProps = (Component) => (props) => (
+const withDefaultProps = (/** @param {any} Component */ (Component) => (/** @param {any} props */ (props) => (
   <Component
     placeholder={`Select a ${props.dimension ? "dimension" : "measure"}`}
     defaultValue={
@@ -59,17 +60,18 @@ const withDefaultProps = (Component) => (props) => (
     shouldDropDown={shouldDropDown(props)}
     {...props}
   />
-)
+)))
 
-const mapStateToProps = (state) => ({
+const mapStateToProps = (/** @param {any} state */ (state) => ({
   isSuperuser: state.connection.isSuperuser
-})
+}))
 
+/** @param {any} type @param {any} isArray */
 function getOptionClass(type, isArray) {
   return cx("meta", iconFromType(type, isArray))
 }
 
-const typeIcon = (props) => {
+const typeIcon = (/** @param {any} props */ (props) => {
   if (props.sharedCustom || props.globalCustom) {
     return (
       <div className="shared-custom-icon">
@@ -78,7 +80,7 @@ const typeIcon = (props) => {
     )
   }
 
-  if (GEO_TYPES[props.type]) {
+  if (/** @type {any} */(GEO_TYPES)[props.type]) {
     return (
       <div className="meta-geo-pin">
         <GeoPinIcon />
@@ -87,10 +89,11 @@ const typeIcon = (props) => {
   }
 
   return <div className={getOptionClass(props.type, props.is_array)} />
-}
+})
 
-const renderOption = ({ editParameterizedCustomSql, isSuperuser }) => {
-  function SelectorDropdownOption(props) {
+const renderOption = (/** @param {any} param0 */ ({ editParameterizedCustomSql, isSuperuser }) => {
+  /** @param {any} props */
+function SelectorDropdownOption(props) {
     return (
       <div
         className={"autocomplete-dropdown-item-content"}
@@ -103,7 +106,7 @@ const renderOption = ({ editParameterizedCustomSql, isSuperuser }) => {
         <div className="edit-icon">
           {props.sharedCustom &&
             getFeatureFlag(
-              available_feature_flags.ENABLE_DASHBOARD_SHARED_CUSTOM_SQL
+              /** @type {any} */(available_feature_flags).ENABLE_DASHBOARD_SHARED_CUSTOM_SQL
             ) && (
               <Icon
                 icon="settings"
@@ -119,7 +122,7 @@ const renderOption = ({ editParameterizedCustomSql, isSuperuser }) => {
           {props.globalCustom &&
             isSuperuser &&
             getFeatureFlag(
-              available_feature_flags.ENABLE_GLOBAL_CUSTOM_SQL
+              /** @type {any} */(available_feature_flags).ENABLE_GLOBAL_CUSTOM_SQL
             ) && (
               <Icon
                 icon="settings"
@@ -144,7 +147,7 @@ const renderOption = ({ editParameterizedCustomSql, isSuperuser }) => {
   }
 
   return SelectorDropdownOption
-}
+})
 
 SelectorDropdown.propTypes = {
   defaultValue: PropTypes.oneOfType([
@@ -173,6 +176,7 @@ SelectorDropdown.propTypes = {
   isSuperuser: PropTypes.bool.isRequired
 }
 
+/** @param {any} props */
 function SelectorDropdown(props) {
   const inputOnClick =
     props.dimension && props.dimension.custom

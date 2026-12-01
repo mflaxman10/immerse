@@ -19,6 +19,7 @@ Services.set("DbCon", {
     })
 })
 
+/** @type {any} */
 let defaultState
 
 describe("useColumnOptions", () => {
@@ -41,7 +42,8 @@ describe("useColumnOptions", () => {
   })
 
   it("Returns stored metadata if it exists", async () => {
-    const { result, waitForNextUpdate } = renderHookWithStore(
+    /** @type {any} */
+const { result, waitForNextUpdate } = renderHookWithStore(
       () => useColumnOptions("flights_donotmodify"),
       {
         initialState: defaultState
@@ -93,7 +95,8 @@ describe("useColumnOptions", () => {
       }
     }
 
-    const { result, waitForNextUpdate } = renderHookWithStore(
+    /** @type {any} */
+const { result, waitForNextUpdate } = renderHookWithStore(
       () => useColumnOptions("flights_donotmodify"),
       {
         initialState: defaultState
@@ -124,7 +127,8 @@ describe("useColumnOptions", () => {
       }
     )
 
-    const { result, waitForNextUpdate } = renderHookWithStore(
+    /** @type {any} */
+const { result, waitForNextUpdate } = renderHookWithStore(
       () =>
         useColumnOptions("flights_donotmodify", {
           resetValue: "stored value"

@@ -3,9 +3,9 @@
 
 import { useSelector } from "react-redux"
 
-export const useIsUserGeneratedFilter = (filterName) => {
+export const useIsUserGeneratedFilter = (/** @param {any} filterName */ (filterName) => {
   const filter = useSelector((state) =>
-    state.omnifilters.find((f) => f.name === filterName)
+    /** @type {any} */(state).omnifilters.find((/** @param {any} f */ (f) => f.name === filterName))
   )
   return filter?.userGenerated || false
-}
+})

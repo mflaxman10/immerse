@@ -30,7 +30,7 @@ const gaugeChartDefinition = {
   Component: GaugeChart,
   iconId: "icon-chart-gauge",
   exportChartData: {
-    getChartData: (chart) => chart.data
+    getChartData: (/** @param {any} chart */ (chart) => chart.data)
   },
   IconComponent: function GaugeIconComponent() {
     return (
@@ -98,7 +98,7 @@ const gaugeChartDefinition = {
     }
   },
 
-  visible: getFeatureFlag(available_feature_flags.ENABLE_GAUGE_CHART)
+  visible: getFeatureFlag(/** @type {any} */(available_feature_flags).ENABLE_GAUGE_CHART)
 }
 
 export default gaugeChartDefinition

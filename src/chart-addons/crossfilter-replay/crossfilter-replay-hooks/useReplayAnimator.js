@@ -3,7 +3,7 @@
 
 import { useCallback } from "react"
 
-export const useReplayAnimator = ({
+export const useReplayAnimator = (/** @param {any} param0 */ ({
   animationInfo,
   duration,
   frames,
@@ -14,7 +14,7 @@ export const useReplayAnimator = ({
   setPlaying
 }) => {
   const animator = useCallback(
-    async (time) => {
+    (/** @param {any} time */ async (time) => {
       if (!animationInfo.current.startTime) {
         animationInfo.current.startTime = time
       }
@@ -76,7 +76,7 @@ export const useReplayAnimator = ({
         animationInfo.current = {}
         setPlaying(false)
       }
-    },
+    }),
     [
       animationInfo,
       duration,
@@ -89,4 +89,4 @@ export const useReplayAnimator = ({
     ]
   )
   return animator
-}
+})

@@ -20,7 +20,7 @@ const chartTemplateDefinition = {
   exportChartData: {
     // this function should return the data that was loaded into your chart. The typical pattern
     // is to stick it into the chart's redux data under a `data` key.
-    getChartData: (chart) => chart.data
+    getChartData: (/** @param {any} chart */ (chart) => chart.data)
     // you almost assuredly do not need to construct a blob of your data yourself, but if you need to,
     // here's the function signature
     /* getChartBlob: ({

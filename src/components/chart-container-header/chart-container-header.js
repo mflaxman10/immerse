@@ -91,16 +91,18 @@ const {
 
 // if BE Choropleth is filtered (polygon selection filter) in distributed,
 // we can't export the filtered rows due to deterministic rowid in distributed
-const isDistributedDataExportDisabled = (chartType, filters, hardwareInfo) =>
+const isDistributedDataExportDisabled = /** @param {any} chartType @param {any} filters @param {any} hardwareInfo */
+(chartType, filters, hardwareInfo) =>
   chartType === "backendChoropleth" &&
   filters &&
   Boolean(filters.length) &&
   Array.isArray(hardwareInfo) &&
   hardwareInfo.length > 1 // more than one 'hardware info' result means we are connected to a distributed cluster
 
-const shouldHideHeader = (type) =>
-  getFeatureFlag(HIDE_TEXT_CHART_HEADERS) && ["text2", "text"].includes(type)
+const shouldHideHeader = (/** @param {any} type */ (type) =>
+  getFeatureFlag(HIDE_TEXT_CHART_HEADERS) && ["text2", "text"].includes(type))
 
+/** @param {any} param0 @param {any} param1 */
 export function mapStateToProps(
   {
     charts,
@@ -123,7 +125,7 @@ export function mapStateToProps(
     filters
   } = charts[id]
   const layerSources = [
-    ...new Set((layers || []).map((l) => l.dataSource))
+    ...new Set((layers || []).map((/** @param {any} l */ (l) => l.dataSource)))
   ].filter((s) => s)
   const isMultiSource = currentLayer === "master" && layerSources.length > 1
   let isFrontendChart = true
@@ -131,22 +133,22 @@ export function mapStateToProps(
     isFrontendChart = false
   }
 
-  const typeSupportsServerSideExport = (chartType) =>
+  const typeSupportsServerSideExport = (/** @param {any} chartType */ (chartType) =>
     isGeoTypeSupportedRasterChart(chartType) ||
     chartType === "pointmap" ||
-    chartType === CHART_TYPES.BACKEND_SCATTER
+    chartType === /** @type {any} */(CHART_TYPES).BACKEND_SCATTER)
 
   const allExportableLayersHidden =
     isRasterChart(type) &&
     layers?.every(
-      (l) => isLayerHidden(l) || !typeSupportsServerSideExport(l.type)
+      (/** @param {any} l */ (l) => isLayerHidden(l) || !typeSupportsServerSideExport(l.type))
     )
 
   const supportsServerSideExport =
     ((typeSupportsServerSideExport(type) &&
       getFeatureFlag(ENABLE_MAP_EXPORTS)) ||
       type === "table") &&
-    (!layers || layers?.some(({ type: t }) => typeSupportsServerSideExport(t)))
+    (!layers || layers?.some((/** @param {any} param0 */ ({ type: t }) => typeSupportsServerSideExport(t))))
 
   const chartAddon = chartAddons[charts[id].addon]
 
@@ -163,9 +165,9 @@ export function mapStateToProps(
     shouldShowExportButton:
       type !== "text" &&
       type !== "text2" &&
-      type !== CHART_TYPES.BOX_PLOT &&
+      type !== /** @type {any} */(CHART_TYPES).BOX_PLOT &&
       !(
-        type === CHART_TYPES.TABLE && !getFeatureFlag(ENABLE_TABLE_CHART_EXPORT)
+        type === /** @type {any} */(CHART_TYPES).TABLE && !getFeatureFlag(ENABLE_TABLE_CHART_EXPORT)
       ),
     type,
     layers,
@@ -173,11 +175,11 @@ export function mapStateToProps(
     isEditMode: Boolean(editId.length && editId !== ""),
     shouldShowClearFilters:
       omnifilters.filter(
-        (omnifilter) =>
+        (/** @param {any} omnifilter */ (omnifilter) =>
           omnifilter.appliesTo === "CROSSFILTER" &&
           omnifilter.chartId === id &&
           hasNonBoundingBoxNonGeoJoinFilter(omnifilter) &&
-          omnifilter.enabled
+          omnifilter.enabled)
       ).length > 0,
     id,
     hasSnapshots: Boolean(snapshots.chart[id] && snapshots.chart[id].length),
@@ -194,6 +196,7 @@ export function mapStateToProps(
   }
 }
 
+/** @param {any} dispatch @param {any} param1 */
 export function mapDispatchToProps(dispatch, { id }) {
   return {
     actions: {
@@ -206,7 +209,8 @@ export function mapDispatchToProps(dispatch, { id }) {
       handleExportChartData() {
         exportChartData(id)
       },
-      showModal(param) {
+      /** @param {any} param */
+showModal(param) {
         dispatch(showModal(param))
       },
       handleDeleteChart() {
@@ -243,14 +247,17 @@ export function mapDispatchToProps(dispatch, { id }) {
       upgradeToOmniChart() {
         dispatch(upgradeToOmniChart(id))
       },
-      handleToggleLinkedZoom(linkedZoomEnabled) {
+      /** @param {any} linkedZoomEnabled */
+handleToggleLinkedZoom(linkedZoomEnabled) {
         dispatch(RasterChartActions.toggleLinkedZoom(id, linkedZoomEnabled))
       },
-      redrawChart(dcFlag, chartId) {
+      /** @param {any} dcFlag @param {any} chartId */
+redrawChart(dcFlag, chartId) {
         const dcChart = Services.get("dc").getChart(dcFlag)
         dispatch(redrawChart(dcChart, chartId))
       },
-      toggleRasterChartLayerVisibility(layerId) {
+      /** @param {any} layerId */
+toggleRasterChartLayerVisibility(layerId) {
         dispatch(RasterChartActions.toggleRasterLayer(id, layerId))
         dispatch(RasterChartActions.combineRasterLayers(id, layerId))
       }
@@ -258,6 +265,7 @@ export function mapDispatchToProps(dispatch, { id }) {
   }
 }
 
+/** @param {any} stateProps @param {any} dispatchProps @param {any} ownProps */
 export function mergeProps(stateProps, dispatchProps, ownProps) {
   return {
     ...stateProps,
@@ -308,6 +316,7 @@ ChartContainerHeader.propTypes = {
 
 const CHART_ICON_WIDTH = 24 // pixels - must match .chart-button style
 
+/** @param {any} param0 */
 export function ChartContainerHeader({
   dataSource,
   dataSourceAlias,
@@ -573,7 +582,8 @@ export function ChartContainerHeader({
       layers?.length > 1
     ) {
       items.unshift(
-        ...layers.map(({ active, labelText }, layerId) => {
+        ...layers.map(/** @param {any} param0 @param {any} layerId */
+({ active, labelText }, layerId) => {
           const layerName = labelText?.length
             ? `${labelText}`
             : `Layer ${layerId + 1}`
@@ -593,7 +603,7 @@ export function ChartContainerHeader({
     }
 
     if (getFeatureFlag(ENABLE_CHART_ADDONS)) {
-      getChartTypeAddons(type).forEach((addon) => {
+      getChartTypeAddons(type).forEach((/** @param {any} addon */ (addon) => {
         const {
           label,
           icon,
@@ -624,7 +634,7 @@ export function ChartContainerHeader({
               })
           })
         }
-      })
+      }))
     }
 
     // If an add on does not specify visible property, it defaults to true
@@ -641,8 +651,8 @@ export function ChartContainerHeader({
 
   const chartRightControls = trimEmpty([editChartIcon(), KebabControls()])
 
-  const shadowStyle = (length) =>
-    isEditMode ? null : { width: `${CHART_ICON_WIDTH * length}px` }
+  const shadowStyle = (/** @param {any} length */ (length) =>
+    isEditMode ? null : { width: `${CHART_ICON_WIDTH * length}px` })
 
   const chartLeftShadowStyle = shadowStyle(chartLeftControls.length)
   const chartRightShadowStyle = shadowStyle(chartRightControls.length)

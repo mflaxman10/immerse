@@ -13,8 +13,9 @@ import { initialSqlNotebookState } from "components/sql-notebook/redux/sql-noteb
 
 import { RESET_APP_STATE } from "constants/action-types"
 
+/** @param {any} reducer */
 export default function resetAppState(reducer) {
-  return (state, action) => {
+  return /** @param {any} state @param {any} action */ (state, action) => {
     if (action.type === RESET_APP_STATE) {
       return Object.assign({}, state, {
         dc: initialDCState,

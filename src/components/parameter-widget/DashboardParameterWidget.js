@@ -4,13 +4,13 @@
 import React from "react"
 import ParameterWidget from "components/parameter-widget"
 
-const DashboardParameterWidget = (props) => (
+const DashboardParameterWidget = (/** @param {any} props */ (props) => (
   <ParameterWidget
     {...{
       ...props,
       dashboardWidget: true
     }}
   />
-)
+))
 
 export default DashboardParameterWidget

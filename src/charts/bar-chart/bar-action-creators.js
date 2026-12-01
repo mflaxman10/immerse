@@ -37,6 +37,7 @@ export const REMOVE_BAR_CHART_FILTER = "REMOVE_BAR_CHART_FILTER"
 
 const DEFAULT_NUM_OF_LINES = 5 // [SCAFFOLDING]: Remove this? Used below in preFlight
 
+/** @param {any} id */
 export function destroyChart(id) {
   return {
     type: DESTROY_CHART,
@@ -44,6 +45,7 @@ export function destroyChart(id) {
   }
 }
 
+/** @param {any} id @param {any} label */
 export function setXAxisLabel(id, label) {
   return {
     type: SET_BAR_CHART_X_AXIS_LABEL,
@@ -52,6 +54,7 @@ export function setXAxisLabel(id, label) {
   }
 }
 
+/** @param {any} id @param {any} label */
 export function setYAxisLabel(id, label) {
   return {
     type: SET_BAR_CHART_Y_AXIS_LABEL,
@@ -60,6 +63,7 @@ export function setYAxisLabel(id, label) {
   }
 }
 
+/** @param {any} id @param {any} bin */
 export function setBinning(id, bin) {
   return {
     type: SET_BAR_CHART_BINNING,
@@ -68,6 +72,7 @@ export function setBinning(id, bin) {
   }
 }
 
+/** @param {any} id @param {any} param1 */
 export function setAutoBin(id, { isSelected }) {
   // TO DO: reducer
   return {
@@ -77,6 +82,7 @@ export function setAutoBin(id, { isSelected }) {
   }
 }
 
+/** @param {any} id @param {any} extent */
 export function setXAxisDomain(id, extent) {
   return {
     type: SET_BAR_CHART_X_AXIS_DOMAIN,
@@ -85,6 +91,7 @@ export function setXAxisDomain(id, extent) {
   }
 }
 
+/** @param {any} id @param {any} extent */
 export function setYAxisDomain(id, extent) {
   return {
     type: SET_BAR_CHART_Y_AXIS_DOMAIN,
@@ -93,6 +100,7 @@ export function setYAxisDomain(id, extent) {
   }
 }
 
+/** @param {any} id @param {any} isLocked */
 export function toggleXDomainLock(id, isLocked) {
   return {
     type: TOGGLE_BAR_CHART_X_DOMAIN_LOCK,
@@ -101,6 +109,7 @@ export function toggleXDomainLock(id, isLocked) {
   }
 }
 
+/** @param {any} id @param {any} isLocked @param {any} extent */
 export function toggleYDomainLock(id, isLocked, extent) {
   return {
     type: TOGGLE_BAR_CHART_Y_DOMAIN_LOCK,
@@ -110,6 +119,7 @@ export function toggleYDomainLock(id, isLocked, extent) {
   }
 }
 
+/** @param {any} id */
 export function requestData(id) {
   return {
     type: REQUEST_BAR_CHART_DATA,
@@ -117,6 +127,7 @@ export function requestData(id) {
   }
 }
 
+/** @param {any} data @param {any} id */
 export function receiveData(data, id) {
   return {
     type: RECEIVE_BAR_CHART_DATA,
@@ -127,6 +138,7 @@ export function receiveData(data, id) {
 }
 
 // not currently used, is it necessary to have a separate error handler for stacked bar & line2?
+/** @param {any} error @param {any} id */
 export function receiveError(error, id) {
   return {
     type: RECEIVE_ERROR,
@@ -136,6 +148,7 @@ export function receiveError(error, id) {
   }
 }
 
+/** @param {any} id @param {any} index */
 export function enableBarChartDimension(id, index) {
   return {
     type: ENABLE_BAR_CHART_DIMENSION,
@@ -144,6 +157,7 @@ export function enableBarChartDimension(id, index) {
   }
 }
 
+/** @param {any} id @param {any} index */
 export function disableBarChartDimension(id, index) {
   return {
     type: DISABLE_BAR_CHART_DIMENSION,
@@ -152,6 +166,7 @@ export function disableBarChartDimension(id, index) {
   }
 }
 
+/** @param {any} id @param {any} index */
 export function enableBarChartMeasure(id, index) {
   return {
     type: ENABLE_BAR_CHART_MEASURE,
@@ -160,6 +175,7 @@ export function enableBarChartMeasure(id, index) {
   }
 }
 
+/** @param {any} id @param {any} index */
 export function disableBarChartMeasure(id, index) {
   return {
     type: DISABLE_BAR_CHART_MEASURE,
@@ -168,26 +184,31 @@ export function disableBarChartMeasure(id, index) {
   }
 }
 
+/** @param {any} chartId @param {any} filterString */
 export function setChartFilterString(chartId, filterString) {
-  return (dispatch) => {
+  return (/** @param {any} dispatch */ (dispatch) => {
     dispatch(updateChart(chartId, { filterString }))
-  }
+  })
 }
 
+/** @param {any} chartId */
 export function clearChartFilterString(chartId) {
-  return (dispatch) => {
+  return (/** @param {any} dispatch */ (dispatch) => {
     dispatch(updateChart(chartId, { filterString: null, filters: [] }))
-  }
+  })
 }
 
+/** @param {any} chartId @param {any} value */
 export function addChartFilter(chartId, value) {
   return addBarChartFilter(chartId, value)
 }
 
+/** @param {any} chartId @param {any} value */
 export function removeChartFilter(chartId, value) {
   return removeBarChartFilter(chartId, value)
 }
 
+/** @param {any} id */
 export function resetColors(id) {
   return {
     type: RESET_BAR_CHART_COLORS,
@@ -195,14 +216,16 @@ export function resetColors(id) {
   }
 }
 
+/** @param {any} querySpec @param {any} queuedConnector */
 function getTopN(querySpec, queuedConnector) {
   const query = genTopKSQL({ ...querySpec })
 
   return queuedConnector
     .queryAsync(query, {}, "genTopKSQL")
-    .then((data) => data.map((o) => o.key0).slice(0, DEFAULT_NUM_OF_LINES))
+    .then((/** @param {any} data */ (data) => data.map((/** @param {any} o */ (o) => o.key0)).slice(0, DEFAULT_NUM_OF_LINES)))
 }
 
+/** @param {any} querySpec @param {any} queuedConnector @param {any} colorGroupsShouldReset */
 function preFlight(querySpec, queuedConnector, colorGroupsShouldReset) {
   if (querySpec.dimensions[1].value) {
     if (
@@ -219,13 +242,14 @@ function preFlight(querySpec, queuedConnector, colorGroupsShouldReset) {
   }
 }
 
+/** @param {any} id @param {any} topN @param {any} querySpec @param {any} configSpec @param {any} dispatch */
 function colorSideEffects(id, topN, querySpec, configSpec, dispatch) {
   if (topN && topN.length) {
     dispatch(
-      SelectorActions.updateSelectorAction(id, "dimensions", 1, (dim) => ({
+      SelectorActions.updateSelectorAction(id, "dimensions", 1, (/** @param {any} dim */ (dim) => ({
         ...dim,
         topN
-      }))
+      })))
     )
     dispatch(
       addCustomColorDomain(id, querySpec.dimensions[1].value, topN, "other")
@@ -242,8 +266,9 @@ function colorSideEffects(id, topN, querySpec, configSpec, dispatch) {
 // format is { [chartId]: number }, where number is unique per request
 const fetchesInFlight = {}
 
+/** @param {any} querySpec @param {any} configSpec @param {any} id @param {any} colorGroupsShouldReset */
 export function fetchData(querySpec, configSpec, id, colorGroupsShouldReset) {
-  return (dispatch, _getState, services) => {
+  return /** @param {any} dispatch @param {any} _getState @param {any} services */ (dispatch, _getState, services) => {
     const connector = services.get("DbCon")
     const dashboardId = _getState().dashboard.id
     const queuedConnector = createQueuedConnector({
@@ -253,15 +278,16 @@ export function fetchData(querySpec, configSpec, id, colorGroupsShouldReset) {
       tableName: querySpec.dataSource
     })
 
-    let topNCache = null
+    /** @type {any} */
+let topNCache = null
 
-    const currentFetchEpoch = (fetchesInFlight[id] || 0) + 1
-    fetchesInFlight[id] = currentFetchEpoch
+    const currentFetchEpoch = (/** @type {any} */(fetchesInFlight)[id] || 0) + 1
+    ;/** @type {any} */(fetchesInFlight)[id] = currentFetchEpoch
 
     dispatch(requestData(id))
 
     return preFlight(querySpec, queuedConnector, colorGroupsShouldReset)
-      .then((topN) => {
+      .then((/** @param {any} topN */ (topN) => {
         const query = genSQL({
           ...querySpec,
           groups: topN,
@@ -271,41 +297,41 @@ export function fetchData(querySpec, configSpec, id, colorGroupsShouldReset) {
 
         // If in-flight epoch is newer, another request came in before this one returned.
         // So just ignore the results and bail.
-        if (fetchesInFlight[id] === currentFetchEpoch) {
+        if (/** @type {any} */(fetchesInFlight)[id] === currentFetchEpoch) {
           return queuedConnector.queryAsync(query)
         } else {
           return []
         }
-      })
-      .then((_data) => {
+      }))
+      .then((/** @param {any} _data */ (_data) => {
         // If in-flight epoch is newer, another request came in before this one returned.
         // So just ignore the results and bail.
-        if (fetchesInFlight[id] === currentFetchEpoch) {
+        if (/** @type {any} */(fetchesInFlight)[id] === currentFetchEpoch) {
           let data = []
 
           if (_data && _data.length && _data[0].key1) {
             data = _data.filter(
-              (d) =>
+              (/** @param {any} d */ (d) =>
                 typeof d.key1 !== "undefined" &&
                 d.key1 !== "undefined" &&
-                d.key1 !== null
+                d.key1 !== null)
             )
           } else {
             data = _data.slice()
           }
 
-          data.forEach((d) => {
+          data.forEach((/** @param {any} d */ (d) => {
             if (d.key1 === "other") {
               d.key1 = CHARTS_DEFAULT_OTHER_ALIASES.other
             }
-          })
+          }))
 
           colorSideEffects(id, topNCache, querySpec, configSpec, dispatch)
           dispatch(receiveData(data, id))
         }
-      })
-      .catch((error) => {
+      }))
+      .catch((/** @param {any} error */ (error) => {
         dispatch(setAppError(RECEIVE_BAR_CHART_DATA_ERROR, error))
-      })
+      }))
   }
 }

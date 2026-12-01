@@ -3,7 +3,7 @@
 
 import { useCurrentFilterSet } from "./useCurrentFilterSet"
 
-export const useInternalCrossfilterId = ({
+export const useInternalCrossfilterId = (/** @param {any} param0 */ ({
   chartId,
   name = "crossfilter",
   useGeneratedInternalId = true
@@ -12,4 +12,4 @@ export const useInternalCrossfilterId = ({
   return useGeneratedInternalId
     ? `${chartId}/${name}/${currentFilterSet.id}`
     : name
-}
+})

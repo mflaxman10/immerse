@@ -25,6 +25,7 @@ import Services from "../services/immerse"
 import { noop } from "../utils/helpers"
 import { clearRefreshListener } from "../actions/refresh-action-creators"
 
+/** @param {any} action */
 export function* handleRouting(action) {
   const LOGO_URL = yield select(
     ({
@@ -85,6 +86,7 @@ function* handleHome() {
   yield put(navigateToDashboardsList())
 }
 
+/** @param {any} action */
 function* handleAbout(action) {
   yield put(showModal(action.specs))
 }

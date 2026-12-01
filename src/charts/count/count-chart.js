@@ -10,7 +10,8 @@ import promisifyChartCreation from "charts/utils/promisify-chart-creation"
 import specificChartUpdates from "charts/utils/specific-chart-updates"
 import { getTablesForDataSource } from "components/join-manager/utils"
 
-const getCountChart = (node, chartSpec, crossfilter, connector) => {
+const getCountChart = /** @param {any} node @param {any} chartSpec @param {any} crossfilter @param {any} connector */
+(node, chartSpec, crossfilter, connector) => {
   const tables = getTablesForDataSource(chartSpec.dataSource)
   const CountChart = dc.countWidget(node, tables)
   CountChart.countLabel("")
@@ -23,8 +24,9 @@ const getCountChart = (node, chartSpec, crossfilter, connector) => {
   return CountChart
 }
 
+/** @param {any} crossfilter */
 export function createCountChart(crossfilter) {
-  return (chartSpec, node, callback) => {
+  return /** @param {any} chartSpec @param {any} node @param {any} callback */ (chartSpec, node, callback) => {
     const connector = Services.get("DbCon")
     // If a crossfilter instance doesn't already exist, bootstrap one. This can
     // happen if the user creates a dashboard filter before creating a chart.
@@ -62,7 +64,7 @@ export function createCountChart(crossfilter) {
           const CountChart = getCountChart(node, chartSpec, cf, connector)
           return callback(null, CountChart)
         })
-        .catch((e) => callback(e))
+        .catch((/** @param {any} e */ (e) => callback(e)))
     }
 
     try {

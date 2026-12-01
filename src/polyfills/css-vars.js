@@ -38,9 +38,9 @@ const cssVarPoly = {
       document.querySelector("body").classList.add("cssvars-polyfilled")
     }
 
-    cssVarPoly.ratifiedVars = {}
-    cssVarPoly.varsByBlock = {}
-    cssVarPoly.oldCSS = {}
+    ;/** @type {any} */(cssVarPoly).ratifiedVars = {}
+    ;/** @type {any} */(cssVarPoly).varsByBlock = {}
+    ;/** @type {any} */(cssVarPoly).oldCSS = {}
 
     // start things off
     cssVarPoly.findCSS()
@@ -60,46 +60,48 @@ const cssVarPoly = {
     ;[].forEach.call(styleBlocks, (block) => {
       // console.log(block.nodeName);
       let theCSS
-      if (block.nodeName === "STYLE") {
+      if (/** @type {any} */(block).nodeName === "STYLE") {
         // console.log("style");
-        theCSS = block.innerHTML
+        theCSS = /** @type {any} */(block).innerHTML
         cssVarPoly.findSetters(theCSS, counter)
-      } else if (block.nodeName === "LINK") {
+      } else if (/** @type {any} */(block).nodeName === "LINK") {
         // console.log("link");
         cssVarPoly.getLink(
-          block.getAttribute("href"),
+          /** @type {any} */(block).getAttribute("href"),
           counter,
-          (counter, request) => {
+          /** @param {any} counter @param {any} request */
+(counter, request) => {
             cssVarPoly.findSetters(request.responseText, counter)
-            cssVarPoly.oldCSS[counter] = request.responseText
+            ;/** @type {any} */(cssVarPoly).oldCSS[counter] = request.responseText
             cssVarPoly.updateCSS()
           }
         )
         theCSS = ""
       }
       // save off the CSS to parse through again later. the value may be empty for links that are waiting for their ajax return, but this will maintain the order
-      cssVarPoly.oldCSS[counter] = theCSS
+      ;/** @type {any} */(cssVarPoly).oldCSS[counter] = theCSS
       counter++
     })
   },
 
   // find all the "--variable: value" matches in a provided block of CSS and add them to the master list
-  findSetters(theCSS, counter) {
+  /** @param {any} theCSS @param {any} counter */
+findSetters(theCSS, counter) {
     // console.log(theCSS);
-    cssVarPoly.varsByBlock[counter] = theCSS.match(/(--.+:.+;)/g) || []
+    ;/** @type {any} */(cssVarPoly).varsByBlock[counter] = theCSS.match(/(--.+:.+;)/g) || []
   },
 
   // run through all the CSS blocks to update the variables and then inject on the page
   updateCSS() {
     // first lets loop through all the variables to make sure later vars trump earlier vars
-    cssVarPoly.ratifySetters(cssVarPoly.varsByBlock)
+    cssVarPoly.ratifySetters(/** @type {any} */(cssVarPoly).varsByBlock)
 
     // loop through the css blocks (styles and links)
-    for (const curCSSID in cssVarPoly.oldCSS) {
+    for (const curCSSID in /** @type {any} */(cssVarPoly).oldCSS) {
       // console.log("curCSS:",oldCSS[curCSSID]);
       const newCSS = cssVarPoly.replaceGetters(
-        cssVarPoly.oldCSS[curCSSID],
-        cssVarPoly.ratifiedVars
+        /** @type {any} */(cssVarPoly).oldCSS[curCSSID],
+        /** @type {any} */(cssVarPoly).ratifiedVars
       )
       // put it back into the page
       // first check to see if this block exists already
@@ -118,7 +120,8 @@ const cssVarPoly = {
   },
 
   // parse a provided block of CSS looking for a provided list of variables and replace the --var-name with the correct value
-  replaceGetters(curCSS, varList) {
+  /** @param {any} curCSS @param {any} varList */
+replaceGetters(curCSS, varList) {
     // console.log(varList);
     for (const theVar in varList) {
       // console.log(theVar);
@@ -135,11 +138,11 @@ const cssVarPoly = {
       const matches = curCSS.match(getterRegex2)
       if (matches) {
         // console.log("matches",matches);
-        matches.forEach((match) => {
+        matches.forEach((/** @param {any} match */ (match) => {
           // console.log(match.match(/var\(.+,\s*(.+)\)/))
           // find the fallback within the getter
           curCSS = curCSS.replace(match, match.match(/var\(.+,\s*(.+)\)/)[1])
-        })
+        }))
       }
 
       // curCSS = curCSS.replace(getterRegex2,varList[theVar]);
@@ -149,26 +152,28 @@ const cssVarPoly = {
   },
 
   // determine the css variable name value pair and track the latest
-  ratifySetters(varList) {
+  /** @param {any} varList */
+ratifySetters(varList) {
     // console.log("varList:",varList);
     // loop through each block in order, to maintain order specificity
     for (const curBlock in varList) {
       const curVars = varList[curBlock]
       // console.log("curVars:",curVars);
       // loop through each var in the block
-      curVars.forEach((theVar) => {
+      curVars.forEach((/** @param {any} theVar */ (theVar) => {
         // console.log(theVar);
         // split on the name value pair separator
         const matches = theVar.split(/:\s*/)
         // put it in an object based on the varName. Each time we do this it will override a previous use and so will always have the last set be the winner
         // 0 = the name, 1 = the value, strip off the ; if it is there
-        cssVarPoly.ratifiedVars[matches[0]] = matches[1].replace(/;/, "")
-      })
+        ;/** @type {any} */(cssVarPoly).ratifiedVars[matches[0]] = matches[1].replace(/;/, "")
+      }))
     }
   },
 
   // get the CSS file (same domain for now)
-  getLink(url, counter, success) {
+  /** @param {any} url @param {any} counter @param {any} success */
+getLink(url, counter, success) {
     const request = new XMLHttpRequest()
     request.open("GET", url, true)
     request.overrideMimeType("text/css;")

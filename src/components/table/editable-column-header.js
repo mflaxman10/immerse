@@ -12,14 +12,14 @@ import cx from "classnames"
 import Icon from "components/icon/icon"
 import { updateColumnName } from "actions/importer-action-creators"
 
-export const getDefaultWidth = (numOfLetters) => {
+export const getDefaultWidth = (/** @param {any} numOfLetters */ (numOfLetters) => {
   const lettersToPixelsLength = numOfLetters * LETTER_PIXEL_SIZE
   if (lettersToPixelsLength < MIN_INPUT_BOX_SIZE) {
     return `${MIN_INPUT_BOX_SIZE}px`
   } else {
     return `${lettersToPixelsLength}px`
   }
-}
+})
 
 const propTypes = {
   dispatch: PropTypes.func,
@@ -29,20 +29,20 @@ const propTypes = {
 }
 
 export class EditableColumnHeader extends Component {
-  onSubmit = (e) => {
+  onSubmit = (/** @param {any} e */ (e) => {
     e.preventDefault()
     this.input.blur()
-  }
+  })
 
-  onChange = ({ target: { value } }) => {
+  onChange = (/** @param {any} param0 */ ({ target: { value } }) => {
     const { dispatch, columnId } = this.props
 
     dispatch(updateColumnName(value, columnId))
-  }
+  })
 
-  setInputRef = (n) => {
+  setInputRef = (/** @param {any} n */ (n) => {
     this.input = n
-  }
+  })
 
   render() {
     const { isNotValid, columnName } = this.props
@@ -55,7 +55,7 @@ export class EditableColumnHeader extends Component {
             className={cx("editable-column-header", {
               invalid: isNotValid
             })}
-            onBlur={this.onBlur}
+            onBlur={/** @type {any} */(this).onBlur}
             onChange={this.onChange}
             placeholder="Column Name..."
             ref={this.setInputRef}

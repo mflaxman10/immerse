@@ -32,20 +32,20 @@ import {
   INFO as INFO_MODAL_TYPE
 } from "constants/modal-types"
 
-export const getDashboardsRequest = ({ hideLoadingOverlay }) => ({
+export const getDashboardsRequest = (/** @param {any} param0 */ ({ hideLoadingOverlay }) => ({
   type: GET_DASHBOARDS_REQUEST,
   hideLoadingOverlay
-})
+}))
 
-export const getDashboardsError = (error) => ({
+export const getDashboardsError = (/** @param {any} error */ (error) => ({
   type: GET_DASHBOARDS_ERROR,
   error
-})
+}))
 
-export const getDashboardsSuccess = (response) => ({
+export const getDashboardsSuccess = (/** @param {any} response */ (response) => ({
   type: GET_DASHBOARDS_SUCCESS,
   response
-})
+}))
 
 export const confirmGetDashboardsError = () => ({
   type: CONFIRM_GET_DASHBOARDS_ERROR
@@ -56,14 +56,14 @@ export const confirmLoadDashboardDataAccessError = () => ({
 })
 
 export function getDashboards({ hideLoadingOverlay } = {}) {
-  return (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ (dispatch, getState, services) => {
     dispatch(getDashboardsRequest({ hideLoadingOverlay }))
     return services
       .get("DbCon")
       .getDashboardsAsync()
-      .then((dashboards) => {
+      .then((/** @param {any} dashboards */ (dashboards) => {
         // parse formatted names if present
-        const dashboardsWithFormattedTitle = dashboards.map((dashboard) => {
+        const dashboardsWithFormattedTitle = dashboards.map((/** @param {any} dashboard */ (dashboard) => {
           if (
             !dashboard.dashboard_metadata ||
             !dashboard.dashboard_metadata.includes("dashboard_name_formatted")
@@ -80,18 +80,18 @@ export function getDashboards({ hideLoadingOverlay } = {}) {
           }
 
           return { ...dashboard, dashboard_name_formatted }
-        })
+        }))
 
         dispatch(getDashboardsSuccess(dashboardsWithFormattedTitle))
-      })
-      .catch((error) => {
+      }))
+      .catch((/** @param {any} error */ (error) => {
         dispatch(getDashboardsError(error))
-      })
+      }))
   }
 }
 
 export function initializeDashboard() {
-  return (dispatch, getState) => {
+  return /** @param {any} dispatch @param {any} getState */ (dispatch, getState) => {
     dispatch({
       type: TRACK_INITIALIZE_DASHBOARD
     })
@@ -99,10 +99,10 @@ export function initializeDashboard() {
   }
 }
 
-export const deleteDashboardRequest = (id) => ({
+export const deleteDashboardRequest = (/** @param {any} id */ (id) => ({
   type: DELETE_DASHBOARD_REQUEST,
   id
-})
+}))
 
 export const deleteDashboardError = () => ({
   type: DELETE_DASHBOARD_ERROR
@@ -112,17 +112,18 @@ export const confirmDeleteDashboardError = () => ({
   type: CONFIRM_DELETE_DASHBOARD_ERROR
 })
 
-export const deleteDashboardSuccess = (id) => (dispatch) => {
+export const deleteDashboardSuccess = (/** @param {any} id */ (id) => (/** @param {any} dispatch */ (dispatch) => {
   dispatch({ type: DELETE_DASHBOARD_DONE })
   dispatch(
     delay(() => {
       dispatch({ type: DELETE_DASHBOARD_SUCCESS, id })
     }, MS_IN_HALF_SECONDS)
   )
-}
+}))
 
+/** @param {any} id */
 export function deleteDashboard(id) {
-  return (dispatch, getState, services) => {
+  return /** @param {any} dispatch @param {any} getState @param {any} services */ (dispatch, getState, services) => {
     dispatch(deleteDashboardRequest(id))
     return services
       .get("DbCon")
@@ -132,26 +133,27 @@ export function deleteDashboard(id) {
   }
 }
 
-export const toggleDashboard = (id) => ({
+export const toggleDashboard = (/** @param {any} id */ (id) => ({
   type: TOGGLE_DASHBOARD,
   id
-})
+}))
 
-export const selectAllDashboardsInList = (ids) => ({
+export const selectAllDashboardsInList = (/** @param {any} ids */ (ids) => ({
   type: SELECT_ALL_DASHBOARDS_IN_LIST,
   ids
-})
+}))
 
-export const deselectAllDashboardsInList = (ids) => ({
+export const deselectAllDashboardsInList = (/** @param {any} ids */ (ids) => ({
   type: DESELECT_ALL_DASHBOARDS_IN_LIST,
   ids
-})
+}))
 
 export const clearAllDashboardSelections = () => ({
   type: CLEAR_ALL_DASHBOARD_SELECTIONS
 })
 
-export const bulkExport = () => async (dispatch, getState) => {
+export const bulkExport = () => /** @param {any} dispatch @param {any} getState */
+async (dispatch, getState) => {
   const ids = Array.from(getState().dashboards.selected)
   if (ids.length > 0) {
     dispatch(modalLoading(`Exporting ${ids.length} dashboards...`))
@@ -182,12 +184,13 @@ export const bulkExport = () => async (dispatch, getState) => {
   }
 }
 
-export const bulkShare = (sharedUsersList) => async (
+export const bulkShare = (/** @param {any} sharedUsersList */ (sharedUsersList) => /** @param {any} dispatch @param {any} getState @param {any} services */
+async (
   dispatch,
   getState,
   services
 ) => {
-  const grantList = sharedUsersList.map((user) => user.id)
+  const grantList = sharedUsersList.map((/** @param {any} user */ (user) => user.id))
   const ids = Array.from(getState().dashboards.selected)
   if (grantList.length > 0 && ids.length > 0) {
     const numDashboardsText =
@@ -230,14 +233,15 @@ export const bulkShare = (sharedUsersList) => async (
       )
     }
   }
-}
+})
 
-export const bulkUnshare = (sharedUsersList) => async (
+export const bulkUnshare = (/** @param {any} sharedUsersList */ (sharedUsersList) => /** @param {any} dispatch @param {any} getState @param {any} services */
+async (
   dispatch,
   getState,
   services
 ) => {
-  const grantList = sharedUsersList.map((user) => user.id)
+  const grantList = sharedUsersList.map((/** @param {any} user */ (user) => user.id))
   const ids = Array.from(getState().dashboards.selected)
   if (grantList.length > 0 && ids.length > 0) {
     const numDashboardsText =
@@ -280,9 +284,10 @@ export const bulkUnshare = (sharedUsersList) => async (
       )
     }
   }
-}
+})
 
-export const bulkDelete = () => async (dispatch, getState, services) => {
+export const bulkDelete = () => /** @param {any} dispatch @param {any} getState @param {any} services */
+async (dispatch, getState, services) => {
   const ids = Array.from(getState().dashboards.selected)
   if (ids.length > 0) {
     const numDashboardsText =

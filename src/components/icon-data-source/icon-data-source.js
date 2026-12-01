@@ -10,6 +10,7 @@ IconDataSource.propTypes = {
   viewBox: PropTypes.string
 }
 
+/** @param {any} props */
 export default function IconDataSource(props) {
   return (
     <div className="data-source-icon-container">

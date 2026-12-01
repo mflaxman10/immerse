@@ -14,7 +14,7 @@ import {
 
 import Line2ChartSettings from "./line2-chart-settings"
 
-const ComboChartSettings = (props) => {
+const ComboChartSettings = (/** @param {any} props */ (props) => {
   const onValueChangeWithPercentageView = useOnValueChangeWithPercentageView(
     props.id,
     props.dispatch,
@@ -60,6 +60,6 @@ const ComboChartSettings = (props) => {
       onUnlockTopN={onUnlockTopN}
     />
   )
-}
+})
 
 export default ComboChartSettings

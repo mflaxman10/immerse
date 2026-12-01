@@ -45,7 +45,7 @@ describe("SelectorActionCreators", () => {
         {},
         1
       )(dispatch, getState).then(() => {
-        expect(dispatch).to.have.been.called.with.a("function")
+        ;/** @type {any} */(expect(dispatch).to.have.been).called.with.a("function")
       })
     })
 
@@ -87,7 +87,7 @@ describe("SelectorActionCreators", () => {
         {},
         1
       )(dispatch, getState).then(() => {
-        expect(dispatch).to.have.been.called.with.a("function")
+        ;/** @type {any} */(expect(dispatch).to.have.been).called.with.a("function")
       })
     })
 

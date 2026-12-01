@@ -192,9 +192,9 @@ describe("Load Dashboard Reducer", () => {
           raw: initialState
         },
         dc: normalizeDCState(
-          initialState.dashboard,
-          initialState.dc,
-          initialState.charts
+          /** @type {any} */(initialState).dashboard,
+          /** @type {any} */(initialState).dc,
+          /** @type {any} */(initialState).charts
         )(initialDCState),
         ui: initialUIState
       })
@@ -221,9 +221,9 @@ describe("Load Dashboard Reducer", () => {
           owner: undefined
         },
         dc: normalizeDCState(
-          initialState.dashboard,
-          initialState.dc,
-          initialState.charts
+          /** @type {any} */(initialState).dashboard,
+          /** @type {any} */(initialState).dc,
+          /** @type {any} */(initialState).charts
         )(initialDCState),
         ui: initialUIState
       })
@@ -231,7 +231,7 @@ describe("Load Dashboard Reducer", () => {
   })
 
   it("should remove chart with id 0", () => {
-    expect(initialState.charts.hasOwnProperty("0")).toEqual(true)
+    expect(/** @type {any} */(initialState).charts.hasOwnProperty("0")).toEqual(true)
     const state = loadDashboardReducer(initialState, {
       type: LOAD_DASHBOARD_SUCCESS,
       dashboardState: initialState
@@ -240,8 +240,8 @@ describe("Load Dashboard Reducer", () => {
   })
 
   it("should update charts to use object sortColumn", () => {
-    expect(initialState.charts["1"].sortColumn).toEqual("val")
-    expect(initialState.charts["1"].ordering).toEqual("asc")
+    expect(/** @type {any} */(initialState).charts["1"].sortColumn).toEqual("val")
+    expect(/** @type {any} */(initialState).charts["1"].ordering).toEqual("asc")
     const state = loadDashboardReducer(initialState, {
       type: LOAD_DASHBOARD_SUCCESS,
       dashboardState: initialState
@@ -251,7 +251,7 @@ describe("Load Dashboard Reducer", () => {
   })
 
   it("should not update sortColumn on unsorted/able charts", () => {
-    expect(initialState.charts["2"].sortColumn).toEqual(null)
+    expect(/** @type {any} */(initialState).charts["2"].sortColumn).toEqual(null)
     const state = loadDashboardReducer(initialState, {
       type: LOAD_DASHBOARD_SUCCESS,
       dashboardState: initialState
@@ -260,7 +260,7 @@ describe("Load Dashboard Reducer", () => {
   })
 
   it("should remove ordering from charts", () => {
-    expect(initialState.charts["1"].ordering).toEqual("asc")
+    expect(/** @type {any} */(initialState).charts["1"].ordering).toEqual("asc")
     const state = loadDashboardReducer(initialState, {
       type: LOAD_DASHBOARD_SUCCESS,
       dashboardState: initialState
@@ -277,9 +277,9 @@ describe("Load Dashboard Reducer", () => {
   })
 
   it("should migrate noncustom colors when no savedColors", () => {
-    initialState.charts[1].color.type = "solid"
-    expect(initialState.charts[1].color).toEqual({ type: "solid" })
-    expect(initialState.charts[1].savedColors).toBeUndefined()
+    ;/** @type {any} */(initialState).charts[1].color.type = "solid"
+    expect(/** @type {any} */(initialState).charts[1].color).toEqual({ type: "solid" })
+    expect(/** @type {any} */(initialState).charts[1].savedColors).toBeUndefined()
     const newState = loadDashboardReducer(initialState, {
       type: LOAD_DASHBOARD_SUCCESS,
       dashboardState: initialState
@@ -290,17 +290,17 @@ describe("Load Dashboard Reducer", () => {
   })
 
   it("should migrate custom colors when no savedColors", () => {
-    initialState.charts[1].color = {
+    ;/** @type {any} */(initialState).charts[1].color = {
       type: "ordinal",
       customDomain: ["en", "es"]
     }
-    initialState.charts[1].measures[3] = {
+    ;/** @type {any} */(initialState).charts[1].measures[3] = {
       name: "color",
       value: "lang",
       scaleType: "categorical",
       originIndex: 3
     }
-    expect(initialState.charts[1].savedColors).toBeUndefined()
+    expect(/** @type {any} */(initialState).charts[1].savedColors).toBeUndefined()
     const newState = loadDashboardReducer(initialState, {
       type: LOAD_DASHBOARD_SUCCESS,
       dashboardState: initialState
@@ -440,7 +440,7 @@ describe("replaceValuesIfTimeStamp", () => {
     maxBinSize: 250
   }
   it("should replace values if timestamp", () => {
-    dimension.type = "TIMESTAMP"
+    ;/** @type {any} */(dimension).type = "TIMESTAMP"
     expect(replaceValuesIfTimeStamp(dimension)).toEqual(
       convertDateStringsToDateObjects(dimension)
     )
@@ -459,7 +459,7 @@ describe("replaceValuesIfTimeStamp", () => {
   })
 
   it("should replace values if date", () => {
-    dimension.type = "DATE"
+    ;/** @type {any} */(dimension).type = "DATE"
     expect(replaceValuesIfTimeStamp(dimension)).toEqual(
       convertDateStringsToDateObjects(dimension)
     )
@@ -478,7 +478,7 @@ describe("replaceValuesIfTimeStamp", () => {
   })
 
   it("should just return value if not timestamp or date", () => {
-    dimension.type = "STRING"
+    ;/** @type {any} */(dimension).type = "STRING"
     expect(replaceValuesIfTimeStamp(dimension)).toEqual(dimension)
   })
 })
@@ -613,7 +613,7 @@ describe("checkForCustomBasemap", () => {
     })
 
     expect(typeof value).toEqual("object")
-    expect(value.sources.countries.type).toEqual("geojson")
-    expect(value.layers.map((l) => l.id)).toContain("countries")
+    expect(/** @type {any} */(value).sources.countries.type).toEqual("geojson")
+    expect(/** @type {any} */(value).layers.map((/** @param {any} l */ (l) => l.id))).toContain("countries")
   })
 })

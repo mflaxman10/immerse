@@ -93,7 +93,7 @@ const queryString = window.location.search
   .split(/[;&]/)
   .map((pair) => pair.split(/=/))
   .reduce((query, [key, value]) => {
-    query[decodeURIComponent(key)] = decodeURIComponent(value)
+    ;/** @type {any} */(query)[decodeURIComponent(key)] = decodeURIComponent(value)
     return query
   }, {})
 
@@ -101,7 +101,7 @@ const queryString = window.location.search
 // be under an old key.
 FEATUREFLAG_DEFINITIONS.forEach((flag) => {
   // first of all, note that this is a valid feature flag.
-  valid_feature_flags[flag.key] = flag
+  ;/** @type {any} */(valid_feature_flags)[flag.key] = flag
 
   const flagMigration = retrieveFromLocalStorage(flag.migrate)
 
@@ -118,11 +118,11 @@ FEATUREFLAG_DEFINITIONS.forEach((flag) => {
   }
 
   // if we need to migrateVals, then do that.
-  if (flag.migrateVals && featureflags[flag.key] !== undefined) {
+  if (/** @type {any} */(flag).migrateVals && featureflags[flag.key] !== undefined) {
     let currentVal = featureflags[flag.key]
     const seenVals = new Set([currentVal])
-    while (flag.migrateVals[currentVal]) {
-      currentVal = flag.migrateVals[currentVal]
+    while (/** @type {any} */(flag).migrateVals[currentVal]) {
+      currentVal = /** @type {any} */(flag).migrateVals[currentVal]
       if (seenVals.has(currentVal)) {
         // eslint-disable-next-line
         console.error(
@@ -140,12 +140,12 @@ FEATUREFLAG_DEFINITIONS.forEach((flag) => {
 
   // next, if we have a default, set it as a default.
   if ("default" in flag) {
-    defaults[flag.key] = flag.default
+    ;/** @type {any} */(defaults)[flag.key] = flag.default
   }
 
   // if we want to expose this feature flag in the console, do so
   if (flag.console_function) {
-    window[flag.console_function] = (value) => {
+    window[flag.console_function] = (/** @param {any} value */ (value) => {
       const validated = parsedFlagValue(value, flag)
       if (validated === undefined) {
         // eslint-disable-next-line no-console
@@ -156,12 +156,12 @@ FEATUREFLAG_DEFINITIONS.forEach((flag) => {
       } else {
         return setFeatureFlag(flag.key, validated)
       }
-    }
+    })
   }
 
   // if the flag exposes itself as a query param AND we have a value, then use it.
-  if (flag.query_param && queryString[flag.query_param]) {
-    const value = parsedFlagValue(queryString[flag.query_param], flag)
+  if (flag.query_param && /** @type {any} */(queryString)[flag.query_param]) {
+    const value = parsedFlagValue(/** @type {any} */(queryString)[flag.query_param], flag)
     if (value !== undefined) {
       setFeatureFlag(flag.key, value)
     }
@@ -176,12 +176,12 @@ FEATUREFLAG_DEFINITIONS.forEach((flag) => {
 // of this method we will log out the flags, if we have the flag stating to do so.
 export function setDefaultFeatureFlags(newDefaults = {}) {
   Object.entries(newDefaults).forEach(([flag, value]) => {
-    defaults[flag] = value
-    serversJson[flag] = value
+    ;/** @type {any} */(defaults)[flag] = value
+    ;/** @type {any} */(serversJson)[flag] = value
   })
 
   // So now we can log out our available flags + their current values
-  if (getFeatureFlag(available_feature_flags.LOG_FEATURE_FLAGS)) {
+  if (getFeatureFlag(/** @type {any} */(available_feature_flags).LOG_FEATURE_FLAGS)) {
     logFeatureFlags()
   }
 }
@@ -216,17 +216,19 @@ function logFeatureFlags() {
   overridden or replaced. But that's a future item.
 */
 
+/** @param {any} keyPath */
 export function getFeatureFlag(keyPath) {
-  if (!valid_feature_flags[keyPath]) {
+  if (!/** @type {any} */(valid_feature_flags)[keyPath]) {
     throw Error(`getFeatureFlag on invalid flag : ${keyPath}`)
   }
   // if the keyPath is defined in featureflags, use it. Otherwise, use the default.
-  return keyPath in featureflags ? featureflags[keyPath] : defaults[keyPath]
+  return keyPath in featureflags ? featureflags[keyPath] : /** @type {any} */(defaults)[keyPath]
 }
 
 /* Checks if a feature flag was actually set, or if it will use a default value */
+/** @param {any} keyPath */
 export function isFeatureFlagSet(keyPath) {
-  if (!valid_feature_flags[keyPath]) {
+  if (!/** @type {any} */(valid_feature_flags)[keyPath]) {
     return false
   }
 
@@ -240,8 +242,9 @@ export function isFeatureFlagSet(keyPath) {
   const def = getFeatureFlagDefinition(keyPath)
 */
 
+/** @param {any} keyPath */
 export function getFeatureFlagDefinition(keyPath) {
-  if (!valid_feature_flags[keyPath]) {
+  if (!/** @type {any} */(valid_feature_flags)[keyPath]) {
     throw Error(`getFeatureFlag on invalid flag : ${keyPath}`)
   }
 
@@ -253,7 +256,8 @@ export function getFeatureFlagDefinition(keyPath) {
   admins can see super or user flags
   users can only see user flags
 */
-export const checkPermission = (flagPermission, myPermission) => {
+export const checkPermission = /** @param {any} flagPermission @param {any} myPermission */
+(flagPermission, myPermission) => {
   if (myPermission === "dev") {
     return true
   } else if (myPermission === "super" && flagPermission !== "dev") {
@@ -282,6 +286,7 @@ export const checkPermission = (flagPermission, myPermission) => {
 
 */
 
+/** @param {any} group */
 export function getFeatureFlagsInGroup(group, permission = "dev") {
   const groupRegex = new RegExp(`^${group}/`)
   return FEATUREFLAG_DEFINITIONS.filter(
@@ -313,8 +318,9 @@ export function getAllFeatureFlagGroups() {
   const group = groupForFlag("dev/SQLLogging") // group === "dev"
 */
 
+/** @param {any} keyPath */
 export function groupForFlag(keyPath) {
-  if (!valid_feature_flags[keyPath]) {
+  if (!/** @type {any} */(valid_feature_flags)[keyPath]) {
     throw Error(`setFeatureFlag on invalid flag : ${keyPath}`)
   }
 
@@ -328,8 +334,9 @@ export function groupForFlag(keyPath) {
   setFeatureFlag(keyPath, value)
 */
 
+/** @param {any} keyPath @param {any} value */
 export function setFeatureFlag(keyPath, value) {
-  if (!valid_feature_flags[keyPath]) {
+  if (!/** @type {any} */(valid_feature_flags)[keyPath]) {
     throw Error(`setFeatureFlag on invalid flag : ${keyPath}`)
   }
   featureflags[keyPath] = value
@@ -341,8 +348,8 @@ export function setFeatureFlag(keyPath, value) {
 function saveAllFeatureFlags() {
   const featureFlagString = JSON.stringify(
     Object.keys(featureflags).reduce((bucket, flag) => {
-      if (valid_feature_flags[flag] && !valid_feature_flags[flag].transient) {
-        bucket[flag] = featureflags[flag]
+      if (/** @type {any} */(valid_feature_flags)[flag] && !/** @type {any} */(valid_feature_flags)[flag].transient) {
+        ;/** @type {any} */(bucket)[flag] = featureflags[flag]
       }
       return bucket
     }, {})
@@ -359,6 +366,7 @@ function saveAllFeatureFlags() {
   with the default. Use with caution!
 */
 
+/** @param {any} keyPath */
 export function removeFeatureFlag(keyPath) {
   delete featureflags[keyPath]
   saveAllFeatureFlags()
@@ -366,6 +374,7 @@ export function removeFeatureFlag(keyPath) {
 
 // types are : number, boolean, dropdown
 // otherwise, by default it's a string. So anything's fair game.
+/** @param {any} value @param {any} flag */
 export function parsedFlagValue(value, flag) {
   if (value === undefined) {
     return value
@@ -387,7 +396,7 @@ export function parsedFlagValue(value, flag) {
 
     return undefined
   } else if (flag.type === "dropdown") {
-    const options = flag.options.map((option) => option.value)
+    const options = flag.options.map((/** @param {any} option */ (option) => option.value))
     if (options.includes(value)) {
       return value
     }

@@ -17,7 +17,8 @@ import { isUserExportDisabled } from "utils/user"
 
 const { ENABLE_CHART_IMAGE_EXPORT } = available_feature_flags
 
-export const exportAsImage = async (id, selector, exportId) => {
+export const exportAsImage = /** @param {any} id @param {any} selector @param {any} exportId */
+async (id, selector, exportId) => {
   const elementId = exportId || `chart${id}`
 
   const url = await getChartImageUrl(elementId, selector)
@@ -34,18 +35,18 @@ export const exportAsImage = async (id, selector, exportId) => {
   fakeLink.remove()
 }
 
-const exportChartWrapper = (chartId) => {
+const exportChartWrapper = (/** @param {any} chartId */ (chartId) => {
   const chartNumber = `chart${chartId}`
   const chartWrapper = document.getElementById(`${chartNumber}-wrapper`)
   exportAsImage("heavyai-chart-wrapper", () => chartWrapper, chartNumber)
-}
+})
 
 if (getFeatureFlag(ENABLE_CHART_IMAGE_EXPORT)) {
   registerChartAddon({
     type: "CHART_ADDON_EXPORT_AS_IMAGE",
     label: "Export as Image",
     icon: <Icon icon="photo_camera" />,
-    action: ({ chartId }) => exportChartWrapper(chartId),
-    userHasPermission: (roles) => !isUserExportDisabled(roles)
+    action: (/** @param {any} param0 */ ({ chartId }) => exportChartWrapper(chartId)),
+    userHasPermission: (/** @param {any} roles */ (roles) => !isUserExportDisabled(roles))
   })
 }

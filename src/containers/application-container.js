@@ -45,7 +45,8 @@ import { withMuiTheme } from "utils/with-theme"
 
 const { ENABLE_MOCK_CONNECTOR, GLOBAL_SIDE_NAV } = available_feature_flags
 
-const handleReturnOnLoginAction = (router, connection) => (dispatch) => {
+const handleReturnOnLoginAction = /** @param {any} router @param {any} connection */
+(router, connection) => (/** @param {any} dispatch */ (dispatch) => {
   const pathname = router && router.location && router.location.pathname
   const LOGIN_PATH = "/login"
 
@@ -62,7 +63,7 @@ const handleReturnOnLoginAction = (router, connection) => (dispatch) => {
 
     dispatch(returnOnLogin(returnPath))
   }
-}
+})
 
 class AppContainer extends PureComponent {
   static propTypes = {
@@ -72,7 +73,8 @@ class AppContainer extends PureComponent {
     ]).isRequired
   }
 
-  constructor(props) {
+  /** @param {any} props */
+constructor(props) {
     super(props)
     this.initializeApp(props)
   }
@@ -85,7 +87,8 @@ class AppContainer extends PureComponent {
     })
   }
 
-  async initializeApp(props) {
+  /** @param {any} props */
+async initializeApp(props) {
     const { dispatch, getState } = store
 
     const { connection, router } = getState()
@@ -93,7 +96,8 @@ class AppContainer extends PureComponent {
     // withRouter props
     const { history } = props
 
-    history.listen(async (location, action) => {
+    history.listen(/** @param {any} location @param {any} action */
+async (location, action) => {
       const {
         connection: { sessionInfo }
       } = getState()

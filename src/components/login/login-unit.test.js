@@ -7,7 +7,8 @@ import { mount } from "enzyme"
 import LoginPanel from "./login-panel"
 
 describe("Login Component", () => {
-  let wrapper = null
+  /** @type {any} */
+let wrapper = null
 
   const props = {
     error: false,
