@@ -52,6 +52,7 @@ export const initialSqlNotebookState: SqlNotebookState = {
   loading: true,
   cells: [],
   defaultAnalysisSources: [],
+  scrollToCellIndex: null,
   fastforwardDefault: Boolean(
     getFeatureFlag(available_feature_flags.IQ_FASTFORWARD)
   ),

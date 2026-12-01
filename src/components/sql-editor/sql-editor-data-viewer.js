@@ -13,7 +13,12 @@ SqlEditorDataViewer.propTypes = {
   selectedColumnIndex: PropTypes.number,
   shouldAdjustColWidth: PropTypes.bool,
   maxColWidth: PropTypes.number,
-  minColWidth: PropTypes.number
+  minColWidth: PropTypes.number,
+  minRowHeight: PropTypes.number,
+  charWidth: PropTypes.number,
+  lineHeight: PropTypes.number,
+  showColumnTypes: PropTypes.bool,
+  maxRowHeight: PropTypes.number
 }
 
 export default function SqlEditorDataViewer(props) {

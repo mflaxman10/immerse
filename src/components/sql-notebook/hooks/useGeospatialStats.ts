@@ -23,7 +23,7 @@ type StatQueryResults = [
 export const useGeospatialStats = (
   columnMetadata: ColumnMetadata
 ): [GeospatialStats, boolean, string | null] => {
-  const dbConRef = useRef()
+  const dbConRef = useRef<any>()
   const query = `
     SELECT
       MIN(ST_XMIN(${columnMetadata.value})) as minLon,
@@ -76,7 +76,7 @@ export const useGeospatialStats = (
           }
         ])
       })
-      .catch((e: Error) => {
+      .catch((e: Error & { error_message?: string }) => {
         setError(
           e?.message || e?.error_message || "Error fetching column summary"
         )

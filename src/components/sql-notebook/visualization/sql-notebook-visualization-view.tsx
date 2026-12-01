@@ -32,7 +32,7 @@ export const SqlNotebookVisualizationView: FC<ISqlNotebookVisualizationView> = (
             spec={vegaSpec}
             data={formattedVegaData}
             actions={false}
-            theme={isThemeDarkOrCustom(theme) ? "dark" : "default"}
+            theme={isThemeDarkOrCustom(theme) ? "dark" : undefined}
           />
         )}
       </div>

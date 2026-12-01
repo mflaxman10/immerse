@@ -8,7 +8,7 @@ import { useDispatch } from "react-redux"
 import cx from "classnames"
 import IconPlus from "components/svg-icons/icon-plus"
 import { useGuidanceSnippets } from "../redux/useGuidanceSnippets"
-import { GuidanceSnippet } from "../types"
+import { GuidanceSnippetWithMoment } from "../types"
 import { useIsGuidanceSnippetEditor } from "../hooks/useIsGuidanceSnippetEditor"
 import { sqlNotebookOpenGuidanceModal } from "../redux/sql-notebook-action-creators"
 import { GuidanceSnippetsList } from "./guidance-snippets-list"
@@ -59,7 +59,7 @@ export const GuidanceSnippetsPanel = () => {
       ) : (
         <GuidanceSnippetsList
           searchValue={searchValue}
-          onEdit={(snippet: GuidanceSnippet) => {
+          onEdit={(snippet: GuidanceSnippetWithMoment) => {
             dispatch(sqlNotebookOpenGuidanceModal(snippet.snippet_id))
           }}
         />

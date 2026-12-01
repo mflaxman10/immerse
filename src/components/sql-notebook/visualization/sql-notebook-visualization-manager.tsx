@@ -57,7 +57,10 @@ export const SqlNotebookVisualizationManager = ({
   }, [charts, resultData, selectedChart])
 
   const availableFields = useMemo(
-    () => (resultData ? aggregateFieldsByType(resultData.fields) : {}),
+    () =>
+      resultData
+        ? aggregateFieldsByType(resultData.fields)
+        : aggregateFieldsByType([]),
     [resultData]
   )
 

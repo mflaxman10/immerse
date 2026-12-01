@@ -27,7 +27,7 @@ import {
   getFeatureFlag
 } from "components/control-panel/featureflags"
 import { IItemAction } from "./row-action"
-import { Column } from "react-virtualized"
+import { ColumnBrowserRow } from "./column-list-item"
 
 // List of tables
 export const SqlNotebookDataPanel = ({
@@ -39,7 +39,9 @@ export const SqlNotebookDataPanel = ({
 }) => {
   const [currentTableName, setCurrentTableName] = useState("")
   // selectedRow can be either a table or column
-  const [selectedRow, setSelectedRow] = useState<TablesBrowserRow | null>(null)
+  const [selectedRow, setSelectedRow] = useState<
+    TablesBrowserRow | ColumnBrowserRow | null
+  >(null)
 
   const dispatch = useDispatch()
 
@@ -81,7 +83,7 @@ export const SqlNotebookDataPanel = ({
   const columnsSelector = createSelector(
     [tableNameSelector, fieldsSelector, fieldsDetailSelector],
     (tn, fields, fieldsDetails = []) =>
-      Object.values(fields).map((field: object) => {
+      Object.values(fields as Record<string, ColumnMetadata>).map((field) => {
         const details =
           fieldsDetails.find(
             (fd: TableRowDescription) => fd.col_name === field.name
@@ -126,9 +128,9 @@ export const SqlNotebookDataPanel = ({
   }
 
   const columnRowActions = useMemo(() => {
-    const isNonEncodedString = (item: ColumnMetadata) =>
+    const isNonEncodedString = (item?: ColumnMetadata) =>
       isStringType(item?.type) && !item?.is_dict
-    const actions: Array<IItemAction<Column>> = [
+    const actions: Array<IItemAction<ColumnMetadata>> = [
       {
         Icon: IconCopyArrow,
         title: "Copy To SQL Input Box",
@@ -154,7 +156,7 @@ export const SqlNotebookDataPanel = ({
         },
         // Disabling in both places (DataPreviewTrigger + here) so disabled row action styles apply
         title: "Column Data Preview",
-        isDisabled: (item: ColumnMetadata) => isNonEncodedString(item),
+        isDisabled: (item?: ColumnMetadata) => isNonEncodedString(item),
         onClick: noop // DataPreviewTrigger handles click itself
       })
     }
@@ -208,7 +210,9 @@ export const SqlNotebookDataPanel = ({
               loading={columnsLoading}
               data={columnsLoading ? [] : columnsFormatted}
               onSelectRow={hasActiveEditor ? setSelectedRow : undefined}
-              activeRow={hasActiveEditor ? selectedRow : undefined}
+              activeRow={
+                hasActiveEditor ? (selectedRow as ColumnBrowserRow) : undefined
+              }
               rowsSelectable={hasActiveEditor}
               rowActions={columnRowActions}
             />

@@ -21,10 +21,10 @@ export const TablesBrowserCurrentTableHeader = ({
   navigateToTables: () => void
   tableDetails: {
     rowCount: {
-      label: string
+      label?: string
       value: number
-    }
-    tableDetails: TableDetails
+    } | null
+    tableDetails: TableDetails | null
   }
   rowActions: Array<IItemAction<TableItem>>
   loading: boolean

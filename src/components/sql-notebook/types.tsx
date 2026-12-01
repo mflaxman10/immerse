@@ -19,10 +19,15 @@ export type TablesBrowserRow = {
 
 type BaseCell = {
   type: CellType
-  input: string
+  input?: string
   loading?: boolean
-  error?: string
+  error?: string | null
   isVega?: boolean
+  iqError?: string | null
+  fastforward?: boolean
+  results?: ResultData | null
+  query?: string
+  sql?: string
 }
 
 export type NotebookCell =
@@ -35,23 +40,18 @@ export type NotebookCell =
 
 export type InputCell = InputSqlCell | InputAnalysisCell
 
-type StatusCell = {
+type StatusCell = BaseCell & {
   type: CellType.STATUS
-  loading?: boolean
-  error?: string
-  sql?: string
 }
 
 export type ResultTableCell = BaseCell & {
   type: CellType.RESULT_TABLE
-  results?: ResultData
 }
 
 export type ResultSqlCell = BaseCell & {
   type: CellType.RESULT_SQL
   lastRunSql?: string
   activeTab?: ResultTabKey
-  results?: ResultData
 }
 
 export type ResultData = {
@@ -100,9 +100,7 @@ export type ResultAnalysisCell = BaseCell & {
   tables?: Array<String>
   lastRunSql?: string
   activeTab?: ResultTabKey
-  results?: ResultData
   hideAnalysis?: boolean
-  iqError?: string | null
 }
 
 // Visualization Chart Gen Types

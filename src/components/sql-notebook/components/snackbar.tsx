@@ -6,6 +6,8 @@ import React from "react"
 
 import "./snackbar.scss"
 
+const Queue = SnackbarQueue as React.ComponentType<any>
+
 export const SqlNotebookSnackbar = (props: SnackbarQueueProps) => (
-  <SnackbarQueue className="sql-notebook__snackbar" {...props} />
+  <Queue className="sql-notebook__snackbar" {...props} />
 )

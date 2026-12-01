@@ -205,7 +205,7 @@ export const SqlNotebookVisualizationSettings = ({
               checked={chart.settings?.border ?? false}
               onChange={(e: ChangeEvent<HTMLInputElement>) => {
                 updateSettings({
-                  border: e.target.checked
+                  border: (e.target as HTMLInputElement).checked
                 })
               }}
             />
@@ -271,7 +271,7 @@ export const SqlNotebookVisualizationSettings = ({
               checked={chart.settings?.clamp ?? false}
               onChange={(e: ChangeEvent<HTMLInputElement>) => {
                 updateSettings({
-                  clamp: e.target.checked
+                  clamp: (e.target as HTMLInputElement).checked
                 })
               }}
             />

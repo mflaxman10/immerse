@@ -25,7 +25,7 @@ export const NumericDataPreview = ({ column }: { column: ColumnMetadata }) => {
   const formatFn = useMemo(() => {
     const min = stats.find((stat) => stat.label === "Min Value")?.value ?? 0
     const max = stats.find((stat) => stat.label === "Max Value")?.value ?? 1
-    return getNumberFormatter(min, max, DEFAULT_NUM_BUCKETS)
+    return getNumberFormatter(Number(min), Number(max), DEFAULT_NUM_BUCKETS)
   }, [stats])
 
   return (

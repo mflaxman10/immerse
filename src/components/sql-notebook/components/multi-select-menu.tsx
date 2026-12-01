@@ -29,7 +29,7 @@ export const MultiSelectDropdown = ({
   onClear?: () => void
   header?: string
   tooltip?: string | null
-  multi: boolean
+  multi?: boolean
 }) => {
   const [menuOpen, setMenuOpen] = useState(false)
   const firstSelectedItem = options.find((o) => o.value === selectedOptions[0])

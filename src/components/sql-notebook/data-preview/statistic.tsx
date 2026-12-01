@@ -10,9 +10,9 @@ import { formatNumber } from "charts/utils/coordinate-helpers"
 
 export type Stat = {
   label: string
-  value: number | string
+  value?: number | string
   tooltip?: string
-  formatFn?: (v: number | string) => number | string
+  formatFn?: (v: number) => number | string
 }
 
 export const Statistic = ({
@@ -43,8 +43,8 @@ export const StatisticSet = ({
   style,
   children
 }: {
-  children: Array<JSX.Element>
-  style: React.StyleHTMLAttributes<HTMLElement>
+  children: React.ReactNode
+  style?: React.CSSProperties
 }) => {
   return (
     <section style={style} className="sql-notebook__statistic-set">

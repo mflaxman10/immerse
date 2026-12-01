@@ -15,7 +15,7 @@ export const usePercentiles = (
   const [percentiles, setPercentiles] = useState<null | Array<number>>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<null | string>(null)
-  const dbConRef = useRef()
+  const dbConRef = useRef<any>()
 
   useEffect(() => {
     const rollupType = getRollupType(column.type)

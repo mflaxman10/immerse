@@ -75,7 +75,7 @@ export const useQuery = (query = "") => {
         }
         setResults(result)
       } catch (e) {
-        setError(e)
+        setError(e as Error)
       } finally {
         setLoading(false)
         dispatch(sqlNotebookSetLoading(false))

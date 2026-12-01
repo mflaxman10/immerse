@@ -25,7 +25,7 @@ export const PolygonMapSettings: React.FC<IChartSpecificSettings> = ({
             checked={chartSettings.border}
             onChange={(e: SyntheticEvent) =>
               updateSettings({
-                border: e.target?.checked
+                border: (e.target as HTMLInputElement)?.checked
               })
             }
           />

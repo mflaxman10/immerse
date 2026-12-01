@@ -52,9 +52,9 @@ export const SqlNotebookTableResult = ({
           {!loading && (
             <SqlEditorDataViewer
               data={data}
-              minRowHeight="48"
-              charWidth="12"
-              lineHeight="14"
+              minRowHeight={48}
+              charWidth={12}
+              lineHeight={14}
               showColumnTypes
               setViewerHeight={setColumnViewerHeight}
               viewerHeight={viewerHeight}

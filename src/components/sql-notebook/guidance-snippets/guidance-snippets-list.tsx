@@ -63,7 +63,7 @@ const sortGuidanceSnippets = (
   const { property, order } = option
 
   if (typeof a[property] === "string") {
-    return a[property].localeCompare(b[property])
+    return a[property].localeCompare(String(b[property]))
   }
 
   if (moment.isMoment(a) && moment.isMoment(b)) {
@@ -71,8 +71,8 @@ const sortGuidanceSnippets = (
   }
 
   return order === SortDirectionOption.ASC
-    ? a[property] - b[property]
-    : b[property] - a[property]
+    ? Number(a[property]) - Number(b[property])
+    : Number(b[property]) - Number(a[property])
 }
 
 export const GuidanceSnippetsList = ({
@@ -80,7 +80,7 @@ export const GuidanceSnippetsList = ({
   onEdit
 }: {
   searchValue: string
-  onEdit: (snippet: GuidanceSnippet) => void
+  onEdit: (snippet: GuidanceSnippetWithMoment) => void
 }) => {
   const dispatch = useDispatch()
   const [sortBy, setSortBy] = useState(GuidanceSnippetSortOptionKey.NEWEST)
@@ -176,7 +176,7 @@ export const GuidanceSnippetsList = ({
               // Display this immediately; dismiss any other snackbars
               sqlNotebookQueue.messages.array.forEach((m) => {
                 if (typeof m.onClose === "function") {
-                  m.onClose()
+                  m.onClose({ detail: {} } as any)
                 }
               })
               sqlNotebookQueue.messages.array = []

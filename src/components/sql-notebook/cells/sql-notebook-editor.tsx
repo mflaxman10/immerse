@@ -76,7 +76,7 @@ type SqlNotebookEditorProps = {
   inputValue: string
   storeInputValue: (s: string) => void
   onEnter: (editor: codemirror.Editor) => void
-  setIsFocused: (isFocused: boolean) => void
+  setIsFocused?: (isFocused: boolean) => void
   setActiveEditor?: (editor: codemirror.Editor) => void
   onFocus?: (editor: codemirror.Editor) => void
   onEscape?: () => void
@@ -131,11 +131,11 @@ export const SqlNotebookEditor = ({
   }
 
   const editorDidMount = (editor: codemirror.Editor) => {
-    setActiveEditor(editor)
+    setActiveEditor?.(editor)
   }
 
   const onEditorFocus = (editor: codemirror.Editor) => {
-    setActiveEditor(editor)
+    setActiveEditor?.(editor)
     onFocus(editor)
     if (setIsFocused) {
       setIsFocused(true)
@@ -151,7 +151,9 @@ export const SqlNotebookEditor = ({
   return (
     <div className="sql-notebook-editor">
       <CodeMirror
-        options={codeMirrorOptions}
+        options={
+          codeMirrorOptions as unknown as codemirror.EditorConfiguration
+        }
         value={inputValue}
         onBeforeChange={onBeforeChange}
         onSelection={onSelection}

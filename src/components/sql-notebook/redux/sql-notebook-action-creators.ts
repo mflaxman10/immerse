@@ -162,7 +162,7 @@ const stubFields = (
 }
 
 export const runFilteredQuery = async (connector: any, query: string) => {
-  let result = {}
+  let result: ResultData = { results: [] }
   if (query.trim().split(/\s+/)[0].toLowerCase() === "select") {
     // Remove polygon and line geometries from query
     const { filteredQuery, filteredFields } = await filterLineAndPolygonFields(
@@ -193,7 +193,7 @@ export function sqlNotebookExecute(
 ) {
   return async function sqlNotebookExecuteThunk(
     dispatch: ThunkDispatch<AppState, any, AnyAction>,
-    _getState: never,
+    _getState: () => AppState,
     services
   ) {
     const connector = services.get("DbCon")
@@ -249,7 +249,14 @@ export function sqlNotebookExecute(
         dispatch(getTables())
       }
     } catch (error) {
-      dispatch(sqlNotebookExecuteError(isVega, trimmedQuery, error, cellIndex))
+      dispatch(
+        sqlNotebookExecuteError(
+          isVega,
+          trimmedQuery,
+          error instanceof Error ? error.message : String(error),
+          cellIndex
+        )
+      )
     }
   }
 }
@@ -265,8 +272,8 @@ export function sqlNotebookExecute(
 export function sqlNotebookCopyToNewCell(query: string, cellIndex: number) {
   return async function sqlNotebookCopyToNewCellThunk(
     dispatch: ThunkDispatch<AppState, any, AnyAction>,
-    _getState: never,
-    _services: never
+    _getState: () => AppState,
+    _services: any
   ) {
     dispatch(sqlNotebookAddCell(CellType.INPUT_SQL, cellIndex))
     dispatch(sqlNotebookSetInput(cellIndex, query))

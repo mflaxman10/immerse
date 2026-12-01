@@ -19,7 +19,7 @@ type StatQueryResults = [
 export const useNumericStats = (
   columnMetadata: ColumnMetadata
 ): [NumericStats, boolean, string | null] => {
-  const dbConRef = useRef()
+  const dbConRef = useRef<any>()
   const query = `SELECT MIN(${columnMetadata.value}) AS 'min', MAX(${columnMetadata.value}) AS 'max', AVG(${columnMetadata.value}) AS 'avg', APPROX_MEDIAN(${columnMetadata.value}) AS 'median' FROM ${columnMetadata.table}`
   const [stats, setStats] = useState<NumericStats>([])
   const [error, setError] = useState<null | string>(null)
@@ -64,7 +64,7 @@ export const useNumericStats = (
           }
         ])
       })
-      .catch((e: Error) => {
+      .catch((e: Error & { error_message?: string }) => {
         setError(
           e?.message || e?.error_message || "Error fetching column summary"
         )

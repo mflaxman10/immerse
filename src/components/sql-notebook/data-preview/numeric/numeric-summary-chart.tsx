@@ -118,9 +118,9 @@ export const NumericSummaryChart = ({
           },
           theme
         )
-        setVegaSpec(newSpec)
+        setVegaSpec(newSpec as TopLevelSpec)
       })
-      .catch((e: Error) => {
+      .catch((e: Error & { error_message?: string }) => {
         setError(
           e?.message || e?.error_message || "Error generating summary chart"
         )

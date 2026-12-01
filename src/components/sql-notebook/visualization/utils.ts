@@ -41,7 +41,7 @@ import {
 
 export const getFieldsByType = (
   fields: ResultDataField[],
-  fieldType: string,
+  fieldType: VegaTypeMap | `${VegaTypeMap}`,
   typeDetectionFunction: (type: string) => boolean
 ): ChartField[] =>
   fields
@@ -205,7 +205,9 @@ export const addJoinColumn = (data: any[], field: string): any[] => {
   })
 }
 
-const IGNORED_FIELDS = [ChartFieldAssignment.X_OFFSET]
+const IGNORED_FIELDS: readonly (ChartFieldAssignment | string)[] = [
+  ChartFieldAssignment.X_OFFSET
+]
 /**
  * Chooses the "best" chart based on simple metric of most fields, and some
  * tie break and immediate win scenarios.

@@ -39,7 +39,7 @@ export const TemporalSummaryChart = ({
   const [stats, statsLoading, statsError] = useTemporalStats(column)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
-  const [min, max] = stats.map((stat) => stat.value)
+  const [min, max] = stats.map((stat) => new Date(stat.value))
   const { theme } = useImmerseUITheme()
 
   const timeStep = useMemo(() => {
@@ -126,7 +126,7 @@ export const TemporalSummaryChart = ({
         )
         setVegaSpec(newSpec)
       })
-      .catch((e: Error) => {
+      .catch((e: Error & { error_message?: string }) => {
         setError(
           e?.message || e?.error_message || "Error generating summary chart"
         )

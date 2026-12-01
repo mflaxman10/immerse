@@ -29,7 +29,7 @@ export const Message = ({
   className
 }: {
   type?: MESSAGE_TYPES
-  message: string | null
+  message: React.ReactNode
   className?: string
 }) => {
   return (

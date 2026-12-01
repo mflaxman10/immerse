@@ -4,7 +4,7 @@
 import { ColumnMetadata } from "constants/prop-types"
 import { useEffect, useRef, useState } from "react"
 import Services from "services/immerse"
-import { Stat } from "../data-preview/utils"
+import { Stat } from "../data-preview/statistic"
 
 type TemporalStats = Array<Stat>
 type StatQueryResults = [
@@ -17,7 +17,7 @@ type StatQueryResults = [
 export const useTemporalStats = (
   columnMetadata: ColumnMetadata
 ): [TemporalStats, boolean, string | null] => {
-  const dbConRef = useRef()
+  const dbConRef = useRef<any>()
   const query = `
     SELECT 
       MIN(${columnMetadata.value}) AS 'min', 
@@ -55,7 +55,7 @@ export const useTemporalStats = (
           }
         ])
       })
-      .catch((e: Error) => {
+      .catch((e: Error & { error_message?: string }) => {
         setError(
           e?.message || e?.error_message || "Error fetching column summary"
         )

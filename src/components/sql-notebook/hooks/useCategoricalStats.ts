@@ -22,7 +22,7 @@ type StatQueryResults = [
 export const useCategoricalStats = (
   columnMetadata: ColumnMetadata
 ): [CategoricalStats, boolean, string | null] => {
-  const dbConRef = useRef()
+  const dbConRef = useRef<any>()
 
   const query = `
     WITH frequency_stats as (
@@ -88,7 +88,7 @@ export const useCategoricalStats = (
           }
         ])
       })
-      .catch((e: Error) => {
+      .catch((e: Error & { error_message?: string }) => {
         setError(
           e?.message || e?.error_message || "Error fetching column summary"
         )

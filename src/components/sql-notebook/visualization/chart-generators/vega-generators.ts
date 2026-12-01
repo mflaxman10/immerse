@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { uniq } from "lodash"
+import { uniqBy } from "lodash"
 import {
   ChartDef,
   ChartTypes,
@@ -44,12 +44,13 @@ const calculateStride = (data: any, dimension: string): number | string => {
   const groupedValues = [...new Set(data.map((item) => item[dimension]))]
 
   // Step 2: Sort the grouped values
-  groupedValues.sort((a, b) => a - b)
+  const numericValues = groupedValues.map(Number)
+  numericValues.sort((a, b) => a - b)
 
   // Step 3: Calculate the difference between successive values from the sorted array
   const differences = []
-  for (let i = 1; i < groupedValues.length; i++) {
-    differences.push(groupedValues[i] - groupedValues[i - 1])
+  for (let i = 1; i < numericValues.length; i++) {
+    differences.push(numericValues[i] - numericValues[i - 1])
   }
 
   // Step 4: Count occurrences of each difference
@@ -93,7 +94,7 @@ const getAvailableScales = (
 }
 
 const getFields = (data: any, column: string): string[] => [
-  ...new Set(data.map((d) => d[column]))
+  ...new Set<string>(data.map((d: any) => d[column]))
 ]
 
 const validYAssignments = [
@@ -726,7 +727,7 @@ export const layeredLineChart = (
       null,
       null,
       [
-        ...uniq(yFields, "field").map((yField) => ({
+        ...uniqBy(yFields, "field").map((yField) => ({
           encoding: {
             y: {
               aggregate: "sum",

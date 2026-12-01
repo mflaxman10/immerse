@@ -154,8 +154,8 @@ export const SqlNotebookAnalysisResultCell = ({
 
   const partialQuerySelected = selectionValue && selectionValue !== unsavedInput
 
-  const setActiveTab = (tab: ResultTabKey) => {
-    dispatch(sqlNotebookSetActiveTab(cellIndex, tab))
+  const setActiveTab = (tab: ResultTabKey | string) => {
+    dispatch(sqlNotebookSetActiveTab(cellIndex, tab as ResultTabKey))
   }
 
   useEffect(() => {
@@ -182,7 +182,7 @@ export const SqlNotebookAnalysisResultCell = ({
       // Stop editing, and lose focus if executing from editing sql
       const editor = editorRef.current
       editor?.setSelection(editor?.posFromIndex(0))
-      editor?.display?.input?.blur()
+      ;(editor as any)?.display?.input?.blur?.()
       setActiveEditor(null)
     }
 

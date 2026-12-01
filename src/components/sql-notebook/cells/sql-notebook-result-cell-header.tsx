@@ -5,12 +5,12 @@ import React from "react"
 
 import { CellTitle } from "./sql-notebook-cell-title"
 import { FeedbackButtons } from "../components/feedback-buttons"
-import { ResultAnalysisCell } from "../types"
+import { NotebookCell, ResultAnalysisCell } from "../types"
 
 import "./sql-notebook-result-cell-header.scss"
 
-export const ResultCellHeader = ({ cell }: { cell: ResultAnalysisCell }) => {
-  const { feedbackId } = cell
+export const ResultCellHeader = ({ cell }: { cell: NotebookCell }) => {
+  const { feedbackId } = cell as ResultAnalysisCell
   return (
     <div className="sql-notebook-header">
       <section className="sql-notebook-header-section">

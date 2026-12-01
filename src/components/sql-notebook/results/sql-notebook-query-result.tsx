@@ -62,7 +62,7 @@ export const SqlNotebookQueryResult = ({
       <div className={classNames("query-results", { loading })}>
         {view === QUERY_RESULT_VIEW_TYPE.TABLE ? (
           cell.isVega ? (
-            <SqlNotebookVegaResult cell={cell} />
+            <SqlNotebookVegaResult cell={cell as ResultSqlCell} />
           ) : (
             <SqlNotebookTableResult data={results} loading={loading} />
           )

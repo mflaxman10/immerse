@@ -1,22 +1,14 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import React, { RefAttributes } from "react"
+import React from "react"
 import classNames from "classnames"
-import { CollapsibleResultRef } from "components/sql-notebook/results/collapsible-result"
-import { ResultAnalysisCell, ResultTabKey } from "components/sql-notebook/types"
+import { ResultTabKey } from "components/sql-notebook/types"
 import "./button-tabs.scss"
-
-type SimpleComponent = (props: any) => JSX.Element
-type ComponentType =
-  | React.ForwardRefExoticComponent<
-      { cell: ResultAnalysisCell } & RefAttributes<CollapsibleResultRef>
-    >
-  | SimpleComponent
 
 export type ButtonTab<T> = {
   label: string
-  Component?: ComponentType
+  Component?: React.ElementType
   show: (t: T, iqEnabled: boolean) => boolean
   value: string
 }
@@ -30,7 +22,7 @@ export const ButtonTabs = <T,>({
   tabs: Array<ButtonTab<T>>
   activeTab: string | ResultTabKey
   onActiveTabChange: (value: string | ResultTabKey) => void
-  dense: boolean
+  dense?: boolean
 }) => {
   return (
     <div className={classNames("button-tabs", { dense })} role="tablist">

@@ -3,11 +3,15 @@
 
 import React from "react"
 import { ColumnTypeBadge } from "./column-type-badge"
-import { ColumnBrowserRow } from "../data-panel/column-list-item"
+import { ColumnMetadata } from "constants/prop-types"
 
 import "./data-preview-header.scss"
 
-export const DataPreviewHeader = ({ column }: { column: ColumnBrowserRow }) => {
+export const DataPreviewHeader = ({
+  column
+}: {
+  column: ColumnMetadata & { comment?: string }
+}) => {
   return (
     <div className="data-preview-header">
       <section className="data-preview-header__titles">

@@ -23,7 +23,7 @@ import { throttle } from "lodash"
 const SHOW_LATEST_PAST = 2 // How many cells scroll by before showing latest button
 const SCROLLABLE_CELLS_CLASSNAME = "sql-notebook__workspace__cells"
 const getCellElAtIndex = (idx: number | null) =>
-  document.querySelector(`#sql-notebook-cell-${idx}`)
+  document.querySelector<HTMLElement>(`#sql-notebook-cell-${idx}`)
 
 // Main editor panel; displays all notebook cells and cell creation controls
 export const SqlNotebookWorkspace = ({

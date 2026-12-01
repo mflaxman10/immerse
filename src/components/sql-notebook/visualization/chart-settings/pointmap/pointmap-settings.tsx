@@ -72,7 +72,7 @@ export const PointmapSettings: React.FC<IChartSpecificSettings> = ({
               checked={chartSettings.dotDensity}
               onChange={(e: SyntheticEvent) =>
                 updateSettings({
-                  dotDensity: e.target?.checked
+                  dotDensity: (e.target as HTMLInputElement)?.checked
                 })
               }
             />

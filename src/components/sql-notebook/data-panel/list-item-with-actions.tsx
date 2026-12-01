@@ -44,18 +44,21 @@ export const ListItemWithActions = <
         onClick={() => onSelect?.(item)}
       >
         <div className="list-item-with-actions__info">
-          <Tooltip enterDelay={TOOLTIP_DELAY} content={item[titleAttribute]}>
+          <Tooltip
+            enterDelay={TOOLTIP_DELAY}
+            content={item[titleAttribute] as React.ReactNode}
+          >
             <div className="list-item-with-actions__title">
-              {item[titleAttribute]}
+              {item[titleAttribute] as React.ReactNode}
             </div>
           </Tooltip>
           {descriptionAttribute && (
             <Tooltip
               enterDelay={TOOLTIP_DELAY}
-              content={item[descriptionAttribute]}
+              content={item[descriptionAttribute] as React.ReactNode}
             >
               <div className="list-item-with-actions__description">
-                {item[descriptionAttribute]}
+                {item[descriptionAttribute] as React.ReactNode}
               </div>
             </Tooltip>
           )}

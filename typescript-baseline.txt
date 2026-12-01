@@ -292,10 +292,6 @@ src/components/chart-settings/vega-combo/components/data-formatting-settings.tsx
 src/components/chart-settings/vega-combo/components/graphical-settings-components/base-measure-settings.tsx|TS2322|Type '{ chartId: string; layerId: string; propertyName: string; }' is not assignable to type 'IntrinsicAttributes & ((Omit<Matching<{ data: TransformedTopNData[]; options: any; selector: ColumnExpression | CustomSqlExpression | (CountExpression & { ...; }) | (ColumnAggregateExpression & { ...; }) | (TimeLagExpression & { ...; }); ... 5 more ...; customRange: any; } & { ...; }, StateProps & OwnProps>, "select...'.
 src/components/chart-settings/vega-combo/components/graphical-settings-components/base-measure-settings.tsx|TS2322|Type '{ children: Element[]; label: string; secondaryLabel: string; icon: Element; }' is not assignable to type 'IntrinsicAttributes & Props'.
 src/components/chart-settings/vega-combo/components/widgets/foldy-section.tsx|TS2339|Property 'children' does not exist on type 'Props'.
-src/components/column-browser/column-browser.tsx|TS2741|Property 'multi' is missing in type '{ options: { value: string; label: string; }[]; selectedOptions: string[]; onSelectOption: (val: string) => void; onClear: () => void; hasSelectedOptions: () => boolean; tooltip: string; }' but required in type '{ options: ToggleMenuOption[]; selectedOptions: string[]; onSelectOption: (optionValue: string) => void; hasSelectedOptions?: () => boolean; onClear?: () => void; header?: string; tooltip?: string; multi: boolean; }'.
-src/components/column-browser/column-table.tsx|TS2322|Type 'IItemAction<ColumnMetadata>[]' is not assignable to type 'IItemAction<ColumnBrowserRow>[]'.
-src/components/column-browser/column-table.tsx|TS2322|Type 'string' is not assignable to type 'Element'.
-src/components/column-browser/column-table.tsx|TS2322|Type 'string' is not assignable to type 'TypeCategory'.
 src/components/crosslink-panel/EditCrossLink.tsx|TS2339|Property 'joinDataSources' does not exist on type 'DefaultRootState'.
 src/components/crosslink-panel/EditCrossLink.tsx|TS2345|Argument of type 'string[]' is not assignable to parameter of type 'DataSourceGroup[]'.
 src/components/crosslink-panel/index.tsx|TS2322|Type 'string' is not assignable to type 'boolean'.
@@ -409,7 +405,6 @@ src/components/hover-selector/hover-selector.tsx|TS2345|Argument of type 'string
 src/components/hover-selector/hover-selector.tsx|TS2345|Argument of type 'string | DataTypes' is not assignable to parameter of type 'DataTypes'.
 src/components/hover-selector/hover-selector.tsx|TS2739|Type '{ searchFieldLabel: string; data: any; onSelectRow: (column: PopupColumnType) => void; activeRow: any; }' is missing the following properties from type '{ [x: string]: any; onSelectRow: any; activeRow?: {}; searchFieldLabel: any; rowIconOptions: any; data: any; dataHeaders?: { columnHeader: string; columnKey: string; }[]; loading: any; }': rowIconOptions, loading
 src/components/hover-selector/popup-formatter-component.tsx|TS2322|Type 'any[]' is not assignable to type '[FormatOption]'.
-src/components/join-manager/join-key-preview.tsx|TS2322|Type '{ data: { results: any[]; fields: { name: string; is_array: boolean; is_dict: boolean; is_join?: boolean; name_is_ambiguous: boolean; precision: number; table: string; column: string; label: string; type: DataType; value: string; parameter?: boolean; sharedCustom?: boolean; globalCustom?: boolean; }[]; }; ... 7 more...' is not assignable to type 'IntrinsicAttributes & InferPropsInner<Pick<{ data: Requireable<object>; isCluster: Requireable<boolean>; setViewerHeight: Validator<(...args: any[]) => any>; ... 4 more ...; minColWidth: Requireable<...>; }, never>> & Partial<...>'.
 src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'dashboard' does not exist on type 'DefaultRootState'.
 src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'joinCondition' does not exist on type '{ joinType: JoinType; leftJoinKey: any; rightJoinKey: any; leftTable: string; rightTable: string; leftDatabase: string; rightDatabase: string; }'.
 src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'type' does not exist on type 'ColumnMetadata | ColumnStatus'.
@@ -574,98 +569,6 @@ src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS23
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2322|Type '{ paletteMapping: PaletteMapping; isDirty: boolean; onClear: () => void; onSave: () => void; onSaveAs: () => void; onDelete: () => void; onReset: () => void; }' is not assignable to type 'IntrinsicAttributes & { paletteMapping: PaletteMapping; onClear: () => void; onSave: () => void; onDelete: () => void; onReset: () => void; isDirty: boolean; }'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2739|Type 'ColorDefinition' is missing the following properties from type 'PaletteMapping': id, name, mapping
 src/components/sql-editor/sql-editor-data-table.tsx|TS2554|Expected 0 arguments, but got 1.
-src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2322|Type '(tab: ResultTabKey) => void' is not assignable to type '(value: string) => void'.
-src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2322|Type 'ResultSqlCell | ResultAnalysisCell' is not assignable to type 'ResultAnalysisCell'.
-src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2322|Type '{ label: string; Component: React.ForwardRefExoticComponent<{ cell: ResultAnalysisCell | ResultSqlCell; cellIndex: number; initExpanded: boolean; } & React.RefAttributes<CollapsibleResultRef>>; show: () => boolean; value: ResultTabKey; }' is not assignable to type 'ButtonTab<NotebookCell>'.
-src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2322|Type '{ label: string; Component: React.ForwardRefExoticComponent<{ cell: ResultAnalysisCell; cellIndex: number; } & React.RefAttributes<CollapsibleResultRef>>; show: (cell: NotebookCell) => boolean; value: ResultTabKey; }' is not assignable to type 'ButtonTab<NotebookCell>'.
-src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2339|Property 'display' does not exist on type 'Editor'.
-src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2339|Property 'isVega' does not exist on type 'NotebookCell'.
-src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2551|Property 'iqError' does not exist on type 'ResultSqlCell | ResultAnalysisCell'. Did you mean 'error'?
-src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2551|Property 'iqError' does not exist on type 'ResultSqlCell | ResultAnalysisCell'. Did you mean 'error'?
-src/components/sql-notebook/cells/sql-notebook-analysis-result-cell.tsx|TS2741|Property 'setIsFocused' is missing in type '{ setActiveEditor: (editor: Editor) => void; inputValue: string; storeInputValue: (val: string) => void; onEscape: () => void; onEnter: () => void; onSelection: (editor: Editor) => void; onFocus: (editor: Editor) => void; lineWrapping: boolean; autofocus: false; }' but required in type 'SqlNotebookEditorProps'.
-src/components/sql-notebook/cells/sql-notebook-editor.tsx|TS2769|No overload matches this call.
-src/components/sql-notebook/components/snackbar.tsx|TS2322|Type '{ messages: ArrayEmitter<SnackbarQueueMessage>; open?: boolean; onOpen?: (evt: SnackbarOnOpenEventT) => void; onClose?: (evt: SnackbarOnCloseEventT) => void; ... 8 more ...; className: string; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<SnackbarQueue> & Readonly<SnackbarQueueProps>'.
-src/components/sql-notebook/data-panel/list-item-with-actions.tsx|TS2322|Type 'I[D]' is not assignable to type 'ReactNode'.
-src/components/sql-notebook/data-panel/list-item-with-actions.tsx|TS2322|Type 'I[D]' is not assignable to type 'ReactNode'.
-src/components/sql-notebook/data-panel/list-item-with-actions.tsx|TS2322|Type 'I[T]' is not assignable to type 'ReactNode'.
-src/components/sql-notebook/data-panel/list-item-with-actions.tsx|TS2322|Type 'I[T]' is not assignable to type 'ReactNode'.
-src/components/sql-notebook/data-panel/sql-notebook-data-panel.tsx|TS2322|Type '(item: ColumnMetadata) => boolean' is not assignable to type '(item?: Column) => boolean'.
-src/components/sql-notebook/data-panel/sql-notebook-data-panel.tsx|TS2322|Type '({ item }: { item: ColumnMetadata; }) => React.JSX.Element' is not assignable to type 'FC<IActionIcon<Column>>'.
-src/components/sql-notebook/data-panel/sql-notebook-data-panel.tsx|TS2322|Type '({ value }: TablesBrowserRow) => void' is not assignable to type '(item: Column) => void'.
-src/components/sql-notebook/data-panel/sql-notebook-data-panel.tsx|TS2322|Type 'Dispatch<SetStateAction<TablesBrowserRow>>' is not assignable to type '() => void'.
-src/components/sql-notebook/data-panel/sql-notebook-data-panel.tsx|TS2322|Type 'IItemAction<Column>[]' is not assignable to type 'IItemAction<ColumnMetadata>[]'.
-src/components/sql-notebook/data-panel/sql-notebook-data-panel.tsx|TS2322|Type 'TablesBrowserRow' is not assignable to type 'ColumnBrowserRow'.
-src/components/sql-notebook/data-panel/sql-notebook-data-panel.tsx|TS2322|Type '{ tableDetails: TableDetails; rowCount: { value: number; }; }' is not assignable to type '{ rowCount: { label: string; value: number; }; tableDetails: TableDetails; }'.
-src/components/sql-notebook/data-panel/sql-notebook-data-panel.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/sql-notebook/data-panel/sql-notebook-data-panel.tsx|TS2339|Property 'name' does not exist on type 'object'.
-src/components/sql-notebook/data-panel/sql-notebook-data-panel.tsx|TS2345|Argument of type '(field: object) => { table: string; value: any; }' is not assignable to parameter of type '(value: unknown, index: number, array: unknown[]) => { table: string; value: any; }'.
-src/components/sql-notebook/data-preview/categorical/categorical-data-preview.tsx|TS2322|Type 'ColumnMetadata' is not assignable to type 'ColumnBrowserRow'.
-src/components/sql-notebook/data-preview/categorical/categorical-data-preview.tsx|TS2353|Object literal may only specify known properties, and 'minHeight' does not exist in type 'StyleHTMLAttributes<HTMLElement>'.
-src/components/sql-notebook/data-preview/categorical/categorical-data-preview.tsx|TS2741|Property 'value' is missing in type '{ label: string; }' but required in type 'Stat'.
-src/components/sql-notebook/data-preview/categorical/categorical-summary-chart.tsx|TS2339|Property 'error_message' does not exist on type 'Error'.
-src/components/sql-notebook/data-preview/categorical/categorical-summary-chart.tsx|TS2345|Argument of type '{ width: string; height: string; data: { name: string; }; layer: ({ mark: { type: string; width: { band: number; }; style?: undefined; }; encoding: { x: { field: string; type: string; axis: { labelAngle: number; ticks: boolean; grid: boolean; labels: boolean; }; }; y: { ...; }; color: { ...; }; text?: undefined; }; ...' is not assignable to parameter of type 'SetStateAction<TopLevelSpec>'.
-src/components/sql-notebook/data-preview/geospatial/geospatial-data-preview.tsx|TS2322|Type '(v: number) => string' is not assignable to type '(v: string | number) => string | number'.
-src/components/sql-notebook/data-preview/geospatial/geospatial-data-preview.tsx|TS2322|Type 'ColumnMetadata' is not assignable to type 'ColumnBrowserRow'.
-src/components/sql-notebook/data-preview/geospatial/geospatial-data-preview.tsx|TS2353|Object literal may only specify known properties, and 'minHeight' does not exist in type 'StyleHTMLAttributes<HTMLElement>'.
-src/components/sql-notebook/data-preview/geospatial/geospatial-summary-chart.tsx|TS2322|Type '{ type: ChartTypes; latField: { field: string; type: VegaTypeMap; active: boolean; }; lonField: { field: string; type: VegaTypeMap; active: boolean; }; settings: { ...; }; query: string; geomField?: undefined; } | { ...; } | { ...; }' is not assignable to type 'MapSettings'.
-src/components/sql-notebook/data-preview/numeric/numeric-data-preview.tsx|TS2322|Type '(v: number) => any' is not assignable to type '(v: string | number) => string | number'.
-src/components/sql-notebook/data-preview/numeric/numeric-data-preview.tsx|TS2322|Type 'ColumnMetadata' is not assignable to type 'ColumnBrowserRow'.
-src/components/sql-notebook/data-preview/numeric/numeric-data-preview.tsx|TS2345|Argument of type 'string | number' is not assignable to parameter of type 'number'.
-src/components/sql-notebook/data-preview/numeric/numeric-data-preview.tsx|TS2353|Object literal may only specify known properties, and 'minHeight' does not exist in type 'StyleHTMLAttributes<HTMLElement>'.
-src/components/sql-notebook/data-preview/numeric/numeric-summary-chart.tsx|TS2339|Property 'error_message' does not exist on type 'Error'.
-src/components/sql-notebook/data-preview/numeric/numeric-summary-chart.tsx|TS2345|Argument of type '{ width: string; height: string; mark: { type: string; width: { band: number; }; }; data: { name: string; }; encoding: { x: { field: string; type: string; axis: { ticks: boolean; labelAngle: number; labelColor: string; }; }; y: { ...; }; color: { ...; }; tooltip: { ...; }[]; }; config: { ...; }; } & object' is not assignable to parameter of type 'SetStateAction<TopLevelSpec>'.
-src/components/sql-notebook/data-preview/temporal/temporal-data-preview.tsx|TS2322|Type 'ColumnMetadata' is not assignable to type 'ColumnBrowserRow'.
-src/components/sql-notebook/data-preview/temporal/temporal-data-preview.tsx|TS2353|Object literal may only specify known properties, and 'minHeight' does not exist in type 'StyleHTMLAttributes<HTMLElement>'.
-src/components/sql-notebook/data-preview/temporal/temporal-data-preview.tsx|TS2739|Type 'Element[]' is missing the following properties from type 'Element': type, props, key
-src/components/sql-notebook/data-preview/temporal/temporal-summary-chart.tsx|TS2339|Property 'error_message' does not exist on type 'Error'.
-src/components/sql-notebook/data-preview/utils.ts|TS2304|Cannot find name 'd3'.
-src/components/sql-notebook/guidance-snippets/guidance-snippets-list.tsx|TS2345|Argument of type '{ created_at: moment.Moment; updated_at: moment.Moment; snippet_id: string; snippet: string; }' is not assignable to parameter of type 'GuidanceSnippet'.
-src/components/sql-notebook/guidance-snippets/guidance-snippets-list.tsx|TS2362|The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-src/components/sql-notebook/guidance-snippets/guidance-snippets-list.tsx|TS2362|The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-src/components/sql-notebook/guidance-snippets/guidance-snippets-list.tsx|TS2363|The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-src/components/sql-notebook/guidance-snippets/guidance-snippets-list.tsx|TS2363|The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-src/components/sql-notebook/guidance-snippets/guidance-snippets-list.tsx|TS2554|Expected 1 arguments, but got 0.
-src/components/sql-notebook/guidance-snippets/guidance-snippets-list.tsx|TS2769|No overload matches this call.
-src/components/sql-notebook/hooks/useCategoricalStats.ts|TS18048|'dbConRef.current' is possibly 'undefined'.
-src/components/sql-notebook/hooks/useCategoricalStats.ts|TS2339|Property 'error_message' does not exist on type 'Error'.
-src/components/sql-notebook/hooks/useGeospatialStats.ts|TS18048|'dbConRef.current' is possibly 'undefined'.
-src/components/sql-notebook/hooks/useGeospatialStats.ts|TS2339|Property 'error_message' does not exist on type 'Error'.
-src/components/sql-notebook/hooks/useNumericStats.ts|TS18048|'dbConRef.current' is possibly 'undefined'.
-src/components/sql-notebook/hooks/useNumericStats.ts|TS2339|Property 'error_message' does not exist on type 'Error'.
-src/components/sql-notebook/hooks/usePercentiles.ts|TS18048|'dbConRef.current' is possibly 'undefined'.
-src/components/sql-notebook/hooks/usePreviousCell.ts|TS2339|Property 'sqlNotebook' does not exist on type 'DefaultRootState'.
-src/components/sql-notebook/hooks/useQueryResults.ts|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'SetStateAction<Error>'.
-src/components/sql-notebook/hooks/useShouldFastforward.ts|TS2339|Property 'fastforward' does not exist on type 'NotebookCell'.
-src/components/sql-notebook/hooks/useShouldFastforward.ts|TS2339|Property 'fastforward' does not exist on type 'NotebookCell'.
-src/components/sql-notebook/hooks/useTemporalStats.ts|TS18048|'dbConRef.current' is possibly 'undefined'.
-src/components/sql-notebook/hooks/useTemporalStats.ts|TS2305|Module '"../data-preview/utils"' has no exported member 'Stat'.
-src/components/sql-notebook/hooks/useTemporalStats.ts|TS2339|Property 'error_message' does not exist on type 'Error'.
-src/components/sql-notebook/redux/sql-notebook-action-creators.ts|TS2339|Property 'results' does not exist on type 'NotebookCell'.
-src/components/sql-notebook/redux/sql-notebook-action-creators.ts|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'string'.
-src/components/sql-notebook/redux/sql-notebook-action-creators.ts|TS2345|Argument of type '{}' is not assignable to parameter of type 'ResultData'.
-src/components/sql-notebook/redux/sql-notebook-action-creators.ts|TS2769|No overload matches this call.
-src/components/sql-notebook/redux/sql-notebook-action-creators.ts|TS2769|No overload matches this call.
-src/components/sql-notebook/redux/sql-notebook-reducer.ts|TS2741|Property 'scrollToCellIndex' is missing in type '{ loading: true; cells: undefined[]; defaultAnalysisSources: undefined[]; fastforwardDefault: boolean; guidanceSnippets: { loading: false; snippets: null; }; deletedGuidanceSnippets: {}; }' but required in type 'SqlNotebookState'.
-src/components/sql-notebook/results/sql-notebook-analysis-result.tsx|TS2322|Type 'true | String' is not assignable to type 'string'.
-src/components/sql-notebook/results/sql-notebook-query-result.tsx|TS2322|Type 'ResultSqlCell | ResultAnalysisCell' is not assignable to type 'ResultSqlCell'.
-src/components/sql-notebook/results/sql-notebook-query-result.tsx|TS2322|Type 'string | Element' is not assignable to type 'string'.
-src/components/sql-notebook/results/sql-notebook-query-result.tsx|TS2551|Property 'iqError' does not exist on type 'ResultSqlCell | ResultAnalysisCell'. Did you mean 'error'?
-src/components/sql-notebook/results/sql-notebook-query-result.tsx|TS2551|Property 'iqError' does not exist on type 'ResultSqlCell | ResultAnalysisCell'. Did you mean 'error'?
-src/components/sql-notebook/results/sql-notebook-table-result.tsx|TS2322|Type '{ data: any; minRowHeight: string; charWidth: string; lineHeight: string; showColumnTypes: true; setViewerHeight: (height: number) => void; viewerHeight: number; }' is not assignable to type 'IntrinsicAttributes & InferPropsInner<Pick<{ data: Requireable<object>; isCluster: Requireable<boolean>; setViewerHeight: Validator<(...args: any[]) => any>; ... 4 more ...; minColWidth: Requireable<...>; }, never>> & Partial<...>'.
-src/components/sql-notebook/sql-notebook-workspace.tsx|TS2339|Property 'offsetTop' does not exist on type 'Element'.
-src/components/sql-notebook/visualization/chart-generators/vega-generators.ts|TS2322|Type 'unknown[]' is not assignable to type 'string[]'.
-src/components/sql-notebook/visualization/chart-generators/vega-generators.ts|TS2362|The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-src/components/sql-notebook/visualization/chart-generators/vega-generators.ts|TS2362|The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-src/components/sql-notebook/visualization/chart-generators/vega-generators.ts|TS2363|The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-src/components/sql-notebook/visualization/chart-generators/vega-generators.ts|TS2363|The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
-src/components/sql-notebook/visualization/chart-generators/vega-generators.ts|TS2554|Expected 1 arguments, but got 2.
-src/components/sql-notebook/visualization/chart-settings/line-map/line-map-settings.tsx|TS2339|Property 'checked' does not exist on type 'EventTarget'.
-src/components/sql-notebook/visualization/chart-settings/pointmap/pointmap-settings.tsx|TS2339|Property 'checked' does not exist on type 'EventTarget'.
-src/components/sql-notebook/visualization/chart-settings/polygon-map/polygon-map-settings.tsx|TS2339|Property 'checked' does not exist on type 'EventTarget'.
-src/components/sql-notebook/visualization/sql-notebook-visualization-manager.tsx|TS2740|Type '{}' is missing the following properties from type 'FieldsByType': nominal, quantitative, temporal, latitude, and 5 more.
-src/components/sql-notebook/visualization/sql-notebook-visualization-view.tsx|TS2322|Type '"dark" | "default"' is not assignable to type '"dark" | "excel" | "ggplot2" | "quartz" | "vox"'.
-src/components/sql-notebook/visualization/utils.ts|TS2322|Type '{ field: string; type: string; }[]' is not assignable to type 'ChartField[]'.
-src/components/sql-notebook/visualization/utils.ts|TS2345|Argument of type 'string' is not assignable to parameter of type 'ChartFieldAssignment'.
 src/components/svg-icons/icon-copy-arrow.tsx|TS2304|Cannot find name 'IconProps'.
 src/components/table-importer/data-catalog/data-catalog-card.tsx|TS2322|Type 'string' is not assignable to type 'number'.
 src/components/table-importer/import-settings-modal.tsx|TS2322|Type '{ id: string; className: string; checked: any; onChange: (e: any) => void; }' is not assignable to type 'IntrinsicAttributes & ISwitchProps'.

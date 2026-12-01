@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react"
-import { ResultAnalysisCell } from "../types"
+import { InputAnalysisCell, ResultAnalysisCell } from "../types"
 import { useSqlToAnswer } from "../hooks/useSqlToAnswer"
 import { usePreviousCell } from "../hooks/usePreviousCell"
 import LoadingWidget from "components/app-overlay/loading-widget"
@@ -24,7 +24,8 @@ export const SqlNotebookAnalysisResult = ({
     // cell.tables comes from auto/query endpoint response
     // use previous cell sources if we're coming from /query endpoint
     // worst case we don't have sources
-    tables: cell.tables ?? previousCell.sources ?? []
+    tables:
+      cell.tables ?? (previousCell as InputAnalysisCell | null)?.sources ?? []
   })
 
   return (
@@ -34,7 +35,7 @@ export const SqlNotebookAnalysisResult = ({
           <LoadingWidget />
         </div>
       )}
-      {error && <Message message={error} type={MESSAGE_TYPES.ERROR} />}
+      {error && <Message message={String(error)} type={MESSAGE_TYPES.ERROR} />}
       {answer && !loading && !error && <div>{answer}</div>}
       {!answer && !loading && !error && (
         <Message type={MESSAGE_TYPES.INFO} message="No summary available" />

@@ -56,13 +56,13 @@ export const ChartDataField: FC<IChartDataField> = ({
   }
 
   const updateFieldDisplay = (e: ChangeEvent<HTMLInputElement>): void => {
-    const newActiveField = { ...activeField, active: e.target.checked }
+    const newActiveField = { ...activeField, active: (e.target as HTMLInputElement).checked }
     setActiveField(newActiveField)
     updateSelectedChartField(type, newActiveField)
   }
 
   const updateBinning = (e: ChangeEvent<HTMLInputElement>): void => {
-    const newActiveField = { ...activeField, binning: e.target.checked }
+    const newActiveField = { ...activeField, binning: (e.target as HTMLInputElement).checked }
     setActiveField(newActiveField)
     updateSelectedChartField(type, newActiveField)
   }

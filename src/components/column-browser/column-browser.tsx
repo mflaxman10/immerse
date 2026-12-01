@@ -41,10 +41,10 @@ const getFilterCategoryIcon = (category: TypeCategory) => (
 const { ALL } = DATA_TYPE_FILTER_OPTIONS
 
 interface IColumnBrowser {
-  onSelectRow: () => void
+  onSelectRow?: (row: ColumnBrowserRow) => void
   activeRow: ColumnBrowserRow | undefined
   data: Array<any>
-  dataHeaders: Array<Column>
+  dataHeaders?: Array<Column>
   loading: boolean
   rowActions: Array<IItemAction<ColumnMetadata>>
   rowsSelectable: boolean

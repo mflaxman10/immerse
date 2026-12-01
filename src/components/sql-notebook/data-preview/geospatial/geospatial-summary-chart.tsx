@@ -3,6 +3,7 @@
 
 import { MESSAGE_TYPES, Message } from "components/message/message"
 import { ChartTypes, VegaTypeMap } from "components/sql-notebook/types"
+import { MapSettings } from "components/sql-notebook/visualization/vega-map/types"
 import { VegaMap } from "components/sql-notebook/visualization/vega-map/vega-map/vega-map"
 import { isLineGeo, isPointOnlyGeo, isPolyGeo } from "constants/data-types"
 import { ColumnMetadata } from "constants/prop-types"
@@ -15,7 +16,7 @@ export const GeospatialSummaryChart = ({
 }: {
   column: ColumnMetadata
 }) => {
-  const vegaMapSettings = useMemo(() => {
+  const vegaMapSettings = useMemo<MapSettings | null>(() => {
     const query = `SELECT ${column.value} from ${column.table}`
     if (isPointOnlyGeo(column.type)) {
       return {

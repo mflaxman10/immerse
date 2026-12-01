@@ -21,7 +21,10 @@ import { DATA_TABLE_ROW_TEST_ID } from "../data-table/consts"
 
 import "./column-table.scss"
 import { TypeCategory } from "components/data-column-selector/types"
-import { ColumnListItem } from "components/sql-notebook/data-panel/column-list-item"
+import {
+  ColumnBrowserRow,
+  ColumnListItem
+} from "components/sql-notebook/data-panel/column-list-item"
 import { ColumnMetadata } from "constants/prop-types"
 import { IItemAction } from "components/sql-notebook/data-panel/row-action"
 
@@ -34,8 +37,8 @@ interface IColumnTable {
   loading: Boolean
   data: any
   dataHeaders: Array<Column>
-  onSelectRow?: (r: Column) => void
-  activeRow: ColumnMetadata | undefined
+  onSelectRow?: (r: ColumnBrowserRow) => void
+  activeRow: ColumnBrowserRow | undefined
   rowActions: Array<IItemAction<ColumnMetadata>>
   filterCategoryColumnKey: string
   getFilterCategory: (s: string) => TypeCategory
@@ -56,8 +59,8 @@ export const ColumnTable = React.memo<IColumnTable>(
 
     // Options for filtering by category
     filterCategoryColumnKey = "",
-    getFilterCategory = (columnValue) => columnValue,
-    getFilterCategoryIcon = (category) => category,
+    getFilterCategory = (columnValue) => columnValue as TypeCategory,
+    getFilterCategoryIcon = () => <></>,
 
     useDefaultSort = true,
     isSortable = true,

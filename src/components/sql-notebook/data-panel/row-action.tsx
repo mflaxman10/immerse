@@ -11,7 +11,7 @@ interface IActionIcon<I> {
   item: I
 }
 export interface IItemAction<I> {
-  Icon: React.FC<IActionIcon<I>>
+  Icon: (props: IActionIcon<I>) => React.ReactNode
   onClick: (item: I) => void
   title?: string
   isDisabled?: (item?: I) => boolean
