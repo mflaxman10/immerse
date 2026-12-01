@@ -28,7 +28,6 @@ export const CollapsiblePaletteMappingList = ({
       {paletteMappings.length ? (
         <CollapsibleList
           title={title}
-          onSelect={onSelect}
           initCollapsed={initCollapsed}
           content={paletteMappings.map((pm: PaletteMapping) => {
             return (

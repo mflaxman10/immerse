@@ -6,7 +6,6 @@ import {
   CLEAR_PALETTE_MAPPING,
   CLEAR_PALETTE_MAPPING_INACTIVE_TAB
 } from "constants/action-types"
-import { ThunkDispatch } from "redux-thunk"
 import {
   ADD_PALETTE_MAPPING,
   CLEAR_LAST_PALETTE_MAPPING_ID,
@@ -34,7 +33,7 @@ export const addPaletteMapping = ({
   column,
   mappingId
 }: {
-  mapping: PaletteMapping
+  mapping: ColorDefinition
   dataSource?: string
   name: string
   column?: string
@@ -109,7 +108,7 @@ const clearChartMappings = (charts, pmId, tabId = null) => (dispatch) => {
     ? CLEAR_PALETTE_MAPPING_INACTIVE_TAB
     : CLEAR_PALETTE_MAPPING
 
-  Object.entries(charts).forEach(([chartId, chart]) => {
+  Object.entries(charts as Record<string, any>).forEach(([chartId, chart]) => {
     if ([CHART_TYPES.VEGA_COMBO, CHART_TYPES.BOX_PLOT].includes(chart.type)) {
       chart.dataSelections.forEach((layer) => {
         dispatch(
@@ -117,7 +116,8 @@ const clearChartMappings = (charts, pmId, tabId = null) => (dispatch) => {
             chartId,
             layer,
             layerId: layer.layerId,
-            tabId
+            tabId,
+            pmId
           })
         )
       })
@@ -162,7 +162,7 @@ const deletePaletteMappingOtherTabs = ({ pmId }) => async (
     return
   }
 
-  Object.entries(otherTabs).forEach(([tabId, tab]) => {
+  Object.entries(otherTabs as Record<string, any>).forEach(([tabId, tab]) => {
     if (tab?.charts) {
       dispatch(clearChartMappings(tab.charts, pmId, tabId))
     }
@@ -195,7 +195,7 @@ export const saveAndSetPaletteMapping = ({
 }: {
   chartId: string
   layerId: string
-  mapping: PaletteMapping
+  mapping: ColorDefinition
   dataSource: string
   column: string
   name: string
@@ -236,7 +236,7 @@ export const clearPaletteMapping = ({
   isMeasure: boolean
   pmId?: string
 }) => {
-  return async (dispatch: ThunkDispatch, getState) => {
+  return async (dispatch: any, getState: any) => {
     const chart = getState().charts[chartId]
     if (isD3ChartWithCustomDomainRange(chart)) {
       resetD3ChartMappingDomainRange(chart)
@@ -266,7 +266,7 @@ const updateD3ChartsWithMapping = ({
       acc[key] = value
       return acc
     }, {})
-  Object.entries(d3ChartsWtihMapping).map(([_, value]) =>
+  Object.entries(d3ChartsWtihMapping).map(([_, value]: [string, any]) =>
     setD3MappingDomainRange({
       chart: value,
       mapping: mapping.mapping

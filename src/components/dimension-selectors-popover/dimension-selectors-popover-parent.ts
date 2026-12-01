@@ -56,10 +56,10 @@ function filterDimensions(
   dimensionTypes = DEFAULT_SELECTOR_TYPES,
   typeRestriction
 ) {
-  return compose(
+  return (compose as any)(
     filterOptions(DIMENSIONS, selectorName),
     filter((column) => !isNonDictString(column)),
-    filter((column) => dimensionTypes[column.type]),
+    filter((column: any) => dimensionTypes[column.type]),
     selectorName === COLOR_DIMENSION_LABEL
       ? identity
       : filter(isRestrictedColumn(typeRestriction)),

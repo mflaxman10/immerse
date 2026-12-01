@@ -37,6 +37,11 @@ type Actions = {
   // Legacy action to interact with the chart table preview overlay
   // and AutocompleteParent's logic around it.
   initChartEditorTablePreview: (table: string | null) => void
+  openCustomSourceManager?: (options: {
+    activeDataSource?: string
+    layerId?: string | number
+    chartId?: string | number
+  }) => void
 }
 
 type Props = {
@@ -75,12 +80,12 @@ export type ExtendedOption = TableOption & {
   parameter?: string
 }
 
-export enum SourceSelectorOptionKeys {
-  // These pushids might be overkill. We basically just want to protect against
-  // the possibility of a user having the same table name as our "special" options
-  BREAK = `BREAK-${pushid()}`,
-  CUSTOM = `CUSTOM-${pushid()}`,
-  JOIN = `JOIN-${pushid()}`
+// These pushids might be overkill. We basically just want to protect against
+// the possibility of a user having the same table name as our "special" options
+export const SourceSelectorOptionKeys = {
+  BREAK: `BREAK-${pushid()}`,
+  CUSTOM: `CUSTOM-${pushid()}`,
+  JOIN: `JOIN-${pushid()}`
 }
 
 export const renderSourceSelectorOption = (tableOption: ExtendedOption) => {

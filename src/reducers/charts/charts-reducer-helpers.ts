@@ -133,7 +133,7 @@ export function maybeResetColorByDimension(chartId) {
 }
 
 export function addSelector(selector, index) {
-  return compose(set(lensProp("originIndex"), index), mergeR(selector))
+  return (compose as any)(set(lensProp("originIndex"), index), mergeR(selector))
 }
 
 export function maybeOffsetSorting(
@@ -151,7 +151,7 @@ export function maybeOffsetSorting(
       if (sortColumn.col.name.includes("col")) {
         return over(lensPath([chartId, "sortColumn", "index"]), incOrDec)
       } else {
-        return compose(
+        return (compose as any)(
           over(lensPath([chartId, "sortColumn", "col", "name"]), updateName),
           over(lensPath([chartId, "sortColumn", "index"]), incOrDec)
         )
@@ -160,7 +160,7 @@ export function maybeOffsetSorting(
       selType === "measures" &&
       index + dimensions.length <= sortColumn.index
     ) {
-      return compose(
+      return (compose as any)(
         over(lensPath([chartId, "sortColumn", "col", "name"]), updateName),
         over(lensPath([chartId, "sortColumn", "index"]), incOrDec)
       )

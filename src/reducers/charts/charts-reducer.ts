@@ -369,19 +369,9 @@ const chartReducers = {
     return Object.assign({}, initialState)
   },
 
-  [ActionTypes.CLEAR_CHART_FILTERS](state, { id, filters }) {
-    return {
-      ...state,
-      [id]: {
-        ...state[id],
-        filters
-      }
-    }
-  },
-
   [ActionTypes.CLEAR_CHART_FILTERS](state, { id }) {
     return state[id]
-      ? compose(
+      ? (compose as any)(
           over(lensProp(id), set(lensProp("filters"), [])),
           over(lensProp(id), set(lensProp("rangeFilter"), [])),
           over(lensProp(id), set(lensProp("areFiltersInverse"), false))
@@ -390,7 +380,7 @@ const chartReducers = {
   },
 
   [ActionTypes.CLEAR_CHART_FILTERS_FOR_ALL_CHARTS](state) {
-    return compose(
+    return (compose as any)(
       map(set(lensProp("filters"), [])),
       map(set(lensProp("rangeFilter"), [])),
       map(set(lensProp("areFiltersInverse"), false))
@@ -402,7 +392,7 @@ const chartReducers = {
       lensProp(chartId),
       over(
         lensProp(selectorType),
-        adjust(set(lensProp("isError"), true), index)
+        (adjust as any)(set(lensProp("isError"), true), index)
       )
     )(state)
   },
@@ -509,7 +499,7 @@ const chartReducers = {
         colorSet.paletteMappingId = null
       }
 
-      activeChart.savedColors = mergeSavedColorWithColor()(activeChart)
+      activeChart.savedColors = mergeSavedColorWithColor(null)(activeChart)
       activeChart.color = colorSet
     }
   ),
@@ -578,7 +568,7 @@ const chartReducers = {
           : false
 
       activeChart.color = colorSet
-      const { savedColors: newSavedColors } = mergeSavedColorWithColor()(
+      const { savedColors: newSavedColors } = mergeSavedColorWithColor(null)(
         activeChart
       )
       activeChart.savedColors = newSavedColors
@@ -793,9 +783,9 @@ const chartReducers = {
               (s) =>
                 addCustomColorDomainReducer(s, {
                   chartId,
-                  domain,
+                  domain: domain as Domain,
                   column: colorMeasure.value,
-                  defaultOtherDomain: "Default"
+                  defaultOtherDomain: "Default" as Domain
                 })
             )(accumState)
           } else if (isQuantitative(colorMeasure)) {
@@ -891,11 +881,14 @@ const chartReducers = {
     })
   },
   [ActionTypes.SET_BASEMAP](state, { chartId, value }) {
-    return over(lensProp(chartId), set(lensProp("basemap"), value))(state)
+    return over(
+      lensProp(chartId),
+      set(lensProp("basemap"), value as any)
+    )(state)
   },
   [ActionTypes.UPDATE_CHART]: updateChartReducer,
   [ActionTypes.UPDATE_CHART_COLORS](state, { chartId }) {
-    return setChartNextColor(chartId)(state)
+    return setChartNextColor(chartId, null)(state)
   },
   [ActionTypes.ADD_DIMENSION]: addDimensionReducer,
   [ActionTypes.ADD_MEASURE]: addMeasureReducer,
@@ -1108,7 +1101,9 @@ const chartReducers = {
   },
   [ActionTypes.DELETE_MULTI_SOURCE](state, { chartId, multiSourceIndex }) {
     const chart = state[chartId] || {}
-    const multiSources = dissoc(multiSourceIndex)(chart.multiSources)
+    const multiSources = (dissoc as any)(multiSourceIndex)(
+      (chart as any).multiSources
+    )
     const noMultiSources = values(multiSources).length === 0
 
     const dimensions = noMultiSources
@@ -1353,7 +1348,11 @@ const chartReducers = {
         ...charts,
         [chartId]: {
           ...chart,
-          layers: adjust((l) => ({ ...l, color }), layerId, chart.layers)
+          layers: (adjust as any)(
+            (l) => ({ ...l, color }),
+            layerId,
+            chart.layers
+          )
         }
       }
     } else {

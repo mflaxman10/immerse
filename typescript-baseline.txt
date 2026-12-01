@@ -103,9 +103,6 @@ src/components/dashboard-config-panel/components/handles.tsx|TS2339|Property 'IM
 src/components/dashboard-config-panel/components/handles.tsx|TS2339|Property 'IMMERSE_UI_SIDE_PANELS' does not exist on type '{}'.
 src/components/dashboard-config-panel/components/section-title.tsx|TS2339|Property 'icon' does not exist on type 'Props'.
 src/components/dashboard-config-panel/index.tsx|TS2339|Property 'configPanelWidth' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
-src/components/dashboards/dashboard-bulk-actions/BulkActions.tsx|TS2322|Type '{ icon: string; "data-testid": string; disabled: boolean; onClick: MouseEventHandler; }' is not assignable to type 'IntrinsicAttributes & IIconButtonProps'.
-src/components/dashboards/dashboard-bulk-actions/BulkActions.tsx|TS2322|Type '{ icon: string; "data-testid": string; disabled: boolean; onClick: MouseEventHandler; }' is not assignable to type 'IntrinsicAttributes & IIconButtonProps'.
-src/components/dashboards/dashboard-bulk-actions/BulkActions.tsx|TS2322|Type '{ icon: string; "data-testid": string; disabled: boolean; onClick: MouseEventHandler; }' is not assignable to type 'IntrinsicAttributes & IIconButtonProps'.
 src/components/dashboards/dashboard-bulk-actions/BulkActions.tsx|TS2353|Object literal may only specify known properties, and 'hideCloseIcon' does not exist in type '{ type?: string; className?: string; heading: string; content: string; closeOnAction?: boolean; primaryAction?: ModalAction; secondaryAction?: ModalAction; }'.
 src/components/dashboards/dashboard-bulk-actions/BulkActions.tsx|TS2353|Object literal may only specify known properties, and 'hideCloseIcon' does not exist in type '{ type?: string; className?: string; heading: string; content: string; closeOnAction?: boolean; primaryAction?: ModalAction; secondaryAction?: ModalAction; }'.
 src/components/dashboards/dashboard-manager-filters/DashboardManagerFilterView.tsx|TS2345|Argument of type '{ oldFilterView: { filterViewName: string; filterTags: FilterTag[]; }; newFilterViewName: string; filterTags: FilterTag[]; }' is not assignable to parameter of type 'UpdateFilterView'.
@@ -170,9 +167,6 @@ src/components/dimension-bin-settings/dimension-bin-range-settings.tsx|TS2365|Op
 src/components/dimension-bin-settings/dimension-bin-settings-parent.ts|TS2305|Module '"constants/charts"' has no exported member 'HEAT_DIMENSION_Y_AXIS_NAME'.
 src/components/dimension-bin-settings/dimension-bin-settings-parent.ts|TS2554|Expected 2 arguments, but got 1.
 src/components/dimension-bin-settings/dimension-bin-settings-parent.ts|TS2554|Expected 2 arguments, but got 1.
-src/components/dimension-selectors-popover/dimension-selectors-popover-parent.ts|TS2345|Argument of type '{ type: any; is_array: any; }' is not assignable to parameter of type '{ type: any; is_dict: any; }'.
-src/components/dimension-selectors-popover/dimension-selectors-popover-parent.ts|TS2554|Expected 0 arguments, but got 1.
-src/components/dimension-selectors-popover/dimension-selectors-popover-parent.ts|TS2769|No overload matches this call.
 src/components/drawer/drawer.tsx|TS2322|Type 'Element | FC<any>' is not assignable to type 'ReactNode'.
 src/components/drawer/drawer.tsx|TS2322|Type 'Element | FC<any>' is not assignable to type 'ReactNode'.
 src/components/global-side-nav/GlobalSideNav.tsx|TS2322|Type 'boolean | match<Params>' is not assignable to type 'boolean'.
@@ -194,7 +188,6 @@ src/components/logged-out/logged-out.tsx|TS2339|Property 'SAMLurl' does not exis
 src/components/logged-out/logged-out.tsx|TS2559|Type '{ SAMLurl: string; }' has no properties in common with type 'IntrinsicAttributes'.
 src/components/login/login.tsx|TS2304|Cannot find name 'User'.
 src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2322|Type '{ children: Element[]; open: true; onClose: () => void; className: string; }' is not assignable to type 'IntrinsicAttributes & IDialogProps'.
-src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2322|Type '{ icon: string; onClick: () => void; ripple: boolean; }' is not assignable to type 'IntrinsicAttributes & IIconButtonProps'.
 src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2604|JSX element type 'Dropzone' does not have any construct or call signatures.
 src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2786|'Dropzone' cannot be used as a JSX component.
 src/components/new-filters/filter-component/filter-column-editor-actions.ts|TS2339|Property 'name' does not exist on type '{}'.
@@ -226,45 +219,18 @@ src/components/settings/settings-sections/theming/index.tsx|TS2339|Property 'use
 src/components/settings/settings-sections/theming/index.tsx|TS2339|Property 'userConfigurableUI' does not exist on type 'DefaultRootState'.
 src/components/settings/settings-sections/theming/index.tsx|TS2345|Argument of type 'DefaultRootState' is not assignable to parameter of type '{ connection: any; }'.
 src/components/settings/settings-sections/users/index.tsx|TS2345|Argument of type '(user: UserMetadata) => React.JSX.Element' is not assignable to parameter of type '(value: ListItem, index: number, array: ListItem[]) => Element'.
-src/components/shared-settings/import/use-import-palette-mapping.tsx|TS2739|Type 'ColorDefinition' is missing the following properties from type 'PaletteMapping': id, name, mapping
-src/components/shared-settings/palette-mapping-thunks.ts|TS2314|Generic type 'ThunkDispatch<S, E, A>' requires 3 type argument(s).
-src/components/shared-settings/palette-mapping-thunks.ts|TS2339|Property 'charts' does not exist on type 'unknown'.
-src/components/shared-settings/palette-mapping-thunks.ts|TS2339|Property 'charts' does not exist on type 'unknown'.
-src/components/shared-settings/palette-mapping-thunks.ts|TS2339|Property 'color' does not exist on type 'unknown'.
-src/components/shared-settings/palette-mapping-thunks.ts|TS2339|Property 'dataSelections' does not exist on type 'unknown'.
-src/components/shared-settings/palette-mapping-thunks.ts|TS2339|Property 'layers' does not exist on type 'unknown'.
-src/components/shared-settings/palette-mapping-thunks.ts|TS2339|Property 'layers' does not exist on type 'unknown'.
-src/components/shared-settings/palette-mapping-thunks.ts|TS2339|Property 'type' does not exist on type 'unknown'.
-src/components/shared-settings/palette-mapping-thunks.ts|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'ChartState'.
-src/components/shared-settings/palette-mapping-thunks.ts|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'ChartState'.
-src/components/shared-settings/palette-mapping-thunks.ts|TS2345|Argument of type '{ chartId: string; layer: any; layerId: any; tabId: any; }' is not assignable to parameter of type '{ chartId: any; layer: any; layerId: any; tabId?: any; pmId: any; }'.
-src/components/shared-settings/palette-mapping-thunks.ts|TS2740|Type '{}' is missing the following properties from type 'ChartState': id, autoSize, areFiltersInverse, cap, and 45 more.
-src/components/shared-settings/palette-mapping/collapsible-palette-mapping-list.tsx|TS2322|Type '{ title: string; onSelect: (pm: PaletteMapping) => void; initCollapsed: boolean; content: Element[]; }' is not assignable to type 'IntrinsicAttributes & { title: string; initCollapsed?: boolean; content: ReactNode; }'.
-src/components/shared-settings/palette-mapping/palette-mapping-delete-modal.tsx|TS2322|Type '{ children: Element; open: boolean; title: Element; hideCloseIcon: true; primaryLabel: string; secondaryLabel: string; primaryAction: () => void; secondaryAction: () => void; className: string; }' is not assignable to type 'IntrinsicAttributes & IDialogProps'.
-src/components/shared-settings/palette-mapping/palette-mapping-delete-modal.tsx|TS2339|Property 'charts' does not exist on type 'unknown'.
-src/components/shared-settings/palette-mapping/palette-mapping-delete-modal.tsx|TS2339|Property 'charts' does not exist on type 'unknown'.
-src/components/shared-settings/palette-mapping/palette-mapping-delete-modal.tsx|TS2339|Property 'color' does not exist on type 'unknown'.
-src/components/shared-settings/palette-mapping/palette-mapping-delete-modal.tsx|TS2339|Property 'dataSelections' does not exist on type 'unknown'.
-src/components/shared-settings/palette-mapping/palette-mapping-delete-modal.tsx|TS2339|Property 'layers' does not exist on type 'unknown'.
-src/components/shared-settings/palette-mapping/palette-mapping-delete-modal.tsx|TS2339|Property 'layers' does not exist on type 'unknown'.
-src/components/shared-settings/palette-mapping/palette-mapping-delete-modal.tsx|TS2339|Property 'type' does not exist on type 'unknown'.
-src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2304|Cannot find name 'WarningAction'.
 src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2322|Type '{ paletteMapping: PaletteMapping; isDirty: boolean; onClear: () => void; onSave: () => void; onSaveAs: () => void; onDelete: () => void; onReset: () => void; }' is not assignable to type 'IntrinsicAttributes & { paletteMapping: PaletteMapping; onClear: () => void; onSave: () => void; onDelete: () => void; onReset: () => void; isDirty: boolean; }'.
-src/components/shared-settings/palette-mapping/palette-mapping-selector.tsx|TS2739|Type 'ColorDefinition' is missing the following properties from type 'PaletteMapping': id, name, mapping
 src/components/sql-editor/sql-editor-data-table.tsx|TS2554|Expected 0 arguments, but got 1.
 src/components/svg-icons/icon-copy-arrow.tsx|TS2304|Cannot find name 'IconProps'.
 src/components/table-importer/data-catalog/data-catalog-card.tsx|TS2322|Type 'string' is not assignable to type 'number'.
 src/components/table-refresh-schedule-modal/RepeatEveryField.tsx|TS2769|No overload matches this call.
 src/components/table-refresh-schedule-modal/edit-table-refresh-schedule-modal.tsx|TS2345|Argument of type '{ type: string; heading: string; content: string; }' is not assignable to parameter of type '{ type?: any; className: any; heading: any; content: any; primaryAction: any; secondaryAction: any; closeOnAction?: boolean; hideCloseIcon?: boolean; }'.
 src/components/table-refresh-schedule-modal/edit-table-refresh-schedule-modal.tsx|TS2345|Argument of type '{ type: string; heading: string; content: unknown; }' is not assignable to parameter of type '{ type?: any; className: any; heading: any; content: any; primaryAction: any; secondaryAction: any; closeOnAction?: boolean; hideCloseIcon?: boolean; }'.
-src/components/tabs/Tab.tsx|TS2322|Type '{ className: string; icon: string; onClick: () => void; }' is not assignable to type 'IntrinsicAttributes & IIconButtonProps'.
 src/components/tabs/Tab.tsx|TS2339|Property 'index' does not exist on type 'DragObjectWithType'.
 src/components/tabs/Tab.tsx|TS2339|Property 'index' does not exist on type 'DragObjectWithType'.
 src/components/tabs/Tab.tsx|TS2339|Property 'onMoveTab' does not exist on type 'Props'.
 src/components/tabs/Tab.tsx|TS2339|Property 'tabs' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
 src/components/tabs/Tab.tsx|TS2339|Property 'tabs' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
-src/components/tabs/Tabs.tsx|TS2322|Type '{ className: string; icon: string; onClick: () => void; }' is not assignable to type 'IntrinsicAttributes & IIconButtonProps'.
-src/components/tabs/Tabs.tsx|TS2322|Type '{ className: string; icon: string; }' is not assignable to type 'IntrinsicAttributes & IIconButtonProps'.
 src/components/tabs/Tabs.tsx|TS2339|Property 'restrictViewing' does not exist on type '{ dashboardId: string; database: any; nextTabId: string; selectedTabId: any; tabs: any; dashboardPrivileges: { editDashboard: boolean; }; } & { actions: { addTab(): void; setDashboardTabOrder(orderedTabs: any): void; }; }'.
 src/components/tabs/Tabs.tsx|TS2339|Property 'selectedTabId' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
 src/components/tabs/Tabs.tsx|TS2339|Property 'tabs' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
@@ -285,58 +251,13 @@ src/constants/prop-types.ts|TS2769|No overload matches this call.
 src/constants/prop-types.ts|TS7030|Not all code paths return a value.
 src/constants/prop-types.ts|TS7030|Not all code paths return a value.
 src/hooks/useSharedSettings.ts|TS2339|Property 'sharedSettings' does not exist on type 'DefaultRootState'.
-src/reducers/annotation-reducer.ts|TS2339|Property 'annotation' does not exist on type '(dispatch: Dispatch<AnyAction>) => string'.
-src/reducers/annotation-reducer.ts|TS2339|Property 'annotation' does not exist on type '(dispatch: Dispatch<AnyAction>) => void'.
-src/reducers/annotation-reducer.ts|TS2339|Property 'id' does not exist on type '(dispatch: Dispatch<AnyAction>) => void'.
-src/reducers/annotation-reducer.ts|TS2339|Property 'id' does not exist on type '(dispatch: Dispatch<AnyAction>) => void'.
-src/reducers/annotation-reducer.ts|TS2339|Property 'newAnnotationId' does not exist on type '(dispatch: Dispatch<AnyAction>) => string'.
 src/reducers/charts/add-dimension-reducer.ts|TS2554|Expected 0 arguments, but got 1.
 src/reducers/charts/add-dimension-reducer.ts|TS2554|Expected 1-6 arguments, but got 10.
 src/reducers/charts/add-dimension-reducer.ts|TS2554|Expected 5 arguments, but got 3.
-src/reducers/charts/charts-annotations-reducer.ts|TS2322|Type '{ [x: string]: Chart | { annotations: any; }; }' is not assignable to type 'State'.
-src/reducers/charts/charts-annotations-reducer.ts|TS2322|Type '{ [x: string]: Chart | { annotations: any; }; }' is not assignable to type 'State'.
-src/reducers/charts/charts-annotations-reducer.ts|TS2322|Type '{ [x: string]: Chart | { annotations: any; }; }' is not assignable to type 'State'.
-src/reducers/charts/charts-annotations-reducer.ts|TS2339|Property 'annotations' does not exist on type '{}'.
-src/reducers/charts/charts-annotations-reducer.ts|TS2339|Property 'annotations' does not exist on type '{}'.
-src/reducers/charts/charts-annotations-reducer.ts|TS2339|Property 'annotations' does not exist on type '{}'.
-src/reducers/charts/charts-annotations-reducer.ts|TS2339|Property 'annotations' does not exist on type '{}'.
-src/reducers/charts/charts-annotations-reducer.ts|TS2339|Property 'annotations' does not exist on type '{}'.
-src/reducers/charts/charts-annotations-reducer.ts|TS2339|Property 'id' does not exist on type '(dispatch: Dispatch<AnyAction>) => void'.
-src/reducers/charts/charts-reducer-helpers.ts|TS2769|No overload matches this call.
-src/reducers/charts/charts-reducer-helpers.ts|TS2769|No overload matches this call.
-src/reducers/charts/charts-reducer-helpers.ts|TS2769|No overload matches this call.
-src/reducers/charts/charts-reducer.ts|TS2300|Duplicate identifier '[ActionTypes.CLEAR_CHART_FILTERS]'.
-src/reducers/charts/charts-reducer.ts|TS2322|Type 'string' is not assignable to type 'Domain'.
-src/reducers/charts/charts-reducer.ts|TS2345|Argument of type '(l: any) => any' is not assignable to parameter of type 'number'.
-src/reducers/charts/charts-reducer.ts|TS2345|Argument of type '<T>(obj: T) => T' is not assignable to parameter of type 'number'.
-src/reducers/charts/charts-reducer.ts|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'object'.
-src/reducers/charts/charts-reducer.ts|TS2345|Argument of type '{ value: any; categories: any; type: any; hideOther: any; initMinMax: any; color: any; }' is not assignable to parameter of type '{ value: any; categories: any; type: any; hideOther: any; initMinMax: any; color: any; customRange: any; }'.
-src/reducers/charts/charts-reducer.ts|TS2554|Expected 0 arguments, but got 1.
-src/reducers/charts/charts-reducer.ts|TS2554|Expected 1 arguments, but got 0.
-src/reducers/charts/charts-reducer.ts|TS2554|Expected 1 arguments, but got 0.
-src/reducers/charts/charts-reducer.ts|TS2554|Expected 2 arguments, but got 1.
-src/reducers/charts/charts-reducer.ts|TS2769|No overload matches this call.
-src/reducers/charts/charts-reducer.ts|TS2769|No overload matches this call.
-src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'data' does not exist on type 'ChartState'.
-src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'dimensions' does not exist on type 'ComboDataSelection[]'.
-src/reducers/charts/helpers/color-helpers.ts|TS2339|Property 'measures' does not exist on type 'ComboDataSelection[]'.
-src/reducers/charts/helpers/color-helpers.ts|TS2345|Argument of type 'TableProperties' is not assignable to parameter of type 'string'.
-src/reducers/charts/helpers/color-helpers.ts|TS2740|Type '{}' is missing the following properties from type 'ChartState': id, autoSize, areFiltersInverse, cap, and 45 more.
+src/reducers/charts/charts-reducer.ts|TS2352|Conversion of type 'string' to type 'Domain' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
 src/reducers/charts/helpers/multi-source-helpers.ts|TS2345|Argument of type 'BinValue' is not assignable to parameter of type 'number'.
 src/reducers/charts/helpers/multi-source-helpers.ts|TS2345|Argument of type 'BinValue' is not assignable to parameter of type 'number'.
 src/reducers/connection.ts|TS2339|Property 'fetchComplete' does not exist on type 'object'.
-src/reducers/importer-reducer.ts|TS2339|Property 'detected_col_type' does not exist on type 'RowDescription'.
-src/reducers/importer-reducer.ts|TS2339|Property 'sourceType' does not exist on type '{ path: string; }'.
-src/reducers/importer-reducer.ts|TS2345|Argument of type '<T>(obj: T) => T' is not assignable to parameter of type 'number'.
-src/reducers/importer-reducer.ts|TS2345|Argument of type 'any[] | { row_desc: any[]; }' is not assignable to parameter of type 'readonly RowDescription[]'.
-src/reducers/importer-reducer.ts|TS2345|Argument of type '{ row_set?: { row_desc: RowDescription[]; rows: object[]; columns: any[]; is_columnar: boolean; changed_columns: number[]; }; copy_params?: TCopyParams; }' is not assignable to parameter of type '{ row_set: { row_desc: any[]; }; }'.
-src/reducers/importer-reducer.ts|TS2349|This expression is not callable.
-src/reducers/importer-reducer.ts|TS2349|This expression is not callable.
-src/reducers/importer-reducer.ts|TS2349|This expression is not callable.
-src/reducers/importer-reducer.ts|TS2349|This expression is not callable.
-src/reducers/importer-reducer.ts|TS2554|Expected 2 arguments, but got 1.
-src/reducers/importer-reducer.ts|TS2554|Expected 2 arguments, but got 1.
-src/reducers/importer-reducer.ts|TS2769|No overload matches this call.
 src/reducers/tables-meta-reducer.ts|TS2339|Property 'database' does not exist on type 'Action<any>'.
 src/reducers/tables-meta-reducer.ts|TS2339|Property 'database' does not exist on type 'Action<any>'.
 src/reducers/tables-meta-reducer.ts|TS2339|Property 'error' does not exist on type 'Action<any>'.
@@ -401,23 +322,6 @@ src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2322
 src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2339|Property 'numOfBins' does not exist on type 'BaseDimensionScaleSettings'.
 src/vega/components/SelectorSubComponent/NumericalBinningSubComponent.tsx|TS2339|Property 'numOfBins' does not exist on type 'BaseDimensionScaleSettings'.
 src/vega/components/SelectorSubComponent/TimeBinningSubComponent.tsx|TS2769|No overload matches this call.
-src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS18033|Type 'string' is not assignable to type 'number' as required for computed enum member values.
-src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS18033|Type 'string' is not assignable to type 'number' as required for computed enum member values.
-src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS18033|Type 'string' is not assignable to type 'number' as required for computed enum member values.
-src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS2322|Type '{ className: string; icon: string; onClick: () => void; ripple: boolean; }' is not assignable to type 'IntrinsicAttributes & IIconButtonProps'.
-src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS2339|Property 'openCustomSourceManager' does not exist on type 'Actions'.
-src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS2367|This comparison appears to be unintentional because the types 'string' and 'SourceSelectorOptionKeys' have no overlap.
-src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS2367|This comparison appears to be unintentional because the types 'string' and 'SourceSelectorOptionKeys' have no overlap.
-src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS2678|Type 'import("/Users/mflaxman/immerse-rastermap/src/vega/components/SourceSelector/BaseSourceSelector").SourceSelectorOptionKeys' is not comparable to type 'string'.
-src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS2678|Type 'import("/Users/mflaxman/immerse-rastermap/src/vega/components/SourceSelector/BaseSourceSelector").SourceSelectorOptionKeys' is not comparable to type 'string'.
-src/vega/components/SourceSelector/BaseSourceSelector.tsx|TS2678|Type 'import("/Users/mflaxman/immerse-rastermap/src/vega/components/SourceSelector/BaseSourceSelector").SourceSelectorOptionKeys' is not comparable to type 'string'.
-src/vega/components/SourceSelector/ChartSourceSelector.tsx|TS1016|A required parameter cannot follow an optional parameter.
-src/vega/components/SourceSelector/ChartSourceSelector.tsx|TS2339|Property 'dashboard' does not exist on type '{ tables: Tables; tablesMeta: any; }'.
-src/vega/components/SourceSelector/ChartSourceSelector.tsx|TS2339|Property 'dataSource' does not exist on type 'TableResult'.
-src/vega/components/SourceSelector/ChartSourceSelector.tsx|TS2339|Property 'dataSource' does not exist on type 'TableResult'.
-src/vega/components/SourceSelector/ChartSourceSelector.tsx|TS2339|Property 'joinDataSources' does not exist on type '{ tables: Tables; tablesMeta: any; }'.
-src/vega/components/SourceSelector/ChartSourceSelector.tsx|TS2339|Property 'length' does not exist on type '{}'.
-src/vega/components/SourceSelector/ChartSourceSelector.tsx|TS2339|Property 'table_name' does not exist on type 'TableResult'.
 src/vega/components/TimeComparison/TimeComparison.tsx|TS2339|Property 'actions' does not exist on type 'Props'.
 src/vega/components/TimeComparison/TimeComparison.tsx|TS2740|Type '{ millisecond: { label: string; value: string; }[]; second: { label: string; value: string; }[]; minute: { label: string; value: string; }[]; hour: { label: string; value: string; }[]; day: { label: string; value: string; }[]; ... 4 more ...; decade: { ...; }[]; }' is missing the following properties from type 'Record<BinnedTimeUnit, MultiSelectOption[]>': auto, nanosecond, microsecond, quarterday, and 2 more.
 src/vega/components/TitleOverlay/TitleOverlay.tsx|TS2322|Type '"bottom" | AxisOrientation' is not assignable to type 'AxisOrientation'.
@@ -430,14 +334,6 @@ src/vega/constants/data-selection-types.ts|TS2339|Property 'isBinned' does not e
 src/vega/data-selection/data-selection-panel-component.tsx|TS2339|Property 'joinDataSources' does not exist on type 'DefaultRootState'.
 src/vega/data-selection/data-selection-panel-layer.tsx|TS2322|Type '{ chartId: string; layerId: string; selectedTable: string; onChange: (newTable: string) => void; onClear: () => void; required: true; }' is not assignable to type 'IntrinsicAttributes & Omit<Props, never> & { tableMetaFilter: TablesMetaFilter; }'.
 src/vega/data-selection/data-selection-panel-layer.tsx|TS2739|Type '{ chartId: string; layerId: string; }' is missing the following properties from type 'Omit<OwnProps & StateProps, never>': binSettings, timeLagSettings, sizeMeasures, timeComparisonEligible
-src/vega/data-selection/dimension-selector.tsx|TS2339|Property 'globalCustom' does not exist on type 'DimensionExpression'.
-src/vega/data-selection/dimension-selector.tsx|TS2339|Property 'globalCustom' does not exist on type 'DimensionExpression'.
-src/vega/data-selection/dimension-selector.tsx|TS2339|Property 'sharedCustom' does not exist on type 'DimensionExpression'.
-src/vega/data-selection/dimension-selector.tsx|TS2339|Property 'sharedCustom' does not exist on type 'DimensionExpression'.
-src/vega/data-selection/dimension-selector.tsx|TS2339|Property 'sql' does not exist on type 'DimensionExpression'.
-src/vega/data-selection/dimension-selector.tsx|TS2339|Property 'sql' does not exist on type 'DimensionExpression'.
-src/vega/data-selection/dimension-selector.tsx|TS2353|Object literal may only specify known properties, and 'isCustom' does not exist in type 'Column'.
-src/vega/data-selection/dimension-selector.tsx|TS2353|Object literal may only specify known properties, and 'isCustom' does not exist in type 'Column'.
 src/vega/data-selection/measure-selector.tsx|TS2339|Property 'globalCustom' does not exist on type 'MeasureOption'.
 src/vega/data-selection/measure-selector.tsx|TS2339|Property 'sharedCustom' does not exist on type 'MeasureOption'.
 src/vega/reducers/time-lag-settings-reducer.ts|TS2339|Property 'measures' does not exist on type 'unknown'.
@@ -452,5 +348,4 @@ src/vega/utils/filter.ts|TS2339|Property 'negated' does not exist on type 'Objec
 src/vega/utils/filter.ts|TS2339|Property 'output' does not exist on type 'Object'.
 src/vega/utils/filter.ts|TS2339|Property 'value' does not exist on type 'Object'.
 src/vega/utils/filter.ts|TS2345|Argument of type 'BetweenFilter | BoundingBoxFilter | DistanceFilter | EmptyCohortFilter | InFilter | NotInFilter | ... 7 more ... | SqlFilter' is not assignable to parameter of type 'string'.
-src/widgets/dialog/Dialog.tsx|TS2322|Type '{ icon: string; onClick: () => any; ripple: boolean; }' is not assignable to type 'IntrinsicAttributes & IIconButtonProps'.
 webpack.config.prod.ts|TS2345|Argument of type '{ test: RegExp; parallel: true; terserOptions: { sourceMap: false; ie8: false; ecma: number; compress: { dead_code: true; warnings: false; comparisons: false; }; mangle: true; output: { ecma: number; }; }; exclude: RegExp[]; }' is not assignable to parameter of type 'BasePluginOptions & { minify: BasicMinimizerImplementation<{ sourceMap: boolean; ie8: boolean; ecma: number; compress: { dead_code: boolean; warnings: boolean; comparisons: boolean; }; mangle: boolean; output: { ...; }; }> & MinimizeFunctionHelpers; minimizerOptions?: { ...; }; terserOptions?: { ...; }; }'.

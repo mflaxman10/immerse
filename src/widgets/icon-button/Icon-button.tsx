@@ -27,6 +27,9 @@ export interface IIconButtonProps {
   onIcon?: RMWC.IconPropT
   /** Content specified as children. */
   children?: React.ReactNode
+  className?: string
+  onClick?: (e?: any) => void
+  ripple?: boolean
 }
 
 /**

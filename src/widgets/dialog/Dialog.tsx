@@ -207,7 +207,7 @@ export const SimpleDialog: FunctionComponent<ISimpleDialogProps> = ({
   )
 }
 
-export const SimpleDangerDialog = (props: IDialogProps) => (
+export const SimpleDangerDialog = (props: ISimpleDialogProps) => (
   <SimpleDialog type={"danger"} {...props}>
     {props.children}
   </SimpleDialog>

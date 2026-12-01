@@ -37,7 +37,8 @@ import { PaletteMappingDeleteModal } from "./palette-mapping-delete-modal"
 import { useLastPaletteMappingId } from "../hooks/use-last-palette-mapping-id"
 import {
   PaletteMappingWarningModal,
-  WARNING_ACTIONS
+  WARNING_ACTIONS,
+  WarningAction
 } from "./palette-mapping-warning-modal"
 import { useDeferredPromise } from "../hooks/use-deferred-promise"
 

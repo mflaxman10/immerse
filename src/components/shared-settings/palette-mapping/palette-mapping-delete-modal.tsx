@@ -31,7 +31,7 @@ export const PaletteMappingDeleteModal = ({
     let chartCount = 0
     let tabCount = 0
 
-    const checkMappingInCharts = (chartCollection) => {
+    const checkMappingInCharts = (chartCollection: Record<string, any>) => {
       let hasMappingInTab = false
       Object.values(chartCollection).forEach((chart) => {
         if (
@@ -71,7 +71,7 @@ export const PaletteMappingDeleteModal = ({
 
     // If there are other tabs, check each tab except the current one
     if (tabs && Object.keys(tabs).length > 1) {
-      Object.entries(tabs).forEach(([tabId, tab]) => {
+      Object.entries(tabs as Record<string, any>).forEach(([tabId, tab]) => {
         if (tabId !== currentTab && tab?.charts) {
           if (checkMappingInCharts(tab.charts)) {
             tabCount++

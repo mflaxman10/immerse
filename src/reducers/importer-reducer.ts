@@ -98,7 +98,7 @@ const mapOverColumnNames = (fn) =>
 const updateColumnHeaderProperty = (propertyPath, columnId, newProperty) =>
   over(
     columnHeaderLens,
-    adjust(set(lensPath(propertyPath), newProperty), columnId)
+    (adjust as any)(set(lensPath(propertyPath), newProperty), columnId)
   )
 const mapOverColumnNamesAndCreateIsValidStatus = mapOverColumnNames(
   createIsValidPropertyFromReservedKeywordStatus
@@ -107,7 +107,7 @@ const mapOverColumnNamesAndCreateCleanColName = mapOverColumnNames(
   createCleanColNamePropertyFromColName
 )
 
-const maybeReplaceFirstChar = (colName = "", col) =>
+const maybeReplaceFirstChar = (colName = "", col?) =>
   colName.replace(/^[^A-Za-z]/g, `c${col + 1}_${colName.substr(0, 1)}`)
 const maybeReplaceEmptyColumnName = (colName, col) => colName || `c${col + 1}`
 const maybeReplaceForeignChars = (colName = "") =>
@@ -115,7 +115,7 @@ const maybeReplaceForeignChars = (colName = "") =>
 
 const isReservedKeyword = (colName) =>
   RESERVED_COLUMN_NAME_SET.has(colName.toUpperCase())
-const maybeReplaceReservedWords = (colName, col) => {
+const maybeReplaceReservedWords = (colName, col?) => {
   if (isReservedKeyword(colName)) {
     return `c${col + 1}_${colName}`
   } else {
@@ -196,14 +196,12 @@ const cleanColumnNames = (importData) => {
  * column names are retained in the new table data.
  */
 const mergeColumnNames = (
-  currData = { row_set: { row_desc: [] } },
+  currData: { row_set?: { row_desc: any[] } } = { row_set: { row_desc: [] } },
   newData
 ) => {
   // The initial local state sets `data` to an empty object, so set it to something more expanded
   const currRowDesc =
-    typeof currData.row_set !== "undefined"
-      ? currData.row_set.row_desc
-      : { row_desc: [] }
+    typeof currData.row_set !== "undefined" ? currData.row_set.row_desc : []
   // By default, column names should not be marked as user-modified
   const newRowDesc = newData.row_set.row_desc.map((rowDesc) => ({
     ...rowDesc,
@@ -348,6 +346,7 @@ export interface RowDescription {
   is_physical: boolean
   is_not_valid: boolean | null
   clean_col_name?: string
+  detected_col_type?: ColumnTypeInfo
 }
 
 export interface ImporterState {
@@ -748,7 +747,7 @@ export const reducers = {
   },
   [SUBMIT_SERVER_FILE_CONNECTOR](
     state: ImporterState,
-    { path, sourceType }: { path: string }
+    { path, sourceType }: { path: string; sourceType?: string }
   ) {
     return {
       ...state,

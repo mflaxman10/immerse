@@ -39,7 +39,9 @@ import { getOrdinalOrSolidPalette } from "vega/charts/color-utils"
 
 const ALL_OTHERS_DOMAIN_VALUES = [ALL_OTHERS_LABEL, DEFAULT_OTHER_DOMAIN]
 
-export const isD3ChartWithCustomDomainRange = (chart: ChartState = {}) => {
+export const isD3ChartWithCustomDomainRange = (
+  chart: ChartState = {} as ChartState
+) => {
   const activeDimensions = chart.dimensions?.filter(
     (d) => !d.inactive && d.value
   )
@@ -282,7 +284,7 @@ export const customCategoricalColor = ({
   hideOther,
   initMinMax,
   color,
-  customRange
+  customRange = undefined
 }) => {
   const customDomainCategories = categories || []
   const colorKey =
@@ -427,16 +429,19 @@ const vegaComboCategoricalColor = (
   const layer = getLayerById(chart.dataSelections, layerId)
   let colorOptions = isMeasure ? layer?.measureTopNOptions : layer?.topNoptions
   const isBaseDimension =
-    !chart.dataSelections.dimensions?.color &&
-    !chart.dataSelections.measures?.color
+    !(chart.dataSelections as any).dimensions?.color &&
+    !(chart.dataSelections as any).measures?.color
 
   // Old charts will not have measure top n options, create it fresh here
   if (!colorOptions) {
-    colorOptions = buildDefaultCustomizableTopNOptions(layer?.table, layerIndex)
+    colorOptions = buildDefaultCustomizableTopNOptions(
+      layer?.table as any,
+      layerIndex
+    )
   }
 
   const customDomainMapping = {} as Record<string, string>
-  const beatData = getLatestBeatData(chart.data?.focus[layerIndex])
+  const beatData = getLatestBeatData((chart as any).data?.focus[layerIndex])
   // TODO[C]: This will only pick up data for box plot, need to handle violin as well
   const data =
     isMeasure || isBaseDimension ? beatData?.table : beatData?.groupByDimension

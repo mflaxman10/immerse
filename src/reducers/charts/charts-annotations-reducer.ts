@@ -23,7 +23,7 @@ export default {
       hidden
     }: ReturnType<typeof actions.toggleChartAnnotation>
   ): State {
-    const chart = state[chartId] || {}
+    const chart = (state[chartId] || {}) as Chart
     const annotations = chart.annotations || {}
     if (hidden === undefined) {
       hidden = !annotations[annotationId]?.hidden
@@ -80,7 +80,7 @@ export default {
       yOffset
     }: ReturnType<typeof actions.positionAnnotation>
   ): State {
-    const chart = state[chartId] || {}
+    const chart = (state[chartId] || {}) as Chart
     const annotations = chart.annotations || {}
     return {
       ...state,
@@ -107,7 +107,7 @@ export default {
       height
     }: ReturnType<typeof actions.resizeAnnotation>
   ): State {
-    const chart = state[chartId] || {}
+    const chart = (state[chartId] || {}) as Chart
     const annotations = chart.annotations || {}
     return {
       ...state,
@@ -125,13 +125,10 @@ export default {
     }
   },
 
-  [DELETE_ANNOTATION](
-    state: State,
-    { id }: ReturnType<typeof actions.deleteAnnotation>
-  ): State {
+  [DELETE_ANNOTATION](state: State, { id }: { id: string }): State {
     const chartsWithoutAnnotation = Object.keys(state).reduce(
       (newState, chartId) => {
-        const chart = state[chartId] || {}
+        const chart = (state[chartId] || {}) as Chart
 
         if (chart.annotations) {
           const { [id]: _, ...annotations } = chart.annotations

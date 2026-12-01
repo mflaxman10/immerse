@@ -31,7 +31,7 @@ type TTableMeta = any
 // A filter on table metadata
 type TablesMetaFilter = (tableMeta: TTableMeta) => boolean
 
-type TableResult = { name: string }
+type TableResult = { name: string; dataSource?: string; table_name?: string }
 
 // Response from getTables
 type Tables = { list: TableResult[] }
@@ -114,7 +114,7 @@ const createTableOptionsFromMeta = defaultMemoize(
     tablesMeta: TTableMeta | null,
     contextTableNames?: string[],
     tableMetaFilter?: TablesMetaFilter,
-    joinDataSources
+    joinDataSources?: any
   ): TableOption[] | null => {
     // Optionally filter the tables then map them to just table name strings,
     // for comparison against the contextTables if present
@@ -139,7 +139,7 @@ const createTableOptionsFromMeta = defaultMemoize(
       return prev
     }, {})
 
-    if (contextTables && contextTables.length) {
+    if (contextTables && (contextTables as any).length) {
       return sortContextTablesToTop(tables, contextTables, joinDataSources)
     } else {
       return tables
@@ -164,7 +164,12 @@ const mapStateToProps = (
     tables: { list },
     joinDataSources,
     tablesMeta
-  }: { tables: Tables; tablesMeta: TTableMeta },
+  }: {
+    dashboard: any
+    tables: Tables
+    joinDataSources: any
+    tablesMeta: TTableMeta
+  },
   { tableMetaFilter }: { tableMetaFilter: TablesMetaFilter }
 ) => {
   const contextTables = Object.keys(dataSources)

@@ -58,7 +58,10 @@ const reducer = {
 
   [ADD_ANNOTATION](
     state: AnnotationState,
-    { annotation, newAnnotationId }: ReturnType<typeof actions.addAnnotation>
+    {
+      annotation,
+      newAnnotationId
+    }: { annotation: any; newAnnotationId: string }
   ) {
     state = state || initialState
     return {
@@ -72,7 +75,7 @@ const reducer = {
 
   [EDIT_ANNOTATION](
     state: AnnotationState,
-    { id, annotation }: ReturnType<typeof actions.editAnnotation>
+    { id, annotation }: { id: string; annotation: any }
   ) {
     state = state || initialState
     if (id in state.annotations) {
@@ -113,10 +116,7 @@ const reducer = {
     return state
   },
 
-  [DELETE_ANNOTATION](
-    state: AnnotationState,
-    { id }: ReturnType<typeof actions.deleteAnnotation>
-  ) {
+  [DELETE_ANNOTATION](state: AnnotationState, { id }: { id: string }) {
     state = state || initialState
     const { [id]: _, ...annotations } = state.annotations
     return {

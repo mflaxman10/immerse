@@ -193,7 +193,13 @@ export const NONCUSTOM_NUMERICAL_AND_GEO_POINT_TYPES = {
   ...GEO_POINT_TYPES
 }
 
-export function isNonDictString({ type, is_dict }) {
+export function isNonDictString({
+  type,
+  is_dict
+}: {
+  type?: any
+  is_dict?: any
+}) {
   return Boolean(!is_dict && TEXT_TYPES[type])
 }
 

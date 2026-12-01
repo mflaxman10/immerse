@@ -29,6 +29,7 @@ import {
   isGroupableTime,
   BarDimensionName,
   Column,
+  CustomSqlExpression,
   DimensionExpression,
   CUSTOM_SQL_SELECTOR_TYPE
 } from "vega/constants/data-selection-types"
@@ -262,7 +263,7 @@ const DimensionSelector: FC<Props> = ({
   minmaxPending,
   actions
 }) => {
-  let columnValue = dimension?.column
+  let columnValue: any = dimension?.column
   if (dimension?.type === CUSTOM_SQL_SELECTOR_TYPE) {
     columnValue = {
       value: dimension.name,
@@ -270,13 +271,14 @@ const DimensionSelector: FC<Props> = ({
     }
   }
 
-  if (dimension?.sharedCustom || dimension?.globalCustom) {
+  const customExpr = dimension as CustomSqlExpression | undefined
+  if (customExpr?.sharedCustom || customExpr?.globalCustom) {
     columnValue = {
-      value: dimension.sql,
-      label: process(dimension.sql, { useDisplayName: true }),
+      value: customExpr.sql,
+      label: process(customExpr.sql, { useDisplayName: true }),
       isCustom: true,
-      sharedCustom: Boolean(dimension?.sharedCustom),
-      globalCustom: Boolean(dimension?.globalCustom)
+      sharedCustom: Boolean(customExpr?.sharedCustom),
+      globalCustom: Boolean(customExpr?.globalCustom)
     }
   }
 
