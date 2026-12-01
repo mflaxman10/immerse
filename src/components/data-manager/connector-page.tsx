@@ -22,7 +22,7 @@ const ConnectorPage = () => {
         {...({
           label: selectedConnector.label,
           icon: selectedConnector.icon
-        } || {})}
+        } as any)}
         key={selectedConnector}
       />
     </div>

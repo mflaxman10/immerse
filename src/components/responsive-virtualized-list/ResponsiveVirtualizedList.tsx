@@ -49,7 +49,6 @@ export const ResponsiveVirtualizedList: FC<Props> = ({
       key={key}
       onClick={() => onSelect(options[index])}
       style={style}
-      index={index}
       selected={selectedIndex === index}
     >
       <div className="option-text">{getOptionLabel(options[index])}</div>

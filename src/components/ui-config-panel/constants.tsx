@@ -217,7 +217,7 @@ export const DEFAULT_DATABASE_STYLES: UserConfig = {
     },
     [UI_CONFIG_ANNOTATION_LABEL]: {
       [STYLE_PROPERTY_FONT_SIZE]: 16,
-      [STYLE_PROPERTY_FONT_WEIGHT]: 400
+      [STYLE_PROPERTY_FONT_WEIGHT]: (400 as unknown) as FontWeight
     },
     [UI_CONFIG_TABLE_TEXT]: {
       [STYLE_PROPERTY_FONT_SIZE]: 13
@@ -243,7 +243,7 @@ export const DEFAULT_DATABASE_STYLES: UserConfig = {
 
 export const databaseTextStyleKeys: TextElement[] = Object.keys(
   DEFAULT_DATABASE_STYLES.text
-)
+) as TextElement[]
 
 export const formatStyleValue = {
   [STYLE_PROPERTY_FONT_SIZE]: (value: number): string => `${value}px`,
@@ -256,7 +256,7 @@ const getStyleProperty = {
 }
 
 export const getStyleRule = (styleKey: TextConfigTypes, value: any) =>
-  `${getStyleProperty[styleKey]}: ${formatStyleValue[styleKey](
+  `${getStyleProperty[styleKey]}: ${(formatStyleValue as any)[styleKey](
     value
   )} !important;`
 

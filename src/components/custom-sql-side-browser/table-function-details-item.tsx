@@ -15,7 +15,7 @@ export type TableFunctionDetailsItemProps = {
   functionName: string
   functionSignatures: TUserDefinedTableFunction[]
   onSelectFunction: (func: string) => void
-  sourceSelectOptions: [{ options: [{ label: string; value: string }] }]
+  sourceSelectOptions: { options: { label: string; value: string }[] }[]
   goBack: () => void
 }
 

@@ -13,7 +13,7 @@ interface Props {
   className?: string
 }
 
-const SectionTitle: FC<Props> = ({
+const SectionTitle: FC<Props & { icon?: string }> = ({
   onClick = noop,
   title = "",
   className = "",

@@ -10,6 +10,8 @@ const FeaturesList = ({
   ...restProps
 }: {
   features: FlagDefinition[]
+  flagValues?: Record<string, any>
+  updateState?: (...args: any[]) => void
 }) => {
   return (
     <ul className="feature-settings__list">

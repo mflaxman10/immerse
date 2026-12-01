@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import * as vegaConstants from "vega/constants/vega-data-action-types"
-import { DataKey, VegaComboLayerBeatData } from "vega/charts/types"
+import { DataKey, VegaLayerBeatData } from "vega/charts/types"
 
 /**
  * @param chartId The chart id
@@ -18,7 +18,7 @@ export const receiveData = (
   dataKey: DataKey,
   layerIndex: number,
   beatId: string,
-  data: VegaComboLayerBeatData
+  data: VegaLayerBeatData
 ) => ({
   type: vegaConstants.RECEIVE_DATA_MULTI,
   chartId,

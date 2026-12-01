@@ -5,6 +5,7 @@ import {
   retrieveFromLocalStorage,
   storeInLocalStorage
 } from "utils/local-storage"
+import type { TTableMeta } from "reducers/tables-meta-reducer"
 export const GET_TABLES_META_PENDING = "GET_TABLES_META_PENDING"
 
 export const getTablesMetaPending = (database: string) => ({
@@ -86,7 +87,7 @@ export const getTablesMeta = () => async (dispatch, getState, services) => {
         })
       )
     } catch (error) {
-      await dispatch(getTablesMetaError(database, error))
+      await dispatch(getTablesMetaError(database, error as Error))
     }
   }
 }

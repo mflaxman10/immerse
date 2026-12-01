@@ -137,8 +137,8 @@ const NumericalBinningSubComponent: FC<Props> = ({
       <Popover isOpened onClose={handleCloseDropdown}>
         <div className="num-bin-wrapper" onClick={handleToggleDropdown}>
           <div className="num-bin-section-value">
-            {binSettings && binSettings.numOfBins
-              ? Math.round(binSettings.numOfBins)
+            {binSettings && (binSettings as any).numOfBins
+              ? Math.round((binSettings as any).numOfBins)
               : "Off"}
           </div>
           <div className="arrow-icon-wrapper">
@@ -152,7 +152,7 @@ const NumericalBinningSubComponent: FC<Props> = ({
         </NotchedOutline>
         {menuIsOpen && (
           <NumericalDimBinning
-            binSettings={binSettings}
+            binSettings={binSettings as any}
             dataMinMax={dataMinMax}
             computedMinMax={computedMinMax}
             isMultilayer={isMultilayer}

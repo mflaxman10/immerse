@@ -15,7 +15,7 @@ export interface DimensionBinRangeSettingsProps {
   updateBinRangeSlider: (value: number | [number, number]) => void
   updateBinSlider: (value: number) => void
 }
-function shouldDateToNumber(value) {
+function shouldDateToNumber(value: any): number {
   return value instanceof Date ? value.getTime() / MS_IN_SECONDS : value
 }
 
@@ -24,7 +24,7 @@ export function calculateBinSize(dimension) {
   const low = dimension.currentLowValue
   const size =
     (shouldDateToNumber(high) - shouldDateToNumber(low)) / dimension.numOfBins
-  return parseFloat(size).toFixed(2)
+  return size.toFixed(2)
 }
 
 export default DimensionBinRangeSettings
@@ -68,7 +68,7 @@ function DimensionBinRangeSettings({
           onFocus={onFocus}
           onValueChange={updateBinRangeSlider}
           range
-          step={calculateBinSize(dimension) < STEP ? MICRO_STEP : STEP}
+          step={Number(calculateBinSize(dimension)) < STEP ? MICRO_STEP : STEP}
         />
       </div>
     </div>

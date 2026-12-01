@@ -72,7 +72,7 @@ const SqlEditorDataTable = ({
   lineHeight = LINE_HEIGHT
 }: {
   rows: any // fixme
-  setViewerHeight: () => () => number // ?? fixme
+  setViewerHeight: (height: number) => void
   viewerHeight: number
   selectedColumnIndex?: number
   maxColWidth?: number

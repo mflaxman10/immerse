@@ -513,7 +513,7 @@ export function resetColors(chartId: string, multiSourceIndex) {
   }
 }
 
-export function changeMeasureFormat(id: string, index, format, formatType) {
+export function changeMeasureFormat(id: string, index, format, formatType?) {
   return {
     type: CHANGE_MEASURE_FORMAT,
     id,

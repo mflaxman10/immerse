@@ -130,7 +130,7 @@ const DeckGLChartComponent: FC<Props> = ({
         wireframe: terrainDisplayMode === TerrainDisplayMode.WIREFRAME,
         color: [200, 200, 200],
         visible: terrainDisplayMode !== TerrainDisplayMode.NONE
-      })
+      } as any)
       return newLayers
     })
   }, [terrainDisplayMode])

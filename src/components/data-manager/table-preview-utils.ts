@@ -19,9 +19,9 @@ export const buildTablePreviewMetrics = ({
   rows?: number
   rowsImported?: number
   rowsRejected?: number
-  importStartTime: string
-  importEndTime: string
-  isFsiConnectedSource: boolean
+  importStartTime?: number
+  importEndTime?: number
+  isFsiConnectedSource?: boolean
   refreshInfo?: TTableRefreshInfo
 }) => {
   const metrics = [

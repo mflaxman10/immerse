@@ -12,7 +12,9 @@ import { OmniColorSchemes } from "services/colors"
 
 type OwnProps = {
   selectedColor: string
-  onColorChange: (markColor: string) => void
+  onColorChange?: (markColor: string) => void
+  onColorBlur?: (markColor: string) => void
+  validateColor?: (hex: string) => boolean
   colorPalette?: OmniColorSchemes["solid"]
 }
 

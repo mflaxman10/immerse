@@ -21,7 +21,7 @@ export const FeaturedSettings = ({ chartId }: { chartId: string }) => {
 
   const { orientation, outliersEnabled, gridEnabled } = useSelector(
     (state: AppState) => {
-      const chart = state.charts[chartId]
+      const chart = state.charts[chartId] as any
       return {
         orientation: chart.presentation.orientation,
         outliersEnabled: chart.outliersEnabled,

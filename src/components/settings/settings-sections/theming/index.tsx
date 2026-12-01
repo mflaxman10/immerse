@@ -59,19 +59,20 @@ export const ImmerseTheming = () => {
   const [error, setError] = useState("")
 
   const [customStyles, setCustomStyles] = useState<CustomStyles>(
-    customStyleSelector(useSelector((state) => state))
+    customStyleSelector(useSelector((state: any) => state))
   )
   const initialCustomStylesRef = useRef(customStyles)
   const initialCustomStyles = initialCustomStylesRef.current
 
   const [tintColor, setTintColor] = useState(
-    useSelector(({ userConfigurableUI: { themeTint } }) => themeTint)
+    useSelector(({ userConfigurableUI: { themeTint } }: any) => themeTint)
   )
   const initialTintColor = useRef(tintColor).current
 
   const [showCustomTheme, setShowCustomTheme] = useState(
     useSelector(
-      ({ userConfigurableUI: { customThemeEnabled } }) => customThemeEnabled
+      ({ userConfigurableUI: { customThemeEnabled } }: any) =>
+        customThemeEnabled
     )
   )
   const initialShowCustomTheme = useRef(showCustomTheme).current

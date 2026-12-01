@@ -60,7 +60,7 @@ const DataManager: FC<DataManagerProps> = ({
             />
             <div className="table-list-wrap">
               <TablesList
-                {...{
+                {...({
                   list,
                   determineIfSelected: (name: string) =>
                     Boolean(name === tableNameParam),
@@ -71,9 +71,9 @@ const DataManager: FC<DataManagerProps> = ({
                       generatePath(ROUTE_DATA_MANAGEMENT, {
                         ...params,
                         tableName
-                      })
+                      } as any)
                     )
-                }}
+                } as any)}
               />
             </div>
           </div>

@@ -9,4 +9,6 @@ export const pushImportPreviewRoute = (
   history: History,
   params: Record<string, any>
 ) =>
-  history.push(generatePath(ROUTE_DATA_MANAGEMENT_IMPORT_TABLE_PREVIEW, params))
+  history.push(
+    generatePath(ROUTE_DATA_MANAGEMENT_IMPORT_TABLE_PREVIEW, params as any)
+  )

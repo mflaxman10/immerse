@@ -40,7 +40,7 @@ const CustomSourceManager = ({
   const [sourceName, setSourceName] = useState(customSource.name || "")
   const [expression, setExpression] = useState(customSource.defaultValue || "")
 
-  const refTextArea = useRef()
+  const refTextArea = useRef<any>(null)
 
   useEffect(() => {
     actions.loadTableFunctions()
@@ -59,7 +59,7 @@ const CustomSourceManager = ({
   }, [customSQLError])
 
   const insertValueIntoExpression = (value) => {
-    const cursorPosition = refTextArea.current.selectionStart
+    const cursorPosition = refTextArea.current?.selectionStart
 
     setExpression(
       (currentExpression) =>
@@ -82,7 +82,7 @@ const CustomSourceManager = ({
 
       actions.submitCustomSource(chartId, layerId, newCustomSource)
     } catch (e) {
-      actions.setCustomSQLError(e.message)
+      actions.setCustomSQLError((e as any).message)
     }
   }
 

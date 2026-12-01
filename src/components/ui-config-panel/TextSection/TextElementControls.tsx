@@ -42,7 +42,7 @@ export const TextElementControls: FC<TextElementControlsProps> = ({
   const styleNames = Object.keys(styles) as TextConfigTypes[]
   const labelStyles = styleNames.reduce(
     (elementStyle, styleProperty: TextConfigTypes) => {
-      elementStyle[styleProperty] = formatStyleValue[styleProperty](
+      elementStyle[styleProperty] = (formatStyleValue as any)[styleProperty](
         styles[styleProperty]
       ) as string
       return elementStyle

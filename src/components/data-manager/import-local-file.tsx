@@ -67,7 +67,7 @@ const ImportLocalFile: FC<ImportLocalFileProps> = ({
         }
       } catch (error) {
         myDropzone.current.removeFile(file)
-        displayError("Import Error", error.message)
+        displayError("Import Error", (error as any).message)
         return
       }
 
@@ -155,7 +155,7 @@ const ImportLocalFile: FC<ImportLocalFileProps> = ({
     ) {
       displayError(
         "Shape Importer Error",
-        doesShapeHaveError(uploadedFilenames)
+        (doesShapeHaveError(uploadedFilenames) as unknown) as string
       )
     } else {
       await submitLocalFileConnector(uploadedFilenames, sourceType.value)
@@ -236,7 +236,7 @@ const mapDispatchToProps = (dispatch) => ({
           action: () => dispatch(hideModal()),
           text: "OK"
         }
-      })
+      } as any)
     )
   }
 })

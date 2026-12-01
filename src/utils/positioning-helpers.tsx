@@ -39,7 +39,7 @@ export const getGlobalSideNavOffset = () => {
     {
       defaultValue: true,
       asJSON: true
-    }
+    } as any
   )
   return !sidebarEnabled || !sidebarPinned ? 0 : 54
 }

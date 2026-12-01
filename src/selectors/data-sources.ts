@@ -37,7 +37,7 @@ export const sortedDataSourcesSelector = defaultMemoize(
     return [
       dataSourcesInUse.sort((a, b) => a.localeCompare(b)),
       allSources
-        .map(({ dataSource, name }) => dataSource ?? name)
+        .map(({ dataSource, name }: any) => dataSource ?? name)
         .filter((source) => !sourcesInUseSet.has(source))
         .sort((a, b) => a.localeCompare(b))
     ]

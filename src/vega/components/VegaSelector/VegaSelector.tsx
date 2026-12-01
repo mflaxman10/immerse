@@ -25,7 +25,11 @@ const mapStateToProps = (state: AppState) => ({
   isSuperuser: state.connection.isSuperuser
 })
 
-type Option = Column | CountOption
+type Option = (Column | CountOption) & {
+  isCustom?: boolean
+  sharedCustom?: boolean
+  globalCustom?: boolean
+}
 
 type Props = {
   // Whether the component should be displayed as 'loading' with a spinner

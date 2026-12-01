@@ -132,7 +132,7 @@ export const SqlNotebookDataPanel = ({
       isStringType(item?.type) && !item?.is_dict
     const actions: Array<IItemAction<ColumnMetadata>> = [
       {
-        Icon: IconCopyArrow,
+        Icon: IconCopyArrow as any,
         title: "Copy To SQL Input Box",
         onClick: exportRowValue,
         isDisabled: () => !hasActiveEditor,
@@ -193,7 +193,7 @@ export const SqlNotebookDataPanel = ({
             <SqlEditorTableSelector
               tableData={tableDataFormatted}
               onSelectRow={navigateToColumns}
-              rowActions={tableRowActions}
+              rowActions={tableRowActions as any}
             />
           )}
         </div>
@@ -203,7 +203,7 @@ export const SqlNotebookDataPanel = ({
             tableName={currentTableName}
             navigateToTables={navigateToTables}
             tableDetails={tableDetails}
-            rowActions={tableRowActions}
+            rowActions={tableRowActions as any}
           />
           {selectedRow && (
             <ColumnBrowser

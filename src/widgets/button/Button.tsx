@@ -24,7 +24,7 @@ export interface IButtonProps {
   className?: string
   id?: string
   "data-testid"?: string
-  onClick: any
+  onClick?: any
 }
 
 /**

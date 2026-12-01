@@ -137,14 +137,14 @@ const mapStateToProps = () => {
           let height = fontSize + 2
           if (width) {
             text = wordWrap(
-              text,
+              text as string,
               width,
               `${fontWeight} ${fontSize}px Roboto, sans-serif`
             )
             height = height * text.length
           } else {
             width = getTextWidth(
-              text,
+              text as string,
               `${fontWeight} ${fontSize}px Roboto, sans-serif`
             )
           }
@@ -158,8 +158,8 @@ const mapStateToProps = () => {
     const annotationsEnabled = enabledSelector(state, props)
     const editMode = editModeSelector(state, props)
     const annotations = sizedAnnotationsSelector(state, props)
-    const fontSize = fontSizeSelector(state, props)
-    const fontWeight = fontWeightSelector(state, props)
+    const fontSize = (fontSizeSelector as any)(state, props)
+    const fontWeight = (fontWeightSelector as any)(state, props)
 
     return {
       annotationsEnabled,

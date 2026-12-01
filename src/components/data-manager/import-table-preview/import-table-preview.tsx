@@ -47,7 +47,7 @@ const ImportTablePreview: FC<ImportTablePreviewProps> = ({
   const appendTableName = useIsAppend() ? params.tableName : null
   const { loading, currentFileUploading } = useImporterState()
   const tableComment = useSelector(
-    (state) => state.tablePreview?.tableDetails?.comment
+    (state: any) => state.tablePreview?.tableDetails?.comment
   )
   const importerLoading = loading || currentFileUploading !== null
 

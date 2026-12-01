@@ -19,6 +19,7 @@ const ImporterTile = ({
   importerKey
 }: {
   icon: ReactComponentElement<any>
+  supportedFiles?: any
   label: string
   importerKey: string
 }) => {

@@ -8,6 +8,8 @@ import { DialogTitle, DialogContent, DialogActions } from "@rmwc/dialog"
 import { IconButton } from "widgets/icon-button/Icon-button"
 import Dropzone from "react-dropzone-component"
 
+const DropzoneComponent = Dropzone as any
+
 import IconImport from "components/svg-icons/icon-import"
 import ImportSuccessIcon from "components/svg-icons/icon-import-success"
 import ImportWarningIcon from "components/svg-icons/icon-import-warning"
@@ -110,7 +112,7 @@ const DashboardImportModal: FC<Props> = ({ hideModal, importDashboard }) => {
         />
       </DialogTitle>
       <DialogContent className="import-dialog-content">
-        <Dropzone
+        <DropzoneComponent
           className="import-dropzone dropzone-clickable"
           config={{
             postUrl: "no-url"
@@ -167,7 +169,7 @@ const DashboardImportModal: FC<Props> = ({ hideModal, importDashboard }) => {
               )}
             </div>
           )}
-        </Dropzone>
+        </DropzoneComponent>
       </DialogContent>
       <DialogActions>
         <SecondaryButton

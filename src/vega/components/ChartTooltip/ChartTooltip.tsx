@@ -220,7 +220,7 @@ const ChartTooltip: FC<Props> = ({
         ref={tooltipRef}
       >
         <TooltipComponent
-          data={data}
+          data={data as any}
           {...(invertOrder !== undefined && { invertOrder })}
         />
       </div>

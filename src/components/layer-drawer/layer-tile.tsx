@@ -95,10 +95,10 @@ export const LayerTile: React.FC<ILayerTileProps> = ({
     }
   }
 
-  const onKeyDown = (e: KeyboardEvent): void => {
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>): void => {
     if (e.key === "Enter") {
       e.preventDefault()
-      e.currentTarget.blur()
+      ;(e.currentTarget as HTMLElement).blur()
     } else if (e.key === "Escape") {
       e.preventDefault()
       setLabel(previousLabel)

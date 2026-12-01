@@ -48,8 +48,8 @@ const EditTableRefreshScheduleModal = ({
           showModal({
             type: DANGER_MODAL_TYPE,
             heading: "Error",
-            content: responseText
-          })
+            content: responseText as any
+          } as any)
         )
       }
     } catch (error) {
@@ -57,8 +57,8 @@ const EditTableRefreshScheduleModal = ({
         showModal({
           type: DANGER_MODAL_TYPE,
           heading: "Error",
-          content: error
-        })
+          content: error as any
+        } as any)
       )
     }
   }

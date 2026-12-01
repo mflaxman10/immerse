@@ -113,7 +113,7 @@ const CustomSQLManager = ({
   const [loading, setLoading] = useState(false)
   const [displayNameError, setDisplayNameError] = useState<string | null>(null)
 
-  const refTextArea = useRef()
+  const refTextArea = useRef<any>(null)
 
   const sharedCustomEnabled = getFeatureFlag(
     available_feature_flags.ENABLE_DASHBOARD_SHARED_CUSTOM_SQL
@@ -138,7 +138,7 @@ const CustomSQLManager = ({
   }, [customSQLFilterError])
 
   const insertValueIntoExpression = (value: string) => {
-    const cursorPosition = refTextArea.current.selectionStart
+    const cursorPosition = refTextArea.current?.selectionStart
 
     setExpression(
       (currentExpression) =>
@@ -186,7 +186,7 @@ const CustomSQLManager = ({
         useDisplayName: true
       })
     } catch (e) {
-      actions.setCustomSqlFilterError(e.message)
+      actions.setCustomSqlFilterError((e as any).message)
     }
   }
 
@@ -780,7 +780,7 @@ const mergeProps = (stateProps, dispatchProps, ownProps) => {
         expression
       )
     } catch (e) {
-      dispatchProps.actions.setCustomSqlFilterError(e.message)
+      dispatchProps.actions.setCustomSqlFilterError((e as any).message)
     }
   }
 

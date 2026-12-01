@@ -281,6 +281,8 @@ class Line2FocusChart extends PureComponent<Line2FocusChartProps, any> {
         {floatingLegend.show && (
           <FloatingChartLegend
             {...{
+              hasRightAxisMeasure,
+              maxHeight: focusChartHeight - 70,
               palette,
               chartType,
               dataSources: chartIsMultiSource

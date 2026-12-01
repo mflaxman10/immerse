@@ -22,6 +22,8 @@ export type TextElement =
   | typeof UI_CONFIG_LEGEND_DISCRETE
   | typeof UI_CONFIG_LEGEND_CONTINUOUS
   | typeof UI_CONFIG_BINNING_CONTROLS
+  | "annotationLabel"
+  | "tableText"
 
 // The names of configurable styles for each element type
 export type TextConfigTypes =

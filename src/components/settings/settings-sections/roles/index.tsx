@@ -43,7 +43,7 @@ const RolesSettings = () => {
         value={searchTerm}
       />
       <div className="roles-settings__roles-list">
-        <RolesList roles={filteredRoles} searchTerm={searchTerm} />
+        <RolesList roles={filteredRoles as any[]} searchTerm={searchTerm} />
       </div>
     </div>
   )

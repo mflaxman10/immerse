@@ -41,7 +41,7 @@ const ImportDataCatalogFilters = ({
         placeholder={"SEARCH"}
         value={search}
         onChange={onSearchChange}
-        icon={<Icon icon="search" size="small" />}
+        icon={<Icon icon="search" size={"small" as any} />}
         trailingIcon={{
           icon: search.length > 0 ? "close" : "",
           onClick: clearSearch

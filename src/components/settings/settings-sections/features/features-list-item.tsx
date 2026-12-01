@@ -11,8 +11,8 @@ const FeaturesListItem = ({
   updateState
 }: {
   definition: FlagDefinition
-  flagValues: Record<string, any>
-  updateState: (val: any) => void
+  flagValues?: Record<string, any>
+  updateState?: (val: any) => void
 }) => {
   return (
     <li key={definition.key} className="feature-settings__list__item">

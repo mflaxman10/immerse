@@ -52,6 +52,7 @@ export interface IDialogProps {
   /** Callback for when the Dialog closes. */
   onClose?: any
   children?: React.ReactNode
+  className?: string
 }
 
 /**

@@ -92,7 +92,7 @@ const mapDispatchToProps = (
                   original defaults?
                 </p>
               </div>
-            ),
+            ) as any,
             primaryAction: {
               action: () => dispatch(resetDashboardStyles()),
               text: "Restore default settings"
@@ -125,7 +125,7 @@ const mapDispatchToProps = (
                   experience?
                 </p>
               </div>
-            ),
+            ) as any,
             primaryAction: {
               action: () => dispatch(saveDatabaseStyles()),
               text: "Set as database default"
@@ -152,7 +152,7 @@ const mapDispatchToProps = (
                   theme?
                 </p>
               </div>
-            ),
+            ) as any,
             primaryAction: {
               action: () => dispatch(resetToThemeDefaults()),
               text: "Restore original theme"

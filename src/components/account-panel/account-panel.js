@@ -42,8 +42,11 @@ const AccountPanel = ({
   onLogoutClick = noop,
   helpLinks = [],
   disableHelpMenu = false,
-  database,
-  isSuperuser
+  database = undefined,
+  isSuperuser = undefined,
+  themeTint: _themeTint = undefined,
+  onTintSelection: _onTintSelection = undefined,
+  showUsage: _showUsage = undefined
 }) => {
   const isControlPanelAdmin = useIsControlPanelAdmin()
   const { theme } = useImmerseUITheme()

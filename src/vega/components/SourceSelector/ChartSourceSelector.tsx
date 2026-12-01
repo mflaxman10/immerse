@@ -170,7 +170,7 @@ const mapStateToProps = (
     joinDataSources: any
     tablesMeta: TTableMeta
   },
-  { tableMetaFilter }: { tableMetaFilter: TablesMetaFilter }
+  { tableMetaFilter }: { tableMetaFilter?: TablesMetaFilter }
 ) => {
   const contextTables = Object.keys(dataSources)
   const sortedTableOptions = tableMetaFilter

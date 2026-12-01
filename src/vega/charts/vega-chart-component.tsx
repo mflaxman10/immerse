@@ -58,6 +58,7 @@ import "./styles.scss"
  * https://heavyai.atlassian.net/wiki/spaces/FE/pages/464584843/New+Charts+With+Vega
  */
 interface Props {
+  scaleType?: any
   /** Chart id */
   id: string
 

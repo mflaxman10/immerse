@@ -38,7 +38,12 @@ const mapDispatchToProps = (dispatch: Dispatch) => {
   }
 }
 
-const AnnotationsControls: FC = ({
+const AnnotationsControls: FC<{
+  isAnnotationsEnabled: any
+  isEditModeEnabled: any
+  toggleEnabled: (isEnabled: boolean) => void
+  toggleEditMode: (isEnabled: boolean) => void
+}> = ({
   isAnnotationsEnabled,
   isEditModeEnabled,
   toggleEnabled,

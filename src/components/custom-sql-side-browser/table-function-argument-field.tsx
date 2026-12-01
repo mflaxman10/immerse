@@ -15,7 +15,8 @@ export type TableFunctionArgumentFieldProps = {
   fields: string[]
   value: any
   formFields: Record<string, any>
-  sourceSelectOptions: [{ options: [{ label: string; value: string }] }]
+  sourceSelectOptions: { options: { label: string; value: string }[] }[]
+  helpText?: string
 }
 
 const TableFunctionArgumentField: FC<TableFunctionArgumentFieldProps> = ({

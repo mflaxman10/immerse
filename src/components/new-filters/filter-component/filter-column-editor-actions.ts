@@ -104,7 +104,7 @@ const submitDashboardFilter = async (
   dispatch
 ) => {
   const { source, table, label, type, is_array, is_join } = activeRowData
-  const { name } = existingFilterData
+  const { name } = existingFilterData as any
   const dataExpression = is_join ? `${table}.${label}` : label
   if (name) {
     if (shouldTransferOldValues(activeRowData, existingFilterData)) {

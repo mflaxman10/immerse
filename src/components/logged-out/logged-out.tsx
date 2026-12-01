@@ -13,7 +13,9 @@ const LogBackInButton: React.FunctionComponent = () => (
   <button className="button primary">Log In</button>
 )
 
-const LogBackInLinkedButton: React.FunctionComponent = ({ SAMLurl }) =>
+const LogBackInLinkedButton: React.FunctionComponent<{ SAMLurl?: string }> = ({
+  SAMLurl
+}) =>
   SAMLurl ? (
     <a {...{ href: SAMLurl }}>
       <LogBackInButton />

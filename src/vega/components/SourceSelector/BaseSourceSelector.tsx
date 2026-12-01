@@ -45,7 +45,7 @@ type Actions = {
 }
 
 type Props = {
-  sortedTableOptions: TableOption[]
+  sortedTableOptions?: TableOption[]
 
   // The currently selected table
   selectedTable?: string
@@ -56,16 +56,17 @@ type Props = {
   // Event listener fired when the user clears the selection
   onClear: () => void
 
-  actions: Actions
+  actions?: Actions
 
   // Fetches tables. This will either fetch the tables list, or, if we need to
   // filter the options by metadata, the full tables metadata.
-  fetchSources: () => void
+  fetchSources?: () => void
 
-  disabled: boolean
+  disabled?: boolean
   chartId: string
   layerId: string
-  disabledTooltip: string
+  disabledTooltip?: string
+  required?: boolean
 }
 
 // Option objects for AutocompleteParent

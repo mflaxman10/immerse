@@ -25,6 +25,6 @@ export const buildSpec = (opts: SpecOptions): Spec => {
     data: buildData(opts),
     scales: buildScales(opts),
     axes: buildAxes(opts),
-    marks: buildMarks(opts)
+    marks: buildMarks(opts) as any
   }
 }

@@ -26,7 +26,7 @@ const ImportTablePreviewActionsHeader = ({
   const {
     settings: { source_type },
     data
-  } = useSelector(({ importer }) => importer)
+  } = useSelector(({ importer }: any) => importer)
 
   const showSettingsButton =
     source_type === TSourceType.DELIMITED_FILE ||

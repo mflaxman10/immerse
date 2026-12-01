@@ -8,7 +8,7 @@ import { Link, Redirect } from "react-router-dom"
 import { TSourceType } from "@heavyai/connector/dist/browser-connector"
 import { SecondaryButton, PrimaryButton } from "../../widgets/button/Button"
 import { submitServerFileConnector } from "../../actions/importer-action-creators"
-import { AppState } from "../../../vega/charts/types"
+import { AppState } from "../../vega/charts/types"
 import { noop } from "../../utils/helpers"
 import {
   DataManagerRouteParams,

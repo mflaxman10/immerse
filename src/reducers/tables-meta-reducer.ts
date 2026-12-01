@@ -10,7 +10,7 @@ import {
 } from "actions/tables-meta-action-creators"
 
 // TODO: Import Thrift type
-type TTableMeta = any[]
+export type TTableMeta = any[]
 
 export type TablesMetaState = {
   database: string | null
@@ -26,7 +26,16 @@ const initialState: TablesMetaState = {
   results: null
 }
 
-const reducer = (state: TablesMetaState = initialState, action: Action) => {
+type TablesMetaAction = Action & {
+  database?: string
+  error?: Error | string
+  results?: TTableMeta
+}
+
+const reducer = (
+  state: TablesMetaState = initialState,
+  action: TablesMetaAction
+) => {
   switch (action.type) {
     case GET_TABLES_META_PENDING:
       return {

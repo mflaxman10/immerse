@@ -3,7 +3,9 @@
 
 import React, { FC, useEffect, useRef, useState } from "react"
 import Highlighter from "react-highlight-words"
-import { Icon } from "@rmwc/icon"
+import { Icon as RMWCIcon } from "@rmwc/icon"
+
+const Icon = RMWCIcon as any
 
 import { PrimaryButton } from "widgets/button/Button"
 
@@ -23,7 +25,9 @@ const API = "http://127.0.0.1:6275"
 
 function apiToken(): Promise<string> {
   const cached = sessionStorage.getItem("fs_s3_tok")
-  if (cached) return Promise.resolve(cached)
+  if (cached) {
+    return Promise.resolve(cached)
+  }
   return fetch(`${API}/api/v1/s3/session`, { method: "POST" })
     .then((r) => r.json())
     .then((j) => {
@@ -40,7 +44,9 @@ function apiReq(method: string, path: string, body?: object): Promise<any> {
       body: body ? JSON.stringify(body) : null
     }).then((r) =>
       r.json().then((j) => {
-        if (!r.ok) throw new Error(j.detail || `http ${r.status}`)
+        if (!r.ok) {
+          throw new Error(j.detail || `http ${r.status}`)
+        }
         return j
       })
     )
@@ -50,21 +56,25 @@ function apiReq(method: string, path: string, body?: object): Promise<any> {
 function inferCopyParams(file: string, hasGeo: boolean): object {
   // TSourceType: 0=delimited 1=geo_file 2=parquet 3=raster_file
   const lower = file.toLowerCase()
-  if (lower.endsWith(".parquet")) return { source_type: 2 }
+  if (lower.endsWith(".parquet")) {
+    return { source_type: 2 }
+  }
   if (
     lower.endsWith(".vrt") ||
     lower.endsWith(".tif") ||
     lower.endsWith(".tiff") ||
     lower.endsWith(".zarr")
-  )
+  ) {
     return { source_type: 3 }
+  }
   if (
     lower.endsWith(".geojson") ||
     lower.endsWith(".zip") ||
     lower.endsWith(".shp") ||
     hasGeo
-  )
+  ) {
     return { source_type: 1 }
+  }
   return {}
 }
 
@@ -91,18 +101,30 @@ const MetadataPopover: FC<{ item: DataCatalogItem; onClose: () => void }> = ({
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) onClose()
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        onClose()
+      }
     }
     document.addEventListener("mousedown", handler)
     return () => document.removeEventListener("mousedown", handler)
   }, [onClose])
 
   const links: { label: string; href: string }[] = []
-  if (item.manifestURL) links.push({ label: "MANIFEST.json", href: item.manifestURL })
-  if (item.sha256URL) links.push({ label: "SHA256SUMS", href: item.sha256URL })
-  if (item.filesURL) links.push({ label: "files/", href: item.filesURL })
-  if (item.thumbnailURL) links.push({ label: "thumbnail", href: item.thumbnailURL })
-  if (item.s3URL && !links.length) links.push({ label: "s3", href: item.s3URL })
+  if (item.manifestURL) {
+    links.push({ label: "MANIFEST.json", href: item.manifestURL })
+  }
+  if (item.sha256URL) {
+    links.push({ label: "SHA256SUMS", href: item.sha256URL })
+  }
+  if (item.filesURL) {
+    links.push({ label: "files/", href: item.filesURL })
+  }
+  if (item.thumbnailURL) {
+    links.push({ label: "thumbnail", href: item.thumbnailURL })
+  }
+  if (item.s3URL && !links.length) {
+    links.push({ label: "s3", href: item.s3URL })
+  }
 
   const copy = (href: string, label: string) => {
     navigator.clipboard?.writeText(href).then(() => {
@@ -137,18 +159,16 @@ const MetadataPopover: FC<{ item: DataCatalogItem; onClose: () => void }> = ({
   )
 }
 
-const DataCatalogCard: FC<Props> = ({
-  catalogItem,
-  search,
-  serverURL
-}) => {
+const DataCatalogCard: FC<Props> = ({ catalogItem, search, serverURL }) => {
   const [showMeta, setShowMeta] = useState(false)
   const [imp, setImp] = useState<ImportState>({ phase: "idle" })
   const timer = useRef<ReturnType<typeof setInterval> | null>(null)
 
   useEffect(
     () => () => {
-      if (timer.current) clearInterval(timer.current)
+      if (timer.current) {
+        clearInterval(timer.current)
+      }
     },
     []
   )
@@ -156,7 +176,9 @@ const DataCatalogCard: FC<Props> = ({
   // Single-click import: fire-and-poll against firescore-api's async
   // import endpoint. No wizard, no metadata interstitial.
   const onClickImport = () => {
-    if (imp.phase === "running") return
+    if (imp.phase === "running") {
+      return
+    }
     const file = catalogItem.s3URL || catalogItem.localFilename
     if (!file) {
       setImp({ phase: "error", message: "no source path on catalog item" })
@@ -183,15 +205,22 @@ const DataCatalogCard: FC<Props> = ({
       copy_params: inferCopyParams(file, catalogItem.hasGeo)
     })
       .then((st) => {
-        if (timer.current) clearInterval(timer.current)
+        if (timer.current) {
+          clearInterval(timer.current)
+        }
         if (st.rows_rejected && !st.rows_completed) {
-          setImp({ phase: "error", message: `all ${st.rows_rejected} rows rejected` })
+          setImp({
+            phase: "error",
+            message: `all ${st.rows_rejected} rows rejected`
+          })
         } else {
           setImp({ phase: "done", rows: st.rows_completed ?? null })
         }
       })
       .catch((e) => {
-        if (timer.current) clearInterval(timer.current)
+        if (timer.current) {
+          clearInterval(timer.current)
+        }
         setImp({ phase: "error", message: String(e.message || e) })
       })
   }
@@ -225,7 +254,10 @@ const DataCatalogCard: FC<Props> = ({
           <Icon icon="info" size="small" />
         </button>
         {showMeta && (
-          <MetadataPopover item={catalogItem} onClose={() => setShowMeta(false)} />
+          <MetadataPopover
+            item={catalogItem}
+            onClose={() => setShowMeta(false)}
+          />
         )}
         <div className="data-catalog-name-tag">
           <Highlighter
@@ -247,7 +279,8 @@ const DataCatalogCard: FC<Props> = ({
             </div>
           ) : imp.phase === "done" ? (
             <div className="data-catalog-import-done">
-              imported{imp.rows != null ? ` — ${imp.rows.toLocaleString()} rows` : ""}
+              imported
+              {imp.rows != null ? ` — ${imp.rows.toLocaleString()} rows` : ""}
             </div>
           ) : (
             <PrimaryButton onClick={onClickImport}>Import</PrimaryButton>

@@ -8,3 +8,4 @@ export type TypeCategory =
   | "NUMBER"
   | "ENUM"
   | "DATE_TIME"
+  | "COLUMN_PARAMETER"

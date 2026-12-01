@@ -18,7 +18,7 @@ const ReleaseCard = () => {
   const currentVal = retrieveFromLocalStorage(RELEASE_CARD_STORAGE_KEY, {
     defaultValue: null,
     asJSON: false
-  })
+  } as any)
 
   const releaseVersion = "6.2"
   const [showCard, setShowCard] = useState(currentVal !== releaseVersion)

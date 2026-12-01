@@ -8,7 +8,7 @@ import { useSelector } from "react-redux"
 import { isThemeDark, useImmerseUITheme } from "./theme/use-immerse-ui-theme"
 
 export const useServersJsonTheme = () => {
-  const { customStyles } = useSelector((state) => state.connection.user)
+  const { customStyles } = useSelector((state: any) => state.connection.user)
   const { theme: immerseUITheme } = useImmerseUITheme()
 
   const defaultMuiThemeOptions: ThemeOptions = useMemo(

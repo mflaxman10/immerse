@@ -76,7 +76,9 @@ const mapDispatchToProps = (dispatch: AppThunkDispatch) => ({
   },
   parameterActions: {
     toggleLinked: (name: string, linked: boolean, value: string) => () => {
-      dispatch(linked ? unlinkParameter(name, value) : linkParameter(name))
+      dispatch(
+        linked ? unlinkParameter(name, value) : (linkParameter as any)(name)
+      )
     },
     toggleHide: (name: string, hide: boolean) => () =>
       dispatch(setParameterHideInTab(name, !hide)),

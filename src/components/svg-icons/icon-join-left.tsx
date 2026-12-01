@@ -7,8 +7,8 @@ const IconJoinLeft = ({
   className = "icon-join-left",
   testId = "icon-join-left"
 }: {
-  className: string
-  testId: string
+  className?: string
+  testId?: string
 }) => (
   <svg
     width="20"

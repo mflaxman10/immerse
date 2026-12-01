@@ -14,7 +14,7 @@ interface IDrawerProps {
   position: string
   drawerOpen: boolean
   tabText?: string
-  tabIcon?: Element | FC<any>
+  tabIcon?: React.ReactNode
   tabTooltip?: string
   children: any
   toggleDrawerCallback: (openState: boolean) => void

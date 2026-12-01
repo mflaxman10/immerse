@@ -3,6 +3,10 @@
 
 import React, { FC } from "react"
 
+type IconProps = {
+  className?: string
+}
+
 export const IconCopyArrow: FC<IconProps> = ({
   className
 }: {

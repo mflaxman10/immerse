@@ -9,13 +9,13 @@ import ChartNumberFormat from "components/chart-settings-format/chart-number-for
 import { pipe, uniqWith, filter, or, find } from "ramda"
 import { ALL_NUMERICAL_TYPES } from "constants/data-types"
 
-const measuresWithNumberFormat = pipe(
+const measuresWithNumberFormat = (pipe as any)(
   uniqWith(
     (a: Measure, b) =>
       a.label === b.label && a.multiSourceIndex === b.multiSourceIndex
   ),
-  filter(
-    (measure: Measure) =>
+  (filter as any)(
+    (measure: any) =>
       Boolean(measure.label) &&
       or(
         find((d) => measure.type === d, Object.keys(ALL_NUMERICAL_TYPES)),
@@ -38,7 +38,7 @@ const NumberFormatting = ({
   return showFormattingSection ? (
     <div>
       <ChartNumberFormat
-        measures={transformedMeasures}
+        measures={transformedMeasures as Measure[]}
         onValueChangeWithFormat={onNumberFormat}
       />
     </div>

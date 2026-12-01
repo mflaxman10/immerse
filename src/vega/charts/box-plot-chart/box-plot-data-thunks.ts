@@ -504,7 +504,7 @@ export const boxPlotQueryThunk = (
                     return Promise.resolve()
                   }
 
-                  const data: VegaComboLayerBeatData = {
+                  const data: VegaLayerBeatData = {
                     minmaxQuery: minMaxQueries[layerIndex]
                       ? minMaxQueries[layerIndex].query
                       : null,
@@ -543,15 +543,18 @@ export const boxPlotQueryThunk = (
                     querySpec: tableSpec
                   })
 
-                  let tableData = []
+                  let tableData: any[] = []
                   let finalOutliers = []
                   if (tableSpec.outliersEnabled) {
                     const results = await Promise.all([
                       DbCon.queryAsync(query, {}, "box-plot"),
                       DbCon.queryAsync(outliersQuery, {}, "box-plot-outliers")
                     ])
-                    tableData = results[0]
-                    finalOutliers = buildFinalOutliers(results[1], tableData)
+                    tableData = (results[0] as unknown) as any[]
+                    finalOutliers = buildFinalOutliers(
+                      (results[1] as unknown) as any[],
+                      tableData
+                    ) as any[]
                   } else {
                     tableData = await DbCon.queryAsync(query, {}, "box-plot")
                   }
@@ -642,7 +645,7 @@ export const boxPlotQueryThunk = (
                     querySpec.dataKey,
                     layerIndex,
                     beatIds[layerIndex],
-                    error
+                    error as Error
                   )
                 )
               }

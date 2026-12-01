@@ -249,7 +249,7 @@ export function filterOptions(SELECTORS, selectorName) {
       SELECTORS.filter((SELECTOR) => SELECTOR.name === selectorName)
     )
     return SELECTOR_TYPE
-      ? SELECTOR_TYPE[type] && !(is_array && SELECTOR_TYPE.noArrays)
+      ? SELECTOR_TYPE[type] && !(is_array && (SELECTOR_TYPE as any).noArrays)
       : true
   }) // partially-applied; still wants [Column]
 }

@@ -3,7 +3,7 @@
 
 import React, { FC, useEffect } from "react"
 import { connect } from "react-redux"
-import { Dispatch } from "redux"
+import { Dispatch, AnyAction } from "redux"
 import cx from "classnames"
 import { Route, useRouteMatch } from "react-router-dom"
 
@@ -33,7 +33,8 @@ export type DataManagerImportRouteParams = {
 }
 
 const mapDispatchToProps = (dispatch: Dispatch) => ({
-  getDataCatalog: (url: string) => dispatch(getDataCatalog(url)),
+  getDataCatalog: (url: string) =>
+    dispatch((getDataCatalog(url) as unknown) as AnyAction),
   resetImporter: () => dispatch(resetImporter())
 })
 
@@ -44,7 +45,7 @@ const mapStateToProps = (
   isDataCatalogEnabled,
 
   database: sessionInfo?.database,
-  appendTableName: locationState?.appendTableName,
+  appendTableName: (locationState as any)?.appendTableName,
   postUrl: buildPostUrl(user)
 })
 

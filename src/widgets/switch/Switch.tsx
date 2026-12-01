@@ -17,6 +17,8 @@ export interface ISwitchProps {
   checked?: boolean
   /** When the toggle changes */
   onChange?: any
+  onClick?: any
+  inputprops?: any
   className?: string
 }
 

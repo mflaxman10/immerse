@@ -47,7 +47,7 @@ const defaultBinParams = {
 const maybeAddMultiSeriesDimension = (chartId, index, dimension, chartType) =>
   ifElse(
     () => (chartType === "line" || chartType === "histogram") && index === 1,
-    compose(
+    (compose as any)(
       over(
         lensProp(chartId),
         setCustomColorDomainAndRange(dimension.value, [], [])
@@ -93,7 +93,7 @@ export default function addDimensionReducer(
       })
     }
   }
-  return compose(
+  return (compose as any)(
     setChartNextColor(chartId, multiSourceIndex),
     maybeAddMultiSeriesDimension(chartId, index, dimension, chartType),
     maybeAddEmptySelector("dimensions", chartId, chartType, multiSourceIndex),

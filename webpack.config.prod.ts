@@ -92,7 +92,7 @@ export const prodConfig = merge<Configuration>(commonConfig, {
         exclude: [
           /\.min\.js$/gi // skip pre-minified libs
         ]
-      })
+      } as any)
     ]
   },
 

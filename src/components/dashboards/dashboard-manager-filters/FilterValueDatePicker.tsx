@@ -101,7 +101,7 @@ type DateInputProps = {
   menuIsOpen: boolean
   setMenuState: (menuOpen: boolean) => void
   value: string | null
-  setValue: (filterValue: null | Date) => void
+  setValue: (filterValue: any) => void
   initialValue?: DateValue
   testIdSuffix?: string
 }
@@ -135,7 +135,9 @@ const DateInput: FC<DateInputProps> = ({
       <div className="date-text-field-wrapper" onClick={openMenu}>
         <TextField
           value={(value && moment(value).format("MMM DD YYYY")) || ""}
-          trailingIcon={value ? { icon: "close", onClick: clearValue } : {}}
+          trailingIcon={
+            (value ? { icon: "close", onClick: clearValue } : {}) as any
+          }
           label={value ? inputName : ""}
           placeholder={inputName}
           readOnly

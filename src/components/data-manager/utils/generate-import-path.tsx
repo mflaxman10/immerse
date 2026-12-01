@@ -13,12 +13,12 @@ export const generateImportAppendPath = (routeParams: RouteParams) => {
   return generatePath(ROUTE_DATA_MANAGEMENT_IMPORT, {
     importAction: IMPORT_ACTIONS.APPEND,
     ...routeParams
-  })
+  } as any)
 }
 
 export const generateImportCreatePath = (routeParams: RouteParams) => {
   return generatePath(ROUTE_DATA_MANAGEMENT_IMPORT, {
     importAction: IMPORT_ACTIONS.CREATE,
     ...routeParams
-  })
+  } as any)
 }

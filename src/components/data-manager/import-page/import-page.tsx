@@ -21,16 +21,20 @@ const ImportPage = () => {
 
   useEffect(() => {
     if (importer.error) {
-      dispatch(displayImporterError(importer.error, params))
+      dispatch(displayImporterError(importer.error))
     }
   }, [importer.error, dispatch, params])
 
   const hasSubmittedConnector = Boolean(importer.connector.type)
 
   if (isDemo || !hasSubmittedConnector) {
-    return <Redirect to={generatePath(ROUTE_DATA_MANAGEMENT, params)} />
+    return <Redirect to={generatePath(ROUTE_DATA_MANAGEMENT, params as any)} />
   }
 
-  return importer.importComplete ? <ImportComplete /> : <ImportTablePreview />
+  return importer.importComplete ? (
+    <ImportComplete />
+  ) : (
+    <ImportTablePreview {...({} as any)} />
+  )
 }
 export default ImportPage

@@ -14,7 +14,7 @@ export const conv4326To900913 = (coord) => {
 
 export function debounce(func, wait, immediate) {
   let timeout = null
-  return function debounced(...args) {
+  return function debounced(this: any, ...args) {
     // eslint-disable-next-line @typescript-eslint/no-this-alias
     const context = this
     const later = () => {

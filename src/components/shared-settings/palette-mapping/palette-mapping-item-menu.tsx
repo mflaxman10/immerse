@@ -26,6 +26,7 @@ export const PaletteMappingItemMenu = ({
   paletteMapping: PaletteMapping
   onClear: () => void
   onSave: () => void
+  onSaveAs: () => void
   onDelete: () => void
   onReset: () => void
   isDirty: boolean

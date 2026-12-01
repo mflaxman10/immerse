@@ -27,6 +27,7 @@ type OwnProps = {
   filterEnabled: boolean
   database: string
   username: string
+  subComponents?: React.ReactNode
 }
 
 /**

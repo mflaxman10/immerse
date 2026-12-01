@@ -219,8 +219,8 @@ const getElementsFromPoint = (
   let elements = []
   if (document.elementsFromPoint) {
     elements = document.elementsFromPoint(x, y)
-  } else if (document.msElementsFromPoint) {
-    elements = document.msElementsFromPoint(x, y)
+  } else if ((document as any).msElementsFromPoint) {
+    elements = (document as any).msElementsFromPoint(x, y)
   }
   return elements
 }
@@ -261,7 +261,7 @@ const Annotations: FC<Props> = ({
     {}
   )
   const [dragging, setDragging] = useState<boolean>(false)
-  const editLabelRef = useRef<HTMLInputElement | null>(null)
+  const editLabelRef = useRef<HTMLTextAreaElement | null>(null)
   const annotationOverlayRef = useRef<HTMLDivElement | null>(null)
 
   // This effect is watching for the chart to get added or removed from the dom

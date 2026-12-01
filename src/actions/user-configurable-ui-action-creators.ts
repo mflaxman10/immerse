@@ -4,7 +4,7 @@
 /* eslint-disable no-underscore-dangle */
 import { OmniColorSchemes, applyColors } from "services/colors"
 import { setConfigurationDB, getConfigurationDB } from "services/configuration"
-import { Dispatch } from "redux"
+import { Dispatch, AnyAction } from "redux"
 import { AppState } from "vega/charts/types"
 import {
   SET_DASHBOARD_STYLES,
@@ -167,7 +167,7 @@ export const resetDashboardStyles = () => (
   dispatch: Dispatch,
   getState: () => AppState
 ) => {
-  dispatch(resetPreviewStyles())
+  dispatch((resetPreviewStyles() as unknown) as AnyAction)
 
   dispatch({
     type: RESET_DASHBOARD_STYLES

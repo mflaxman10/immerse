@@ -17,7 +17,7 @@ import {
 import Popover from "../../popover/popover"
 
 type Props = {
-  setFilterValue: (filterValue: any, keepFilterOpen: boolean) => void
+  setFilterValue: (filterValue: any, keepFilterOpen?: boolean) => void
   label: string
   options: SelectOption[]
   initialValue?: MultiSelectValue
@@ -26,7 +26,7 @@ type Props = {
 }
 
 type RowRendererProps = {
-  style: any
+  style?: any
   index: number
   key: any
 }
@@ -124,7 +124,7 @@ const FilterValueMultiSelect: FC<Props> = ({
 
   const listItem = ({ key, style, index }: RowRendererProps) => (
     // eslint-disable-next-line react/no-unknown-property
-    <div key={key} style={style} index={index}>
+    <div key={key} style={style} {...({ index } as any)}>
       <Tooltip content={filteredOptions[index].value}>
         <SimpleListItem
           selected={Boolean(selectedValues[filteredOptions[index].value])}

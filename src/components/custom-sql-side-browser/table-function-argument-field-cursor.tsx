@@ -15,7 +15,7 @@ const { PARSE_CROSSFILTER_TOKENS } = available_feature_flags
 
 export type TableFunctionArgumentFieldCursorProps = {
   label: string
-  sourceSelectOptions: [{ options: [{ label: string; value: string }] }]
+  sourceSelectOptions: { options: { label: string; value: string }[] }[]
   onChange: (fieldName: string, newVal: any) => void
   name: string
   fields: string[]
@@ -33,8 +33,8 @@ export const TableFunctionArgumentFieldCursor: FC<TableFunctionArgumentFieldCurs
   crossfilterChecked
 }) => {
   const columnOptions = useColumnOptions(value, { includeCustom: true })
-  const customSQLDefinitions = useSelector(({ parameters }) =>
-    Object.values(parameters.definitions).filter(({ type }: { type: string }) =>
+  const customSQLDefinitions = useSelector(({ parameters }: any) =>
+    Object.values(parameters.definitions).filter(({ type }: any) =>
       [
         "CUSTOM_DIMENSION",
         "GLOBAL_DIMENSION",
@@ -46,8 +46,8 @@ export const TableFunctionArgumentFieldCursor: FC<TableFunctionArgumentFieldCurs
   const customSQLOptions = useMemo(
     () =>
       customSQLDefinitions
-        .filter(({ source }: { source: string }) => source === value)
-        .map(({ displayName, name: n }) => ({
+        .filter(({ source }: any) => source === value)
+        .map(({ displayName, name: n }: any) => ({
           label: displayName,
           value: `\${${n}}`
         })),

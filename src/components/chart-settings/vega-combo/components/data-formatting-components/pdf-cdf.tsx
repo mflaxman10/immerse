@@ -23,7 +23,7 @@ interface OwnProps {
 }
 
 const mapStateToProps = (state: AppState, { chartId, axis }: OwnProps) => {
-  const chart = state.charts[chartId]
+  const chart = state.charts[chartId] as any
   const sizeMeasurePresentationSettings =
     axis === "primary"
       ? chart.presentation.sizeMeasurePrimaryAxis

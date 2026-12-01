@@ -108,7 +108,7 @@ export const copyAnnotations = (chartId: string, newChartId: string) => (
         chartId: String(newChartId)
       }
 
-      const newAnnotationId = dispatch(addAnnotation(annotationCopy))
+      const newAnnotationId = (dispatch as any)(addAnnotation(annotationCopy))
 
       dispatch(
         copyChartAnnotation(chartId, newChartId, annotationId, newAnnotationId)

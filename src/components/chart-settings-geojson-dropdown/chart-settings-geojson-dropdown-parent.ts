@@ -16,13 +16,14 @@ import { isGeo } from "vega/constants/data-selection-types"
 
 import ChartSettingsGeoJsonDropdown from "./chart-settings-geojson-dropdown"
 import { toParameterSyntax } from "utils/parameters"
+import type { TTableMeta } from "reducers/tables-meta-reducer"
 
 const propTypes = {
   chartId: PropTypes.string.isRequired
 }
 
 export const geoJsonDataSourceFilterFcn = (table: TTableMeta): boolean =>
-  table.col_types.some(isGeo)
+  (table as any).col_types.some(isGeo)
 
 export function mapStateToProps(
   { charts, connection, dashboard: { joinTable = {} }, joinDataSources },
@@ -34,7 +35,7 @@ export function mapStateToProps(
   const chartType = chart.type
   const options =
     chartType === "backendChoropleth" || chartType === "linemap"
-      ? joinTable.columnMetadata
+      ? (joinTable as any).columnMetadata
       : createSortByOptions(connection.geoJsonConfig)
   const defaultValue = connection.isPolyRasterEnabled
     ? currentJoinCol && { value: currentJoinCol, label: currentJoinCol }

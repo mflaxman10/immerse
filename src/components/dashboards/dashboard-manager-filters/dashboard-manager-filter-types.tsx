@@ -20,6 +20,7 @@ export type FrontEndViewShape = {
   update_time: string
   dashboard_name: string
   dashboard_state: string
+  dashboard_metadata?: string
 }
 
 export type FilterView = {
@@ -28,12 +29,12 @@ export type FilterView = {
 }
 
 export type UpdateFilterView = {
-  oldFilterViewName: string
+  oldFilterView: FilterView
   newFilterViewName: string
   filterTags: FilterTag[]
 }
 
 export type SelectOption = {
-  value: string
+  value: any
   label: string
 }

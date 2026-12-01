@@ -4,6 +4,7 @@
 import * as React from "react"
 import { Redirect } from "react-router-dom"
 import LoginPanel from "./login-panel"
+import { User } from "./types"
 
 interface LoginProps {
   error: string | boolean

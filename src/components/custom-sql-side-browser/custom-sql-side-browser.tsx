@@ -33,15 +33,23 @@ const CustomSQLSideBrowser = ({
   activeDataSource,
   allDataSources,
   isLoadingDataSources,
-  disableParameterBrowser,
+  disableParameterBrowser = false,
   onSelectRow,
   showDataSourceTransforms = false
+}: {
+  actions?: any
+  activeDataSource?: any
+  allDataSources?: any
+  isLoadingDataSources?: any
+  disableParameterBrowser?: any
+  onSelectRow?: any
+  showDataSourceTransforms?: boolean
 }) => {
   const [isBrowserOpen, setIsBrowserOpen] = useState(true)
   const [currentBrowser, setCurrentBrowser] = useState(BROWSER_COLUMNS)
   const [dataSource, setDataSource] = useState(activeDataSource)
   const columnData = useColumnOptions(dataSource)
-  const joinDataSources = useSelector((state) => state.joinDataSources)
+  const joinDataSources = useSelector((state: any) => state.joinDataSources)
   const joinDataSource = useJoinFromParameter(dataSource)
 
   useEffect(() => {

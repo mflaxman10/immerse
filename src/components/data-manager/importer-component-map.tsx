@@ -30,7 +30,7 @@ export type Importer = {
   supported?: boolean
   driver?: ODBCDriverName
   component: any
-  type: ConnectorType
+  type?: ConnectorType
 }
 
 export const IMPORTERS: Record<ConnectorType, Importer> = {

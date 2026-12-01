@@ -38,13 +38,13 @@ type StateProps = {
   sizeMeasures: ComboSizeMeasureExpression[]
 }
 
-type Props = OwnProps & StateProps
+type Props = OwnProps & StateProps & { actions?: any }
 type MultiSelectOption = { label: string; value: string }
 
-const timeLagOptionsMap: Record<
+const timeLagOptionsMap: Partial<Record<
   BinnedTimeUnit, // Specifically the TIME_INTERVALS subset from `time-helpers`
   MultiSelectOption[]
-> = {
+>> = {
   millisecond: [
     { label: "1 Millisecond", value: "1 milliseconds" },
     { label: "5 Milliseconds", value: "5 milliseconds" },
@@ -232,4 +232,4 @@ export default connect(
   mapStateToProps,
   mapDispatchToProps,
   mergeProps
-)(TimeComparisonComponent)
+)(TimeComparisonComponent) as any

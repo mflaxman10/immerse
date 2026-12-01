@@ -48,7 +48,7 @@ const NumericalSlider: FC<Props> = ({
   onChange,
   testId = "numerical-slider"
 }) => {
-  const fire = useRef()
+  const fire = useRef<any>(undefined)
 
   // setCurrentValue updates when:
   //  1. User types *valid* input into text input
@@ -57,7 +57,7 @@ const NumericalSlider: FC<Props> = ({
   // currentTextInputValue gets updated when:
   //  1. User types in input (regardless of validity)
   //  2. User moves the slider
-  const [currentTextInputValue, setCurrentTextInputValue] = useState(value)
+  const [currentTextInputValue, setCurrentTextInputValue] = useState<any>(value)
   // inputValid becomes false if the user enters an incorrect value into the
   // input box
   const [inputValid, setInputValid] = useState(true)

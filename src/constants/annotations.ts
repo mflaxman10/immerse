@@ -70,6 +70,9 @@ export type Annotation = AnnotationKey & {
 
   /** True if the annotation is hidden */
   hidden?: boolean
+
+  /** Annotation id (assigned once attached to a chart) */
+  id?: string
 }
 
 /** Per-chart annotation settings */

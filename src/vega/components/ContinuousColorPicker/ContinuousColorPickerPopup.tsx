@@ -24,7 +24,7 @@ const ColorSchemePopup: FC<Props> = ({
       interpolate
       schemes={getColors(QUANTITATIVE_COLORS)}
       selectedColorScheme={selectedColorScheme}
-      handleSelectColorScheme={handleSelectColorScheme}
+      handleSelectColorScheme={handleSelectColorScheme as any}
     />
   </div>
 )

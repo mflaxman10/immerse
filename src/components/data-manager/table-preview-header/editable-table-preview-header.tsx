@@ -21,7 +21,7 @@ export const EditableTablePreviewHeader = ({
   updateTableName: (newName: string) => void
 }) => {
   const dispatch = useDispatch()
-  const tableComment = useSelector((state) => state.importer.tableComment)
+  const tableComment = useSelector((state: any) => state.importer.tableComment)
   return (
     <div className="table-preview-header table-preview-header--editable">
       <div className="table-preview-header__left">

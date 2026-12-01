@@ -4,4 +4,4 @@
 import { useSelector } from "react-redux"
 
 export const useSharedSettings = () =>
-  useSelector(({ sharedSettings }) => sharedSettings)
+  useSelector(({ sharedSettings }: any) => sharedSettings)

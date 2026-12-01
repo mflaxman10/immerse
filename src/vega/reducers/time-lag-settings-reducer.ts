@@ -3,6 +3,7 @@
 
 import * as timeLagSettingsConstants from "vega/constants/time-lag-settings-action-types"
 import { getLayerIndex } from "vega/utils/data-selection"
+import { ComboDataSelection } from "vega/constants/data-selection-types"
 
 export default {
   [timeLagSettingsConstants.SET_CHART_TIME_LAG](
@@ -102,10 +103,12 @@ export default {
     state,
     { chartId, layerId, timeLagMeasureId, mode }
   ) {
-    const dataSelections = Array.from(state[chartId].dataSelections)
+    const dataSelections = Array.from(
+      state[chartId].dataSelections
+    ) as ComboDataSelection[]
     const layerIndex = getLayerIndex(dataSelections, layerId)
 
-    const dataSelection = dataSelections[layerIndex]
+    const dataSelection = dataSelections[layerIndex] as any
     const measures = { ...dataSelection.measures }
     measures.size = Array.from(measures.size)
 

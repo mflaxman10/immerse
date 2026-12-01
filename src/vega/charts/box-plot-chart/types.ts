@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { MarkSettings } from "vega/constants/data-selection-types"
+import { SimpleOperator } from "vega/constants/filter-types"
+import { SerializedAnnotationKey } from "constants/annotations"
 
 export type ValueType = string | number | Date | null
 

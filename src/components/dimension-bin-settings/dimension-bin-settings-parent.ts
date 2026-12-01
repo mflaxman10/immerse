@@ -22,7 +22,8 @@ import { MS_IN_SECONDS } from "constants/magic-variables"
 import { TIME_UNITS } from "constants/data-types"
 import { mergeR } from "utils/ramda-helpers"
 import { setChartSpecificBinFilters } from "vega/actions/filter-action-creators-crossfilter-interop"
-import { CHART_TYPES, HEAT_DIMENSION_Y_AXIS_NAME } from "constants/charts"
+import { CHART_TYPES } from "constants/charts"
+import { HEAT_DIMENSION_Y_AXIS_NAME } from "charts/heat/constants"
 
 export interface MappedProps {
   dimensions: any
@@ -59,7 +60,7 @@ export function mapDispatchToProps(
       if (chartType === "line") {
         await dispatch(toggleBinning(chartId))
       } else {
-        await updateDimension(setIsBinned(!isBinned))
+        await updateDimension((setIsBinned as any)(!isBinned))
       }
       await dispatch(setChartSpecificBinFilters(chartId))
     },
@@ -70,7 +71,7 @@ export function mapDispatchToProps(
       ) {
         await dispatch(updateNumBins(chartId, value))
       } else {
-        await updateDimension(setNumOfBins(value))
+        await updateDimension((setNumOfBins as any)(value))
       }
       await dispatch(setChartSpecificBinFilters(chartId))
     },

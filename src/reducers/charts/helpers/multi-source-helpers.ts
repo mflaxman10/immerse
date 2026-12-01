@@ -159,10 +159,14 @@ export const getCurrentXAxisDomainForChart = (
 ): any[] => {
   const xAxisDimensionsForChart = getAllXAxisDimensionsForChart(dimensions)
   const min = Math.min(
-    ...xAxisDimensionsForChart.map((dimension) => dimension.currentLowValue)
+    ...xAxisDimensionsForChart.map(
+      (dimension) => dimension.currentLowValue as number
+    )
   )
   const max = Math.max(
-    ...xAxisDimensionsForChart.map((dimension) => dimension.currentHighValue)
+    ...xAxisDimensionsForChart.map(
+      (dimension) => dimension.currentHighValue as number
+    )
   )
   return [min, max]
 }

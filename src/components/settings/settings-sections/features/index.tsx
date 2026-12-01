@@ -111,7 +111,10 @@ const FeatureSettings = () => {
         />
       </div>
       <div className="feature-settings__grouped-list">
-        <FeaturesList features={flags} {...{ flagValues, updateState }} />
+        <FeaturesList
+          features={flags as any}
+          {...{ flagValues, updateState }}
+        />
       </div>
     </div>
   )

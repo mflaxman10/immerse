@@ -307,7 +307,7 @@ const reducer = {
     return {
       ...state,
       privileges: {
-        fetchComplete: state.privileges.fetchComplete || fetchComplete,
+        fetchComplete: (state.privileges as any).fetchComplete || fetchComplete,
         ...state.privileges,
         ...payload
       }

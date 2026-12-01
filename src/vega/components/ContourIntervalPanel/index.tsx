@@ -16,7 +16,8 @@ type Props = {
   color: string | undefined
   colorPalette: any | undefined
   opacity: number | undefined
-  onSettingsChange: (val: number, field: string) => null
+  onSettingsChange: (val: number | string, field: string) => null
+  children?: React.ReactNode
 }
 
 const ContourIntervalPanel: FC<Props> = ({

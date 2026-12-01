@@ -29,8 +29,8 @@ function cookieIsEnabled(feature) {
 
 export const enableCookieHandler = () => {
   if (window) {
-    window.enable = enableCookie
-    window.disable = disableCookie
-    window.isEnabled = cookieIsEnabled
+    ;(window as any).enable = enableCookie
+    ;(window as any).disable = disableCookie
+    ;(window as any).isEnabled = cookieIsEnabled
   }
 }

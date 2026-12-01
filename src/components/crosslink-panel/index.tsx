@@ -101,7 +101,7 @@ const CrossLinkPanel: FC<Props> = ({
 
       <div className={"crosslink-panel__content"}>
         <SecondaryButton
-          disabled={currentEditingId}
+          disabled={Boolean(currentEditingId)}
           onClick={() => setCurrentEditingId(NEW_CROSSLINK_ID)}
         >
           Setup cross-link
@@ -141,4 +141,4 @@ const CrossLinkPanel: FC<Props> = ({
   )
 }
 
-export default connect(mapStateToProps)(CrossLinkPanel)
+export default connect(mapStateToProps)(CrossLinkPanel as any)

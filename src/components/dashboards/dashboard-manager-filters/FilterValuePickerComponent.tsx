@@ -20,7 +20,7 @@ type Props = {
   selectedFilter: FilterTag | null
   setFilter: (selectedFilter: any) => void
   defaultMenuOpenState?: boolean
-  options: SelectOption
+  options: SelectOption[]
   setSelectedFilter: (filter: FilterTag) => void
   removeFilterTag: (filter: FilterTag) => void
   filterTag: FilterTag
@@ -75,7 +75,7 @@ const FilterValuePickerComponent: FC<Props> = ({
     }
   }
 
-  const onSelectOption = (option: SelectOption, keepFilterOpen = false) => {
+  const onSelectOption = (option: { value: any }, keepFilterOpen = false) => {
     const updatedFilter = {
       ...selectedFilter,
       [selectedFilterType]: option.value
@@ -160,7 +160,6 @@ const FilterValuePickerComponent: FC<Props> = ({
         setFilterValue={onSelectOption}
         label={filterTagTypeLabel(selectedFilterType)}
         initialValue={selectedFilterValue}
-        removeFilter={removeFilter}
       />
     )
     openInPopover = false

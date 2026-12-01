@@ -15,6 +15,7 @@ import "./ColorPicker.scss"
 export interface IColorPickerProps {
   color?: any
   canDeleteColor: boolean
+  deleteColor?: () => void
   onChange: any
   hideDeleteColor?: boolean
 }

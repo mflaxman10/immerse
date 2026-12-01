@@ -8,7 +8,7 @@ import {
   TABLE_PREVIEW_DATA
 } from "../constants"
 import {
-  createODBCConnector,
+  createOdbcConnector,
   createS3Connector
 } from "../services/data-sources.service"
 
@@ -22,7 +22,7 @@ export const createConnectorAndImport = async (
 ): Promise<void> => {
   // eslint-disable-next-line no-unused-expressions
   ODBC_CONNECTORS.includes(connectorType)
-    ? await createODBCConnector(remoteConnectorConfig, tableName)
+    ? await createOdbcConnector(remoteConnectorConfig, tableName)
     : await createS3Connector(remoteConnectorConfig, tableName)
   TABLE_PREVIEW_DATA[tableName] = {
     rows

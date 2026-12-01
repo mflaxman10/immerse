@@ -31,6 +31,8 @@ type Props = {
   orientation?: AxisOrientation
   parameterSelectorOrientation?: PopoverOrientation
   onChange(title: string): void
+  layout?: any
+  markDashboardUnsaved?: () => void
 }
 
 const TitleOverlay: FC<Props> = ({
@@ -108,7 +110,7 @@ const TitleOverlay: FC<Props> = ({
     event.currentTarget.select()
   }
 
-  orientation = orientation || "bottom"
+  orientation = orientation || ("bottom" as AxisOrientation)
   const isVerticalTitle = orientation === "left" || orientation === "right"
 
   const titleStyle: CSSProperties = {

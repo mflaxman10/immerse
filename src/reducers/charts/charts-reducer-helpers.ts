@@ -522,7 +522,7 @@ export const setCustomColorDomainAndRange = (
   domain = [],
   range = [],
   lineStyles = [],
-  multiSourceIndex
+  multiSourceIndex?
 ) => (chart) => {
   const colorRef = isNil(multiSourceIndex)
     ? chart.color

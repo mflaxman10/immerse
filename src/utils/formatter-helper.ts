@@ -13,9 +13,12 @@ export function getDefaultFormat(type: DataTypes) {
   if (isNumericType(type)) {
     defaultFormat = DEFAULT_NUMERIC_FORMAT
   } else if (isTimeType(type)) {
-    if (type === "DATE" || type === "date") {
+    if (
+      ((type as unknown) as string) === "DATE" ||
+      ((type as unknown) as string) === "date"
+    ) {
       defaultFormat = DEFAULT_DATE_FORMAT
-    } else if (type === "TIME") {
+    } else if (((type as unknown) as string) === "TIME") {
       defaultFormat = DEFAULT_TIME_FORMAT
     } else {
       defaultFormat = DEFAULT_TIMESTAMP_FORMAT

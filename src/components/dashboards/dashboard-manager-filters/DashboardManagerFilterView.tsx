@@ -27,6 +27,7 @@ type Props = {
   deleteFilterView: (filterView: FilterView) => void
   updateCurrentViewName: (newName: string) => void
   currentDBname: string
+  username?: string
 }
 const LABEL_ADD = "+ Add filter view"
 const TOOLTIP_DUPLICATE = "Duplicate current filter view"

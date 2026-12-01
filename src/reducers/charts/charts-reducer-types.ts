@@ -76,6 +76,9 @@ export interface ChartState {
   currentLayer?: number | string
   sizeRange?: number[]
   opacity?: number
+  width?: number
+  height?: number
+  deckglViewState?: any
   numberOfGroups: number
   violinDistributionPrecision: number
   centerLineType: BoxPlotCenterLineType

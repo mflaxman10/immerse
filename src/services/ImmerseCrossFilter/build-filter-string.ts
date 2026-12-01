@@ -138,7 +138,7 @@ export function buildFilterStringInternal(
         filters: f.filters.filter((childFilter) => {
           // Make sure the table of this filter is included in the tables
           // we are getting filters for
-          return tables?.includes(childFilter.table)
+          return tables?.includes((childFilter as any).table)
         })
       }
     } else {

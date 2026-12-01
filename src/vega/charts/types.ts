@@ -472,6 +472,8 @@ export type AppState = {
     savedDatabaseStyles: UserConfig
     previewStyles: PreviewStyles
     themeTint: any
+    savedThemeTint?: any
+    savedUITheme?: string
   }
   connection: {
     user: {

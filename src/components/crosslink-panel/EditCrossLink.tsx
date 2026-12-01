@@ -53,7 +53,7 @@ const EditCrossLink: FC<Props> = ({
   const [sourceA, setSourceA] = useState(crossLink.sourceA)
   const [sourceB, setSourceB] = useState(crossLink.sourceB)
 
-  const joinDataSources = useSelector((state) => state.joinDataSources)
+  const joinDataSources = useSelector((state: any) => state.joinDataSources)
   const joinDataSourceA = useJoinFromParameter(sourceA)
   const joinDataSourceB = useJoinFromParameter(sourceB)
 
@@ -82,7 +82,7 @@ const EditCrossLink: FC<Props> = ({
   // This allows displaying the currently selected option before we've fetched the full options list.
   // (And prevents the accompanying jarring selection animation when said fetch returns.)
   const selectOptions = dataSources.length
-    ? makeSelectGroupedOptions(dataSources, joinDataSources)
+    ? makeSelectGroupedOptions(dataSources as any, joinDataSources)
     : sourceA
     ? [sourceA]
     : []

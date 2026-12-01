@@ -5,7 +5,7 @@ import React, { FC, useState } from "react"
 import DashboardManagerFiltersSimpleSelect from "./DashboardManagerFiltersSimpleSelect"
 import Popover from "../../popover/popover"
 import PlusIcon from "../../svg-icons/icon-plus"
-import { SelectOption } from "dashboard-manager-filter-types"
+import { SelectOption } from "./dashboard-manager-filter-types"
 
 const filterTypes = [
   { value: "title", label: "Title" },

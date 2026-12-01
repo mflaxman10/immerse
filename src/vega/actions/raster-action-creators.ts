@@ -28,7 +28,7 @@ export const fetchRasterData = (
 ) => async (dispatch, _getState, services) => {
   const queuedConnector = createQueuedConnector({
     connector: services.get("DbCon"),
-    dashboardId: getState().dashboard.id,
+    dashboardId: _getState().dashboard.id,
     chartId,
     tableName: querySpec.table
   })

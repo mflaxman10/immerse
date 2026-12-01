@@ -32,7 +32,8 @@ import "./styles.scss"
 
 export const ColorPalettes = () => {
   const [colorPalettes, setColorPalettes] = useState<OmniColorSchemes>(
-    getUserConfigurableUISettings(useSelector((state) => state))?.colorPalettes
+    getUserConfigurableUISettings(useSelector((state: any) => state))
+      ?.colorPalettes
   )
   const initialColorPalettesRef = useRef(colorPalettes)
   const initialColorPalettes = initialColorPalettesRef.current

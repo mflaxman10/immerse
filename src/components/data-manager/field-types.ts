@@ -8,7 +8,7 @@ export type FieldKey = SnowflakeFieldKey | PostgreSqlFieldKey | RedshiftFieldKey
 export type Field = {
   key: FieldKey
   label: string
-  getError: (fieldKey: FieldKey, values: any, fieldLabel: string) => string
+  getError?: (fieldKey: FieldKey, values: any, fieldLabel: string) => string
 }
 
 export enum SnowflakeFieldKey {

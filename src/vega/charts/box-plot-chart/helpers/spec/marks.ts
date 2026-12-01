@@ -376,7 +376,7 @@ const buildBoxPlotMark = (opts: SpecOptions): NonNullable<Spec["marks"][0]> => {
           }
         }
       },
-      ...(opts.outliersEnabled ? [buildOutliersMarks()] : [])
+      ...(opts.outliersEnabled ? [buildOutliersMarks() as any] : [])
     ]
   }
 }

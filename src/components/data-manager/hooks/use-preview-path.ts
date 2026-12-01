@@ -10,7 +10,7 @@ export const useImportPreviewPath = (params: {
 }) =>
   generatePath(ROUTE_DATA_MANAGEMENT_IMPORT_TABLE_PREVIEW, {
     ...params
-  })
+  } as any)
 
 export const useConnectPreviewPath = (params: { tableName?: string }) =>
   useImportPreviewPath({

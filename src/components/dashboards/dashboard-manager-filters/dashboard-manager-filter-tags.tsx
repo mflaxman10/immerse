@@ -9,12 +9,11 @@ import FilterTypePickerComponent, {
 } from "./FilterTypePickerComponent"
 import FilterValuePickerComponent from "./FilterValuePickerComponent"
 import "./styles.scss"
-import { FrontEndViewShape } from "./dashboard-manager-filters"
+import { FrontEndViewShape, FilterTag } from "./dashboard-manager-filter-types"
 import {
   isValidFilter,
   selectOptionLabel
 } from "./dashboard-manager-filter-utils"
-import { FilterTag } from "./dashboard-manager-filter-types"
 
 type Props = {
   filterTags: FilterTag[]

@@ -42,7 +42,9 @@ const customFormatters = {
  * @returns - Function that takes a value, and a key (column name) and
  *            returns that number formatted for that column
  */
-export const immerseAutoFormatter = (formats: FormatSpecs | string) => {
+export const immerseAutoFormatter = (
+  formats: FormatSpecs | string
+): ((value: any, key?: any) => any) | null => {
   const autoFormatFormats = [] as Array<{ key: string; format: string }>
   const customFormats = {} as Record<string, (v: number) => string>
 

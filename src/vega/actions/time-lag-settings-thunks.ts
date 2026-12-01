@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { TimeLagSettings, VegaComboChart } from "vega/charts/types"
+import { CHART_TYPES } from "constants/chart-types"
 import {
   setChartTimeLagDirect,
   clearChartTimeLagDirect,
@@ -66,7 +67,9 @@ export const createTimeLagMeasureFromBaseMeasure = (
         baseMeasure.markSettings.markColor
       )
     )
-    dispatch(setMeasureMarkType(chartId, layerId, newMeasureIndex, "line"))
+    dispatch(
+      setMeasureMarkType(chartId, layerId, newMeasureIndex, VegaMarkTypes.LINE)
+    )
     dispatch(setMeasureLineStyle(chartId, layerId, newMeasureIndex, "dashed"))
   }
 

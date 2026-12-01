@@ -42,7 +42,7 @@ const ExistingTableActionsHeader = ({
   }>(({ tablePreview: { dataSourceDescriptor: dsd } = {} }) => dsd)
 
   const [showRefreshSettings, setShowRefreshSettings] = useState(false)
-  const { dbName } = useParams()
+  const { dbName } = useParams<any>()
   const history = useHistory()
   const dispatch = useDispatch()
   const appendPath = generateImportAppendPath({ dbName, tableName })

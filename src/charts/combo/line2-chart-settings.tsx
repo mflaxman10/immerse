@@ -15,6 +15,7 @@ import {
 
 import NumberFormatting from "components/chart-settings/number-formatting"
 import DateFormatting from "components/chart-settings/date-formatting"
+import { Dimension, Measure } from "constants/prop-types"
 
 interface OwnProps {
   onValueChangeWithRangeChart2: Function
@@ -195,5 +196,7 @@ export const Line2ChartSettingsComponent = ({
   </div>
 )
 
-const Line2ChartSettings = connect(mapStateToProps)(Line2ChartSettingsComponent)
+const Line2ChartSettings = connect(mapStateToProps)(
+  Line2ChartSettingsComponent as any
+)
 export default Line2ChartSettings

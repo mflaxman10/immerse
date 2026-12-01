@@ -33,7 +33,8 @@ export const transformData = (
       (pm) => pm.id === dataSelection.paletteMappingId
     )
     const colorSettings =
-      topNOptions?.dynamicValues?.find((dv) => dv.key === d.dimension0) ?? {}
+      topNOptions?.dynamicValues?.find((dv) => dv.key === d.dimension0) ??
+      ({} as any)
 
     if (!colorSettings.disabled) {
       transformedData.push({
@@ -96,8 +97,8 @@ const fillViolinBuckets = (
   const bucketsComplete = Object.entries(dataByDim)
     .map(([dimensionColor, buckets]) => {
       return new Array(violinDistributionPrecision).fill(0).map((_, i) => {
-        return i in buckets
-          ? buckets[i]
+        return i in (buckets as object)
+          ? (buckets as any)[i]
           : {
               dimensionColor,
               bucketNumber: i,

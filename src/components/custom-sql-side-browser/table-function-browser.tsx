@@ -11,7 +11,7 @@ import TableFunctionDetailsItem from "./table-function-details-item"
 import "./table-function-browser.scss"
 
 export type TableFunctionBrowserProps = {
-  sourceSelectOptions: [{ options: [{ label: string; value: string }] }]
+  sourceSelectOptions: { options: { label: string; value: string }[] }[]
   onSelectFunction: (func: string) => void
 }
 
@@ -20,10 +20,10 @@ const TableFunctionBrowser: FC<TableFunctionBrowserProps> = ({
   sourceSelectOptions
 }) => {
   const loading = useSelector(
-    (state) => state.backendFunctions?.loadingTableFunctions
+    (state: any) => state.backendFunctions?.loadingTableFunctions
   )
   const tableFunctions = useSelector(
-    (state) => state.backendFunctions?.tableFunctions || []
+    (state: any) => state.backendFunctions?.tableFunctions || []
   )
   const tableFunctionsMap: Record<
     string,

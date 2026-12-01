@@ -49,7 +49,7 @@ const UsersSettings = () => {
           {/* <th>Role</th>*/}
         </tr>
 
-        {filteredUsers.map((user: UserMetadata) => (
+        {(filteredUsers as UserMetadata[]).map((user: UserMetadata) => (
           <UserListItem user={user} key={user.username} />
         ))}
       </table>

@@ -70,7 +70,7 @@ export const LayerTileSettings: React.FC<ILayerTileSettingsProps> = ({
           value={
             (typeof layer.opacity === "undefined"
               ? layerDefaultOpacity(layer.type)
-              : layer.opacity) * 100
+              : ((layer.opacity as unknown) as number)) * 100
           }
           max={100}
           min={0}

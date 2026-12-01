@@ -5,5 +5,5 @@ import { generatePath, useParams } from "react-router"
 import { ROUTE_DATA_MANAGEMENT } from "../../../routes/paths"
 
 export const useDataManagerRootPath = () => {
-  return generatePath(ROUTE_DATA_MANAGEMENT, useParams())
+  return generatePath(ROUTE_DATA_MANAGEMENT, useParams() as any)
 }

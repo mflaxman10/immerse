@@ -43,7 +43,11 @@ export const COUNT_OPTION: CountOption = {
 // These appear as options for the user to select when selecting a measure.
 // Basically, it's a type that's mostly columns coming straight from Connector
 // but with a "# Records" option added
-export type MeasureOption = Column | CountOption
+export type MeasureOption = (Column | CountOption) & {
+  isCustom?: boolean
+  sharedCustom?: boolean
+  globalCustom?: boolean
+}
 
 export type Aggregate =
   | "Avg"
@@ -70,6 +74,7 @@ export type ColumnExpression = {
   type: "column"
   table: string
   column: Column
+  isBinned?: boolean
 }
 
 export type ColumnAggregateExpression = {
@@ -99,6 +104,7 @@ export type CustomSqlExpression = {
   column: Column | null
   sharedCustom?: boolean
   globalCustom?: boolean
+  isBinned?: boolean
 }
 
 export type DimensionExpression = ColumnExpression | CustomSqlExpression

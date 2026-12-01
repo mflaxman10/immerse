@@ -682,11 +682,11 @@ export function getColors(key: OmniColorScheme | string): Record<string, any> {
 
 function setColors(key: OmniColorScheme, val: string[][]) {
   const keys = Object.keys(colorMap[key])
-  colorMap[key] = val.reduce((colors, v, i) => {
+  colorMap[key] = val.reduce((colors: Record<string, string[]>, v, i) => {
     const updateKey = keys[i] ? keys[i] : `custom_color_${i}`
     colors[updateKey] = v
     return colors
-  }, {})
+  }, {}) as any
 }
 
 export interface OmniColorSchemes {

@@ -41,7 +41,12 @@ import {
 import { fetchData } from "vega/actions/vega-data-thunks"
 
 // types
-import { ValueType, MeasureDomain } from "./types"
+import {
+  ValueType,
+  MeasureDomain,
+  BoxPlotData,
+  SortedOutliersData
+} from "./types"
 
 import {
   AxisOrientation,
@@ -702,12 +707,12 @@ export const mapStateToProps = () => {
               : {}
           return fillTooltipData(
             row as BoxPlotData,
-            sortedOutliers,
+            sortedOutliers as SortedOutliersData,
             dataSelection,
             layerTopNOptions,
             paletteMappings,
             primaryMeasureFormat,
-            measureDomainExtents
+            measureDomainExtents as any
           )
         })
       })

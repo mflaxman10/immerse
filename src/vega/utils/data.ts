@@ -128,15 +128,17 @@ export const getRangeFilterMinMax = (rangeFilter: FilterMetadata) => {
   const mainFilter = Object.values(rangeFilter.filter.filtersByDataSource).find(
     (f) =>
       f.filterType === FILTER_TYPE_AND &&
-      f.filters.every((filter) => filter.filterType === FILTER_TYPE_BETWEEN)
+      (f as any).filters.every(
+        (filter) => filter.filterType === FILTER_TYPE_BETWEEN
+      )
   )
 
-  if (mainFilter?.filters?.length) {
+  if ((mainFilter as any)?.filters?.length) {
     // Start/end values should be the same across each of these filters, so
     // just grab one.
     minMax = {
-      min: mainFilter.filters[0].start,
-      max: mainFilter.filters[0].end
+      min: (mainFilter as any).filters[0].start,
+      max: (mainFilter as any).filters[0].end
     }
   }
 

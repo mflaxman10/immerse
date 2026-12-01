@@ -6,9 +6,10 @@ import React, { FC } from "react"
 import "./styles.scss"
 
 type Props = {
-  panelIcon: any
+  panelIcon?: any
   panelTitle: string | Node
-  panelDesc: string
+  panelDesc?: string
+  children?: React.ReactNode
 }
 
 const SettingsPanel: FC<Props> = ({
@@ -24,7 +25,9 @@ const SettingsPanel: FC<Props> = ({
         {React.isValidElement(panelTitle) ? (
           panelTitle
         ) : (
-          <h3 className="settings-panel-title">{panelTitle.toUpperCase()}</h3>
+          <h3 className="settings-panel-title">
+            {(panelTitle as string).toUpperCase()}
+          </h3>
         )}
       </div>
 

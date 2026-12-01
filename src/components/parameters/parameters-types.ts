@@ -21,7 +21,9 @@ export enum UserFacingParameterTypes {
 }
 
 export const isUserFacingParameter = (definition: ParameterDefinition) =>
-  Object.values(UserFacingParameterTypes).includes(definition.type)
+  Object.values(UserFacingParameterTypes).includes(
+    definition.type as UserFacingParameterTypes
+  )
 
 enum SharedCustomSqlParameterTypes {
   CUSTOM_MEASURE = "CUSTOM_MEASURE",
@@ -41,10 +43,10 @@ const CUSTOM_SQL_PARAMETER_TYPES = {
 }
 
 export const isCustomSqlParameter = (definition: ParameterDefinition) =>
-  Object.values(CUSTOM_SQL_PARAMETER_TYPES).includes(definition.type)
+  Object.values(CUSTOM_SQL_PARAMETER_TYPES).includes(definition.type as any)
 
 export const isGlobalCustomSqlParameter = (definition: ParameterDefinition) =>
-  Object.values(GlobalCustomSqlParameterTypes).includes(definition.type)
+  Object.values(GlobalCustomSqlParameterTypes).includes(definition.type as any)
 
 const JOIN_PARAMETER = "JOIN"
 

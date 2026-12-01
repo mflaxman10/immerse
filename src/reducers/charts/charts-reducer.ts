@@ -783,9 +783,9 @@ const chartReducers = {
               (s) =>
                 addCustomColorDomainReducer(s, {
                   chartId,
-                  domain: domain as Domain,
+                  domain: (domain as unknown) as Domain,
                   column: colorMeasure.value,
-                  defaultOtherDomain: "Default" as Domain
+                  defaultOtherDomain: ("Default" as unknown) as Domain
                 })
             )(accumState)
           } else if (isQuantitative(colorMeasure)) {

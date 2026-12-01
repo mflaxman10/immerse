@@ -156,7 +156,7 @@ const GlobalSideNav = ({
                     activeClassName="is-active"
                     id="dashboards"
                     isActive={(match, location) =>
-                      match ||
+                      Boolean(match) ||
                       atDashboardsList(location.pathname) ||
                       inDashboard(location.pathname)
                     }
@@ -267,7 +267,7 @@ const GlobalSideNav = ({
                 </ImmerseUIRequired>
                 <ImmerseUIRequired uiKey={IMMERSE_UI_USER_DROPDOWN}>
                   <AccountPanel
-                    {...{
+                    {...({
                       isOpen: userMenuOpen,
                       onToggleOpen: actions.toggleUserMenu,
                       username,
@@ -300,7 +300,7 @@ const GlobalSideNav = ({
                       helpLinks: helpDropdownLinks,
                       disableHelpMenu,
                       showUsage: false
-                    }}
+                    } as any)}
                   />
 
                   <div className="account-panel-cloud">

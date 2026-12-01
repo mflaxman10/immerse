@@ -23,6 +23,10 @@ export interface IMultiSelectProps {
   isDisabled?: boolean
   blurInputOnSelect?: boolean
   testid?: string
+  id?: string
+  isSearchable?: boolean
+  selectProps?: any
+  menuPortalTarget?: any
   formatOptionLabel?: (option: any) => React.ReactNode
 }
 

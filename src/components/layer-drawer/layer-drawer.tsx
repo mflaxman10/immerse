@@ -52,7 +52,7 @@ export const LayerDrawer: FC<ILayerDrawerProps> = ({
   const [hiddenCount, setHiddenCount] = useState(layerVisibilityCounts(false))
 
   const updateChartWidth = (w: number): void => {
-    dispatch(updateGeoHeatChart(chartId.toString(), { width: w }))
+    dispatch(updateGeoHeatChart(chartId.toString(), { width: w } as any))
     dispatch(updateChart(chartId, { width: w }))
   }
 

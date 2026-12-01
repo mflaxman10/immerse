@@ -17,4 +17,6 @@ export interface QuillHtmlEditButtonOptions {
   msg: string;                  // default:  'Edit HTML here, when you click "OK" the quill editor\'s contents will be replaced'     
   okText: string;               // default:  "Ok"
   cancelText: string;           // default:  "Cancel"            
+  // Editor module config passed through to the Quill constructor
+  editorModules?: Record<string, any>
 }

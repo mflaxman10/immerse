@@ -18,7 +18,7 @@ const ImportTablePreviewHeader = ({ cancelText }: { cancelText: string }) => {
   return (
     <div className="table-importer-header">
       <div className="table-importer-cancel">
-        <Link to={generatePath(ROUTE_DATA_MANAGEMENT_IMPORT, params)}>
+        <Link to={generatePath(ROUTE_DATA_MANAGEMENT_IMPORT, params as any)}>
           <button className="button icon-btn cancel">
             <Icon name="arrow2" />
             {cancelText}

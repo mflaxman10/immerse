@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 export interface User {
+  login_panel_databases?: string[]
   database: string
   host: string
   master: boolean

@@ -155,9 +155,9 @@ export const chartTypeShape = PropTypes.string.isRequired
 
 export type AggregateType = Aggregate | "Count" | "Custom"
 
-export type MultiSourceIndex = string
+export type MultiSourceIndex = string | number
 export const aggTypeShape = oneOf(
-  AGG_TYPES.concat(["Count", "Custom", "Sample"])
+  AGG_TYPES.concat(["Count", "Custom", "Sample"] as any)
 )
 
 export const dimensionShape = shape({
@@ -338,7 +338,7 @@ const contourSettings = shape({
 })
 
 // eslint-disable-next-line consistent-return
-const geoJsonChecker = (props, propName, componentName) => {
+const geoJsonChecker = (props, propName, componentName): Error | void => {
   const prop = props[propName]
   if (prop !== null && !/json/.test(prop)) {
     return new Error(
@@ -348,7 +348,7 @@ const geoJsonChecker = (props, propName, componentName) => {
 }
 
 // eslint-disable-next-line consistent-return
-const savedColorChecker = (props, propName, componentName) => {
+const savedColorChecker = (props, propName, componentName): Error | void => {
   const savedColors = isChartMultiSource(props)
     ? values(props[propName])
     : [props[propName]]
@@ -409,13 +409,13 @@ const chartState = {
   vegaSortColumn: sortColumnShape
 }
 
-export const chartShape = shape(chartState)
+export const chartShape = shape(chartState as any)
 
 export const chartSpecShape = shape(
   Object.assign({}, chartState, {
     height: number.isRequired,
     width: number.isRequired
-  })
+  }) as any
 )
 
 export const dashboardSaveStateShape = shape({

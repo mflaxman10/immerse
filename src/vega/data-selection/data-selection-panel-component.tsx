@@ -67,7 +67,7 @@ const DataSelectionPanelComponent: FC<Props> = ({
     dataSelections[currentLayerIndex].dimensions.xAxis.length > 0 &&
     dataSelections[currentLayerIndex].measures.size.length > 0
 
-  const joinDataSources = useSelector((state) => state.joinDataSources)
+  const joinDataSources = useSelector((state: any) => state.joinDataSources)
 
   let selectedDataSelectionIndex = 0
   const layers = dataSelections.map((dataSelection, layerIndex) => {

@@ -7,7 +7,7 @@ import { useParams } from "react-router"
 import { IMPORTERS } from "./importer-component-map"
 
 const ImportTableRouteTitle = () => {
-  const { connectorType } = useParams()
+  const { connectorType } = useParams<any>()
 
   const connectorsHeader = `Connectors${
     connectorType ? ` - ${IMPORTERS[connectorType]?.label}` : ""
