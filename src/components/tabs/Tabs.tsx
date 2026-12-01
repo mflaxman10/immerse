@@ -63,13 +63,13 @@ const mapDispatchToProps = (dispatch: AppThunkDispatch) => {
 const connector = connect<
   ReturnType<typeof mapStateToProps>,
   ReturnType<typeof mapDispatchToProps>,
-  null,
+  { restrictViewing?: boolean },
   AppState
 >(mapStateToProps, mapDispatchToProps)
 
 type Props = ConnectedProps<typeof connector>
 
-const Tabs: FC<Props> = ({
+const Tabs: FC<Props & { restrictViewing?: boolean }> = ({
   dashboardId,
   database,
   nextTabId,
@@ -92,7 +92,7 @@ const Tabs: FC<Props> = ({
       })
 
       const draggedTab = newOrder.splice(dragIndex, 1)
-      newOrder.splice(hoverIndex, 0, draggedTab)
+      newOrder.splice(hoverIndex, 0, ...draggedTab)
 
       actions.setDashboardTabOrder(newOrder)
     },

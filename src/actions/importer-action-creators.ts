@@ -591,11 +591,13 @@ export const createConnectedOdbcTable = (importerState: ImporterState) => {
       )
   }
 
-  if (connector.refreshInfo) {
-    connectorConfig.refreshInfo = connector.refreshInfo
+  if ((connector as any).refreshInfo) {
+    ;(connectorConfig as any).refreshInfo = (connector as any).refreshInfo
   }
 
-  connectorConfig.rowDescriptor = cleanOdbcRowDescriptors(data.row_set.row_desc)
+  ;(connectorConfig as any).rowDescriptor = cleanOdbcRowDescriptors(
+    (data as any).row_set.row_desc
+  )
 
   return createOdbcConnector(connectorConfig, tablename)
 }
@@ -1124,7 +1126,7 @@ export const displayImporterError = (errorMessage) => (dispatch) => {
         },
         text: "Close"
       }
-    })
+    } as any)
   )
 }
 export const clearChangedColumnNameList = () => ({

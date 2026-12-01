@@ -30,6 +30,7 @@ interface OwnProps {
   tabId: string
   containerScrollPosition: number
   restrictViewing: boolean
+  onMoveTab?: (dragIndex: number, hoverIndex: number) => void
 }
 
 const mapStateToProps = (state: AppState, { tabId }: OwnProps) => ({
@@ -156,7 +157,7 @@ const Tab: FC<Props> = ({
       if (!tabRef.current) {
         return
       }
-      const dragIndex = item.index
+      const dragIndex = (item as any).index
       const hoverIndex = index
       // Don't replace items with themselves
       if (dragIndex === hoverIndex) {
@@ -182,8 +183,7 @@ const Tab: FC<Props> = ({
       }
 
       onMoveTab(dragIndex, hoverIndex)
-
-      item.index = hoverIndex
+      ;(item as any).index = hoverIndex
     }
   })
 

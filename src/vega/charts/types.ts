@@ -479,6 +479,9 @@ export type AppState = {
       uiConfigRole?: string
       username: string
       database: string
+      host?: string
+      port?: string | number
+      protocol?: string
     }
     isSuperuser: boolean
     roles: string[]
@@ -491,6 +494,7 @@ export type AppState = {
     sessionInfo: {
       database: string
     }
+    sessionId?: string
     isDemo: boolean
   }
   dashboard: {
@@ -501,6 +505,9 @@ export type AppState = {
       editDashboard: boolean
     }
     id: string
+    tabs?: Record<string, any>
+    selectedTabId?: string
+    configPanelWidth?: number
   }
   dashboards: {
     list: {

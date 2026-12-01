@@ -95,10 +95,10 @@ export function getTablesForFilter(
 
 export function getChildFilters(
   filter: Filter,
-  children: Set<string> | null = null
-): Set<string> {
+  children: Set<Filter> | null = null
+): Set<Filter> {
   if (!children) {
-    children = new Set<string>()
+    children = new Set<Filter>()
   }
 
   if (filterHasChild(filter)) {
@@ -141,7 +141,13 @@ export function findFilterWithAttribute({
   value,
   negated = false,
   output = []
-}: Object): Filter | undefined {
+}: {
+  filter: Filter
+  attribute: string
+  value: any
+  negated?: boolean
+  output?: any[]
+}): Filter | undefined {
   if (filterHasChild(filter)) {
     return findFilterWithAttribute({
       filter: filter.filter,

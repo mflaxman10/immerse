@@ -1,12 +1,5 @@
 src/actions/annotation-action-creators.ts|TS2345|Argument of type '(dispatch: Dispatch) => string' is not assignable to parameter of type 'AnyAction'.
 src/actions/annotation-action-creators.ts|TS2345|Argument of type 'AnyAction' is not assignable to parameter of type 'string'.
-src/actions/importer-action-creators.ts|TS2339|Property 'host' does not exist on type '{ customStyles: CustomStyles; uiConfigRole?: string; username: string; database: string; }'.
-src/actions/importer-action-creators.ts|TS2339|Property 'port' does not exist on type '{ customStyles: CustomStyles; uiConfigRole?: string; username: string; database: string; }'.
-src/actions/importer-action-creators.ts|TS2339|Property 'protocol' does not exist on type '{ customStyles: CustomStyles; uiConfigRole?: string; username: string; database: string; }'.
-src/actions/importer-action-creators.ts|TS2339|Property 'refreshInfo' does not exist on type '{}'.
-src/actions/importer-action-creators.ts|TS2339|Property 'rowDescriptor' does not exist on type '{}'.
-src/actions/importer-action-creators.ts|TS2339|Property 'sessionId' does not exist on type '{ user: { customStyles: CustomStyles; uiConfigRole?: string; username: string; database: string; }; isSuperuser: boolean; roles: string[]; privileges: { createDashboard: boolean; createTable: boolean; fetchComplete: boolean; viewSqlEditor: boolean; }; sessionInfo: { ...; }; isDemo: boolean; }'.
-src/actions/importer-action-creators.ts|TS2345|Argument of type '{ title: string; message: any; primaryAction: { action: () => void; text: string; }; }' is not assignable to parameter of type '{ className: any; title: any; message: any; primaryAction: any; secondaryAction: any; }'.
 src/actions/tables-meta-action-creators.ts|TS2304|Cannot find name 'TTableMeta'.
 src/actions/tables-meta-action-creators.ts|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'string | Error'.
 src/actions/user-configurable-ui-action-creators.ts|TS2339|Property 'savedThemeTint' does not exist on type '{ serversJSONColors: OmniColorSchemes; savedDatabaseStyles: UserConfig; previewStyles: Partial<Omit<UserConfig, "version">>; themeTint: any; }'.
@@ -67,7 +60,6 @@ src/components/custom-sql-side-browser/table-function-browser.tsx|TS2339|Propert
 src/components/custom-sql-side-browser/table-function-browser.tsx|TS2339|Property 'backendFunctions' does not exist on type 'DefaultRootState'.
 src/components/custom-sql-side-browser/table-function-details-item.tsx|TS2322|Type '{ key: string; name: string; value: any; inputTypes: number[]; helpText: string; fields: string[]; sourceSelectOptions: [{ options: [{ label: string; value: string; }]; }]; onChange: (fieldName: string, newVal: any) => void; formFields: Record<...>; }' is not assignable to type 'IntrinsicAttributes & TableFunctionArgumentFieldProps'.
 src/components/dashboard-config-panel/components/section-title.tsx|TS2339|Property 'icon' does not exist on type 'Props'.
-src/components/dashboard-config-panel/index.tsx|TS2339|Property 'configPanelWidth' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
 src/components/dashboards/dashboard-manager-filters/DashboardManagerFilterView.tsx|TS2345|Argument of type '{ oldFilterView: { filterViewName: string; filterTags: FilterTag[]; }; newFilterViewName: string; filterTags: FilterTag[]; }' is not assignable to parameter of type 'UpdateFilterView'.
 src/components/dashboards/dashboard-manager-filters/DashboardManagerFilterView.tsx|TS2345|Argument of type '{ oldFilterView: { filterViewName: string; filterTags: FilterTag[]; }; newFilterViewName: string; filterTags: FilterTag[]; }' is not assignable to parameter of type 'UpdateFilterView'.
 src/components/dashboards/dashboard-manager-filters/FilterTypePickerComponent.tsx|TS2307|Cannot find module 'dashboard-manager-filter-types' or its corresponding type declarations.
@@ -166,15 +158,6 @@ src/components/table-importer/data-catalog/data-catalog-card.tsx|TS2322|Type 'st
 src/components/table-refresh-schedule-modal/RepeatEveryField.tsx|TS2769|No overload matches this call.
 src/components/table-refresh-schedule-modal/edit-table-refresh-schedule-modal.tsx|TS2345|Argument of type '{ type: string; heading: string; content: string; }' is not assignable to parameter of type '{ type?: any; className: any; heading: any; content: any; primaryAction: any; secondaryAction: any; closeOnAction?: boolean; hideCloseIcon?: boolean; }'.
 src/components/table-refresh-schedule-modal/edit-table-refresh-schedule-modal.tsx|TS2345|Argument of type '{ type: string; heading: string; content: unknown; }' is not assignable to parameter of type '{ type?: any; className: any; heading: any; content: any; primaryAction: any; secondaryAction: any; closeOnAction?: boolean; hideCloseIcon?: boolean; }'.
-src/components/tabs/Tab.tsx|TS2339|Property 'index' does not exist on type 'DragObjectWithType'.
-src/components/tabs/Tab.tsx|TS2339|Property 'index' does not exist on type 'DragObjectWithType'.
-src/components/tabs/Tab.tsx|TS2339|Property 'onMoveTab' does not exist on type 'Props'.
-src/components/tabs/Tab.tsx|TS2339|Property 'tabs' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
-src/components/tabs/Tab.tsx|TS2339|Property 'tabs' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
-src/components/tabs/Tabs.tsx|TS2339|Property 'restrictViewing' does not exist on type '{ dashboardId: string; database: any; nextTabId: string; selectedTabId: any; tabs: any; dashboardPrivileges: { editDashboard: boolean; }; } & { actions: { addTab(): void; setDashboardTabOrder(orderedTabs: any): void; }; }'.
-src/components/tabs/Tabs.tsx|TS2339|Property 'selectedTabId' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
-src/components/tabs/Tabs.tsx|TS2339|Property 'tabs' does not exist on type '{ dataSources: Record<string, { columnMetadata: ColumnMetadata[]; }>; userConfigurableUI: UserConfig; layout: LayoutItem[]; privileges: { ...; }; id: string; }'.
-src/components/tabs/Tabs.tsx|TS2345|Argument of type 'string[]' is not assignable to parameter of type 'string'.
 src/components/ui-config-panel/ColorPaletteSection/ColorPicker.tsx|TS2551|Property 'deleteColor' does not exist on type 'IColorPickerProps'. Did you mean 'canDeleteColor'?
 src/components/ui-config-panel/TextSection/TextElementControls.tsx|TS2345|Argument of type 'number | FontWeight' is not assignable to parameter of type 'never'.
 src/components/ui-config-panel/constants.tsx|TS2322|Type 'string[]' is not assignable to type 'TextElement[]'.
@@ -270,10 +253,4 @@ src/vega/reducers/time-lag-settings-reducer.ts|TS2698|Spread types may only be c
 src/vega/utils/data.ts|TS2339|Property 'filters' does not exist on type 'Filter'.
 src/vega/utils/data.ts|TS2339|Property 'filters' does not exist on type 'Filter'.
 src/vega/utils/data.ts|TS2339|Property 'filters' does not exist on type 'Filter'.
-src/vega/utils/filter.ts|TS2339|Property 'attribute' does not exist on type 'Object'.
-src/vega/utils/filter.ts|TS2339|Property 'filter' does not exist on type 'Object'.
-src/vega/utils/filter.ts|TS2339|Property 'negated' does not exist on type 'Object'.
-src/vega/utils/filter.ts|TS2339|Property 'output' does not exist on type 'Object'.
-src/vega/utils/filter.ts|TS2339|Property 'value' does not exist on type 'Object'.
-src/vega/utils/filter.ts|TS2345|Argument of type 'BetweenFilter | BoundingBoxFilter | DistanceFilter | EmptyCohortFilter | InFilter | NotInFilter | ... 7 more ... | SqlFilter' is not assignable to parameter of type 'string'.
 webpack.config.prod.ts|TS2345|Argument of type '{ test: RegExp; parallel: true; terserOptions: { sourceMap: false; ie8: false; ecma: number; compress: { dead_code: true; warnings: false; comparisons: false; }; mangle: true; output: { ecma: number; }; }; exclude: RegExp[]; }' is not assignable to parameter of type 'BasePluginOptions & { minify: BasicMinimizerImplementation<{ sourceMap: boolean; ie8: boolean; ecma: number; compress: { dead_code: boolean; warnings: boolean; comparisons: boolean; }; mangle: boolean; output: { ...; }; }> & MinimizeFunctionHelpers; minimizerOptions?: { ...; }; terserOptions?: { ...; }; }'.
