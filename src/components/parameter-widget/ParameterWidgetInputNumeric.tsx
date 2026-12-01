@@ -9,7 +9,6 @@ import { Icon } from "@rmwc/icon"
 import { Tooltip } from "@rmwc/tooltip"
 import { CommonInputProps } from "./parameter-widget-types"
 import getNumberPrecision from "../../utils/get-number-precision"
-import { NUMBER_STEP_PRECISIONS } from "../parameters/constants"
 
 const validatedValue = (
   value: string,
@@ -51,6 +50,7 @@ type Props = CommonInputProps & {
   min?: string | null
   max?: string | null
   stepPrecision?: number | "auto"
+  resetValue?: string
   disabled: boolean
 }
 
@@ -62,7 +62,7 @@ const ParameterWidgetInputNumeric = ({
   resetToDefaultValue,
   showReset,
   disabled = false,
-  stepPrecision = NUMBER_STEP_PRECISIONS.AUTO,
+  stepPrecision = "auto" as const,
   resetValue
 }: Props) => {
   const [localValue, setLocalValue] = useState<string>(value)
@@ -96,7 +96,7 @@ const ParameterWidgetInputNumeric = ({
               setValue(sliderValue.toString())
             }}
             step={
-              stepPrecision === NUMBER_STEP_PRECISIONS.AUTO
+              stepPrecision === "auto"
                 ? getAutoStepPrecision(min, max, resetValue)
                 : stepPrecision
             }

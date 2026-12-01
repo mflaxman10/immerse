@@ -16,7 +16,8 @@ import SelectedCategorySection from "./components/selected-category-section"
 import {
   hideCategorySelectionModal,
   makeCategorySelection,
-  OnApplyAction
+  OnApplyAction,
+  ApplyToFilterOptions
 } from "actions/category-selection-modal-action-creators"
 import { getDistinctColumnValues } from "actions/column-values-action-creators"
 import { PrimaryButton, SecondaryButton } from "widgets/button/Button"
@@ -37,7 +38,7 @@ export interface Category {
   id: string
   label: string
   num: number
-  selected: boolean
+  selected?: boolean
 }
 
 interface StateProps {
@@ -56,6 +57,7 @@ interface State {
   categories: Category[]
   filterText: string
   hitQueryLimit: boolean
+  selectedCategoryValues: string[]
 }
 
 export class CategorySelectionModal extends PureComponent<Props, State> {
@@ -76,7 +78,9 @@ export class CategorySelectionModal extends PureComponent<Props, State> {
       searchTerm: this.state.filterText,
       limit,
       excludeNulls: true,
-      ignoredDashboardFilters: [this.props?.onApplyAction?.filterName]
+      ignoredDashboardFilters: [
+        (this.props?.onApplyAction as ApplyToFilterOptions)?.filterName
+      ]
     })
     document.addEventListener("keypress", this.listenForEnter)
   }
@@ -159,7 +163,9 @@ export class CategorySelectionModal extends PureComponent<Props, State> {
         searchTerm: this.state.filterText,
         limit,
         excludeNulls: true,
-        ignoredDashboardFilters: [this.props.onApplyAction?.filterName]
+        ignoredDashboardFilters: [
+          (this.props.onApplyAction as ApplyToFilterOptions)?.filterName
+        ]
       })
     })
   done = () => {

@@ -26,18 +26,24 @@ import { noop } from "../../utils/helpers"
 import { ShowHideButton } from "./ShowHideButton"
 import { NUMBER_STEP_PRECISIONS } from "../parameters/constants"
 import { useJoinFromParameter } from "components/join-manager/use-join-from-parameter"
+import { MenuOption } from "./parameter-widget-types"
 
 type Props = {
   parameter: ParameterDefinition
   columnValues: {
     [dataSource: string]: {
       [column: string]: {
-        distinctValues: string[]
+        distinctValues: { col: any }[]
       }
     }
   }
   getDistinctColumnValues: () => void
   showMenu?: boolean
+  hide?: boolean
+  menuOptions?: MenuOption[]
+  renderPopoversToPortal?: boolean
+  dashboardWidget?: boolean
+  readOnly?: boolean
   value: string
   linked: boolean
   showReset: boolean
@@ -55,6 +61,7 @@ type Props = {
       searchTerm?: string
     ) => void
     removeParameterDashboardWidget: () => void
+    toggleHide?: () => void
   }
 }
 
@@ -137,13 +144,11 @@ const ParameterWidget: FC<Props> = ({
     case ParameterTypes.NUMBER:
       input = (
         <ParameterWidgetInputNumeric
-          {...{
-            ...commonInputProps,
-            min,
-            max,
-            resetValue,
-            stepPrecision
-          }}
+          {...commonInputProps}
+          min={min}
+          max={max}
+          resetValue={resetValue}
+          stepPrecision={stepPrecision as number | "auto"}
         />
       )
       break

@@ -45,8 +45,8 @@ const ParameterWidgetColumnDropdown = ({
         setInputValue,
         ...rest
       }}
-      getOptionValue={getFullColumnName}
-      getOptionTooltip={getFullColumnName}
+      getOptionValue={getFullColumnName as any}
+      getOptionTooltip={getFullColumnName as any}
     />
   )
 }

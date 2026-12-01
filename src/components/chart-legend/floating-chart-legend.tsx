@@ -13,10 +13,32 @@ const DEFAULT_LEGEND_DATE_FORMAT = "%b %d, %Y"
 
 // TODO: clean up this logic.  The offsets are confusing. There's something odd going on
 // that isn't allowing JS to have accurate numbers that we're having to adjust for here.
+type FloatingChartLegendProps = {
+  hasRightAxisMeasure: boolean
+  palette: any[]
+  chartType: string | string[]
+  dataSources: any
+  maxHeight: number
+  dataPoint?: {
+    x: any
+    series: any[]
+  }
+  dimensionFormats: any
+  measureFormats: any
+  binningResolution: any
+  dateFormat?: string
+  yAxisPercentageFormat: any
+  mousePosition: {
+    clientX: number
+    clientY: number
+  }
+  collisionCoordinates: Partial<DOMRect>
+}
+
 const getPlacementCoordinates = (
-  mousePosition = {},
-  collisionCoordinates: DOMRect = {},
-  legendRect: DOMRect = {}
+  mousePosition: Partial<{ clientX: number; clientY: number }> = {},
+  collisionCoordinates: Partial<DOMRect> = {},
+  legendRect: Partial<DOMRect> = {}
 ) => {
   const positionInCoordinates = {
     x: mousePosition.clientX - collisionCoordinates.left,
@@ -42,8 +64,10 @@ const getPlacementCoordinates = (
   return placementCoordinates
 }
 
-class FloatingChartLegend extends React.PureComponent {
-  legendRef = React.createRef()
+class FloatingChartLegend extends React.PureComponent<
+  FloatingChartLegendProps
+> {
+  legendRef = React.createRef<HTMLDivElement>()
   render = () => {
     const {
       hasRightAxisMeasure,

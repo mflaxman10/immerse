@@ -121,8 +121,8 @@ export function createJoinDataSourceParam(
         type: ParameterTypes.JOIN,
         defaultValue: sql
       }
-      await dispatch(addParameterDefinition(param))
-      await addParameterToParameterSet(param)
+      await dispatch(addParameterDefinition(param as any))
+      await addParameterToParameterSet(param as any)
       await dispatch(linkParameter(param.name, param.defaultValue))
       await dispatch(
         joinDataSourceUpdated(joinDataSource.id, {
@@ -223,7 +223,7 @@ function showJoinCreateUpdateError(e) {
           action: hideModal,
           text: "Ok"
         }
-      })
+      } as any)
     )
   }
 }

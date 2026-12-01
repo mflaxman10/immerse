@@ -3,10 +3,9 @@
 
 import React, { FC } from "react"
 import { Icon } from "@rmwc/icon"
-import { Category } from "components/modals/category-selection-modal/category-selection-modal"
 
 interface Props {
-  selectedCategories: Category[]
+  selectedCategories: string[]
   deselectCategory: (categoryId: string) => void
 }
 

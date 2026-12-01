@@ -77,7 +77,7 @@ const setLimitOffsetClause = (sql: string, limit?: number | null) =>
 
 type Props = {
   chartId: string
-  chart: object
+  chart: any
   hideModal(): void
 }
 

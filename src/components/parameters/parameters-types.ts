@@ -67,6 +67,11 @@ export type BaseParameterDefinition = {
   value?: string | null
   defaultValue?: string | null
   displayName?: string
+  source?: string
+  column?: string
+  min?: string
+  max?: string
+  stepPrecision?: string
 }
 
 export type NumberParameterDefinition = BaseParameterDefinition & {

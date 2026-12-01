@@ -86,7 +86,7 @@ export interface MappedProps {
   title: string
   canCreateTable: boolean
   canEditDashboard: boolean
-  isSideNavPinned: boolean
+  isSideNavPinned?: boolean
   showUnsavedChangesDialog: boolean
 }
 
@@ -136,18 +136,19 @@ type NoopFunction = () => void
 export interface MappedDispatch {
   dispatch: Dispatch
   actions: {
-    initializeDashboard: Function
-    showDashboardImportModal: Function
+    initializeDashboard: (...args: any[]) => any
+    showDashboardImportModal: (...args: any[]) => any
     discardUnsavedDashboardChanges: Function
     discardUnsavedChanges: Function
     disconnect: NoopFunction
     cancelQueries: NoopFunction
-    navigateHome: React.EventHandler<React.MouseEvent>
+    navigateHome: (e?: React.MouseEvent) => any
     navigateToHomeOverride: NoopFunction
     goToCommunityForum: NoopFunction
     goToDocumentation: NoopFunction
     goToTutorials: NoopFunction
     setThemeTint: Function
+    setCurrentTheme: Function
     toggleUserMenu: React.EventHandler<React.MouseEvent>
     handleAboutClick: React.EventHandler<React.MouseEvent>
   }
@@ -179,7 +180,7 @@ export function mapDispatchToProps(dispatch): MappedDispatch {
                 action: hideModal,
                 text: "No, Cancel"
               }
-            })
+            } as any)
           )
         } else {
           nextAction()
@@ -205,7 +206,7 @@ export function mapDispatchToProps(dispatch): MappedDispatch {
               action: hideModal,
               text: "No, Cancel"
             }
-          })
+          } as any)
         )
       },
       cancelQueries() {
@@ -223,13 +224,13 @@ export function mapDispatchToProps(dispatch): MappedDispatch {
               action: hideModal,
               text: "No"
             }
-          })
+          } as any)
         )
       },
       disconnect() {
         dispatch(NavBarActions.executeLogout())
       },
-      navigateHome(e: MouseEvent) {
+      navigateHome(e?: React.MouseEvent) {
         if (e && e.metaKey) {
           openUrlInWindow(`/`, e.shiftKey)
         } else {
@@ -254,13 +255,13 @@ export function mapDispatchToProps(dispatch): MappedDispatch {
       setThemeTint(color) {
         dispatch(UserConfigActions.setThemeTint(color))
       },
-      handleAboutClick(specs: MouseEvent) {
+      handleAboutClick(specs: React.MouseEvent) {
         dispatch(NavBarActions.handleAboutClick(specs))
       },
       setCurrentTheme(themeName, charts) {
         setCurrentTheme(themeName)
 
-        Object.values(charts).forEach((chart) => {
+        Object.values(charts as Record<string, any>).forEach((chart) => {
           const RasterChart = Services.get("dc").getChart(chart.dcFlag)
           if (
             RasterChart &&
@@ -307,9 +308,9 @@ export function mergeProps(
       } else if (stateProps.showUnsavedChangesDialog) {
         return dispatchProps.actions.discardUnsavedChanges(clickAction)
       }
-      return clickAction()
+      return (clickAction as NoopFunction)()
     },
-    provideNavWarning(e: MouseEvent, dest: string) {
+    provideNavWarning(e: React.MouseEvent, dest: string) {
       if (e && e.metaKey) {
         openUrlInWindow(dest, e.shiftKey)
         return
@@ -523,4 +524,4 @@ export default connect(
   mapStateToProps,
   mapDispatchToProps,
   mergeProps
-)(NavigationBarContainer)
+)(NavigationBarContainer as any)

@@ -167,7 +167,7 @@ export const normalizeMinimalistBasemapState = (state) => {
   return nextState
 }
 
-export const pickStateForViewState = compose(
+export const pickStateForViewState = (compose as any)(
   removeErrorFilters,
   over(lensProp("dashboard"), dissoc("raw")),
   over(lensProp("dashboard"), dissoc("columnMetadata")),
@@ -220,7 +220,7 @@ const mapTabState = (state) => {
     ? {
         tabs: {
           ...Object.fromEntries(
-            Object.entries(tabs).map(([id, tab]) => [
+            Object.entries(tabs as Record<string, any>).map(([id, tab]) => [
               id,
               {
                 ...tab,
@@ -257,18 +257,18 @@ const dashboardStateWithNewTitle = (
     ? {
         ...deserializedDashboardState,
         tabs: Object.fromEntries(
-          Object.entries(deserializedDashboardState.tabs).map(
-            ([tabId, tab]) => [
-              tabId,
-              {
-                ...tab,
-                dashboard: {
-                  ...tab.dashboard,
-                  title: uniqueTitle
-                }
+          Object.entries(
+            deserializedDashboardState.tabs as Record<string, any>
+          ).map(([tabId, tab]) => [
+            tabId,
+            {
+              ...tab,
+              dashboard: {
+                ...tab.dashboard,
+                title: uniqueTitle
               }
-            ]
-          )
+            }
+          ])
         )
       }
     : {
@@ -287,7 +287,7 @@ const serializeViewState = compose(
   JSON.stringify
 )
 
-export const mapStateToSerializedViewState = compose(
+export const mapStateToSerializedViewState = (compose as any)(
   window.btoa,
   window.unescape,
   window.encodeURIComponent,
@@ -446,7 +446,7 @@ export const addDashboardTab = () => async (dispatch, getState) => {
 
   const parent = getParameterSetForDashboard(getState())
 
-  await dispatch(addParameterSet({ parent: parent.id, tabId }))
+  await dispatch(addParameterSet({ parent: parent.id, tabId } as any))
 }
 
 export const duplicateDashboardTab = (tabId) => async (dispatch, getState) => {
@@ -487,11 +487,11 @@ export const deleteDashboardTab = (tabId, dashboardId) => async (
   // If deleting the selected tab, select the next tab.
   // If the selected tab was the last tab, select the prev tab.
   if (selectedTabId === tabId) {
-    const tabValues = Object.values(tabs)
+    const tabValues = Object.values(tabs as Record<string, any>)
     const deletedTabIndex = tabValues.find((tab) => tab.tabId === selectedTabId)
       .index
 
-    let newSelectedTabId = Object.values(tabs)[0].tabId
+    let newSelectedTabId = Object.values(tabs as Record<string, any>)[0].tabId
     const nextTab = tabValues.find((tab) => tab.index === deletedTabIndex + 1)
     if (nextTab) {
       newSelectedTabId = nextTab.tabId
@@ -639,10 +639,12 @@ export function saveDashboard() {
         dataSources
       }
     } = state
-    const otherTabsTables = Object.entries(tabs || {}).flatMap(([tabId, tab]) =>
+    const otherTabsTables = Object.entries(
+      (tabs || {}) as Record<string, any>
+    ).flatMap(([tabId, tab]) =>
       tabId === selectedTabId ? [] : Object.keys(tab.dashboard.dataSources)
     )
-    const currentTabTables = Object.keys(dataSources)
+    const currentTabTables = Object.keys(dataSources as any)
 
     const table = [...otherTabsTables, ...currentTabTables].join(", ")
 
@@ -703,7 +705,8 @@ export const generateUniqueTitle = (label) => (title, list, nameProp) => {
   const copyTitleBase = `${title} (${label}`
   const copyNumPosition = -2
 
-  const copyNum = list.reduce((n, { [nameProp]: name }) => {
+  const copyNum = list.reduce((n, item: any) => {
+    const name = item[nameProp]
     if (name && name.includes(copyTitleBase)) {
       const copyNumChar = name.slice(copyNumPosition, -1)
       const newCopyNum = isNaN(copyNumChar) ? 1 : Number(copyNumChar) + 1
@@ -810,7 +813,7 @@ export const copyCurrentDashboard = () => async (
     }
   }
 
-  const table = Object.keys(dataSources).join(", ")
+  const table = Object.keys(dataSources as any).join(", ")
   const serializedState = mapStateToSerializedViewState(copiedState)
   const serializedMetaData = JSON.stringify({
     table,

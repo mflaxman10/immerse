@@ -16,20 +16,25 @@ import { process } from "utils/ImmerseSQLPlusPlus/parser"
 
 interface DateFormattingProps {
   selectors: (Dimension | Measure)[]
-  onDateFormat: (value: string, selectorIndex?: number) => void
+  onDateFormat: (
+    value: string,
+    selectorIndex?: number,
+    formatType?: string | null
+  ) => void
   multiSource?: boolean
   formatType?: string
 }
 const defaultArray = []
-const selectorsWithDateFormat = pipe(
-  filter((selector) => !selector.extract),
+const selectorsWithDateFormat = (pipe as any)(
+  filter((selector: any) => !selector.extract),
   uniqWith(
-    (a, b) => a.label === b.label && a.multiSourceIndex === b.multiSourceIndex
+    (a: any, b: any) =>
+      a.label === b.label && a.multiSourceIndex === b.multiSourceIndex
   ),
   filter(
-    (selector) =>
+    (selector: any) =>
       selector.label &&
-      find((d) => selector.type === d, Object.keys(TIME_UNITS))
+      Boolean(find((d) => selector.type === d, Object.keys(TIME_UNITS)))
   )
 )
 interface IndexedDimension extends Dimension {
@@ -84,8 +89,10 @@ export default class DateFormatting extends React.Component<
       <div>
         <div className="chart-editor-label sub-section">Date Formatting</div>
         {multiSource
-          ? this.renderMultisourceFormatting(transformedSelectors)
-          : this.renderFormatting(transformedSelectors)}
+          ? this.renderMultisourceFormatting(
+              transformedSelectors as IndexedSelector[]
+            )
+          : this.renderFormatting(transformedSelectors as IndexedSelector[])}
       </div>
     )
   }

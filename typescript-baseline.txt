@@ -1,25 +1,5 @@
 src/actions/annotation-action-creators.ts|TS2345|Argument of type '(dispatch: Dispatch) => string' is not assignable to parameter of type 'AnyAction'.
 src/actions/annotation-action-creators.ts|TS2345|Argument of type 'AnyAction' is not assignable to parameter of type 'string'.
-src/actions/dashboard-action-creators.ts|TS2339|Property 'dashboard' does not exist on type 'unknown'.
-src/actions/dashboard-action-creators.ts|TS2339|Property 'dashboard' does not exist on type 'unknown'.
-src/actions/dashboard-action-creators.ts|TS2339|Property 'dashboard' does not exist on type 'unknown'.
-src/actions/dashboard-action-creators.ts|TS2339|Property 'index' does not exist on type 'unknown'.
-src/actions/dashboard-action-creators.ts|TS2339|Property 'index' does not exist on type 'unknown'.
-src/actions/dashboard-action-creators.ts|TS2339|Property 'index' does not exist on type 'unknown'.
-src/actions/dashboard-action-creators.ts|TS2339|Property 'tabId' does not exist on type 'unknown'.
-src/actions/dashboard-action-creators.ts|TS2339|Property 'tabId' does not exist on type 'unknown'.
-src/actions/dashboard-action-creators.ts|TS2339|Property 'tabId' does not exist on type 'unknown'.
-src/actions/dashboard-action-creators.ts|TS2339|Property 'tabId' does not exist on type 'unknown'.
-src/actions/dashboard-action-creators.ts|TS2353|Object literal may only specify known properties, and 'parent' does not exist in type '{ name?: string; id?: string; }'.
-src/actions/dashboard-action-creators.ts|TS2538|Type 'any' cannot be used as an index type.
-src/actions/dashboard-action-creators.ts|TS2554|Expected 0 arguments, but got 1.
-src/actions/dashboard-action-creators.ts|TS2554|Expected 0 arguments, but got 1.
-src/actions/dashboard-action-creators.ts|TS2554|Expected 0 arguments, but got 1.
-src/actions/dashboard-action-creators.ts|TS2554|Expected 1-6 arguments, but got 7.
-src/actions/dashboard-action-creators.ts|TS2554|Expected 1-6 arguments, but got 8.
-src/actions/dashboard-action-creators.ts|TS2698|Spread types may only be created from object types.
-src/actions/dashboard-action-creators.ts|TS2698|Spread types may only be created from object types.
-src/actions/dashboard-action-creators.ts|TS2698|Spread types may only be created from object types.
 src/actions/importer-action-creators.ts|TS2339|Property 'host' does not exist on type '{ customStyles: CustomStyles; uiConfigRole?: string; username: string; database: string; }'.
 src/actions/importer-action-creators.ts|TS2339|Property 'port' does not exist on type '{ customStyles: CustomStyles; uiConfigRole?: string; username: string; database: string; }'.
 src/actions/importer-action-creators.ts|TS2339|Property 'protocol' does not exist on type '{ customStyles: CustomStyles; uiConfigRole?: string; username: string; database: string; }'.
@@ -32,6 +12,7 @@ src/actions/tables-meta-action-creators.ts|TS2345|Argument of type 'unknown' is 
 src/actions/user-configurable-ui-action-creators.ts|TS2339|Property 'savedThemeTint' does not exist on type '{ serversJSONColors: OmniColorSchemes; savedDatabaseStyles: UserConfig; previewStyles: Partial<Omit<UserConfig, "version">>; themeTint: any; }'.
 src/actions/user-configurable-ui-action-creators.ts|TS2339|Property 'savedUITheme' does not exist on type '{ serversJSONColors: OmniColorSchemes; savedDatabaseStyles: UserConfig; previewStyles: Partial<Omit<UserConfig, "version">>; themeTint: any; }'.
 src/actions/user-configurable-ui-action-creators.ts|TS2345|Argument of type '(dispatch: Dispatch, getState: () => AppState) => void' is not assignable to parameter of type 'AnyAction'.
+src/charts/combo/line-chart2/line2-focus-chart.tsx|TS2769|No overload matches this call.
 src/charts/combo/line2-chart-settings.tsx|TS2304|Cannot find name 'Dimension'.
 src/charts/combo/line2-chart-settings.tsx|TS2304|Cannot find name 'Measure'.
 src/charts/combo/line2-chart-settings.tsx|TS2304|Cannot find name 'Measure'.
@@ -60,26 +41,6 @@ src/components/annotations/index.ts|TS2345|Argument of type 'string | string[]' 
 src/components/annotations/index.ts|TS2345|Argument of type 'string | string[]' is not assignable to parameter of type 'string'.
 src/components/annotations/index.ts|TS2554|Expected 1 arguments, but got 2.
 src/components/annotations/index.ts|TS2554|Expected 1 arguments, but got 2.
-src/components/chart-legend/floating-chart-legend.tsx|TS2322|Type '{ dataSources: any; palette: any; chartType: any; dataSourcesValues: {}; }' is not assignable to type 'SourceListProps'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'binningResolution' does not exist on type 'Readonly<{}>'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'chartType' does not exist on type 'Readonly<{}>'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'clientX' does not exist on type '{}'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'clientY' does not exist on type '{}'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'collisionCoordinates' does not exist on type 'Readonly<{}>'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'dataPoint' does not exist on type 'Readonly<{}>'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'dataSources' does not exist on type 'Readonly<{}>'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'dateFormat' does not exist on type 'Readonly<{}>'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'dimensionFormats' does not exist on type 'Readonly<{}>'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'getBoundingClientRect' does not exist on type 'unknown'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'hasRightAxisMeasure' does not exist on type 'Readonly<{}>'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'maxHeight' does not exist on type 'Readonly<{}>'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'measureFormats' does not exist on type 'Readonly<{}>'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'mousePosition' does not exist on type 'Readonly<{}>'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'palette' does not exist on type 'Readonly<{}>'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2339|Property 'yAxisPercentageFormat' does not exist on type 'Readonly<{}>'.
-src/components/chart-legend/floating-chart-legend.tsx|TS2740|Type '{}' is missing the following properties from type 'DOMRect': height, width, x, y, and 5 more.
-src/components/chart-legend/floating-chart-legend.tsx|TS2740|Type '{}' is missing the following properties from type 'DOMRect': height, width, x, y, and 5 more.
-src/components/chart-legend/source-list.tsx|TS2304|Cannot find name 'DataValue'.
 src/components/chart-settings-format/chart-date-format.tsx|TS2322|Type '{}' is not assignable to type 'Dimension | Measure'.
 src/components/chart-settings-format/chart-date-format.tsx|TS2339|Property 'dateFormat' does not exist on type 'Dimension | Measure'.
 src/components/chart-settings-format/chart-date-format.tsx|TS2339|Property 'dateFormat' does not exist on type 'Dimension | Measure'.
@@ -105,19 +66,6 @@ src/components/chart-settings/box-plot/components/featured-settings.tsx|TS2339|P
 src/components/chart-settings/box-plot/components/featured-settings.tsx|TS2339|Property 'presentation' does not exist on type 'VegaChart'.
 src/components/chart-settings/box-plot/components/featured-settings.tsx|TS2345|Argument of type 'VegaChart' is not assignable to parameter of type 'VegaComboChart'.
 src/components/chart-settings/chart-settings.tsx|TS2322|Type '{ children: Element[]; panelTitle: string; key: any; }' is not assignable to type 'IntrinsicAttributes & Props'.
-src/components/chart-settings/date-formatting.tsx|TS2339|Property 'extract' does not exist on type 'unknown'.
-src/components/chart-settings/date-formatting.tsx|TS2339|Property 'label' does not exist on type 'unknown'.
-src/components/chart-settings/date-formatting.tsx|TS2339|Property 'label' does not exist on type 'unknown'.
-src/components/chart-settings/date-formatting.tsx|TS2339|Property 'label' does not exist on type 'unknown'.
-src/components/chart-settings/date-formatting.tsx|TS2339|Property 'multiSourceIndex' does not exist on type 'unknown'.
-src/components/chart-settings/date-formatting.tsx|TS2339|Property 'multiSourceIndex' does not exist on type 'unknown'.
-src/components/chart-settings/date-formatting.tsx|TS2339|Property 'type' does not exist on type 'unknown'.
-src/components/chart-settings/date-formatting.tsx|TS2345|Argument of type 'Dictionary<unknown>' is not assignable to parameter of type 'IndexedSelector[]'.
-src/components/chart-settings/date-formatting.tsx|TS2345|Argument of type 'Dictionary<unknown>' is not assignable to parameter of type 'IndexedSelector[]'.
-src/components/chart-settings/date-formatting.tsx|TS2554|Expected 0 arguments, but got 1.
-src/components/chart-settings/date-formatting.tsx|TS2554|Expected 1-2 arguments, but got 3.
-src/components/chart-settings/date-formatting.tsx|TS2769|No overload matches this call.
-src/components/chart-settings/date-formatting.tsx|TS2769|No overload matches this call.
 src/components/chart-settings/number-formatting.tsx|TS2554|Expected 0 arguments, but got 1.
 src/components/chart-settings/number-formatting.tsx|TS2740|Type 'Dictionary<Measure>' is missing the following properties from type 'any[]': length, pop, push, concat, and 35 more.
 src/components/chart-settings/number-formatting.tsx|TS2769|No overload matches this call.
@@ -236,28 +184,6 @@ src/components/hover-selector/hover-selector.tsx|TS2345|Argument of type 'string
 src/components/hover-selector/hover-selector.tsx|TS2345|Argument of type 'string | DataTypes' is not assignable to parameter of type 'DataTypes'.
 src/components/hover-selector/hover-selector.tsx|TS2739|Type '{ searchFieldLabel: string; data: any; onSelectRow: (column: PopupColumnType) => void; activeRow: any; }' is missing the following properties from type '{ [x: string]: any; onSelectRow: any; activeRow?: {}; searchFieldLabel: any; rowIconOptions: any; data: any; dataHeaders?: { columnHeader: string; columnKey: string; }[]; loading: any; }': rowIconOptions, loading
 src/components/hover-selector/popup-formatter-component.tsx|TS2322|Type 'any[]' is not assignable to type '[FormatOption]'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'dashboard' does not exist on type 'DefaultRootState'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'joinCondition' does not exist on type '{ joinType: JoinType; leftJoinKey: any; rightJoinKey: any; leftTable: string; rightTable: string; leftDatabase: string; rightDatabase: string; }'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'type' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'type' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'type' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'type' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'type' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'type' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'type' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'type' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'type' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'type' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'type' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'type' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'value' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'value' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'value' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'value' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'value' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-modal.tsx|TS2339|Property 'value' does not exist on type 'ColumnMetadata | ColumnStatus'.
-src/components/join-manager/join-manager-thunks.ts|TS2345|Argument of type '{ name: string; displayName: string; type: string; defaultValue: string; }' is not assignable to parameter of type '{ parameterSetId: any; name: any; value: any; defaultValue: any; }'.
-src/components/join-manager/join-manager-thunks.ts|TS2345|Argument of type '{ type: string; heading: string; content: string[]; primaryAction: { action: () => { type: string; }; text: string; }; }' is not assignable to parameter of type '{ type?: any; className: any; heading: any; content: any; primaryAction: any; secondaryAction: any; closeOnAction?: boolean; hideCloseIcon?: boolean; }'.
 src/components/jupyter/JupyterButton.tsx|TS2741|Property 'onClick' is missing in type '{ children: string; icon: Element; }' but required in type 'IButtonProps'.
 src/components/layer-drawer/layer-drawer.tsx|TS2322|Type 'Element' is not assignable to type 'Element | FC<any>'.
 src/components/layer-drawer/layer-drawer.tsx|TS2345|Argument of type '{ width: number; }' is not assignable to parameter of type '{ width: number; height: number; }'.
@@ -267,84 +193,16 @@ src/components/layer-drawer/layer-tile.tsx|TS2339|Property 'blur' does not exist
 src/components/logged-out/logged-out.tsx|TS2339|Property 'SAMLurl' does not exist on type '{}'.
 src/components/logged-out/logged-out.tsx|TS2559|Type '{ SAMLurl: string; }' has no properties in common with type 'IntrinsicAttributes'.
 src/components/login/login.tsx|TS2304|Cannot find name 'User'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2322|Type '{ id: string; label: string; num: number; }[]' is not assignable to type 'Category[]'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2339|Property 'filterName' does not exist on type 'OnApplyAction'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2339|Property 'filterName' does not exist on type 'OnApplyAction'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2339|Property 'selectedCategoryValues' does not exist on type 'Readonly<State>'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2339|Property 'selectedCategoryValues' does not exist on type 'Readonly<State>'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2339|Property 'selectedCategoryValues' does not exist on type 'Readonly<State>'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2339|Property 'selectedCategoryValues' does not exist on type 'Readonly<State>'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2339|Property 'selectedCategoryValues' does not exist on type 'Readonly<State>'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2339|Property 'selectedCategoryValues' does not exist on type 'Readonly<State>'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2339|Property 'selectedCategoryValues' does not exist on type 'Readonly<State>'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2339|Property 'selectedCategoryValues' does not exist on type 'Readonly<State>'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2339|Property 'selectedCategoryValues' does not exist on type 'Readonly<State>'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2353|Object literal may only specify known properties, and 'selectedCategoryValues' does not exist in type 'Readonly<State>'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2353|Object literal may only specify known properties, and 'selectedCategoryValues' does not exist in type 'State | ((prevState: Readonly<State>, props: Readonly<StateProps & { actions: { hideCategorySelectionModal: () => { type: string; }; getDistinctColumnValues: ({ dataSource, column, searchTerm, limit, excludeNulls, ignoredDashboardFilters, ignoreAllFilters }: { ...; }) => (dispatch: any, getState: any, services: any)...'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2353|Object literal may only specify known properties, and 'selectedCategoryValues' does not exist in type 'State | ((prevState: Readonly<State>, props: Readonly<StateProps & { actions: { hideCategorySelectionModal: () => { type: string; }; getDistinctColumnValues: ({ dataSource, column, searchTerm, limit, excludeNulls, ignoredDashboardFilters, ignoreAllFilters }: { ...; }) => (dispatch: any, getState: any, services: any)...'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2353|Object literal may only specify known properties, and 'selectedCategoryValues' does not exist in type 'State | ((prevState: Readonly<State>, props: Readonly<StateProps & { actions: { hideCategorySelectionModal: () => { type: string; }; getDistinctColumnValues: ({ dataSource, column, searchTerm, limit, excludeNulls, ignoredDashboardFilters, ignoreAllFilters }: { ...; }) => (dispatch: any, getState: any, services: any)...'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2353|Object literal may only specify known properties, and 'selectedCategoryValues' does not exist in type 'State | ((prevState: Readonly<State>, props: Readonly<StateProps & { actions: { hideCategorySelectionModal: () => { type: string; }; getDistinctColumnValues: ({ dataSource, column, searchTerm, limit, excludeNulls, ignoredDashboardFilters, ignoreAllFilters }: { ...; }) => (dispatch: any, getState: any, services: any)...'.
-src/components/modals/category-selection-modal/category-selection-modal.tsx|TS2353|Object literal may only specify known properties, and 'selectedCategoryValues' does not exist in type 'State | ((prevState: Readonly<State>, props: Readonly<StateProps & { actions: { hideCategorySelectionModal: () => { type: string; }; getDistinctColumnValues: ({ dataSource, column, searchTerm, limit, excludeNulls, ignoredDashboardFilters, ignoreAllFilters }: { ...; }) => (dispatch: any, getState: any, services: any)...'.
-src/components/modals/category-selection-modal/components/selected-category-section.tsx|TS2322|Type 'Category' is not assignable to type 'Key'.
-src/components/modals/category-selection-modal/components/selected-category-section.tsx|TS2322|Type 'Category' is not assignable to type 'ReactNode'.
-src/components/modals/category-selection-modal/components/selected-category-section.tsx|TS2345|Argument of type 'Category' is not assignable to parameter of type 'string'.
-src/components/modals/chart-export-modal.tsx|TS2339|Property 'dcFlag' does not exist on type 'object'.
-src/components/modals/chart-export-modal.tsx|TS2339|Property 'layers' does not exist on type 'object'.
-src/components/modals/chart-export-modal.tsx|TS2339|Property 'layers' does not exist on type 'object'.
-src/components/modals/chart-export-modal.tsx|TS2339|Property 'layers' does not exist on type 'object'.
-src/components/modals/chart-export-modal.tsx|TS2339|Property 'layers' does not exist on type 'object'.
-src/components/modals/chart-export-modal.tsx|TS2339|Property 'type' does not exist on type 'object'.
-src/components/modals/chart-export-modal.tsx|TS2339|Property 'type' does not exist on type 'object'.
-src/components/modals/chart-export-modal.tsx|TS2339|Property 'type' does not exist on type 'object'.
-src/components/modals/chart-export-modal.tsx|TS2339|Property 'type' does not exist on type 'object'.
-src/components/modals/chart-export-modal.tsx|TS2339|Property 'type' does not exist on type 'object'.
-src/components/modals/chart-export-modal.tsx|TS2339|Property 'type' does not exist on type 'object'.
-src/components/modals/chart-export-modal.tsx|TS2339|Property 'type' does not exist on type 'object'.
-src/components/modals/chart-export-modal.tsx|TS2339|Property 'type' does not exist on type 'object'.
-src/components/modals/chart-export-modal.tsx|TS2339|Property 'type' does not exist on type 'object'.
 src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2322|Type '{ children: Element[]; open: true; onClose: () => void; className: string; }' is not assignable to type 'IntrinsicAttributes & IDialogProps'.
 src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2322|Type '{ icon: string; onClick: () => void; ripple: boolean; }' is not assignable to type 'IntrinsicAttributes & IIconButtonProps'.
 src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2604|JSX element type 'Dropzone' does not have any construct or call signatures.
 src/components/modals/dashboard-import-modal/dashboard-import-modal.tsx|TS2786|'Dropzone' cannot be used as a JSX component.
-src/components/navigation-bar/navigation-bar-container.tsx|TS2322|Type '(e: MouseEvent) => void' is not assignable to type '(event: MouseEvent<Element, MouseEvent>) => void'.
-src/components/navigation-bar/navigation-bar-container.tsx|TS2322|Type '(specs: MouseEvent) => void' is not assignable to type '(event: MouseEvent<Element, MouseEvent>) => void'.
-src/components/navigation-bar/navigation-bar-container.tsx|TS2322|Type 'Function' is not assignable to type 'MouseEventHandler<HTMLButtonElement>'.
-src/components/navigation-bar/navigation-bar-container.tsx|TS2322|Type '{ children: string; className: string; disabled: boolean; id: string; "data-testid": string; onClick: Function; }' is not assignable to type 'IntrinsicAttributes & IButtonProps'.
-src/components/navigation-bar/navigation-bar-container.tsx|TS2339|Property 'basemap' does not exist on type 'unknown'.
-src/components/navigation-bar/navigation-bar-container.tsx|TS2339|Property 'basemap' does not exist on type 'unknown'.
-src/components/navigation-bar/navigation-bar-container.tsx|TS2339|Property 'dcFlag' does not exist on type 'unknown'.
-src/components/navigation-bar/navigation-bar-container.tsx|TS2345|Argument of type '({ isDemo, isSideNavPinned, handleHomeClick, provideNavWarning, connected, actions, route, helpMenuOpen, enableSqlEditor, database }: MappedProps & MappedDispatch & MergedProps) => Element' is not assignable to parameter of type 'JSXElementConstructor<Matching<{ handleHomeClick(): any; provideNavWarning(e: MouseEvent, dest: string): void; dispatch: Dispatch<AnyAction>; actions: { initializeDashboard: Function; ... 12 more ...; handleAboutClick: (event: MouseEvent<...>) => void; }; ... 23 more ...; showUnsavedChangesDialog: boolean; }, Mapped...'.
-src/components/navigation-bar/navigation-bar-container.tsx|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'ChartState'.
-src/components/navigation-bar/navigation-bar-container.tsx|TS2345|Argument of type '{ type: string; heading: string; content: string; primaryAction: { action: () => any; text: string; }; secondaryAction: { action: () => { type: string; }; text: string; }; }' is not assignable to parameter of type '{ type?: any; className: any; heading: any; content: any; primaryAction: any; secondaryAction: any; closeOnAction?: boolean; hideCloseIcon?: boolean; }'.
-src/components/navigation-bar/navigation-bar-container.tsx|TS2345|Argument of type '{ type: string; heading: string; content: string; primaryAction: { action: () => any; text: string; }; secondaryAction: { action: () => { type: string; }; text: string; }; }' is not assignable to parameter of type '{ type?: any; className: any; heading: any; content: any; primaryAction: any; secondaryAction: any; closeOnAction?: boolean; hideCloseIcon?: boolean; }'.
-src/components/navigation-bar/navigation-bar-container.tsx|TS2345|Argument of type '{ type: string; heading: string; content: string; primaryAction: { action: () => void; text: string; }; secondaryAction: { action: () => { type: string; }; text: string; }; }' is not assignable to parameter of type '{ type?: any; className: any; heading: any; content: any; primaryAction: any; secondaryAction: any; closeOnAction?: boolean; hideCloseIcon?: boolean; }'.
-src/components/navigation-bar/navigation-bar-container.tsx|TS2554|Expected 1 arguments, but got 0.
-src/components/navigation-bar/navigation-bar-container.tsx|TS2741|Property 'isSideNavPinned' is missing in type '{ title: any; appVersion: any; connected: any; isTrial: false; isDemo: any; canCreateTable: any; user: any; username: any; database: any; hasCustomHomeRoute: boolean; isRenderingEnabled: any; isMSDEnabled: any; ... 10 more ...; showUnsavedChangesDialog: any; }' but required in type 'MappedProps'.
-src/components/navigation-bar/navigation-bar-container.unit.test.tsx|TS2554|Expected 1 arguments, but got 0.
 src/components/new-filters/filter-component/filter-column-editor-actions.ts|TS2339|Property 'name' does not exist on type '{}'.
 src/components/parameter-panel/index.tsx|TS2339|Property 'actions' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
 src/components/parameter-panel/index.tsx|TS2339|Property 'getParameterHide' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
 src/components/parameter-panel/index.tsx|TS2339|Property 'hideHiddenParameters' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
 src/components/parameter-panel/index.tsx|TS2339|Property 'paramSetId' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
 src/components/parameter-panel/index.tsx|TS2339|Property 'toggleHideHiddenParameters' does not exist on type '{ parameters: ParameterData[]; parameterDefinitions: Record<string, ParameterDefinition>; hasDashboardEditPrivileges: boolean; }'.
-src/components/parameter-widget/ParameterWidget.tsx|TS2322|Type '{ menuOptions: any; menuOpen: boolean; closeMenu: () => void; showMenu: boolean; toggleMenu: () => void; }' is not assignable to type 'Props'.
-src/components/parameter-widget/ParameterWidget.tsx|TS2339|Property 'col' does not exist on type 'String'.
-src/components/parameter-widget/ParameterWidget.tsx|TS2339|Property 'column' does not exist on type 'ParameterDefinition'.
-src/components/parameter-widget/ParameterWidget.tsx|TS2339|Property 'dashboardWidget' does not exist on type 'Props'.
-src/components/parameter-widget/ParameterWidget.tsx|TS2339|Property 'hide' does not exist on type 'Props'.
-src/components/parameter-widget/ParameterWidget.tsx|TS2339|Property 'max' does not exist on type 'ParameterDefinition'.
-src/components/parameter-widget/ParameterWidget.tsx|TS2339|Property 'menuOptions' does not exist on type 'Props'.
-src/components/parameter-widget/ParameterWidget.tsx|TS2339|Property 'min' does not exist on type 'ParameterDefinition'.
-src/components/parameter-widget/ParameterWidget.tsx|TS2339|Property 'readOnly' does not exist on type 'Props'.
-src/components/parameter-widget/ParameterWidget.tsx|TS2339|Property 'renderPopoversToPortal' does not exist on type 'Props'.
-src/components/parameter-widget/ParameterWidget.tsx|TS2339|Property 'source' does not exist on type 'ParameterDefinition'.
-src/components/parameter-widget/ParameterWidget.tsx|TS2339|Property 'stepPrecision' does not exist on type 'ParameterDefinition'.
-src/components/parameter-widget/ParameterWidget.tsx|TS2339|Property 'toggleHide' does not exist on type '{ toggleLinked: () => void; setValue: (value: string) => void; resetToDefaultValue: () => void; removeParameterFromSet: (parameterName: string) => void; editParameter: () => void; getDistinctColumnValues: (dataSource: string, column: string, searchTerm?: string) => void; removeParameterDashboardWidget: () => void; }'.
-src/components/parameter-widget/ParameterWidgetColumnDropdown.tsx|TS2322|Type '(column: Column, columnKey?: string) => any' is not assignable to type '(option: ListOption) => any'.
-src/components/parameter-widget/ParameterWidgetColumnDropdown.tsx|TS2322|Type '(column: Column, columnKey?: string) => any' is not assignable to type '(option: ListOption) => any'.
-src/components/parameter-widget/ParameterWidgetInputNumeric.tsx|TS2322|Type 'string' is not assignable to type 'number | "auto"'.
-src/components/parameter-widget/ParameterWidgetInputNumeric.tsx|TS2339|Property 'resetValue' does not exist on type 'Props'.
-src/components/parameter-widget/ParameterWidgetInputNumeric.tsx|TS2769|No overload matches this call.
 src/components/parameter-widget/index.tsx|TS2554|Expected 2 arguments, but got 1.
 src/components/parameters/parameters-types.ts|TS2345|Argument of type 'ParameterType' is not assignable to parameter of type 'GlobalCustomSqlParameterTypes'.
 src/components/parameters/parameters-types.ts|TS2345|Argument of type 'ParameterType' is not assignable to parameter of type 'SharedCustomSqlParameterTypes | GlobalCustomSqlParameterTypes'.
@@ -364,7 +222,6 @@ src/components/settings/settings-sections/color-palettes/index.tsx|TS2345|Argume
 src/components/settings/settings-sections/features/features-list.tsx|TS2739|Type '{ key: string; definition: FlagDefinition; }' is missing the following properties from type '{ definition: FlagDefinition; flagValues: Record<string, any>; updateState: (val: any) => void; }': flagValues, updateState
 src/components/settings/settings-sections/features/index.tsx|TS2322|Type '({ key: string; constant: string; type: string; description: string; default: number; migrate: string; permission: string; console_function?: undefined; query_param?: undefined; options?: undefined; beta?: undefined; temp?: undefined; hidden?: undefined; transient?: undefined; } | ... 18 more ... | { ...; })[]' is not assignable to type 'FlagDefinition[]'.
 src/components/settings/settings-sections/roles/index.tsx|TS2322|Type 'ListItem[]' is not assignable to type 'Role[]'.
-src/components/settings/settings-sections/theming/index.tsx|TS2322|Type '{ children: string; className: string; id: string; "data-testid": string; icon: Element; onClick: () => Promise<void>; }' is not assignable to type 'IntrinsicAttributes & IButtonProps'.
 src/components/settings/settings-sections/theming/index.tsx|TS2339|Property 'userConfigurableUI' does not exist on type 'DefaultRootState'.
 src/components/settings/settings-sections/theming/index.tsx|TS2339|Property 'userConfigurableUI' does not exist on type 'DefaultRootState'.
 src/components/settings/settings-sections/theming/index.tsx|TS2345|Argument of type 'DefaultRootState' is not assignable to parameter of type '{ connection: any; }'.

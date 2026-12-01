@@ -85,7 +85,9 @@ export const JoinManagerModal = () => {
     return isParameterInUse(initialState?.parameter)
   })
 
-  const dashboardTitle = useSelector((state) => state.dashboard.title)
+  const dashboardTitle = useSelector(
+    (state: AppState) => (state as any).dashboard.title
+  )
 
   const [sourceA, setSourceA] = useState<string | undefined>(
     firstJoin?.leftTable
@@ -152,7 +154,7 @@ export const JoinManagerModal = () => {
     const selectedColumnA =
       columnMetadataA === ColumnStatus.UNINITIALIZED
         ? firstJoin?.leftJoinKey
-        : columnMetadataA?.value
+        : (columnMetadataA as ColumnMetadata | null)?.value
     setInitialColumnMetadata(
       columnOptionsA,
       setColumnMetadataA,
@@ -161,7 +163,7 @@ export const JoinManagerModal = () => {
     const selectedColumnB =
       columnMetadataB === ColumnStatus.UNINITIALIZED
         ? firstJoin?.rightJoinKey
-        : columnMetadataB?.value
+        : (columnMetadataB as ColumnMetadata | null)?.value
     setInitialColumnMetadata(
       columnOptionsB,
       setColumnMetadataB,
@@ -188,7 +190,7 @@ export const JoinManagerModal = () => {
   }
 
   const { chartId, layerId } = useSelector((state: AppState) => {
-    const { chartId: cid, layerId: lid } = state.ui?.joinManagerProps
+    const { chartId: cid, layerId: lid } = state.ui?.joinManagerProps ?? {}
 
     return {
       chartId: cid,
@@ -197,8 +199,8 @@ export const JoinManagerModal = () => {
   })
 
   const showJoinOptions =
-    isGeo(columnMetadataA?.type) &&
-    isGeo(columnMetadataB?.type) &&
+    isGeo((columnMetadataA as ColumnMetadata | null)?.type) &&
+    isGeo((columnMetadataB as ColumnMetadata | null)?.type) &&
     geoJoinsEnabled
 
   const formIsValid = () => {
@@ -211,8 +213,8 @@ export const JoinManagerModal = () => {
     if (
       !sourceA ||
       !sourceB ||
-      !columnMetadataA?.value ||
-      !columnMetadataB?.value
+      !(columnMetadataA as ColumnMetadata | null)?.value ||
+      !(columnMetadataB as ColumnMetadata | null)?.value
     ) {
       return false
     }
@@ -230,10 +232,19 @@ export const JoinManagerModal = () => {
       return
     }
 
-    const joinUpdates = {
+    const joinUpdates: {
+      joinType: JoinType
+      leftJoinKey: any
+      rightJoinKey: any
+      leftTable: string
+      rightTable: string
+      leftDatabase: string
+      rightDatabase: string
+      joinCondition?: any
+    } = {
       joinType,
-      leftJoinKey: columnMetadataA?.value,
-      rightJoinKey: columnMetadataB?.value,
+      leftJoinKey: (columnMetadataA as ColumnMetadata | null)?.value,
+      rightJoinKey: (columnMetadataB as ColumnMetadata | null)?.value,
       leftTable: sourceA,
       rightTable: sourceB,
       leftDatabase: currentDatabase,
@@ -254,8 +265,8 @@ export const JoinManagerModal = () => {
           chartId,
           layerId,
           name,
-          rightColumnType: columnMetadataB.type,
-          leftColumnType: columnMetadataA.type
+          rightColumnType: (columnMetadataB as ColumnMetadata).type,
+          leftColumnType: (columnMetadataA as ColumnMetadata).type
         })
       )
     } else {
@@ -265,8 +276,8 @@ export const JoinManagerModal = () => {
           name,
           chartId,
           layerId,
-          rightColumnType: columnMetadataB.type,
-          leftColumnType: columnMetadataA.type
+          rightColumnType: (columnMetadataB as ColumnMetadata).type,
+          leftColumnType: (columnMetadataA as ColumnMetadata).type
         })
       )
     }
@@ -433,18 +444,22 @@ export const JoinManagerModal = () => {
               key={`${sourceA}-${JoinKeyId.A}`}
               source={sourceA}
               selectColumn={setColumnMetadataA}
-              selectedColumnValue={columnMetadataA?.value}
+              selectedColumnValue={
+                (columnMetadataA as ColumnMetadata | null)?.value
+              }
               label={JoinKeyId.A}
-              dataTypeFilter={columnMetadataB?.type}
+              dataTypeFilter={(columnMetadataB as ColumnMetadata | null)?.type}
               columnOptions={columnOptionsA}
             />
             <JoinKeyPreview
               key={`${sourceB}-${JoinKeyId.B}`}
               source={sourceB}
               selectColumn={setColumnMetadataB}
-              selectedColumnValue={columnMetadataB?.value}
+              selectedColumnValue={
+                (columnMetadataB as ColumnMetadata | null)?.value
+              }
               label="B"
-              dataTypeFilter={columnMetadataA?.type}
+              dataTypeFilter={(columnMetadataA as ColumnMetadata | null)?.type}
               columnOptions={columnOptionsB}
             />
           </div>
@@ -454,16 +469,20 @@ export const JoinManagerModal = () => {
                 <h2>Select spatial join condition</h2>
                 <span>Join options based on geometry types: </span>
                 <strong>
-                  {`${columnMetadataA?.type ?? "Unknown"} to ${
-                    columnMetadataB?.type ?? "Unknown"
+                  {`${
+                    (columnMetadataA as ColumnMetadata | null)?.type ??
+                    "Unknown"
+                  } to ${
+                    (columnMetadataB as ColumnMetadata | null)?.type ??
+                    "Unknown"
                   }`}
                 </strong>
               </div>
               <JoinConditionSelector
                 onSelect={onJoinConditionSelect}
                 selectedValue={joinCondition}
-                leftType={columnMetadataA?.type}
-                rightType={columnMetadataB?.type}
+                leftType={(columnMetadataA as ColumnMetadata | null)?.type}
+                rightType={(columnMetadataB as ColumnMetadata | null)?.type}
               />
             </div>
           )}

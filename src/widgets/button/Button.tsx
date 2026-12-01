@@ -22,6 +22,8 @@ export interface IButtonProps {
   /** Right-aligned button icon */
   trailingIcon?: RMWC.IconPropT
   className?: string
+  id?: string
+  "data-testid"?: string
   onClick: any
 }
 

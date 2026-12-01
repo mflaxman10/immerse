@@ -11,7 +11,7 @@ type Props = {
   menuOptions: MenuOption[]
   menuOpen: boolean
   closeMenu: () => void
-  showMenu: () => void
+  showMenu: boolean
   toggleMenu: () => void
 }
 

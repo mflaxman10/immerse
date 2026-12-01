@@ -4,6 +4,7 @@
 import React from "react"
 import SourceListItem from "./source-item"
 import SourcePaletteList from "./source-palette-list"
+import { DataValue } from "./palette-list-item"
 
 export const paletteItemsForMDSI = (palette: any[], mdsi: number) =>
   palette.filter((paletteItem) => paletteItem.multiSourceIndex === mdsi)
@@ -17,7 +18,7 @@ interface SourceListProps {
   dataSources: any
   palette: any[]
   chartType: string | string[]
-  dataSourcesValues?: [DataValue[]]
+  dataSourcesValues?: Record<string, DataValue[]> | null
 }
 
 const SourceList = ({
