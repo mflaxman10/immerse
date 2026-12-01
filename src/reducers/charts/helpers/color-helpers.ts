@@ -47,7 +47,7 @@ export const isD3ChartWithCustomDomainRange = (
   )
   return (
     [(CHART_TYPES as any).PIE, (CHART_TYPES as any).SCATTER].includes(
-      chart.type
+      (chart as ChartState).type
     ) && activeDimensions.length === 1
   )
 }
@@ -342,7 +342,10 @@ export const categoricalColorFromMeasure = (
     customDomain: categories,
     customKey: "key0",
     palette,
-    customRange: generateDeterministicColors(categories, palette.val),
+    customRange: generateDeterministicColors(
+      categories as string[],
+      palette.val
+    ),
     isCustom: false,
     key: colorKey,
     type: "custom",
@@ -377,7 +380,7 @@ export const chartHasCategoricalColoring = ({
     )
   } else if (
     [(CHART_TYPES as any).PIE, (CHART_TYPES as any).SCATTER].includes(
-      chart.type
+      (chart as ChartState).type
     )
   ) {
     // d3 charts only support custom cat. coloring if they have a single dimension
@@ -460,7 +463,7 @@ const vegaComboCategoricalColor = (
   const data =
     isMeasure || isBaseDimension ? beatData?.table : beatData?.groupByDimension
 
-  let topNData = []
+  let topNData: any = []
   if (isBaseDimension || isMeasure) {
     topNData = transformBaseDimOrMeasureCustomTopNData(
       data,
@@ -477,7 +480,7 @@ const vegaComboCategoricalColor = (
     )
   }
   let allOtherColor = null
-  topNData?.forEach((topNDataValue) => {
+  topNData?.forEach((topNDataValue: any) => {
     // Not sure why sometimes this has the flag set and sometimes it doesn't...
     if ((topNDataValue as any).isAllOther) {
       allOtherColor = topNDataValue.color
@@ -512,9 +515,9 @@ const vegaComboCategoricalColor = (
     palette: {
       type: paletteType ?? COLOR_PALETTE_TYPES.ORDINAL,
       val: getOrdinalOrSolidPalette(colorKey, paletteType),
-      ...colorOptions.palette,
+      ...(colorOptions.palette as object),
       key: colorKey
-    },
+    } as any,
     defaultOtherDomain: DEFAULT_OTHER_DOMAIN,
     defaultOtherRange:
       allOtherColor ??
@@ -607,7 +610,7 @@ export const setD3MappingDomainRange = ({
     chart.type !== (CHART_TYPES as any).SCATTER
   ) {
     customDomain.push(ALL_OTHERS_LABEL)
-    customRange.push(mapping.defaultOtherRange)
+    customRange.push(mapping.defaultOtherRange as string)
   }
 
   dcChart.colorMappingDomain(customDomain)

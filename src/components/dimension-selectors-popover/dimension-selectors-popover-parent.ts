@@ -61,7 +61,7 @@ function filterDimensions(
 ) {
   return (compose as any)(
     filterOptions(DIMENSIONS, selectorName),
-    filter((column) => !isNonDictString(column)),
+    filter((column: any) => !isNonDictString(column)),
     filter((column: any) => (dimensionTypes as any)[column.type]),
     selectorName === COLOR_DIMENSION_LABEL
       ? identity

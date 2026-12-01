@@ -98,7 +98,7 @@ const TitleOverlay: FC<Props> = ({
       setTitle(currentTitle)
     }
     setFocused(false)
-    markDashboardUnsaved()
+    markDashboardUnsaved?.()
   }
 
   const onFocus = () => {
@@ -161,10 +161,11 @@ const TitleOverlay: FC<Props> = ({
             // Only pass parameterSelectorOrientation for right and left orientations.
             // ParameterSelectorInput auto-positions the popover above or below the input
             // depending on viewport which parameterSelectorOrientation will override.
-            (parameterSelectorOrientation === PopoverOrientation.RIGHT ||
-              parameterSelectorOrientation === PopoverOrientation.LEFT) &&
-            parameterSelectorOrientation,
-          scrollingElements: [dashboardElement]
+            parameterSelectorOrientation === PopoverOrientation.RIGHT ||
+            parameterSelectorOrientation === PopoverOrientation.LEFT
+              ? parameterSelectorOrientation
+              : undefined,
+          scrollingElements: [dashboardElement as HTMLElement]
         }}
         inputProps={{
           value: title,

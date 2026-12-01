@@ -45,7 +45,7 @@ const ChartLegend = ({
   hasRightAxisMeasure,
   title = "Legend",
   children,
-  className = null,
+  className = null as any,
   collapsible = true,
   forwardedRef,
   collapsed = false,
@@ -60,7 +60,7 @@ const ChartLegend = ({
         { collapsed },
         className
       ),
-      style: getStyle(top, left, maxHeight),
+      style: getStyle(top!, left!, maxHeight) as any,
       "data-ui-config-id": uiConfigId,
       ref: forwardedRef
     }}

@@ -49,7 +49,7 @@ const DashboardManagerFilterView: FC<Props> = ({
   currentDBname
 }) => {
   const [saveDisabled, setSaveDisabled] = useState(true)
-  const listRef = useRef(null)
+  const listRef = useRef<any>(null)
   const [listOpen, setListOpen] = useState(false)
   const toggleMenu = () => setListOpen(!listOpen)
   const closeMenu = () => setListOpen(false)
@@ -57,7 +57,7 @@ const DashboardManagerFilterView: FC<Props> = ({
   const [nameEdited, setNameEdited] = useState(false)
   const [isNewView, setIsNewView] = useState(false)
   const [selectedView, setSelectedView] = useState(currentView)
-  const nameRef = useRef(null)
+  const nameRef = useRef<any>(null)
   const [currentViewName, setCurrentViewName] = useState(
     currentView.filterViewName
   )
@@ -143,7 +143,7 @@ const DashboardManagerFilterView: FC<Props> = ({
   const onDuplicateFilterView = (id: string) => {
     const selectedFilterView = filterViews.find(
       (fv) => fv.filterViewName === id
-    )
+    ) as FilterView
     const copyFilterView = {
       ...selectedFilterView,
       filterViewName: `${selectedFilterView.filterViewName} (Copy)`
@@ -152,7 +152,9 @@ const DashboardManagerFilterView: FC<Props> = ({
   }
 
   const onSelectFilterView = (id: any) => {
-    const selectedFilter = filterViews.find((fv) => fv.filterViewName === id)
+    const selectedFilter = filterViews.find(
+      (fv) => fv.filterViewName === id
+    ) as FilterView
     selectFilterView(selectedFilter)
     setCurrentViewName(selectedFilter.filterViewName)
     setSelectedView(selectedFilter)
@@ -172,7 +174,7 @@ const DashboardManagerFilterView: FC<Props> = ({
     closeMenu() // if list were open when editing the filter view name, close it
     setNameEditable(!nameEditable)
 
-    if (!nameEditable && window.getSelection) {
+    if (!nameEditable && typeof window.getSelection === "function") {
       // Selects/highlights name text after field is in focus
       const textInput = nameRef.current
       if (textInput) {
@@ -246,7 +248,7 @@ const DashboardManagerFilterView: FC<Props> = ({
             readOnly={!nameEditable}
             onKeyPress={onKeyboardEnter}
             onClick={toggleMenu}
-            defaultValue={currentView.filterViewName}
+            defaultValue={currentView.filterViewName ?? undefined}
           />
           <div
             className="dashhboard-mngr-filter-view-name-edit"
@@ -263,7 +265,10 @@ const DashboardManagerFilterView: FC<Props> = ({
           aria-disabled={!currentView.filterTags.length}
           data-testid="dashboard-mngr-save-filter-view"
           onClick={() =>
-            onSaveFilterView(currentView.filterViewName, currentView.filterTags)
+            onSaveFilterView(
+              currentView.filterViewName as string,
+              currentView.filterTags
+            )
           }
         >
           <IconSave />

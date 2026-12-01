@@ -143,7 +143,7 @@ export class ChartGenerator {
     const chartParams = this.getFirstValidChartParams(fieldsByType)
     if (chartParams) {
       // We need all the goods here, not just data
-      return this.chartConstructor(chartParams, results)
+      return (this.chartConstructor as any)(chartParams, results)
     } else {
       return null
     }
@@ -178,7 +178,7 @@ export class ChartGenerator {
           const isRequired = this.requiredAssignments.includes(fieldAssignment)
           return [
             fieldAssignment,
-            required(active(firstAvailableField), isRequired)
+            required(active(firstAvailableField!), isRequired)
           ]
         } else {
           // We may need to fail here, something has gone wrong, we

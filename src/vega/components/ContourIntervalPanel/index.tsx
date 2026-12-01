@@ -32,7 +32,7 @@ const ContourIntervalPanel: FC<Props> = ({
     <div className="contour-interval-panel">
       <div className="chart-editor-label">Border Color</div>
       <SingleColorPicker
-        selectedColor={color}
+        selectedColor={color as string}
         onColorBlur={(c) => onSettingsChange(c, "borderColor")}
         colorPalette={colorPalette}
         validateColor={validateSixDigitHex}

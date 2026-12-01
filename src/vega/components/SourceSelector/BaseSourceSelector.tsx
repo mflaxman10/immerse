@@ -146,7 +146,7 @@ const BaseSourceSelector: FC<Props> = ({
   const [dropdownOpen, setDropdownOpen] = useState(false)
 
   useEffect(() => {
-    fetchSources()
+    fetchSources?.()
   }, [fetchSources])
 
   const openDropdown = () => {
@@ -163,24 +163,24 @@ const BaseSourceSelector: FC<Props> = ({
     event
   ) => {
     if (!Object.values(SourceSelectorOptionKeys).includes(event.value)) {
-      actions.initChartEditorTablePreview(event.value)
+      actions?.initChartEditorTablePreview(event.value)
     }
   }
 
   const handleAutocompleteMouseLeave = () => {
-    actions.initChartEditorTablePreview(null)
+    actions?.initChartEditorTablePreview(null)
   }
 
   const handleAutocompleteExit = () => {
-    actions.initChartEditorTablePreview(null)
+    actions?.initChartEditorTablePreview(null)
     closeDropdown()
   }
 
   const handleUpdateValue: DataSourceSelectorEventHandler = (event) => {
-    actions.initChartEditorTablePreview(null)
+    actions?.initChartEditorTablePreview(null)
     closeDropdown()
     if (event.value === SourceSelectorOptionKeys.CUSTOM) {
-      actions.openCustomSourceManager({
+      actions?.openCustomSourceManager?.({
         activeDataSource: selectedTable,
         layerId,
         chartId
@@ -223,7 +223,7 @@ const BaseSourceSelector: FC<Props> = ({
     : sortedTableOptions
 
   const handleClear = () => {
-    actions.initChartEditorTablePreview(null)
+    actions?.initChartEditorTablePreview(null)
     closeDropdown()
     onClear()
   }

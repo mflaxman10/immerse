@@ -139,7 +139,7 @@ const ChartDateFormatter = ({
           restoreOnBackspace={restoreOnBackspace}
           placeholder={"Enter a format or select a preset"}
           renderOption={renderOption}
-          createFromSearch={createFromSearch}
+          createFromSearch={createFromSearch as any}
           onValueChange={onValueChange}
         />
       </div>

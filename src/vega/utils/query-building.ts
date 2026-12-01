@@ -128,7 +128,7 @@ export const getDimensionExpression = (
 ): string => {
   const dimensionExprStr = dimensionToExprStr(dimension)
 
-  if (binSettings && isGroupableTime(dimension.column)) {
+  if (binSettings && isGroupableTime(dimension.column as any)) {
     if (
       !(
         binSettings.dimensionType === "binned_time" ||
@@ -156,7 +156,7 @@ export const buildTimeLagExpr = (
   { baseDimensions, timeLagSettings, binSettings }: VegaComboChartQuerySpec
 ) => {
   if (
-    timeLagSettings.binnedTimeUnit ===
+    timeLagSettings!.binnedTimeUnit ===
     (binSettings as BinnedTimeDimensionScaleSettings).timeUnit
   ) {
     // NOTE: It is only possible for one dimension to exist with a binned time unit
@@ -172,8 +172,8 @@ export const buildTimeLagExpr = (
     let expr = `AVG(${measureToExprStr(
       measure.measure
     )}) over (order by ${dimExpr} range between interval ${
-      timeLagSettings.interval
-    } preceding and interval ${timeLagSettings.interval} preceding)`
+      timeLagSettings!.interval
+    } preceding and interval ${timeLagSettings!.interval} preceding)`
     if (measure.mode === "delta") {
       expr = `${measureToExprStr(measure.measure)} - ${expr}`
     }
@@ -275,7 +275,7 @@ export const buildMinMaxQuery = (querySpec: VegaComboChartQuerySpec) => {
   const where = appliedFilters.map((af) => {
     if (af.cohortDimension) {
       return buildCohortSql(
-        af.cohortDimension.dataSource,
+        af.cohortDimension.dataSource as string,
         af.cohortDimension,
         af.filter,
         af.cohortDimension.negated,
@@ -311,7 +311,7 @@ export const buildFullMinMaxQuery = (querySpec: VegaComboChartQuerySpec) => {
     .map((af) => {
       if (af.cohortDimension) {
         return buildCohortSql(
-          af.cohortDimension.dataSource,
+          af.cohortDimension.dataSource as string,
           af.cohortDimension,
           af.filter,
           af.cohortDimension.negated,
@@ -341,7 +341,7 @@ export const buildTopNQuery = (
   const where = querySpec.appliedFilters.map((af) => {
     if (af.cohortDimension) {
       return buildCohortSql(
-        af.cohortDimension.dataSource,
+        af.cohortDimension.dataSource as string,
         af.cohortDimension,
         af.filter,
         af.cohortDimension.negated,
@@ -368,7 +368,7 @@ export const buildTopNQuery = (
       buildFilterSql(
         [
           simpleFilter(
-            minmaxDimension.column.table,
+            minmaxDimension.column.table as string,
             querySpec.dataSource,
             dimensionExpr,
             dimensionType,
@@ -383,7 +383,7 @@ export const buildTopNQuery = (
       buildFilterSql(
         [
           simpleFilter(
-            minmaxDimension.column.table,
+            minmaxDimension.column.table as string,
             querySpec.dataSource,
             dimensionExpr,
             dimensionType,

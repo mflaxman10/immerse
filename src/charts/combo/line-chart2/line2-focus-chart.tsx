@@ -162,7 +162,7 @@ class Line2FocusChart extends PureComponent<Line2FocusChartProps, any> {
 
   get isBinnedByTime(): boolean {
     const { timeBin, extract } = this.props.configSpec || {}
-    return timeBin && !extract
+    return Boolean(timeBin && !extract)
   }
 
   selectAutoTimeBin = ([currentLowValue, currentHighValue]: any) =>
@@ -172,7 +172,7 @@ class Line2FocusChart extends PureComponent<Line2FocusChartProps, any> {
 
   moveFloatingLegend = (
     dataPoint: any,
-    dataPointXPosition: any,
+    _dataPointXPosition: any,
     mouseY: any,
     panelXPosition: any
   ) =>
@@ -282,7 +282,7 @@ class Line2FocusChart extends PureComponent<Line2FocusChartProps, any> {
         {floatingLegend.show && (
           <FloatingChartLegend
             {...{
-              hasRightAxisMeasure,
+              hasRightAxisMeasure: hasRightAxisMeasure as boolean,
               maxHeight: focusChartHeight - 70,
               palette,
               chartType,
@@ -292,7 +292,7 @@ class Line2FocusChart extends PureComponent<Line2FocusChartProps, any> {
               dataPoint: floatingLegend.dataPoint,
               dimensionFormats,
               measureFormats,
-              binningResolution: (this.binTranslations as any)[timeBin],
+              binningResolution: (this.binTranslations as any)[timeBin as any],
               yAxisPercentageFormat: shouldTransformPercentage ? "auto" : null,
               mousePosition: floatingLegend.mousePosition,
               collisionCoordinates: containerRef.getBoundingClientRect()

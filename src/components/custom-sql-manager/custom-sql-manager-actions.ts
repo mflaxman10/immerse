@@ -108,7 +108,7 @@ export const editParameterizedCustomSQLSelector = ({
       name: process(customSelectorValue, { useDisplayName: true }),
       sql: process(customSelectorValue, { trackUsage: false })
     },
-    parameterName: customSelectorValue?.match(varExtractRegex)[1] || null,
+    parameterName: customSelectorValue?.match(varExtractRegex)?.[1] || null,
     customSQLType,
     isOldSelector,
     activeDataSource,

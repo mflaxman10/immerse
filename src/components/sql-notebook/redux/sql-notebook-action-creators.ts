@@ -149,7 +149,7 @@ const stubFields = (
     ...result
   }
   // Add back the geo fields, but set to dummy value
-  stubbedResult.fields = [...result.fields, ...fields]
+  stubbedResult.fields = [...(result.fields ?? []), ...fields]
   stubbedResult.results = result.results.map((r: any) => {
     fields
       .map((ff) => ff.name)
@@ -304,10 +304,12 @@ export function autoSelectIQResult(resultCellIndex: number) {
     dispatch: ThunkDispatch<AppState, any, AnyAction>,
     getState: () => AppState
   ) => {
-    const { results } = getState().sqlNotebook.cells[resultCellIndex]
+    const { results } = getState().sqlNotebook.cells[resultCellIndex] as any
     const rowsColumnsProduct = results.results.length * results.fields.length
     const multiColumn = results.fields.length > 1
-    const onlyStringColumns = results.fields.every((f) => isStringType(f.type))
+    const onlyStringColumns = results.fields.every((f: any) =>
+      isStringType(f.type)
+    )
 
     // Results with rows * cols > 10 and multiple columns OR a single column if it is a point type
     // (we want a map viz in this case)

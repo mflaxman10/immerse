@@ -58,7 +58,7 @@ const FeatureSettings = () => {
   const [search, setSearch] = useState("")
   const [candidates, setCandidates] = useState({})
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [localChanges, setLocalChanges] = useState(false)
+  const [_localChanges, setLocalChanges] = useState(false)
 
   // FIXME: This immediately saves changes in local storage; replace when persistence is added
   const updateState = useCallback(

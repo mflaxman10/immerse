@@ -198,7 +198,7 @@ export const SimpleDialog: FunctionComponent<ISimpleDialogProps> = ({
                       {primaryLabel}
                     </PrimaryButton>
                   )
-                }[type]
+                }[type!]
               }
             </>
           )}

@@ -148,14 +148,14 @@ const LayersLegend: FC<Props> = ({
                     invertOrder={invertTopnLegend}
                     propertyName={source.propertyName}
                     options={source.topNoptions}
-                    allOthers={source.allOthers}
+                    allOthers={source.allOthers as any}
                     disabled={!source || !source.topNoptions}
                   />
                 ) : (
                   <MeasuresLayerLegend
                     chartId={chartId}
                     dataUi="legend-discrete"
-                    measures={source.measures}
+                    measures={source.measures as any}
                   />
                 )}
               </div>

@@ -70,7 +70,7 @@ const mapStateToProps = (state: any) => ({
   ),
   loadingDataSources: state.tables.loading,
   dataSourcesForDashboard: getAllDataSources(state),
-  savedParameters: getUserFacingParameterDefinitions(state),
+  savedParameters: getUserFacingParameterDefinitions(state as never),
   parameterOnOpen: state.ui.modal.parameterManagerProps.parameterOnOpen,
   tablePreview: state.tablePreview,
   isParameterInUse: makeIsParameterInUse(state)
@@ -136,14 +136,14 @@ const ParameterManager = ({
     Partial<EditableParameter>
   >({})
   const [shouldAddParameterToTab, setShouldAddParameterToTab] = useState(false)
-  const [warningContent, setWarningContent] = useState(null)
+  const [warningContent, setWarningContent] = useState<any>(null)
   const [showErrors, setShowErrors] = useState(false)
 
   const parameterToEdit = useMemo(
     () =>
       currentParameter?.pending
         ? pendingParameter
-        : parameters[currentParameter.name] || {},
+        : parameters[currentParameter.name as string] || {},
     [
       pendingParameter,
       parameters,
@@ -261,7 +261,9 @@ const ParameterManager = ({
       // Reset parameter to saved values
       setParameters({
         ...parameters,
-        [currentParameter.name]: savedParameters[currentParameter.name]
+        [currentParameter.name as string]: savedParameters[
+          currentParameter.name as string
+        ]
       })
     }
 
@@ -285,8 +287,10 @@ const ParameterManager = ({
   }
 
   const handleSaveExisting = () => {
-    if (isValidParameter(parameters[currentParameter.name])) {
-      actions.updateParameterDefinition(parameters[currentParameter.name])
+    if (isValidParameter(parameters[currentParameter.name as string])) {
+      actions.updateParameterDefinition(
+        parameters[currentParameter.name as string]
+      )
     } else {
       setShowErrors(true)
     }
@@ -295,7 +299,7 @@ const ParameterManager = ({
   const cleanPendingParameter = () => {
     setPendingParameter({
       ...pendingParameter,
-      name: pendingParameter.name.trim()
+      name: (pendingParameter.name as string).trim()
     })
   }
 
@@ -317,8 +321,8 @@ const ParameterManager = ({
         })
       : setParameters({
           ...parameters,
-          [currentParameter.name]: {
-            ...parameters[currentParameter.name],
+          [currentParameter.name as string]: {
+            ...parameters[currentParameter.name as string],
             ...properties
           }
         })
@@ -340,20 +344,22 @@ const ParameterManager = ({
           <div className="parameter-manager__browser">
             <DataTable
               data={parameterTableData}
-              dataHeaders={[
-                {
-                  columnHeader: "Parameter Name",
-                  columnKey: "displayName"
-                },
-                {
-                  columnHeader: "Default Value",
-                  columnKey: "defaultValue"
-                },
-                {
-                  columnHeader: "Type",
-                  columnKey: "type"
-                }
-              ]}
+              dataHeaders={
+                [
+                  {
+                    columnHeader: "Parameter Name",
+                    columnKey: "displayName"
+                  },
+                  {
+                    columnHeader: "Default Value",
+                    columnKey: "defaultValue"
+                  },
+                  {
+                    columnHeader: "Type",
+                    columnKey: "type"
+                  }
+                ] as any
+              }
               searchFieldLabel="Search parameters"
               filterTextColumnKey="name"
               hideFilterCategoryOptions
@@ -423,7 +429,7 @@ const ParameterManager = ({
             )}
 
             {(currentParameter.pending ||
-              parameters[currentParameter.name]) && (
+              parameters[currentParameter.name as string]) && (
               <>
                 {currentParameter.pending ? (
                   <>
@@ -442,7 +448,7 @@ const ParameterManager = ({
                       placeholder="Parameter type"
                       value={{
                         label: (PARAMETER_TYPE_PROPERTIES as any)[
-                          pendingParameter.type
+                          pendingParameter.type as string
                         ]?.label,
                         value: pendingParameter.type
                       }}
@@ -473,7 +479,7 @@ const ParameterManager = ({
                       {...(showErrors
                         ? {
                             open: !isValidPendingParameterName(
-                              pendingParameter.name
+                              pendingParameter.name as string
                             )
                           }
                         : {})}
@@ -519,7 +525,7 @@ const ParameterManager = ({
                   value={
                     currentParameter.pending
                       ? pendingParameter.desc
-                      : parameters[currentParameter.name].desc
+                      : parameters[currentParameter.name as string].desc
                   }
                   onChange={(e) =>
                     setParameterProperties({ desc: e.currentTarget.value })

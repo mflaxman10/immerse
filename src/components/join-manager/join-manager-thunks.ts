@@ -139,7 +139,11 @@ export function createJoinDataSourceParam(
           ].includes(getState().charts[chartId].type)
         ) {
           await dispatch(
-            selectTable(chartId, layerId, toParameterSyntax(param.name))
+            selectTable(
+              chartId,
+              layerId as string,
+              toParameterSyntax(param.name)
+            )
           )
         } else {
           await dispatch(

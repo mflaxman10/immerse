@@ -5,7 +5,7 @@ import { VegaPointmapChart, VegaPointmapQuerySpec } from "../types"
 import { FilterAndCohort } from "vega/constants/filter-metadata-types"
 
 export const pointmapChartToQuerySpec = (
-  chartId: string,
+  _chartId: string,
   chart: VegaPointmapChart,
   appliedFilters: FilterAndCohort[]
 ): VegaPointmapQuerySpec => {

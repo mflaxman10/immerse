@@ -392,7 +392,7 @@ export const importFiles = (
       tableName,
       currentFile,
       importer.settings,
-      data.row_set.row_desc
+      data.row_set!.row_desc
     )
     dispatch(updateImportEndTime(new Date().toISOString()))
     dispatch(importTableSuccess())
@@ -460,7 +460,7 @@ export const createConnectedServerFileTable = (
   const { data, connector, tablename } = importerState
   const serverFileConnectArgs: RemoteConnectorConfig = {
     copyParams: data.copy_params,
-    rowDescriptor: data.row_set.row_desc,
+    rowDescriptor: data.row_set!.row_desc,
     path: connector.filesToImport[0]
   }
 
@@ -476,7 +476,7 @@ export const createConnectedS3Table = (importerState: ImporterState) => {
 
   const s3ConnectArgs: RemoteConnectorConfig = {
     copyParams: data.copy_params,
-    rowDescriptor: data.row_set.row_desc,
+    rowDescriptor: data.row_set!.row_desc,
     accessId: settings.s3_access_key,
     secretKey: settings.s3_secret_key,
     awsRegion: settings.s3_region as AwsRegion,
@@ -685,7 +685,9 @@ export const getDataCatalog = (url: string) => async (dispatch: Dispatch) => {
         console.error(error)
         dispatch(getDataCatalogError(error))
       } else {
-        response = await fetch(process.env.DEFAULT_DATA_CATALOG_MANIFEST_URL)
+        response = await fetch(
+          process.env.DEFAULT_DATA_CATALOG_MANIFEST_URL as string
+        )
       }
     }
 
@@ -956,7 +958,7 @@ const detectDataCatalogColumnTypes = (
     await loadDataCatalogFile(
       fileName,
       `${protocol}://${host}:${port}`,
-      sessionId
+      sessionId as string
     )(dispatch)
   }
 

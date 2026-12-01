@@ -1024,7 +1024,7 @@ function buildBarMark(opts: SpecOptions): NonNullable<Spec["marks"]>[0] {
               signal:
                 "autoFormatSpan(datum.datum.measure, secondaryMeasureDomain, secondaryMeasureFormat)"
             }
-          ].filter(Boolean)
+          ].filter(Boolean) as any
         }
       }
     })

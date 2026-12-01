@@ -19,7 +19,7 @@ export const SqlNotebookAnalysisResult = ({
 }) => {
   const previousCell = usePreviousCell(cellIndex)
   const [answer, loading, error] = useSqlToAnswer({
-    question: previousCell.query,
+    question: previousCell!.query as string,
     sql: cell.lastRunSql || cell.generatedSql,
     // cell.tables comes from auto/query endpoint response
     // use previous cell sources if we're coming from /query endpoint

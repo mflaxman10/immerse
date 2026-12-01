@@ -625,7 +625,7 @@ export const addBoundingBoxFilter = (
       } else {
         const geomFieldExpr = findQueryColumn(
           origQueryAST,
-          mapConfig.latField.field
+          mapConfig.latField!.field
         ).expr
         bboxFilter = bboxFilterExpression(
           [minLon, maxLon, minLat, maxLat],
@@ -644,7 +644,7 @@ export const addBoundingBoxFilter = (
     default: {
       const geomFieldExpr = findQueryColumn(
         origQueryAST,
-        mapConfig.geomField.field
+        mapConfig.geomField!.field
       ).expr
       bboxFilter = bboxFilterExpression(
         [minLon, maxLon, minLat, maxLat],

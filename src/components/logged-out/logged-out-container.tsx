@@ -12,4 +12,4 @@ const mapStateToProps = ({
   SAMLurl: SAMLurl ? `${SAMLurl}?RelayState=/` : null
 })
 
-export default connect(mapStateToProps)(LoggedOut)
+export default connect(mapStateToProps)(LoggedOut as any)

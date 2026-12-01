@@ -211,6 +211,7 @@ const ChartTooltip: FC<Props> = ({
   ])
 
   const data = tooltipData?.data
+  const TooltipComponentAny = TooltipComponent as React.FC<any>
 
   if (data?.dimension) {
     return (
@@ -219,7 +220,7 @@ const ChartTooltip: FC<Props> = ({
         data-ui-config-id="chart-tooltip"
         ref={tooltipRef}
       >
-        <TooltipComponent
+        <TooltipComponentAny
           data={data as any}
           {...(invertOrder !== undefined && { invertOrder })}
         />

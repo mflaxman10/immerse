@@ -41,8 +41,8 @@ const getPlacementCoordinates = (
   legendRect: Partial<DOMRect> = {}
 ) => {
   const positionInCoordinates = {
-    x: mousePosition.clientX - collisionCoordinates.left,
-    y: mousePosition.clientY - collisionCoordinates.top
+    x: mousePosition.clientX! - collisionCoordinates.left!,
+    y: mousePosition.clientY! - collisionCoordinates.top!
   }
   const { height: legendHeight = 0, width: legendWidth = 0 } = legendRect || {}
   const TOP_OFFSET = 45 // These margins are here as essentially a constant offset from what JS
@@ -52,12 +52,12 @@ const getPlacementCoordinates = (
     left: positionInCoordinates.x + LEFT_OFFSET
   }
 
-  if (positionInCoordinates.x + legendWidth >= collisionCoordinates.width) {
+  if (positionInCoordinates.x + legendWidth >= collisionCoordinates.width!) {
     placementCoordinates.left =
       placementCoordinates.left - legendWidth - LEFT_OFFSET * 2
   }
 
-  if (positionInCoordinates.y + legendHeight >= collisionCoordinates.height) {
+  if (positionInCoordinates.y + legendHeight >= collisionCoordinates.height!) {
     placementCoordinates.top = placementCoordinates.top - legendHeight
   }
 
@@ -98,7 +98,8 @@ class FloatingChartLegend extends React.PureComponent<
     const placementCoordinates = getPlacementCoordinates(
       mousePosition,
       collisionCoordinates,
-      this.legendRef.current && this.legendRef.current.getBoundingClientRect()
+      (this.legendRef.current &&
+        this.legendRef.current.getBoundingClientRect()) as any
     )
 
     return (

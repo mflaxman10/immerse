@@ -189,9 +189,9 @@ export class ChoroplethGenerator extends ChartGenerator {
 
       // remove join key from available fields
       const fieldsByTypeWithoutJoin = cloneDeep(fieldsByType)
-      fieldsByTypeWithoutJoin[joinField.type] = fieldsByTypeWithoutJoin[
-        joinField.type
-      ].filter((f) => f.field !== joinField.field)
+      fieldsByTypeWithoutJoin[joinField!.type] = fieldsByTypeWithoutJoin[
+        joinField!.type
+      ].filter((f) => f.field !== joinField!.field)
 
       // Gets normal field params
       const fieldConfig = super.getFirstValidChartParams(
@@ -205,7 +205,7 @@ export class ChoroplethGenerator extends ChartGenerator {
 
       const [joinConfig, joinData] = this.getJoinConfig(
         joinKeys,
-        joinField,
+        joinField!,
         data
       )
 

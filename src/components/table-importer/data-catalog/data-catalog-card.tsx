@@ -234,13 +234,13 @@ const DataCatalogCard: FC<Props> = ({ catalogItem, search, serverURL }) => {
       <div
         className="data-catalog-card-header"
         style={
-          catalogItem.localImageFilename
+          (catalogItem.localImageFilename
             ? {
                 backgroundImage: `url('${serverURL}/data-catalog/${catalogItem.localImageFilename}')`
               }
             : catalogItem.imageURL && {
                 backgroundImage: `url('${catalogItem.imageURL}')`
-              }
+              }) as any
         }
       >
         <button

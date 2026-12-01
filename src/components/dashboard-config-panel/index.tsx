@@ -85,7 +85,7 @@ const DashboardConfigPanel: FC<Props> = ({
       state.dashboard.configPanelWidth || MIN_DASHBOARD_CONFIG_PANEL_WIDTH
   )
 
-  const onResize = (event: any, { size }: any) => {
+  const onResize = (_event: any, { size }: any) => {
     dispatch(setConfigPanelWidth(size.width))
   }
 

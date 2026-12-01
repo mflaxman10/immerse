@@ -25,11 +25,11 @@ export const filterTagValueLabel = (filterTag: FilterTag) => {
   if (filterTagType === "last_modified") {
     const formatTime = (time: string) =>
       time && moment(time).isValid() ? moment(time).format(momentFormat) : "*"
-    return `${formatTime(filterTag[filterTagType][0])} -
-      ${formatTime(filterTag[filterTagType][1])}
+    return `${formatTime((filterTag[filterTagType] as any)[0])} -
+      ${formatTime((filterTag[filterTagType] as any)[1])}
     `
   } else if (filterTagType === "source" || filterTagType === "owner") {
-    return Object.keys(filterTag[filterTagType]).join(", ")
+    return Object.keys(filterTag[filterTagType] as any).join(", ")
   } else if (filterTagType === "is_shared") {
     return filterTag[filterTagType] === true ? "Is shared" : "Not shared"
   }

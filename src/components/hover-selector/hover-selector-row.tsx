@@ -17,7 +17,7 @@ import IconDrag from "../svg-icons/icon-drag"
 type Props = {
   columnOption: PopupColumnType
   selectedFormat: string
-  removeColumn: (columnOption: PopupColumnType) => void
+  removeColumn?: (columnOption: PopupColumnType) => void
   updatePopupColumnFormat: (
     columnOption: PopupColumnType,
     format: string
@@ -40,7 +40,7 @@ const HoverSelectorRow: FC<Props> = ({
   isGrouped
 }) => {
   const handleCloseClick = () => {
-    removeColumn(columnOption)
+    removeColumn?.(columnOption)
   }
 
   const onUpdatePopupColumnFormat = (format: string) => {

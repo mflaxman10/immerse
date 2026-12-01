@@ -159,15 +159,17 @@ const CustomSQLSideBrowser = ({
                   const columnVal = getFullColumnName(column, "value")
                   onSelectRow(columnVal, column.is_array)
                 }}
-                rowIconOptions={{
-                  icon: "input",
-                  style: {
-                    // Material's insert icon points right and there's no left-pointing
-                    // option, so flipping it with CSS
-                    transform: "scaleX(-1)"
-                  },
-                  title: "Copy To Custom SQL Section"
-                }}
+                rowIconOptions={
+                  {
+                    icon: "input",
+                    style: {
+                      // Material's insert icon points right and there's no left-pointing
+                      // option, so flipping it with CSS
+                      transform: "scaleX(-1)"
+                    },
+                    title: "Copy To Custom SQL Section"
+                  } as any
+                }
               />
             </div>
           )}

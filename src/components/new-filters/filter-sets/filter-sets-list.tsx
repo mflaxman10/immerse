@@ -53,7 +53,7 @@ const FilterSetsList: FC<Props> = (props) => {
     ? props.selectedFilterSet.name
     : ""
   const notLastFilterSet = Object.keys(props.filterSets).length !== 1
-  const listRef = useRef(null)
+  const listRef = useRef<any>(null)
   const [listOpen, setListOpen] = useState(false)
 
   const closeList = () => {
@@ -62,7 +62,7 @@ const FilterSetsList: FC<Props> = (props) => {
     }
   }
 
-  useOutsideClick(listRef, closeList)
+  useOutsideClick(listRef as any, closeList)
 
   return (
     <List className="filter-sets-list" data-testid="filter-sets-list" dense>

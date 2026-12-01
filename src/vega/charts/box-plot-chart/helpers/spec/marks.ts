@@ -35,7 +35,7 @@ export const buildTooltipMark = (): NonNullable<Spec["marks"]>[0] => {
 
 const buildViolinPlotMark = (
   opts: SpecOptions
-): NonNullable<Spec["marks"][0]> => {
+): NonNullable<Spec["marks"]>[0] => {
   return {
     name: "violinPlot",
     type: "group",
@@ -99,7 +99,7 @@ const buildViolinPlotMark = (
       {
         name: "bucketToYScale",
         type: "linear",
-        domain: [0, opts.violinDistributionPrecision],
+        domain: [0, opts.violinDistributionPrecision as number],
         range: { signal: "primaryMeasureDomain" },
         zero: false
       }
@@ -172,7 +172,7 @@ const buildOutliersMarks = () => {
   }
 }
 
-const buildBoxPlotMark = (opts: SpecOptions): NonNullable<Spec["marks"][0]> => {
+const buildBoxPlotMark = (opts: SpecOptions): NonNullable<Spec["marks"]>[0] => {
   return {
     name: "boxPlot",
     type: "group",

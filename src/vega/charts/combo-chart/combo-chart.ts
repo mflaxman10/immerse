@@ -481,7 +481,7 @@ export function transformData(
   const hasCategoricalColoring = chartHasCategoricalColoring({
     chartType: (CHART_TYPES as any).VEGA_COMBO,
     colorType: "",
-    colorMeasure: dataSelection.measures?.color
+    colorMeasure: dataSelection.measures?.color as any
   })
 
   const transformedData = []
@@ -590,7 +590,7 @@ export function transformData(
     }
   }
 
-  return transformedData
+  return transformedData as any
 }
 
 /**
@@ -1088,8 +1088,12 @@ export function extentsByAxis(
   }
 
   return {
-    primary: data.primary && extentByAxis(data.primary, { scaleType }),
-    secondary: data.secondary && extentByAxis(data.secondary, { scaleType })
+    primary:
+      data.primary &&
+      extentByAxis(data.primary, { scaleType: scaleType as SCALE_TYPES }),
+    secondary:
+      data.secondary &&
+      extentByAxis(data.secondary, { scaleType: scaleType as SCALE_TYPES })
   }
 }
 
@@ -1188,8 +1192,8 @@ export function fillTooltipData(
   allData.forEach((datum) => {
     const group = measureSettingsLookup[datum.measureKey]
     if (group && !datum.gap) {
-      const colorMeasureData =
-        dataSelections[group.dataSelectionIndex].measures.color
+      const colorMeasureData = dataSelections![group.dataSelectionIndex]
+        .measures.color
       const dimData = tooltipData[datum.dimension]
       if (dimData) {
         const isCategoricalColorMeasure = Boolean(
@@ -1198,7 +1202,7 @@ export function fillTooltipData(
         )
         let color = "#27aeef"
         if (isCategoricalColorMeasure) {
-          color = datum.categoricalColor
+          color = datum.categoricalColor as string
         } else if (
           group.applyColorMeasure &&
           colorMeasureScale &&
@@ -1218,7 +1222,7 @@ export function fillTooltipData(
           dataSelectionIndex: datum.dataSelectionIndex,
           dataSource:
             getDisplayOrParameterName(
-              dataSelections[group.dataSelectionIndex].table?.name
+              dataSelections![group.dataSelectionIndex].table?.name
             ) || "",
           colorMeasureAggregate:
             colorMeasureData?.type === "column_aggregate"
@@ -1437,17 +1441,29 @@ const buildFilters = (
         if (datum.dimensions[idx] === null) {
           if (value.op === "=") {
             return [
-              nullFilter(table, dataSource, columnExpression, columnType, {
-                extract,
-                dataTypeIsArray
-              })
+              nullFilter(
+                table!,
+                dataSource as string,
+                columnExpression,
+                columnType,
+                {
+                  extract,
+                  dataTypeIsArray
+                }
+              )
             ]
           } else {
             return [
-              notNullFilter(table, dataSource, columnExpression, columnType, {
-                extract,
-                dataTypeIsArray
-              })
+              notNullFilter(
+                table!,
+                dataSource as string,
+                columnExpression,
+                columnType,
+                {
+                  extract,
+                  dataTypeIsArray
+                }
+              )
             ]
           }
         } else if (binLookup) {
@@ -1455,7 +1471,7 @@ const buildFilters = (
             stringify(datum.dimensions[idx])
           ]
           const lowFilter = simpleFilter(
-            table,
+            table!,
             dataSource,
             columnExpression,
             columnType,
@@ -1470,7 +1486,7 @@ const buildFilters = (
               (value.op === "=" ? andFilter : orFilter)([
                 lowFilter,
                 simpleFilter(
-                  table,
+                  table!,
                   dataSource,
                   columnExpression,
                   columnType,
@@ -1487,7 +1503,7 @@ const buildFilters = (
 
         return [
           simpleFilter(
-            table,
+            table!,
             dataSource,
             columnExpression,
             columnType,
@@ -2703,9 +2719,9 @@ export const mapStateToProps = () => {
         // Translates from palette mapping to the top n options for combo
         const mapping = paletteMapping?.mapping
         if (mapping?.defaultOtherDomain && mapping?.defaultOtherRange) {
-          topNoptionsForLayer.allOthers.key = `others${index}`
-          topNoptionsForLayer.allOthers.color = mapping.defaultOtherRange
-          topNoptionsForLayer.allOthers.isAllOther = true
+          topNoptionsForLayer!.allOthers.key = `others${index}`
+          topNoptionsForLayer!.allOthers.color = mapping.defaultOtherRange
+          topNoptionsForLayer!.allOthers.isAllOther = true
         }
         if (topNoptionsForLayer) {
           return transformBaseDimOrMeasureCustomTopNData(
@@ -2743,9 +2759,9 @@ export const mapStateToProps = () => {
         // Translates from palette mapping to the top n options for combo
         const mapping = paletteMapping?.mapping
         if (mapping?.defaultOtherDomain && mapping?.defaultOtherRange) {
-          topNoptionsForLayer.allOthers.key = `others${index}`
-          topNoptionsForLayer.allOthers.color = mapping.defaultOtherRange
-          topNoptionsForLayer.allOthers.isAllOther = true
+          topNoptionsForLayer!.allOthers.key = `others${index}`
+          topNoptionsForLayer!.allOthers.color = mapping.defaultOtherRange
+          topNoptionsForLayer!.allOthers.isAllOther = true
         }
         if (topNoptionsForLayer) {
           return transformCustomTopNData(
@@ -2915,7 +2931,7 @@ export const mapStateToProps = () => {
       return dataSelections.reduce((acc: { [key: string]: string[] }, ds) => {
         const dataSource = ds.table?.name
         const layerId = ds.layerId
-        const tables = getTablesForDataSource(dataSource)
+        const tables = getTablesForDataSource(dataSource!)
         acc[layerId] = getJoinFilters({
           tables,
           chartId
@@ -2981,7 +2997,7 @@ export const mapStateToProps = () => {
     dataSelector,
     paletteMappingsSelector,
     (dataSelections, data, paletteMappings) => {
-      return data.reduce((layerMappingsAcc, layer, index) => {
+      return data.reduce((layerMappingsAcc: any[], layer, index) => {
         const { table: layerData } = layer
         const dataSelection = dataSelections[index]
         const hasMeasureColor = Boolean(dataSelection.measures.color)
@@ -3062,7 +3078,7 @@ export const mapStateToProps = () => {
               formatter,
               scaler,
               paletteMappings,
-              measureTopNOptions
+              measureTopNOptions as VegaCustomizableTopNOptions[]
             )
           )
         },
@@ -3714,7 +3730,7 @@ export const mapStateToProps = () => {
     dataSelectionsSelector,
     parameterValuesForChartSelector,
     (
-      chartId,
+      _chartId,
       rangeChartEnabled,
       isRangeChart,
       orientation,
@@ -3962,10 +3978,10 @@ export const mapStateToProps = () => {
             return {
               type: "TOPN",
               name: `Layer ${index + 1} - ${
-                colorMeasureTable ?? topnDimension.table
+                colorMeasureTable ?? topnDimension!.table
               }`,
               dimColName:
-                colorMeasureColumn?.value ?? topnDimension.column?.value,
+                colorMeasureColumn?.value ?? topnDimension!.column?.value,
               layerId: dataSelections[index].layerId,
               topNoptions: layerData.filter(
                 (td) => `others${index}` !== td.key && !td.isAllOther
@@ -4186,7 +4202,7 @@ export const mapStateToProps = () => {
     binSettingsSelector,
     (
       enabled,
-      isRangeChart,
+      _isRangeChart,
       id,
       crossfilterNames,
       dataSelections,
@@ -4312,7 +4328,7 @@ export const mapStateToProps = () => {
             buildFilters(
               id,
               crossfilterName,
-              data,
+              data!,
               dataSelections,
               values,
               bins,

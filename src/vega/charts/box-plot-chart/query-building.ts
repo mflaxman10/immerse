@@ -69,8 +69,8 @@ export const buildBoxPlotQuery = ({
     sizeMeasure.type === TIME_LAG_EXPRESSION_TYPE
       ? buildTimeLagExpr(
           sizeMeasure,
-          minmax,
-          numTopNGroups,
+          minmax!,
+          numTopNGroups!,
           (querySpec as unknown) as VegaComboChartQuerySpec
         )
       : rawMeasureExprStr(sizeMeasure)
@@ -134,7 +134,7 @@ export const buildBoxPlotQuery = ({
   const where = querySpec.appliedFilters.map((af) => {
     if (af.cohortDimension) {
       return buildCohortSql(
-        af.cohortDimension.dataSource,
+        af.cohortDimension.dataSource!,
         af.cohortDimension,
         af.filter,
         af.cohortDimension.negated,
@@ -184,8 +184,8 @@ export const buildBoxPlotQuery = ({
   ) {
     const groupByDimension = getDimensionExpression(
       querySpec.groupByDimension,
-      minmax,
-      numTopNGroups
+      minmax!,
+      numTopNGroups!
     )
 
     const subquerySortByMeasure =
@@ -261,8 +261,8 @@ export const buildBoxPlotQuery = ({
         (dimension, index) =>
           `${getDimensionExpression(
             dimension,
-            minmax,
-            numTopNGroups,
+            minmax!,
+            numTopNGroups!,
             querySpec.binSettings
           )} AS key${index}`
       ),
@@ -307,8 +307,8 @@ export const buildBoxPlotQuery = ({
           dimensions.map((dimension, index) => {
             const expr = getDimensionExpression(
               dimension,
-              minmax,
-              numTopNGroups,
+              minmax!,
+              numTopNGroups!,
               querySpec.binSettings
             )
             return nullDimensionsEnabled
@@ -352,11 +352,11 @@ export const buildBoxPlotQuery = ({
       const binnedExpression =
         querySpec.binSettings.dimensionType === "binned_numeric" ||
         querySpec.binSettings.dimensionType === "binned_time" ||
-        isGroupableTime(dimension.column)
+        isGroupableTime(dimension.column!)
           ? getBinnedDimExpression(
               dimensionExpr,
-              minmax,
-              numTopNGroups,
+              minmax!,
+              numTopNGroups!,
               querySpec.binSettings
             )
           : dimensionExpr
@@ -366,7 +366,7 @@ export const buildBoxPlotQuery = ({
       // where clause logic for numerical and date dimension - nulls are always
       // removed for continuous dimensions
       binningWhereFilters.push(
-        notNullFilter(column.table, dataSource, dimensionExpr, column.type)
+        notNullFilter(column!.table!, dataSource, dimensionExpr, column!.type!)
       )
 
       if (querySpec.binSettings) {
@@ -380,20 +380,20 @@ export const buildBoxPlotQuery = ({
 
           binningWhereFilters.push(
             simpleFilter(
-              column.table,
+              column!.table!,
               dataSource,
               dimensionExpr,
-              column.type,
+              column!.type!,
               ">=",
               minmax.min
             )
           )
           binningWhereFilters.push(
             simpleFilter(
-              column.table,
+              column!.table!,
               dataSource,
               dimensionExpr,
-              column.type,
+              column!.type!,
               "<=",
               minmax.max
             )
@@ -408,12 +408,19 @@ export const buildBoxPlotQuery = ({
           const andFilterHaving = []
           // numOfBins is INT type
           andFilterHaving.push(
-            simpleFilter(null, null, `dimension${index}`, "INT", ">=", 0)
+            simpleFilter(
+              null as any,
+              null as any,
+              `dimension${index}`,
+              "INT",
+              ">=",
+              0
+            )
           )
           andFilterHaving.push(
             simpleFilter(
-              null,
-              null,
+              null as any,
+              null as any,
               `dimension${index}`,
               "INT",
               "<",
@@ -421,8 +428,8 @@ export const buildBoxPlotQuery = ({
             )
           )
           const isNullFilterHaving = nullFilter(
-            null,
-            null,
+            null as any,
+            null as any,
             `dimension${index}`,
             "INT"
           )
@@ -476,7 +483,7 @@ export const buildOutliersQuery = ({
   const sizeMeasureExprs = querySpec.sizeMeasures.map((sizeMeasure) =>
     rawMeasureExprStr(sizeMeasure)
   )
-  const baseDimension = dimensions[0].column.value
+  const baseDimension = dimensions[0].column!.value
   const dataSource = querySpec.table
 
   const withSubqueries: Record<string, string> = {}
@@ -501,7 +508,7 @@ export const buildOutliersQuery = ({
   const where = querySpec.appliedFilters.map((af) => {
     if (af.cohortDimension) {
       return buildCohortSql(
-        af.cohortDimension.dataSource,
+        af.cohortDimension.dataSource!,
         af.cohortDimension,
         af.filter,
         af.cohortDimension.negated,
@@ -611,12 +618,12 @@ export const buildViolinPlotQuery = ({
   const BUCKET_NUMBER = "bucketNumber"
   const BUCKET_COUNT = "bucketCount"
   const COLOR_DIMENSION = "dimensionColor"
-  const baseDimension = dimensions[0].column.value
+  const baseDimension = dimensions[0].column!.value
   const select = [
     `count(*) as ${BUCKET_COUNT}`,
     `CASE
           WHEN ${baseDimension} IN (
-            ${Array.from(domainValues)
+            ${Array.from(domainValues as Set<string>)
               .filter((dv) => dv?.length)
               .map((dv) => sql.escape(dv))
               .join(", ")}
@@ -652,7 +659,7 @@ export const buildViolinPlotQuery = ({
   const where = querySpec.appliedFilters.map((af) => {
     if (af.cohortDimension) {
       return buildCohortSql(
-        af.cohortDimension.dataSource,
+        af.cohortDimension.dataSource!,
         af.cohortDimension,
         af.filter,
         af.cohortDimension.negated,

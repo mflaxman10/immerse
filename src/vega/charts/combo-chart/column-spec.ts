@@ -97,10 +97,10 @@ const SPECIAL_CASES: Record<string, Function> = {
   "marks[].marks[].marks[]": (mark: Mark, opts: SpecOptions) => {
     mark = translateSpecFragment("marks[].marks[].marks[]", mark, opts)
     if (mark.name === "barAnnotationAnchors") {
-      mark.encode.update.y = { field: "y" }
+      mark.encode!.update!.y = { field: "y" }
     } else if (mark.name === "barLabel") {
-      mark.encode.update.angle = { value: -90 }
-      mark.encode.update.y = [
+      mark.encode!.update!.angle = { value: -90 }
+      mark.encode!.update!.y = [
         {
           test:
             "datum.datum.measure < 0 !== datum.height < autoFormatSpan(datum.datum.measure, datum.datum.axis === 'primary' ? primaryMeasureDomain : secondaryMeasureDomain, primaryMeasureFormat).length * 8",
@@ -110,7 +110,7 @@ const SPECIAL_CASES: Record<string, Function> = {
         { field: "y", offset: 5 }
       ]
     } else if (mark.name === "area" || mark.name === "line") {
-      const paths = mark.encode.update.path as { signal?: string }[]
+      const paths = mark.encode!.update!.path as { signal?: string }[]
       paths.forEach((path) => {
         if (path.signal) {
           // The path's signal looks something like this:
@@ -135,7 +135,7 @@ const SPECIAL_CASES: Record<string, Function> = {
         signal,
         opts
       )
-      translatedZoomSignal.on = translatedZoomSignal.on.map((on) =>
+      translatedZoomSignal.on = translatedZoomSignal.on!.map((on) =>
         on.events === "wheel!"
           ? {
               ...on,
@@ -180,7 +180,7 @@ function translateSpecFragment<T>(
 ): T {
   const propertyMap = inverted ? PROPERTY_MAP_INVERTED : PROPERTY_MAP
   return (Object.fromEntries(
-    Object.entries(fragment).map(([key, value]) => {
+    Object.entries(fragment as any).map(([key, value]) => {
       if (propertyMap[key]) {
         key = propertyMap[key]
       }

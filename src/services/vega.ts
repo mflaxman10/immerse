@@ -86,7 +86,7 @@ vega.expressionFunction("scaleFormat", scaleFormat, scaleVisitor)
  * @returns the value formatted
  */
 export function autoFormat(value: any, specifier: string): string {
-  return immerseAutoFormatter(specifier)(value)
+  return (immerseAutoFormatter(specifier) as any)(value)
 }
 
 vega.expressionFunction("autoFormat", autoFormat)
@@ -111,7 +111,7 @@ export function autoFormatSpan(
   if (specifier && !percentageDistributionEnabled) {
     // We do give percentage enabled axes a default specifier, but we'll
     // attempt to dynamically calculate precision below.
-    return immerseAutoFormatter(specifier)(value)
+    return (immerseAutoFormatter(specifier) as any)(value)
   }
 
   if (
@@ -128,7 +128,7 @@ export function autoFormatSpan(
       } else if (max - min <= 0.05) {
         specifier = ".1%"
       } else if (specifier) {
-        return immerseAutoFormatter(specifier)(value)
+        return (immerseAutoFormatter(specifier) as any)(value)
       }
     } else if (Math.abs(max) < 1000) {
       if (max - min <= 0.02) {
@@ -194,7 +194,7 @@ export function scrollingScaleDomainToPanelPosition(
   this: any,
   name: string,
   value: any
-): number {
+): number | undefined {
   const scale = this.context.scales[name]
   return scale &&
     scale.value &&
@@ -226,7 +226,7 @@ export function scrollingScalePanelPositionToRange(
   this: any,
   name: string,
   value: any
-): number {
+): number | undefined {
   const scale = this.context.scales[name]
   return scale &&
     scale.value &&
@@ -258,7 +258,7 @@ export function scrollingScaleRangeToPanelPosition(
   this: any,
   name: string,
   value: any
-): number {
+): number | undefined {
   const scale = this.context.scales[name]
   return scale &&
     scale.value &&
@@ -324,7 +324,7 @@ export function scrollingBandContinuousToPanelPosition(
   this: any,
   name: string,
   value: any
-): number {
+): number | undefined {
   const scale = this.context.scales[name]
   return scale &&
     scale.value &&
@@ -391,7 +391,7 @@ export function scrollingBandContinuousToRange(
   this: any,
   name: string,
   value: any
-): number {
+): number | undefined {
   const scale = this.context.scales[name]
   return scale &&
     scale.value &&
@@ -482,7 +482,7 @@ function addAutoFormatter<T>(scale: T): T {
     specifier?: string | null
   ): (d: any) => string {
     if (specifier) {
-      return immerseAutoFormatter(specifier)
+      return immerseAutoFormatter(specifier) as (d: any) => string
     }
 
     const domain = mutableScale.domain && mutableScale.domain()
@@ -823,7 +823,7 @@ export function scrollingBandScale(): vega.BandScale {
   }
 
   scale.ticks = function ticks(count?: number): any[] {
-    count = Math.min(count || 10, maxTicks)
+    count = Math.min(count || 10, maxTicks!)
     if (binnedScale) {
       // When binned, ticks appear half way between bars.
       const offset = (scale.step() * paddingInner()) / -2

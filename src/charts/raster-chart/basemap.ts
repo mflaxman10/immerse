@@ -261,7 +261,7 @@ export async function initializeAvailableBasemaps(user: any) {
  */
 export function initializeBasemapsForTests(
   custom: Basemap[] = [],
-  def: Basemap = null,
+  def: Basemap | null = null,
   base: Basemap[] = BASEMAP_OPTIONS
 ) {
   availableBasemaps = custom.concat(base)

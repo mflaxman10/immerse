@@ -51,7 +51,7 @@ export const buildComboQuery = ({
   const dimensions = querySpec.baseDimensions
   const sizeMeasureExprs = querySpec.sizeMeasures.map((sizeMeasure) =>
     sizeMeasure.type === TIME_LAG_EXPRESSION_TYPE
-      ? buildTimeLagExpr(sizeMeasure, minmax, numTopNGroups, querySpec)
+      ? buildTimeLagExpr(sizeMeasure, minmax!, numTopNGroups!, querySpec)
       : measureToExprStr(sizeMeasure)
   )
 
@@ -80,7 +80,7 @@ export const buildComboQuery = ({
   const where = querySpec.appliedFilters.map((af) => {
     if (af.cohortDimension) {
       return buildCohortSql(
-        af.cohortDimension.dataSource,
+        af.cohortDimension.dataSource!,
         af.cohortDimension,
         af.filter,
         af.cohortDimension.negated,
@@ -129,8 +129,8 @@ export const buildComboQuery = ({
   ) {
     const groupByDimension = getDimensionExpression(
       querySpec.groupByDimension,
-      minmax,
-      numTopNGroups
+      minmax!,
+      numTopNGroups!
     )
 
     const subquerySortByMeasure =
@@ -206,8 +206,8 @@ export const buildComboQuery = ({
         (dimension, index) =>
           `${getDimensionExpression(
             dimension,
-            minmax,
-            numTopNGroups,
+            minmax!,
+            numTopNGroups!,
             querySpec.binSettings
           )} AS key${index}`
       ),
@@ -248,8 +248,8 @@ export const buildComboQuery = ({
           dimensions.map((dimension, index) => {
             const expr = getDimensionExpression(
               dimension,
-              minmax,
-              numTopNGroups,
+              minmax!,
+              numTopNGroups!,
               querySpec.binSettings
             )
             return nullDimensionsEnabled
@@ -293,11 +293,11 @@ export const buildComboQuery = ({
       const binnedExpression =
         querySpec.binSettings.dimensionType === "binned_numeric" ||
         querySpec.binSettings.dimensionType === "binned_time" ||
-        isGroupableTime(dimension.column)
+        isGroupableTime(dimension.column!)
           ? getBinnedDimExpression(
               dimensionExpr,
-              minmax,
-              numTopNGroups,
+              minmax!,
+              numTopNGroups!,
               querySpec.binSettings
             )
           : dimensionExpr
@@ -307,7 +307,7 @@ export const buildComboQuery = ({
       // where clause logic for numerical and date dimension - nulls are always
       // removed for continuous dimensions
       binningWhereFilters.push(
-        notNullFilter(column.table, dataSource, dimensionExpr, column.type)
+        notNullFilter(column!.table!, dataSource, dimensionExpr, column!.type)
       )
 
       if (querySpec.binSettings) {
@@ -321,20 +321,20 @@ export const buildComboQuery = ({
 
           binningWhereFilters.push(
             simpleFilter(
-              column.table,
+              column!.table!,
               dataSource,
               dimensionExpr,
-              column.type,
+              column!.type,
               ">=",
               minmax.min
             )
           )
           binningWhereFilters.push(
             simpleFilter(
-              column.table,
+              column!.table!,
               dataSource,
               dimensionExpr,
-              column.type,
+              column!.type,
               "<=",
               minmax.max
             )
@@ -349,12 +349,12 @@ export const buildComboQuery = ({
           const andFilterHaving = []
           // numOfBins is INT type
           andFilterHaving.push(
-            simpleFilter(null, null, `dimension${index}`, "INT", ">=", 0)
+            simpleFilter(null!, null!, `dimension${index}`, "INT", ">=", 0)
           )
           andFilterHaving.push(
             simpleFilter(
-              null,
-              null,
+              null!,
+              null!,
               `dimension${index}`,
               "INT",
               "<",
@@ -362,8 +362,8 @@ export const buildComboQuery = ({
             )
           )
           const isNullFilterHaving = nullFilter(
-            null,
-            null,
+            null!,
+            null!,
             `dimension${index}`,
             "INT"
           )

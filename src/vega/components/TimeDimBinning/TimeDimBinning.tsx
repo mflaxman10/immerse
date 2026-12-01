@@ -87,7 +87,7 @@ const TimeDimBinning: FC<Props> = ({
           <TimeExtract
             binSettings={binSettings}
             listSizeClass={listSizeClass}
-            updateExtractInterval={updateExtractInterval}
+            updateExtractInterval={updateExtractInterval as any}
           />
         </CollapsibleList>
       )}
@@ -96,7 +96,7 @@ const TimeDimBinning: FC<Props> = ({
           <TimeExtract
             binSettings={binSettings}
             listSizeClass={listSizeClass}
-            updateExtractInterval={updateExtractInterval}
+            updateExtractInterval={updateExtractInterval as any}
           />
         )}
     </div>

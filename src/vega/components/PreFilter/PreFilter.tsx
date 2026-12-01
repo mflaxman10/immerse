@@ -55,7 +55,7 @@ type StateProps = {
       columnMetadata: Column[]
     }
   }
-  actions?: {
+  actions: {
     updateChartFilter(
       filter: Filter,
       chartId: string,
@@ -113,7 +113,7 @@ const PreFilterComponent: FC<Props> = ({
     // dataSource will be replaced with the filter columns table once it is selected
     // but we need to have something here to initialize
     actions.updateChartFilter(
-      simpleFilter(dataSource, dataSource, null, null, null, null, {
+      simpleFilter(dataSource, dataSource, null as any, null!, null!, null, {
         dataTypeIsArray: false
       }),
       chartId,

@@ -50,7 +50,7 @@ const migrateDimension = (
     dim.type === CUSTOM_SQL_SELECTOR_TYPE &&
     (dim.sharedCustom || dim.globalCustom)
   ) {
-    const { name: _, ...newColumn } = dim.column
+    const { name: _, ...newColumn } = dim.column as any
     return addSelector("dimensions")(
       chartId,
       chartType,

@@ -120,10 +120,10 @@ export interface ConnectionState {
 
 export const initialState: ConnectionState = {
   appVersion: null,
-  version: null,
+  version: null as any,
   error: false,
   geoJsonConfig: null,
-  hardwareInfo: null,
+  hardwareInfo: null as any,
   isConnected: false,
   isDataCatalogEnabled: true,
   isDemo: false,
@@ -140,7 +140,7 @@ export const initialState: ConnectionState = {
   roles: [],
   isSuperuser: false,
   returnOnLogin: "/",
-  sessionId: null,
+  sessionId: null as any,
   GTM: "",
   user: { isDemo: false, walkme: false },
   sessionInfo: null,

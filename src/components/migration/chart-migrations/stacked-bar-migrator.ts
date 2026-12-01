@@ -43,7 +43,7 @@ const stackedBarMigrator = (
         sourceChart,
         newChartId,
         multiSourceMap.layerId,
-        dimensionIndex,
+        dimensionIndex as number,
         isXAxis
       )
     )
@@ -54,7 +54,7 @@ const stackedBarMigrator = (
       migrateMeasure(
         measure,
         newChartId,
-        getLayerId(measure.multiSourceIndex, multiSourceMap),
+        getLayerId(measure.multiSourceIndex, multiSourceMap) as string,
         getSelectorIndex("measure", measure.multiSourceIndex, multiSourceMap),
         sourceChart,
         true
@@ -81,7 +81,7 @@ const stackedBarMigrator = (
     await dispatch(
       setMeasureMarkColor(
         newChartId,
-        getLayerId(undefined, multiSourceMap),
+        getLayerId(undefined, multiSourceMap) as string,
         0,
         sourceChart.color.customRange[0]
       )

@@ -207,7 +207,7 @@ export const isSupportsTimeScale = (
   dataSelections.length > 0 &&
   dataSelections.every(
     ({ dimensions: { xAxis } }) =>
-      xAxis.length === 1 && isGroupableTime(xAxis[0].column)
+      xAxis.length === 1 && isGroupableTime(xAxis[0].column as any)
   )
 
 export const isSupportsNumericalScale = (
@@ -216,7 +216,7 @@ export const isSupportsNumericalScale = (
   dataSelections.length > 0 &&
   dataSelections.every(
     ({ dimensions: { xAxis } }) =>
-      xAxis.length === 1 && isGroupableNumeric(xAxis[0].column)
+      xAxis.length === 1 && isGroupableNumeric(xAxis[0].column as any)
   )
 
 /**

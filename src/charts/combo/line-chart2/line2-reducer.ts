@@ -234,7 +234,7 @@ export default {
     // spread operator will fill holes with undefined to fix the problem.
     const markTypes =
       chart.markTypes && Array.isArray(chart.markTypes)
-        ? [...chart.markTypes].filter((markType, idx) => idx !== index)
+        ? [...chart.markTypes].filter((_markType, idx) => idx !== index)
         : []
     return {
       ...state,

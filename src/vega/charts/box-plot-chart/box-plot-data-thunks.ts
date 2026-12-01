@@ -359,7 +359,7 @@ export const boxPlotQueryThunk = (
             !validateBinSettings(
               chart.binSettings,
               combinedMinMax,
-              numTopNGroups
+              numTopNGroups!
             )
           ) {
             // The bin settings are invalid - reset them to default.
@@ -480,7 +480,7 @@ export const boxPlotQueryThunk = (
                     allOthersGroupEnabled
                   } = getSentinelValue(
                     topNOptions,
-                    enabledTopNGroups,
+                    enabledTopNGroups as string[],
                     tableSpec
                   )
 

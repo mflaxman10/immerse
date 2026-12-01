@@ -89,7 +89,7 @@ const RangeSlider: FC<Props> = ({
     String(value[1])
   )
 
-  const setCurrentValueAndFire = (event: any, v: number[]) => {
+  const setCurrentValueAndFire = (_event: any, v: number[]) => {
     if (v !== currentRange) {
       setCurrentRange(v as number[])
       fire.current(v)
@@ -98,12 +98,12 @@ const RangeSlider: FC<Props> = ({
 
   const isValidManualMin = (manualMin: number | string) => {
     manualMin = Number(manualMin)
-    return manualMin >= min && manualMin < currentRange[1]
+    return manualMin >= (min as number) && manualMin < currentRange[1]
   }
 
   const isValidManualMax = (manualMax: number | string) => {
     manualMax = Number(manualMax)
-    return manualMax <= max && manualMax > currentRange[0]
+    return manualMax <= (max as number) && manualMax > currentRange[0]
   }
 
   const validMinValue = isValidManualMin(currentMinTextVal)
@@ -130,7 +130,7 @@ const RangeSlider: FC<Props> = ({
     }
   }
 
-  const sliderOnChange = (event: any, v: number | number[]) => {
+  const sliderOnChange = (_event: any, v: number | number[]) => {
     const [low, high] = v as number[]
     if (String(low) !== currentMinTextVal) {
       setCurrentMinTextVal(String(low))
@@ -146,7 +146,10 @@ const RangeSlider: FC<Props> = ({
   }, [value])
 
   useEffect(() => {
-    fire.current = debounce(onChange, DEBOUNCE_INTERVAL)
+    fire.current = debounce(
+      onChange as (v: [number, number]) => void,
+      DEBOUNCE_INTERVAL
+    )
   }, [onChange])
 
   return (

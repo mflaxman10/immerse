@@ -17,8 +17,8 @@ export const useGeometryBounds = (mapConfig: MapSettings) => {
   const getLocationBoundsQuery = useCallback(() => {
     const getPointColumns = () => {
       // Assume it's a column
-      let xField: object = column(mapConfig.lonField?.field)
-      let yField: object = column(mapConfig.latField?.field)
+      let xField: object = column(mapConfig.lonField?.field as string)
+      let yField: object = column(mapConfig.latField?.field as string)
 
       // If it's a point, grab lat/lng with ST_X, ST_Y
       if (mapConfig.latField?.type === "point") {
@@ -34,7 +34,7 @@ export const useGeometryBounds = (mapConfig: MapSettings) => {
     }
 
     const getGeomColumns = () => {
-      const geomField = column(mapConfig.geomField.field)
+      const geomField = column(mapConfig.geomField!.field)
 
       const xMinField = funcWithAlias("ST_XMIN", geomField).expr
       const xMaxField = funcWithAlias("ST_XMAX", geomField).expr
@@ -83,7 +83,7 @@ export const useGeometryBounds = (mapConfig: MapSettings) => {
       query: parser.sqlify(queryAST, parserOptions)
     }
   }, [
-    mapConfig.geomField?.field,
+    mapConfig.geomField,
     mapConfig.latField?.field,
     mapConfig.latField?.type,
     mapConfig.lonField?.field,

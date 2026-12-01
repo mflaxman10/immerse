@@ -38,7 +38,7 @@ export const createTimeLagMeasureFromBaseMeasure = (
       : VegaMarkTypes.BAR
   const defaultMarkSettings = createMarkSettings(markType)
   const copy = { ...baseMeasure }
-  delete copy.markSettings
+  delete (copy as any).markSettings
   const timeLagId = pushid()
 
   dispatch(

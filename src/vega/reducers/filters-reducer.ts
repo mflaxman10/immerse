@@ -141,7 +141,7 @@ function filterStateAndDetermineEnabled(
   const filters = state.filter((f) => {
     if (f.name === name) {
       enabled = f.enabled
-      simpleModeEnabled = f.simpleModeEnabled
+      simpleModeEnabled = f.simpleModeEnabled as boolean
       quickFilter = filter ? getQuickFilterState(filter, f) : {}
       return false
     }
@@ -250,7 +250,7 @@ const crossfilterReducers = {
     { oldFilter, newName }: DuplicatePayload
   ): FilterMetadata[] {
     if (oldFilter) {
-      return [...state, { ...oldFilter, name: newName }]
+      return [...state, { ...oldFilter, name: newName as string }]
     }
     return state
   },
@@ -583,7 +583,7 @@ const crossfilterReducers = {
               visible:
                 typeof quickFilter === "boolean"
                   ? quickFilter
-                  : !f.quickFilter.visible
+                  : !f.quickFilter?.visible
             }
           }
         : f

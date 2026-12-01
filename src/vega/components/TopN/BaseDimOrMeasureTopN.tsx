@@ -68,7 +68,10 @@ const optionsSelector = (
   return (
     dataSelection?.measureTopNOptions ||
     (dataSelection as any)?.[propertyName] ||
-    buildDefaultCustomizableTopNOptions(dataSelection?.table?.name, layerIndex)
+    buildDefaultCustomizableTopNOptions(
+      dataSelection?.table?.name as string,
+      layerIndex
+    )
   )
 }
 

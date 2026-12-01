@@ -182,7 +182,7 @@ const calculateCustomRange = (
       chart,
       customColorsSet,
       colorKeys,
-      usedColorCounts
+      usedColorCounts as any
     ).val[0]
     customRange.push(newColor)
     newColors.push(newColor)
@@ -247,7 +247,7 @@ function addCustomColorDomainReducer(
       setCustomColorDomainAndRange(
         columnVal,
         customDomain,
-        calculateCustomRange(activeChart, domain, color, colorKeys),
+        calculateCustomRange(activeChart, domain as Domain, color, colorKeys),
         lineStyles,
         multiSourceIndex
       )
@@ -1587,11 +1587,11 @@ const chartReducers = {
         return
       }
       if (isMeasure && layer.measures.color) {
-        layer.measures.color.lastPaletteMappingId = null
+        layer.measures.color.lastPaletteMappingId = null as any
       } else if (layer.dimensions.color) {
-        layer.dimensions.color.lastPaletteMappingId = null
+        layer.dimensions.color.lastPaletteMappingId = null as any
       } else if (isBaseDimCategoricalColoringChart(chart.type)) {
-        layer.lastPaletteMappingId = null
+        layer.lastPaletteMappingId = null as any
       }
     } else {
       chart.layers?.forEach((layer: any) => {

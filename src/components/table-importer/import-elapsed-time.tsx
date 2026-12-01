@@ -13,7 +13,7 @@ const SKIP_THRESHOLD = 150
 // Round the time off to the nearest whole second
 const formatTime = (milliseconds: number | undefined): string =>
   moment
-    .duration(Math.round(milliseconds / SECOND_IN_MS) * SECOND_IN_MS)
+    .duration(Math.round(milliseconds! / SECOND_IN_MS) * SECOND_IN_MS)
     .format("hh:*mm:ss")
 
 interface Props {
@@ -29,7 +29,7 @@ class ImportElapsedTime extends React.PureComponent<Props, State> {
   constructor(props: any) {
     super(props)
 
-    this.timeoutId = undefined
+    this.timeoutId = undefined as any
 
     this.startTime = props.startTime
 
@@ -84,7 +84,7 @@ class ImportElapsedTime extends React.PureComponent<Props, State> {
   render() {
     const time = this.state.time
 
-    return time > 0 ? (
+    return time! > 0 ? (
       <div className="timer">Elapsed time: {formatTime(time)}</div>
     ) : null
   }

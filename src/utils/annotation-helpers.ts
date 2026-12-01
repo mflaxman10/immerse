@@ -90,7 +90,7 @@ export function filterAnnotationsForChart(
             dsMap[annotation.dataSource].some((ds) =>
               ds.measures
                 .map((m) => sanitizeDataSelectionForSelector(m))
-                .includes(annotation.measure)
+                .includes(annotation.measure!)
             ))
       }
 

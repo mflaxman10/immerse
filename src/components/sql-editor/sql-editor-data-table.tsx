@@ -89,7 +89,7 @@ const SqlEditorDataTable = ({
   charWidth?: number
   lineHeight?: number
 }) => {
-  const tableRef = useRef(null)
+  const tableRef = useRef<any>(null)
 
   const hasSingleCell = () => {
     return rows[0].length === 1 && rows.length === 2
@@ -109,7 +109,7 @@ const SqlEditorDataTable = ({
           columnIndex,
           parent.props.columnCount - 1,
           style,
-          Math.min(tableRef.current.clientWidth, MAX_COL_WIDTH)
+          Math.min(tableRef.current!.clientWidth, MAX_COL_WIDTH)
         )
       : style
 
@@ -146,7 +146,7 @@ const SqlEditorDataTable = ({
 
   const onSectionRendered = () => {
     const trueTableHeight = getTrueTableHeight(
-      tableRef.current.getElementsByClassName("table-cell")
+      tableRef.current!.getElementsByClassName("table-cell")
     )
     setViewerHeight(trueTableHeight)
   }

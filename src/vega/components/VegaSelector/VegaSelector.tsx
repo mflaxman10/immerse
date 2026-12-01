@@ -91,8 +91,8 @@ const VegaSelector: FC<Props> = ({
   const [isDropdownOpen, setDropdownOpen] = useState(false)
   const [searchText, setSearchText] = useState("")
 
-  const inputRef = useRef(null)
-  const dataTableRef = useRef(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const dataTableRef = useRef<any>(null)
 
   if (options) {
     const searchFieldValue = isDropdownOpen
@@ -199,17 +199,19 @@ const VegaSelector: FC<Props> = ({
                 loading={loading}
                 data={displayedOptions}
                 dataTableRef={dataTableRef}
-                dataHeaders={[
-                  {
-                    columnHeader: "Column Name",
-                    columnKey: "label"
-                  },
-                  {
-                    columnHeader: "Type",
-                    columnKey: "filterType",
-                    alignEnd: true
-                  }
-                ]}
+                dataHeaders={
+                  [
+                    {
+                      columnHeader: "Column Name",
+                      columnKey: "label"
+                    },
+                    {
+                      columnHeader: "Type",
+                      columnKey: "filterType",
+                      alignEnd: true
+                    }
+                  ] as any
+                }
                 filterText={searchText}
                 filterTextColumnKey="label"
                 filterCategoryColumnKey="filterType"
@@ -242,7 +244,7 @@ const VegaSelector: FC<Props> = ({
                   title: "Edit",
                   alignRight: true,
                   action: (row) =>
-                    onEditParameterizedCustomSql(
+                    onEditParameterizedCustomSql?.(
                       row,
                       row.sharedCustom
                         ? CustomSQLTypes.CUSTOM_SQL_EDIT_SHARED

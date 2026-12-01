@@ -298,7 +298,7 @@ const refreshMinMaxForAllSources = (
         const extent =
           min_val !== null && max_val !== null
             ? [min_val, max_val]
-            : [xDim.min_val, xDim.max_val]
+            : [xDim!.min_val, xDim!.max_val]
 
         await dispatch(
           setXAxisDomainAutoMultiSource(chartId, multiSourceIndex, extent)
@@ -1130,7 +1130,7 @@ export function getFilteredBinExtentAndSetFilterString(
     const extent =
       min_val !== null && max_val !== null
         ? [min_val, max_val]
-        : [xDim.min_val, xDim.max_val]
+        : [xDim!.min_val, xDim!.max_val]
 
     // filter & binExtent as a single update to prevent multiple renders
     return dispatch({

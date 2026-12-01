@@ -82,13 +82,13 @@ export function buildCrossLinkFiltersInternal(
       if (tableName) {
         const sql = crossFilterExtractor({
           tableName,
-          copyToTable,
-          copyFields,
+          copyToTable: copyToTable!,
+          copyFields: copyFields!,
           cohortFields:
-            Object.keys(cohortFields).length === 0 ? undefined : cohortFields,
+            Object.keys(cohortFields).length === 0 ? undefined : cohortFields!,
           fallback: "",
           chartId
-        })
+        } as any)
         if (sql.length > 0) {
           return [
             buildDashboardFilterMetadata(

@@ -35,7 +35,7 @@ const ParameterSelectorInput = ({
   emptyState
 }: ParameterSelectorInputProps) => {
   const [parameterSelectorOpen, setParameterSelectorOpen] = useState(false)
-  const [lastOpenParamMatch, setLastOpenParamMatch] = useState(null)
+  const [lastOpenParamMatch, setLastOpenParamMatch] = useState<any>(null)
   const inputRef = useRef<HTMLInputElement | null>(null)
   const dataTableRef = useRef()
 
@@ -57,7 +57,7 @@ const ParameterSelectorInput = ({
 
       if (
         !(e.target as HTMLInputElement).value
-          .substring(0, cursorPosition)
+          .substring(0, cursorPosition!)
           .match(OPEN_PARAM_REGEX)
       ) {
         setParameterSelectorOpen(false)
@@ -78,9 +78,12 @@ const ParameterSelectorInput = ({
   }
 
   const updateValueWithParameter = (parameter: ParameterDefinition) => {
-    const newValueStart = inputProps.value.slice(0, lastOpenParamMatch.index)
-    const newValueEnd = inputProps.value.slice(
-      lastOpenParamMatch.index + lastOpenParamMatch[0].length
+    const newValueStart = inputProps.value!.slice(
+      0,
+      (lastOpenParamMatch as any).index
+    )
+    const newValueEnd = inputProps.value!.slice(
+      (lastOpenParamMatch as any).index + (lastOpenParamMatch as any)[0].length
     )
     const insertedParameter = `\${${parameter.name}${
       newValueEnd.startsWith("}") ? "" : "}"

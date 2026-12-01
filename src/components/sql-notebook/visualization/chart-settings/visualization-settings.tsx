@@ -175,9 +175,11 @@ export const SqlNotebookVisualizationSettings = ({
           const assignedField = assignedChartFields[assignedFieldType]
           if (assignedField && !assignedField?.static) {
             const validVegaTypes =
-              AllowedVegaTypesPerChartField[chart.type][assignedFieldType] ?? []
+              (AllowedVegaTypesPerChartField[chart.type] as any)?.[
+                assignedFieldType
+              ] ?? []
             const fieldOptions = validVegaTypes
-              .map((resultFieldType) =>
+              .map((resultFieldType: any) =>
                 allAvailableFields.filter((f) => f.type === resultFieldType)
               )
               .flat()
@@ -187,7 +189,7 @@ export const SqlNotebookVisualizationSettings = ({
                 key={index}
                 type={assignedFieldType}
                 assignedChartFields={assignedChartFields}
-                fieldOptions={uniqBy(fieldOptions, "field")}
+                fieldOptions={uniqBy(fieldOptions as any, "field") as any}
                 updateSelectedChartField={updateSelectedChartField}
               />
             )
@@ -282,7 +284,7 @@ export const SqlNotebookVisualizationSettings = ({
         <div className="visualization-data-limit">
           <NumericalSlider
             label="Data Limit"
-            value={dataSize}
+            value={dataSize as number}
             max={initialDataSize}
             min={1}
             step={1}

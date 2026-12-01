@@ -73,8 +73,8 @@ export default class DateFormatting extends React.Component<
     ))
   onDateValueChange = (option: DateOption, selectorIndex?: any) => {
     this.props.onDateFormat(
-      option ? option.value : null,
-      typeof selectorIndex === "undefined" ? null : selectorIndex,
+      (option ? option.value : null) as string,
+      (typeof selectorIndex === "undefined" ? null : selectorIndex) as number,
       this.props.formatType === "date" ? "date" : null
     )
   }

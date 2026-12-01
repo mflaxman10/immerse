@@ -64,7 +64,8 @@ const mapStateToProps = (
   const { binSettings, dataSelections } = chart
   const chartDimensionSettings = (CHART_DEFS as any)[chart.type]
     .dimensionSettings
-  const dimensionSettings = chartDimensionSettings?.dimensions?.[dimensionIndex]
+  const dimensionSettings =
+    chartDimensionSettings?.dimensions?.[dimensionIndex as number]
 
   const dataSelection = getLayerById(dataSelections, layerId)
   const displayName = getDisplayName(dimensionName)
@@ -82,7 +83,7 @@ const mapStateToProps = (
     ),
     ...enhanceColumnMetadata(
       state.dashboard.dataSources[table?.name || ""]?.columnMetadata,
-      table?.name
+      table?.name as any
     )
   ]
     .sort((a, b) => a.value.localeCompare(b.value))
@@ -152,11 +153,13 @@ const mapStateToProps = (
   // We always show the sub selector when we have a compatible base dimension type -
   // even if the binSettings are currently null (that means binning/extract are off)
   const isBaseTimeDimension =
-    dimensionName === "xAxis" && dimension && isGroupableTime(dimension.column)
+    dimensionName === "xAxis" &&
+    dimension &&
+    isGroupableTime(dimension.column as any)
   const isBaseNumericDimension =
     dimensionName === "xAxis" &&
     dimension &&
-    isGroupableNumeric(dimension.column)
+    isGroupableNumeric(dimension.column as any)
 
   const minmaxPending =
     chart.type === "vega-combo" &&

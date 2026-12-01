@@ -35,11 +35,11 @@ export const TemporalSummaryChart = ({
   column: ColumnMetadata
 }) => {
   const [vegaData, setVegaData] = useState<{ table: Array<any> }>({ table: [] })
-  const [vegaSpec, setVegaSpec] = useState(null)
+  const [vegaSpec, setVegaSpec] = useState<any>(null)
   const [stats, statsLoading, statsError] = useTemporalStats(column)
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const [min, max] = stats.map((stat) => new Date(stat.value))
+  const [error, setError] = useState<any>(null)
+  const [min, max] = stats.map((stat) => new Date(stat.value as any))
   const { theme } = useImmerseUITheme()
 
   const timeStep = useMemo(() => {

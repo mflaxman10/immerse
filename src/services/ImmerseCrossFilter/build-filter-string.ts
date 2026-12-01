@@ -98,7 +98,7 @@ export function buildFilterStringInternal(
   // to only grab the ones that have the tables provided.
   if (includeCharts) {
     allFilters.push(
-      ...getChartFiltersInternal({
+      ...(getChartFiltersInternal as any)({
         chartId,
         tables,
         layerId,
@@ -111,7 +111,7 @@ export function buildFilterStringInternal(
 
   if (includeGlobal) {
     allFilters.push(
-      ...getDashboardFiltersInternal({
+      ...(getDashboardFiltersInternal as any)({
         tables,
         excludeFilters,
         omnifilters
@@ -152,7 +152,7 @@ export function buildFilterStringInternal(
     } else {
       return buildOmnifilterSql(
         f,
-        dataSource,
+        dataSource as string,
         f.chartId === chartId ? layerId : undefined
       )
     }

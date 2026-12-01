@@ -18,7 +18,7 @@ type Props = {
 
 const GradientColorLegend: FC<Props> = ({ colors, reverse, domain }) => {
   const legendColorRef = useRef<HTMLDivElement>(null)
-  const [tooltipContent, setTooltipContent] = useState(null)
+  const [tooltipContent, setTooltipContent] = useState<number | null>(null)
   const [mouseXPosition, setMouseXPosition] = useState(0)
 
   const displayColors = reverse ? Array.from(colors).reverse() : colors
@@ -65,7 +65,7 @@ const GradientColorLegend: FC<Props> = ({ colors, reverse, domain }) => {
       {tooltipContent && (
         <GradientLegendTooltip
           mouseXPosition={mouseXPosition}
-          tooltipContent={tooltipContent}
+          tooltipContent={tooltipContent as any}
         />
       )}
     </div>

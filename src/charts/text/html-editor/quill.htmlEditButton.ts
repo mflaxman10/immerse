@@ -102,7 +102,8 @@ function launchPopupEditor(
   }
 
   const modules = options && options.editorModules
-  const hasModules = Boolean(modules) && Boolean(Object.keys(modules).length)
+  const hasModules =
+    Boolean(modules) && Boolean(Object.keys(modules || {}).length)
   const modulesSafe = hasModules ? modules : {}
   // console.time('new Quill')
   const editor = new Quill(htmlEditor, {

@@ -68,7 +68,7 @@ export const SqlNotebookQueryResult = ({
           )
         ) : (
           <SqlNotebookVisualizationManager
-            data={results}
+            data={results as any}
             cellIndex={cellIndex}
           />
         )}

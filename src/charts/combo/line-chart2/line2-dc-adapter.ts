@@ -67,18 +67,18 @@ class DataSource {
   }
   filter(filter: any, timeBin: any, isExtract: any) {
     if (filter && filter.length) {
-      this.dimension.filter(filter, undefined, undefined, undefined, [
+      this.dimension!.filter(filter, undefined, undefined, undefined, [
         {
           extract: isExtract,
           timeBin: timeBin === "auto" && isExtract ? "isodow" : timeBin
         }
       ])
     } else {
-      this.dimension.filterAll()
+      this.dimension!.filterAll()
     }
   }
   filterAll() {
-    this.dimension.filterAll()
+    this.dimension!.filterAll()
   }
   redrawGroup() {
     if (dc.startRenderTime()) {

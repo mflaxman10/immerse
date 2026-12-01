@@ -451,7 +451,7 @@ export const addDashboardTab = () => async (dispatch: any, getState: any) => {
     tabId
   })
 
-  const parent = getParameterSetForDashboard(getState())
+  const parent = getParameterSetForDashboard(getState() as never)
 
   await dispatch(addParameterSet({ parent: parent.id, tabId } as any))
 }
@@ -474,7 +474,8 @@ export const duplicateDashboardTab = (tabId: any) => async (
     newTabId
   })
 
-  const parameterSetId = getParameterSetsForTabId(getState())(tabId)[0].id
+  const parameterSetId = getParameterSetsForTabId(getState() as never)(tabId)[0]
+    .id
   await dispatch(duplicateParameterSet(parameterSetId, newTabId))
 }
 
@@ -522,7 +523,9 @@ export const deleteDashboardTab = (tabId: any, dashboardId: any) => async (
     await dispatch(removeDashboardTab(tabId, selectedTabId))
   }
 
-  const getParameterSetForTabId = makeGetParameterSetIdsForTabId(getState())
+  const getParameterSetForTabId = makeGetParameterSetIdsForTabId(
+    getState() as never
+  )
   await dispatch(removeParameterSets(getParameterSetForTabId(tabId)))
 }
 

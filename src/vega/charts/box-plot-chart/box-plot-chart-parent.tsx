@@ -54,7 +54,8 @@ import {
   VegaBoxPlotChart,
   VegaBoxPlotData,
   VegaBoxPlotLayerBeatData,
-  VegaBoxPlotQuerySpec
+  VegaBoxPlotQuerySpec,
+  VegaCustomizableTopNOptions
 } from "vega/charts/types"
 import {
   ChartFilterMetadata,
@@ -682,8 +683,8 @@ export const mapStateToProps = () => {
 
         // pre-process and sort outlier data
         const outliersByDimension = {}
-        if (outliersEnabled && outliersData?.length > 0) {
-          for (const o of outliersData) {
+        if (outliersEnabled && (outliersData?.length ?? 0) > 0) {
+          for (const o of outliersData!) {
             const key = o.dimension0
             if (!(outliersByDimension as any)[key]) {
               ;(outliersByDimension as any)[key] = []
@@ -712,7 +713,7 @@ export const mapStateToProps = () => {
             row as BoxPlotData,
             sortedOutliers as SortedOutliersData,
             dataSelection,
-            layerTopNOptions,
+            layerTopNOptions as VegaCustomizableTopNOptions,
             paletteMappings,
             primaryMeasureFormat,
             measureDomainExtents as any
@@ -843,7 +844,7 @@ export const mapStateToProps = () => {
           ;(acc.formatted as any)[dimension] = dimension
           return acc
         },
-        { dimensions: [], formatted: {} }
+        { dimensions: [] as any[], formatted: {} }
       )
       return sortedDimensions
     }
@@ -875,7 +876,7 @@ export const mapStateToProps = () => {
       return dataSelections.reduce((acc: { [key: string]: string[] }, ds) => {
         const dataSource = ds.table?.name
         const layerId = ds.layerId
-        const tables = getTablesForDataSource(dataSource)
+        const tables = getTablesForDataSource(dataSource as string)
         acc[layerId] = getJoinFilters({
           tables,
           chartId

@@ -23,6 +23,8 @@ type Props = {
   tooltip?: string
 }
 
+const VegaChartFormatSelectorAny = VegaChartFormatSelector as FC<any>
+
 const VegaChartFormatting: FC<Props> = ({
   baseDimensionType,
   baseDimensionFormat,
@@ -37,7 +39,7 @@ const VegaChartFormatting: FC<Props> = ({
   let formatSelector = null
   if (baseDimensionType && isNumericType(baseDimensionType)) {
     formatSelector = (
-      <VegaChartFormatSelector
+      <VegaChartFormatSelectorAny
         format={baseDimensionFormat}
         axisLabel={axisLabel || "Base dimension format"}
         onFormatValueChange={onDimensionFormat}
@@ -48,7 +50,7 @@ const VegaChartFormatting: FC<Props> = ({
     )
   } else if (baseDimensionType && isTimeType(baseDimensionType)) {
     formatSelector = (
-      <VegaChartFormatSelector
+      <VegaChartFormatSelectorAny
         format={baseDimensionFormat}
         onFormatValueChange={onDimensionFormat}
         axisLabel={axisLabel || "Base dimension format"}
@@ -59,7 +61,7 @@ const VegaChartFormatting: FC<Props> = ({
     )
   } else if (!baseDimensionType) {
     formatSelector = (
-      <VegaChartFormatSelector
+      <VegaChartFormatSelectorAny
         format={sizeMeasureFormat}
         axisLabel={axisLabel || "Measure axis format"}
         onFormatValueChange={onMeasureNumberFormat}

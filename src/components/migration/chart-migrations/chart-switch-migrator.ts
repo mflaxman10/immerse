@@ -23,7 +23,10 @@ const chartSwitchMigrator = (
         dim,
         prevChart,
         chartId,
-        getLayerId(dim.multiSourceIndex, multiSourceMap),
+        getLayerId(
+          dim.multiSourceIndex! as string,
+          multiSourceMap as any
+        ) as string,
         isXAxis
           ? getSelectorIndex("dimension", dim.multiSourceIndex, multiSourceMap)
           : null,
@@ -57,7 +60,7 @@ const chartSwitchMigrator = (
         migrateMeasure(
           measure,
           chartId,
-          layerId,
+          layerId as string,
           isYAxis
             ? getSelectorIndex(
                 "measure",

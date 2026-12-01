@@ -347,7 +347,7 @@ export const getMeasureExpressionByLayerId = (
   measureExpressionIndex: number | null,
   measureExpressionName: BarMeasureName
 ) => (
-  dispatch: any,
+  _dispatch: any,
   getState: any
 ): MeasureExpression | ComboSizeMeasureExpression | null => {
   const { charts } = getState()
@@ -665,7 +665,7 @@ export const setParameterizedCustomDimensionFromDropdown = (
 export const editParameterizedCustomSql = (
   chartId: string,
   layerId: string,
-  selectorName: BarMeasureName | BarDimensionName,
+  _selectorName: BarMeasureName | BarDimensionName,
   selectorIndex: number | null,
   customSQLType: CustomSQLTypes,
   existingCustomSql: any
@@ -682,7 +682,7 @@ export const editParameterizedCustomSql = (
         chartId,
         customSQLType,
         layerId,
-        selectorIndex,
+        selectorIndex: selectorIndex as number,
         isOldSelector: false
       })
     )

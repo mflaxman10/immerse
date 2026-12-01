@@ -26,7 +26,7 @@ export const TemporalDataPreview = ({ column }: { column: ColumnMetadata }) => {
             return (
               <Statistic
                 key={label}
-                value={value.toLocaleString()}
+                value={value!.toLocaleString()}
                 label={label}
                 tooltip={tooltip}
               />

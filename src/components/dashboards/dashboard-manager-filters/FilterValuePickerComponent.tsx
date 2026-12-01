@@ -21,8 +21,8 @@ type Props = {
   setFilter: (selectedFilter: any) => void
   defaultMenuOpenState?: boolean
   options: SelectOption[]
-  setSelectedFilter: (filter: FilterTag) => void
-  removeFilterTag: (filter: FilterTag) => void
+  setSelectedFilter: (filter: FilterTag | null) => void
+  removeFilterTag: (filter: FilterTag | null) => void
   filterTag: FilterTag
   scrollTagsContainer: () => void
 }
@@ -37,7 +37,7 @@ const FilterValuePickerComponent: FC<Props> = ({
   filterTag,
   scrollTagsContainer
 }) => {
-  const selectedFilterType = Object.keys(selectedFilter)[0]
+  const selectedFilterType = Object.keys(selectedFilter!)[0]
   const selectedFilterValue = (selectedFilter as any)[selectedFilterType]
   const [menuIsOpen, setMenuIsOpen] = useState(defaultMenuOpenState)
 
@@ -70,7 +70,7 @@ const FilterValuePickerComponent: FC<Props> = ({
 
   const handleCloseDropdown = () => {
     setMenuIsOpen(false)
-    if (isValidFilter(selectedFilter)) {
+    if (isValidFilter(selectedFilter as FilterTag)) {
       closeFilterWithoutChanges()
     }
   }
@@ -101,11 +101,11 @@ const FilterValuePickerComponent: FC<Props> = ({
     setSelectedFilter(null)
   }
 
-  const placeholder = isValidFilter(selectedFilter) ? (
+  const placeholder = isValidFilter(selectedFilter as FilterTag) ? (
     <TextField
       readOnly
       outlined={false}
-      value={filterTagValueLabel(selectedFilter)}
+      value={filterTagValueLabel(selectedFilter as FilterTag)}
       label={filterTagTypeLabel(selectedFilterType)}
       className={"selected-filter-tag-placeholder"}
     />

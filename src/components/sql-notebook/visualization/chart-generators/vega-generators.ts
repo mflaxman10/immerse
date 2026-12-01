@@ -33,7 +33,7 @@ const getMinMax = (data: any, column: string, stride: number): number[] => {
     .sort((a: any, b: any) => a - b)
 
   if (validNumbers.length === 0) {
-    return [null, null]
+    return [null, null] as any
   }
 
   return [validNumbers[0], validNumbers[validNumbers.length - 1] + stride]
@@ -808,7 +808,7 @@ export const scatterplot = (
   data: any,
   settings?: ChartSettings
 ): ChartDef => {
-  let availableScales = null
+  let availableScales: SCALE_TYPES[] | null | undefined = null
   if (state.color) {
     availableScales =
       state.color.type === VegaTypeMap.NUMBER
@@ -887,7 +887,7 @@ export const scatterplot = (
         ],
         settings: {
           ...settings,
-          availableScales
+          availableScales: availableScales as SCALE_TYPES[] | undefined
         },
         update: scatterplot
       }
@@ -960,7 +960,7 @@ export const scatterplot = (
         ],
         settings: {
           ...settings,
-          availableScales
+          availableScales: availableScales as SCALE_TYPES[] | undefined
         },
         update: scatterplot
       }

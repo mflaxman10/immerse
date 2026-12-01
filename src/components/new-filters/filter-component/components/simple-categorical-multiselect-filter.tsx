@@ -45,7 +45,7 @@ const CategoricalMultiSelect: FC<CategoricalMultiSelectProps> = ({
   const { CATEGORY_MODAL_LIMIT } = available_feature_flags as any
   const categoriesLimit = getFeatureFlag(CATEGORY_MODAL_LIMIT)
 
-  const [categories, setCategories] = useState([])
+  const [categories, setCategories] = useState<string[]>([])
   const [selectedCategories, setSelectedCategories] = useState(
     initialSelections
   )

@@ -129,7 +129,9 @@ const CrossLinkPanel: FC<Props> = ({
             <CrossLinkInfo
               key={`crosslink-${crossLink.id}`}
               crossLink={crossLink}
-              isDisabled={currentEditingId && currentEditingId !== crossLink.id}
+              isDisabled={Boolean(
+                currentEditingId && currentEditingId !== crossLink.id
+              )}
               editCrossLink={() => setCurrentEditingId(crossLink.id)}
               toggleCrossLink={() => toggleCrossLink(crossLink.id)}
               deleteCrossLink={() => deleteCrossLink(crossLink.id)}

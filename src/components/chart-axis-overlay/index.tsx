@@ -111,7 +111,7 @@ const MapDCChartAxisOverlay: FC<Props> = ({
             portalProps={{
               layout,
               popoverOrientation: PopoverOrientation.RIGHT,
-              scrollingElements: [dashboardElement]
+              scrollingElements: [dashboardElement as HTMLElement]
             }}
             inputProps={{
               value: yAxisValue,
@@ -119,7 +119,7 @@ const MapDCChartAxisOverlay: FC<Props> = ({
               "data-testid": "chart-axis-overlay-y-input",
               "data-ui-config-id": "axis-title",
               onBlur: () => {
-                markDashboardUnsaved()
+                markDashboardUnsaved?.()
                 updateYAxisLabel(yAxisValue)
                 setIsYFocused(false)
               },
@@ -147,11 +147,11 @@ const MapDCChartAxisOverlay: FC<Props> = ({
       {y2AxisLabel && (
         <div className={cx("y2-axis", { "is-focused": isY2Focused })}>
           <ParameterSelectorInput
-            onSelectParameter={updateY2AxisLabel}
+            onSelectParameter={updateY2AxisLabel as (newValue: string) => void}
             portalProps={{
               layout,
               popoverOrientation: PopoverOrientation.RIGHT,
-              scrollingElements: [dashboardElement]
+              scrollingElements: [dashboardElement as HTMLElement]
             }}
             inputProps={{
               value: y2AxisValue,
@@ -159,8 +159,8 @@ const MapDCChartAxisOverlay: FC<Props> = ({
               "data-testid": "chart-axis-overlay-y-input",
               "data-ui-config-id": "axis-title",
               onBlur: () => {
-                markDashboardUnsaved()
-                updateY2AxisLabel(y2AxisValue)
+                markDashboardUnsaved?.()
+                updateY2AxisLabel?.(y2AxisValue)
                 setIsY2Focused(false)
               },
               onFocus: () => setIsY2Focused(true),
@@ -187,7 +187,7 @@ const MapDCChartAxisOverlay: FC<Props> = ({
           onSelectParameter={updateXAxisLabel}
           portalProps={{
             layout,
-            scrollingElements: [dashboardElement]
+            scrollingElements: [dashboardElement!]
           }}
           inputProps={{
             value: xAxisValue,
@@ -195,7 +195,7 @@ const MapDCChartAxisOverlay: FC<Props> = ({
             "data-testid": "chart-axis-overlay-x-input",
             "data-ui-config-id": "axis-title",
             onBlur: () => {
-              markDashboardUnsaved()
+              markDashboardUnsaved?.()
               updateXAxisLabel(xAxisValue)
               setIsXFocused(false)
             },

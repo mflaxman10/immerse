@@ -257,7 +257,7 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
               setIsInputFocused(true)
             }}
             portalProps={{
-              scrollingElements: [scroller, dashboardScroller]
+              scrollingElements: [scroller, dashboardScroller] as HTMLElement[]
             }}
             inputProps={{
               ref: inputRef,
@@ -324,7 +324,7 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
         value={transformForSlider(textInputValue)}
         min={transformForSlider(minValue)}
         max={transformForSlider(maxValue)}
-        onChange={(e, value) => {
+        onChange={(_e, value) => {
           updateFilter(FILTER_VALUE, transformFromSlider(value))
         }}
         onChangeCommitted={submitFilter}
@@ -338,7 +338,7 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
     transformForSlider,
     transformFromSlider
   }: any) => {
-    const handleRangeChange = (e: any, values: any) => {
+    const handleRangeChange = (_e: any, values: any) => {
       const newStartValue = transformFromSlider(values[0])
       const newEndValue = transformFromSlider(values[1])
 
@@ -454,7 +454,7 @@ const SimpleFilter: FC<SimpleFilterProps> = ({
   const renderCohortFilter = () => (
     <>
       <span className="simple-filter--cohort">
-        ({filterMetaData.cohortDimension.cohortName})
+        ({filterMetaData.cohortDimension!.cohortName})
       </span>
       <Tooltip
         content={process(buildOmnifilterSql(filterMetaData, dataSource), {

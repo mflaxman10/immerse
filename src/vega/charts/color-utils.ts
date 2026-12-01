@@ -40,7 +40,7 @@ export const getColorsForScheme = (
 ): string[] => {
   // roundabout way to retrieve getColors(ORDINAL_COLORS)
   const palettes = getColorMap(scheme.type)
-  const colors = palettes[scheme.name] ?? palettes[scheme.key]
+  const colors = palettes[scheme.name] ?? palettes[scheme.key!]
 
   // If the palette is not found, show an error in the console and fall back to
   // an existing palette. Palettes may have been removed via the UI config panel

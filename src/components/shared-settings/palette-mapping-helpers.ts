@@ -26,7 +26,9 @@ export const clearPaletteMapping = ({
     ) &&
     layerId
   ) {
-    const layer = chart.dataSelections.find((ds) => ds.layerId === layerId)
+    const layer = chart.dataSelections.find(
+      (ds) => ds.layerId === layerId
+    ) as any
     if (isMeasure && layer.measures.color) {
       layer.measures.color.paletteMappingId = null
       layer.measureTopNOptions.dynamicValues = []

@@ -284,10 +284,10 @@ export function* handleUpdateContourSettings({
   }
 
   const polygonLayerName = useMultiLayerId
-    ? rasterUtils.getMultiLayerName(CONTOUR_POLYGON_LAYER_NAME, layerId)
+    ? rasterUtils.getMultiLayerName(CONTOUR_POLYGON_LAYER_NAME, layerId!)
     : CONTOUR_POLYGON_LAYER_NAME
   const lineLayerName = useMultiLayerId
-    ? rasterUtils.getMultiLayerName(CONTOUR_LINE_LAYER_NAME, layerId)
+    ? rasterUtils.getMultiLayerName(CONTOUR_LINE_LAYER_NAME, layerId!)
     : CONTOUR_LINE_LAYER_NAME
 
   const dcChart = yield call(Services.get("dc").getChart, dcFlag)

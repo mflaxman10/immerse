@@ -443,7 +443,7 @@ export function NavigationBarContainer({
                   <NavLink
                     className="button home"
                     activeClassName="active"
-                    isActive={(match) => match && !helpMenuOpen}
+                    isActive={((match: any) => match && !helpMenuOpen) as any}
                     id="dashboards"
                     data-testid="dashboards-nav-link"
                     to={routeToDashboardsList(database)}
@@ -459,7 +459,7 @@ export function NavigationBarContainer({
                   <NavLink
                     className="button nav-data-manager"
                     activeClassName="active"
-                    isActive={(match) => match && !helpMenuOpen}
+                    isActive={((match: any) => match && !helpMenuOpen) as any}
                     id="data-manager"
                     to={routeToDataManager(database)}
                     onClick={(e) =>
@@ -475,7 +475,7 @@ export function NavigationBarContainer({
                     <NavLink
                       className="button nav-sql-editor"
                       activeClassName="active"
-                      isActive={(match) => match && !helpMenuOpen}
+                      isActive={((match: any) => match && !helpMenuOpen) as any}
                       id="sql-editor"
                       to={routeToSqlEditor(database)}
                       onClick={(e) =>

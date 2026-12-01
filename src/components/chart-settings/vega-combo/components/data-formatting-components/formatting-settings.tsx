@@ -123,8 +123,8 @@ const FormattingSettings: FC<Props> = ({
     <>
       <div className="input-row">
         <VegaChartFormatting
-          baseDimensionType={baseDimension.columnType}
-          baseDimensionFormat={baseDimension.format}
+          baseDimensionType={baseDimension.columnType as any}
+          baseDimensionFormat={baseDimension.format as any}
           onDimensionFormat={actions.setBaseDimensionFormat}
           axisLabel={"Base dimension format"}
           disabled={!baseDimension.enableFormatDropdown}
@@ -134,7 +134,7 @@ const FormattingSettings: FC<Props> = ({
       {primaryAxis.enabled && (
         <div className="input-row">
           <VegaChartFormatting
-            sizeMeasureFormat={primaryAxis.format}
+            sizeMeasureFormat={primaryAxis.format as any}
             onMeasureNumberFormat={actions.setPrimaryAxisFormat}
             axisLabel={`Primary axis format`}
             lockToPercentage={primaryAxis.lockToPercentage}
@@ -144,7 +144,7 @@ const FormattingSettings: FC<Props> = ({
       {secondaryAxis.enabled && (
         <div className="input-row">
           <VegaChartFormatting
-            sizeMeasureFormat={secondaryAxis.format}
+            sizeMeasureFormat={secondaryAxis.format as any}
             onMeasureNumberFormat={actions.setSecondaryAxisFormat}
             axisLabel={`Secondary axis format`}
             lockToPercentage={secondaryAxis.lockToPercentage}

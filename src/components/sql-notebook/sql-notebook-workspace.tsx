@@ -54,7 +54,7 @@ export const SqlNotebookWorkspace = ({
     setTimeout(() =>
       scrollRef.current?.scroll({
         // - 10 is padding on top so it doesn't but right up against the viewport
-        top: getCellElAtIndex(scrollToCellIndex)?.offsetTop - 10,
+        top: (getCellElAtIndex(scrollToCellIndex)?.offsetTop ?? 0) - 10,
         left: 0,
         behavior: "smooth"
       })
@@ -113,7 +113,7 @@ export const SqlNotebookWorkspace = ({
                 cell={cell}
                 cellIndex={i}
                 key={i}
-                setActiveEditor={setActiveEditor}
+                setActiveEditor={setActiveEditor as any}
               />
             )
           })}
@@ -132,7 +132,7 @@ export const SqlNotebookWorkspace = ({
               cell={stickyCell}
               cellIndex={cells.length - 1}
               key="sticky-cell"
-              setActiveEditor={setActiveEditor}
+              setActiveEditor={setActiveEditor as any}
             />
           </div>
         )}

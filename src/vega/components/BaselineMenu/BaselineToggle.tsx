@@ -23,7 +23,7 @@ export const BaselineToggle = ({
   const setBaselineZero = () => {
     const measureMax = measureDomain ? measureDomain.max : null
 
-    if (measureMax > 0) {
+    if (measureMax! > 0) {
       setManualMeasureDomainMin(0)
     }
   }

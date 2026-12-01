@@ -80,7 +80,7 @@ export function getTablesForFilter(
     dsTables.forEach((t) => tables.add(t))
   } else {
     // Otherwise use the specific table from the filters column, even if its from a join datasource
-    tables.add(filter.table)
+    tables.add(filter.table!)
   }
 
   return tables

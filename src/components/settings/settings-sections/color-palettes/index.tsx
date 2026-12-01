@@ -97,7 +97,7 @@ export const ColorPalettes = () => {
       component: (
         <ColorPalette
           label="Solid Colors"
-          colorPalette={colorPalettes?.solid}
+          colorPalette={colorPalettes?.solid as any}
           setColorPalette={(newPalette) =>
             handlePaletteChange(newPalette, "solid")
           }
@@ -111,7 +111,7 @@ export const ColorPalettes = () => {
       component: (
         <OrdinalColorPalette
           label="Categorical Colors"
-          colorPalettes={colorPalettes?.ordinal}
+          colorPalettes={colorPalettes?.ordinal as any}
           setColorPalettes={(newPalette) =>
             handlePaletteChange(newPalette, "ordinal")
           }
@@ -125,7 +125,7 @@ export const ColorPalettes = () => {
       component: (
         <QuantitativeColorPalette
           label="Continuous Colors"
-          colorPalettes={colorPalettes?.quantitative}
+          colorPalettes={colorPalettes?.quantitative as any}
           setColorPalettes={(newPalette) =>
             handlePaletteChange(newPalette, "quantitative")
           }

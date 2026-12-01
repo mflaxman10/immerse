@@ -76,8 +76,8 @@ export const ColumnTable = React.memo<IColumnTable>(
     )
     const [sortDirection, setSortDirection] = useState(1)
 
-    const activeRowRef = useRef(null)
-    const tableRef = useRef(null)
+    const activeRowRef = useRef<any>(null)
+    const tableRef = useRef<any>(null)
 
     useEffect(() => {
       setActiveRowIndex(
@@ -131,7 +131,7 @@ export const ColumnTable = React.memo<IColumnTable>(
           setActiveRowIndex(activeRowIndex + 1)
         } else if (e.keyCode === KEYCODE.Enter) {
           if (displayedTableData[activeRowIndex]) {
-            onSelectRow(displayedTableData[activeRowIndex])
+            onSelectRow!(displayedTableData[activeRowIndex])
           }
         }
       },
@@ -164,8 +164,8 @@ export const ColumnTable = React.memo<IColumnTable>(
                 })}
                 key={`data-table-header-${index}`}
                 sort={sortKey === column.columnKey ? sortDirection : null}
-                onSortChange={(direction: number) =>
-                  sortData(column.columnKey, direction)
+                onSortChange={(direction: number | null) =>
+                  sortData(column.columnKey, direction!)
                 }
               >
                 {column.columnHeader || column.columnKey}

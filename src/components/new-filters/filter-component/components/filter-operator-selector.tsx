@@ -183,7 +183,7 @@ export default class FilterOperatorSelector extends PureComponent<
       this.state.inputFocused &&
       document.activeElement !== this.textInput?.current
     ) {
-      this.textInput.current.focus()
+      this.textInput.current?.focus()
     }
   }
 
@@ -192,17 +192,17 @@ export default class FilterOperatorSelector extends PureComponent<
 
   onFocus = (field: any) => (e: any) => {
     this.setState({ inputFocused: true })
-    this.props.onFocus(field, e.target.value)
-    this.props.onMenuClose()
+    this.props.onFocus?.(field, e.target.value)
+    this.props.onMenuClose?.()
   }
 
   onBlur = (field: any) => (e: any) => {
     this.setState({ inputFocused: false })
-    this.props.onBlur(field, e.target.value)
+    this.props.onBlur?.(field, e.target.value)
   }
 
   onChange = (field: any) => (e: any) => {
-    this.props.onChange(field, e.target.value)
+    this.props.onChange?.(field, e.target.value)
   }
 
   onKeyUp = () => (e: any) => {
@@ -210,12 +210,12 @@ export default class FilterOperatorSelector extends PureComponent<
       e.target.blur()
     }
     if (this.props.menuIsOpen) {
-      this.props.onMenuClose()
+      this.props.onMenuClose?.()
     }
   }
 
   onMenuSelect = (operatorName: any) => {
-    this.props.onMenuSelect(operatorName)
+    this.props.onMenuSelect?.(operatorName)
     if (operatorName === multiSelect.name) {
       this.props.openCategorySelectionModal()
     }
@@ -226,21 +226,21 @@ export default class FilterOperatorSelector extends PureComponent<
       return
     }
 
-    this.props.onMenuOpen()
+    this.props.onMenuOpen?.()
   }
 
   onAutosuggestClick = (field: any, value: any) => {
-    this.props.onAutosuggestClick(field, value)
+    this.props.onAutosuggestClick?.(field, value)
   }
 
   onInsertParameter = (field: any) => (fieldValue: any) => {
-    this.props.onChange(field, fieldValue, true)
+    this.props.onChange?.(field, fieldValue, true)
   }
 
   renderInput(field: any, defaultValue: any) {
     const showAutosuggest = Boolean(
       this.props.autosuggestField === field &&
-        this.props.autosuggestResults.length
+        this.props.autosuggestResults?.length
     )
     const showCaseSensitive = Boolean(
       this.props.optionName === contains.name ||
@@ -367,7 +367,7 @@ export default class FilterOperatorSelector extends PureComponent<
   }
 
   render() {
-    let selectedOption: Partial<FilterOperatorOption> = {}
+    let selectedOption: Partial<FilterOperatorOption> | undefined = {}
     let selectedOptionArgs: string[] = []
     if (this.props.optionName) {
       selectedOption = this.props.options.find(

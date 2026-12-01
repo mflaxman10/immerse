@@ -81,7 +81,7 @@ const sortContextTablesToTop = (
     .filter(
       (table) =>
         !contextTableNames.includes(table.name) &&
-        !contextTableNames.includes(table.dataSource)
+        !contextTableNames.includes(table.dataSource!)
     )
     .map(tableToSelectorItem)
 
@@ -128,9 +128,9 @@ const createTableOptionsFromMeta = defaultMemoize(
     }
 
     // Everything downstream expects this in a certain schema
-    // minimum set of properties is just a name property (TableResult)
-    tables = tables.map(({ table_name: name }) => ({
-      name
+    // minimum set of properties is just a name as string property (TableResult)
+    tables! = tables.map(({ table_name: name }): { name: string } => ({
+      name: name as string
     }))
 
     // sortContextTablesToTop expects contextTables to be an object

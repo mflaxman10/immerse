@@ -636,12 +636,12 @@ export function toggleOldFilter(name: string, enabled?: boolean) {
     ) as OldFilterMetadata | undefined
     if (filter) {
       const cfManager = services.get("crossfilter")
-      const cf = cfManager.getCrossfilterById(filter.crossfilterId)
+      const cf = cfManager.getCrossfilterById(filter.crossfilterId!)
       if (cf) {
         if (filter.appliesTo === "GLOBAL") {
-          cf.toggleGlobalFilter(filter.index, enabled)
+          cf.toggleGlobalFilter(filter.index!, enabled)
         } else {
-          cf.toggleFilter(filter.index, enabled)
+          cf.toggleFilter(filter.index!, enabled)
         }
       }
     }

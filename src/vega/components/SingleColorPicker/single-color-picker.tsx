@@ -101,7 +101,7 @@ const SingleColorPicker: FC<Props> = ({
       </div>
       <Popover isOpened={isPopupOpen} onClose={closePopup}>
         <SwatchPopup
-          colors={colorPalette}
+          colors={colorPalette ?? []}
           selectedColor={selectedColor}
           onSelectColor={handleSelectColor}
         />

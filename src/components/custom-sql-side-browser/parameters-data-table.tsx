@@ -29,20 +29,22 @@ const ParametersDataTable = ({ parameters = {}, onSelectRow }: any) => {
   return (
     <DataTable
       data={Object.keys(parameters).map((name) => parameters[name])}
-      dataHeaders={[
-        {
-          columnHeader: "Name",
-          columnKey: "name"
-        },
-        {
-          columnHeader: "Current Value",
-          columnKey: "value"
-        },
-        {
-          columnHeader: "Default",
-          columnKey: "defaultValue"
-        }
-      ]}
+      dataHeaders={
+        [
+          {
+            columnHeader: "Name",
+            columnKey: "name"
+          },
+          {
+            columnHeader: "Current Value",
+            columnKey: "value"
+          },
+          {
+            columnHeader: "Default",
+            columnKey: "defaultValue"
+          }
+        ] as any
+      }
       searchFieldLabel="Search parameters"
       filterTextColumnKey="name"
       onSelectRow={(parameter) => onSelectRow(`$\{${parameter.name}}`)}

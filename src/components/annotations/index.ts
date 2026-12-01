@@ -195,7 +195,8 @@ const mapDispatchToProps = (dispatch: any, { chartId }: Props) => ({
         text
       })
     ),
-  deleteAnnotation: (id: Annotation["id"]) => dispatch(deleteAnnotation(id)),
+  deleteAnnotation: (id: Annotation["id"]) =>
+    dispatch(deleteAnnotation(id as string)),
   positionAnnotation: (
     id: ChartAnnotation["id"],
     xOffset: NonNullable<ChartAnnotation["xOffset"]>,

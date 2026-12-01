@@ -34,8 +34,8 @@ export function buildMeasureDomain(
   const maxLocked = manualMax !== null && manualMax !== undefined
 
   let min =
-    scaleType === SCALE_TYPES.LOG && manualMin <= 0
-      ? calculateLogScaleMin(manualMin, manualMax ?? computed[1])
+    scaleType === SCALE_TYPES.LOG && (manualMin as number) <= 0
+      ? calculateLogScaleMin(manualMin, manualMax ?? computed![1])
       : manualMin
   let max = manualMax
 
@@ -98,9 +98,9 @@ export const getBoxPlotAutoScaling = (
         dataMax = measure0_max
       } else {
         whiskerMin = Math.min(whiskerMin, lowerWhisker)
-        whiskerMax = Math.max(whiskerMax, upperWhisker)
-        dataMin = Math.min(dataMin, measure0_min)
-        dataMax = Math.max(dataMax, measure0_max)
+        whiskerMax = Math.max(whiskerMax!, upperWhisker)
+        dataMin = Math.min(dataMin!, measure0_min)
+        dataMax = Math.max(dataMax!, measure0_max)
       }
     }
   }

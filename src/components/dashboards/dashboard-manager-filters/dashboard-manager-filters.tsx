@@ -121,19 +121,19 @@ function getCurrentFilterView(
   filterViews: FilterView[],
   database: string,
   username: string
-) {
+): FilterView {
   const savedDashboardsMgnFilters = getDMFilterParsedAll()
   const filtersForDatabaseAndUser =
     savedDashboardsMgnFilters[database]?.[username]
-  return filtersForDatabaseAndUser &&
-    filtersForDatabaseAndUser.views &&
-    filtersForDatabaseAndUser.views.length &&
-    filtersForDatabaseAndUser.currentFilterView
+  return (filtersForDatabaseAndUser &&
+  filtersForDatabaseAndUser.views &&
+  filtersForDatabaseAndUser.views.length &&
+  filtersForDatabaseAndUser.currentFilterView
     ? filterViews.find(
         (fv: { filterViewName: any }) =>
           fv.filterViewName === filtersForDatabaseAndUser.currentFilterView
       )
-    : defaultView
+    : defaultView) as FilterView
 }
 
 /**

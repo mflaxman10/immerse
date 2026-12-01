@@ -20,10 +20,10 @@ import {
 
 import "./AnnotationsControls.scss"
 
-const mapStateToProps = ({ annotations }: AnnotationState) => {
+const mapStateToProps = ({ annotations }: { annotations: AnnotationState }) => {
   return {
-    isAnnotationsEnabled: annotations.enabled,
-    isEditModeEnabled: annotations.editMode
+    isAnnotationsEnabled: annotations?.enabled,
+    isEditModeEnabled: annotations?.editMode
   }
 }
 

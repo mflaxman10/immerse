@@ -245,8 +245,8 @@ export const JoinManagerModal = () => {
       joinType,
       leftJoinKey: (columnMetadataA as ColumnMetadata | null)?.value,
       rightJoinKey: (columnMetadataB as ColumnMetadata | null)?.value,
-      leftTable: sourceA,
-      rightTable: sourceB,
+      leftTable: sourceA!,
+      rightTable: sourceB!,
       leftDatabase: currentDatabase,
       rightDatabase: currentDatabase
     }
@@ -273,7 +273,7 @@ export const JoinManagerModal = () => {
       dispatch(
         createJoinDataSource({
           joins: [joinUpdates],
-          name,
+          name: name!,
           chartId,
           layerId,
           rightColumnType: (columnMetadataB as ColumnMetadata).type,
@@ -481,8 +481,12 @@ export const JoinManagerModal = () => {
               <JoinConditionSelector
                 onSelect={onJoinConditionSelect}
                 selectedValue={joinCondition}
-                leftType={(columnMetadataA as ColumnMetadata | null)?.type}
-                rightType={(columnMetadataB as ColumnMetadata | null)?.type}
+                leftType={
+                  (columnMetadataA as ColumnMetadata | null)?.type as string
+                }
+                rightType={
+                  (columnMetadataB as ColumnMetadata | null)?.type as string
+                }
               />
             </div>
           )}

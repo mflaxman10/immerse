@@ -269,7 +269,7 @@ export default class Line2ChartRenderer extends PureComponent<Props, {}> {
           this.dcAdapter.destroy()
         }
         const { dataSources, baseCrossfilter, querySpec } = nextProps
-        this.dcAdapter.init(
+        this.dcAdapter!.init(
           dataSources,
           baseCrossfilter,
           querySpec,
@@ -297,7 +297,7 @@ export default class Line2ChartRenderer extends PureComponent<Props, {}> {
   }
 
   chartRef: React.MutableRefObject<HTMLDivElement | null> = { current: null }
-  dcAdapter: DcAdapter = null
+  dcAdapter: DcAdapter | null = null
   lineChart: any = null
   hasChanges = false
   width = 0

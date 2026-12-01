@@ -209,8 +209,8 @@ type GroupableColumn = {
 export const isGroupableCategorical = (column: GroupableColumn) =>
   // This fixes the problem of array columns being filtered out, but will there be other side effects?
   // !column.is_array &&
-  ((TEXT_TYPES as any)[column.type] && column.is_dict) ||
-  (BOOL_TYPES as any)[column.type] ||
+  ((TEXT_TYPES as any)[column.type!] && column.is_dict) ||
+  (BOOL_TYPES as any)[column.type!] ||
   isIntegerType(column.type)
 
 export const isGroupableNumeric = (column: GroupableColumn) =>

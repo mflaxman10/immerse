@@ -122,7 +122,7 @@ const submitDashboardFilter = async (
         source,
         dataExpression,
         type,
-        getTypeCategory(type),
+        getTypeCategory(type) as any,
         { dataTypeIsArray: is_array }
       )
       await dispatch(
@@ -142,7 +142,7 @@ const submitDashboardFilter = async (
       source,
       dataExpression,
       type,
-      getTypeCategory(type),
+      getTypeCategory(type) as any,
       { dataTypeIsArray: is_array }
     )
     await dispatch(
@@ -203,7 +203,7 @@ const submitPreFilter = (
         activeRow.source,
         column,
         activeRow.type,
-        getTypeCategory(activeRow.type),
+        getTypeCategory(activeRow.type) as any,
         { dataTypeIsArray: activeRow.is_array }
       )
       dispatch(
@@ -228,7 +228,7 @@ const submitPreFilter = (
         activeRow.source,
         column,
         activeRow.type,
-        getTypeCategory(activeRow.type),
+        getTypeCategory(activeRow.type) as any,
         { dataTypeIsArray: activeRow.is_array }
       )
       dispatch(setChartFilter(filter, chartId, layerId, newName))

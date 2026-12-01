@@ -66,7 +66,7 @@ export const PaletteMappingCustomizeMenu = ({
     (state: AppState) => state.sharedSettingsImport.selectedDashboardId
   )
 
-  const joinSource = useJoinFromParameter(dataSource)
+  const joinSource = useJoinFromParameter(dataSource!)
   const dataSourceTitle = joinSource?.name || dataSource
 
   const { priorityMappings, otherMappings } = groupPaletteMappings({

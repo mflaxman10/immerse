@@ -47,11 +47,11 @@ const ImportLocalFile: FC<ImportLocalFileProps> = ({
     "" | "multiFileGeo" | "singleFileGeo" | "standard" | "parquet"
   >("")
   const [disableSourceTypeField, setDisableSourceTypeField] = useState(false)
-  const [sourceType, setSourceType] = useState(null)
+  const [sourceType, setSourceType] = useState<any>(null)
   const params = useParams()
   const history = useHistory()
-  const dropzoneRef = useRef(null)
-  const myDropzone = useRef(null)
+  const dropzoneRef = useRef<any>(null)
+  const myDropzone = useRef<any>(null)
 
   const addedFileHandler = useCallback((_file: File) => setFileAdded(true), [])
   const successHandler = useCallback(
@@ -157,7 +157,10 @@ const ImportLocalFile: FC<ImportLocalFileProps> = ({
         (doesShapeHaveError(uploadedFilenames) as unknown) as string
       )
     } else {
-      await submitLocalFileConnector(uploadedFilenames, sourceType.value)
+      await submitLocalFileConnector(
+        uploadedFilenames,
+        (sourceType as any).value
+      )
       pushImportPreviewRoute(history, params)
     }
   }

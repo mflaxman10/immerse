@@ -36,7 +36,7 @@ interface OwnProps {
 const mapStateToProps = (state: AppState, { tabId }: OwnProps) => ({
   database: getDatabase(state),
   tabName: tabDisplayName(state?.dashboard?.tabs?.[tabId]),
-  canDeleteTab: Object.keys(state.dashboard.tabs).length > 1
+  canDeleteTab: Object.keys(state.dashboard.tabs ?? {}).length > 1
 })
 
 const mapDispatchToProps = (
@@ -80,11 +80,11 @@ const Tab: FC<Props> = ({
   canDeleteTab,
   restrictViewing
 }) => {
-  const menuIconRef = useRef(null)
+  const menuIconRef = useRef<any>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuOffset, setMenuOffset] = useState(0)
-  const tabRef = useRef(null)
-  const nameRef = useRef(null)
+  const tabRef = useRef<any>(null)
+  const nameRef = useRef<any>(null)
   const [nameEditable, setNameEditable] = useState(false)
 
   useEffect(() => {
@@ -126,8 +126,8 @@ const Tab: FC<Props> = ({
         const selection = window.getSelection()
         const range = document.createRange()
         range.selectNodeContents(nameRef.current)
-        selection.removeAllRanges()
-        selection.addRange(range)
+        selection?.removeAllRanges()
+        selection?.addRange(range)
       }, 0)
     }
   }
@@ -171,7 +171,7 @@ const Tab: FC<Props> = ({
       // Determine mouse position
       const clientOffset = monitor.getClientOffset()
       // Get pixels to the left
-      const hoverClientX = clientOffset.x - hoverBoundingRect.left
+      const hoverClientX = clientOffset!.x - hoverBoundingRect.left
 
       // Only perform the move when the mouse has crossed half of the items width
       if (dragIndex < hoverIndex && hoverClientX < hoverMiddleX) {
@@ -182,7 +182,7 @@ const Tab: FC<Props> = ({
         return
       }
 
-      onMoveTab(dragIndex, hoverIndex)
+      onMoveTab?.(dragIndex, hoverIndex)
       ;(item as any).index = hoverIndex
     }
   })

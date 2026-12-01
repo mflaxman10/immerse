@@ -67,7 +67,7 @@ const TextInputSelect = ({
   getOptionLabel?: (option: ListOption) => any
   getOptionValue?: (option: ListOption) => any
 }) => {
-  const textInput = useRef(null)
+  const textInput = useRef<any>(null)
   const [selectedOptionIndex, setSelectedOptionIndex] = useState(-1)
   const [popoverPosition, setPopoverPosition] = useState<
     PopoverPosition | undefined

@@ -69,8 +69,8 @@ const MapComponent: FC<Props> = ({
   layerData,
   events
 }) => {
-  const [viewPort, setViewPort] = useState(null)
-  const mapDivRef = useRef(null)
+  const [viewPort, setViewPort] = useState<any>(null)
+  const mapDivRef = useRef<any>(null)
 
   const pointLayer = {
     id: "overlay",
@@ -79,7 +79,7 @@ const MapComponent: FC<Props> = ({
     paint: { "raster-opacity": 0.85, "raster-fade-duration": 0 }
   }
 
-  const [imageBounds, setImageBounds] = useState(null)
+  const [imageBounds, setImageBounds] = useState<any>(null)
 
   const updateImageBounds = (bounds: any) => {
     const { lonMin, lonMax, latMin, latMax } = bounds
@@ -104,7 +104,7 @@ const MapComponent: FC<Props> = ({
     const viewport = new WebMercatorViewport({ width, height })
     updateImageBounds(dataBounds)
 
-    const { lonMin, lonMax, latMin, latMax } = dataBounds
+    const { lonMin, lonMax, latMin, latMax } = dataBounds!
     const { longitude, latitude, zoom } = viewport.fitBounds(
       [
         [lonMin, latMin],

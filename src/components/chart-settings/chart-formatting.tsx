@@ -37,12 +37,12 @@ const ChartFormatting = ({
       {allowMeasureDateFormatting && (
         <DateFormatting
           selectors={measures}
-          onDateFormat={onMeasureFormat}
+          onDateFormat={onMeasureFormat as any}
           formatType="date"
         />
       )}
       <DateFormatting
-        onDateFormat={onDimensionFormat}
+        onDateFormat={onDimensionFormat as any}
         multiSource={multiSource}
         selectors={dimensions}
       />

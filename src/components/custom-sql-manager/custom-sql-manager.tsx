@@ -109,7 +109,7 @@ const CustomSQLManager = ({
   const [expressionScope, setExpressionScope] = useState(
     customSQLExpressionScope || "LOCAL"
   )
-  const [confirmationModalType, setConfirmationModalType] = useState(null)
+  const [confirmationModalType, setConfirmationModalType] = useState<any>(null)
   const [loading, setLoading] = useState(false)
   const [displayNameError, setDisplayNameError] = useState<string | null>(null)
 
@@ -192,7 +192,7 @@ const CustomSQLManager = ({
 
   const primaryAction =
     customSQLExpression && showInUseWarning
-      ? () => setConfirmationModalType(CONFIRMATION_MODAL_TYPES.MODIFY)
+      ? () => setConfirmationModalType(CONFIRMATION_MODAL_TYPES.MODIFY!)
       : validateSQL
 
   const onClickApply = () => {
@@ -221,11 +221,11 @@ const CustomSQLManager = ({
                 onClick={() => {
                   if (parameterId) {
                     setConfirmationModalType(
-                      CONFIRMATION_MODAL_TYPES.DELETE_SHARED
+                      CONFIRMATION_MODAL_TYPES.DELETE_SHARED!
                     )
                   } else if (globalExpressionId) {
                     setConfirmationModalType(
-                      CONFIRMATION_MODAL_TYPES.DELETE_GLOBAL
+                      CONFIRMATION_MODAL_TYPES.DELETE_GLOBAL!
                     )
                   }
                 }}
@@ -358,7 +358,8 @@ function mapStateToProps(state: any) {
   const parameterDefinition =
     parameterName && (getParameterDefinitions(state) as any)[parameterName]
   const parameterUsage =
-    (parameterName && makeGetParameterUsage(state)(parameterName)) || new Set()
+    (parameterName && makeGetParameterUsage(state as never)(parameterName)) ||
+    new Set()
   const chart = state.charts[state.ui.customSQLManagerProps.chartId]
   const clearSelectorsOnDelete =
     chart &&
@@ -470,7 +471,7 @@ function mapStateToProps(state: any) {
         CustomSQLTypes.CUSTOM_SQL_FILTER,
         CustomSQLTypes.CUSTOM_SQL_EDIT_GLOBAL
       ].includes(customSQLType),
-    isAllowedDisplayName: makeIsAllowedDisplayName(state)(
+    isAllowedDisplayName: makeIsAllowedDisplayName(state as never)(
       parameterDefinition?.name
     ),
 

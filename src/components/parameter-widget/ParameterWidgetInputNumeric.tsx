@@ -73,7 +73,7 @@ const ParameterWidgetInputNumeric = ({
   const submitLocalValue = useCallback(() => {
     const newValue = validatedValue(localValue, min, max)
     if (newValue === null) {
-      resetToDefaultValue()
+      ;(resetToDefaultValue as any)()
     } else {
       setValue(newValue)
     }

@@ -47,7 +47,7 @@ const histogramMigrator = (
         sourceChart,
         newChartId,
         multiSourceMap.layerId,
-        dimensionIndex,
+        dimensionIndex as number,
         isXAxis
       )
     )
@@ -58,7 +58,7 @@ const histogramMigrator = (
       migrateMeasure(
         measure,
         newChartId,
-        getLayerId(measure.multiSourceIndex, multiSourceMap),
+        getLayerId(measure.multiSourceIndex, multiSourceMap) as string,
         getSelectorIndex("measure", measure.multiSourceIndex, multiSourceMap),
         sourceChart,
         true
@@ -81,7 +81,7 @@ const histogramMigrator = (
     await dispatch(
       setMeasureMarkColor(
         newChartId,
-        getLayerId(undefined, multiSourceMap),
+        getLayerId(undefined, multiSourceMap) as string,
         0,
         sourceChart.color.val[0]
       )

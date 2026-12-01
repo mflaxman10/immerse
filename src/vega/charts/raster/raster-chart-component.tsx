@@ -61,7 +61,7 @@ const RasterChartComponent: FC<Props> = ({
     defaultBounds = { lonMin, lonMax, latMin, latMax }
   }
 
-  const [bounds, setBounds] = useState<VegaMapBounds>(defaultBounds)
+  const [bounds, setBounds] = useState<VegaMapBounds | null>(defaultBounds)
 
   function updateFilter(_shapesJSON: any, sortedShapes: any) {
     const filterName = `chart${chartId}-shapes`

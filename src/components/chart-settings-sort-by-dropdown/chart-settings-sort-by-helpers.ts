@@ -67,7 +67,7 @@ export const buildSortByMeasures = (
 }
 
 export const buildSortByDimensions = (dimensions: any) =>
-  Object.keys(dimensions).reduce((sortByDimensions, key) => {
+  Object.keys(dimensions).reduce((sortByDimensions: any[], key) => {
     if (dimensions[key] && key !== "color" && dimensions[key].length) {
       dimensions[key].forEach((dim: any) => {
         const isCusomSql = dim.type === CUSTOM_SQL_SELECTOR_TYPE

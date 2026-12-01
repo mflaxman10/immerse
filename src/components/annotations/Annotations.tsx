@@ -719,7 +719,7 @@ const Annotations: FC<Props> = ({
   // handle clicking the delete annotation button
   const handleDeleteClick: MouseEventHandler = (e) => {
     e.stopPropagation()
-    deleteAnnotation(deleteAnnotationId)
+    deleteAnnotation(deleteAnnotationId ?? undefined)
     setDeleteAnnotationId(null)
   }
 

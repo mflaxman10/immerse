@@ -376,7 +376,7 @@ const addMapConfigColumns = (query: string, mapConfig: PointMapSettings) => {
     .map((f) => {
       return {
         type: "expr",
-        expr: column(f.field)
+        expr: column((f as any).field)
       }
     })
   return ast
@@ -415,7 +415,7 @@ const parseLocation = (mapConfig: MapSettings) => {
   // These are the field aliases to use in the vega spec
   let latFieldName = "y"
   let lonFieldName = "x"
-  if (mapConfig.latField.type === "point") {
+  if (mapConfig.latField?.type === "point") {
     // Remove the point field
     const pointIndex = queryAST.columns.findIndex((c) => c === latColumnExpr)
     queryAST.columns.splice(pointIndex, 1)
@@ -512,12 +512,12 @@ export const useVegaChart = (
   mapConfig: MapSettings,
   viewState: MapViewState
 ) => {
-  const [vegaSpec, setVegaSpec] = useState(null)
-  const [error, setError] = useState(null)
+  const [vegaSpec, setVegaSpec] = useState<any>(null)
+  const [error, setError] = useState<any>(null)
   const [loading, setLoading] = useState(false)
 
   const [colorDomain, domainError, domainLoading] = useDomain(
-    mapConfig.colorField,
+    mapConfig.colorField as ChartField,
     mapConfig.query,
     100
   )
@@ -553,8 +553,12 @@ export const useVegaChart = (
           } else {
             // All configured fields, and anything we've added as part of location
             return [colorField, geomField]
-              .filter((f) => Boolean(f) && (f.active === undefined || f.active))
-              .map((f) => f.field)
+              .filter(
+                (f) =>
+                  Boolean(f) &&
+                  ((f as any).active === undefined || (f as any).active)
+              )
+              .map((f) => (f as any).field)
           }
         }
         case ChartTypes.LINE_MAP: {
@@ -569,8 +573,12 @@ export const useVegaChart = (
           } else {
             // All configured fields, and anything we've added as part of location
             return [colorField, geomField, sizeField]
-              .filter((f) => Boolean(f) && (f.active === undefined || f.active))
-              .map((f) => f.field)
+              .filter(
+                (f) =>
+                  Boolean(f) &&
+                  ((f as any).active === undefined || (f as any).active)
+              )
+              .map((f) => (f as any).field)
           }
         }
         case ChartTypes.POINT_MAP:
@@ -582,8 +590,12 @@ export const useVegaChart = (
             colorField
           } = mapConfig as PointMapSettings
           const configFields = [colorField, latField, lonField, sizeField]
-            .filter((f) => Boolean(f) && (f.active === undefined || f.active))
-            .map((f) => f.field)
+            .filter(
+              (f) =>
+                Boolean(f) &&
+                ((f as any).active === undefined || (f as any).active)
+            )
+            .map((f) => (f as any).field)
           // Add em if we have em
           if (latFieldName && lonFieldName) {
             configFields.push(latFieldName, lonFieldName)
@@ -619,12 +631,16 @@ export const useVegaChart = (
     )
 
     const includeSampleRatio =
-      resultCount && resultCount > mapConfig.settings.renderLimit
+      resultCount && resultCount > (mapConfig.settings.renderLimit as number)
     const sampleRatio = includeSampleRatio
-      ? mapConfig.settings.renderLimit
+      ? (mapConfig.settings.renderLimit as number)
       : null
     const dataSpec = getDataSpec(chartKey, optimizedQuery, sampleRatio)
-    const sizeSpec = getSizeSpec(chartKey, mapConfig.sizeField, mapConfig)
+    const sizeSpec = getSizeSpec(
+      chartKey,
+      mapConfig.sizeField as ChartField,
+      mapConfig
+    )
     const colorSpec = getColorSpec(chartKey, mapConfig, colorDomain)
     const markType =
       chartKey === LAYER_TYPE.POINT ? "symbol" : getDataFormat(chartKey)
@@ -641,7 +657,7 @@ export const useVegaChart = (
         y: [se[1], nw[1]]
       })
       .mark(
-        markType,
+        markType as string,
         dataSpec.name,
         getMarkProperties({
           mapConfig,

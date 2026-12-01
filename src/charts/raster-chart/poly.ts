@@ -52,7 +52,7 @@ function getPolyColorBlock(
   colorMeasure: any,
   groupby: any,
   opacity: any,
-  type: any,
+  _type: any,
   colorDomain: any,
   legendOpen: any,
   legendLocked: any,

@@ -134,7 +134,7 @@ export const updateViewState = (
         setFilters.add(lonKey)
 
         filter = boundingBoxFilter(
-          layerSpec.latMeasure.table,
+          layerSpec.latMeasure.table!,
           layerSpec.table,
           layerSpec.latMeasure.value,
           layerSpec.lonMeasure.value,
@@ -153,7 +153,7 @@ export const updateViewState = (
         setFilters.add(geoKey)
 
         filter = boundingBoxGeoFilter(
-          layerSpec.geoMeasure.table,
+          layerSpec.geoMeasure.table!,
           layerSpec.table,
           layerSpec.geoMeasure.value,
           layerSpec.geoMeasure.type as DataType,

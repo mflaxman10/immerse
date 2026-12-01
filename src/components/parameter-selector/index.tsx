@@ -20,7 +20,7 @@ import ParameterManagerIcon from "components/svg-icons/icon-parameter-manager"
 import "./parameter-selector.scss"
 
 const mapStateToProps = (state: any) => {
-  const parameterDefinitions = getUserFacingParameterDefinitions(state)
+  const parameterDefinitions = getUserFacingParameterDefinitions(state as never)
   const getParameterValue = makeGetParameterValue(state)
   const parametersWithCurrentValues = Object.values(parameterDefinitions).map(
     (definition) => ({

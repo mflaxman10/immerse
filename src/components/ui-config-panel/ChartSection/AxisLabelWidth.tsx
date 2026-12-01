@@ -47,10 +47,10 @@ const AxisLabelWidth: FC<Props> = ({ labelSettings, setLabelSettings }) => {
           max={MAX_AXIS_TRUNCATION_VALUE}
           aria-labelledby="continuous-slider"
           value={truncationValue as number}
-          onChange={(e: React.ChangeEvent<{}>, value: number | number[]) =>
+          onChange={(_e: React.ChangeEvent<{}>, value: number | number[]) =>
             setTruncationValue(value as number)
           }
-          onChangeCommitted={(e, value) => {
+          onChangeCommitted={(_e, value) => {
             // This will rerender the chart, so only fire when user has released slider
             setLabelTruncationSettings(value as number)
           }}

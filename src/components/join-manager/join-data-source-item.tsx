@@ -14,7 +14,7 @@ export const JoinDataSourceItem = ({ item }: { item: ExtendedOption }) => {
   const dispatch = useDispatch()
   const { parameter, label } = item
 
-  const joinDataSource = useJoinFromParameter(parameter)
+  const joinDataSource = useJoinFromParameter(parameter as string)
   return (
     <div
       className="autocomplete-dropdown-item-content item-with-actions"

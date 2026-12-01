@@ -72,7 +72,8 @@ const mapStateToProps = (
 
   const chartDimensionSettings = (CHART_DEFS as any)[chart.type]
     .dimensionSettings
-  const measureSettings = chartDimensionSettings?.measures?.[measureIndex]
+  const measureSettings =
+    chartDimensionSettings?.measures?.[measureIndex as number]
 
   const columnsMeta = [
     ...getParameterizedCustomSqlMetadata(
@@ -87,7 +88,7 @@ const mapStateToProps = (
     ),
     ...enhanceColumnMetadata(
       state.dashboard.dataSources[table?.name || ""]?.columnMetadata,
-      table?.name
+      table?.name as any
     )
   ]
     .sort((a, b) => a.value.localeCompare(b.value))

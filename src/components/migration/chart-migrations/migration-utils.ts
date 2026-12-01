@@ -207,11 +207,11 @@ export const migrateChartBinningInfo = (
       if (!isElastic) {
         minmax = sourceChart.dimensions.reduce(
           ([min, max], dim) => [
-            ![undefined, null].includes(dim.currentLowValue)
-              ? Math.min(comparableValue(dim.currentLowValue), min)
+            ![undefined, null].includes(dim.currentLowValue as any)
+              ? Math.min(comparableValue(dim.currentLowValue as any), min)
               : min,
-            ![undefined, null].includes(dim.currentHighValue)
-              ? Math.max(comparableValue(dim.currentHighValue), max)
+            ![undefined, null].includes(dim.currentHighValue as any)
+              ? Math.max(comparableValue(dim.currentHighValue as any), max)
               : max
           ],
           [Infinity, -Infinity]
@@ -244,7 +244,7 @@ export const migrateChartBinningInfo = (
       await dispatch(
         setChartBin(newChartId, {
           ...createNumericScaleSettings(),
-          numOfBins,
+          numOfBins: numOfBins as number,
           manualMin: comparableValue(minmax[0]),
           manualMax: comparableValue(minmax[1])
         })
@@ -278,7 +278,7 @@ export const migrateParameterizedCustomSqlDimension = (
   const parameterName = dimension.value?.match(varExtractRegex)[1] || null
 
   if (table && parameterName) {
-    const { columnMetadata } = makeGetParameterValueObject(getState())(
+    const { columnMetadata } = (makeGetParameterValueObject as any)(getState())(
       parameterName
     )
 
@@ -305,7 +305,7 @@ export const migrateChartDimension = (
   sourceChart: ChartState,
   newChartId: string,
   layerId: string,
-  dimensionIndex: number,
+  dimensionIndex: number | null,
   isXAxis: boolean
 ) => async (dispatch: Function, getState: Function) => {
   const table =
@@ -458,13 +458,13 @@ const migrateParameterizedCustomSqlMeasure = (
   newChartId: string,
   layerId: string,
   newMeasureIndex: number | null,
-  sourceChart: ChartState,
+  _sourceChart: ChartState,
   measureName: BarMeasureName,
   additionalMetadata: Record<string, any> = {}
 ) => (dispatch: any, getState: any) => {
   const parameterName = measure.value?.match(varExtractRegex)[1] || null
   if (parameterName) {
-    const { columnMetadata } = makeGetParameterValueObject(getState())(
+    const { columnMetadata } = (makeGetParameterValueObject as any)(getState())(
       parameterName
     )
 
@@ -525,7 +525,7 @@ export const migrateMeasure = (
         layerId,
         measureName,
         newMeasureIndex,
-        createCustomSqlExpression(table, measure.value, measure.label)
+        createCustomSqlExpression(table as string, measure.value, measure.label)
       )
     )
   } else {
@@ -533,7 +533,7 @@ export const migrateMeasure = (
       ? process(measure.value, { trackUsage: false })
       : measure.value
     const measureColumn = getState().dashboard.dataSources[
-      table
+      table as string
     ]?.columnMetadata?.find((c: Column) => c.value === processedMeasureValue)
     const measureOption =
       measure.aggType !== "Count"
@@ -659,13 +659,13 @@ export const migrateDimensionsExtents = (
     highestDimensionVal =
       dimension.currentHighValue !== null &&
       (highestDimensionVal === null ||
-        dimension.currentHighValue > (highestDimensionVal as any))
+        (dimension.currentHighValue as any) > (highestDimensionVal as any))
         ? comparableValue(dimension.currentHighValue)
         : highestDimensionVal
     lowestDimensionVal =
       dimension.currentLowValue !== null &&
       (lowestDimensionVal === null ||
-        dimension.currentLowValue < (lowestDimensionVal as any))
+        (dimension.currentLowValue as any) < (lowestDimensionVal as any))
         ? comparableValue(dimension.currentLowValue)
         : lowestDimensionVal
   }
@@ -806,9 +806,9 @@ export const migrateSelectorsFormatting = (
       ? measure.dateFormat
       : null
     if (isPrimaryAxis && !axisFormats.primary) {
-      axisFormats.primary = format
+      axisFormats.primary = format as string | null
     } else if (isSecondaryAxis && !axisFormats.secondary) {
-      axisFormats.secondary = format
+      axisFormats.secondary = format as string | null
     }
   }
   if (axisFormats.primary) {
@@ -832,7 +832,7 @@ export const migrateSelectorsFormatting = (
     await dispatch(
       setBaseDimensionFormat(
         newChartId,
-        firstDimension.numberFormat || fallbackDimensionNumberFormat
+        (firstDimension.numberFormat || fallbackDimensionNumberFormat) as string
       )
     )
   }

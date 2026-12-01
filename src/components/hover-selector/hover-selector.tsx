@@ -91,7 +91,7 @@ const HoverSelector: FC<Props> = ({
   actions
 }) => {
   const [showPopup, setShowPopup] = useState(false)
-  const [activeRow, setActiveRow] = useState(null)
+  const [activeRow, setActiveRow] = useState<any>(null)
 
   const removeColumn = (column: PopupColumnType) => {
     actions.removeColumn(column)
@@ -115,7 +115,7 @@ const HoverSelector: FC<Props> = ({
   const onValueChange = (column: PopupColumnType) => {
     if(column) {
       addColumn(column)
-      setActiveRow(column)
+      setActiveRow(column!)
     }
     closePopup()
   }

@@ -29,7 +29,7 @@ const ParameterWidgetInputGeneric = ({
     if (inputValue) {
       setValue(inputValue)
     } else {
-      resetToDefaultValue()
+      ;(resetToDefaultValue as any)()
       // Reset won't necessarily change the value prop, so manually re-sync
       // the input with redux.
       setInputValue(value)

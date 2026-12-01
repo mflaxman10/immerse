@@ -30,7 +30,10 @@ type ContainerHeightAndWidth = {
 }
 
 const getRangeChartSize = (
-  containerRef = {
+  containerRef: {
+    offsetHeight: number
+    offsetWidth: number
+  } | null = {
     offsetHeight: 0,
     offsetWidth: 0
   }
@@ -44,7 +47,10 @@ const getRangeChartSize = (
 }
 
 const getFocusChartSize = (
-  containerRef = {
+  containerRef: {
+    offsetHeight: number
+    offsetWidth: number
+  } | null = {
     offsetHeight: 0,
     offsetWidth: 0
   },
@@ -114,7 +120,7 @@ export default class Line2Component extends PureComponent<Props, {}> {
           getXAxisDimension(querySpec.dimensions, ms.index)
         )
       : [getXAxisDimension(querySpec.dimensions)]
-    ).filter((d) => !d.autobin && !d.extract)
+    ).filter((d: any) => !d.autobin && !d.extract)
     if (dimensions.length === 0) {
       // autobinning already; no need to switch to it
       return false
@@ -123,7 +129,7 @@ export default class Line2Component extends PureComponent<Props, {}> {
     if (!extent) {
       // if not provided an extent, assume we're clearing the extent instead
       extent = dimensions
-        .map((d) => [
+        .map((d: any) => [
           d.currentLowValue || d.min_val,
           d.currentHighValue || d.max_val
         ])
@@ -135,7 +141,7 @@ export default class Line2Component extends PureComponent<Props, {}> {
 
     if (extent && extent[0] instanceof Date) {
       const binningToggles = filterTimeBinOption(extent)
-      return !dimensions.every((d) => binningToggles.includes(d.timeBin))
+      return !dimensions.every((d: any) => binningToggles.includes(d.timeBin))
     }
     return false
   }
@@ -242,7 +248,7 @@ export default class Line2Component extends PureComponent<Props, {}> {
             rangeChartIsVisible: this.rangeChartIsVisible,
             addLineChart: this.addLineChart,
             removeLineChart: this.removeLineChart,
-            containerRef: this.containerRef.current,
+            containerRef: this.containerRef.current as HTMLElement,
             dcAdapter: this.focusChartDcAdapter,
             setFocusChartExtent: this.setFocusChartExtent,
             setFocusChartExtentAndClearFilter: this
@@ -278,7 +284,7 @@ export default class Line2Component extends PureComponent<Props, {}> {
               ...rangeChartSize,
               addLineChart: this.addLineChart,
               removeLineChart: this.removeLineChart,
-              containerRef: this.containerRef.current,
+              containerRef: this.containerRef.current as HTMLElement,
               setFocusChartExtent: this.setFocusChartExtent,
               clearFocusChartExtent: this.clearFocusChartExtent,
               setFocusChartExtentAndClearFilter: this

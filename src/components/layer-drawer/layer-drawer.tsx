@@ -37,7 +37,7 @@ export const LayerDrawer: FC<ILayerDrawerProps> = ({
   const currentZoomLevel = useSelector(
     ({ charts }: any) => charts[chartId]?.mapZoomCenter?.zoom
   )
-  const drawerRef = useRef(null)
+  const drawerRef = useRef<HTMLDivElement>(null)
 
   const RasterChart = Services.get("dc").getChart(dcFlag)
 

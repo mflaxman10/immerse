@@ -98,7 +98,7 @@ const MeasuresToCompare: FC<OwnProps> = ({
               className="mark-types-input"
               disabled={!sizeMeasure.linkedTimeLagId}
               onButtonClick={(mode: TimeLagMode) => {
-                onMeasureModeChange(sizeMeasure.linkedTimeLagId, mode)
+                onMeasureModeChange(sizeMeasure.linkedTimeLagId as string, mode)
               }}
               buttons={[
                 {

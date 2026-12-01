@@ -91,7 +91,7 @@ export const numberFormatOptions = [
 
 const getFormatName = (format: any) => {
   const optionMatched = numberFormatOptions.filter(
-    (option) => option.value === format
+    (option: any) => option.value === format
   )[0]
   return optionMatched ? optionMatched.label : format
 }
@@ -137,7 +137,10 @@ export default function ChartNumberFormat({
                   return option.label.slice(0, -1) // enter edit mode and remove last character on backspace
                 }}
                 placeholder={"Enter a format or select a preset"}
-                filterOptions={function filterOptions(options, search) {
+                filterOptions={function filterOptions(
+                  options: any,
+                  search: any
+                ) {
                   const lowercaseSearch = search.toLowerCase()
                   return options.filter(
                     (option: any) =>
@@ -167,19 +170,21 @@ export default function ChartNumberFormat({
                     )
                   }
                 }}
-                createFromSearch={function createFromSearch(options, search) {
-                  if (
-                    search.length === 0 ||
-                    contains(
-                      search,
-                      options.map((option) => option.label)
-                    )
-                  ) {
-                    return null
-                  } else {
-                    return { label: search, value: search, example: "" }
-                  }
-                }}
+                createFromSearch={
+                  function createFromSearch(options: any, search: any) {
+                    if (
+                      search.length === 0 ||
+                      contains(
+                        search,
+                        options.map((option: any) => option.label)
+                      )
+                    ) {
+                      return null
+                    } else {
+                      return { label: search, value: search, example: "" }
+                    }
+                  } as any
+                }
                 onValueChange={function onValueChange(option) {
                   const value = option && option.value
                   onValueChangeWithFormat(value, measure.index)

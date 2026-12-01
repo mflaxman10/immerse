@@ -590,7 +590,7 @@ const VegaChartComponent: FC<Props> = ({
       layersLegendData?.length ? (
         <LayersLegend
           chartId={id}
-          pinned={pinned}
+          pinned={pinned as boolean}
           onPin={() => onToggleLegendPinning(!pinned)}
           invertTopnLegend={invertTopnLegend}
           layersLegendData={layersLegendData}
@@ -598,14 +598,14 @@ const VegaChartComponent: FC<Props> = ({
         />
       ) : null}
       <BaselineMenu
-        primaryMeasureDomain={primaryMeasureDomain}
+        primaryMeasureDomain={primaryMeasureDomain as MeasureDomain}
         setManualPrimaryMeasureDomainMin={onPrimaryMeasureDomainMinChange}
         clearManualPrimaryMeasureDomainMin={onPrimaryMeasureDomainMinClear}
-        primaryMeasureTitle={primaryMeasureTitle}
-        secondaryMeasureDomain={secondaryMeasureDomain}
+        primaryMeasureTitle={primaryMeasureTitle as string}
+        secondaryMeasureDomain={secondaryMeasureDomain as MeasureDomain}
         setManualSecondaryMeasureDomainMin={onSecondaryMeasureDomainMinChange}
         clearManualSecondaryMeasureDomainMin={onSecondaryMeasureDomainMinClear}
-        secondaryMeasureTitle={secondaryMeasureTitle}
+        secondaryMeasureTitle={secondaryMeasureTitle as string}
         scaleType={scaleType}
       />
       <ChartTooltip

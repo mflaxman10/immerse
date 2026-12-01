@@ -72,7 +72,7 @@ const NumericalSlider: FC<Props> = ({
   }
   const setCurrentValueIfValid = (v: string) => {
     setCurrentTextInputValue(v)
-    if (Number(v) >= min && Number(v) <= max) {
+    if (Number(v) >= (min as number) && Number(v) <= (max as number)) {
       if (textInputStep && textInputStep === "any") {
         setCurrentValueAndFire(Number(v))
       } else if (!textInputStep && v.match(/^\d+$/)) {
@@ -89,7 +89,7 @@ const NumericalSlider: FC<Props> = ({
   }, [value])
 
   useEffect(() => {
-    fire.current = debounce(onChange, DEBOUNCE_INTERVAL)
+    fire.current = debounce(onChange as any, DEBOUNCE_INTERVAL)
   }, [onChange])
 
   // The `key` field on the Slider forces the Slider to get destroyed/recreated

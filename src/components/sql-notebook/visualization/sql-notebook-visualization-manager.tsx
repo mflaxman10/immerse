@@ -43,7 +43,7 @@ export const SqlNotebookVisualizationManager = ({
     if (resultData && charts) {
       const selectedChartIsValid = charts
         .map((chart) => chart.type)
-        .includes(selectedChart?.type)
+        .includes(selectedChart?.type as any)
       if ((charts?.length && !selectedChart) || !selectedChartIsValid) {
         const recommended = recommendChart(charts, resultData)
         setSelectedChart(recommended)
@@ -59,7 +59,7 @@ export const SqlNotebookVisualizationManager = ({
   const availableFields = useMemo(
     () =>
       resultData
-        ? aggregateFieldsByType(resultData.fields)
+        ? aggregateFieldsByType(resultData.fields!)
         : aggregateFieldsByType([]),
     [resultData]
   )

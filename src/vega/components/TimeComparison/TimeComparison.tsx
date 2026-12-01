@@ -135,7 +135,7 @@ const TimeComparisonComponent: FC<Props> = ({
   }
 
   const timeLagOptions = [
-    ...timeLagOptionsMap[binSettings.timeUnit as BinnedTimeUnit]
+    ...(timeLagOptionsMap[binSettings.timeUnit as BinnedTimeUnit] ?? [])
   ]
   if (timeLagSettings) {
     timeLagOptions.unshift({ label: "Remove", value: "" })

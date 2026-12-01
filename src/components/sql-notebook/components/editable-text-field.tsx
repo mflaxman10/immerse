@@ -45,7 +45,7 @@ export const EditableTextField = forwardRef(
 
     const submit = () => {
       if (text !== editedText) {
-        onSubmit(editedText)
+        onSubmit(editedText!)
       }
       setEditing(false)
       onEdit?.(false)

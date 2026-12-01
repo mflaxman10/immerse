@@ -26,4 +26,4 @@ const mapDispatchToProps = {
   showModal
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(BulkActions)
+export default connect(mapStateToProps, mapDispatchToProps)(BulkActions as any)

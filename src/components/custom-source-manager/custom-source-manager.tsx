@@ -78,7 +78,7 @@ const CustomSourceManager = ({
         name: sourceName,
         defaultValue: expression
       }
-      delete newCustomSource.pending
+      delete (newCustomSource as any).pending
 
       actions.submitCustomSource(chartId, layerId, newCustomSource)
     } catch (e) {
@@ -203,7 +203,7 @@ const mapStateToProps = (state: any) => {
     customSource,
     layerId,
     customSQLError: customSQLFilterError,
-    customSources: makeGetParametersOfType(state)(ParameterTypes.TABLE)
+    customSources: makeGetParametersOfType(state as never)(ParameterTypes.TABLE)
   }
 }
 

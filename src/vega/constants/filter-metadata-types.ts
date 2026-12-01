@@ -146,7 +146,7 @@ export function buildDashboardCohortFilterMetadata(
     name,
     enabled,
     simpleModeEnabled,
-    dataSources: [cohortDimension.dataSource],
+    dataSources: [cohortDimension.dataSource as string],
     filter
   }
 }

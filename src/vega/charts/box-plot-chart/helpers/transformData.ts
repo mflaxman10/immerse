@@ -41,7 +41,7 @@ export const transformData = (
         ...d,
         categoricalColor: getSavedColorOrDefault(
           d.dimension0,
-          topNOptions,
+          topNOptions!,
           paletteMapping
         ),
         dimension

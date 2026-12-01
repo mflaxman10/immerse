@@ -54,8 +54,8 @@ const EditCrossLink: FC<Props> = ({
   const [sourceB, setSourceB] = useState(crossLink.sourceB)
 
   const joinDataSources = useSelector((state: any) => state.joinDataSources)
-  const joinDataSourceA = useJoinFromParameter(sourceA)
-  const joinDataSourceB = useJoinFromParameter(sourceB)
+  const joinDataSourceA = useJoinFromParameter(sourceA!)
+  const joinDataSourceB = useJoinFromParameter(sourceB!)
 
   const sourceADisplay = joinDataSourceA?.name ?? sourceA
   const sourceBDisplay = joinDataSourceB?.name ?? sourceB

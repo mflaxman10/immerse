@@ -48,10 +48,10 @@ const MaxLegendWidth: FC<Props> = ({ chartSettings, setChartSettings }) => {
           max={MAX_LEGEND_WIDTH_VALUE}
           aria-labelledby="continuous-slider"
           value={widthValue as number}
-          onChange={(e: React.ChangeEvent<{}>, value: number | number[]) =>
+          onChange={(_e: React.ChangeEvent<{}>, value: number | number[]) =>
             setWidthValue(value as number)
           }
-          onChangeCommitted={(e, value) => {
+          onChangeCommitted={(_e, value) => {
             // This will rerender the chart, so only fire when user has released slider
             setLegendWidth(value as number)
           }}

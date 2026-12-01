@@ -11,7 +11,7 @@ type DeferredPromise<DeferType> = {
 
 // Ripped off from: https://dev.to/vicnovais/creating-a-deferred-promise-hook-in-react-39jh
 export function useDeferredPromise<DeferType>() {
-  const deferRef = useRef<DeferredPromise<DeferType>>(null)
+  const deferRef = useRef<DeferredPromise<DeferType> | null>(null)
 
   const defer = () => {
     const deferred = {} as DeferredPromise<DeferType>

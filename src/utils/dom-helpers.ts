@@ -12,7 +12,7 @@ export const createDomRectFromElements = (
   elements
     .filter((e) => Boolean(e))
     .forEach((e, i) => {
-      const { top, left, bottom, right } = e.getBoundingClientRect()
+      const { top, left, bottom, right } = e!.getBoundingClientRect()
       if (i === 0) {
         allBoundingBoxes = {
           top,

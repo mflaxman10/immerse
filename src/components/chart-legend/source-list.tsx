@@ -62,7 +62,7 @@ const SourceList = ({
           {...{
             palette: paletteItems,
             chartType: chartTypeItems,
-            dataValues
+            dataValues: dataValues ?? undefined
           }}
         />
       </SourceListItem>

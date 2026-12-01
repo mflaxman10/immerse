@@ -120,7 +120,7 @@ export const topNQuerySpec = (
         dimension.type === CUSTOM_SQL_SELECTOR_TYPE
           ? `(${dimension.sql})`
           : dimension.column?.value
-      const dataType = dimension.column?.type
+      const dataType = dimension.column?.type as any
 
       // create a filter for static values
       let filter: Filter | null =
@@ -212,40 +212,6 @@ export const buildDefaultCustomizableTopNOptions = (
     type: "ordinal"
   }
 })
-
-/**
- * Given an array of color values and top-n options, any colors that are
- * explicitly used in the options will be moved to the front of the color array
- * so they will only be "reused" after all of the colors have been exhausted.
- * @param colorMap A map of color name to color
- * @param colors An array of colors
- * @param options Top-n options
- * @returns A new array of colors
- */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const reorderColorScale = (
-  colorMap: Record<string, string>,
-  colors: string[],
-  options: VegaCustomizableTopNOptions
-): string[] => {
-  const newColors: string[] = []
-  colors = [...colors]
-
-  const moveColor = (datum: VegaCustomizableTopNItem) => {
-    const idx = colors.indexOf(colorMap[datum.color] || datum.color)
-    if (idx >= 0) {
-      newColors.push(colors.splice(idx, 1)[0])
-    }
-  }
-  if (options.staticValues) {
-    options.staticValues.sort((a, b) => a.order - b.order).forEach(moveColor)
-  }
-  if (options.dynamicValues) {
-    options.dynamicValues.forEach(moveColor)
-  }
-
-  return [...newColors, ...colors]
-}
 
 /**
  * Updates available color pool based on the assigned colors, static value colors and dynamic value's assigned color
@@ -579,6 +545,6 @@ export const shouldInvertTopNLegendOrder = (
  */
 export const topNLegendSort = (invertSort: boolean) => {
   return function sort(a: { order?: number }, b: { order?: number }) {
-    return invertSort ? b.order - a.order : a.order - b.order
+    return invertSort ? b.order! - a.order! : a.order! - b.order!
   }
 }

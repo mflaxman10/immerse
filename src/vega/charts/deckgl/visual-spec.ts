@@ -142,7 +142,7 @@ function buildPointmapVisualSpec(
     popupColumns = hoverColumns.map(({ label, format }, i) => ({
       key: keys[i],
       label,
-      format
+      format: format as string
     }))
   }
 
@@ -170,7 +170,7 @@ function buildLinemapVisualSpec(
     popupColumns = hoverColumns.map(({ label, format }, i) => ({
       key: keys[i],
       label,
-      format
+      format: format as string
     }))
   }
 
@@ -206,7 +206,7 @@ function buildChoroplethVisualSpec(
     popupColumns = hoverColumns.map(({ label, format }, i) => ({
       key: keys[i],
       label,
-      format
+      format: format as string
     }))
   }
 

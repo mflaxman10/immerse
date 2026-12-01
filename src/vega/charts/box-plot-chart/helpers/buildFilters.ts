@@ -94,7 +94,7 @@ export const buildFilters = (
             if (datum.dimension0 === null) {
               if (value.op === "=") {
                 return [
-                  nullFilter(table, dataSource, columnExpression, columnType, {
+                  nullFilter(table!, dataSource, columnExpression, columnType, {
                     extract,
                     dataTypeIsArray
                   })
@@ -102,7 +102,7 @@ export const buildFilters = (
               } else {
                 return [
                   notNullFilter(
-                    table,
+                    table!,
                     dataSource,
                     columnExpression,
                     columnType,
@@ -117,7 +117,7 @@ export const buildFilters = (
 
             return [
               simpleFilter(
-                table,
+                table!,
                 dataSource,
                 columnExpression,
                 columnType,

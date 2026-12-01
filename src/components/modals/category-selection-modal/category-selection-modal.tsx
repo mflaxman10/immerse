@@ -80,7 +80,7 @@ export class CategorySelectionModal extends PureComponent<Props, State> {
       excludeNulls: true,
       ignoredDashboardFilters: [
         (this.props?.onApplyAction as ApplyToFilterOptions)?.filterName
-      ]
+      ] as any
     })
     document.addEventListener("keypress", this.listenForEnter)
   }
@@ -165,7 +165,7 @@ export class CategorySelectionModal extends PureComponent<Props, State> {
         excludeNulls: true,
         ignoredDashboardFilters: [
           (this.props.onApplyAction as ApplyToFilterOptions)?.filterName
-        ]
+        ] as any
       })
     })
   done = () => {

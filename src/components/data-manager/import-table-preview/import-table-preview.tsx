@@ -64,9 +64,11 @@ const ImportTablePreview: FC<ImportTablePreviewProps> = ({
           <PreviewHeader
             tableName={useImportTableName()}
             updateTableName={updateTableName}
-            metrics={buildTablePreviewMetrics({
-              columns: importerData?.row_set?.row_desc?.length
-            })}
+            metrics={
+              buildTablePreviewMetrics({
+                columns: importerData?.row_set?.row_desc?.length
+              }) as any
+            }
             tableComment={useIsAppend() ? tableComment : undefined}
           />
           <ImportTablePreviewActionsHeader

@@ -59,8 +59,9 @@ export function reduceAggAndAliasMapPopupColumns(
     ) {
       const hscMeasure = hsc as Measure
       // measures are in hoverSelected columns
-      columns[i] =
-        type === "linemap" ? getLinemapMeasure(hscMeasure) : hscMeasure.name
+      columns[i] = (type === "linemap"
+        ? getLinemapMeasure(hscMeasure)
+        : hscMeasure.name) as string
       if (
         hsc.type === "STR" &&
         hscMeasure.name === SELECTOR_ASSIGNMENTS.COLOR

@@ -121,7 +121,7 @@ export const mapStateToProps = () => {
     dataSourcesSelector,
     omnifiltersSelector,
     (id, dataSources, omnifilters) =>
-      getFiltersAppliedToChart(id, dataSources, omnifilters, true),
+      getFiltersAppliedToChart(id, dataSources as string[], omnifilters, true),
     { equal: shallowEqualArrays }
   )
 

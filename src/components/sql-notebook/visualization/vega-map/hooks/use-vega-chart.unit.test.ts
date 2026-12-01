@@ -89,7 +89,7 @@ describe("useVegaChart", () => {
       )
 
       expect(result.current.error).toBeNull()
-      const spec = result.current.vegaSpec
+      const spec = result.current.vegaSpec!
       // Should limit original query
       expect(spec.data[0].sql).toMatch(rasterQueryLimitExpression())
       expect(spec.marks.length).toBe(1)
@@ -117,12 +117,12 @@ describe("useVegaChart", () => {
 
       // Waits for a result, gets domains/etc asynchronously
       await waitFor(() => {
-        expect(result.current.vegaSpec.data.length).toBe(2)
+        expect(result.current.vegaSpec!.data.length).toBe(2)
         expect(queryAsyncSpy).toHaveBeenCalledTimes(1)
       })
 
       expect(result.current.error).toBeNull()
-      const spec = result.current.vegaSpec
+      const spec = result.current.vegaSpec!
       expect(spec.marks.length).toBe(1)
       const mark = spec.marks[0]
       expect(mark.properties.height).toBe(3) // No size measure
@@ -159,7 +159,7 @@ describe("useVegaChart", () => {
       })
 
       expect(result.current.error).toBeNull()
-      const spec = result.current.vegaSpec
+      const spec = result.current.vegaSpec!
       expect(spec.marks.length).toBe(1)
       const mark = spec.marks[0]
       expect(mark.properties.height).toBe(3) // No size measure
@@ -202,7 +202,7 @@ describe("useVegaChart", () => {
       })
 
       expect(result.current.error).toBeNull()
-      const spec = result.current.vegaSpec
+      const spec = result.current.vegaSpec!
       // Query, color data, size data
       expect(spec.data.length).toBe(3)
       expect(spec.marks.length).toBe(1)
@@ -245,11 +245,11 @@ describe("useVegaChart", () => {
       await waitFor(() => {
         expect(queryAsyncSpy).toHaveBeenCalled()
         expect(result.current.vegaSpec).not.toBeNull()
-        expect(result.current.vegaSpec.data.length).toBe(2)
+        expect(result.current.vegaSpec!.data.length).toBe(2)
       })
 
       expect(result.current.error).toBeNull()
-      const spec = result.current.vegaSpec
+      const spec = result.current.vegaSpec!
 
       // Data + size stats, no color data tho
       expect(spec.data.length).toBe(2)
@@ -295,7 +295,7 @@ describe("useVegaChart", () => {
       )
 
       expect(result.current.error).toBeNull()
-      let spec = result.current.vegaSpec
+      let spec = result.current.vegaSpec!
       // Should limit original query
       expect(spec.data[0].sql).toMatch(rasterQueryLimitExpression())
       expect(spec.marks.length).toBe(1)
@@ -327,10 +327,10 @@ describe("useVegaChart", () => {
       })
       await waitFor(() => {
         expect(queryAsyncSpy).toHaveBeenCalled()
-        expect(result.current.vegaSpec.data.length).toBe(2)
+        expect(result.current.vegaSpec!.data.length).toBe(2)
       })
 
-      spec = result.current.vegaSpec
+      spec = result.current.vegaSpec!
       const newMark = spec.marks[0]
       expect(newMark.properties.height).toBe(3) // No size measure
       // Color data should exist
@@ -355,7 +355,7 @@ describe("useVegaChart", () => {
       )
 
       expect(result.current.error).toBeNull()
-      const spec = result.current.vegaSpec
+      const spec = result.current.vegaSpec!
       // Should limit original query
       expect(spec.data[0].sql).toMatch(rasterQueryLimitExpression())
       // Order is stripped out
@@ -423,7 +423,7 @@ describe("useVegaChart", () => {
       )
 
       expect(result.current.error).toBeNull()
-      const spec = result.current.vegaSpec
+      const spec = result.current.vegaSpec!
       // For polygon layer these should be polys
       expect(spec.data[0].format).toBe("polys")
       expect(spec.marks[0].type).toBe("polys")
@@ -450,7 +450,7 @@ describe("useVegaChart", () => {
         }
       )
       expect(result.current.error).toBeNull()
-      let spec = result.current.vegaSpec
+      let spec = result.current.vegaSpec!
       expect(spec.marks[0].properties.strokeColor).toBe("#FFFFFF")
       expect(spec.marks[0].properties.strokeWidth).toBe(1)
 
@@ -465,7 +465,7 @@ describe("useVegaChart", () => {
         vs: viewState
       })
       expect(result.current.error).toBeNull()
-      spec = result.current.vegaSpec
+      spec = result.current.vegaSpec!
       expect(spec.marks[0].properties.strokeWidth).toBe(0)
     })
   })

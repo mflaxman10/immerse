@@ -71,7 +71,7 @@ const VegaChartFormatSelector: FC<Props> = ({
   const [menuIsOpen, setMenuIsOpen] = useState(wrapperMenuIsOpen)
   const [options, setOptions] = useState(baseOptions)
   const [menuIndex, setMenuIndex] = useState(0)
-  const inputRef = useRef(null)
+  const inputRef = useRef<any>(null)
 
   useEffect(() => {
     setSearchText("")
@@ -108,7 +108,7 @@ const VegaChartFormatSelector: FC<Props> = ({
           (option && option.hint && option.hint.includes(searchText)) ||
           (option &&
             option.label.toLowerCase().includes(searchText.toLowerCase()))
-      )
+      ) as FormatOption[]
     )
   }, [baseOptions, format, searchText])
 

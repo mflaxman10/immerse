@@ -32,7 +32,7 @@ const mapStateToProps = (state: AppState) => {
   const selectedTabId = state?.dashboard?.selectedTabId
   const tabs = state?.dashboard?.tabs || {}
 
-  const nextTabIndex = tabs[selectedTabId]?.index + 1
+  const nextTabIndex = tabs[selectedTabId!]?.index + 1
   const nextTabId =
     Object.keys(tabs).find((id) => tabs[id]?.index === nextTabIndex) ||
     getFirstTabId(tabs)
@@ -79,7 +79,7 @@ const Tabs: FC<Props & { restrictViewing?: boolean }> = ({
   restrictViewing
 }) => {
   // Keep track of scroll position just to update tab menu position
-  const scrollContainerRef = useRef(null)
+  const scrollContainerRef = useRef<any>(null)
   const [scrollPosition, setScrollPosition] = useState(0)
 
   const onScrollTabContainer = () =>
@@ -136,7 +136,7 @@ const Tabs: FC<Props & { restrictViewing?: boolean }> = ({
                     index,
                     containerScrollPosition: scrollPosition,
                     onMoveTab,
-                    restrictViewing
+                    restrictViewing: Boolean(restrictViewing)
                   }}
                 />
               ))

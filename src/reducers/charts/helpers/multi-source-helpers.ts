@@ -16,7 +16,7 @@ import { ChartState } from "reducers/charts/charts-reducer-types"
 
 // Given an input seekIndex, returns a function that will robustly match it against an inputIndex
 const matchIndex = (seekIndex: MultiSourceIndex) => (
-  inputIndex: MultiSourceIndex
+  inputIndex: MultiSourceIndex | undefined
 ): boolean =>
   (typeof inputIndex === "undefined" ? "0" : String(inputIndex)) ===
   String(seekIndex)

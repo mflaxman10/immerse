@@ -112,9 +112,9 @@ const ParameterWidget: FC<Props> = ({
     disabled: Boolean(hide || readOnly)
   }
 
-  const joinDataSource = useJoinFromParameter(source)
+  const joinDataSource = useJoinFromParameter(source!)
   let input = <ParameterWidgetInputGeneric {...commonInputProps} />
-  const columnData = columnValues[source]?.[column]
+  const columnData = columnValues[source!]?.[column!]
 
   switch (type) {
     case ParameterTypes.COLUMN:
@@ -122,7 +122,8 @@ const ParameterWidget: FC<Props> = ({
         <ParameterWidgetColumnDropdown
           {...{
             ...commonInputProps,
-            resetValue
+            resetValue,
+            source: source as string
           }}
         />
       )
@@ -132,11 +133,13 @@ const ParameterWidget: FC<Props> = ({
         <ColumnValueDropdown
           {...{
             ...commonInputProps,
-            options: (columnData?.distinctValues || []).map(({ col }) => ({
+            options: (columnData?.distinctValues || []).map(({ col }: any) => ({
               value: col,
               label: `${col}`
             })),
-            queryForOptions: getDistinctColumnValues
+            queryForOptions: getDistinctColumnValues,
+            source: source as string,
+            column: column as string
           }}
         />
       )
@@ -190,10 +193,10 @@ const ParameterWidget: FC<Props> = ({
           {!hide && !readOnly && (
             <ParameterWidgetMenu
               {...{
-                menuOptions,
+                menuOptions: menuOptions as any,
                 menuOpen,
                 closeMenu,
-                showMenu,
+                showMenu: Boolean(showMenu),
                 toggleMenu
               }}
             />
@@ -212,7 +215,7 @@ const ParameterWidget: FC<Props> = ({
           {...{
             linked,
             toggleLinked,
-            disabled: hide
+            disabled: Boolean(hide)
           }}
         />
       )}

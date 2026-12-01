@@ -21,7 +21,7 @@ const EditInput = ({
   loading: boolean
 }) => {
   const [value, setValue] = useState(savedValue || "")
-  const textareaRef = useRef(null)
+  const textareaRef = useRef<any>(null)
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter") {

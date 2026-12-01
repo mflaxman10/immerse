@@ -80,7 +80,7 @@ const DashboardTopPanelTitle: FunctionComponent<DashboardTopPanelTitleProps> = (
       : []
   }, [parameterSetIDs, sets])
 
-  const parameterDefinedInSet = isParameterDefinedInSet({ parameters })
+  const parameterDefinedInSet = isParameterDefinedInSet({ parameters } as never)
 
   const updateDashboardNameIfValid = useCallback(
     (newTitle: string) => {
@@ -236,7 +236,7 @@ const DashboardTopPanelTitle: FunctionComponent<DashboardTopPanelTitleProps> = (
                 popoverOrientation: PopoverOrientation.BOTTOM,
                 scrollingElements: [
                   document.getElementById("dashboard-container")
-                ]
+                ] as HTMLElement[]
               },
               inputProps: {
                 id: DASHBOARD_TITLE_INPUT_ID,

@@ -11,8 +11,8 @@ const canvasContext = canvas.getContext("2d")
  * @returns the width of the text
  */
 export function getTextWidth(text: string, font = "9px inherit"): number {
-  canvasContext.font = font
-  return canvasContext.measureText(text).width
+  canvasContext!.font = font
+  return canvasContext!.measureText(text).width
 }
 
 function splitLongWord(word: string, maxWidth: number, font: string): string[] {

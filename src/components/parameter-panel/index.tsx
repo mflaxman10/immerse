@@ -34,12 +34,14 @@ import "./parameter-panel.scss"
 import { setHideHiddenParameterSet } from "../parameters/actions"
 
 const mapStateToProps = (state: any) => {
-  const getParameterHide = makeGetParameterHide(state)
-  const parameterSetNames = makeGetParametersInSet(state)()
+  const getParameterHide = makeGetParameterHide(state as never)
+  const parameterSetNames = makeGetParametersInSet(state as never)()
   const parameterDefinitions = getParameterDefinitions(state)
   const paramSetId = getParameterSetIdForSelectedTab(state)
-  const paramSet = getParamSetById(state)(paramSetId)
-  const parameterIsVisibleInPanel = makeParameterIsVisibleInPanel(state)
+  const paramSet = getParamSetById(state as never)(paramSetId)
+  const parameterIsVisibleInPanel = makeParameterIsVisibleInPanel(
+    state as never
+  )
   return {
     parameterDefinitions,
     parameters: Object.values(
@@ -102,10 +104,10 @@ const ParameterPanel = ({
     a.name.localeCompare(b.name)
   )
   const shownParameters = sortedParameters.filter(
-    (param) => !getParameterHide(param.name)
+    (param) => !getParameterHide!(param.name)
   )
   const hiddenParameters = sortedParameters.filter((param) =>
-    getParameterHide(param.name)
+    getParameterHide!(param.name)
   )
 
   return (
@@ -163,7 +165,7 @@ const ParameterPanel = ({
                 href: "#",
                 onClick: (ev) => {
                   ev.preventDefault()
-                  toggleHideHiddenParameters(paramSetId, hideHiddenParameters)
+                  toggleHideHiddenParameters!(paramSetId, hideHiddenParameters)
                 }
               }}
             >

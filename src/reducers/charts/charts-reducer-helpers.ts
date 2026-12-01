@@ -284,7 +284,7 @@ export const getColorHexsUsedInChart = (chart: ChartState) =>
   chart.multiSources && Object.keys(chart.multiSources).length
     ? Object.keys(chart.color)
         .filter((msi) => chart.color[msi].isCustom)
-        .reduce((colorHexs, msi) => {
+        .reduce<any>((colorHexs, msi) => {
           const colorObj = chart.color[msi]
           const colorsUsedInSource = colorObj.customRange || colorObj.val || []
           return [...colorHexs, ...colorsUsedInSource]
@@ -304,7 +304,7 @@ export const getUsedColorSetCountsForChart = (
   const usedColorKeys = usedColorHexs.map(
     (hex) => (colorHexsToKeysMap as any)[hex]
   )
-  return usedColorHexs.reduce(
+  return usedColorHexs.reduce<any>(
     (colorCounts, hex) => {
       const colorKey = (colorHexsToKeysMap as any)[hex]
       const colorCount = ((colorCounts as any)[colorKey] || 0) + 1
@@ -353,7 +353,7 @@ export const getNextColorObjectForColorSet = (
   usedColorCounts: Record<string, any> = getUsedColorSetCountsForChart(
     chart,
     colorSet
-  )
+  )!
 ) => {
   const notAllColorKeysUsed =
     usedColorCounts.usedColorHexs.length < colorSetKeys.length

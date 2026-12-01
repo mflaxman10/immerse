@@ -30,15 +30,18 @@ type Props = {
 }
 
 const FilterSetsListItem: FC<Props> = (props) => {
-  const itemRef = useRef(null)
-  const nameRef = useRef(null)
+  const itemRef = useRef<any>(null)
+  const nameRef = useRef<any>(null)
   const [nameEditable, setNameEditable] = useState(false)
 
   const editFilterSetName = () => {
     setNameEditable(!nameEditable)
 
     if (nameEditable) {
-      props.renameFilterSet(props.filterSetId, nameRef.current.textContent)
+      props.renameFilterSet?.(
+        props.filterSetId as string,
+        nameRef.current.textContent
+      )
     }
 
     if (!nameEditable && window.getSelection) {
@@ -49,14 +52,17 @@ const FilterSetsListItem: FC<Props> = (props) => {
         const selection = window.getSelection()
         const range = document.createRange()
         range.selectNodeContents(nameRef.current)
-        selection.removeAllRanges()
-        selection.addRange(range)
+        selection?.removeAllRanges()
+        selection?.addRange(range)
       }, 0)
     }
   }
 
   const renameFilterSet = (e: any) =>
-    props.renameFilterSet(props.filterSetId, `${e.currentTarget.textContent}`)
+    props.renameFilterSet?.(
+      props.filterSetId as string,
+      `${e.currentTarget.textContent}`
+    )
 
   const cancelFilterSetRename = () => {
     if (nameEditable) {
@@ -68,7 +74,7 @@ const FilterSetsListItem: FC<Props> = (props) => {
   const selectFilterSet = () => {
     if (!nameEditable) {
       props.closeList()
-      props.selectFilterSet(props.filterSetId)
+      props.selectFilterSet(props.filterSetId as string)
     }
   }
 
@@ -142,7 +148,9 @@ const FilterSetsListItem: FC<Props> = (props) => {
           <div
             className="filter-set-item__button-container"
             data-testid="duplicate-filter-set-button"
-            onClick={() => props.duplicateFilterSet(props.filterSetId)}
+            onClick={() =>
+              props.duplicateFilterSet(props.filterSetId as string)
+            }
           >
             <IconDuplicateSolid className="filter-set-item__button filter-set-item__button--duplicate" />
           </div>
@@ -157,7 +165,7 @@ const FilterSetsListItem: FC<Props> = (props) => {
               className="filter-set-item__button filter-set-item__button--remove"
               data-testid="remove-filter-set-button"
               icon="remove_circle_outline"
-              onClick={() => props.deleteFilterSet(props.filterSetId)}
+              onClick={() => props.deleteFilterSet(props.filterSetId as string)}
             />
           </Tooltip>
         )}

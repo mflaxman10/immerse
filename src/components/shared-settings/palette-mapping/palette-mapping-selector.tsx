@@ -82,7 +82,7 @@ export const PaletteMappingSelector = ({
     } else if (layer?.dimensions?.color?.paletteMappingId) {
       return layer?.dimensions?.color?.paletteMappingId
     } else {
-      return layer.paletteMappingId
+      return layer?.paletteMappingId
     }
   }
   const selectedPaletteMappingId = isComboOrBoxPlotChart
@@ -115,7 +115,7 @@ export const PaletteMappingSelector = ({
     // Combo Adapter - dynamic values -> color definition for mapping
     return categoricalColorFromChart(
       chart,
-      selectedPaletteMapping,
+      selectedPaletteMapping as PaletteMapping,
       layerId,
       isMeasure
     )
@@ -200,8 +200,8 @@ export const PaletteMappingSelector = ({
         chartId,
         layerId,
         mapping: paletteMapping ?? getChartColor(),
-        dataSource,
-        column,
+        dataSource: dataSource as string,
+        column: column as string,
         name,
         isMeasure
       })
@@ -310,9 +310,9 @@ export const PaletteMappingSelector = ({
             <MenuSurfaceAnchor>
               <PaletteMappingCustomizeMenu
                 isDirty={isDirty}
-                table={table}
+                table={table as string}
                 dataSource={getSelectorDataSource()}
-                column={column}
+                column={column as string}
                 open={customizeOpen}
                 modalResponse={confirmWithModal}
                 saveCurrentMapping={async () => {
@@ -348,7 +348,9 @@ export const PaletteMappingSelector = ({
         {(selectedMapping || lastSelectedMapping) && (
           <div className="palette-mapping-selector__row">
             <PaletteMappingItemMenu
-              paletteMapping={selectedMapping ?? lastSelectedMapping}
+              paletteMapping={
+                (selectedMapping ?? lastSelectedMapping) as PaletteMapping
+              }
               isDirty={isDirty}
               onClear={handleClear}
               onSave={handleUpdate}
@@ -364,7 +366,7 @@ export const PaletteMappingSelector = ({
             onClose={() => {
               setImportMapping(undefined)
             }}
-            onConfirm={doImport}
+            onConfirm={(name) => doImport(name as string)}
             defaultName={`${importMapping.name} (copy)`}
             title="Import Mapping"
             createLabel="Import"
@@ -381,13 +383,13 @@ export const PaletteMappingSelector = ({
           <PaletteMappingNameModal
             open
             onClose={() => setNameModalOpen(false)}
-            onConfirm={handleSaveAsNew}
+            onConfirm={(name) => handleSaveAsNew(name as string)}
           />
         )}
         {deleteModalOpen && (
           <PaletteMappingDeleteModal
             open={deleteModalOpen}
-            mapping={selectedMapping ?? lastSelectedMapping}
+            mapping={(selectedMapping ?? lastSelectedMapping) as PaletteMapping}
             onClose={() => setDeleteModalOpen(false)}
             onConfirm={deleteMapping}
           />

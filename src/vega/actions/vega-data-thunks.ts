@@ -492,7 +492,7 @@ const vegaComboQueryThunk = (
                     allOthersGroupEnabled
                   } = getSentinelValue(
                     topNOptions,
-                    enabledTopNGroups,
+                    enabledTopNGroups as string[],
                     tableSpec
                   )
 

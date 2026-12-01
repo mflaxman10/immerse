@@ -97,10 +97,12 @@ const JoinColumnSelector = ({
           searchFieldPlaceholder="Search columns"
           filterCategoriesLabel="Data Filter Type:"
           searchFieldLabel=""
-          rowIconOptions={{
-            iconRenderer: (row: ColumnMetadataWithSelected) =>
-              row.isSelected ? <Icon icon="done" /> : null
-          }}
+          rowIconOptions={
+            {
+              iconRenderer: (row: ColumnMetadataWithSelected) =>
+                row.isSelected ? <Icon icon="done" /> : null
+            } as any
+          }
           shouldDisableRowSelection={(row: ColumnMetadataWithSelected) =>
             !isColumnJoinable(row, dataTypeFilter, joinableTypes)
           }

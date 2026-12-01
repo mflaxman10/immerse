@@ -563,7 +563,7 @@ export const optionsForDataType = (
   showNoneOption = false
 ) => {
   const { dataTypeIsArray, dataExpression } = getChildlessFilter(filter)
-  let opts = options[typeCategory(filter)] || []
+  let opts = options[typeCategory(filter) as any] || []
 
   if (dataTypeIsArray) {
     opts = arrayOptions
@@ -579,7 +579,7 @@ export const optionsForDataType = (
 
   // cannot run custom selection queries on non-dict encoded strings
   if (metadata && !filterIsDictEncoded(filter, metadata)) {
-    opts = opts.filter((option) => option.name !== multiSelect.name)
+    opts = opts.filter((option: any) => option.name !== multiSelect.name)
   }
 
   if (showNoneOption && opts.length > 1) {
@@ -591,7 +591,7 @@ export const optionsForDataType = (
 
 export const getInfoForOption = (optionName: any, filter: any) =>
   optionsForDataType(filter, undefined, true).find(
-    (op) => op.name === optionName
+    (op: any) => op.name === optionName
   )
 
 export const relativeOptionNameFromFilter = ({ start, end }: any) => {
@@ -700,8 +700,8 @@ export const buildAggregateDataExpression = (
   aggregateName: any,
   dataExpression: any
 ) => {
-  const { aggregateFunction } = aggregateOptions.find(
-    (option) => option.name === aggregateName
+  const { aggregateFunction } = (aggregateOptions as any).find(
+    (option: any) => option.name === aggregateName
   )
   return {
     value: dataExpression.value,
@@ -742,10 +742,10 @@ export const updatedFilterFromOption: any = (
     const aggregateOption = aggregateOptions.find(
       (option) => option.name === aggregate
     )
-    if ("dataType" in aggregateOption && aggregateOption.dataType) {
+    if ("dataType" in aggregateOption! && aggregateOption.dataType) {
       dataType = aggregateOption.dataType
     } else {
-      dataType = columnMetaData.find(
+      dataType = columnMetaData!.find(
         (metadata) =>
           getFullColumnName(metadata, "value") === dataExpression.value
       ).type

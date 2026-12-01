@@ -82,7 +82,7 @@ const VegaDataSelectionPanelLayer: FC<Props> = ({
   const displayName = joinDataSource?.name ?? dataSourceName
   const columns = enhanceColumnMetadata(
     columnMetadata[dataSourceName]?.columnMetadata || [],
-    dataSourceName
+    dataSourceName as any
   )
   const isDisabled = columns.length === 0
 

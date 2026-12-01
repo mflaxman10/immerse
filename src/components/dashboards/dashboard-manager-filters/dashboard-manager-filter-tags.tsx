@@ -28,10 +28,10 @@ const DashboardManagerFilterTags: FC<Props> = ({
   addFilterTag,
   removeFilterTag
 }) => {
-  const [selectedFilter, setSelectedFilter] = useState(null)
+  const [selectedFilter, setSelectedFilter] = useState<any>(null)
   const [scrollbarVisible, setScrollbarVisible] = useState(false)
 
-  const tagsWrapperRef = useRef(null)
+  const tagsWrapperRef = useRef<any>(null)
 
   // Handles styling to make room for scrollbar when present
   useEffect(() => {

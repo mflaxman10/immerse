@@ -208,7 +208,7 @@ const TopNComponent: FC<Props> = ({
         )
       )
     })
-    .sort(topNLegendSort(invertOrder))
+    .sort(topNLegendSort(invertOrder as boolean))
     .map((datum) => (
       <TopNItem
         canLock={canLock}
@@ -220,9 +220,18 @@ const TopNComponent: FC<Props> = ({
         value={datum.val}
         onToggle={(key) => actions.toggle(chartId, layerId, propertyName, key)}
         onLock={(key, color, itemVisible) =>
-          actions.lock(chartId, layerId, propertyName, key, color, !itemVisible)
+          actions.lock?.(
+            chartId,
+            layerId,
+            propertyName,
+            key,
+            color,
+            !itemVisible
+          )
         }
-        onUnlock={(key) => actions.unlock(chartId, layerId, propertyName, key)}
+        onUnlock={(key) =>
+          actions.unlock?.(chartId, layerId, propertyName, key)
+        }
         onChangeColor={(key, color) =>
           actions.changeColor(chartId, layerId, propertyName, key, color)
         }
@@ -282,7 +291,7 @@ const TopNComponent: FC<Props> = ({
                 checked={showAllOthersInLegend}
                 className="compact"
                 onChange={(e: FormEvent<HTMLInputElement>) => {
-                  actions.showAllOthersInLegend(
+                  actions.showAllOthersInLegend?.(
                     chartId,
                     layerId,
                     Boolean(e.currentTarget.checked)
@@ -298,7 +307,7 @@ const TopNComponent: FC<Props> = ({
                 checked={allowNullKeys}
                 className="compact"
                 onChange={(e: FormEvent<HTMLInputElement>) => {
-                  actions.allowNullKeys(
+                  actions.allowNullKeys?.(
                     chartId,
                     layerId,
                     Boolean(e.currentTarget.checked)
@@ -315,7 +324,7 @@ const TopNComponent: FC<Props> = ({
             step={1}
             value={options.n}
             onChange={(n: number) =>
-              actions.updateN(chartId, layerId, propertyName, n)
+              actions.updateN?.(chartId, layerId, propertyName, n)
             }
           />
           <div

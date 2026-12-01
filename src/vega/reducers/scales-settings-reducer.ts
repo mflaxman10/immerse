@@ -93,14 +93,14 @@ export default {
       const dataSelection = dataSelections[layerIndex]
       if (!dataSelection.measureTopNOptions) {
         dataSelection.measureTopNOptions = buildDefaultCustomizableTopNOptions(
-          dataSelection.table.name,
+          dataSelection.table?.name as string,
           layerIndex
         )
       }
       const measureOptions = dataSelection.measureTopNOptions
 
       if (measureOptions) {
-        dataSelection.measures.color.paletteMappingId = null
+        ;(dataSelection.measures.color as any).paletteMappingId = null
         measureOptions.dynamicValues = []
         measureOptions.palette = palette
       }
@@ -120,9 +120,9 @@ export default {
           isBaseDimCategoricalColoringChart(chart.type) &&
           !dataSelection.dimensions.color
         ) {
-          dataSelection.paletteMappingId = null
+          dataSelection.paletteMappingId = null as any
         } else {
-          dataSelection.dimensions.color.paletteMappingId = null
+          ;(dataSelection.dimensions.color as any).paletteMappingId = null
         }
         topNOptions.dynamicValues = []
         // Reset top color as well as any dynamic values set

@@ -52,7 +52,7 @@ const columnsSelector = ({ charts }: any, { chartId, layerId }: any) => {
   const chart = charts[chartId] as VegaComboChart
   const dataSelectionIndex = getLayerIndex(chart.dataSelections, layerId)
 
-  return chart.dataSelections[dataSelectionIndex].table.columns || []
+  return chart.dataSelections[dataSelectionIndex].table!.columns || []
 }
 
 const selectedPaletteMappingSelector = (
@@ -158,4 +158,7 @@ const mapDispatchToProps = (dispatch: any) => ({
   )
 })
 
-export default connect(mapStateToProps, mapDispatchToProps)(TopNComponent)
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps
+)(TopNComponent as any)

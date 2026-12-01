@@ -59,10 +59,10 @@ const TABS = {
         ref: React.ForwardedRef<CollapsibleResultRef>
       ) => {
         return (
-          <CollapsibleResult ref={ref} initExpanded={initExpanded}>
+          <CollapsibleResult ref={ref} initExpanded={initExpanded as any}>
             <SqlNotebookQueryResult
               view={QUERY_RESULT_VIEW_TYPE.TABLE}
-              cell={cell}
+              cell={cell as any}
               cellIndex={cellIndex}
             />
           </CollapsibleResult>
@@ -142,7 +142,7 @@ export const SqlNotebookAnalysisResultCell = ({
     dispatch(sqlNotebookSetInput(cellIndex, val))
   }
 
-  const isJsonInput = inputIsValidJSON(cell.input)
+  const isJsonInput = inputIsValidJSON(cell.input as string)
 
   const {
     formatInput,
@@ -150,7 +150,7 @@ export const SqlNotebookAnalysisResultCell = ({
     sqlFormatted,
     singleLineSqlMode,
     clearSqlFormatMode
-  } = useSqlFormatMode(unsavedInput, setUnsavedInput)
+  } = useSqlFormatMode(unsavedInput as string, setUnsavedInput)
 
   const partialQuerySelected = selectionValue && selectionValue !== unsavedInput
 
@@ -171,10 +171,14 @@ export const SqlNotebookAnalysisResultCell = ({
       dispatch(sqlNotebookExecute(selectionValue, cellIndex))
     } else {
       // Run everything and save
-      storeInputValue(unsavedInput)
+      storeInputValue(unsavedInput as string)
       // Fast forward = true if we have an IQ error in our cell
       dispatch(
-        sqlNotebookExecute(unsavedInput, cellIndex, Boolean(cell.iqError))
+        sqlNotebookExecute(
+          unsavedInput as string,
+          cellIndex,
+          Boolean(cell.iqError)
+        )
       )
       setSelectionValue("")
       setEditingSql(false)
@@ -196,8 +200,10 @@ export const SqlNotebookAnalysisResultCell = ({
     setUnsavedInput(cell.input)
   }, [cell.input])
 
-  const shownTabs = DEFAULT_TABS.filter((tab) => tab.show(cell, iqEnabled))
-  const { Component } = TABS[cell.activeTab] || shownTabs[0]
+  const shownTabs = DEFAULT_TABS.filter((tab) =>
+    tab.show(cell, iqEnabled as boolean)
+  )
+  const { Component } = TABS[cell.activeTab as ResultTabKey] || shownTabs[0]
 
   const onSelection = (editor: codemirror.Editor) => {
     // Needs timeout to prevent grabbing previous selection
@@ -244,7 +250,7 @@ export const SqlNotebookAnalysisResultCell = ({
       >
         <SqlNotebookEditor
           setActiveEditor={onSetActiveEditor}
-          inputValue={unsavedInput}
+          inputValue={unsavedInput as string}
           storeInputValue={(val) => {
             setUnsavedInput(val)
             clearSqlFormatMode()
@@ -284,7 +290,9 @@ export const SqlNotebookAnalysisResultCell = ({
         <div className="sql-notebook__cell__code__actions">
           <LinkButton
             text={`copy ${isJsonInput ? "json" : "sql"}`}
-            onClick={() => navigator.clipboard.writeText(unsavedInput)}
+            onClick={() =>
+              navigator.clipboard.writeText(unsavedInput as string)
+            }
           />
         </div>
       </section>
@@ -308,10 +316,10 @@ export const SqlNotebookAnalysisResultCell = ({
       </section>
       <section className="sql-notebook__cell__section">
         <Component
-          cell={cell}
+          cell={cell as any}
           cellIndex={cellIndex}
-          ref={collapsibleRef}
-          initExpanded={initExpanded}
+          ref={collapsibleRef as any}
+          initExpanded={initExpanded as any}
         />
       </section>
     </div>

@@ -87,8 +87,10 @@ const DataSelectionPanelComponent: FC<Props> = ({
 
     // See if we have a join data source here, otherwise use the table name raw
     const displayName =
-      findJoinDataSourceForParameter(dataSelection.table?.name, joinDataSources)
-        ?.name ?? dataSelection.table?.name
+      findJoinDataSourceForParameter(
+        dataSelection.table?.name as string,
+        joinDataSources
+      )?.name ?? dataSelection.table?.name
     return {
       label: `Layer ${layerIndex + 1}${
         dataSelection.table ? ` - ${displayName}` : ""

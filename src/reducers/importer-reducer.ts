@@ -505,7 +505,7 @@ export const reducers = {
     { newTableName: tablename }: { newTableName: string }
   ) => ({
     ...state,
-    tablename // BEWARE! Some references on this darn thing are `tableName` vs `tablename`!!
+    tablename // BEWARE! Some references on this darn thing are `tableName` vs `tablename`!
   }),
   [UPDATE_TABLE_COMMENT]: (state: any, { comment }: { comment: string }) => ({
     ...state,
@@ -697,7 +697,7 @@ export const reducers = {
       true
     )(stateAfterCleanedColName)
 
-    const listOfAllCleanHeaders = stateAfterUpdateColName.data.row_set.row_desc.map(
+    const listOfAllCleanHeaders = stateAfterUpdateColName.data.row_set!.row_desc.map(
       (header) => header.clean_col_name
     )
 
@@ -713,7 +713,7 @@ export const reducers = {
     // Our type info objects only set a subset of type properties, so merge them with the full type
     // info detected by the backend to preserve all the properties we didn't explicitly set.
     const newColumnType = {
-      ...state.data.row_set.row_desc[columnId].detected_col_type,
+      ...state.data.row_set!.row_desc[columnId].detected_col_type,
       ...value
     }
 

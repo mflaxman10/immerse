@@ -207,7 +207,7 @@ describe("dggs config model", () => {
 
     it("coerces numeric-string resolutions", () => {
       expect(
-        normalizeLegacyDggs({ system: "h3", resolution: "7" }).resolution
+        normalizeLegacyDggs({ system: "h3", resolution: "7" })!.resolution
       ).toBe(7)
     })
 
@@ -221,14 +221,14 @@ describe("dggs config model", () => {
         assignment: { type: "point", pointColumn: "geom" },
         geometry: { type: "materialized-column", column: "geom_h3" }
       })
-      expect(normalized.mode).toBe("materialized")
-      expect(normalized.cap).toBe(100)
-      expect(normalized.levels).toEqual({ min: 0, max: 10 })
-      expect(normalized.assignment).toEqual({
+      expect(normalized!.mode).toBe("materialized")
+      expect(normalized!.cap).toBe(100)
+      expect(normalized!.levels).toEqual({ min: 0, max: 10 })
+      expect(normalized!.assignment).toEqual({
         type: "point",
         pointColumn: "geom"
       })
-      expect(normalized.geometry).toEqual({
+      expect(normalized!.geometry).toEqual({
         type: "materialized-column",
         column: "geom_h3"
       })

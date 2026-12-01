@@ -848,7 +848,7 @@ export const buildFilterSql = (
         return `(${filter.sql})`
 
       case FILTER_TYPE_MULTISOURCE: {
-        const dataSourceTables = getTablesForDataSource(dataSource)
+        const dataSourceTables = getTablesForDataSource(dataSource as string)
         // drop empty fragments before joining — child filters that collapse
         // to nothing (e.g. skipped bbox clauses) must not leave dangling ANDs
         const fragments = buildFilterSql(

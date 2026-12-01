@@ -195,9 +195,9 @@ export const getMeasureLabel = (
     case "column_aggregate":
       return `${measure.aggregate} ${measure.column.value}`
     case TIME_LAG_EXPRESSION_TYPE:
-      return `LAG(${timeLagSettings.label}): ${getMeasureLabel(
-        measure.measure
-      )}`
+      return `LAG(${
+        (timeLagSettings as TimeLagSettings).label
+      }): ${getMeasureLabel(measure.measure)}`
     default:
       throw new Error("Unsupported measure expression type")
   }
@@ -219,7 +219,7 @@ export const getSelectorLabel = (
     case CUSTOM_SQL_SELECTOR_TYPE:
       return selector.name
     case TIME_LAG_EXPRESSION_TYPE:
-      return `LAG(${timeLagSettings.label}): ${getMeasureLabel(
+      return `LAG(${timeLagSettings!.label}): ${getMeasureLabel(
         selector.measure
       )}`
     case "column":

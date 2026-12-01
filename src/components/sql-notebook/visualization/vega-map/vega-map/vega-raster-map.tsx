@@ -64,7 +64,10 @@ export const VegaRasterMap = ({
 
   const getPopup = useMemo(() => {
     const getResultRow = (pixel: number[]) => {
-      const pixelCoords = { x: pixel[0], y: viewState.height - pixel[1] }
+      const pixelCoords = {
+        x: pixel[0],
+        y: (viewState.height as number) - pixel[1]
+      }
       Services.get("DbCon")
         .getResultRowForPixelAsync(
           mapId,
@@ -194,7 +197,7 @@ export const VegaRasterMap = ({
         onViewStateChange={(newView) => {
           setPopup(null)
           if (!error) {
-            setViewState(newView.viewState)
+            setViewState!(newView.viewState)
           }
         }}
         controller={!errorMessage}

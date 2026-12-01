@@ -28,7 +28,7 @@ const ParameterWidgetColumnDropdown = ({
   const optionsFilteredBySearchTerm =
     inputValue !== value
       ? options.filter((option) =>
-          option.value.toLowerCase().includes(inputValue.toLowerCase())
+          (option as any).value.toLowerCase().includes(inputValue.toLowerCase())
         )
       : options
 

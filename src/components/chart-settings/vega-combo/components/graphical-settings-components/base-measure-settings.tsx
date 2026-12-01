@@ -78,7 +78,7 @@ const mapStateToProps = (
     isBaseDimCategoricalColoringChart(chart.type) &&
     !dataSelection?.dimensions?.color &&
     !dataSelection?.measures?.color &&
-    Boolean(dataSelection?.dimensions?.xAxis?.length > 0)
+    Boolean(dataSelection?.dimensions?.xAxis?.length)
   const colorDimension = dataSelection?.dimensions.color
   const colorMeasure = dataSelection?.measures.color
   const showTableNameInMeasureHeader = chart.dataSelections.length > 1

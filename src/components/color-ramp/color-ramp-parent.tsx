@@ -16,7 +16,7 @@ const ColorRampParent: FC<IColorRampParentProps> = ({ chartId, colors }) => {
 
   useEffect(() => {
     const boundsArray = new Array(colors.length)
-    colors.forEach((val, i) => {
+    colors.forEach((_val, i) => {
       boundsArray[i] = i === 0 ? ["min", ""] : ["", ""]
     })
     dispatch(initializeColorRamps(chartId, boundsArray))

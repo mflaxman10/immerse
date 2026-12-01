@@ -33,7 +33,7 @@ export const CategoricalSummaryChart = ({
   const [vegaData, setVegaData] = useState<{ table: Array<any> }>()
   const [vegaSpec, setVegaSpec] = useState<TopLevelSpec>()
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
+  const [error, setError] = useState<any>(null)
   const { theme } = useImmerseUITheme()
 
   useEffect(() => {

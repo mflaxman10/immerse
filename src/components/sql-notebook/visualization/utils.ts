@@ -220,7 +220,7 @@ export const recommendChart = (
   charts: ChartDef[],
   data: ResultData
 ): ChartDef => {
-  const fields = data.fields
+  const fields = data.fields as ResultDataField[]
   // Definite winners
   const foundPointChart = charts.find(
     (chart) => chart.type === ChartTypes.POINT_MAP
@@ -251,7 +251,8 @@ export const recommendChart = (
     .map((chart) => {
       return (
         chart?.fields?.filter(
-          (f) => !IGNORED_FIELDS.includes(f.assignedTo) && f.active
+          (f) =>
+            !IGNORED_FIELDS.includes(f.assignedTo as string) && f.active
         )?.length ?? 0
       )
     })
@@ -298,8 +299,12 @@ export const recommendChart = (
     } else if (scatterAndBar) {
       // if scatter and bar, choose scatter when results > 100
       return data.results.length > 100
-        ? chartsWithMostFields.find((c) => c.type === ChartTypes.SCATTER)
-        : chartsWithMostFields.find((c) => c.type === ChartTypes.LAYERED_BAR)
+        ? (chartsWithMostFields.find(
+            (c) => c.type === ChartTypes.SCATTER
+          ) as ChartDef)
+        : (chartsWithMostFields.find(
+            (c) => c.type === ChartTypes.LAYERED_BAR
+          ) as ChartDef)
     }
   }
 
@@ -326,7 +331,9 @@ export const createInitialState = (
 export const generateCharts = (
   data: ResultData
 ): { charts: ChartDef[]; data: ResultData } => {
-  const fieldsByType = aggregateFieldsByType(data.fields)
+  const fieldsByType = aggregateFieldsByType(
+    data.fields as ResultDataField[]
+  )
 
   const generators = [
     barChartGenerator,
@@ -345,7 +352,7 @@ export const generateCharts = (
     .map((generator) => {
       return generator.createChart(fieldsByType, data)
     })
-    .filter(Boolean)
+    .filter(Boolean) as ChartDef[]
   return {
     charts,
     data

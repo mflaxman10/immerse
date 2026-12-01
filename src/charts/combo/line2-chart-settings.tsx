@@ -180,7 +180,7 @@ export const Line2ChartSettingsComponent = ({
       <div className="chart-editor-section">
         <DateFormatting
           selectors={formattedDimensions}
-          onDateFormat={onDimensionValueChangeWithFormat}
+          onDateFormat={onDimensionValueChangeWithFormat as any}
           multiSource
         />
       </div>

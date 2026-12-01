@@ -198,7 +198,7 @@ const FilterValueMultiSelect: FC<Props> = ({
       </div>
     ) : (
       <List extraCompact>
-        {filteredOptions.map((option, i) => listItem({ key: i, index: i }))}
+        {filteredOptions.map((_option, i) => listItem({ key: i, index: i }))}
       </List>
     )
 

@@ -29,7 +29,7 @@ export const PaletteMappingSelectorItem = ({
   const dispatch = useDispatch()
 
   // If source is a join, display join name
-  const joinSource = useJoinFromParameter(mapping.dataSource)
+  const joinSource = useJoinFromParameter(mapping.dataSource!)
   const dataSourceLabel = joinSource ? joinSource.name : mapping.dataSource
 
   const hasCustomSource = isCustomMappingSourceOrCol(mapping.dataSource)

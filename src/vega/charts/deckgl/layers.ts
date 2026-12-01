@@ -123,7 +123,7 @@ export function updateGetColorFromSpec(
   spec: DeckGLLayerVisualSpec,
   existing: DeckGLGetColor | null
 ): DeckGLGetColor {
-  return buildGetColor(spec.palette, existing?.minmax)
+  return buildGetColor(spec.palette, existing?.minmax as any)
 }
 
 /**
@@ -544,7 +544,7 @@ export function buildChoroplethLayerWithDefaults(
     extruded: hasElevation,
     coordinateSystem: COORDINATE_SYSTEM.LNGLAT,
     getFillColor: DEFAULT_GET_COLOR,
-    getElevation: hasElevation ? getChoroplethElevation : null
+    getElevation: (hasElevation ? getChoroplethElevation : null) as any
   })
 }
 

@@ -231,7 +231,7 @@ export function mapStateToProps(state: any, { id, baseCrossfilter }: any) {
   })
   // Just first one found -
   // Used to get properties that all X-axis dimensions across sources will share
-  const xDim = getXAxisDimension(chartState.dimensions)
+  const xDim = getXAxisDimension(chartState.dimensions) as any
   const brushExtent = (chartState.filters && chartState.filters[0]) || null
   const rangeBrushExtent =
     (chartState.rangeFilter && chartState.rangeFilter[0]) || null
@@ -257,9 +257,9 @@ export function mapStateToProps(state: any, { id, baseCrossfilter }: any) {
 
   const hasColorDimension = isMulti
     ? Object.values(dataSources).some(
-        ({ index }) => getColorDimension(chartState.dimensions, index).label
+        ({ index }) => getColorDimension(chartState.dimensions, index)?.label
       )
-    : getColorDimension(chartState.dimensions).label
+    : getColorDimension(chartState.dimensions)?.label
 
   const isSingleSourceWithColorDimension = !isMulti && hasColorDimension
   const hasRightAxis =
@@ -283,7 +283,7 @@ export function mapStateToProps(state: any, { id, baseCrossfilter }: any) {
     chartType = measures.flatMap((measure: any) => {
       const measureHasColorDimension = isMulti
         ? getColorDimension(chartState.dimensions, measure.multiSourceIndex)
-            .label
+            ?.label
         : hasColorDimension
       const sourcePaletteLength = isMulti
         ? palette.filter((p) => p.multiSourceIndex === measure.multiSourceIndex)
@@ -301,8 +301,8 @@ export function mapStateToProps(state: any, { id, baseCrossfilter }: any) {
   // Use "map over sources" helper
   const binExtent = (values(dataSources) as DataSource[]).reduce(
     // Changed from reduce index to 'index' prop stored on dataSource - re-test
-    (currentExtent: any[], { index }) => {
-      const xDimensionForSource = getXAxisDimension(dimensions, index)
+    (_currentExtent: any[], { index }) => {
+      const xDimensionForSource = getXAxisDimension(dimensions, index) as any
       return [
         xDimensionForSource.currentLowValue,
         xDimensionForSource.currentHighValue
@@ -411,7 +411,7 @@ export function mapStateToProps(state: any, { id, baseCrossfilter }: any) {
       measureFormats,
       dimensionFormats
     },
-    parameterValues: makeGetParameterValuesForChart(state)(id)
+    parameterValues: (makeGetParameterValuesForChart as any)(state)(id)
   }
 }
 

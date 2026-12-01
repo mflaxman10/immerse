@@ -41,7 +41,7 @@ const TableInfo = ({
           >
             <div>{d.name}</div>
             {showComments && (
-              <CommentCell comment={d.comment} columnName={d.name} />
+              <CommentCell comment={d.comment as string} columnName={d.name} />
             )}
             <div>
               {d.type}

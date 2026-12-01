@@ -53,8 +53,8 @@ const mapStateToProps = (state: any) => {
     dataSources: state.dashboard.dataSources,
     selectedTabId,
     getParameterValue: makeGetParameterValue(state),
-    getParameterHide: makeGetParameterHide(state),
-    parameterDefinedInSet: isParameterDefinedInSet(state),
+    getParameterHide: makeGetParameterHide(state as never),
+    parameterDefinedInSet: isParameterDefinedInSet(state as never),
     parameterSetIdForSelectedTab: getParameterSetIdForSelectedTab(state),
     isParameterInUse: makeIsParameterInUse(state)
   }
